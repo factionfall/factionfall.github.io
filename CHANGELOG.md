@@ -2,6 +2,25 @@
 
 What changes for players, newest version first.
 
+## 0.39.0 – 2026-12-27
+
+Your own server, set up the way you want it, a kitchen full of poison, and more to laugh about on the title screen.
+
+- The server has a page with settings: how many games, only your home network or the internet as well, and a password. Its address is in the window of the program. By default only your home network gets in, and over the internet nobody without a password.
+- Let friends in with a QR code: for the server, for a game that waits for somebody, and for your own second device.
+- A rematch after a game over the network, with one button.
+- No line-up before a battle any more: shooters and healers always stand behind the others.
+- Badges are medals now, in bronze, silver and gold, with the day you won them.
+- The witch's kitchen, a new place: kick or shoot a cauldron, and it poisons everybody around it, friend and foe. Armour does not help, healers do.
+- Three more plans of your enemies: poison brewers, gatekeepers and web spinners.
+- Three more laws: witches' brew, cobwebs and wilderness.
+- Four more practice battles: the cauldron, the wall, a row of kegs and a narrow bridge.
+- Six more puzzles that need two things together.
+- Seven more scenes on the title screen.
+- Fixed: a battlefield turned with two fingers stayed a little askew for good. Now it becomes straight again.
+- Fixed: after choosing two fighters to merge, what they become moves into sight on a phone.
+- A tournament you have begun goes on. Its next battles may take place somewhere else than before, and a league may get another law.
+
 ## 0.38.0 – 2026-12-27
 
 Play against friends over the network, with a server of your own.
