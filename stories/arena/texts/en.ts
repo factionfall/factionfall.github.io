@@ -310,6 +310,15 @@ export const en = {
   "doctrine.thornkeepers": "Thornkeepers",
   "doctrine.thornkeepers.info":
     "Casters and guards behind brambles that spread over grass. Burn them down, or shove enemies into them.",
+  "doctrine.ringers": "Gong ringers",
+  "doctrine.ringers.info":
+    "Champions and guards, and two gongs on the field. Mind what lies behind you, and defend before one is struck.",
+  "doctrine.standard-bearers": "Standard bearers",
+  "doctrine.standard-bearers.info":
+    "Many champions, and two war banners. Be beside them first, shove the enemy away, or burn the banners down.",
+  "doctrine.skaters": "Skaters",
+  "doctrine.skaters.info":
+    "Many guards who shove, and ice with spiked posts. Stay on firm ground, or make them slide themselves.",
   "doctrine.mirror": "Mirror image",
   "doctrine.mirror.info": "They come with the same roles as you. What would work best against your own army?",
   "doctrine.swarm": "Swarm",
@@ -381,6 +390,15 @@ export const en = {
   "law.palisades": "Palisades",
   "law.palisades.info":
     "There are palisades and spiked posts everywhere. Both are made of wood: fire burns them down.",
+  "law.resounding": "Resounding",
+  "law.resounding.info":
+    "Each army has a gong. Whoever stands beside it can strike it: everybody else around flies away, unless they defend.",
+  "law.raised-banners": "Raised banners",
+  "law.raised-banners.info":
+    "War banners stand on the field: whoever is right beside one does 25 % more damage, the enemy as well.",
+  "law.open-gates": "Open gates",
+  "law.open-gates.info":
+    "A pair of moon gates stands everywhere: whoever steps or is shoved into one comes out of the other.",
   "law.siege": "Siege",
   "law.siege.info":
     "Each army has a ballista. Whoever stands beside it can fire it: the bolt hits everybody in a line.",

@@ -315,6 +315,15 @@ export const de = {
   "doctrine.thornkeepers": "Dornenhüter",
   "doctrine.thornkeepers.info":
     "Zauberer und Wächter hinter Dornenranken, die über Gras weiterwuchern. Brenn sie nieder, oder stoß Gegner hinein.",
+  "doctrine.ringers": "Gongschläger",
+  "doctrine.ringers.info":
+    "Recken und Wächter, und zwei Gongs auf dem Feld. Achte darauf, was hinter dir liegt, und verteidige, bevor einer schlägt.",
+  "doctrine.standard-bearers": "Bannerträger",
+  "doctrine.standard-bearers.info":
+    "Viele Recken, dazu zwei Kriegsbanner. Sei zuerst daneben, stoß sie weg, oder verbrenn die Banner.",
+  "doctrine.skaters": "Eisläufer",
+  "doctrine.skaters.info":
+    "Viele Wächter, die stoßen, und Eis mit Stachelpfosten. Bleib auf festem Boden, oder lass sie selbst rutschen.",
   "doctrine.mirror": "Spiegelbild",
   "doctrine.mirror.info":
     "Sie kommen mit denselben Rollen wie du. Was wäre gegen deine eigene Armee das beste Mittel?",
@@ -391,6 +400,15 @@ export const de = {
   "law.palisades": "Palisaden",
   "law.palisades.info":
     "Überall stehen Palisaden und Stachelpfosten. Beide sind aus Holz: Feuer brennt sie nieder.",
+  "law.resounding": "Widerhall",
+  "law.resounding.info":
+    "Jede Armee hat einen Gong. Wer daneben steht, kann ihn schlagen: Alle anderen ringsum fliegen weg, außer sie verteidigen.",
+  "law.raised-banners": "Wehende Banner",
+  "law.raised-banners.info":
+    "Kriegsbanner stehen im Feld: Wer direkt daneben steht, richtet 25 % mehr Schaden an, auch der Gegner.",
+  "law.open-gates": "Offene Tore",
+  "law.open-gates.info":
+    "Überall steht ein Paar Mondtore: Wer in eines tritt oder gestoßen wird, kommt aus dem anderen heraus.",
   "law.siege": "Belagerung",
   "law.siege.info":
     "Bei jeder Armee steht eine Balliste. Wer daneben steht, kann sie abfeuern: Der Bolzen trifft alle in einer Reihe.",

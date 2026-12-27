@@ -498,6 +498,11 @@ export const ladder = {
     },
     // One ballista for each army, wherever they fight
     { id: "siege", features: [{ obstacle: "ballista", count: [1, 1], columns: [4, 6] }] },
+    // One gong for each army, wherever they fight
+    { id: "resounding", features: [{ obstacle: "gong", count: [1, 1], columns: [4, 6] }] },
+    { id: "raised-banners", features: [{ obstacle: "war-banner", count: [1, 2], columns: [5, 6] }] },
+    // From one half into the other with one step, on every board
+    { id: "open-gates", features: [{ terrain: "moon-gate", count: [1, 1], columns: [3, 5] }] },
     // The throne court everywhere: no army is so large that it could do without its best one
     { id: "crowned-heads", captains: { shield: 36 } },
     // The clockwork everywhere
@@ -568,6 +573,25 @@ export const ladder = {
         id: "thornkeepers",
         roles: [CASTER, GUARD, SHOOTER, SPECIALIST, FIGHTER, GUARD, SKIRMISHER],
         features: [{ terrain: "brambles", count: [2, 2], size: [2, 3], columns: [4, 6] }],
+      },
+      // Three that want to be somewhere before the others: at the gongs, beside the banner, on firm ground
+      {
+        id: "ringers",
+        roles: [CHAMPION, GUARD, SPECIALIST, SHOOTER, CHAMPION, GUARD, CASTER],
+        features: [{ obstacle: "gong", count: [1, 1], columns: [4, 6] }],
+      },
+      {
+        id: "standard-bearers",
+        roles: [CHAMPION, SHOOTER, CHAMPION, GUARD, CASTER, FIGHTER, CHAMPION],
+        features: [{ obstacle: "war-banner", count: [1, 1], columns: [5, 6] }],
+      },
+      {
+        id: "skaters",
+        roles: [GUARD, SHOOTER, SPECIALIST, GUARD, SKIRMISHER, FAR_SHOOTER, GUARD],
+        features: [
+          { terrain: "ice", count: [1, 2], size: [4, 6], columns: [3, 6] },
+          { obstacle: "thorn-post", count: [1, 1], columns: [4, 6] },
+        ],
       },
       // Whatever somebody has built up, now they have to find its weakness
       { id: "mirror", roles: [FIGHTER, SHOOTER, GUARD, CASTER, CHAMPION], mirror: true },
