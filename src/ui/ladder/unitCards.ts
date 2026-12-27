@@ -1,15 +1,7 @@
 // Cards for units and squads in the camp of a ladder: values, talents, and what a squad can become.
-import {
-  canDismiss,
-  canTrain,
-  type LadderSquad,
-  type LadderState,
-  neededBy,
-  refundOf,
-  risesOf,
-  shieldOf,
-} from "../../core/ladder.ts";
+import { canDismiss, type LadderSquad, type LadderState, refundOf, risesOf } from "../../core/ladder.ts";
 import { nameOf } from "../../core/ladderDeeds.ts";
+import { growthsOf, neededBy, openGrowths, shieldOf } from "../../core/ladderLevels.ts";
 import { kindOf, unitDef } from "../../core/rules.ts";
 import { canPay } from "../../core/world/economy.ts";
 import { storyText, t } from "../../i18n/i18n.ts";
@@ -117,17 +109,28 @@ export function leaving(
 export const levelText = (def: LadderDef, level: number): string =>
   t("ladder.level.now", { level, shield: shieldOf(def, level) });
 
+/** What can be chosen for a new level. It costs nothing but the choice. */
 export function training(
   story: StoryPack,
   def: LadderDef,
   state: LadderState,
   squad: LadderSquad,
-  onTrain: (id: string) => void,
+  onGrow: (id: string, growth: string) => void,
 ): HTMLElement[] {
-  if (!def.levels || !canTrain(story, def, squad)) return [];
-  const label = t("ladder.trainLabel", { unit: calledText(story, def, state, squad) });
-  const text = t("ladder.train", { shield: def.levels.shield });
-  return [priced(story, state, def.levels.cost, text, label, () => onTrain(squad.id))];
+  const open = openGrowths(story, def, squad);
+  if (open === 0) return [];
+  const called = calledText(story, def, state, squad);
+  const buttons = growthsOf(story, def).map((growth) => {
+    const name = storyText(story.texts, `growth.${growth.id}`);
+    const element = button(
+      `${name}: ${valueTexts(growth).join(" · ")}`,
+      () => onGrow(squad.id, growth.id),
+      "primary",
+    );
+    element.setAttribute("aria-label", t("ladder.growLabel", { unit: called, growth: name }));
+    return element;
+  });
+  return [el("strong", {}, t("ladder.grow", { count: open })), el("div", { class: "camp-ways" }, ...buttons)];
 }
 
 /** A story may leave a squad only one way to rise, which then needs no name. */
@@ -145,8 +148,8 @@ export function talentsOf(story: StoryPack, unit: string): string[] {
 
 function experienceText(story: StoryPack, def: LadderDef, squad: LadderSquad): string {
   const needed = neededBy(story, def, squad);
+  if (openGrowths(story, def, squad) > 0) return t("ladder.readyToTrain");
   if (needed === null) return t("ladder.highest");
-  if (canTrain(story, def, squad)) return t("ladder.readyToTrain");
   if (risesOf(story, squad).length > 0) return t("ladder.ready");
   return t("ladder.experience", { experience: squad.experience, needed });
 }

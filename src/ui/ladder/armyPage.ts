@@ -2,6 +2,7 @@
 // carry, and the tree of everything they can become.
 import { costOf, formerOf, type LadderSquad, type LadderState, risesOf } from "../../core/ladder.ts";
 import { armedUnit, canCarry, gearOf } from "../../core/ladderGear.ts";
+import { openGrowths } from "../../core/ladderLevels.ts";
 import { canImprove } from "../../core/ladderOffers.ts";
 import { unitDef } from "../../core/rules.ts";
 import { storyText, t } from "../../i18n/i18n.ts";
@@ -27,7 +28,8 @@ export type OnSquad = {
   /** Null: back to everybody. */
   readonly onSquad: (id: string | null) => void;
   readonly onRise: (id: string, unit: string) => void;
-  readonly onTrain: (id: string) => void;
+  readonly onGrow: (id: string, growth: string) => void;
+  readonly onGrowAll: () => void;
   readonly onLearn: OnLearn;
   readonly onDismiss: (id: string) => void;
   readonly onGive: OnGear["onGive"];
@@ -44,7 +46,7 @@ export function armyList(
   def: LadderDef,
   state: LadderState,
   picture: UnitPicture,
-  { onSquad }: Pick<OnSquad, "onSquad">,
+  { onSquad, onGrowAll }: Pick<OnSquad, "onSquad" | "onGrowAll">,
 ): HTMLElement {
   const cards = state.squads.map((squad) => {
     const { id, unit } = squad;
@@ -71,6 +73,10 @@ export function armyList(
     {},
     el("h2", {}, t("ladder.army", { count: state.squads.length, limit: def.limit })),
     el("p", { class: "muted" }, t("army.info")),
+    // One tap for whoever does not want to choose for each of them
+    ...(state.squads.some((squad) => openGrowths(story, def, squad) > 0)
+      ? [el("p", {}, button(t("ladder.growAll"), onGrowAll))]
+      : []),
     el("div", { class: "squad-entries" }, ...cards),
   );
 }
@@ -104,7 +110,7 @@ export function squadPage(
     unitCard(story, armedUnit(state, squad), state.faction, picture, {
       title: called,
       more: squadFacts(story, def, squad).map((text) => el("span", {}, text)),
-      below: training(story, def, state, squad, on.onTrain),
+      below: training(story, def, state, squad, on.onGrow),
     }),
     tree(story, state, squad, called, on.onRise),
     ...perkTree(story, def, state, squad, called, on.onLearn),

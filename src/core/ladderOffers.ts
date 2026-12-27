@@ -1,7 +1,8 @@
 // What the purse of a ladder is enough for right now: so a menu can say behind which of its entries something waits.
 import type { LadderDef } from "../story/types.ts";
-import { canTrain, costOf, type LadderSquad, type LadderState, recruitsOf, risesOf } from "./ladder.ts";
+import { costOf, type LadderSquad, type LadderState, recruitsOf, risesOf } from "./ladder.ts";
 import { waresOf } from "./ladderGear.ts";
+import { openGrowths } from "./ladderLevels.ts";
 import { canLearn } from "./ladderPerks.ts";
 import type { Rules } from "./rules.ts";
 import { canPay } from "./world/economy.ts";
@@ -19,8 +20,7 @@ export type Offers = {
 export function canImprove(rules: Rules, def: LadderDef, state: LadderState, squad: LadderSquad): boolean {
   const { purse } = state;
   if (risesOf(rules, squad).some((unit) => canPay(purse, costOf(rules, unit)))) return true;
-  if (canLearn(rules, def, state, squad)) return true;
-  return def.levels !== undefined && canTrain(rules, def, squad) && canPay(purse, def.levels.cost);
+  return canLearn(rules, def, state, squad) || openGrowths(rules, def, squad) > 0;
 }
 
 export const offersOf = (rules: Rules, def: LadderDef, state: LadderState, victories: number): Offers => ({

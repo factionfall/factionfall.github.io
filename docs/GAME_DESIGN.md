@@ -365,7 +365,8 @@ same enemies can be tried again: nobody gets stuck, and nobody has to start over
 Victories also count across all games and unlock further units, step by step. They are no stronger than the best of the others, but ask for another way to
 fight: what is unlocked is choice, not an advantage. Outlines in the camp show that more is to come, and when.
 After the last battle the same army can go on (`division`): a few more battles, again and again, against enemies who get stronger each time without an end. Whoever is on
-the highest rank goes on learning there, and experience and money buy levels (`levels`): each brings a little more shield at the beginning of every battle, up to a limit.
+the highest rank goes on learning (`levels`, `core/ladderLevels.ts`): levels come from experience alone, each needs more than the one before, and each brings a little more shield at the beginning of
+every battle and one small gain to choose (`growths`: health, attack, initiative). There is a limit for the player, none for the enemies, who train in the same way.
 So an army grows and still loses one day; what counts is how far it gets.
 A squad can be let go for a part of what it has cost (`refund`), except the last one: it makes room for somebody else, and it always costs something.
 Two experienced squads of different roles can become one strong one (`merges`): that frees a place, and the player gives up two ways to fight for one that takes a lot.

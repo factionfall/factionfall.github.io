@@ -29,6 +29,8 @@ export type StoryPack = {
   readonly items?: readonly ItemDef[];
   // What squads of a ladder can learn (`perks` there). Missing = nothing
   readonly perks?: readonly PerkDef[];
+  // What they can choose from for each level (`levels` there). Missing = nothing
+  readonly growths?: readonly GrowthDef[];
   // What an army can get between two waves of an onslaught. Missing = nothing
   readonly boons?: readonly BoonDef[];
   readonly ladders?: readonly LadderDef[];
@@ -229,6 +231,9 @@ export type PerkDef = Omit<ItemDef, "far"> & {
   readonly charge?: ChargeDef;
   readonly steady?: true;
 };
+
+// A small gain for one level, as often as wanted. Texts: "growth.<id>". The id must not be that of a perk
+export type GrowthDef = Omit<ItemDef, "cost" | "far" | "ability">;
 
 // Catalogue in core/battle/abilities.ts. range: 0 = only itself, missing = range of the normal attack
 export type AbilityDef = { readonly range?: number } & (
@@ -796,10 +801,11 @@ export type LadderMergeDef = {
   readonly battle?: number;
   readonly cost: Amounts;
 };
-// Each level costs experience and money and brings so much more shield at the beginning of each battle, up to `most`
+// Each level comes by itself with so much experience, `more` with every one before it, up to `most`. It brings so much more shield
+// at the beginning of each battle, and one of the `growths` of the story
 export type LadderLevelsDef = {
   readonly experience: number;
-  readonly cost: Amounts;
+  readonly more: number;
   readonly shield: number;
   readonly most: number;
 };

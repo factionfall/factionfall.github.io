@@ -1,6 +1,6 @@
 // The talent tree for whoever is on the fifth level (docs/stories/arena.md §6). Three branches, each with a gift at its end that
 // otherwise only masters have: so an old shooter can grow into something of its own without merging.
-import type { PerkDef } from "../../src/story/types.ts";
+import type { GrowthDef, PerkDef } from "../../src/story/types.ts";
 
 const points = (count: number) => ({ "talent-points": count });
 
@@ -20,4 +20,11 @@ export const perks: readonly PerkDef[] = [
     ...{ id: "warcry", branch: "command", cost: points(3) },
     ability: { use: "rouse", range: 2, percent: 100, reload: 2 },
   },
+];
+
+/** For each level one of these: about as much as a tenth of a fighter on the third rank. */
+export const growths: readonly GrowthDef[] = [
+  { id: "hardier", health: 4 },
+  { id: "mightier", attack: 1 },
+  { id: "nimbler", initiative: 2 },
 ];

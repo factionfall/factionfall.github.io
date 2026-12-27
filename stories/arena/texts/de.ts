@@ -547,6 +547,9 @@ export const de = {
   "item.crown": "Krone des Besiegten",
   "perks.from":
     "Talentpunkte gibt es für Siege gegen Anführer und für die dritte Schlacht jeder Liga. Ist die Schlacht gegen den Anführer einer Liga „Übermächtig“, ist es einer mehr.",
+  "growth.hardier": "Zäher",
+  "growth.mightier": "Stärker",
+  "growth.nimbler": "Flinker",
   "branch.wrath": "Zorn",
   "branch.bastion": "Bollwerk",
   "branch.command": "Führung",

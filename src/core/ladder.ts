@@ -5,6 +5,7 @@ import { everybody } from "./battle/reserves.ts";
 import type { BattleState } from "./battle/state.ts";
 import { addDeeds, bestOf, type Deeds, type Feat, freshName, learnedBy } from "./ladderDeeds.ts";
 import { putAway } from "./ladderGear.ts";
+import { grown, neededBy } from "./ladderLevels.ts";
 import { pointsOf } from "./ladderPerks.ts";
 import { otherWay, usualStep } from "./ladderWays.ts";
 import { type Rules, unitDef } from "./rules.ts";
@@ -17,6 +18,8 @@ export type LadderSquad = {
   readonly experience: number;
   /** Beyond the highest rank, missing = 0. */
   readonly level?: number;
+  /** What was chosen for the levels, not always for all of them yet. Missing = nothing. */
+  readonly growths?: readonly string[];
   /** What it has learned from the talent tree, in this order. Missing = nothing. */
   readonly perks?: readonly string[];
   /** Position in `names` of the ladder. Missing = none, or from before there were any. */
@@ -66,7 +69,7 @@ export type LadderReport = {
     readonly id: string;
     readonly unit: string;
     readonly learned: number;
-    /** Since this battle it has the experience to rise, or for the next level. */
+    /** Since this battle it has the experience to rise, or has got to the next level. */
     readonly ready: boolean;
   }[];
 };
@@ -207,31 +210,6 @@ export function rise(rules: Rules, state: LadderState, id: string, unit: string)
   };
 }
 
-/** Experience for the next rank, on the highest one for the next level. Null: nothing is left to learn. */
-export function neededBy(rules: Rules, def: LadderDef, { unit, level = 0 }: LadderSquad): number | null {
-  const { evolves } = unitDef(rules, unit);
-  if (evolves) return evolves.experience;
-  return def.levels && level < def.levels.most ? def.levels.experience : null;
-}
-
-/** Whether a squad has learned enough for the next level, whether or not the purse is full enough. */
-export function canTrain(rules: Rules, def: LadderDef, squad: LadderSquad): boolean {
-  const needed = neededBy(rules, def, squad);
-  return !unitDef(rules, squad.unit).evolves && needed !== null && squad.experience >= needed;
-}
-
-export function train(rules: Rules, def: LadderDef, state: LadderState, id: string): LadderState {
-  const squad = state.squads.find((one) => one.id === id);
-  if (!def.levels || !squad || !canTrain(rules, def, squad)) throw new Error(`"${id}" cannot train now`);
-  const { cost, experience } = def.levels;
-  const trained = { ...squad, experience: squad.experience - experience, level: (squad.level ?? 0) + 1 };
-  return {
-    ...state,
-    purse: pay(state, cost, id),
-    squads: state.squads.map((one) => (one === squad ? trained : one)),
-  };
-}
-
 /** With every rank before it. */
 export function worthOf(rules: Rules, unit: string): Amounts {
   const former = formerOf(rules, unit);
@@ -244,8 +222,7 @@ export function refundOf(
   def: LadderDef,
   { unit, level = 0, perks = [] }: LadderSquad,
 ): Amounts {
-  let paid = worthOf(rules, unit);
-  for (let now = 0; now < level; now++) paid = sumOf(paid, def.levels?.cost ?? {});
+  const paid = worthOf(rules, unit);
   const part = (amount: number) => Math.floor((amount * (def.refund ?? 0)) / 100);
   const back = Object.fromEntries(Object.entries(paid).map(([resource, amount]) => [resource, part(amount)]));
   return sumOf(back, pointsOf(rules, { perks }));
@@ -268,9 +245,6 @@ export function dismiss(rules: Rules, def: LadderDef, state: LadderState, id: st
     squads: state.squads.filter((one) => one !== squad),
   };
 }
-
-/** What a level is worth: the shield with which each battle begins. */
-export const shieldOf = (def: LadderDef, level: number): number => level * (def.levels?.shield ?? 0);
 
 /** Everyone recovers. After a victory only those who are still standing learn. The next battle is a usual one again. */
 export function afterBattle(
@@ -300,7 +274,7 @@ export function afterBattle(
     if (needed === null) return { squad: { ...squad, experience: 0 }, learned: 0, ready: false };
     const experience = squad.experience + learned;
     const ready = experience >= needed && squad.experience < needed;
-    return { squad: { ...squad, experience }, learned, ready };
+    return { squad: grown(rules, def, { ...squad, experience }), learned, ready };
   });
   const earned = won ? rewardOf(def, state, state.challenge) : def.consolation;
   // Not after a defeat: otherwise it would pay to run for the chests and to retreat

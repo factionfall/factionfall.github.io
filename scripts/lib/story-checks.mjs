@@ -73,6 +73,7 @@ export function contentIds(pack) {
     doctrine: [...new Set((pack.ladders ?? []).flatMap(({ doctrines }) => ids(doctrines?.kinds ?? [])))],
     item: ids(pack.items ?? []),
     perk: ids(pack.perks ?? []),
+    growth: ids(pack.growths ?? []),
     branch: [...new Set((pack.perks ?? []).map(({ branch }) => branch))],
     boon: ids(pack.boons ?? []),
     talent: [...new Set(pack.units.flatMap(({ talent }) => talent ?? []))],
@@ -198,12 +199,15 @@ function checkValues(pack) {
   const pieces = [
     ...(pack.items ?? []).map((one) => ["item", one]),
     ...(pack.perks ?? []).map((one) => ["perk", one]),
+    ...(pack.growths ?? []).map((one) => ["growth", { ...one, cost: {} }]),
   ];
   for (const [kind, { id, cost, far, ability, charge, steady, branch: _, ...values }] of pieces) {
     const at = `${kind}.${id}`;
     problems.push(...checkAmounts(`${at}: cost`, cost, resources), ...checkCharge(at, charge));
     // The signs keep a unit apart from what it carries and what it has learned
     if (/[+~]/.test(id)) problems.push(`${at}: "+" and "~" are not allowed`);
+    if (kind === "growth" && pack.perks?.some((perk) => perk.id === id))
+      problems.push(`${at}: a perk has the same id`);
     if (ability) problems.push(...checkAbilities(at, [ability], terrain));
     if (!ability && !charge && !steady && Object.keys(values).length === 0)
       problems.push(`${at}: does nothing`);
@@ -978,8 +982,7 @@ function checkLadder(ladder, pack) {
     }
   }
   if (levels) {
-    rewards.levels = levels.cost;
-    for (const name of ["experience", "shield", "most"])
+    for (const name of ["experience", "more", "shield", "most"])
       if (!(Number.isSafeInteger(levels[name]) && levels[name] > 0))
         problems.push(`${at}: levels.${name} ${levels[name]}`);
   }

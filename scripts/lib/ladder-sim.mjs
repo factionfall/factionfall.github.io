@@ -6,9 +6,7 @@ import { apply } from "../../src/core/apply.ts";
 import { findSquad } from "../../src/core/battle/state.ts";
 import { hexKey, toOffset } from "../../src/core/hex.ts";
 import {
-  canTrain,
   costOf,
-  neededBy,
   nextDivision,
   recruit,
   recruitsOf,
@@ -17,12 +15,12 @@ import {
   risesOf,
   startLadder,
   stepOf,
-  train,
 } from "../../src/core/ladder.ts";
 import { achievedIn, fulfils } from "../../src/core/ladderBadges.ts";
 import { challengesOf, ladderBattle, takeWay } from "../../src/core/ladderBattle.ts";
 import { tally } from "../../src/core/ladderDeeds.ts";
 import { buy, canCarry, give, waresOf } from "../../src/core/ladderGear.ts";
+import { growAll, grown, neededBy } from "../../src/core/ladderLevels.ts";
 import { fusionsOf, merge, mergersOf } from "../../src/core/ladderMerge.ts";
 import { orderChoice, takeOrder } from "../../src/core/ladderOrders.ts";
 import { learn, perksOf } from "../../src/core/ladderPerks.ts";
@@ -82,7 +80,14 @@ export function armyAt(
     // Not every battle has them all
     const offered = challengesOf(rules, def, state);
     const daring = (offered[dare] ?? offered[0]).id;
-    state = spend(rules, def, state, { seed, veteran, habit, talent, merging, gearing });
+    state = spend(rules, def, growAll(rules, def, state), {
+      seed,
+      veteran,
+      habit,
+      talent,
+      merging,
+      gearing,
+    });
     const brought = orderChoice(rules, def, state)[order];
     if (brought) state = takeOrder(rules, def, state, brought.id);
     if (state.won === step && (state.division ?? 0) === division)
@@ -91,10 +96,11 @@ export function armyAt(
     const learned = Math.floor(
       (victory * STANDS + defeat * (100 - STANDS) + (deeds?.most ?? 0) * DEEDS) / 100,
     );
-    const squads = state.squads.map((squad) => ({
-      ...squad,
-      experience: neededBy(rules, def, squad) === null ? 0 : squad.experience + learned,
-    }));
+    const squads = state.squads.map((squad) =>
+      neededBy(rules, def, squad) === null
+        ? { ...squad, experience: 0 }
+        : grown(rules, def, { ...squad, experience: squad.experience + learned }),
+    );
     const purse = sumOf(state.purse, rewardOf(def, state, daring));
     state = { ...state, won: state.won + 1, squads, purse };
   }
@@ -144,15 +150,6 @@ function spend(rules, def, start, { seed, veteran, habit, talent, merging, geari
       return true;
     }
     return false;
-  };
-  // The weakest first, and only once nobody can rise: a rank is worth more than a level
-  const drill = () => {
-    const [squad] = state.squads
-      .filter((one) => canTrain(rules, def, one))
-      .toSorted((a, b) => (a.level ?? 0) - (b.level ?? 0));
-    if (!squad || !canPay(state.purse, def.levels.cost)) return false;
-    state = train(rules, def, state, squad.id);
-    return true;
   };
   // Points buy nothing else. The strongest first, one branch after the other, each beginning with another one
   const study = () => {
@@ -211,7 +208,7 @@ function spend(rules, def, start, { seed, veteran, habit, talent, merging, geari
     if (turn % 3 === 2 && shop(turn)) continue;
     const hiresFirst = habit === "many" || (habit === "mixed" && turn % 2 === 0);
     const done = hiresFirst ? hire(turn) || promote(turn) : promote(turn) || hire(turn);
-    if (!done && !shop(turn) && !drill()) return handOut(rules, state);
+    if (!done && !shop(turn)) return handOut(rules, state);
   }
 }
 

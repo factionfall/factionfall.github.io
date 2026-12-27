@@ -110,7 +110,10 @@ export function merge(
   const fusion = fusionsOf(rules, def, state, victories, ids).find((one) => one.unit === unit);
   if (!fusion) throw new Error(`"${ids.join('" and "')}" cannot become "${unit}" now`);
   const pair = state.squads.filter(({ id }) => ids.includes(id));
-  const level = Math.max(...pair.map((squad) => squad.level ?? 0));
+  // With what was chosen for them
+  const { level = 0, growths } = pair.reduce((one, other) =>
+    (other.level ?? 0) > (one.level ?? 0) ? other : one,
+  );
   const [first] = pair;
   return {
     ...putAway(state, ids),
@@ -121,7 +124,14 @@ export function merge(
       const { id, name } = squad;
       return [
         {
-          ...{ id, unit, experience: 0, ...(level > 0 && { level }), ...(name !== undefined && { name }) },
+          ...{
+            id,
+            unit,
+            experience: 0,
+            ...(level > 0 && { level }),
+            ...(growths && { growths }),
+            ...(name !== undefined && { name }),
+          },
           ...(pair.some(({ deeds }) => deeds) && { deeds: pair.map((one) => one.deeds).reduce(addDeeds) }),
         },
       ];

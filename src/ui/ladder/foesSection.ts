@@ -3,6 +3,7 @@ import type { LadderState } from "../../core/ladder.ts";
 import { rewardOf } from "../../core/ladder.ts";
 import { bossOf, challengesOf, foeLevelOf, foeOf, foesOf, treasureOf } from "../../core/ladderBattle.ts";
 import { doctrineOf, lawOf, twistOf } from "../../core/ladderChance.ts";
+import { foeGrowths } from "../../core/ladderLevels.ts";
 import { foeOrder, orderChoice, ordersIn } from "../../core/ladderOrders.ts";
 import { wagersOf } from "../../core/ladderWager.ts";
 import { otherWay, usualFoe, usualStep, type Way } from "../../core/ladderWays.ts";
@@ -17,7 +18,7 @@ import type { UnitPicture } from "../world/worldInfo.ts";
 import { goalText } from "./badgeCards.ts";
 import { orderCards, orderLine } from "./orderCards.ts";
 import { lawText, placeInfo } from "./placeInfo.ts";
-import { levelText, unitCard } from "./unitCards.ts";
+import { levelText, unitCard, valueTexts } from "./unitCards.ts";
 
 /** Each kind once, with how many of it there are. */
 export function foes(
@@ -49,7 +50,7 @@ export function foes(
     {},
     ...ways(story, def, state, on.onWay),
     el("h2", {}, t("ladder.foes", { faction: storyText(story.texts, `faction.${faction}`) })),
-    ...(foeLevelOf(def, state) > 0 ? [el("p", {}, levelText(def, foeLevelOf(def, state)))] : []),
+    ...foeLevel(story, def, foeLevelOf(def, state)).map((text) => el("p", {}, text)),
     el("p", { class: "muted" }, t("ladder.place", { map: storyText(story.texts, `map.${map}`) })),
     ...chances(story, def, state).map((text) => el("p", {}, el("strong", {}, text))),
     ...[...placeInfo(story, map), ...(treasureOf(def, state).length > 0 ? [t("ladder.treasure")] : [])].map(
@@ -155,4 +156,19 @@ function wagers(
   return [
     choiceCards("wager", t("wager.title"), [none, ...cards], state.wager ?? "", (id) => onWager(id || null)),
   ];
+}
+
+/** "Level 4: shield 8 …. Health +8 · Attack +1": they have trained as well. */
+function foeLevel(story: StoryPack, def: LadderDef, level: number): string[] {
+  if (level === 0) return [];
+  const chosen = foeGrowths(story, def, level).flatMap(
+    (id) => story.growths?.find((growth) => growth.id === id) ?? [],
+  );
+  const sum = (value: "health" | "attack" | "armour" | "speed" | "range" | "initiative") =>
+    chosen.reduce((all, growth) => all + (growth[value] ?? 0), 0);
+  const values = valueTexts({
+    ...{ health: sum("health"), attack: sum("attack"), armour: sum("armour") },
+    ...{ speed: sum("speed"), range: sum("range"), initiative: sum("initiative") },
+  });
+  return [[levelText(def, level), ...values].join(" · ")];
 }

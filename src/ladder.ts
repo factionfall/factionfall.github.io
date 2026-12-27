@@ -15,13 +15,13 @@ import {
   rosterOf,
   startLadder,
   stepOf,
-  train,
 } from "./core/ladder.ts";
 import { achievedIn, newBadges } from "./core/ladderBadges.ts";
 import { challenge, ladderBattle, takeWay } from "./core/ladderBattle.ts";
 import { type PastArmy, readChronicle, writeDown } from "./core/ladderChronicle.ts";
 import { nameOf, tally } from "./core/ladderDeeds.ts";
 import { buy, give } from "./core/ladderGear.ts";
+import { grow, growAll } from "./core/ladderLevels.ts";
 import { merge } from "./core/ladderMerge.ts";
 import { takeOrder } from "./core/ladderOrders.ts";
 import { learn } from "./core/ladderPerks.ts";
@@ -195,7 +195,8 @@ export function openCamp(
     onMerge: (ids, unit) => decide(merge(story, def, state, won, ids, unit)),
     onBuy: (item) => decide(buy(story, def, state, item)),
     onGive: (item, id) => decide(give(story, state, item, id)),
-    onTrain: (id) => decide(train(story, def, state, id)),
+    onGrow: (id, chosen) => decide(grow(story, def, state, id, chosen)),
+    onGrowAll: () => decide(growAll(story, def, state)),
     onLearn: (id, perk) => decide(learn(story, def, state, id, perk)),
     onGoOn: () => {
       news = null;

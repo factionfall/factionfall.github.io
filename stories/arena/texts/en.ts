@@ -538,6 +538,9 @@ export const en = {
   "item.crown": "Crown of the defeated",
   "perks.from":
     "Talent points come from victories over leaders and from the third battle of each league. Long odds against the leader at the end of a league bring one more.",
+  "growth.hardier": "Tougher",
+  "growth.mightier": "Stronger",
+  "growth.nimbler": "Quicker",
   "branch.wrath": "Wrath",
   "branch.bastion": "Bastion",
   "branch.command": "Command",

@@ -8,15 +8,16 @@ import type {
   LadderStepDef,
 } from "../story/types.ts";
 import { type Placement, startBattle, type Waves } from "./battle/state.ts";
-import { challengeOf, type LadderState, shieldOf, stepOf, takeBack, usual } from "./ladder.ts";
+import { challengeOf, type LadderState, stepOf, takeBack, usual } from "./ladder.ts";
 import { doctrineOf, lawsOf, rolesOf, withMerged } from "./ladderChance.ts";
 import { armedUnit } from "./ladderGear.ts";
 import { type Drawn, type Fresh, groundOf } from "./ladderGround.ts";
+import { foeGrowths, shieldOf } from "./ladderLevels.ts";
 import { originOf, recruitRoles } from "./ladderMerge.ts";
 import { foeOrder, orderChoice, ordersIn } from "./ladderOrders.ts";
 import { otherWay, usualFoe } from "./ladderWays.ts";
 import { createRng, seedRng } from "./rng.ts";
-import { type Rules, unitDef } from "./rules.ts";
+import { type Rules, skilled, unitDef } from "./rules.ts";
 import type { Controller, Difficulty, FactionId, GameState } from "./state.ts";
 import { deploy } from "./world/deploy.ts";
 
@@ -240,7 +241,8 @@ export function ladderBattle(rules: Rules, def: LadderDef, state: LadderState): 
     defender: {
       ...{ faction: foe, order: foeOrder(rules, def, state, foe) },
       squads: foesOf(rules, def, state).map((unit, index) => ({
-        ...{ id: `d${index + 1}`, unit },
+        id: `d${index + 1}`,
+        unit: skilled(unit, foeGrowths(rules, def, foeLevelOf(def, state))),
         shield: shieldOf(def, foeLevelOf(def, state)),
       })),
     },

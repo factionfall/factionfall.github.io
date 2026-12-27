@@ -568,6 +568,7 @@ New decision = new line. Reversed ones stay and point to their replacement.
 | D105 | Merging is a list of ways (`merges`), and those who come out of it are ordinary units in further roles of `armies` | A graph of its own for fusions would need its own look-ups for pictures, prices, refunds and saves. As roles they have all of that already; roles without `joins` or `unlocks` are simply never for sale |
 | D106 | What a squad has learned is part of the id of its unit in battle (`archer~aim+boots`), like what it carries | Rules, AI, saves and the network know units by id only, so nothing there had to change. In the ladder it is a list at the squad (`perks`) |
 | D107 | An update is loaded only when the player asks for it; until then the install of the new worker fails on purpose | The browser installs whatever new worker it finds. One that only pretends to be installed would take over without its files as soon as all tabs are closed |
+| D108 | What was chosen for levels is part of the id of the unit in battle as well (`archer~hardier~hardier~aim`), sorted, for both sides | The same way as D106. A squad with a level but without choices is one from before: it may choose, so no migration is needed |
 
 ## 16. Open questions for the maintainer
 

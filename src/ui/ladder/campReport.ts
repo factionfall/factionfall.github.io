@@ -1,5 +1,5 @@
 // What the last battle of a ladder has brought, and what comes after the last one of all.
-import { canTrain, type LadderReport, type LadderState, risesOf } from "../../core/ladder.ts";
+import { type LadderReport, type LadderState, risesOf } from "../../core/ladder.ts";
 import { lawOf } from "../../core/ladderChance.ts";
 import { t } from "../../i18n/i18n.ts";
 import type { LadderDef, StoryPack } from "../../story/types.ts";
@@ -52,6 +52,13 @@ export function reportOf(
   // Not those that have risen since
   const waits = (id: string) =>
     state.squads.some((squad) => squad.id === id && risesOf(story, squad).length > 0);
+  const levelsText = (up: LadderReport["squads"]) => {
+    const list = up.flatMap(({ id, unit }) => {
+      const level = state.squads.find((squad) => squad.id === id)?.level;
+      return level ? [t("ladder.levelOf", { name: called(id, unit), level })] : [];
+    });
+    return list.length > 0 ? [t("ladder.levelUp", { list: list.join(" · ") })] : [];
+  };
   // By now it may have left, or have another rank
   const called = (id: string, unit: string) => {
     const name = state.squads.find((squad) => squad.id === id)?.name;
@@ -68,7 +75,7 @@ export function reportOf(
     ...squads.flatMap(({ id, unit, ready }) =>
       ready && waits(id) ? [t("ladder.canRise", { unit: called(id, unit) })] : [],
     ),
-    ...(state.squads.some((squad) => canTrain(story, def, squad)) ? [t("ladder.canTrain")] : []),
+    ...levelsText(squads.filter(({ id, ready }) => ready && !waits(id))),
   ].filter(Boolean);
   return el(
     "div",

@@ -267,6 +267,10 @@ export default {
     },
     { id: "wound-up", branch: "mind", cost: { parts: 1 }, charge: { turns: 2, percent: 50 } },
   ],
+  growths: [
+    { id: "stout", health: 3 },
+    { id: "sharp", attack: 1 },
+  ],
   boons: [
     { id: "tin-coat", use: "shield", amount: 6 },
     { id: "oil", use: "heal", percent: 50 },
@@ -548,6 +552,8 @@ export default {
       "perk.guarded": "Guarded",
       "perk.wound-up": "Wound up",
       "branch.body": "Body",
+      "growth.stout": "Stouter",
+      "growth.sharp": "Sharper",
       "branch.mind": "Mind",
       "perks.from": "Parts come from the last battle.",
       "boon.tin-coat": "Tin coat",
@@ -648,6 +654,8 @@ export default {
       "perk.guarded": "Gedeckt",
       "perk.wound-up": "Aufgezogen",
       "branch.body": "Körper",
+      "growth.stout": "Kräftiger",
+      "growth.sharp": "Schärfer",
       "branch.mind": "Geist",
       "perks.from": "Teile gibt es für die letzte Schlacht.",
       "boon.tin-coat": "Blechmantel",

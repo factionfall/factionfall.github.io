@@ -356,7 +356,7 @@ collecting over many battles would soon be work. **Every victory has to lead to 
 | Talents | With every rank one of two | 1 ✅ |
 | Gems | Before a battle the player chooses between easier and harder enemies; harder ones bring more | 1 ✅ |
 | Recruiting | Costs the same gems, open choice, nothing is drawn at random. So the question is always: somebody new, or somebody better? | 1 ✅ |
-| Levels | On the third rank 60 experience and 3 gems buy a level: shield 2 more at the start of each battle, 5 levels at most | 2 ✅ |
+| Levels | On the third rank and for whoever has merged: 50 experience, 15 more for each further level, 10 levels at most. Each: shield 2 at the start of each battle and a choice of health 4, attack 1 or initiative 2 | 2 ✅ |
 | Team that stays | After the tournament on into the leagues, six battles each, against ever harder enemies | 2 ✅ |
 | Larger talent trees | A third talent on the third rank (§3) | 3 ✅ |
 | Merging | Two of different roles, both at least of the second rank, become a colossus of the third for 3 gems, or a master, a legend, a titan (below) | 3 ✅ |
@@ -366,8 +366,11 @@ collecting over many battles would soon be work. **Every victory has to lead to 
 | Seals | A second currency that only bosses bring (§9) | 5 ✅ |
 
 **The catch of step 2, and the answer.** Fixed enemies become too easy, and if they simply grow along, levels mean nothing. So both sides grow, but only the team has a limit:
-5 levels. The enemies get one level more in each league, and from the second one on a fifth more of them come a rank higher. At first the team pulls ahead, later the
+10 levels. The enemies get one level more in each league, and from the second one on a fifth more of them come a rank higher. At first the team pulls ahead, later the
 enemies do. The question is how far it gets. A new tournament still begins with nothing: what is unlocked stays choice, not an advantage.
+
+**Levels by experience** (since 0.41): before, 5 levels for gems. Now gems are for merging and experience for levels. Whoever had levels can choose for each of them. Measured on 2026-12-27, everything
+unlocked, both sides "normal", without merging, 12 to 16 battles each (± 25 points): league 2 won 13 of 16, league 4 11 of 14, league 6 8 of 12. Without training enemies nobody lost before league 7.
 
 **Why a level is a shield** and not health or attack: it needs no new rule and no new save format, the AI and the forecast know it already, and everybody sees it (⛨).
 

@@ -21,7 +21,7 @@ const roster = findLadder(mini, "roster") as LadderDef;
 const def: LadderDef = {
   ...roster,
   refund: 50,
-  levels: { experience: 10, cost: { credits: 5 }, shield: 2, most: 3 },
+  levels: { experience: 10, more: 0, shield: 2, most: 3 },
   perks: { level: 2, most: 2 },
   merges: [{ role: 0, to: 1, of: [1, 2], from: 1, cost: { credits: 9 } }],
   armies: { ...roster.armies, amber: ["launcher", "slinger", "medic"] },
@@ -100,7 +100,8 @@ test("points are never lost: they come back when somebody leaves or merges", () 
 
 test("the camp says where something can be learned, and storage only gives back what is possible", () => {
   assert.equal(offersOf(mini, def, army(), 0).rises, 1);
-  assert.equal(offersOf(mini, def, army({}, 0), 0).rises, 0);
+  // Nothing is left to choose for its levels either
+  assert.equal(offersOf(mini, def, army({ growths: ["stout", "sharp"] }, 0), 0).rises, 0);
   const read = (perks: unknown) =>
     readLadder(mini, def, { ...army(), squads: [{ ...army().squads[0], perks }] })?.squads[0]?.perks;
   assert.deepEqual(read(["grit", "guarded"]), ["grit", "guarded"]);

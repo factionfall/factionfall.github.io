@@ -17,7 +17,6 @@ import {
   rosterOf,
   startLadder,
   stepOf,
-  train,
 } from "../../src/core/ladder.ts";
 import { challenge, challengesOf, foeOf, foesOf, ladderBattle } from "../../src/core/ladderBattle.ts";
 import { readLadder } from "../../src/core/ladderRead.ts";
@@ -188,7 +187,7 @@ test("after the last battle there is nothing left to do", () => {
   assert.deepEqual(recruitsOf(def, done, 0), []);
 });
 
-const levels = { experience: 20, cost: { credits: 10 }, shield: 2, most: 2 };
+const levels = { experience: 20, more: 5, shield: 2, most: 2 };
 const division = {
   ...{ level: 3, raised: 50 },
   steps: [
@@ -203,23 +202,6 @@ const long: LadderDef = {
 };
 const top = (more: Partial<LadderState["squads"][number]> = {}) => ({
   ...{ id: "a1", unit: "launcher", experience: 0, ...more },
-});
-
-test("on the highest rank experience and money buy levels, up to a limit", () => {
-  const state = { ...rich(fresh), squads: [top({ experience: 45 })] };
-  assert.throws(() => train(mini, def, state, "a1"), /cannot train/, "this ladder has no levels");
-  assert.throws(() => train(mini, long, { ...state, purse: { credits: 9 } }, "a1"), /Too little/);
-  const one = train(mini, long, state, "a1");
-  assert.deepEqual([one.squads[0], one.purse.credits], [top({ experience: 25, level: 1 }), 490]);
-  const two = train(mini, long, one, "a1");
-  assert.equal(two.squads[0]?.level, 2);
-  assert.throws(
-    () => train(mini, long, { ...two, squads: [top({ experience: 99, level: 2 })] }, "a1"),
-    /cannot/,
-  );
-  // Whoever still has a rank to go rises first
-  const welder = { ...state, squads: [{ id: "a1", unit: "welder", experience: 99 }] };
-  assert.throws(() => train(mini, long, welder, "a1"), /cannot train/);
 });
 
 test("whoever is on the highest rank learns for the next level, until there is none", () => {
@@ -244,16 +226,18 @@ test("after the last battle the same army goes on in a division, against more an
   assert.deepEqual(recruitsOf(long, first, 0), ["medic", "slinger"]);
   const shields = (state: LadderState) =>
     ladderBattle(mini, long, state).battle?.squads.map(({ id, unit, shield }) => [id, unit, shield]);
+  // Enemies have trained as well, a little of everything in turn
+  const three = "~stout~sharp~stout";
   assert.deepEqual(shields(first), [
     ["a1", "launcher", 2],
-    ["d1", "welder", 6],
-    ["d2", "welder", 6],
+    ["d1", `welder${three}`, 6],
+    ["d2", `welder${three}`, 6],
   ]);
   const second = nextDivision(long, { ...first, won: 1 });
   assert.deepEqual(shields(second), [
     ["a1", "launcher", 2],
-    ["d1", "launcher", 12],
-    ["d2", "welder", 12],
+    ["d1", `launcher${three}~sharp~stout~sharp`, 12],
+    ["d2", `welder${three}~sharp~stout~sharp`, 12],
   ]);
   assert.deepEqual(rewardOf(long, second, "routine"), { credits: 9 });
 });

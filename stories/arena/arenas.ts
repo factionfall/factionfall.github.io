@@ -759,8 +759,8 @@ export const ladder = {
       { id: "wager-unhurt", goal: { of: "unhurt", foes: 3 }, prize: gems(7) },
     ],
   },
-  // Only for whoever is on the third rank: something to spend gems on in the leagues
-  levels: { experience: 60, cost: gems(3), shield: 2, most: 5 },
+  // Only for whoever is on the third rank or has merged. The fifth takes about eleven battles, the tenth thirty
+  levels: { experience: 50, more: 15, shield: 2, most: 10 },
   perks: { level: 5, most: 5 },
   division: {
     ...{ level: 1, raised: 20 },
@@ -771,6 +771,7 @@ export const ladder = {
       [MASTERS, MASTERS],
       [LEGENDS],
       [LEGENDS, MASTERS],
+      [LEGENDS, LEGENDS],
       [[TITAN]],
       [[TITAN], LEGENDS],
       [[TITAN], LEGENDS, MASTERS],

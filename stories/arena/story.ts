@@ -9,7 +9,7 @@ import { models } from "./look/models.ts";
 import { music } from "./look/music.ts";
 import { sounds } from "./look/sounds.ts";
 import { theme } from "./look/theme.ts";
-import { perks } from "./perks.ts";
+import { growths, perks } from "./perks.ts";
 import { puzzleMaps, puzzles } from "./puzzles.ts";
 import { obstacles, terrain } from "./terrain.ts";
 import { de } from "./texts/de.ts";
@@ -37,6 +37,7 @@ export default {
   boards,
   items,
   perks,
+  growths,
   boons,
   battles: [...lessons, ...puzzles],
   ladders: [ladder],
