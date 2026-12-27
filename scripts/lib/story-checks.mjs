@@ -274,7 +274,22 @@ function checkValues(pack) {
 }
 
 function checkObstacle(
-  { id, shelter = 0, roll, blast, breaks, crash, lever, loot, captive, burns, fires, booms, rallies = 0 },
+  {
+    id,
+    shelter = 0,
+    roll,
+    blast,
+    breaks,
+    crash,
+    lever,
+    loot,
+    captive,
+    burns,
+    fires,
+    booms,
+    rams,
+    rallies = 0,
+  },
   { terrain, resources, units, factions, obstacles },
 ) {
   const problems = [];
@@ -289,6 +304,12 @@ function checkObstacle(
   for (const [name, value] of Object.entries({ roll: roll ?? 1, crash: crash ?? 1, ...poison, ...values })) {
     if (!Number.isSafeInteger(value) || value < 1)
       problems.push(`${at}: ${name} ${value} is not a positive integer`);
+  }
+  if (rams) {
+    if (!roll || blast) problems.push(`${at}: only what rolls and does not go off can ram`);
+    for (const name of ["attack", "gains", "force"])
+      if (!Number.isSafeInteger(rams[name]) || rams[name] < 1)
+        problems.push(`${at}: ${name} ${rams[name]} is not a positive integer`);
   }
   if (lever && (roll || blast)) problems.push(`${at}: a lever neither rolls nor goes off`);
   if (loot) {

@@ -274,6 +274,8 @@ export const de = {
     "Giftkessel: Tritt sie weg oder schieß darauf. Alle ringsum verlieren {turns} Züge lang je {amount} Leben, Rüstung und Schild helfen nicht.",
   "ladder.rallies":
     "Banner: Wer direkt neben einem steht, richtet {percent} % mehr Schaden an, auch der Gegner. Feuer verbrennt sie.",
+  "ladder.rams":
+    "Rollsteine: Tritt sie los, statt anzugreifen. Je länger einer rollt, desto härter trifft er, und er stößt weiter, wen er trifft, auch eigene. Danach kann man ihn wieder treten.",
   "ladder.booms":
     "Gongs: Wer daneben steht, kann einen schlagen, statt anzugreifen. Alle anderen ringsum fliegen von ihm weg, auch eigene. Wer verteidigt, bleibt stehen.",
   "ladder.engines":
@@ -633,6 +635,8 @@ export const de = {
   "field.chasm": "Wer hier hineingestoßen wird, ist verloren",
   "obstacle.shelter": "Schutz vor Schüssen: −{percent} %",
   "obstacle.roll": "Tritt es von nebenan bis zu {hexes} Hex weit",
+  "obstacle.rams":
+    "Braucht Anlauf: Nach einem Hex trifft es mit Angriff {attack}, je weiterem Hex {gains} mehr, und stößt {hexes} Hex weit, Freund und Feind. Wer verteidigt, bleibt stehen",
   "obstacle.blast": "Explodiert bei Treffern: Angriff {attack}, Radius {radius}",
   "obstacle.burns":
     "Aus Holz: Erreicht es Feuer, brennt es nieder, und die Felder ringsum brennen mit ({harm} Leben am Ende eines Zugs)",
@@ -719,6 +723,7 @@ export const de = {
   "event.obstacleRolled": "{obstacle} rollt {steps} Hex",
   "event.obstacleLost": "{obstacle} rollt in den Abgrund",
   "event.obstacleSpilt": "{obstacle} läuft aus, {hexes} Hex",
+  "event.obstacleRammed": "{obstacle} schlägt ein",
   "event.obstacleBurst": "{obstacle} explodiert, {hexes} Hex",
   "event.groundBroke": "{squad}: Der Boden bricht auf. {hexes} Hex werden zu: {terrain}",
   "event.groundBurns": "{squad}: Der Boden bricht auf und brennt, {hexes} Hex",

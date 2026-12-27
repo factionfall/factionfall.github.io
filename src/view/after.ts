@@ -132,6 +132,9 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
       const goal = hexKey(event.path.at(-1) as Hex);
       return { ...battle, obstacles: event.lost ? others : { ...others, [goal]: event.obstacle } };
     }
+    // It has stopped before whatever it hits
+    case "obstacleRammed":
+      return battle;
     case "obstacleBurst":
     case "obstacleBroken": {
       const { [hexKey(event.hex)]: _, ...others } = battle.obstacles;

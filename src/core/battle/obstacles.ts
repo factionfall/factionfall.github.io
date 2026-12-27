@@ -1,5 +1,5 @@
 // What stands on the board besides squads (GAME_DESIGN §6): kicking and shooting at it, and what goes off then.
-import type { BurnDef, PoisonDef } from "../../story/types.ts";
+import type { BurnDef, ObstacleDef, PoisonDef } from "../../story/types.ts";
 import type { BattleEvent, RuleError } from "../commands.ts";
 import { distance, type Hex, type HexKey, hexKey, sameHex } from "../hex.ts";
 import { obstacleDef, type Rules, terrainDef } from "../rules.ts";
@@ -12,7 +12,9 @@ import { ignite } from "./fire.ts";
 import { pullLever } from "./lever.ts";
 import { openChest } from "./loot.ts";
 import { evenLuck, type Luck, withLuck } from "./luck.ts";
+import { moveAlong, wayFrom } from "./shove.ts";
 import { type BattleState, findSquad, heightAt, isStanding, type Squad } from "./state.ts";
+import { holdsOut } from "./wind.ts";
 
 type Step = { readonly battle: BattleState; readonly events: readonly BattleEvent[] };
 
@@ -80,17 +82,60 @@ function kick(
     lit = !lost && before.fires[hexKey(next)] !== undefined && obstacleDef(rules, id).blast !== undefined;
     if (lit) break;
   }
-  const goesOff = lit || (struck && obstacleDef(rules, id).blast !== undefined);
-  // Not in front of one's own feet
-  if (path.length === 1) return goesOff ? "tooClose" : "noRoom";
+  const { blast, rams } = obstacleDef(rules, id);
+  const goesOff = lit || (struck && blast !== undefined);
+  // Not in front of one's own feet, and what is to hit hard needs a run-up
+  if (path.length === 1) return goesOff || (struck && rams) ? "tooClose" : "noRoom";
 
   const { [hexKey(start)]: _, ...others } = before.obstacles;
   const obstacles = lost ? others : { ...others, [hexKey(at)]: id };
   const battle = { ...before, obstacles };
   const rolled: BattleEvent = { type: "obstacleRolled", squad: squad.id, obstacle: id, path, lost };
+  if (struck && rams) {
+    const hex = { q: at.q + step.q, r: at.r + step.r };
+    const hit = ram(
+      rules,
+      battle,
+      squad,
+      { obstacle: id, from: at, hex, rolled: path.length - 1, rams },
+      luck,
+    );
+    return { ...hit, events: [rolled, ...hit.events] };
+  }
   if (!goesOff) return { battle, events: [rolled] };
   const after = burst(rules, battle, squad, at, false, luck);
   return { ...after, events: [rolled, ...after.events] };
+}
+
+type Ram = {
+  readonly obstacle: string;
+  /** Where it has stopped, and what it has hit. */
+  readonly from: Hex;
+  readonly hex: Hex;
+  readonly rolled: number;
+  readonly rams: NonNullable<ObstacleDef["rams"]>;
+};
+
+/** Harder with each hex of run-up. Whoever still stands is pushed on, straight away from it. */
+function ram(
+  rules: Rules,
+  before: BattleState,
+  squad: Squad,
+  { obstacle, from, hex, rolled, rams }: Ram,
+  luck: Luck,
+): Step {
+  const attack = rams.attack + rams.gains * rolled;
+  const damage = (other: Squad) => burstDamageOf(rules, before, other, attack);
+  const after = explode(rules, before, squad, { hexes: [hex], damage }, luck);
+  // A wall: it only stops
+  if (after.events.length === 0) return after;
+  const events: BattleEvent[] = [{ type: "obstacleRammed", squad: squad.id, obstacle, hex }, ...after.events];
+  const target = after.battle.squads.find((other) => isStanding(other) && sameHex(other.hex, hex));
+  if (!target || holdsOut(rules, target)) return { battle: after.battle, events };
+  const moved = moveAlong(rules, after.battle, target, wayFrom(from, hex, rams.force), rams.force);
+  if (!moved) return { battle: after.battle, events };
+  if (moved.path.length > 1) events.push({ type: "squadCarried", squad: target.id, path: moved.path });
+  return { battle: moved.battle, events: [...events, ...moved.events] };
 }
 
 /** Everybody on the way of the bolt is hit, and what it strikes goes off or breaks as by any blast. */

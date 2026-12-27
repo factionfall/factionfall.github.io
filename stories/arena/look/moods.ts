@@ -158,6 +158,13 @@ const places = {
     sky: { above: "#94b8a0", side: "#ffc080", below: "#3c4a34", strength: 114 },
     air: [{ ...pollen, colours: ["#c8f07a", "#8fd14a"] }],
   },
+  // Midday between white walls of stone, and dust hangs in the air
+  quarry: {
+    ...{ background: "#2c2620", haze: "#f0dcb8" },
+    sun: { colour: "#fff0d0", from: [9, 30, 6], strength: 122 },
+    sky: { above: "#a8c4e0", side: "#ecd8b0", below: "#6c5c48", strength: 116 },
+    air: [{ ...pollen, colours: ["#f4e4c4", "#dcc8a0"] }],
+  },
   // Below the arena: torches, and little of the day
   dungeon: {
     ...{ background: "#1c1a26", haze: "#c89a70" },

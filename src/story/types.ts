@@ -98,6 +98,9 @@ export type ObstacleDef = {
   readonly shelter?: number;
   // Whoever stands next to it can kick it away, so many hexes far
   readonly roll?: number;
+  // Too heavy to go off: whoever is in its way is hit, friend or foe, and pushed `force` hexes on, unless they defend or are `steady`.
+  // `attack`, and `gains` more for each hex that it has rolled. It sets off or breaks obstacles as a blast does, and stays
+  readonly rams?: { readonly attack: number; readonly gains: number; readonly force: number };
   // Goes off when it rolls against something, when it is shot at, or when another blast reaches it. Hits friend and foe. poison:
   // everybody it reaches loses `amount` at the start of each of their next `turns` turns. With it `attack` can be 0
   readonly blast?: {

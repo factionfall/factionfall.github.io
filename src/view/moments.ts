@@ -108,6 +108,10 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
       if (event.shot) shoot(event.squad, event.hex);
       add("burst", IMPACT, null, event.hex, undefined, event.obstacle);
       return;
+    case "obstacleRammed":
+      add("push", 0, null, event.hex);
+      add("strike", IMPACT, null, event.hex);
+      return;
     case "engineFired": {
       const goal = event.hexes.at(-1) ?? event.hex;
       add("kick", 0, event.squad, event.hex);

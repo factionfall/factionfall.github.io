@@ -19,6 +19,7 @@ export function placeInfo(
   const holding = new Set(obstacles.filter(({ captive }) => captive).map(({ id }) => id));
   const loaded = new Set(obstacles.filter(({ fires }) => fires).map(({ id }) => id));
   const sounding = new Set(obstacles.filter(({ booms }) => booms).map(({ id }) => id));
+  const ramming = new Set(obstacles.filter(({ rams }) => rams).map(({ id }) => id));
   const rallying = obstacles.find(
     ({ id, rallies }) => rallies && board?.features.some((one) => one.obstacle === id),
   );
@@ -52,6 +53,7 @@ export function placeInfo(
       : []),
     ...(board?.features.some((one) => one.obstacle && loaded.has(one.obstacle)) ? [t("ladder.engines")] : []),
     ...(board?.features.some((one) => one.obstacle && sounding.has(one.obstacle)) ? [t("ladder.booms")] : []),
+    ...(board?.features.some((one) => one.obstacle && ramming.has(one.obstacle)) ? [t("ladder.rams")] : []),
     ...(venom ? [t("ladder.poison", { ...venom })] : []),
     ...(rallying?.rallies ? [t("ladder.rallies", { percent: rallying.rallies })] : []),
     ...(board?.features.some(({ height }) => height)

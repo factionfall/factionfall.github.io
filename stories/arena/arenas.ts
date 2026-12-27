@@ -353,6 +353,18 @@ export const boards = [
       { obstacle: "crates", count: [1, 1], size: [1, 2], columns: [3, 5] },
     ],
   },
+  // Room to roll: who stands in a line with a boulder, and who gets behind it first?
+  {
+    id: "quarry",
+    ...{ columns: 14, rows: 10, ground: "sand" },
+    features: [
+      { obstacle: "boulder", count: [3, 3], columns: [3, 6] },
+      { terrain: "rubble", count: [1, 2], size: [2, 3], columns: [4, 6] },
+      { terrain: "abyss", count: [1, 1], size: [2, 3], columns: [5, 6] },
+      { obstacle: "wall", count: [1, 1], size: [1, 2], columns: [4, 6], upright: true },
+      { obstacle: "barrel", count: [0, 1], columns: [5, 6] },
+    ],
+  },
   // Everything at once
   {
     id: "coliseum",
@@ -748,6 +760,7 @@ export const ladder = {
       "temple",
       "muster",
       "witch-kitchen",
+      "quarry",
     ],
   },
   // From battle 3 on: before that every gem is needed for the army. The prizes follow how rarely it happens by itself
@@ -838,6 +851,7 @@ export const ladder = {
           "dungeon",
           "muster",
           "witch-kitchen",
+          "quarry",
         ],
         joins: [],
         reward: gems(13),
@@ -899,6 +913,7 @@ export const ladder = {
         "temple",
         "muster",
         "witch-kitchen",
+        "quarry",
       ],
       joins: [],
       reward: gems(9),
@@ -939,7 +954,7 @@ export const ladder = {
     },
     {
       map: "walkways",
-      others: ["powder", "portals", "starfall", "storm-ridge", "crossroads", "arsenal", "temple"],
+      others: ["powder", "portals", "starfall", "storm-ridge", "crossroads", "arsenal", "temple", "quarry"],
       joins: [],
       reward: gems(12),
       foes: [
@@ -949,7 +964,16 @@ export const ladder = {
     },
     {
       map: "rapids",
-      others: ["columns", "walkways", "bridges", "ice-river", "storm-ridge", "muster", "witch-kitchen"],
+      others: [
+        "columns",
+        "walkways",
+        "bridges",
+        "ice-river",
+        "storm-ridge",
+        "muster",
+        "witch-kitchen",
+        "quarry",
+      ],
       joins: [],
       reward: gems(13),
       foes: [

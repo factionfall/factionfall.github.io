@@ -168,6 +168,7 @@ Look at some: `npm run ladder -- --boards --faction orcs --steps 5 --games 3`.
 | The temple of gongs | 14 × 10 | What lies behind whom? And who stands beside the gong first, or defends in time? |
 | The field of banners | 14 × 10 | Hold the place beside the banner, shove somebody out of it, or burn it down so that nobody has it? |
 | The witch's kitchen | 14 × 10 | Let the poison do its work and keep away, or strike before it does? |
+| The quarry | 14 × 10 | Who stands in a line with a boulder, and who gets behind it first? |
 | Coliseum | 17 × 10 | Everything at once |
 
 **Spikes** on the ramparts, in the field of pillars and in the coliseum: 8 health for whoever is pushed in or ends a turn there, as much as a blow. Slow to cross.
@@ -239,8 +240,11 @@ together into ash. Measured on 2026-12-26, battles 5, 7, 9 and 10, both sides "n
 **The field of banners** (in place of others in battles 5, 7 and 11, in one battle of each league, and in free battles): two war banners for each side in the middle, with kegs near them. Measured on 2026-12-27, battles 5, 7, 9, 10 and 11, both sides "normal":
 24 of 30 won after 8 rounds. Battles 9 and 10 are too easy there (12 of 12) and do not have it; in the others 12 of 18.
 
-**The witch's kitchen** (in place of others in battles 5 and 11, in one battle of each league, and in free battles): three cauldrons for each side, a spring, webs, and little cover. Measured on 2026-12-27, battles 5, 7 and 11, both sides "normal":
+**The witch's kitchen** (in place of others in battles 7 and 11, in one battle of each league, and in free battles): three cauldrons for each side, a spring, webs, and little cover. Measured on 2026-12-27, battles 5, 7 and 11, both sides "normal":
 31 of 41 won, all six cauldrons boil over in each battle, 4.6 times somebody is poisoned.
+
+**The quarry** (in place of others in battles 7, 10 and 11, in one battle of each league, and in free battles): three boulders for each side, a hole, a wall and room to roll. Measured on 2026-12-27, battles 5, 7, 9, 10 and 11, both sides
+"normal", everything unlocked: 26 of 33 won after 7.6 rounds, boulders are kicked 8 times in each battle and hit something 4 times. Battle 9 is too easy there (9 of 9) and does not have it.
 
 **The edge** turns into lava from round 10 on (7 health), ring by ring. Until 0.29.0 it was round 8, which was too early for the maintainer; the law "closing in" went from round 5 to 7 with it.
 With round 10, battles 7 and 11, 24 battles: the longest took 15 rounds, 10 won. Before, with round 8, measured on 2026-12-26, battles 7 and 11, both sides "normal", 24 battles with the same seeds: the longest took 12 rounds
@@ -263,6 +267,7 @@ Measured on 2026-12-25, strong AI against normal: battles 2 to 12 78 % won (188 
 |---|---|
 | Powder keg | Rolls 4 hexes when kicked. Blows up when it hits something, is shot at, or another blast reaches it: 14 attack on it and around it, friend and foe |
 | Poison cauldron | Rolls 3 hexes when kicked. Boils over when it hits something, is shot at, or a blast reaches it: poisons everybody on it and around it, 4 in each of three turns, friend and foe |
+| Boulder | Rolls 5 hexes when kicked and stays. Hits whoever is in its way with 5 attack and 3 more for each hex it has rolled, friend and foe, and pushes them one hex on. Needs a run-up of one hex |
 | Wall | Half the damage from shots for whoever stands right behind it |
 | Crates | In the way until a blast sweeps them away or fire burns them down |
 | Palisade | As a wall, but made of wood |

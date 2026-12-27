@@ -134,6 +134,8 @@ export function eventText(event) {
       return `${event.squad} strikes the area around ${place(event.target)}`;
     case "obstacleRolled":
       return `${event.squad} kicks ${event.obstacle} ${event.path.map(place).join(" > ")}${event.lost ? " (lost)" : ""}`;
+    case "obstacleRammed":
+      return `${event.obstacle} rams ${place(event.hex)}`;
     case "obstacleBurst":
       return `${event.obstacle} on ${place(event.hex)} goes off`;
     case "leverPulled":

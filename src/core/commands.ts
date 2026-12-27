@@ -151,6 +151,13 @@ export type BattleEvent =
       readonly path: readonly Hex[];
       readonly lost: boolean;
     }
+  /** After `obstacleRolled`: what it has hit at full speed. Like `areaStruck`, it comes before the hits. */
+  | {
+      readonly type: "obstacleRammed";
+      readonly squad: SquadId;
+      readonly obstacle: string;
+      readonly hex: Hex;
+    }
   /** It went off and is gone. Like `areaStruck`, it comes before the hits. `shot`: the squad has aimed at it from afar. */
   | {
       readonly type: "obstacleBurst";

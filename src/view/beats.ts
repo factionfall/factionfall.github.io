@@ -138,7 +138,10 @@ export const passedAt = ({ duration, hold }: Beat, time: number): number =>
 
 /** Hits everybody in its area in the same moment. */
 export const isBlast = (lead: BattleEvent | undefined): boolean =>
-  lead?.type === "areaStruck" || lead?.type === "obstacleBurst" || lead?.type === "engineFired";
+  lead?.type === "areaStruck" ||
+  lead?.type === "obstacleBurst" ||
+  lead?.type === "obstacleRammed" ||
+  lead?.type === "engineFired";
 
 /** An order touches everybody at once. */
 const OF_ORDERS: ReadonlySet<BattleEvent["type"]> = new Set([
@@ -373,6 +376,9 @@ export function frameOf(beat: Beat, time: number): Frame {
         area.push(...hexesAround(before, event.hex, event.radius));
         acts.set(event.squad, { clip: "strike", time, towards: placeOf(event.hex) });
         if (landed) bursts.push({ at: placeOf(event.hex), part: since });
+        break;
+      case "obstacleRammed":
+        area.push(event.hex);
         break;
       case "obstacleBurst":
         if (event.shot) reach(event.squad, event.hex);

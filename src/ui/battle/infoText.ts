@@ -291,7 +291,7 @@ function squadInfo(story: Told, battle: BattleState, squad: Squad): Node[] {
 }
 
 function obstacleInfo(story: StoryPack, battle: BattleState, id: string): Node[] {
-  const { shelter, roll, blast, burns, breaks, crash, lever, loot, captive, fires, booms, rallies } =
+  const { shelter, roll, rams, blast, burns, breaks, crash, lever, loot, captive, fires, booms, rallies } =
     obstacleDef(story, id);
   const side = findSquad(battle, battle.active)?.side ?? "attacker";
   const unit = captive && captiveFor(battle, side, captive);
@@ -299,6 +299,9 @@ function obstacleInfo(story: StoryPack, battle: BattleState, id: string): Node[]
   const known = [
     ...(shelter ? [t("obstacle.shelter", { percent: shelter })] : []),
     ...(roll ? [t("obstacle.roll", { hexes: roll })] : []),
+    ...(rams
+      ? [t("obstacle.rams", { attack: rams.attack + rams.gains, gains: rams.gains, hexes: rams.force })]
+      : []),
     ...(blast?.attack ? [t("obstacle.blast", { attack: blast.attack, radius: blast.radius })] : []),
     ...(blast?.poison ? [t("obstacle.poison", { ...blast.poison, radius: blast.radius })] : []),
     ...(blast?.burn ? [t("abilityInfo.burn", { ...blast.burn })] : []),

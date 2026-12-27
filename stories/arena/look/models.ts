@@ -673,6 +673,23 @@ export const models: ModelsLook = {
         }),
       ],
     },
+    // Not quite round, with a band that shows that it rolls
+    boulder: {
+      turn: 0,
+      extra: [
+        { shape: "ball", bone: "", paint: "#8f8a84", at: [0, 0.62, 0], size: [0.64, 0.62, 0.64] },
+        { shape: "ball", bone: "", paint: "#a39d94", at: [0.12, 0.74, 0.1], size: [0.52, 0.5, 0.54] },
+        { shape: "ball", bone: "", paint: "#7a756f", at: [-0.2, 0.5, -0.16], size: [0.46, 0.44, 0.46] },
+        ...[0, 1, 2, 3, 4, 5].map((index) => {
+          const angle = (index * Math.PI) / 3;
+          const [x, y] = [Math.cos(angle) * 0.6, 0.62 + Math.sin(angle) * 0.58];
+          return {
+            ...{ shape: "ball" as const, bone: "", paint: "#5f5a55" as const },
+            ...{ at: [x, y, 0.08 * (index % 2 === 0 ? 1 : -1)] as const, size: [0.14, 0.14, 0.2] as const },
+          };
+        }),
+      ],
+    },
     // A round belly of iron on three feet, and what boils over in it shines
     cauldron: {
       ...{ shines: true, turn: 0 },

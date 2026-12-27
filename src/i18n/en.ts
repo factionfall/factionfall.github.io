@@ -265,6 +265,8 @@ export const en = {
     "Poison cauldrons: kick them away or shoot at them. Everybody around loses {amount} health in each of {turns} turns, armour and shield do not help.",
   "ladder.rallies":
     "Banners: whoever stands right beside one does {percent} % more damage, the enemy as well. Fire burns them down.",
+  "ladder.rams":
+    "Boulders: kick them instead of attacking. The longer one rolls, the harder it hits, and it pushes on whoever it hits, your own as well. Afterwards it can be kicked again.",
   "ladder.booms":
     "Gongs: whoever stands beside one can strike it instead of attacking. Everybody else around is thrown away from it, your own as well. Whoever defends stays.",
   "ladder.engines":
@@ -622,6 +624,8 @@ export const en = {
   "field.chasm": "Whoever is pushed in here is lost",
   "obstacle.shelter": "Shelter from shots: −{percent} %",
   "obstacle.roll": "Stand next to it to kick it {hexes} hexes far",
+  "obstacle.rams":
+    "Needs a run-up: after one hex it hits with attack {attack}, {gains} more for each further hex, and pushes {hexes} hexes on, friend and foe. Whoever defends stays",
   "obstacle.blast": "Goes off when hit: attack {attack}, radius {radius}",
   "obstacle.burns":
     "Made of wood: once fire reaches it, it burns down, and so do all hexes around it ({harm} health at the end of a turn)",
@@ -705,6 +709,7 @@ export const en = {
   "event.obstacleRolled": "{obstacle} rolls {steps} hex",
   "event.obstacleLost": "{obstacle} rolls into the chasm",
   "event.obstacleSpilt": "{obstacle} spills, {hexes} hexes",
+  "event.obstacleRammed": "{obstacle} strikes home",
   "event.obstacleBurst": "{obstacle} goes off, {hexes} hexes",
   "event.groundBroke": "{squad}: the ground breaks. {hexes} hexes become: {terrain}",
   "event.groundBurns": "{squad}: the ground breaks and burns, {hexes} hexes",

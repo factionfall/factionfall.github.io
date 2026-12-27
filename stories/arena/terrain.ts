@@ -58,6 +58,8 @@ export const obstacles = [
   { id: "barrel", roll: 4, blast: { radius: 1, attack: 14, burn: { harm: 5, rounds: 1 } } },
   // As much as a keg, but only in three turns, and neither armour nor a shield helps. So the healers have something to do
   { id: "cauldron", roll: 3, blast: { radius: 1, attack: 0, poison: { amount: 4, turns: 3 } } },
+  // Less than a blow from close by, half as much again as one from five hexes away. It stays, so both sides want it on their side
+  { id: "boulder", roll: 5, rams: { attack: 5, gains: 3, force: 1 } },
   { id: "wall", shelter: 50 },
   // All that is made of wood burns down, and whoever stands beside it has to leave
   { id: "palisade", shelter: 50, burns: { harm: 5, rounds: 1 } },

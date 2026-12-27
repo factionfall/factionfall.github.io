@@ -99,6 +99,8 @@ export function eventText(
       const values = { obstacle: obstacle(event.obstacle), steps: event.path.length - 1 };
       return t(event.lost ? "event.obstacleLost" : "event.obstacleRolled", values);
     }
+    case "obstacleRammed":
+      return t("event.obstacleRammed", { obstacle: obstacle(event.obstacle) });
     case "obstacleBurst":
       return t(event.gentle ? "event.obstacleSpilt" : "event.obstacleBurst", {
         obstacle: obstacle(event.obstacle),

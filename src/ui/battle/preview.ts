@@ -55,6 +55,9 @@ export function previewMarks(battle: BattleState, foreseen: readonly Foreseen[])
       case "obstacleRolled":
         rolls.push(event.path);
         break;
+      case "obstacleRammed":
+        area.push(event.hex);
+        break;
       case "squadPassed":
         area.push(event.from, event.to);
         break;
