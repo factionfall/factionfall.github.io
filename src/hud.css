@@ -261,6 +261,15 @@
   background: color-mix(in srgb, var(--surface) 80%, transparent);
 }
 
+/* Only a sign wide: the list of keys tells which one it is */
+.battle-screen > .turn-buttons .button::after {
+  content: none;
+}
+
+.battle-screen > .turn-buttons .button[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+
 /* Card */
 .hud-card {
   min-width: 0;

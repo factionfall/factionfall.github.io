@@ -27,6 +27,7 @@ import { merge } from "./core/ladderMerge.ts";
 import { takeOrder } from "./core/ladderOrders.ts";
 import { learn } from "./core/ladderPerks.ts";
 import { readLadder } from "./core/ladderRead.ts";
+import { counted } from "./core/ladderTally.ts";
 import { settleWager, stake } from "./core/ladderWager.ts";
 import { stepsOf } from "./core/ladderWays.ts";
 import { unitDef } from "./core/rules.ts";
@@ -285,6 +286,7 @@ export function openFight(
       const around = { before: state, steps: stepsOf(def, state).length, tier };
       const done = achievedIn(start, battle, events, feats, around);
       const settled = settleWager(def, state, after, done);
+      const next = { ...settled.state, tally: counted(state.tally, done) };
       const badges = newBadges(def, badgesOf(story, def), done);
       keepBadges(story, def, badges);
       const before = rosterOf(def, state.faction, wonSoFar(story, def)).open;
@@ -292,7 +294,7 @@ export function openFight(
       const { open } = rosterOf(def, state.faction, now);
       place = START;
       news = { report: settled.report, unlocked: open.filter((unit) => !before.includes(unit)), badges };
-      keep(story.id, settled.state);
+      keep(story.id, next);
     },
   );
 }

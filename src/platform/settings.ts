@@ -21,6 +21,7 @@ export type Setting =
   | "music"
   | "soundVolume"
   | "musicVolume"
+  | "above"
   | "detail"
   | "stage"
   | "donate"

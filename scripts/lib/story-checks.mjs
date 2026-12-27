@@ -69,6 +69,7 @@ export function contentIds(pack) {
       ),
     ],
     badge: [...new Set((pack.ladders ?? []).flatMap(({ badges = [] }) => ids(badges)))],
+    title: [...new Set((pack.ladders ?? []).flatMap(({ titles = [] }) => ids(titles)))],
     law: [...new Set((pack.ladders ?? []).flatMap(({ laws = [] }) => ids(laws)))],
     doctrine: [...new Set((pack.ladders ?? []).flatMap(({ doctrines }) => ids(doctrines?.kinds ?? [])))],
     item: ids(pack.items ?? []),
@@ -1130,6 +1131,12 @@ function checkLadder(ladder, pack) {
     for (const role of group.flat())
       for (const [faction, army] of Object.entries(ladder.armies))
         if (!army[role]) problems.push(`${at}, ${faction}: nobody has role ${role} of division ${index + 1}`);
+  for (const { id, of, count } of ladder.titles ?? [])
+    if (
+      !["chasm", "ground", "warded", "leaders", "blast", "blow"].includes(of) ||
+      !(Number.isSafeInteger(count) && count >= 1)
+    )
+      problems.push(`${at}: title "${id}" for ${count} ${of}`);
   if (ladder.heirlooms) {
     const { from, offers, most } = ladder.heirlooms;
     if (

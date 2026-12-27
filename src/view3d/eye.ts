@@ -6,6 +6,8 @@ import type { Insets, Size } from "../view/viewport.ts";
 
 /** How steep the view is, in radians: 90° would be straight down. */
 const PITCH = 0.88;
+/** Nearly: from straight above the figures would be only heads, and nobody could tell them apart. */
+const ABOVE = 1.32;
 /** Narrow, so that figures at the back are not much smaller. */
 const FIELD_OF_VIEW = 26;
 const NEAREST = 11;
@@ -26,6 +28,8 @@ export class Eye {
   /** As in hexLayout.ts: clockwise on the screen. */
   angle = 0;
   private goal = 0;
+  private pitch = PITCH;
+  private slope = PITCH;
   private readonly target = new Vector3();
   private wish: Vector3 | null = null;
   private wishedDistance: number | null = null;
@@ -122,15 +126,31 @@ export class Eye {
     this.goal = this.straight() + steps * TURN_STEP;
     if (this.chosen) return;
     // From another side the field is wider or deeper: look ahead how it fits, then go there while turning
-    const now = { angle: this.angle, distance: this.distance, target: this.target.clone() };
-    this.angle = this.goal;
+    this.ahead();
+  }
+
+  /** Sees to it that the whole field is in sight once turning and rising are over. The way there is taken by and by. */
+  private ahead(): void {
+    const { angle, pitch, distance } = this;
+    const target = this.target.clone();
+    [this.angle, this.pitch] = [this.goal, this.slope];
     this.frame();
     this.wish = this.target.clone();
     this.wishedDistance = this.distance;
-    this.target.copy(now.target);
-    this.angle = now.angle;
-    this.distance = now.distance;
+    this.target.copy(target);
+    this.angle = angle;
+    this.pitch = pitch;
+    this.distance = distance;
     this.place();
+  }
+
+  /** Steeper, so that nobody stands in front of anybody, or back to the usual view. */
+  rise(above: boolean): void {
+    const pitch = above ? ABOVE : PITCH;
+    if (pitch === this.slope) return;
+    this.slope = pitch;
+    if (this.chosen) return;
+    this.ahead();
   }
 
   /** The hand has let go: what is almost straight was meant to be, because nobody hits it exactly. */
@@ -152,7 +172,10 @@ export class Eye {
   /** Returns whether the view has moved. */
   update(passed: number, still: boolean): boolean {
     const left = this.goal - this.angle;
-    if (left === 0 && !this.wish && this.wishedDistance === null) return false;
+    const climb = this.slope - this.pitch;
+    if (left === 0 && climb === 0 && !this.wish && this.wishedDistance === null) return false;
+    const there = still || Math.abs(climb) < 0.004;
+    this.pitch = there ? this.slope : this.pitch + climb * (1 - Math.exp(-passed / TURN_PACE));
     const arrives = still || Math.abs(left) < 0.004;
     this.angle = arrives ? this.goal : this.angle + left * (1 - Math.exp(-passed / TURN_PACE));
     if (this.wish) {
@@ -257,10 +280,10 @@ export class Eye {
     const target = near ? AIM.copy(this.target).lerp(near.place, near.part) : this.target;
     const close = Math.min(this.distance, CLOSE);
     const distance = near ? this.distance + (close - this.distance) * near.part : this.distance;
-    const flat = Math.cos(PITCH) * distance;
+    const flat = Math.cos(this.pitch) * distance;
     this.camera.position.set(
       target.x + Math.sin(this.angle) * flat + shake,
-      target.y + Math.sin(PITCH) * distance - shake,
+      target.y + Math.sin(this.pitch) * distance - shake,
       target.z + Math.cos(this.angle) * flat,
     );
     this.camera.lookAt(target.x + shake, target.y, target.z);

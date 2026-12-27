@@ -398,6 +398,9 @@ Measured on 2026-12-25, both sides "normal", 36 battles for each league (24 for 
 for everybody (initiative 3, health 6, shield 6, a gem for each victory, 30 % more experience), gains with a price (armour, speed, attack, nobody can be shoved), and three that change every board for both sides (kegs, water and storm jars, boulders). The enemies have none.
 Measured on 2026-12-27, battles 8 and 11, both sides "normal", everything unlocked: 8 of 12 won with relics, 7 of 12 without (± 28 points). `npm run ladder -- --relics any`.
 
+**The tally** (`core/ladderTally.ts`, `titles` in `arenas.ts`, since 0.43): what an army has done in all its battles, at the end of a tournament and under "More": battles, who fell, enemies in the chasm, the largest blast, the strongest blow. Six titles for whoever
+does something often (10 in the chasm, 8 beaten by the ground, 15 hits warded off, 4 leaders, 4 in one blast, a blow of 60). An army from before 0.43 begins to count now.
+
 **Two currencies, two sources:** everything usual competes for gems. Seals come only from bosses and buy only what gems cannot (§9). The rules count in any resources of the
 pack (`purse`, `cost`), so it was data only.
 

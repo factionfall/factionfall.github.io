@@ -27,6 +27,7 @@ import { ladderBack } from "./ladderSetup.ts";
 import { mergeSection, type OnMerge } from "./mergeCards.ts";
 import { onslaughtLink } from "./onslaughtScreen.ts";
 import { recruitPage } from "./recruitPage.ts";
+import { tallySection } from "./tallySection.ts";
 import { unitCard } from "./unitCards.ts";
 
 export type LadderNews = {
@@ -167,7 +168,7 @@ function fightPage(
         attrs: { max: all, value: state.won, "aria-label": t("ladder.battle", { now, all }) },
       }),
     ),
-    ...(step ? [] : finished(story, def, state, on)),
+    ...(step ? [] : [...finished(story, def, state, on), ...tallySection(story, def, state)]),
     ...(news ? [reportOf(story, def, news.report, state), ...freshBadges(story, news.badges)] : []),
     ...(news && news.unlocked.length > 0
       ? [
@@ -204,6 +205,7 @@ const morePage = (
       ...practiceLink(story),
     ),
   ),
+  ...tallySection(story, def, state),
   ...badgeSection(story, def, badges, dateOf),
   el(
     "section",

@@ -8,6 +8,7 @@ import { readGrowths } from "./ladderLevels.ts";
 import { readAncestors } from "./ladderMerge.ts";
 import { ordersOf } from "./ladderOrders.ts";
 import { readPerks } from "./ladderPerks.ts";
+import { readTally } from "./ladderTally.ts";
 import { readWager } from "./ladderWager.ts";
 import { otherWay, stepsOf } from "./ladderWays.ts";
 import type { Rules } from "./rules.ts";
@@ -52,8 +53,10 @@ export function readLadder(rules: Rules, def: LadderDef, stored: unknown): Ladde
     },
     ...(ordersOf(rules, faction).some(({ id }) => id === state.order) && { order: state.order as string }),
   };
+  const tally = readTally(state.tally);
   const there = state.way && otherWay(def, army) ? { ...army, way: true as const } : army;
-  return readWager(rules, def, readHeirlooms(rules, def, there, state.heirlooms), state.wager);
+  const counted = tally ? { ...there, tally } : there;
+  return readWager(rules, def, readHeirlooms(rules, def, counted, state.heirlooms), state.wager);
 }
 
 const isPurse = (purse: unknown): purse is Amounts =>

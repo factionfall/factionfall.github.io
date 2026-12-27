@@ -22,7 +22,7 @@ import { flat } from "./flat.ts";
 import { knowsHow, movedByHand } from "./handHint.ts";
 import type { Models } from "./models.ts";
 import { musicChannel, playMusic, stopMusic } from "./music.ts";
-import { chosenDetail, chosenSpeed, writeSetting } from "./platform/settings.ts";
+import { chosenDetail, chosenSpeed, readSetting, writeSetting } from "./platform/settings.ts";
 import { createHistory } from "./session/history.ts";
 import type { Session } from "./session/session.ts";
 import type { WorkerAi } from "./session/workerAi.ts";
@@ -125,6 +125,7 @@ export function openBattle(
   let draw = (_picture: BattlePicture) => {};
   let turn = (_steps: number) => {};
   let setDetail = (_detail: Detail) => {};
+  let rise = (_above: boolean) => {};
   const sounds = openSounds(story);
 
   // What the player sees. The session can be ahead of it while events are played.
@@ -356,6 +357,7 @@ export function openBattle(
       sound: sounds?.channel() ?? null,
       music: musicChannel(story),
       detail: models && chosenDetail(),
+      above: models ? readSetting("above") === "true" : null,
     },
     {
       onAction(action) {
@@ -436,6 +438,10 @@ export function openBattle(
       },
       // Only another view of the same moment: neither skips an animation nor drops a choice
       onTurn: (by) => turn(by),
+      onAbove(above) {
+        writeSetting("above", String(above));
+        rise(above);
+      },
     },
   );
 
@@ -489,6 +495,8 @@ export function openBattle(
       if (solid) {
         setDetail = solid.setDetail;
         setDetail(chosenDetail());
+        rise = solid.rise;
+        rise(readSetting("above") === "true");
       }
       draw = board.show;
       turn = board.turn;

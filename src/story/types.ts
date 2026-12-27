@@ -684,6 +684,8 @@ export type LadderDef = {
   readonly names?: Readonly<Record<string, readonly string[]>>;
   // Goals that a battle can fulfil, each once. They bring nothing else. Text: "badge.<id>". Missing = none
   readonly badges?: readonly BadgeDef[];
+  // What an army may call itself once it has done so much in all its battles together. Text: "title.<id>". Missing = nothing
+  readonly titles?: readonly LadderTitleDef[];
   // Another place and another faction for the next battle, to choose from battle `from` on and in every division, but not where
   // a boss is waiting. maps: with room for all enemies. Missing = one way only
   readonly ways?: { readonly from: number; readonly maps: readonly string[] };
@@ -744,6 +746,13 @@ export type LadderDeedsDef = {
   readonly routed: number;
   readonly helped: number;
   readonly most: number;
+};
+// Enemies shoved into a chasm, routed by the ground; hits warded off; leaders routed; the most enemies hit by a blast in one turn; the
+// strongest blow
+export type LadderTitleDef = {
+  readonly id: string;
+  readonly of: "chasm" | "ground" | "warded" | "leaders" | "blast" | "blow";
+  readonly count: number;
 };
 // The catalogue of goals (core/ladderBadges.ts), all of them within one battle
 export type BadgeDef = {

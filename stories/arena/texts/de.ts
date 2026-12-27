@@ -627,6 +627,12 @@ export const de = {
   "heirloom.rolling-stone": "Rollender Stein",
   "heirloom.rolling-stone.info":
     "Auf jedem Brett liegen Rollsteine, für beide Seiten. Deine Armee: Leben +3.",
+  "title.shover": "Schubsmeister: So viele Gegner sind noch selten im Abgrund gelandet.",
+  "title.firebug": "Brandstifter: Den Rest erledigte der Boden.",
+  "title.fireworks": "Feuerwerker: Ein Funke, und alle lagen.",
+  "title.rock": "Fels in der Brandung: Sie schlugen zu, und nichts geschah.",
+  "title.kingslayer": "Königsschreck: Kein Anführer schläft mehr ruhig.",
+  "title.hammer": "Hammerschlag: Diesen Treffer hat man bis ins nächste Tal gehört.",
   "badge.deep-end": "Mit Aussicht",
   "badge.clean-sweep": "Kehraus",
   "badge.powder-keg": "Kettenreaktion",

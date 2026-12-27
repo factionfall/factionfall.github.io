@@ -17,6 +17,8 @@ export { Theatre, type TheatreOptions } from "./Theatre.ts";
 export type BattleView3d = BattleView & {
   /** How much the picture may cost. */
   readonly setDetail: (detail: Detail) => void;
+  /** Seen from nearly straight above, or slanted as usual. */
+  readonly rise: (above: boolean) => void;
 };
 
 export function showBattle3d({
@@ -39,6 +41,7 @@ export function showBattle3d({
   return {
     show: (picture) => board.present(picture),
     setDetail: (detail) => board.setDetail(detail),
+    rise: (above) => eye.rise(above),
     turn: (steps) => {
       board.hover(null);
       eye.turn(steps);

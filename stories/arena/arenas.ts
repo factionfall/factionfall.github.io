@@ -513,6 +513,15 @@ export const ladder = {
       from: 6,
     })),
   ],
+  // About what somebody does in one tournament who tries for it
+  titles: [
+    { id: "shover", of: "chasm", count: 10 },
+    { id: "firebug", of: "ground", count: 8 },
+    { id: "fireworks", of: "blast", count: 4 },
+    { id: "rock", of: "warded", count: 15 },
+    { id: "kingslayer", of: "leaders", count: 4 },
+    { id: "hammer", of: "blow", count: 60 },
+  ],
   // Before battles 4, 7 and 10, and one for each league
   heirlooms: { from: [4, 7, 10], offers: 3, most: 6 },
   // Most battles are decided by then, and for the others there is no hiding in a corner

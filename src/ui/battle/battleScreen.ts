@@ -45,6 +45,7 @@ export type BattleHandlers = {
   /** The AI shall take over the own side, or give it back. */
   readonly onAutomatic: () => void;
   readonly onTurn: (by: Turn) => void;
+  readonly onAbove: (above: boolean) => void;
 };
 
 /** How fast events are played, 0 = not at all. */
@@ -86,6 +87,8 @@ export function battleScreen(
     readonly sound: Channel | null;
     readonly music: Channel | null;
     readonly detail: Detail | null;
+    /** Whether the board is seen from above. Null: it cannot be. */
+    readonly above: boolean | null;
   },
   handlers: BattleHandlers,
 ): BattleScreen {
@@ -173,7 +176,7 @@ export function battleScreen(
     puzzle.element,
     boons.element,
     // In sight: figures hide each other, so this is needed all the time
-    turnButtons(handlers.onTurn),
+    turnButtons(handlers.onTurn, start.above ?? undefined, start.above === null ? null : handlers.onAbove),
     el("div", { class: "hud-bottom" }, card.element, buttons),
     keys.dialog,
   );

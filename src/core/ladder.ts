@@ -8,6 +8,7 @@ import { putAway } from "./ladderGear.ts";
 import { heirloomReward, withHeirlooms } from "./ladderHeirlooms.ts";
 import { grown, neededBy } from "./ladderLevels.ts";
 import { pointsOf } from "./ladderPerks.ts";
+import type { Tally } from "./ladderTally.ts";
 import { otherWay, usualStep } from "./ladderWays.ts";
 import { type Rules, unitDef } from "./rules.ts";
 import type { Difficulty, FactionId } from "./state.ts";
@@ -61,6 +62,8 @@ export type LadderState = {
   readonly order?: string;
   /** What the whole army has, by id, in the order in which it was taken. Missing = nothing. */
   readonly heirlooms?: readonly string[];
+  /** Of all battles so far. Missing = none, or from before anybody counted. */
+  readonly tally?: Tally;
 };
 
 /** What became of the army in a battle, in the order of the army. */
