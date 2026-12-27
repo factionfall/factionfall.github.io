@@ -35,11 +35,23 @@ func open(t *testing.T, dir string, limits Limits, password string) *table {
 	if store == nil {
 		t.Fatal(broken)
 	}
+	desk, err := openDesk(dir, "http", 4180)
+	if err != nil {
+		t.Fatal(err)
+	}
+	desk.store = store
+	start := Settings{reachInternet, password, "games.example.org", limits.Games, limits.PerPlayer}
+	if password == "" {
+		start.Reach = reachHome
+	}
+	if err := desk.change(start, false); err != nil {
+		t.Fatal(err)
+	}
 	api := &API{
-		store: store, password: password, release: "1.2.3", patience: 300 * time.Millisecond,
+		store: store, desk: desk, release: "1.2.3", patience: 300 * time.Millisecond, tries: newTries(),
 		waiting: make(chan struct{}, 10), addresses: func() []string { return []string{"http://192.168.0.2:4180/"} },
 	}
-	server := httptest.NewServer(newGuard([]string{"games.example.org"}, api.handler()))
+	server := httptest.NewServer(newGuard(desk, api.handler()))
 	t.Cleanup(server.Close)
 	return &table{t, server, api}
 }
@@ -294,7 +306,7 @@ func TestLimits(t *testing.T) {
 }
 
 func TestTheGuardKnowsItsNames(t *testing.T) {
-	table := open(t, t.TempDir(), plenty, "")
+	table := open(t, t.TempDir(), plenty, "secret")
 	for name, status := range map[string]int{
 		"192.168.0.2:4180": 200, "[::1]:4180": 200, "localhost:4180": 200, "macbook.local": 200, "games.example.org": 200,
 		"evil.example.org": 421, "192.168.0.2.evil.org": 421,

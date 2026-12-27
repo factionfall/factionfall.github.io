@@ -26,12 +26,19 @@ export type LobbyState = {
   /** Games of others who still look for somebody. Null: the server wants a password first. */
   readonly open: readonly GameLine[] | null;
   readonly offline: boolean;
+  /** Why the password did not do. */
+  readonly wrong: string | null;
 };
 
 export type Lobby = { readonly element: HTMLElement; readonly update: (state: LobbyState) => void };
 
 export function lobby(
-  links: { readonly back: string; readonly create: string },
+  links: {
+    readonly back: string;
+    readonly create: string;
+    /** Null: this is not the computer of the server. */
+    readonly settings: string | null;
+  },
   /** To go on as the same person elsewhere. */
   person: HTMLElement,
   on: {
@@ -58,11 +65,14 @@ export function lobby(
     others,
     codeForm(on.onCode),
     person,
+    ...(links.settings
+      ? [el("p", {}, el("a", { class: "button", attrs: { href: links.settings } }, t("server.open")))]
+      : []),
   );
   let drawn = "";
   return {
     element,
-    update({ games, open, offline }) {
+    update({ games, open, offline, wrong }) {
       const text = offline
         ? t("online.refused.offline")
         : games?.length === 0
@@ -72,13 +82,16 @@ export function lobby(
             : t("online.asking");
       if (state.textContent !== text) state.textContent = text;
       // Only what is new: a list built anew would take the focus away, and a question half answered
-      const now = JSON.stringify([games, open]);
+      const now = JSON.stringify([games, open, wrong]);
       if (now === drawn) return;
       drawn = now;
       mine.replaceChildren(...(games ?? []).map((game) => gameCard(game, on.onRemove)));
       others.replaceChildren(
         ...(open === null
-          ? [passwordForm(on.onPassword)]
+          ? [
+              ...(wrong ? [el("p", { attrs: { role: "alert" } }, el("strong", {}, wrong))] : []),
+              passwordForm(on.onPassword),
+            ]
           : open.length > 0
             ? [
                 el("h2", {}, t("online.open")),
@@ -190,13 +203,14 @@ const passwordForm = (onPassword: (password: string) => void): HTMLElement =>
     onPassword,
   );
 
-/** `share`: the row with the link that makes another browser the same person. */
-export const personBox = (share: HTMLElement): HTMLElement =>
+/** `share`: the row with the link that makes another browser the same person, `scan`: the same for a camera. */
+export const personBox = (share: HTMLElement, scan: HTMLElement): HTMLElement =>
   fold(
     "online-part",
     el("summary", {}, t("online.elsewhere")),
     el("p", {}, t("online.elsewhereInfo")),
     share,
+    scan,
   );
 
 /** Asks before it replaces the person who has played here so far. */

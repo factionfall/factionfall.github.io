@@ -78,6 +78,16 @@ export const NEW_GAME = "new";
 export const personHash = (story: string, online: string, me: string): string =>
   `#${new URLSearchParams({ story, online, me })}`;
 
+/** Whoever scans it may come in: with the password of a server, or without if it has none. */
+export const enterHash = (password: string): string => `#${new URLSearchParams({ enter: password })}`;
+
+export const enterFrom = (hash: string): string | null => new URLSearchParams(hash.slice(1)).get("enter");
+
+/** The settings of a server, with the key that only its own window shows. */
+export const serverHash = (owner: string): string => `#${new URLSearchParams({ server: owner })}`;
+
+export const serverFrom = (hash: string): string | null => new URLSearchParams(hash.slice(1)).get("server");
+
 export const onlineFrom = (hash: string): string | null => new URLSearchParams(hash.slice(1)).get("online");
 
 export const gameFrom = (hash: string): string | null => new URLSearchParams(hash.slice(1)).get("game");

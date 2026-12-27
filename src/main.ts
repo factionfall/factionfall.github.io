@@ -38,6 +38,7 @@ import {
   challengeFrom,
   codeFrom,
   dailyFrom,
+  enterFrom,
   fightFrom,
   freeFrom,
   isPractice,
@@ -45,8 +46,10 @@ import {
   ladderFrom,
   ladderHash,
   onlineFrom,
+  onlineHash,
   onslaughtFrom,
   puzzlesHash,
+  serverFrom,
   storyFrom,
 } from "./ui/route.ts";
 import type { SaveEntry } from "./ui/savesScreen.ts";
@@ -305,6 +308,15 @@ async function showOnline(
   });
 }
 
+/** The settings of the server, on the computer it runs on. */
+async function showServer(owner: string, mine: number): Promise<void> {
+  const { openServer } = await import("./onlineServer.ts");
+  await openServer(owner, stories?.[0]?.id ?? "", (screen, heading) => {
+    if (mine === visit) show(screen, `${heading} – Herotactics`);
+    return mine === visit;
+  });
+}
+
 /** A game cannot go on: nothing is left but to start again. */
 function failed(error: unknown): void {
   console.error(error);
@@ -319,6 +331,15 @@ async function openAddress(): Promise<void> {
     if (!stories) show(loadingScreen(import.meta.env.RELEASE));
     stories ??= await loadStoryIndex(readStoryFile);
     if (mine !== visit) return;
+    const [first] = stories;
+    const password = enterFrom(location.hash);
+    if (password !== null && first && hasServer()) {
+      if (password) writeSetting("password", password);
+      // Not into the history, because it says the password
+      return location.replace(onlineHash(first.id));
+    }
+    const owner = serverFrom(location.hash);
+    if (owner !== null && hasServer()) return await showServer(owner, mine);
     const wanted = storyFrom(location.hash);
     const entry = stories.find(({ id }) => id === wanted);
     if (entry) {

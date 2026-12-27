@@ -31,12 +31,27 @@ export type FullGame = {
 
 /** `offline`: the server did not answer, or not in its right mind. The others are its own words. */
 export type Refused =
-  "offline" | "password" | "unknown" | "full" | "stale" | "tooMany" | "notSaved" | "busy" | "broken";
+  | "offline"
+  | "password"
+  | "tries"
+  | "unknown"
+  | "full"
+  | "stale"
+  | "tooMany"
+  | "notSaved"
+  | "busy"
+  | "broken"
+  // Only for the settings
+  | "notHere"
+  | "needsPassword"
+  | "address"
+  | "games";
 export type Answer<Body> =
   { readonly ok: true; readonly body: Body } | { readonly ok: false; readonly reason: Refused };
 
 const REASONS: readonly Refused[] = [
   "password",
+  "tries",
   "unknown",
   "full",
   "stale",
@@ -44,7 +59,33 @@ const REASONS: readonly Refused[] = [
   "notSaved",
   "busy",
   "broken",
+  "notHere",
+  "needsPassword",
+  "address",
+  "games",
 ];
+
+/** What whoever runs the server decides about it (server/settings.go). */
+export type ServerSettings = {
+  /** Who gets an answer at all. */
+  readonly reach: "home" | "internet";
+  /** Empty: none. */
+  readonly password: string;
+  /** For the internet: names or whole addresses, several with commas. */
+  readonly address: string;
+  readonly games: number;
+  readonly perPlayer: number;
+};
+export type ServerState = {
+  readonly settings: ServerSettings;
+  /** Where others reach it, the best one first. */
+  readonly addresses: readonly string[];
+  /** Games there now, and how many of them are over. */
+  readonly count: number;
+  readonly over: number;
+  /** A password nobody would guess. */
+  readonly suggestion: string;
+};
 
 /** The server marks the page (server/site.go), so that nobody has to ask a website that is none. */
 export const hasServer = (): boolean => document.querySelector('meta[name="herotactics-server"]') !== null;
@@ -72,9 +113,13 @@ export function becomePlayer(next: string): boolean {
 }
 
 export async function ask<Body>(
-  method: "GET" | "POST" | "DELETE",
+  method: "GET" | "POST" | "PUT" | "DELETE",
   path: string,
-  { body, signal }: { readonly body?: unknown; readonly signal?: AbortSignal } = {},
+  {
+    body,
+    signal,
+    owner,
+  }: { readonly body?: unknown; readonly signal?: AbortSignal; readonly owner?: string } = {},
 ): Promise<Answer<Body>> {
   // By hand, because phones that are a few years old do not know `AbortSignal.any`
   const gone = new AbortController();
@@ -89,6 +134,7 @@ export async function ask<Body>(
         Authorization: `Bearer ${playerKey()}`,
         // Headers know only a few letters
         "X-Password": encodeURIComponent(readSetting("password") ?? ""),
+        ...(owner !== undefined && { "X-Server-Key": encodeURIComponent(owner) }),
       },
       ...(body !== undefined && { body: JSON.stringify(body) }),
       signal: gone.signal,
@@ -132,4 +178,7 @@ export const server = {
     },
   ) => ask<One>("POST", `${at(id)}/entries`, { body: entry }),
   leave: (id: string) => ask<unknown>("DELETE", at(id)),
+  /** `owner`: the key that the window of the program shows. Only on the computer of the server. */
+  settings: (owner: string) => ask<ServerState>("GET", "settings", { owner }),
+  change: (owner: string, body: ServerSettings) => ask<ServerState>("PUT", "settings", { owner, body }),
 };

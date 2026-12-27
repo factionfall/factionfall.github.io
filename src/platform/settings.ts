@@ -27,7 +27,8 @@ export type Setting =
   | "player"
   | "versus"
   | "playerName"
-  | "password";
+  | "password"
+  | "serverKey";
 
 // Browsers can forbid storage, and then the mere access throws
 export function readSetting(name: Setting): string | null {

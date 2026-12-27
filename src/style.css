@@ -1281,6 +1281,31 @@ select {
   font: inherit;
 }
 
+.qr {
+  flex: none;
+  width: min(100%, 13rem);
+  padding: 0;
+  border-radius: var(--radius);
+  background: white;
+  line-height: 0;
+}
+
+.qr svg {
+  width: 100%;
+  fill: black;
+}
+
+.server-door {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+  align-items: center;
+}
+
+.server-door .online-part {
+  flex: 1 1 15rem;
+}
+
 .online-code {
   font-size: 1.5rem;
   letter-spacing: 0.1em;

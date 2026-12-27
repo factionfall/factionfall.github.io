@@ -11,10 +11,12 @@ import { passOn } from "./platform/passOn.ts";
 import { becomePlayer, type GameInfo, playerKey, type Refused, server } from "./platform/server.ts";
 import { readSetting, writeSetting } from "./platform/settings.ts";
 import { button } from "./ui/button.ts";
+import { el } from "./ui/el.ts";
 import { lobby, noticeScreen, personBox, personScreen } from "./ui/online/lobby.ts";
 import { type Host, termsOf, versusSetup, waitingRoom } from "./ui/online/versusSetup.ts";
+import { qrImage } from "./ui/qrImage.ts";
 import { recommendRow } from "./ui/recommendRow.ts";
-import { gameFrom, NEW_GAME, onlineHash, personFrom, personHash } from "./ui/route.ts";
+import { gameFrom, NEW_GAME, onlineHash, personFrom, personHash, serverHash } from "./ui/route.ts";
 
 export { markTab };
 
@@ -49,30 +51,47 @@ function showLobby(around: Around): void {
   const { story, def, stage } = around;
   let open: readonly GameInfo[] | null = [];
   let latest: News = news.latest();
+  /** The player has just typed in a password. */
+  let asked = false;
+  let wrong: "password" | "tries" | null = null;
   const update = () => {
     const { games, offline } = latest;
     screen.update({
       games: games && linesOf(around, games),
       open: open?.filter(({ setup }) => readSetup(around, setup)).map((game) => lineOf(around, game)) ?? null,
       offline,
+      wrong: wrong && t(wrong === "tries" ? "online.refused.tries" : "online.wrongPassword"),
     });
   };
   const lookForOpen = async () => {
     const answer = await server.open();
     if (answer.ok) open = answer.body.games;
-    else if (answer.reason === "password") open = null;
+    else if (answer.reason === "password" || answer.reason === "tries") {
+      open = null;
+      // A wrong one sent again and again would use up all tries
+      if (asked) wrong = answer.reason;
+      asked = false;
+      writeSetting("password", "");
+    }
     if (stage.isOpen()) update();
   };
+  const mine = async () => (await homeOf()) + personHash(story.id, def.id, playerKey());
   const row = recommendRow(
     "",
     async () => {
-      const url = (await homeOf()) + personHash(story.id, def.id, playerKey());
+      const url = await mine();
       const outcome = await passOn({ title: t("online.title"), text: t("online.elsewhereText"), url });
       return outcome === "failed" ? new URL(url) : outcome;
     },
     t("online.elsewhereSend"),
   );
-  const screen = lobby({ back: "#", create: onlineHash(story.id, def.id, NEW_GAME) }, personBox(row), {
+  const owner = readSetting("serverKey");
+  const links = {
+    back: "#",
+    create: onlineHash(story.id, def.id, NEW_GAME),
+    settings: owner && isHere(location.hostname) ? serverHash(owner) : null,
+  };
+  const screen = lobby(links, personBox(row, codeOf(mine())), {
     onRemove(id) {
       void server.leave(id).then(() => news.refresh());
     },
@@ -81,6 +100,8 @@ function showLobby(around: Around): void {
     },
     onPassword(password) {
       writeSetting("password", password);
+      asked = true;
+      wrong = null;
       void lookForOpen();
     },
   });
@@ -99,12 +120,21 @@ function showLobby(around: Around): void {
   });
 }
 
+const isHere = (hostname: string): boolean => /^(?:localhost$|127\.|\[::1\])/.test(hostname);
+
 /** "localhost" means another computer everywhere else: from there the address in the home network has to do. */
 async function homeOf(): Promise<string> {
   const { hostname, origin, pathname } = location;
-  if (!/^(?:localhost|127\.|\[::1\])/.test(hostname)) return origin + pathname;
+  if (!isHere(hostname)) return origin + pathname;
   const about = await server.about();
   return (about.ok && about.body.addresses[0]) || origin + pathname;
+}
+
+/** For whoever sits beside the player: a camera is quicker than a message. */
+function codeOf(link: Promise<string>): HTMLElement {
+  const place = el("div");
+  void link.then((known) => place.replaceChildren(...qrImage(known)));
+  return place;
 }
 
 async function openGame(around: Around, id: string): Promise<void> {
@@ -140,8 +170,9 @@ const hostOf = ({ party }: Setup, name: string): Host => ({
 function showWaiting(around: Around, game: GameInfo, setup: Setup): void {
   const { story, def, stage } = around;
   const own = game.seats[0]?.name ?? "";
+  const invitation = homeOf().then((home) => home + onlineHash(story.id, def.id, game.id));
   const onShare = async () => {
-    const url = (await homeOf()) + onlineHash(story.id, def.id, game.id);
+    const url = await invitation;
     const text = t("online.inviteText", { place: storyText(story.texts, `map.${setup.terms.place}`) });
     const outcome = await passOn({ title: t("online.title"), text, url, copy: `${text} ${url}` });
     return outcome === "failed" ? new URL(url) : outcome;
@@ -150,6 +181,7 @@ function showWaiting(around: Around, game: GameInfo, setup: Setup): void {
     back: listHash(around),
     code: game.id,
     share: recommendRow("", onShare, t("online.invite")),
+    scan: codeOf(invitation),
     terms: termsOf(story, setup.terms, hostOf(setup, own)),
   });
   stage.show(screen, t("online.title"));
@@ -238,5 +270,18 @@ function showSetup(
   stage.show(screen, t("online.title"));
 }
 
-const refusedText = (reason: Refused): string =>
-  t(`online.refused.${reason === "stale" || reason === "busy" ? "offline" : reason}`);
+function refusedText(reason: Refused): string {
+  switch (reason) {
+    case "stale":
+    case "busy":
+      return t("online.refused.offline");
+    // Only about the settings
+    case "notHere":
+    case "needsPassword":
+    case "address":
+    case "games":
+      return t("online.refused.broken");
+    default:
+      return t(`online.refused.${reason}`);
+  }
+}

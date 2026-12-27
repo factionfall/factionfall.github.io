@@ -95,6 +95,9 @@ func openStore(dir string, limits Limits) (*Store, []error) {
 	paths, _ := filepath.Glob(filepath.Join(dir, "*.json"))
 	var broken []error
 	for _, path := range paths {
+		if filepath.Base(path) == settingsFile {
+			continue
+		}
 		content, err := os.ReadFile(path)
 		game := &Game{}
 		if err == nil {
@@ -121,22 +124,21 @@ func (store *Store) write(game *Game) error {
 	if err != nil {
 		return err
 	}
-	file, err := os.CreateTemp(store.dir, "new-*.tmp")
-	if err != nil {
-		return err
-	}
-	defer os.Remove(file.Name())
-	_, err = file.Write(content)
-	if err == nil {
-		err = file.Sync()
-	}
-	if closed := file.Close(); err == nil {
-		err = closed
-	}
-	if err != nil {
-		return err
-	}
-	return os.Rename(file.Name(), store.path(game.ID))
+	return replaceFile(store.path(game.ID), content)
+}
+
+// limit changes how many new games there can be. Those that are there already stay.
+func (store *Store) limit(games, perPlayer int) {
+	store.mutex.Lock()
+	defer store.mutex.Unlock()
+	store.limits.Games, store.limits.PerPlayer = games, perPlayer
+}
+
+// count tells how many games there are, and how many of them are over.
+func (store *Store) count() (games, over int) {
+	store.mutex.Lock()
+	defer store.mutex.Unlock()
+	return len(store.games), len(store.filter(func(game *Game) bool { return game.Over }))
 }
 
 // With the lock held.

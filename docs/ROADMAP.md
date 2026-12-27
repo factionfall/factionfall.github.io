@@ -163,7 +163,8 @@ Playing together over the network (§5.1, GD §4.8), done early on the wish of t
 - [x] List of all own games, invitations, changing between games from within a battle, the same person on another device
 - [x] Programs with the game inside for macOS, Windows and Linux, attached to the release; title screen and `docs/SERVER.md`
 - [ ] Maintainer: try it on real devices, Mac as server, iPhone and Android phone as players; firewall prompts, "Open Anyway" on macOS, a Windows computer
-- [ ] QR code with the address of the server · rematch · games on the world map (hiding what the other side must not know)
+- [x] Settings of the server on a page of its own: home network or internet, password, number of games; QR codes for the server, an invitation and another device (D101, D102)
+- [ ] Rematch · games on the world map (hiding what the other side must not know)
 
 **Exit:** GD §10, question 5. Have at least 3 people who are not the maintainer finished a game? Do both stories run without story-specific code in `src/`?
 

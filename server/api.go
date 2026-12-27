@@ -24,15 +24,16 @@ const (
 
 // API answers the game in the browser. It treats every request as coming from a stranger.
 type API struct {
-	store    *Store
-	password string
-	release  string
+	store   *Store
+	desk    *Desk
+	release string
 	// Where others can reach this server, for invitations sent from the computer it runs on
 	addresses func() []string
 	// How long a question for news may stay open. Shorter than what proxies allow
 	patience time.Duration
 	// Questions that wait at the same time
 	waiting chan struct{}
+	tries   *Tries
 }
 
 type seatInfo struct {
@@ -72,6 +73,8 @@ func infosOf(games []*Game, player string) []gameInfo {
 func (api *API) handler() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/server", api.about)
+	mux.HandleFunc("GET /api/settings", api.desk.handle(api))
+	mux.HandleFunc("PUT /api/settings", api.desk.handle(api))
 	mux.HandleFunc("GET /api/games", api.asPlayer(api.list))
 	mux.HandleFunc("GET /api/open", api.asPlayer(api.guarded(api.listOpen)))
 	mux.HandleFunc("POST /api/games", api.asPlayer(api.guarded(api.create)))
@@ -104,20 +107,35 @@ func (api *API) asPlayer(next playerHandler) http.HandlerFunc {
 func (api *API) guarded(next playerHandler) playerHandler {
 	return func(answer http.ResponseWriter, request *http.Request, player string) {
 		given, _ := url.PathUnescape(request.Header.Get("X-Password"))
-		a, b := sha256.Sum256([]byte(given)), sha256.Sum256([]byte(api.password))
-		if api.password != "" && subtle.ConstantTimeCompare(a[:], b[:]) != 1 {
-			// Guessing must take a while
-			time.Sleep(time.Second)
-			refuse(answer, http.StatusForbidden, "password")
-			return
+		password := api.desk.settings().Password
+		if password != "" {
+			if given == "" {
+				refuse(answer, http.StatusForbidden, "password")
+				return
+			}
+			ok, looked := api.tries.check(originOf(request), func() bool { return same(given, password) })
+			if !looked {
+				refuse(answer, http.StatusTooManyRequests, "tries")
+				return
+			}
+			if !ok {
+				refuse(answer, http.StatusForbidden, "password")
+				return
+			}
 		}
 		next(answer, request, player)
 	}
 }
 
+// same takes equally long wherever the difference is.
+func same(one, other string) bool {
+	a, b := sha256.Sum256([]byte(one)), sha256.Sum256([]byte(other))
+	return subtle.ConstantTimeCompare(a[:], b[:]) == 1
+}
+
 func (api *API) about(answer http.ResponseWriter, _ *http.Request) {
 	reply(answer, map[string]any{
-		"release": api.release, "addresses": api.addresses(), "password": api.password != "",
+		"release": api.release, "addresses": api.addresses(), "password": api.desk.settings().Password != "",
 	})
 }
 

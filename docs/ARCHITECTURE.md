@@ -448,7 +448,7 @@ To measure on a phone: "Show readings" on the title screen (`platform/meter.ts`)
   `data:` and `blob:` for images, which Phaser needs. A tag in the built page (`vite.config.mjs`); `npm run offline` reports violations.
 - No `innerHTML`, no `eval`. Text goes into the page through `textContent`.
 - **Imported saves are untrusted:** size limit, structure check, unknown ids rejected.
-- **The server treats every request as untrusted** (`server/api.go`, `guard.go`): key and seat, limits for size and number, `Host` and `Origin` checked (against websites that
+- **The server treats every request as untrusted** (`server/api.go`, `guard.go`): key and seat, limits for size, number and wrong passwords (`tries.go`), where a request comes from, `Host` and `Origin` checked (against websites that
   reach into the home network), only files from the build are delivered. It runs only while somebody has started it. Without `-cert` or a proxy the traffic is unencrypted: fine at
   home, for the internet `docs/SERVER.md` says what to do.
 - **Known and accepted:** each browser holds the whole state of an online battle, so a changed program could work out the luck of the next hit or the plan of falling stones.
@@ -560,6 +560,8 @@ New decision = new line. Reversed ones stay and point to their replacement.
 | D98 | Games over the network: the server keeps a log, and every browser plays it by itself. Replaces the part of D17 where the browser of the host decides | Asked for by the maintainer: no time limit, going on later, several games at once. With a host whose page has to stay open none of that works. The price: a changed browser can see what is hidden |
 | D99 | News by a question that stays open, instead of server-sent events | One for all games, no key in an address, passes every proxy |
 | D100 | Donations by a plain link to PayPal (`funding` in `package.json`), on the title screen and at most every 90 days after a tournament | Nothing is loaded from others, and donating unlocks nothing |
+| D101 | The owner sets up the server on a page (`server/settings.go`, `src/onlineServer.ts`), which needs a key from the window of the program **and** a request from the same computer. Home network only unless changed, the internet only with a password | Whoever starts it with a double click never sees options. A tunnel makes strangers look like the computer itself, so neither key nor place is enough alone |
+| D102 | QR codes from an encoder of our own (`src/ui/qr.ts`, 200 lines) | A service that draws them would learn links that open games, and a package would be a dependency for one screen |
 
 ## 16. Open questions for the maintainer
 

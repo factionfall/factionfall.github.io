@@ -125,11 +125,14 @@ export const waitingRoom = ({
   back,
   code,
   share,
+  scan,
   terms,
 }: {
   readonly back: string;
   readonly code: string;
   readonly share: HTMLElement;
+  /** The invitation for a camera. */
+  readonly scan: HTMLElement;
   readonly terms: readonly HTMLElement[];
 }): HTMLElement =>
   el(
@@ -144,5 +147,6 @@ export const waitingRoom = ({
     el("p", {}, t("online.waitingInfo")),
     el("p", {}, t("online.codeIs"), " ", el("strong", { class: "online-code link-text" }, code)),
     share,
+    scan,
     ...terms,
   );
