@@ -1,32 +1,8 @@
 // What the figures of the Arena play on the title screen: short jokes without words. Look at them as pictures:
-// `npm run skits`. Half a stage is seen on phones up to about 5, whoever waits outside stands at 9.
-import type { ActorDef, SkitCue, SkitDef, SkitsLook } from "../../../src/story/skit.ts";
-
-type Rest = Omit<SkitCue, "at" | "who">;
-const OUT = 9;
-
-const unit = (id: string, at: number, more: Partial<ActorDef> = {}): ActorDef => ({
-  ...{ unit: id, faction: id.slice(0, id.indexOf(".")), at },
-  ...more,
-});
-/** Cues of one figure, by their time. */
-const does = (who: string, ...cues: readonly (readonly [number, Rest])[]): SkitCue[] =>
-  cues.map(([at, rest]) => ({ at, who, ...rest }));
-const run = (to: number, lasts: number): Rest => ({ to, lasts, clip: "Running_A" });
-const walk = (to: number, lasts: number): Rest => ({ to, lasts });
-/** Heavy feet. */
-const stamps = (who: string, from: number, times: number, every: number, shakes: number): SkitCue[] =>
-  Array.from({ length: times }, (_, index) => ({ at: from + index * every, who, shakes, puff: "step" }));
-/** Out of the sky, with a little jump at the end. */
-const drops = (who: string, at: number, shakes = 0.3): SkitCue[] =>
-  does(
-    who,
-    [at, { enters: true, high: 0, lasts: 420 }],
-    [at + 420, { hop: 0.35, lasts: 260, shakes, puff: "step" }],
-  );
-const falls: Rest = { clip: "Death_A", stays: true };
-const getsUp: Rest = { clip: "Death_A", part: [1, 0] };
-const cheers: Rest = { clip: "Cheer" };
+// `npm run skits`.
+import type { SkitCue, SkitDef, SkitsLook } from "../../../src/story/skit.ts";
+import { cheers, does, drops, falls, getsUp, OUT, type Rest, run, stamps, unit, walk } from "./skitCues.ts";
+import { moreSkits } from "./skitsMore.ts";
 
 // Whoever hunts is hunted next, and the smallest one is the last
 const chase: SkitDef = {
@@ -342,5 +318,5 @@ const steps: SkitDef = {
 export const skits: SkitsLook = {
   ground: "grass",
   mood: "yard",
-  skits: [chase, keg, cure, shrunk, thief, dance, apple, steps],
+  skits: [chase, keg, cure, shrunk, thief, dance, apple, steps, ...moreSkits],
 };

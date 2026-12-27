@@ -277,6 +277,7 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] Three more plans of the enemies (poison brewers, gatekeepers, web spinners) and three more laws (witches' brew, cobwebs, wilderness)
 - [x] Four more lessons: the cauldron, the wall, the row of kegs and the bridge
 - [x] Six more puzzles that need two things together
+- [x] Seven more scenes on the title screen, fifteen now
 - [ ] More that only this mode can do (`docs/stories/arena.md` §5), after the maintainer has played it
 - [ ] The Great Ebb in three dimensions as well, if the maintainer likes the look
 
