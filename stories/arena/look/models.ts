@@ -538,6 +538,55 @@ function gong(strokes: number): ThingDef {
   };
 }
 
+/** A leaning rock of iron, with a ring of light around it for each time it still answers. */
+function lodestone(calls: number): ThingDef {
+  const [stone, side] = calls > 0 ? (["#4a4f63", "#5d6480"] as const) : (["#55534f", "#64615c"] as const);
+  const ring = (height: number, wide: number): NonNullable<ThingDef["extra"]>[number] => ({
+    ...{ shape: "tube", bone: "", paint: "#6fe0ff", width: [wide, wide] },
+    ...{ from: [0.02, height, 0], to: [0.04, height + 0.1, 0] },
+  });
+  return {
+    ...{ shines: true, turn: 0 },
+    extra: [
+      { shape: "limb", bone: "", paint: stone, from: [0, 0, 0], to: [0.06, 1.7, 0], width: [0.5, 0.3] },
+      {
+        shape: "limb",
+        bone: "",
+        paint: side,
+        from: [-0.36, 0, 0.2],
+        to: [-0.2, 0.8, 0.12],
+        width: [0.24, 0.12],
+      },
+      {
+        shape: "limb",
+        bone: "",
+        paint: side,
+        from: [0.36, 0, -0.22],
+        to: [0.3, 0.6, -0.14],
+        width: [0.22, 0.12],
+      },
+      // Red and light at the top, like every magnet
+      {
+        shape: "limb",
+        bone: "",
+        paint: calls > 0 ? "#d8352b" : "#7a5a54",
+        from: [0.06, 1.62, 0],
+        to: [-0.34, 2, 0],
+        width: [0.2, 0.15],
+      },
+      {
+        shape: "limb",
+        bone: "",
+        paint: calls > 0 ? "#efe6d0" : "#8c867a",
+        from: [0.06, 1.62, 0],
+        to: [0.46, 2, 0],
+        width: [0.2, 0.15],
+      },
+      ...[ring(0.55, 0.5), ring(1.05, 0.43)].slice(0, calls),
+    ],
+  };
+}
+
 export const models: ModelsLook = {
   kit: "kit.bin",
   moves: {
@@ -760,6 +809,35 @@ export const models: ModelsLook = {
         { shape: "ball", bone: "", paint: "#fff4a0", at: [0, 1.66, 0], size: [0.12, 0.12, 0.12] },
       ],
     },
+    // A clay pot with a crust of ice, icicles over its rim and snow on top
+    "frost-pot": {
+      ...{ shines: true, turn: 0 },
+      extra: [
+        { shape: "ball", bone: "", paint: "#6fb6d8", at: [0, 0.56, 0], size: [0.54, 0.54, 0.54] },
+        { shape: "ball", bone: "", paint: "#dff6ff", at: [-0.12, 0.66, 0.14], size: [0.4, 0.4, 0.42] },
+        {
+          shape: "tube",
+          bone: "",
+          paint: "#4a7f9e",
+          from: [0, 0.96, 0],
+          to: [0, 1.14, 0],
+          width: [0.34, 0.42],
+        },
+        { shape: "ball", bone: "", paint: "#ffffff", at: [0, 1.16, 0], size: [0.42, 0.2, 0.42] },
+        ...[0, 1, 2, 3, 4].map((index) => {
+          const angle = (index * 2 * Math.PI) / 5;
+          const [x, z] = [Math.cos(angle) * 0.42, Math.sin(angle) * 0.42];
+          return {
+            ...{ shape: "limb" as const, bone: "", paint: "#c4efff" as const },
+            ...{ from: [x, 1.1, z] as const, to: [x * 1.12, 0.76 - 0.1 * (index % 2), z * 1.12] as const },
+            width: [0.07, 0.01] as const,
+          };
+        }),
+      ],
+    },
+    lodestone: lodestone(2),
+    "lodestone-last": lodestone(1),
+    "lodestone-spent": lodestone(0),
     cauldron: {
       ...{ shines: true, turn: 0 },
       extra: [

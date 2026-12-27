@@ -85,6 +85,22 @@ const lightning: readonly PuffDef[] = [
     ...{ from: [0.5, 0.3], out: 1.9, up: 2.6, falls: 3 },
   },
 ];
+/** Splinters of ice that fly far, and cold air that stays for a moment. */
+const frost: readonly PuffDef[] = [
+  {
+    ...{ many: 16, colours: ["#ffffff", "#c8f0ff", "#7cc4f0"], size: [0.34, 0.12], lasts: 620, glows: true },
+    ...{ from: [0.4, 0.4], out: 1.7, up: 2, falls: 3 },
+  },
+  {
+    many: 9,
+    colours: ["#eef9ff", "#c4e2f4"],
+    size: [0.8, 1.9],
+    lasts: 1100,
+    thick: 40,
+    from: [0.6, 0.3],
+    out: 0.7,
+  },
+];
 /** Heavy feet. */
 const heavy: EffectDefs = {
   step: [{ ...dust, many: 5 }],
@@ -234,6 +250,7 @@ export const effects: EffectsLook = {
     ...leaders,
     cauldron: { burst: venom },
     "storm-jar": { burst: lightning },
+    "frost-pot": { burst: frost },
   },
   shots: { ...forAll(shots), ...asBefore(shots) },
   poisoned: [
@@ -325,6 +342,24 @@ export const effects: EffectsLook = {
         ...{ from: [0.2, 1.5], out: 0.5, up: 0.5, falls: 0.6 },
       },
     ],
+    "frost-pot": [
+      {
+        ...{ many: 5, colours: ["#ffffff", "#c8ecff"], size: [0.3, 0.6], lasts: 1500, thick: 45 },
+        ...{ from: [0.35, 1.1], out: 0.25, up: -0.4 },
+      },
+    ],
+    // As far as it reaches, and all of it moves inwards
+    ...Object.fromEntries(
+      ["lodestone", "lodestone-last"].map((id) => [
+        id,
+        [
+          {
+            ...{ many: 14, colours: ["#c4f4ff", "#5ac8ff"], size: [0.12, 0.34], lasts: 1700, glows: true },
+            ...{ from: [1.7, 0.3], ring: true, out: -0.9, up: 0.5 },
+          },
+        ],
+      ]),
+    ),
     cage: [
       {
         ...{ many: 5, colours: ["#fffbe0", "#ffd34d"], size: [0.26, 0.05], lasts: 1100, glows: true },

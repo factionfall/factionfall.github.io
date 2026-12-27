@@ -181,6 +181,8 @@ Look at some: `npm run ladder -- --boards --faction orcs --steps 5 --games 3`.
 | The quarry | 14 × 10 | Who stands in a line with a boulder, and who gets behind it first? |
 | The field of runes | 14 × 10 | Fetch a gift, or strike whoever does? |
 | The thunder ponds | 14 × 10 | Straight through the water, or round it? |
+| The ice cellar | 14 × 10 | Which way does the slide go, and who makes it? |
+| The lodestone rocks | 14 × 10 | What lies between the stone and whoever it draws? |
 | Coliseum | 17 × 10 | Everything at once |
 
 **Spikes** on the ramparts, in the field of pillars and in the coliseum: 8 health for whoever is pushed in or ends a turn there, as much as a blow. Slow to cross.
@@ -269,6 +271,10 @@ Whether water that carries lightning and blasts that break planks (D112) make th
 
 **The grove of the healing trees** (in place of others where the field of runes is, and in free battles): four trees that give 5 health to whoever ends a turn beside them, and burn. Measured the same way, battles 9, 10 and 11: 13 of 18 won after about 8 rounds, 21 times somebody is healed (heroes and springs included), one tree or other obstacle is lost.
 
+**The ice cellar** (in place of others where the red pit is, and in free battles): two or three frost pots for each side, a hole, spikes and a spiked post. Measured on 2026-12-27, battles 5, 7, 9, 10 and 11, both sides "normal", everything unlocked: 17 of 30 won after 8.7 rounds, 4.8 pots go off and 2 squads fall in each battle.
+
+**The lodestone rocks** (in place of others in battles 7 and 11, in one battle of each league, and in free battles): two lodestones for each side, two calls each, with spikes, a hole and a keg near them. Measured the same way: battles 7, 10 and 11 11 of 18 won after about 8 rounds, 5.6 calls and 13 squads drawn in each battle. Battles 5 (2 of 6) and 9 (0 of 6) are too hard there and do not have it.
+
 **The edge** turns into lava from round 10 on (7 health), ring by ring. Until 0.29.0 it was round 8, which was too early for the maintainer; the law "closing in" went from round 5 to 7 with it.
 With round 10, battles 7 and 11, 24 battles: the longest took 15 rounds, 10 won. Before, with round 8, measured on 2026-12-26, battles 7 and 11, both sides "normal", 24 battles with the same seeds: the longest took 12 rounds
 instead of 15 and 17, and as many were won (12). With a middle that stays safe battles took as long as before, also when it began in round 6.
@@ -290,6 +296,8 @@ Measured on 2026-12-25, strong AI against normal: battles 2 to 12 78 % won (188 
 |---|---|
 | Powder keg | Rolls 4 hexes when kicked. Blows up when it hits something, is shot at, or another blast reaches it: 14 attack on it and around it, friend and foe |
 | Poison cauldron | Rolls 3 hexes when kicked. Boils over when it hits something, is shot at, or a blast reaches it: poisons everybody on it and around it, 4 in each of three turns, friend and foe |
+| Frost pot | Rolls 4 hexes when kicked. Bursts like a keg, but with 7 attack: the ground on it and around it turns into ice, and fire there goes out |
+| Lodestone | Whoever stands next to it can wake it: everybody else up to 3 hexes around is drawn 2 hexes towards it, friend and foe, unless they defend. Two calls |
 | Boulder | Rolls 5 hexes when kicked and stays. Hits whoever is in its way with 5 attack and 3 more for each hex it has rolled, friend and foe, and pushes them one hex on. Needs a run-up of one hex |
 | Wall | Half the damage from shots for whoever stands right behind it |
 | Crates | In the way until a blast sweeps them away or fire burns them down |

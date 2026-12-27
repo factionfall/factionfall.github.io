@@ -69,6 +69,8 @@ export const obstacles = [
   { id: "cauldron", roll: 3, blast: { radius: 1, attack: 0, poison: { amount: 4, turns: 3 } } },
   // Less than a keg on dry ground, where nobody would want it. In water it reaches a whole pond
   { id: "storm-jar", roll: 4, blast: { radius: 1, attack: 12, shocks: true } },
+  // It hardly hurts. What counts is the ice it leaves: a slide towards whatever lies behind it, and it puts out every fire
+  { id: "frost-pot", roll: 4, blast: { radius: 1, attack: 7, to: "ice" } },
   // Less than a blow from close by, half as much again as one from five hexes away. It stays, so both sides want it on their side
   { id: "boulder", roll: 5, rams: { attack: 5, gains: 3, force: 1 } },
   { id: "wall", shelter: 50 },
@@ -94,6 +96,10 @@ export const obstacles = [
   { id: "gong", booms: { radius: 2, force: 2, leaves: "gong-last" } },
   { id: "gong-last", booms: { radius: 2, force: 2, leaves: "gong-cracked" } },
   { id: "gong-cracked" },
+  // Two calls each. It brings enemies into reach, over spikes and holes, or into a heap for a keg
+  { id: "lodestone", booms: { radius: 3, force: 2, leaves: "lodestone-last", pulls: true } },
+  { id: "lodestone-last", booms: { radius: 3, force: 2, leaves: "lodestone-spent", pulls: true } },
+  { id: "lodestone-spent" },
   // Champions, so that a turn without a blow is worth it, but hurt and only from the next round on
   {
     id: "cage",

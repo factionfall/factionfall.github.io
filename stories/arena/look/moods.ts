@@ -186,6 +186,20 @@ const places = {
     sky: { above: "#a8d8c8", side: "#f0f4c0", below: "#48603c", strength: 114 },
     air: [{ ...pollen, colours: ["#ffd0e4", "#fff0b8", "#c8ffb0"] }],
   },
+  // Deep below the lake: cold light from above, and breath hangs in the air
+  "ice-cellar": {
+    ...{ background: "#14202e", haze: "#a4d4ec" },
+    sun: { colour: "#d8ecff", from: [-8, 28, 10], strength: 100 },
+    sky: { above: "#88b0dc", side: "#c4dcec", below: "#3c5064", strength: 114 },
+    air: [flakes],
+  },
+  // Evening on a bare hill, and the rocks hum with light
+  lodestones: {
+    ...{ background: "#1e2038", haze: "#8ab4f0" },
+    sun: { colour: "#ffdcc0", from: [18, 18, -8], strength: 104 },
+    sky: { above: "#8c94d8", side: "#d4c0e4", below: "#4c4a44", strength: 112 },
+    air: [{ ...pollen, colours: ["#a4ecff", "#d0c4ff"] }],
+  },
   // Night, and what is written on the ground shines
   runes: {
     ...{ background: "#141a30", haze: "#8fa4ff" },

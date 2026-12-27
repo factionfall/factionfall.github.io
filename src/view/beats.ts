@@ -392,7 +392,8 @@ export function frameOf(beat: Beat, time: number): Frame {
       case "boomSounded":
         area.push(...hexesAround(before, event.hex, event.radius));
         acts.set(event.squad, { clip: "strike", time, towards: placeOf(event.hex) });
-        if (landed) bursts.push({ at: placeOf(event.hex), part: since });
+        // A wave that runs outwards would say the opposite
+        if (landed && !event.pulls) bursts.push({ at: placeOf(event.hex), part: since });
         break;
       case "obstacleRammed":
         area.push(event.hex);

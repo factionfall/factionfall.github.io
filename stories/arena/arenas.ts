@@ -402,6 +402,31 @@ export const boards = [
       { terrain: "abyss", count: [0, 1], size: [1, 2], columns: [5, 6] },
     ],
   },
+  // Dry stone, until a pot bursts: then it is a slide, and it matters what lies at its end
+  {
+    id: "ice-cellar",
+    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    features: [
+      { obstacle: "frost-pot", count: [2, 3], columns: [4, 6] },
+      { terrain: "abyss", count: [1, 1], size: [2, 3], columns: [5, 6] },
+      { terrain: "spikes", count: [1, 1], size: [1, 2], columns: [4, 6] },
+      { obstacle: "thorn-post", count: [1, 1], columns: [4, 6] },
+      { obstacle: "pillar", count: [0, 1], columns: [4, 6] },
+      { terrain: "ice", count: [0, 1], size: [2, 3], columns: [4, 6] },
+    ],
+  },
+  // What lies between the stone and whoever it draws? And who wakes it first?
+  {
+    id: "lodestones",
+    ...{ columns: 14, rows: 10, ground: "heath" },
+    features: [
+      { obstacle: "lodestone", count: [2, 2], columns: [4, 6] },
+      { terrain: "spikes", count: [1, 2], size: [1, 2], columns: [4, 6] },
+      { terrain: "abyss", count: [1, 1], size: [1, 2], columns: [5, 6] },
+      { obstacle: "barrel", count: [1, 1], columns: [4, 6] },
+      { terrain: "thicket", count: [1, 2], size: [2, 3], columns: [3, 6] },
+    ],
+  },
   // Ponds with a way round them: straight through the water is shorter, until somebody has a jar
   {
     id: "thunder-ponds",
@@ -893,6 +918,8 @@ export const ladder = {
       "thunder-ponds",
       "red-pit",
       "heal-grove",
+      "ice-cellar",
+      "lodestones",
     ],
   },
   // From battle 3 on: before that every gem is needed for the army. The prizes follow how rarely it happens by itself
@@ -988,6 +1015,8 @@ export const ladder = {
           "thunder-ponds",
           "red-pit",
           "heal-grove",
+          "ice-cellar",
+          "lodestones",
         ],
         joins: [],
         reward: gems(13),
@@ -1037,6 +1066,7 @@ export const ladder = {
         "thunder-ponds",
         "red-pit",
         "heal-grove",
+        "ice-cellar",
       ],
       joins: [],
       reward: gems(7),
@@ -1067,6 +1097,8 @@ export const ladder = {
         "thunder-ponds",
         "red-pit",
         "heal-grove",
+        "ice-cellar",
+        "lodestones",
       ],
       joins: [],
       reward: gems(9),
@@ -1101,6 +1133,7 @@ export const ladder = {
         "thunder-ponds",
         "red-pit",
         "heal-grove",
+        "ice-cellar",
       ],
       joins: [],
       reward: gems(12),
@@ -1134,6 +1167,8 @@ export const ladder = {
         "thunder-ponds",
         "red-pit",
         "heal-grove",
+        "ice-cellar",
+        "lodestones",
       ],
       joins: [],
       reward: gems(13),
