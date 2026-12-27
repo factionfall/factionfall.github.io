@@ -638,6 +638,9 @@ export type BattleDef = {
   // To be won by the attackers in the first round, while the defenders only strike back, and without luck. Stands in the list of
   // puzzles instead. scripts/agent/puzzles.mjs says whether it can be solved. Needs the text "battle.<id>.lesson" as well
   readonly puzzle?: boolean;
+  // Explains the game while it is played, step by step. Nothing has to be done: every step can be passed over, and the whole
+  // battle left. In no list, but offered to whoever is new. The first one of a pack counts
+  readonly guide?: readonly GuideStepDef[];
   // As in BoardDef
   readonly captains?: { readonly shield: number };
   readonly rhythm?: RhythmDef;
@@ -645,6 +648,14 @@ export type BattleDef = {
   readonly mist?: MistDef;
   readonly attacker: BattleSideDef;
   readonly defender: BattleSideDef;
+};
+// Needs the text "battle.<battle>.step.<id>"
+export type GuideStepDef = {
+  readonly id: string;
+  // The command that shows the player has understood. Missing: there is only something to read
+  readonly until?: "moveSquad" | "attack" | "useAbility" | "hitObstacle" | "endTurn";
+  // Fields that light up meanwhile
+  readonly at?: readonly { readonly column: number; readonly row: number }[];
 };
 export type BattleSideDef = {
   readonly faction: string;

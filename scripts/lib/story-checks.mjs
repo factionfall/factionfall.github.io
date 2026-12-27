@@ -899,10 +899,28 @@ function checkBoard(board, pack) {
 function checkBattle(battle, pack) {
   try {
     battleGame(pack, battle, { controllers: {}, difficulty: "normal", seed: 0 });
-    return [];
+    return checkGuide(battle, pack);
   } catch (error) {
     return [`battle.${battle.id}: ${error.message}`];
   }
+}
+
+// A tutorial that points past the board would confuse exactly those who know nothing yet
+function checkGuide({ id, map, guide = [], practice, puzzle }, { maps }) {
+  if (guide.length === 0) return [];
+  const problems = practice || puzzle ? [`battle.${id}: a tutorial is neither a lesson nor a puzzle`] : [];
+  const { rows } = maps.find((one) => one.id === map);
+  const known = ["moveSquad", "attack", "useAbility", "hitObstacle", "endTurn"];
+  for (const step of guide) {
+    if (guide.filter((other) => other.id === step.id).length > 1)
+      problems.push(`battle.${id}: step ${step.id} twice`);
+    if (step.until !== undefined && !known.includes(step.until))
+      problems.push(`battle.${id}: step ${step.id} waits for "${step.until}"`);
+    for (const { column, row } of step.at ?? [])
+      if (!rows[row]?.split(" ")[column])
+        problems.push(`battle.${id}: step ${step.id} points past the board`);
+  }
+  return problems;
 }
 
 // Plays through it once with every faction, without the battles
@@ -1396,6 +1414,9 @@ function checkTexts(pack) {
   const lessons = pack.battles
     .filter(({ practice, puzzle }) => practice || puzzle)
     .map(({ id }) => `battle.${id}.lesson`);
+  const steps = pack.battles.flatMap(({ id, guide = [] }) =>
+    guide.map((step) => `battle.${id}.step.${step.id}`),
+  );
   // For the choice before a game
   const maps = [...pack.worlds, ...pack.recipes];
   const sides = new Set(maps.flatMap(({ starts }) => starts.map(({ faction }) => faction)));
@@ -1408,6 +1429,7 @@ function checkTexts(pack) {
     ...moduleKeys(pack),
     ...findKeys(pack),
     ...lessons,
+    ...steps,
     ...intros,
     ...contentIds(pack).law.map((id) => `law.${id}.info`),
     ...(pack.perks?.length ? ["perks.from"] : []),

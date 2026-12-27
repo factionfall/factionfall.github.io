@@ -8,7 +8,7 @@ import type { LadderDef, StoryPack } from "../../story/types.ts";
 import { opponentName } from "../battle/setupScreen.ts";
 import { choiceCards } from "../choiceCards.ts";
 import { el } from "../el.ts";
-import { openBattles, practiceLink, puzzlesLink } from "../practiceScreen.ts";
+import { openBattles, practiceLink, puzzlesLink, tutorialInvite, tutorialLink } from "../practiceScreen.ts";
 import { freeHash, storyHash } from "../route.ts";
 import { watchLink } from "../watchScreen.ts";
 import type { UnitPicture } from "../world/worldInfo.ts";
@@ -45,6 +45,7 @@ export function ladderSetup(
     chronicle,
     badges,
     dateOf,
+    onNoTutorial,
   }: {
     /** Over all games. */
     readonly victories: number;
@@ -52,6 +53,8 @@ export function ladderSetup(
     readonly badges: Badges;
     /** How a day is written. */
     readonly dateOf: (day: number) => string;
+    /** Null: nobody needs to be asked whether they want one. */
+    readonly onNoTutorial: (() => void) | null;
   },
   picture: UnitPicture,
   onStart: (choice: LadderChoice) => void,
@@ -87,6 +90,7 @@ export function ladderSetup(
       el("button", { class: "button primary", attrs: { type: "submit" } }, t("ladder.start")),
     ),
     el("p", {}, storyText(story.texts, "story.intro")),
+    ...(onNoTutorial ? tutorialInvite(story, onNoTutorial) : []),
     el(
       "div",
       { class: "camp-ways" },
@@ -94,6 +98,7 @@ export function ladderSetup(
       ...freeLink(def, freeHash(story.id, def.id)),
       ...onslaughtLink(story, def),
       ...puzzlesLink(story),
+      ...tutorialLink(story),
       ...practiceLink(story),
       watchLink(story),
     ),

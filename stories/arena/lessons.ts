@@ -11,6 +11,19 @@ const red = { d: "sand", e: "red-sand" };
 const pond = { g: "moss", a: "shallows" };
 
 export const maps = [
+  // The tutorial. A barrel in the middle of whoever comes, and two holes that leave a way between them
+  {
+    id: "first-yard",
+    legend: { g: legend.g, x: legend.x },
+    rows: [
+      "g0 g0 g0 g0 g0 g0 g0 g0 g0",
+      "g0 g0 g0 g0 x0 g0 g0 g0 g0",
+      "g0 g0 g0 g0 g0 g0 g0 g0 g0",
+      "g0 g0 g0 g0 x0 g0 g0 g0 g0",
+      "g0 g0 g0 g0 g0 g0 g0 g0 g0",
+    ],
+    obstacles: [{ obstacle: "barrel", column: 6, row: 2 }],
+  },
   {
     id: "drill-yard",
     legend: { g: legend.g },
@@ -466,6 +479,33 @@ export const maps = [
 const at = (unit: string, column: number, row: number) => ({ unit, column, row });
 
 export const lessons = [
+  {
+    ...{ id: "first-steps", map: "first-yard" },
+    guide: [
+      { id: "welcome" },
+      { id: "move", until: "moveSquad" },
+      { id: "barrel", until: "hitObstacle", at: [{ column: 6, row: 2 }] },
+      { id: "strike", until: "attack" },
+      { id: "ask" },
+      {
+        ...{ id: "push", until: "useAbility" },
+        at: [
+          { column: 4, row: 1 },
+          { column: 4, row: 3 },
+        ],
+      },
+      { id: "help" },
+      { id: "win" },
+    ],
+    attacker: {
+      faction: "humans",
+      squads: [at("humans.crossbow", 1, 2), at("humans.swordsman", 2, 1), at("humans.guard", 2, 3)],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [at("orcs.brawler", 6, 1), at("orcs.brawler", 7, 2), at("orcs.brawler", 6, 3)],
+    },
+  },
   {
     ...{ id: "keg-ahead", map: "drill-yard", practice: true },
     attacker: {

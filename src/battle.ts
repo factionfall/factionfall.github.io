@@ -42,6 +42,7 @@ import {
   targetHex,
   wishAt,
 } from "./ui/battle/choice.ts";
+import type { Guide } from "./ui/battle/guide.ts";
 import type { Info } from "./ui/battle/infoText.ts";
 import { unitLetters } from "./ui/battle/names.ts";
 import { previewMarks } from "./ui/battle/preview.ts";
@@ -105,6 +106,8 @@ export type BattleFrame = {
   readonly waiting?: string;
   /** Begins with the AI on the side of the player, because it plays what is written down. False: no longer. */
   readonly watching?: () => boolean;
+  /** Explains the game meanwhile. */
+  readonly guide?: Guide;
   /** Shows the battle in three dimensions. */
   readonly models?: Models | null;
   /** Id of the map. */
@@ -161,7 +164,7 @@ export function openBattle(
     automatic.go();
     // Nobody should have to press a button where there is nothing to decide
     const end = automatic.has(shown.viewer) ? null : onlyEnd(shown.legal);
-    if (end) send(end);
+    if (end) pass(end);
     if (shown.state.battle?.winner) lookBack();
   };
 
@@ -217,6 +220,7 @@ export function openBattle(
       landings: battle.winner
         ? []
         : landingsOf(story, battle).map((one) => ({ hex: one.hex, faction: battle.sides[one.squad.side] })),
+      pointed: frameOf.guide?.now(battle)?.at ?? [],
       chosen: hex,
       reach,
       preview: null,
@@ -275,10 +279,16 @@ export function openBattle(
     draw(picture);
   };
 
-  const send = (command: Command) => {
+  const pass = (command: Command) => {
     // At once, so that a second tap does not send it again
     choose(NOTHING);
     session.send(command).catch(onError);
+  };
+
+  /** Chosen by the player, so it also shows what has been understood. */
+  const send = (command: Command) => {
+    frameOf.guide?.did(command);
+    pass(command);
   };
 
   const sendByHand = (command: BattleCommand) => {
@@ -343,7 +353,7 @@ export function openBattle(
     choose: ai.choose,
     // A decided battle stays on the screen until the player has seen enough of it
     shown: () => (director.playing() || shown.state.battle?.winner ? null : shown),
-    send,
+    send: pass,
     onError,
   });
 
@@ -428,6 +438,10 @@ export function openBattle(
         if (command) send(command);
       },
       onDone,
+      onGuide() {
+        frameOf.guide?.next(battleNow());
+        if (!director.playing()) choose(choice);
+      },
       onAutomatic() {
         const { viewer } = shown;
         automatic.toggle(viewer);
@@ -497,7 +511,7 @@ export function openBattle(
           else choose({ ...choice, carried: false });
         },
         // What lies over the field grows with the letters (style.css)
-        insets: { top: 50 * letterSize(), bottom: 24 * letterSize() },
+        insets: { top: (frameOf.guide ? guideSpace() : 50) * letterSize(), bottom: 24 * letterSize() },
         onTick: director.tick,
         still: () => speed === 0,
       };
@@ -528,6 +542,9 @@ export function openBattle(
     },
   };
 }
+
+/** What the box of the tutorial covers: on a narrow screen it is higher and lies further down (hud.css). */
+const guideSpace = () => (matchMedia("(max-width: 40rem)").matches ? 255 : 130);
 
 /** How much larger than on a phone all texts are. */
 const letterSize = () => Number.parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;

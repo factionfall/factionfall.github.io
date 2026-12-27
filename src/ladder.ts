@@ -41,6 +41,7 @@ import { recommend } from "./recommend.ts";
 import { playBattle } from "./singleBattle.ts";
 import { openSounds } from "./sounds.ts";
 import type { BadgeDef, LadderDef, StoryPack } from "./story/types.ts";
+import { knowsTutorial, skipTutorial } from "./tutorial.ts";
 import { unitLetters } from "./ui/battle/names.ts";
 import { el } from "./ui/el.ts";
 import { goalText } from "./ui/ladder/badgeCards.ts";
@@ -169,6 +170,7 @@ export function openCamp(
       chronicle: chronicleOf(story, def),
       badges: badgesOf(story, def),
       dateOf,
+      onNoTutorial: won === 0 && !knowsTutorial() ? skipTutorial : null,
     };
     return ladderSetup(story, def, level, history, picture, (choice) => {
       writeSetting("opponent", choice.level);

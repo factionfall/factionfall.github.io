@@ -21,6 +21,7 @@ import { boonPanel } from "./boonPanel.ts";
 import { type Action, commandsOf, sameAction } from "./choice.ts";
 import { circleBar } from "./circleBar.ts";
 import { eventText } from "./eventText.ts";
+import { type Guide, guideBox } from "./guide.ts";
 import { type Info, infoOf } from "./infoText.ts";
 import { fullName, type Names } from "./names.ts";
 import { orderBar, type Portraits } from "./orderBar.ts";
@@ -42,6 +43,8 @@ export type BattleHandlers = {
   readonly onPlain: (type: "wait" | "endTurn" | "retreat") => void;
   /** The battle is decided, and the player has seen enough. */
   readonly onDone: () => void;
+  /** Read, or not wanted: the next step of the tutorial. */
+  readonly onGuide: () => void;
   readonly onSpeed: (speed: Speed) => void;
   readonly onDetail: (detail: Detail) => void;
   /** The AI shall take over the own side, or give it back. */
@@ -81,6 +84,7 @@ export function battleScreen(
     readonly atEnd?: HTMLElement;
     readonly waiting?: string;
     readonly watching?: () => boolean;
+    readonly guide?: Guide;
   },
   letters: ReadonlyMap<string, string>,
   portraits: Portraits,
@@ -102,6 +106,7 @@ export function battleScreen(
   const circle = circleBar(story);
   const wave = waveBar();
   const puzzle = puzzleBar();
+  const guide = frame.guide && guideBox(frame.guide, handlers.onGuide);
   const boons = boonPanel(story, handlers.onBoon);
   const heading = el("h2");
   const card = hudCard(heading);
@@ -179,6 +184,7 @@ export function battleScreen(
     wave.element,
     puzzle.element,
     boons.element,
+    ...(guide ? [guide.element] : []),
     // In sight: figures hide each other, so this is needed all the time
     turnButtons(handlers.onTurn, start.above ?? undefined, start.above === null ? null : handlers.onAbove),
     el("div", { class: "hud-bottom" }, card.element, buttons),
@@ -289,6 +295,7 @@ export function battleScreen(
         card.show(el("p", { class: "muted" }, t("watch.running")));
       else card.show(...infoOf(story, battle, action, shown));
       boons.update(view, busy);
+      guide?.update(battle);
     },
   };
 }

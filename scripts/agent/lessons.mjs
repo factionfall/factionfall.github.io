@@ -32,7 +32,9 @@ const { values } = parseArgs({
 if (!SKILLS[values.level] || !SKILLS[values.player]) fail(`Levels are ${Object.keys(SKILLS).join(", ")}`);
 const rules = await readPack(join(storiesRoot, values.story));
 const only = values.only?.split(",");
-const lessons = rules.battles.filter(({ id, practice }) => practice && (!only || only.includes(id)));
+const lessons = rules.battles.filter(
+  ({ id, practice, guide }) => (practice || guide) && (!only || only.includes(id)),
+);
 if (lessons.length === 0) fail("No such lesson");
 const games = Number(values.games);
 for (const def of lessons) {

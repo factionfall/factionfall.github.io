@@ -254,7 +254,7 @@ stories/great-ebb/
   finds.ts        places with choices that are gone afterwards
   skills.ts       what heroes can learn, three paths per faction
   maps/  campaign/  maps of battles, and `worlds`: map, starts and places of a game on the world map; `recipes`: the same, drawn anew from a number
-  battles.ts      single battles: map, factions, who stands where; `practice: true` = lesson, with the text `battle.<id>.lesson`; `captains` as on a board
+  battles.ts      single battles: map, factions, who stands where; `practice: true` = lesson, with the text `battle.<id>.lesson`; `guide` = the tutorial, with a text for each step; `captains` as on a board
   texts/          en.ts, de.ts: all names and texts of the story
   look/           theme.ts (colours, font, map style, effects), assets.ts (key → file), images, sound
   retired.ts      replacements for removed ids
@@ -581,6 +581,7 @@ New decision = new line. Reversed ones stay and point to their replacement.
 | D118 | The file of a battle is a save with its replay (`core/battleFile.ts`), and watching it is an ordinary battle in which both sides ask the recording first (`createPrompter`), as if the AI played for the player too | No second kind of session, and whoever takes over plays on against the real AI from there. The whole battle is played once before it is shown: a file from other rules is refused and not shown wrongly |
 | D119 | `fierce` belongs to the ground and adds to the percent of an attack like height and banners do, once for whoever strikes and once for whoever is hit | One formula and one preview, and the AI weighs it without knowing about it, because it compares damage |
 | D120 | `soothes` belongs to an obstacle and works at the end of a turn, where springs already heal. `rally.ts` answers for both kinds of obstacle that reach whoever stands beside them | The end of a turn stays the only moment at which the ground does something to those who rest |
+| D121 | The tutorial is an ordinary battle with `guide`: steps that wait for a kind of command or are only read (`ui/battle/guide.ts`). It locks nothing, every step can be passed over, and whoever is new is asked once | A tutorial that forces moves needs special rules in the session and annoys whoever knows such games. This way it is data and a text, and every story can have one |
 
 ## 16. Open questions for the maintainer
 

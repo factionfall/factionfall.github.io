@@ -12,5 +12,6 @@ test("something to practise does not keep a story from being a ladder, a battle 
   const ladder = mini.ladders?.[0];
   assert.equal(ladderOnly({ ...alone, battles: [] }), ladder);
   assert.equal(ladderOnly({ ...alone, battles: [{ ...battle, practice: true }] }), ladder);
+  assert.equal(ladderOnly({ ...alone, battles: [{ ...battle, guide: [{ id: "one" }] }] }), ladder);
   assert.equal(ladderOnly({ ...alone, battles: [{ ...battle, practice: false }] }), null);
 });

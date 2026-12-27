@@ -25,6 +25,7 @@ import { knowSounds } from "./sounds.ts";
 import { openStage } from "./stage.ts";
 import { loadStory, loadStoryIndex, type ReadJson } from "./story/load.ts";
 import type { BattleDef, LadderDef, StoryIndexEntry, StoryPack } from "./story/types.ts";
+import { openTutorial } from "./tutorial.ts";
 import { type Opponent, opponentFrom, setupScreen } from "./ui/battle/setupScreen.ts";
 import { setVars } from "./ui/el.ts";
 import { keepPlace } from "./ui/keepPlace.ts";
@@ -160,6 +161,17 @@ function showPuzzle(story: StoryPack, def: BattleDef, models: Models | null): vo
       location.hash = puzzlesHash(story.id);
     },
     onAgain: () => showPuzzle(story, def, models),
+    onError: failed,
+  });
+  show(battle.element, battleTitle(story, def));
+  setVars(app, themeVars(story.look.theme));
+  leaveScreen = battle.start();
+}
+
+function showTutorial(story: StoryPack, def: BattleDef, models: Models | null): void {
+  const battle = openTutorial(story, def, {
+    models,
+    onAgain: () => showTutorial(story, def, models),
     onError: failed,
   });
   show(battle.element, battleTitle(story, def));
@@ -420,6 +432,7 @@ async function openAddress(): Promise<void> {
       else if (challenge?.free) showChallenge(story, challenge, models, codeFrom(location.hash));
       else if (onslaught?.onslaught) showOnslaught(story, onslaught, models);
       else if (battle?.puzzle) showPuzzle(story, battle, models);
+      else if (battle?.guide) showTutorial(story, battle, models);
       else if (battle) showSetup(story, battle, models);
       else if (builds && riddle !== null) showRiddle(story, builds, models, riddle);
       else if (builds && isBench(location.hash)) showBench(story, builds, models);

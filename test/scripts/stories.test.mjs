@@ -38,7 +38,7 @@ test("the built game has no resting story, and drawn boards if one of its storie
     [],
   );
   // Without models a story is drawn, and so is whatever has more than a ladder with its lessons and puzzles
-  const open = ({ battles }) => battles.some(({ practice, puzzle }) => !practice && !puzzle);
+  const open = ({ battles }) => battles.some(({ practice, puzzle, guide }) => !practice && !puzzle && !guide);
   if (!DRAWN) assert.ok(packs.every((pack) => pack.look.models && pack.ladders?.length > 0 && !open(pack)));
   if (WORLDS) assert.ok(DRAWN);
 });

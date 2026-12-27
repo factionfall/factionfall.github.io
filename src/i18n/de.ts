@@ -238,6 +238,17 @@ export const de = {
   "watch.error.older":
     "Dieser Kampf wurde mit anderen Regeln gespielt, in einer anderen Version. Er lässt sich hier nicht mehr abspielen.",
   "watch.error.damaged": "Diese Datei ist beschädigt. Lass sie dir noch einmal schicken.",
+  "guide.title": "Tutorial",
+  "guide.new": "Zum ersten Mal hier?",
+  "guide.info":
+    "Das Tutorial zeigt dir in einem kleinen Kampf, wie alles geht. Du kannst jeden Schritt überspringen und jederzeit aufhören.",
+  "guide.start": "Tutorial starten",
+  "guide.no": "Nein danke",
+  "guide.next": "Weiter",
+  "guide.last": "Verstanden",
+  "guide.step": "{now} von {all}",
+  "guide.leave": "Tutorial beenden",
+  "guide.done": "Zur eigenen Armee",
   "practice.title": "Übungen",
   "practice.intro": "Kleine Kämpfe mit je einer Idee. Am besten der Reihe nach.",
   "practice.leave": "← Zurück",

@@ -231,6 +231,17 @@ export const en = {
   "watch.error.older":
     "This battle was played under other rules, in another version. It can no longer be shown here.",
   "watch.error.damaged": "This file is damaged. Ask for it once more.",
+  "guide.title": "Tutorial",
+  "guide.new": "First time here?",
+  "guide.info":
+    "The tutorial shows you how everything works in one small battle. You can skip every step and stop whenever you like.",
+  "guide.start": "Start the tutorial",
+  "guide.no": "No thanks",
+  "guide.next": "Next",
+  "guide.last": "Got it",
+  "guide.step": "{now} of {all}",
+  "guide.leave": "Leave the tutorial",
+  "guide.done": "On to my own army",
   "practice.title": "Practice",
   "practice.intro": "Small battles with one idea each. Best played in order.",
   "practice.leave": "← Back",

@@ -139,6 +139,24 @@ export const en = {
   "free.great-battle": "Great battle",
   "free.clash-of-titans": "Clash of titans",
   "free.own-army": "An army of your own",
+  "map.first-yard": "The first yard",
+  "battle.first-steps": "First steps",
+  "battle.first-steps.step.welcome":
+    "Welcome! Blue is yours, green are the enemies. It is the turn of whoever has the arrow above them. The bar at the top shows who follows.",
+  "battle.first-steps.step.move":
+    "It is your crossbow's turn. Drag the figure onto a bright field, or tap the field twice. Go a little closer.",
+  "battle.first-steps.step.barrel":
+    "Tap the powder keg between the orcs twice. Shooters shoot at it, everybody else kicks it from right beside it. It explodes, so keep your distance!",
+  "battle.first-steps.step.strike":
+    "Enemies in reach have a ring. One tap shows what an attack would do, another one strikes. Whoever stands right beside you strikes back.",
+  "battle.first-steps.step.ask":
+    "Tap an enemy that is not a target right now: the board shows where they can go and whom they can hit. That tells you where it is safe.",
+  "battle.first-steps.step.push":
+    "Your guard can push: stand next to an orc, choose “Push” below and then the orc. They fly two hexes. Whoever falls into a hole is gone at once.",
+  "battle.first-steps.step.help":
+    "Not sure? “Suggest” in the menu at the top left shows you a good move. “Undo” helps after a slip of the finger.",
+  "battle.first-steps.step.win":
+    "That is all you need. Defeat the remaining orcs! After that you put together an army of your own, and every victory makes it better.",
   "map.drill-yard": "Drill yard",
   "map.drill-ledge": "The narrow ledge",
   "map.drill-ice": "The sheet of ice",

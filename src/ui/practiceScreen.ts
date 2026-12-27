@@ -1,6 +1,7 @@
 // The practice battles of a story as cards, in the order in which they build on each other.
 import { storyText, t } from "../i18n/i18n.ts";
 import type { BattleDef, StoryPack } from "../story/types.ts";
+import { button } from "./button.ts";
 import { el } from "./el.ts";
 import { battleHash, benchHash, practiceHash, puzzlesHash, storyHash } from "./route.ts";
 
@@ -12,7 +13,11 @@ export const puzzlesOf = ({ battles }: Pick<StoryPack, "battles">): readonly Bat
 
 /** Neither to practise nor to solve: a battle that a story shows on its own. */
 export const openBattles = ({ battles }: Pick<StoryPack, "battles">): readonly BattleDef[] =>
-  battles.filter(({ practice, puzzle }) => !practice && !puzzle);
+  battles.filter(({ practice, puzzle, guide }) => !practice && !puzzle && !guide);
+
+/** The battle that explains the game. */
+export const tutorialOf = ({ battles }: Pick<StoryPack, "battles">): BattleDef | null =>
+  battles.find(({ guide }) => guide) ?? null;
 
 export const lessonOf = ({ texts }: Pick<StoryPack, "texts">, { id }: BattleDef): string =>
   storyText(texts, `battle.${id}.lesson`);
@@ -23,6 +28,36 @@ export function backLink(story: StoryPack, { practice, puzzle }: BattleDef): HTM
   return practice
     ? el("a", { class: "button", attrs: { href: practiceHash(story.id) } }, t("practice.back"))
     : el("a", { class: "button", attrs: { href: storyHash(story.id) } }, t("battle.back"));
+}
+
+export function tutorialLink(story: StoryPack): HTMLElement[] {
+  const def = tutorialOf(story);
+  return def
+    ? [el("a", { class: "button", attrs: { href: battleHash(story.id, def.id) } }, t("guide.title"))]
+    : [];
+}
+
+/** For somebody who is here for the first time. `onNo`: does not want to be asked again. */
+export function tutorialInvite(story: StoryPack, onNo: () => void): HTMLElement[] {
+  const def = tutorialOf(story);
+  if (!def) return [];
+  const no = () => {
+    onNo();
+    element.remove();
+  };
+  const element = el(
+    "section",
+    { class: "invite" },
+    el("h2", {}, t("guide.new")),
+    el("p", {}, t("guide.info")),
+    el(
+      "div",
+      { class: "camp-ways" },
+      el("a", { class: "button primary", attrs: { href: battleHash(story.id, def.id) } }, t("guide.start")),
+      button(t("guide.no"), no),
+    ),
+  );
+  return [element];
 }
 
 /** Nothing where there is nothing to practise. */

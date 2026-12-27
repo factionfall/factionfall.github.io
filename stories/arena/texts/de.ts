@@ -141,6 +141,24 @@ export const de = {
   "free.great-battle": "Große Schlacht",
   "free.clash-of-titans": "Kampf der Titanen",
   "free.own-army": "Eigene Armee",
+  "map.first-yard": "Der erste Hof",
+  "battle.first-steps": "Erste Schritte",
+  "battle.first-steps.step.welcome":
+    "Willkommen! Blau gehört dir, Grün sind die Gegner. Wer den Pfeil über sich hat, ist dran. Oben siehst du, wer danach kommt.",
+  "battle.first-steps.step.move":
+    "Dein Armbrustschütze ist dran. Zieh ihn auf ein helles Feld, oder tippe es zweimal an. Geh etwas näher heran.",
+  "battle.first-steps.step.barrel":
+    "Tippe das Pulverfass zwischen den Orks zweimal an. Schützen schießen darauf, alle anderen treten es von nebenan weg. Es explodiert, also halte Abstand!",
+  "battle.first-steps.step.strike":
+    "Gegner in Reichweite haben einen Ring. Einmal tippen zeigt, was der Angriff bringt, noch einmal schlägt zu. Wer direkt daneben steht, schlägt zurück.",
+  "battle.first-steps.step.ask":
+    "Tippe einen Gegner an, der gerade kein Ziel ist: Das Feld zeigt, wohin er laufen und wen er treffen kann. So weißt du, wo es sicher ist.",
+  "battle.first-steps.step.push":
+    "Deine Schildwache kann stoßen: Stell sie neben einen Ork, wähle unten „Wegstoßen“, dann den Ork. Er fliegt zwei Felder weit. Fällt er in ein Loch, ist er weg.",
+  "battle.first-steps.step.help":
+    "Unsicher? Im Menü oben links macht dir „Vorschlag“ einen guten Zug vor. „Zurücknehmen“ hilft, wenn du dich vertippt hast.",
+  "battle.first-steps.step.win":
+    "Mehr brauchst du nicht. Besiege die übrigen Orks! Danach stellst du deine eigene Armee zusammen, und sie wird mit jedem Sieg besser.",
   "map.drill-yard": "Übungshof",
   "map.drill-ledge": "Der schmale Steg",
   "map.drill-ice": "Die Eisfläche",

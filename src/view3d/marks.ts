@@ -139,7 +139,17 @@ export function markPicture(
   theme: Theme,
   { active, hovered }: { readonly active: Hex | null; readonly hovered: Hex | null },
 ): void {
-  const { battle, targets, chosen, reach, preview, motion, closing = [], landings = [] } = picture;
+  const {
+    battle,
+    targets,
+    chosen,
+    reach,
+    preview,
+    motion,
+    closing = [],
+    landings = [],
+    pointed = [],
+  } = picture;
   const { accent, text, highlight } = theme.colours;
   const factionColour = (id: string) => theme.factions[id]?.colour ?? accent;
   marks.clear();
@@ -175,6 +185,10 @@ export function markPicture(
       marks.tile(hex, text, 0.22);
       marks.ring(hex, text, 0.85, 0.8, 0.86);
     }
+  }
+  for (const hex of pointed) {
+    marks.tile(hex, highlight, 0.3, 0.7);
+    marks.ring(hex, highlight, 1, 0.72, 0.92);
   }
   if (reach) {
     for (const hex of reach.moves) marks.tile(hex, factionColour(reach.faction), 0.4);

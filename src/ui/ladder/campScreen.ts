@@ -10,7 +10,7 @@ import { button, sureButton } from "../button.ts";
 import { type Channel, channelRow } from "../channelRow.ts";
 import { el } from "../el.ts";
 import { withKey } from "../keys.ts";
-import { practiceLink, puzzlesLink } from "../practiceScreen.ts";
+import { practiceLink, puzzlesLink, tutorialLink } from "../practiceScreen.ts";
 import { fightHash, freeHash } from "../route.ts";
 import { watchLink } from "../watchScreen.ts";
 import type { UnitPicture } from "../world/worldInfo.ts";
@@ -203,6 +203,7 @@ const morePage = (
       ...freeLink(def, freeHash(story.id, def.id)),
       ...onslaughtLink(story, def),
       ...puzzlesLink(story),
+      ...tutorialLink(story),
       ...practiceLink(story),
       watchLink(story),
     ),

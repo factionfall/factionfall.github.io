@@ -307,6 +307,7 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] The red pit (`fierce`, D119) and the grove of the healing trees (`soothes`, D120), with three plans and three laws
 - [x] Four more lessons (red sand, healing tree, pond, announced blow) and six more puzzles with red sand and ponds
 - [x] README like the start page of the game, with pictures made by `npm run pictures`, asked for by the maintainer
+- [x] A tutorial that nobody has to play: one battle, eight steps, offered once to whoever is new, asked for by the maintainer (D121)
 - [ ] More that only this mode can do (`docs/stories/arena.md` §5), after the maintainer has played it
 - [ ] The Great Ebb in three dimensions as well, if the maintainer likes the look
 
