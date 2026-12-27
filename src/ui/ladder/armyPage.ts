@@ -10,6 +10,7 @@ import type { LadderDef, StoryPack } from "../../story/types.ts";
 import { button } from "../button.ts";
 import { el } from "../el.ts";
 import type { UnitPicture } from "../world/worldInfo.ts";
+import { familyTree } from "./familyTree.ts";
 import type { OnGear } from "./gearCards.ts";
 import { itemName, itemTexts } from "./gearCards.ts";
 import { type OnLearn, perkTree } from "./perkCards.ts";
@@ -115,6 +116,7 @@ export function squadPage(
     tree(story, state, squad, called, on.onRise),
     ...perkTree(story, def, state, squad, called, on.onLearn),
     ...carries(story, def, state, squad, called, on.onGive),
+    ...familyTree(story, def, state, squad, picture),
     ...leaving(story, def, state, squad, called, on.onDismiss),
   ];
 }

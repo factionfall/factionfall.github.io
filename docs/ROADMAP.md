@@ -200,6 +200,7 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] Experience for deeds, not only for standing
 - [x] Levels by experience alone, with a choice at each (D108)
 - [x] Late battles: rage from round 10 on, at most 18 rounds instead of 30
+- [x] Family tree: who has become whom, and all ways to merge as pictures
 - [x] Equipment between the battles (`docs/stories/arena.md` §7, D53)
 - [x] Traps that somebody sets (GD §6, D54)
 - [x] Levers that change the ground (GD §6, D55)

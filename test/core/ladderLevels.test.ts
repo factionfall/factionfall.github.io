@@ -80,7 +80,8 @@ test("whoever merges keeps the higher level with what was chosen for it", () => 
     top({ id: "a2", unit: "medic", level: 2, growths: ["sharp"] }),
   ];
   const [merged] = merge(mini, def, army(...pair), 9, ["a1", "a2"], "launcher").squads;
-  assert.deepEqual(merged, { id: "a1", unit: "launcher", experience: 0, level: 2, growths: ["sharp"] });
+  const from = [{ unit: "slinger" }, { unit: "medic" }];
+  assert.deepEqual(merged, { id: "a1", unit: "launcher", experience: 0, level: 2, growths: ["sharp"], from });
 });
 
 test("storage only gives back what is possible", () => {

@@ -423,6 +423,7 @@ export const de = {
   "army.all": "← Alle",
   "army.before": "Voriger",
   "army.next": "Nächster",
+  "army.family": "Stammbaum",
   "army.tree": "Aufstieg",
   "perk.title": "Talentbaum",
   "perk.later": "Ab Stufe {level} zu lernen.",

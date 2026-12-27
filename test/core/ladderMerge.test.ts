@@ -48,7 +48,8 @@ test("the new one takes the first place, costs its price and keeps the higher le
   assert.ok(first && second && third);
   const levels = { ...state, squads: [{ ...first, level: 1 }, { ...second, level: 2 }, third] };
   const after = merge(mini, def, levels, 0, ["a2", "a1"], "launcher");
-  assert.deepEqual(after.squads, [{ id: "a1", unit: "launcher", experience: 0, level: 2 }, third]);
+  const from = [{ unit: "slinger" }, { unit: "medic" }];
+  assert.deepEqual(after.squads, [{ id: "a1", unit: "launcher", experience: 0, level: 2, from }, third]);
   assert.deepEqual(after.purse, { credits: 1 });
   assert.throws(() => merge(mini, def, after, 0, ["a1", "a3"], "launcher"), /cannot become/);
   assert.throws(() => merge(mini, def, levels, 0, ["a1", "a2"], "medic"), /cannot become/);
@@ -83,7 +84,15 @@ test("those who have merged can go on, and nobody can recruit them", () => {
   const state = army(["slinger", "medic", "welder"], { won: 1, purse: { credits: 30 } });
   const once = merge(mini, higher, state, 0, ["a1", "a2"], "winch");
   const twice = merge(mini, higher, once, 0, ["a1", "a3"], "chemist");
-  assert.deepEqual(twice.squads, [{ id: "a1", unit: "chemist", experience: 0 }]);
+  const from = [{ unit: "winch", from: [{ unit: "slinger" }, { unit: "medic" }] }, { unit: "welder" }];
+  assert.deepEqual(twice.squads, [{ id: "a1", unit: "chemist", experience: 0, from }]);
+  // Storage keeps them, but nobody whom the story does not know any more
+  const stored = (of: unknown) =>
+    readLadder(mini, higher, { ...twice, squads: [{ ...twice.squads[0], from: of }] })?.squads[0]?.from;
+  assert.deepEqual(stored(from), from);
+  assert.deepEqual(stored([{ unit: "ghost", from }, null, { unit: "welder" }]), undefined);
+  assert.deepEqual(stored([{ unit: "ghost" }, { unit: "welder", name: "x" }]), [{ unit: "welder" }]);
+  for (const wrong of ["welder", [], {}, [7]]) assert.equal(stored(wrong), undefined);
   assert.deepEqual(twice.purse, { credits: 6 });
   assert.ok(recruitsOf(higher, state, 99).every((unit) => unit !== "winch" && unit !== "chemist"));
   const { open, locked } = rosterOf(higher, "amber", 99);

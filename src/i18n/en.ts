@@ -413,6 +413,7 @@ export const en = {
   "army.all": "← All",
   "army.before": "Previous",
   "army.next": "Next",
+  "army.family": "Family tree",
   "army.tree": "Rising",
   "perk.title": "Talent tree",
   "perk.later": "To be learned from level {level} on.",

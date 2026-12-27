@@ -372,7 +372,7 @@ So an army grows and still loses one day; what counts is how far it gets.
 A squad can be let go for a part of what it has cost (`refund`), except the last one: it makes room for somebody else, and it always costs something.
 Two experienced squads of different roles can become one strong one (`merges`): that frees a place, and the player gives up two ways to fight for one that takes a lot.
 A ladder lists the ways: who can go them, what they become, from which battle on and for how much. Who the two are decides the result, and whoever has merged can go on merging
-where there is a way for them. Roles that only come from merging are never for sale. The camp shows what becomes of whom before anybody has to decide. Whoever can only come about this way has a star ✦ for each tier (`tier`), at the name, above the head
+where there is a way for them. Roles that only come from merging are never for sale. The camp shows what becomes of whom before anybody has to decide. Whoever has merged remembers who they were (`from`): the family tree on their page. Whoever can only come about this way has a star ✦ for each tier (`tier`), at the name, above the head
 and in the order of turns, and with each tier one more thing to do. The stars ★ of the ranks are others.
 **Experience** (`experience`): after a victory everybody who still stands learns, and more for deeds: the most damage, each routed enemy, each time somebody else was healed, shielded, warded or roused, up
 to a limit. Whoever fell learns as much as from a defeat. After a defeat deeds do not count, or it would pay to rout somebody and to retreat.

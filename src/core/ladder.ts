@@ -26,7 +26,12 @@ export type LadderSquad = {
   readonly name?: number;
   /** Missing = none so far. */
   readonly deeds?: Deeds;
+  /** The two who have become this one, the first one first. Missing = nobody, or from before anybody remembered. */
+  readonly from?: readonly Ancestor[];
 };
+
+/** Whoever has merged into somebody else, with those before them. */
+export type Ancestor = Pick<LadderSquad, "unit" | "name" | "from">;
 
 /** Plain JSON: what is kept between two battles. */
 export type LadderState = {

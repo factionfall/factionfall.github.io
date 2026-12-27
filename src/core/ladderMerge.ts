@@ -1,7 +1,15 @@
 // Two squads of a ladder become one (GAME_DESIGN §6): a strong one, and a place in the army is free again. Who they are decides
 // what they can become, and those who have become one can go on merging where the story has something for them.
 import type { Amounts, LadderDef, LadderMergeDef } from "../story/types.ts";
-import { formerOf, type LadderSquad, type LadderState, openRoles, pay, stepOf } from "./ladder.ts";
+import {
+  type Ancestor,
+  formerOf,
+  type LadderSquad,
+  type LadderState,
+  openRoles,
+  pay,
+  stepOf,
+} from "./ladder.ts";
 import { addDeeds } from "./ladderDeeds.ts";
 import { putAway } from "./ladderGear.ts";
 import { pointsOf } from "./ladderPerks.ts";
@@ -132,9 +140,37 @@ export function merge(
             ...(growths && { growths }),
             ...(name !== undefined && { name }),
           },
+          from: pair.map(ancestorOf),
           ...(pair.some(({ deeds }) => deeds) && { deeds: pair.map((one) => one.deeds).reduce(addDeeds) }),
         },
       ];
     }),
   };
+}
+
+const ancestorOf = ({ unit, name, from }: Ancestor): Ancestor => ({
+  unit,
+  ...(name !== undefined && { name }),
+  ...(from && { from }),
+});
+
+/** Deeper than any story goes: storage could hold anything. */
+const GENERATIONS = 8;
+
+/** From storage: whoever is not known any more is left out, with those before them. */
+export function readAncestors(rules: Rules, squad: LadderSquad): LadderSquad {
+  const { from, ...bare } = squad;
+  const known = ancestorsIn(rules, from, GENERATIONS);
+  return known.length > 0 ? { ...bare, from: known } : bare;
+}
+
+function ancestorsIn(rules: Rules, stored: unknown, deep: number): readonly Ancestor[] {
+  if (!Array.isArray(stored) || deep === 0) return [];
+  return stored.slice(0, 2).flatMap((one: Partial<Ancestor> | null) => {
+    const unit = rules.units.find(({ id }) => id === one?.unit)?.id;
+    if (unit === undefined) return [];
+    const from = ancestorsIn(rules, one?.from, deep - 1);
+    const name = Number.isSafeInteger(one?.name) ? { name: Number(one?.name) } : {};
+    return [{ unit, ...name, ...(from.length > 0 && { from }) }];
+  });
 }

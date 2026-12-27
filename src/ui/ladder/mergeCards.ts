@@ -1,15 +1,15 @@
 // In the camp of a ladder: two squads become one. Tick two, see what they can be, pay.
 import type { LadderSquad, LadderState } from "../../core/ladder.ts";
-import { formsOf, fusionsOf, mergersOf, openMerges } from "../../core/ladderMerge.ts";
+import { fusionsOf, mergersOf, openMerges } from "../../core/ladderMerge.ts";
 import { unitDef } from "../../core/rules.ts";
-import { language, t } from "../../i18n/i18n.ts";
+import { t } from "../../i18n/i18n.ts";
 import type { LadderDef, StoryPack } from "../../story/types.ts";
 import { unitName } from "../battle/names.ts";
 import { tickCards } from "../choiceCards.ts";
 import { el } from "../el.ts";
 import { fold, reveal } from "../fold.ts";
-import { amountsText } from "../world/worldEventText.ts";
 import type { UnitPicture } from "../world/worldInfo.ts";
+import { mergeWays } from "./familyTree.ts";
 import { calledText, levelText, priced, talentsOf, talentText, unitCard } from "./unitCards.ts";
 
 export type OnMerge = (ids: readonly string[], unit: string) => void;
@@ -37,7 +37,7 @@ export function mergeSection(
         fold(
           "ways merge-ways",
           el("summary", {}, t("ladder.mergeWays")),
-          waysList(story, def, state, victories),
+          mergeWays(story, def, state, victories, picture),
         ),
         ...(squads.length > 0
           ? chooser(story, def, state, victories, squads, picture, onMerge)
@@ -96,35 +96,4 @@ function chooser(
     }),
     outcome,
   ];
-}
-
-/** One line for each way, those that are still to come included. */
-function waysList(story: StoryPack, def: LadderDef, state: LadderState, victories: number): HTMLElement {
-  const open = openMerges(def, state, victories);
-  const nameOf = (role: number) => unitName(story, def.armies[state.faction]?.[role] ?? "");
-  const listOf = (type: "conjunction" | "disjunction", roles: readonly number[]) =>
-    new Intl.ListFormat(language(), { type }).format(roles.map(nameOf));
-  const lines = (def.merges ?? []).map((merge) => {
-    const [unit = ""] = formsOf(story, def, state.faction, merge);
-    const values = {
-      unit: unitName(story, unit),
-      cost: amountsText(story, merge.cost),
-      rank:
-        merge.from > 1
-          ? t("ladder.mergeRank", { rank: "★".repeat(merge.from - 1) })
-          : t("ladder.mergeRankFirst"),
-    };
-    const text = merge.with
-      ? t("ladder.mergeWay", { ...values, who: listOf("disjunction", merge.with) })
-      : merge.of.length === 2
-        ? t("ladder.mergeWayBoth", { ...values, who: listOf("conjunction", merge.of) })
-        : t("ladder.mergeWayAny", values);
-    const later = !open.includes(merge) && merge.battle;
-    return el(
-      "li",
-      { class: open.includes(merge) ? "" : "muted" },
-      text + (later ? ` · ${t("ladder.mergeFrom", { battle: later })}` : ""),
-    );
-  });
-  return el("ul", {}, ...lines);
 }

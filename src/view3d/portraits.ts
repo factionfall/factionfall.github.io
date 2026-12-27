@@ -66,8 +66,8 @@ function createStudio() {
   return (figure: Figure, high: number, whole: boolean): HTMLCanvasElement => {
     // From further away if it would not fit
     const far = Math.max(1, high / 1.2);
-    camera.position.set(0, (whole ? 1.5 : 1.75) * high, (whole ? 7.6 : 4.2) * far);
-    camera.lookAt(0, (whole ? 1.12 : 1.62) * high, 0);
+    camera.position.set(0, (whole ? 1.6 : 1.75) * high, (whole ? 8.4 : 4.2) * far);
+    camera.lookAt(0, (whole ? 1.22 : 1.62) * high, 0);
     scene.add(figure.body);
     renderer.render(scene, camera);
     scene.remove(figure.body);

@@ -4,6 +4,7 @@ import { challengeOf, type LadderSquad, type LadderState } from "./ladder.ts";
 import { readDeeds } from "./ladderDeeds.ts";
 import { readGear } from "./ladderGear.ts";
 import { readGrowths } from "./ladderLevels.ts";
+import { readAncestors } from "./ladderMerge.ts";
 import { ordersOf } from "./ladderOrders.ts";
 import { readPerks } from "./ladderPerks.ts";
 import { readWager } from "./ladderWager.ts";
@@ -44,7 +45,7 @@ export function readLadder(rules: Rules, def: LadderDef, stored: unknown): Ladde
       purse: paid,
       challenge: next,
       squads: readDeeds(def, { faction, seed, fought, squads }).map((squad) =>
-        readPerks(rules, def, readGrowths(rules, def, squad)),
+        readAncestors(rules, readPerks(rules, def, readGrowths(rules, def, squad))),
       ),
       ...readGear(rules, def, squads, state.gear),
     },
