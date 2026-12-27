@@ -754,7 +754,8 @@ export const de = {
   "heirloom.blood-pact": "Blutpakt",
   "heirloom.blood-pact.info": "Alle: Angriff +2, Rüstung −1.",
   "heirloom.lead-soles": "Bleisohlen",
-  "heirloom.lead-soles.info": "Niemand kann eure Kämpfer mehr stoßen oder ziehen. Dafür alle: Initiative −2.",
+  "heirloom.lead-soles.info":
+    "Niemand kann eure Kämpfer mehr stoßen, ziehen oder betäuben. Dafür alle: Initiative −2.",
   "heirloom.locked-shields": "Schildwall",
   "heirloom.locked-shields.info": "Alle beginnen jeden Kampf mit 6 mehr Schild.",
   "heirloom.war-chest": "Kriegskasse",

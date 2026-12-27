@@ -546,6 +546,12 @@
   text-shadow: 0 0 3px #000;
 }
 
+/* The turn that is lost */
+.order-chip.stunned {
+  opacity: 0.55;
+  border-style: dashed;
+}
+
 /* Whoever has merged, once for each time */
 .order-chip[data-stars] {
   position: relative;

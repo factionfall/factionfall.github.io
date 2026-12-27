@@ -248,6 +248,9 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
     case "squadPoisoned":
       add("poison", IMPACT / 2, event.squad, hexOf(event.target));
       return;
+    case "squadStunned":
+      add("strike", IMPACT, event.squad, hexOf(event.target), hexOf(event.squad) ?? undefined);
+      return;
     case "poisonHurt":
       add("poison", IMPACT / 2, null, hexOf(event.squad));
       return;
@@ -259,6 +262,7 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
     case "barrierRaised":
     case "roundStarted":
     case "turnStarted":
+    case "turnLost":
     case "barriersFell":
     case "fireSpread":
     case "firesOut":

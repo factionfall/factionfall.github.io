@@ -445,8 +445,12 @@ export function frameOf(beat: Beat, time: number): Frame {
       case "squadPoisoned":
       case "squadRoused":
       case "squadWarded":
+      case "squadStunned":
         area.push(hexOf(before, event.target));
         if (!ordered) cast(event.squad, hexOf(before, event.target));
+        break;
+      case "turnLost":
+        suffer(event.squad);
         break;
       case "squadRouted": {
         // Already on its way down

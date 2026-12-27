@@ -163,11 +163,11 @@ const demons = [
   }),
 ];
 
-// Slow and hard to hurt. Bombs instead of magic
+// Slow and hard to hurt. Bombs instead of magic, and hammers that stun: nobody else can do that
 const dwarves = [
   ranks({
     ...{ id: "dwarves.axeman", health: 35, attack: 11, armour: 3, speed: 3, initiative: 6, range: 1 },
-    later: { use: "push", range: 1, distance: 1 },
+    later: { use: "stun", range: 1, reload: 3 },
   }),
   ranks({ id: "dwarves.marksman", health: 23, attack: 9, armour: 2, speed: 3, initiative: 7, range: 4 }),
   ranks({
@@ -187,6 +187,7 @@ const dwarves = [
   }),
   ranks({
     ...{ id: "dwarves.hammerer", health: 28, attack: 10, armour: 3, speed: 3, initiative: 8, range: 2 },
+    ability: { use: "stun", range: 2, reload: 3 },
     later: { use: "push", range: 2, distance: 1, reload: 1 },
   }),
   ranks({

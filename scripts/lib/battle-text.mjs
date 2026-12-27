@@ -128,6 +128,10 @@ export function eventText(event) {
       return `${event.squad} rouses ${event.target}: +${event.percent} %`;
     case "squadWarded":
       return `${event.squad} wards ${event.target}: ${event.hits} hits`;
+    case "squadStunned":
+      return `${event.squad} stuns ${event.target}`;
+    case "turnLost":
+      return `${event.squad} is stunned and loses the turn`;
     case "squadPassed":
       return `${event.squad} passes the gate ${place(event.from)} > ${place(event.to)}`;
     case "areaStruck":
@@ -269,6 +273,7 @@ function squadText(rules, battle, squad) {
         squad.power > 0 && `power ${squad.power}`,
         squad.shield > 0 && `shield ${squad.shield}`,
         squad.ward > 0 && `ward ${squad.ward}`,
+        squad.stun && `stun ${squad.stun}`,
         squad.boost > 0 && `boost ${squad.boost}`,
         squad.charge > 0 && `charge ${squad.charge}`,
         squad.reload.some(Boolean) && `reload ${squad.reload.join("/")}`,

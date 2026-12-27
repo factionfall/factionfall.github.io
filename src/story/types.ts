@@ -297,6 +297,8 @@ export type AbilityDef = { readonly range?: number } & (
   | { readonly use: "heal"; readonly amount: number }
   // Health lost at the start of each of the next `turns` turns
   | { readonly use: "poison"; readonly amount: number; readonly turns: number }
+  // An enemy loses the next turn. Never twice in a row, and nobody who is `steady`. A unit needs `reload` for it
+  | { readonly use: "stun" }
   // Hits friend and foe up to `radius` hexes around the target. `attack` replaces that of the unit.
   // The range has to be given and larger than the radius, because the user must stay outside
   | {

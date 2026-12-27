@@ -243,7 +243,7 @@ Values with the first talent of each choice, without levels and equipment.
 | Shieldbearer | 39 / 48 / 58 | 9 / 10 / 12 | 1 | Bar the way |
 | Runesmith | 26 / 32 / 38 | 7 / 8 / 9 | 2 | Shield |
 | Bombardier | 27 / 33 / 40 | 9 / 10 / 12 | 1 | Blast |
-| Hammer thrower | 28 / 34 / 41 | 10 / 12 / 13 | 2 | – |
+| Hammer thrower | 28 / 34 / 41 | 10 / 12 / 13 | 2 | Stun |
 | Hook thrower | 32 / 39 / 47 | 9 / 10 / 12 | 1 | Pull |
 | Cannoneer | 22 / 27 / 33 | 12 / 14 / 16 | 5 | – |
 | Stone golem | 58 / 71 / 86 | 12 / 14 / 16 | 1 | – |

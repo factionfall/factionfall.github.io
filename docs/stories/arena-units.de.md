@@ -243,7 +243,7 @@ Werte mit dem jeweils ersten Talent der Auswahl, ohne Stufen und Ausrüstung.
 | Schildträger | 39 / 48 / 58 | 9 / 10 / 12 | 1 | Sperren |
 | Runenschmied | 26 / 32 / 38 | 7 / 8 / 9 | 2 | Schützen |
 | Bombenwerfer | 27 / 33 / 40 | 9 / 10 / 12 | 1 | Beschuss |
-| Hammerwerfer | 28 / 34 / 41 | 10 / 12 / 13 | 2 | – |
+| Hammerwerfer | 28 / 34 / 41 | 10 / 12 / 13 | 2 | Betäuben |
 | Hakenwerfer | 32 / 39 / 47 | 9 / 10 / 12 | 1 | Heranziehen |
 | Kanonier | 22 / 27 / 33 | 12 / 14 / 16 | 5 | – |
 | Steingolem | 58 / 71 / 86 | 12 / 14 / 16 | 1 | – |

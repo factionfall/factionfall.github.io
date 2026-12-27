@@ -42,6 +42,8 @@ const THREAT = 4;
 const THREAT_ROUT = 30;
 /** One turn of reloading. Only decides between equals: nobody uses up an ability for nothing. */
 const RELOAD = 1;
+/** For each point of its attack, of a squad that loses its next turn: about what a blow would have cost, besides the threat. */
+const STUNNED = 5;
 const HEIGHT = 3;
 /** Percent of its attack that a squad gains beside a banner, for one point. */
 const RALLY = 25;
@@ -114,11 +116,11 @@ export function rate(rules: Rules, distances: Distances, battle: BattleState, si
 }
 
 /** What the end of the round would take. As if it were lost already for whoever has had their turn. */
-function announced({ health, shield, acted }: Squad, coming: number): number {
+function announced({ health, shield, acted, stun }: Squad, coming: number): number {
   const harm = Math.min(coming, health + shield);
   if (harm === 0) return 0;
   const loss = harm * HEALTH + (harm >= health + shield ? PRESENCE : 0);
-  return acted ? loss : Math.floor((loss * ESCAPES) / 100);
+  return acted || stun === "coming" ? loss : Math.floor((loss * ESCAPES) / 100);
 }
 
 const piecesOf = (loot: BattleState["spoils"][Side]): number =>
@@ -181,7 +183,7 @@ function worth(rules: Rules, distances: Distances, battle: BattleState, squad: S
     Math.max(1, SHIELD - Math.floor(battle.round / SHIELD_ROUNDS)) * (squad.shield + WARD * squad.ward) +
     Math.floor((FORCE * attack * promised(squad, charge)) / 100) +
     PRESENCE +
-    PRESENCE_ATTACK * attack +
+    (PRESENCE_ATTACK - (squad.stun === "coming" ? STUNNED : 0)) * attack +
     POWER * squad.power -
     RELOAD * squad.reload.reduce((sum, turns) => sum + turns, 0) +
     HEIGHT * heightAt(battle, squad.hex) +
@@ -207,13 +209,14 @@ function outlook(
   const attack = force > 0 ? Math.floor((usual * (100 + force)) / 100) : usual;
   const wayTo = distances.on(battle, squad.side)(squad.unit);
   const from = distances.numberOf(squad.hex);
+  const idle = squad.stun === "coming";
   let threat = 0;
   let way = Number.MAX_SAFE_INTEGER;
   for (const target of standing) {
     if (target.side === squad.side) continue;
     const cost = wayTo(from, distances.numberOf(target.hex));
     way = Math.min(way, cost);
-    if (cost > speed || target.ward > 0) continue;
+    if (idle || cost > speed || target.ward > 0) continue;
     const left = target.health + target.shield;
     const damage = Math.max(1, attack - distances.profile(target.unit).armour);
     const rout = isCaptain(battle, target) ? THREAT_CAPTAIN : THREAT_ROUT;

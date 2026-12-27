@@ -173,6 +173,7 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
       shield: [{ type: "squadShielded", ...own, shield: 6 }],
       rouse: [{ type: "squadRoused", ...own, percent: 100 }],
       ward: [{ type: "squadWarded", ...own, hits: 3 }],
+      stun: [{ type: "squadStunned", ...own, target: "d1" }],
       poison: [{ type: "squadPoisoned", ...own, target: "d1", damage: 3, turns: 3 }],
       walk: [{ type: "squadMoved", squad: "a1", path: [start, fromOffset(2, 1), fromOffset(3, 1)] }],
       surrender: [
@@ -218,7 +219,7 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
     const change = {
       a1: { boost: 100 },
       a2: { shield: 4, ward: 3 },
-      d1: { poison: { damage: 2, turns: 2 } },
+      d1: { poison: { damage: 2, turns: 2 }, ...(name === "stun" && { stun: "coming" }) },
     };
     const obstacles = name === "barrel" || name === "rest" ? { [hexKey(barrel)]: obstacle } : {};
     if (name === "spill" && vat) obstacles[hexKey(barrel)] = vat.id;

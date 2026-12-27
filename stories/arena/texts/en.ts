@@ -746,7 +746,7 @@ export const en = {
   "heirloom.blood-pact.info": "Everybody: attack +2, armour −1.",
   "heirloom.lead-soles": "Lead soles",
   "heirloom.lead-soles.info":
-    "Nobody can shove or pull your fighters any more. In return everybody: initiative −2.",
+    "Nobody can shove, pull or stun your fighters any more. In return everybody: initiative −2.",
   "heirloom.locked-shields": "Shield wall",
   "heirloom.locked-shields.info": "Everybody begins each battle with 6 more shield.",
   "heirloom.war-chest": "War chest",

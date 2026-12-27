@@ -30,6 +30,7 @@ export function squadFacts(story: StoryPack, squad: Squad): string[] {
   const force = forceOf(story, squad);
   if (force > 0) facts.push(t("squad.force", { times: timesText(force) }));
   if (squad.poison) facts.push(t("squad.poison", squad.poison));
+  if (squad.stun) facts.push(t(squad.stun === "coming" ? "squad.stunned" : "squad.awake"));
   if (squad.defending) facts.push(t("squad.defending"));
   return facts;
 }
@@ -98,6 +99,8 @@ function effectText(story: Pick<StoryPack, "texts">, ability: AbilityDef): strin
       return t("abilityInfo.heal", { amount: ability.amount });
     case "poison":
       return t("abilityInfo.poison", { amount: ability.amount, turns: ability.turns });
+    case "stun":
+      return t("abilityInfo.stun");
     case "barrier":
       return t("abilityInfo.barrier", { hexes: 1 + 2 * ability.spread, rounds: ability.rounds });
     case "rouse":

@@ -33,6 +33,7 @@ import {
   type Squad,
 } from "./state.ts";
 import { fallStones } from "./strikes.ts";
+import { loseTurn } from "./stun.ts";
 import { breakGround } from "./upheaval.ts";
 import { nextWave } from "./waves.ts";
 import { blow } from "./wind.ts";
@@ -194,7 +195,7 @@ function nextTurn(
   battle = aimed.battle;
   const events = [...soFar, ...rested.events, ...broken.events, ...aimed.events];
 
-  // More than once only if poison routs the squad whose turn begins, or if its blow comes down first
+  // More than once only if poison routs the squad whose turn begins, if its blow comes down first, or if it is stunned
   for (;;) {
     const cleared = nextWave(rules, battle, false);
     if (cleared) {
@@ -273,7 +274,14 @@ function nextTurn(
     const erupted = breakGround(rules, battle, started.battle);
     battle = erupted.battle;
     events.push(...started.events, ...erupted.events);
-    if (findSquad(battle, next.id)?.health) return { ok: true, battle, events };
+    if (!findSquad(battle, next.id)?.health) continue;
+    const idle = loseTurn(battle, next);
+    if (!idle) return { ok: true, battle, events };
+    // As at the end of any other turn
+    const rest = endOnGround(rules, idle.battle, next.id);
+    const gone = breakGround(rules, battle, rest.battle);
+    battle = gone.battle;
+    events.push(...idle.events, ...rest.events, ...gone.events);
   }
 }
 

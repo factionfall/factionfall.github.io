@@ -136,6 +136,10 @@ export type BattleEvent =
       readonly target: SquadId;
       readonly hits: number;
     }
+  /** It will lose its next turn. */
+  | { readonly type: "squadStunned"; readonly squad: SquadId; readonly target: SquadId }
+  /** Right after its `turnStarted`: that was all of its turn. */
+  | { readonly type: "turnLost"; readonly squad: SquadId }
   /** Comes before a `squadHit` for each squad in the area. `hexes` are those on the board, `target` included. */
   | {
       readonly type: "areaStruck";

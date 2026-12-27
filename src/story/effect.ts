@@ -50,10 +50,11 @@ export type EffectsLook = {
   readonly units?: Readonly<Record<string, EffectDefs>>;
   // By unit id. Missing = a bright bolt
   readonly shots?: Readonly<Record<string, ShotDef>>;
-  // All the time, around squads that are poisoned, have a shield, ward off hits, or whose next attack has more force
+  // All the time, around squads that are poisoned, have a shield, ward off hits, are stunned, or whose next attack has more force
   readonly poisoned?: readonly PuffDef[];
   readonly shielded?: readonly PuffDef[];
   readonly warded?: readonly PuffDef[];
+  readonly stunned?: readonly PuffDef[];
   readonly roused?: readonly PuffDef[];
   // All the time, on each hex that burns
   readonly burning?: readonly PuffDef[];

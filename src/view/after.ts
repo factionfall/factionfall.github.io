@@ -13,6 +13,7 @@ import { afterOrder } from "../core/battle/orders.ts";
 import { afterReserves } from "../core/battle/reserves.ts";
 import type { Changed } from "../core/battle/rhythm.ts";
 import { type BattleState, changeSquad, findSquad, type Side, type SquadId } from "../core/battle/state.ts";
+import { afterLosing } from "../core/battle/stun.ts";
 import { afterWave } from "../core/battle/waves.ts";
 import type { BattleEvent } from "../core/commands.ts";
 import { distance, type Hex, hexKey } from "../core/hex.ts";
@@ -63,6 +64,10 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
       return changeSquad(battle, event.target, { boost: event.percent });
     case "squadWarded":
       return changeSquad(battle, event.target, { ward: event.hits });
+    case "squadStunned":
+      return changeSquad(battle, event.target, { stun: "coming" });
+    case "turnLost":
+      return afterLosing(battle, event.squad);
     case "spellCast":
       return changeSquad(battle, event.squad, { power: event.power });
     case "terrainChanged": {
@@ -219,6 +224,8 @@ export function labelsOf(battle: BattleState, events: readonly BattleEvent[]): L
           text: `+${Object.values(event.loot).reduce((sum, one) => sum + one, 0)}`,
         },
       ];
+    if (event.type === "squadStunned") return label(event.target, "✷");
+    if (event.type === "turnLost") return label(event.squad, "✷");
     if (event.type === "squadHit") return label(event.target, event.warded ? "❖" : `−${event.damage}`);
     if (
       event.type === "squadFell" ||

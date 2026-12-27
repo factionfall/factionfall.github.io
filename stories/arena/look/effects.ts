@@ -279,6 +279,13 @@ export const effects: EffectsLook = {
       ...{ thick: 95, from: [0.95, 1.1], ring: true, turns: 0.6 },
     },
   ],
+  // Stars that go round above the head
+  stunned: [
+    {
+      ...{ many: 5, colours: ["#ffffff", "#ffe27a"], size: [0.34, 0.34], lasts: 1500, glows: true },
+      ...{ from: [0.42, 1.75], ring: true, turns: 1 },
+    },
+  ],
   // Embers that rise: the next blow of this one is worth getting out of the way
   roused: [
     {

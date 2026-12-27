@@ -207,7 +207,10 @@ export function startTurn(
   if (squad?.waited) return { battle: { ...battle, active: id }, events };
   const reload = squad?.reload.map((turns) => Math.max(0, turns - 1)) ?? [];
   const charge = squad ? gathered(rules, squad) : 0;
-  const after: BattleState = { ...changeSquad(battle, id, { reload, charge, defending: false }), active: id };
+  // Somebody can be stunned again only once a turn has begun that they can use
+  const stun = squad?.stun === "coming" ? squad.stun : null;
+  const change = { reload, charge, stun, defending: false };
+  const after: BattleState = { ...changeSquad(battle, id, change), active: id };
   if (!squad?.poison) return { battle: after, events };
 
   const { damage, turns } = squad.poison;

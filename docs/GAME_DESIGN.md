@@ -255,6 +255,9 @@ Each faction is played by a person or by the AI, in any mix. Two ways to play to
   - **Heal:** up to full health. Routed squads stay routed.
   - **Poison:** costs health at the start of the squad's next turns, past armour and shield, and can rout it. Poisons do not
     add up: the higher damage and the longer duration count.
+  - **Stun** (`stun`): an enemy loses the next turn: that of this round, or of the next one for whoever has acted already. The turn still begins and ends, so poison, reloading and the ground go on, and they strike
+    back as always. Never twice in a row: whoever has lost a turn cannot be stunned before their next one has begun. It always reloads, and nobody who is steady can be stunned, so leaders keep their turns.
+    A stunned squad has a ✷ above its head, and the turn it loses is pale in the order.
   - **Blast:** hits every squad in an area, friend and foe, with its own attack value. Armour, wounds, high ground and
     cover count, flanking does not. The user must stand outside the area, so whoever gets close to it is safe from it.
     It can aim at an empty hex, but must hit at least one enemy.

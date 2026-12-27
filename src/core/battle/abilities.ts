@@ -13,6 +13,7 @@ import { evenLuck, type Luck } from "./luck.ts";
 import { sightNow } from "./mist.ts";
 import { explode, hexesAround } from "./obstacles.ts";
 import { type BattleState, changeSquad, isStanding, type Squad } from "./state.ts";
+import { stun } from "./stun.ts";
 import { setTrap } from "./trap.ts";
 
 export type Effect = { readonly battle: BattleState; readonly events: readonly BattleEvent[] };
@@ -71,6 +72,8 @@ export function applyEffect(
       return target.side === squad.side ? ward(battle, squad, target, ability.hits) : "noTarget";
     case "heal":
       return target.side === squad.side ? heal(rules, battle, squad, target, ability) : "noTarget";
+    case "stun":
+      return target.side === squad.side ? "noTarget" : stun(rules, battle, squad, target);
     case "poison":
       return target.side === squad.side
         ? "noTarget"

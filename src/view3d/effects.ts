@@ -159,6 +159,7 @@ export class Effects {
       if (squad.poison) drift(look.poisoned, place, index);
       if (squad.shield > 0) drift(look.shielded, place, index);
       if (squad.ward > 0) drift(look.warded, place, index);
+      if (squad.stun === "coming") drift(look.stunned, place, index);
       if (hasForce(squad)) drift(look.roused, place, index);
     });
     for (const key of Object.keys(battle.fires)) {

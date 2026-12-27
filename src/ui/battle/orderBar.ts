@@ -22,7 +22,7 @@ export function orderBar(
 ): OrderBar {
   const element = el("ol", { class: "order-bar", attrs: { "aria-label": t("battle.order") } });
 
-  const chip = (battle: BattleState, squad: Squad, active: boolean) => {
+  const chip = (battle: BattleState, squad: Squad, active: boolean, stunned = false) => {
     const { health, tier = 0 } = unitDef(story, squad.unit);
     const leads = isCaptain(battle, squad);
     const values = t("squad.health", { health: squad.health, most: health });
@@ -31,6 +31,7 @@ export function orderBar(
       values,
       ...(active ? [t("battle.active")] : []),
       ...(leads ? [t("squad.captain")] : []),
+      ...(stunned ? [t("squad.stunned")] : []),
     ].join(", ");
     const colour = story.look.theme.factions[battle.sides[squad.side]]?.colour;
     return el(
@@ -39,7 +40,7 @@ export function orderBar(
       el(
         "button",
         {
-          class: `order-chip ${squad.side}${active ? " active" : ""}${leads ? " captain" : ""}`,
+          class: `order-chip ${squad.side}${active ? " active" : ""}${leads ? " captain" : ""}${stunned ? " stunned" : ""}`,
           vars: colour ? { "--faction": colour } : {},
           attrs: {
             type: "button",
@@ -61,12 +62,15 @@ export function orderBar(
       const { current, next: later } = turnQueue(story, battle);
       // A puzzle is over by then
       const next = battle.deadline === battle.round ? [] : later;
+      // Only the turn that is lost, not the one after it
+      const loses = (squad: Squad, later: boolean) =>
+        squad.stun === "coming" && later !== current.some(({ id }) => id === squad.id);
       element.replaceChildren(
-        ...current.map((squad) => chip(battle, squad, squad.id === battle.active)),
+        ...current.map((squad) => chip(battle, squad, squad.id === battle.active, loses(squad, false))),
         ...(next.length > 0
           ? [el("li", { class: "order-round" }, t("battle.round", { round: battle.round + 1 }))]
           : []),
-        ...next.map((squad) => chip(battle, squad, false)),
+        ...next.map((squad) => chip(battle, squad, false, loses(squad, true))),
       );
     },
   };

@@ -93,6 +93,10 @@ export function eventText(
       return t("event.squadRoused", { target: name(event.target), times: timesText(event.percent) });
     case "squadWarded":
       return t("event.squadWarded", { target: name(event.target), hits: event.hits });
+    case "squadStunned":
+      return t("event.squadStunned", { target: name(event.target) });
+    case "turnLost":
+      return t("event.turnLost", { squad: name(event.squad) });
     case "areaStruck":
       return t("event.areaStruck", { squad: name(event.squad), hexes: event.hexes.length });
     case "obstacleRolled": {

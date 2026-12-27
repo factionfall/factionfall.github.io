@@ -689,6 +689,7 @@ const ABILITIES = {
   shield: ["amount"],
   heal: ["amount"],
   poison: ["amount", "turns"],
+  stun: [],
   blast: ["radius", "attack"],
   barrier: ["rounds"],
   trap: ["harm"],
@@ -706,6 +707,8 @@ function checkAbilities(unit, abilities, terrain, most = MAX_ABILITIES) {
     const at = `${unit}: ability ${index}`;
     problems.push(...checkEffect(at, ability, terrain));
     const { reload = 1 } = ability;
+    // Or two of them could take turns with the same enemy for a whole battle
+    if (ability.use === "stun" && !ability.reload) problems.push(`${at} (stun): needs a reload`);
     if (!Number.isSafeInteger(reload) || reload < 1)
       problems.push(`${at} (${ability.use}): reload ${reload} is not a positive integer`);
   });
@@ -1712,6 +1715,7 @@ function checkEffects(pack, kit) {
     poisoned = [],
     shielded = [],
     warded = [],
+    stunned = [],
     roused = [],
     obstacles = {},
     grounds = {},
@@ -1739,7 +1743,7 @@ function checkEffects(pack, kit) {
   for (const id of Object.keys(grounds)) {
     if (!contentIds(pack).terrain.includes(id)) problems.push(`effects.grounds: "${id}" is no terrain`);
   }
-  const always = { poisoned, shielded, warded, roused, ...obstacles, ...grounds };
+  const always = { poisoned, shielded, warded, stunned, roused, ...obstacles, ...grounds };
   for (const [group, puffs] of Object.entries(always)) checkPuffs(`effects.${group}`, puffs);
   return problems;
 }
