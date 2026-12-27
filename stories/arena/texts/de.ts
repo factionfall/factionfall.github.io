@@ -553,6 +553,15 @@ export const de = {
   "doctrine.wreckers": "Abrisstrupp",
   "doctrine.wreckers.info":
     "Sie treten alles, was rollt: Felsbrocken und Pulverfässer. Halte Abstand, oder tritt zuerst.",
+  "doctrine.frost-bringers": "Frostbringer",
+  "doctrine.frost-bringers.info":
+    "Sie machen mit Frosttöpfen Eis und stoßen dich darüber. Stell dich nicht vor Stachelpfähle und Löcher.",
+  "doctrine.stone-wakers": "Steinwecker",
+  "doctrine.stone-wakers.info":
+    "Ihr Magnetstein zieht dich mitten unter sie. Komm ihm nicht zu nahe, oder weck ihn zuerst. Wer verteidigt, bleibt stehen.",
+  "doctrine.river-folk": "Flussleute",
+  "doctrine.river-folk.info":
+    "Sie bringen einen Fluss mit, der sie schneller zu dir trägt. Warte am Ufer, oder lass dich selbst tragen.",
   "doctrine.quarrymen": "Steinbrecher",
   "doctrine.quarrymen.info":
     "Wächter und Recken, dazu Rollsteine auf dem Feld. Steh nicht in einer Reihe mit einem Stein, oder stell dich direkt dahinter: Ohne Anlauf trifft er nicht.",
@@ -672,6 +681,15 @@ export const de = {
   "law.stormy-night": "Sturmnacht",
   "law.stormy-night.info":
     "Nebel kommt und geht, und nach jeder dritten Runde schiebt eine Böe alle um ein Hex weiter. Wer verteidigt, bleibt stehen.",
+  "law.deep-freeze": "Dauerfrost",
+  "law.deep-freeze.info":
+    "Vor jeder Armee stehen Frosttöpfe. Wo einer platzt, wird der Boden zu Eis und Feuer geht aus.",
+  "law.magnetism": "Magnetismus",
+  "law.magnetism.info":
+    "Vor jeder Armee steht ein Magnetstein. Wer ihn weckt, zieht alle ringsum heran, auch die eigenen Leute.",
+  "law.field-hospital": "Feldlazarett",
+  "law.field-hospital.info":
+    "Alle beginnen jeden Kampf mit einem Viertel weniger Leben, aber überall gibt es Heilbäume und Quellen.",
   "law.downpour": "Wolkenbruch",
   "law.downpour.info":
     "Überall steht Wasser, und Blitzkrüge stehen bereit. Feuer brennt darin nicht, aber ein Blitz trifft alle, die im selben Wasser stehen.",

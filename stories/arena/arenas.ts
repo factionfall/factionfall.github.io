@@ -664,6 +664,16 @@ export const ladder = {
     { id: "orchard", features: [{ obstacle: "heal-tree", count: [1, 1], columns: [4, 6] }] },
     // Two that each are known by themselves: nobody sees far, and nobody stays where they are
     { id: "stormy-night", mist: { every: 2, sight: 2 }, wind: { every: 3, force: 1, blows: [1, 4, 2, 5] } },
+    { id: "deep-freeze", features: [{ obstacle: "frost-pot", count: [1, 2], columns: [4, 6] }] },
+    { id: "magnetism", features: [{ obstacle: "lodestone", count: [1, 1], columns: [4, 6] }] },
+    // Everybody comes hurt, and there is something to be done about it everywhere
+    {
+      ...{ id: "field-hospital", wounds: 25 },
+      features: [
+        { obstacle: "heal-tree", count: [1, 1], columns: [4, 6] },
+        { terrain: "spring", count: [1, 2], size: [1, 2], columns: [3, 6] },
+      ],
+    },
     // Slow ground, but whoever is in it is harder to hit
     {
       id: "downpour",
@@ -823,6 +833,27 @@ export const ladder = {
         features: [
           { obstacle: "boulder", count: [1, 1], columns: [4, 6] },
           { obstacle: "barrel", count: [2, 2], columns: [4, 6] },
+        ],
+      },
+      // Three that move whoever stands in their way: over ice, towards a stone, with the water
+      {
+        id: "frost-bringers",
+        roles: [CHAMPION, GUARD, SHOOTER, CHAMPION, GUARD, SHOOTER, SKIRMISHER],
+        features: [
+          { obstacle: "frost-pot", count: [1, 2], columns: [4, 6] },
+          { obstacle: "thorn-post", count: [1, 1], columns: [4, 6] },
+        ],
+      },
+      {
+        id: "stone-wakers",
+        roles: [CHAMPION, FIGHTER, CHAMPION, SPECIALIST, FIGHTER, GUARD, SHOOTER],
+        features: [{ obstacle: "lodestone", count: [1, 1], columns: [4, 6] }],
+      },
+      {
+        id: "river-folk",
+        roles: [CHAMPION, SHOOTER, SKIRMISHER, CHAMPION, SHOOTER, FIGHTER, SKIRMISHER],
+        features: [
+          { terrain: "stream-east", turned: "stream-west", count: [1, 2], size: [2, 4], columns: [3, 6] },
         ],
       },
       // Whatever somebody has built up, now they have to find its weakness

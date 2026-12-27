@@ -548,6 +548,15 @@ export const en = {
   "doctrine.wreckers": "Wreckers",
   "doctrine.wreckers.info":
     "They kick everything that rolls: boulders and powder kegs. Keep away, or kick first.",
+  "doctrine.frost-bringers": "Frost bringers",
+  "doctrine.frost-bringers.info":
+    "They make ice with frost pots and push you across it. Do not stand in front of spiked posts and holes.",
+  "doctrine.stone-wakers": "Stone wakers",
+  "doctrine.stone-wakers.info":
+    "Their lodestone draws you right into their midst. Do not go near it, or wake it first. Whoever defends stays put.",
+  "doctrine.river-folk": "River folk",
+  "doctrine.river-folk.info":
+    "They bring a river that carries them to you faster. Wait on the bank, or let it carry you.",
   "doctrine.quarrymen": "Quarrymen",
   "doctrine.quarrymen.info":
     "Guards and champions, and boulders on the field. Do not stand in a line with one, or stand right behind it: without a run-up it hits nobody.",
@@ -662,6 +671,15 @@ export const en = {
   "law.stormy-night": "Stormy night",
   "law.stormy-night.info":
     "Mist comes and goes, and after every third round a gust pushes everybody one hex further. Whoever defends stays put.",
+  "law.deep-freeze": "Deep freeze",
+  "law.deep-freeze.info":
+    "Frost pots stand before each army. Where one bursts, the ground turns into ice and fire goes out.",
+  "law.magnetism": "Magnetism",
+  "law.magnetism.info":
+    "A lodestone stands before each army. Whoever wakes it draws everybody around closer, their own people as well.",
+  "law.field-hospital": "Field hospital",
+  "law.field-hospital.info":
+    "Everybody begins each battle with a quarter less health, but there are healing trees and springs everywhere.",
   "law.downpour": "Cloudburst",
   "law.downpour.info":
     "There is water everywhere, and storm jars stand ready. Fire does not burn in it, but lightning strikes everybody in the same water.",

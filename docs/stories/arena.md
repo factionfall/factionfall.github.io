@@ -62,6 +62,7 @@ resounding 10 of 12 won, 0.8 strokes per battle, raised banners 10 of 12, open g
 Since 0.39.0 witches' brew (one or two cauldrons for each army), cobwebs (two or three webs) and wilderness (thickets and brambles). Measured the same way: witches' brew 8 of 12 won, cobwebs 22 of 32, wilderness 9 of 12.
 Since 0.42.0 rolling stones (one or two boulders for each army), rune magic (one rune of each kind on each half) and trenches (craters). Measured the same way: rolling stones 10 of 11 won, a boulder hits 2.5 times per battle, rune magic 10 of 12, trenches 8 of 11.
 Since 0.44.0 battle fever (red sand everywhere), orchard (a healing tree for each army) and stormy night (mist and gusts together). Measured the same way: battle fever 9 of 12 won, orchard 9 of 11, stormy night 9 of 11.
+Since 0.45.0 deep freeze (one or two frost pots for each army), magnetism (a lodestone each) and field hospital (a quarter less health, healing trees and springs). Measured the same way: deep freeze 12 of 12 won, magnetism 10 of 12, field hospital 11 of 12.
 
 **Never the same tournament twice.** The maintainer asked on 2026-12-26 that battles do not become the same from some point on. Four things are drawn for each game, each league and each battle:
 - **Places** (`others` of a step): from battle 3 on and in the leagues each battle has two to five places it can be fought at. Measured on 2026-12-26, battles 3, 4, 5, 7, 9 and 11, both sides "normal": 27 of 36 won.
@@ -79,6 +80,8 @@ Since 0.44.0 battle fever (red sand everywhere), orchard (a healing tree for eac
   wellkeepers 21 of 29. With healers and guards they were won 15 times of 16.
   Since 0.44.0 pit fighters (fighters and champions with red sand), tree wardens (champions and shooters who bring a healing tree) and wreckers (champions and specialists with a boulder and kegs): the same battles, pit fighters 10 of 16 won,
   tree wardens 12 of 16, wreckers 8 of 12. With guards and casters the tree wardens were beaten 11 times of 11.
+  Since 0.45.0 frost bringers (champions, guards and shooters with frost pots and a spiked post), stone wakers (champions and fighters with a lodestone) and river folk (champions, shooters and skirmishers with currents): battles 7, 9 and 10,
+  frost bringers 8 of 18 won, stone wakers 13 of 18, river folk 11 of 18.
 - **A law for one battle** (`twists`): from battle 4 on in 35 of 100 battles, one of the laws of the leagues. Plans and laws together, battles 5, 7, 9, 10 and 11, both sides "normal": 17 of 30 won.
 - **Another way to win**: circles, altars, and captains (§2).
 
