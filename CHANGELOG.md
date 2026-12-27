@@ -2,6 +2,15 @@
 
 What changes for players, newest version first.
 
+## 1.2.0 – 2026-12-28
+
+Dwarves can do what nobody else can.
+
+- Stun: whoever is hit by the hammer loses the next turn. Hammer throwers can do it from the beginning, axemen learn it on the second rank, where they used to learn to push. It takes three turns until they can do it again, nobody is stunned twice in a row, and leaders and everybody else who is steady cannot be stunned at all. A ✷ shows who is stunned, and their lost turn is pale in the order at the top.
+- Rock walls: shieldbearers raise up to three rocks in an arc, up to three hexes away, to cut enemies off from their friends. They stop both sides, give shelter from shots, and crumble after the next round. A blast sweeps them away. This replaces the barrier that only stopped enemies, also for merged dwarves.
+- Lead soles now protect from being stunned as well.
+- Dwarves are as strong as before.
+
 ## 1.1.0 – 2026-12-27
 
 All six factions are now about equally strong.
