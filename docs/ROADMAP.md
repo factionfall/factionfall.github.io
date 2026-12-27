@@ -329,7 +329,7 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [ ] Phone polish: touch, small screens, battery
 - [ ] Tests in Firefox and Safari
 - [ ] Decide on native packages (§10); macOS first if so
-- [ ] Contribution guide, issue templates (the README has its pictures)
+- [x] Contribution guide, templates for issues and pull requests (the README has its pictures)
 - [ ] Two weeks without new features, bugs only; release v1.0.0
 
 ## Reach – getting known (alongside the phases)

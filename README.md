@@ -33,8 +33,8 @@ the spikes and pull the lever, or let lightning run through the pond they stand 
 | **Battle of the day** | The same for everybody. Challenge your friends to beat your result |
 | **Free battle** | Any faction, any place, an army of your own, or two armies chosen in turn |
 | **Onslaught** | Eight waves, one army. How far do you get? |
-| **Puzzles** | 56 positions to win with one turn for each fighter. Or build your own and send the link |
-| **Practice** | 37 short battles, each about one trick |
+| **Puzzles** | 62 positions to win with one turn for each fighter. Or build your own and send the link |
+| **Practice** | 41 short battles, each about one trick, and a tutorial for whoever wants one |
 | **Watch** | Keep a battle as a file, watch it again, and take over in the middle |
 
 ## Alone or together
@@ -65,7 +65,8 @@ The program is an engine, and every story is a data pack with its own world, fac
 | [Server](docs/SERVER.md) | Playing with friends over the network |
 | [Roadmap](docs/ROADMAP.md) | What comes when |
 | [Look](docs/LOOK.md) | How the battles in 3D get more beautiful |
-| [AGENTS.md](AGENTS.md) | Rules for contributors and coding agents |
+| [Contributing](CONTRIBUTING.md) | Reporting, ideas, puzzles, and how to change something yourself |
+| [AGENTS.md](AGENTS.md) | All rules in short, for contributors and coding agents |
 
 ## License
 
