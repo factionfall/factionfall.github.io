@@ -72,16 +72,8 @@ export function openFreeBattle(
     place: choice.place,
     onError: on.error,
   };
-  // Two people see the same screen: whoever arranged second would know where the other one stands
-  const together = choice.opponent === "human";
   const state = freeBattle(story, def, choice, seed);
-  return playBattle(
-    story,
-    state,
-    frame,
-    (battle) => {
-      last = compares ? { choice, seed, result: resultOf(story, battle, "attacker") } : null;
-    },
-    together,
-  );
+  return playBattle(story, state, frame, (battle) => {
+    last = compares ? { choice, seed, result: resultOf(story, battle, "attacker") } : null;
+  });
 }

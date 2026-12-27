@@ -1,5 +1,5 @@
-// Where the squads of an army stand when a battle begins (GAME_DESIGN §6): fighters in front, shooters behind them,
-// as close to the middle as the ground allows. The attacker comes from the left.
+// Where the squads of an army stand when a battle begins (GAME_DESIGN §6): fighters in front, shooters and healers
+// behind them, as close to the middle as the ground allows. Nobody is asked, so it has to be right. The attacker comes from the left.
 import type { Placement, Side } from "../battle/state.ts";
 import { groundCost } from "../ground.ts";
 import { type Hex, type HexKey, hexKey, neighbours, reachable } from "../hex.ts";
@@ -25,11 +25,14 @@ export function deploy(rules: Rules, board: FieldMap, side: Side, army: readonly
   /** 0 = at the own edge. */
   const depthOf = ({ hex }: Field) => (side === "attacker" ? columnOf(hex) : wide - 1 - columnOf(hex));
   const own = fields.filter((field) => depthOf(field) < zone);
-  const shoots = ({ unit }: Deployed) => unitDef(rules, unit).range > 1;
+  const behind = ({ unit }: Deployed) => staysBehind(rules, unit);
   const taken = new Set<HexKey>();
+  /** The fighter who stands furthest back. */
+  let line = zone;
 
   const place = (squad: Deployed): Placement => {
-    const depth = shoots(squad) ? Math.max(0, zone - 2) : zone - 1;
+    const back = behind(squad);
+    const depth = back ? Math.max(0, Math.min(line, zone - 1) - 1) : zone - 1;
     // Room between them: a blast should not find everyone at once
     const crowd = (hex: Hex) => neighbours(hex).filter((other) => taken.has(hexKey(other))).length * CROWD;
     const far = (field: Field) =>
@@ -39,17 +42,27 @@ export function deploy(rules: Rules, board: FieldMap, side: Side, army: readonly
         ({ hex, terrain }) => !taken.has(hexKey(hex)) && moveCostOf(rules, squad.unit, terrain) !== null,
       )
       .sort((a, b) => far(a) - far(b) || a.hex.r - b.hex.r || a.hex.q - b.hex.q);
+    // The first and the last column belong to one kind each, as long as there is room
+    const fits = (field: Field) => (back ? depthOf(field) <= depth : depthOf(field) > 0 || zone < 2);
     // Nobody should watch a battle from a rock that has no way down
-    const field = free.find(({ hex }) => leadsAcross(rules, board, squad.unit, hex, wide)) ?? free[0];
+    const open = free.filter(({ hex }) => leadsAcross(rules, board, squad.unit, hex, wide));
+    const field = open.find(fits) ?? open[0] ?? free.find(fits) ?? free[0];
     if (!field) throw new Error(`No room for ${squad.unit}`);
+    if (!back) line = Math.min(line, depthOf(field));
     taken.add(hexKey(field.hex));
     return { id: squad.id, unit: squad.unit, health: squad.health, hex: field.hex };
   };
   // Those in front choose first. The order of the army stays, because it decides who acts first among equals
   const placed = new Map(
-    [...army].sort((a, b) => Number(shoots(a)) - Number(shoots(b))).map((squad) => [squad.id, place(squad)]),
+    [...army].sort((a, b) => Number(behind(a)) - Number(behind(b))).map((squad) => [squad.id, place(squad)]),
   );
   return army.flatMap(({ id }) => placed.get(id) ?? []);
+}
+
+/** Whoever shoots, and whoever heals others. */
+function staysBehind(rules: Rules, unit: string): boolean {
+  const { range, abilities = [] } = unitDef(rules, unit);
+  return range > 1 || abilities.some((ability) => ability.use === "heal" && (ability.range ?? range) > 0);
 }
 
 function leadsAcross(rules: Rules, board: FieldMap, unit: string, from: Hex, wide: number): boolean {

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { givesUp } from "../../../src/ai/battle/giveUp.ts";
-import { appoint, isCaptain } from "../../../src/core/battle/captain.ts";
+import { isCaptain } from "../../../src/core/battle/captain.ts";
 import { battleGame } from "../../../src/core/battle/fromStory.ts";
 import { findSquad, startBattle } from "../../../src/core/battle/state.ts";
 import type { GameState } from "../../../src/core/state.ts";
@@ -31,15 +31,6 @@ test("the strongest of each side is captain, and begins with more shield", () =>
     [0, 8, 0, 6],
   );
   assert.ok(battle.squads.filter((squad) => isCaptain(battle, squad)).length === 2);
-});
-
-test("somebody else can be appointed, and the shield goes along", () => {
-  const after = appoint(battle, "a1");
-  assert.ok(after);
-  assert.equal(after.captains?.ids.attacker, "a1");
-  assert.deepEqual([shieldOf(after, "a1"), shieldOf(after, "a2")], [6, 2]);
-  assert.equal(appoint(battle, "a2"), null);
-  assert.equal(appoint({ ...battle, captains: null }, "a1"), null);
 });
 
 test("the fall of a captain decides the battle, that of others does not", () => {

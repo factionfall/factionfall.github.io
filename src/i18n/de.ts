@@ -461,13 +461,6 @@ export const de = {
   "battle.playing": "Tippe auf das Brett zum Überspringen.",
   "battle.waiting": "Die andere Seite überlegt …",
   "battle.skip": "Überspringen",
-  "arrange.title": "Aufstellung",
-  "arrange.hint": "Zieh deine Figuren an ihren Platz. Tipp Gegner an, um ihre Reichweite zu sehen.",
-  "arrange.where": "Tipp auf ein helles Feld, oder auf eine andere Figur zum Tauschen.",
-  "arrange.captain":
-    "Fällt dein Hauptmann (♛), hast du verloren. Tipp eine andere Figur an, um sie zu ernennen.",
-  "arrange.appoint": "Zum Hauptmann ♛",
-  "arrange.reset": "Zurücksetzen",
   "battle.sound": "Ton",
   "music.title": "Musik",
   "volume.title": "Lautstärke: {name}",

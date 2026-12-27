@@ -171,8 +171,8 @@ const current = (story: Told, battle: BattleState, flow: readonly Foreseen[]): H
     ? []
     : [el("p", {}, el("strong", {}, t("battle.carried"))), foretold(story, battle, flow)];
 
-/** Who is still to come, one line for each side. Also for the line-up. */
-export function reservesText(story: Told, battle: BattleState): HTMLElement[] {
+/** Who is still to come, one line for each side. */
+function reservesText(story: Told, battle: BattleState): HTMLElement[] {
   const { reserves } = battle;
   if (!reserves) return [];
   const sides = (["attacker", "defender"] as const).filter((side) => awaits(battle, side));

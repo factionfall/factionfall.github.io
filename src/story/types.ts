@@ -310,7 +310,7 @@ export type BoardDef = {
   readonly mist?: MistDef;
   // Not together with captains: the strongest could be on their way
   readonly reserves?: ReservesDef;
-  // The battle is lost as soon as the captain falls: the strongest of each side, unless the player appoints somebody else.
+  // The battle is lost as soon as the captain falls: the strongest of each side.
   // They begin with so much more shield. To be seen on the board only in three dimensions so far
   readonly captains?: { readonly shield: number };
 };

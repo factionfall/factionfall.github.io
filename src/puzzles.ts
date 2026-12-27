@@ -66,6 +66,5 @@ export function openPuzzle(
       kept = new Set([...solvedOnes(), `${story.id}/${def.id}`]);
       writeSetting("puzzles", JSON.stringify([...kept]));
     },
-    true,
   );
 }

@@ -182,7 +182,7 @@ Each faction is played by a person or by the AI, in any mix. Two ways to play to
 - **Same rules for all.** Economy bonuses from the difficulty level go only to AI factions.
 - **Turns stay one after another**, in the LAN too. While waiting, you can look at your own cities, heroes and map.
 - **Online, so far for free battles:** whoever begins a game chooses place, size and law; both choose their own faction, army and order. The two factions differ. No time limit: a game rests as
-  long as both want, and everybody can be in several. Nobody arranges their squads beforehand, as in hot seat. Commands of the other side since the own last turn are played when one comes back.
+  long as both want, and everybody can be in several. Commands of the other side since the own last turn are played when one comes back.
 - **Hot seat:** before each turn a screen says whose turn it is and hides the map. Then you see what happened since your last turn, as
   far as your scouts could see it.
 - **Time limit:** none, or 2, 5 or 10 minutes for each turn of a person on the map. It stands still in battles, while others play and
@@ -219,9 +219,9 @@ Each faction is played by a person or by the AI, in any mix. Two ways to play to
 ## 6. Battle (tactical level)
 
 - **Board:** 11 × 8 hexes, built from the terrain of the world hex, including height and water. A 2-row setup zone per side.
-  So far a story names a ready-made board for each terrain, and the squads line up by themselves: fighters in front, shooters behind.
-- **Line-up:** before a battle of a ladder, of the day or a free one against the AI the player sees the board and can move the own squads within the three columns at their edge, or let two change places.
-  The enemies already stand, and a tap shows how far each gets. Whoever is happy with the proposal begins at once; one squad alone is not asked. Not for two people at one device: the second would know more.
+  So far a story names a ready-made board for each terrain.
+- **Line-up:** nobody is asked, the battle begins at once (until 0.38.0 the player could move the own squads first). Fighters take the front column, spread around the middle, and the one behind it if it is full.
+  Whoever shoots or heals others stands behind every fighter, as long as there is room (`core/world/deploy.ts`). Both sides follow the same rule.
 - **Order:** by initiative, the queue for this and the next round is always visible. **Wait** puts the turn off
   until everyone else has acted, once per round and only before the move. It stays the same turn: poison and reloading count once.
   With equal initiative the sides alternate, the attacker first.
@@ -317,8 +317,7 @@ Each faction is played by a person or by the AI, in any mix. Two ways to play to
   The board is always free there. The score is always in sight. The AI does not give up while it holds the circle or leads by points.
   Instead of one there can be three smaller ones (`apart`), in a line between the two sides: each belongs to whoever has more squads in it, and the point goes to whoever holds more of them. So the
   question is how to share out an army, and one squad in the right place outweighs a crowd in the wrong one.
-- **Captains** (`captains` of a board, `core/battle/captain.ts`): each side has one, and the battle is over as soon as one of them falls, whoever still stands. It is the strongest squad, with more shield than usual; before the
-  first turn the player can appoint somebody else, and the shield goes along. A crown marks both, and their health is always in sight. The AI guards its own and goes for the other, and does not give up while one blow can decide it.
+- **Captains** (`captains` of a board, `core/battle/captain.ts`): each side has one, and the battle is over as soon as one of them falls, whoever still stands. It is the strongest squad, with more shield than usual. A crown marks both, and their health is always in sight. The AI guards its own and goes for the other, and does not give up while one blow can decide it.
 - **Stones from the sky** (`strikes` of a board or a law, `core/battle/strikes.ts`): when a round ends, stones fall on some hexes, hurt whoever stands there and leave other ground. The hexes are marked a round before, so
   that everybody can leave, or shove somebody in. What falls later is drawn when the battle begins, and neither the player nor the AI can see it.
 - **Ground that changes by itself** (`rhythm` of a board, `core/battle/rhythm.ts`): after every so many rounds two kinds of ground change places everywhere, as if somebody had pulled a lever. Whoever stands where it hurts
@@ -330,7 +329,7 @@ Each faction is played by a person or by the AI, in any mix. Two ways to play to
 - **Mist** (`mist` of a board or a law, `core/battle/mist.ts`): the air is clear for some rounds, then mist lies there for as many, and so on. While it does, attacks, abilities and spells reach only as far as everybody can see, also from high ground. It is
   announced a round before, and blasts still reach as far around their middle as always.
 - **Reserves** (`reserves` of a board, `core/battle/reserves.ts`): the fastest of each side, one of so many, are missing at first. When their round begins they come onto the board in the middle of a long edge, one side at each, and
-  can act at once. Who and where is said and marked from the line-up on. Whoever stands in the door only sends them a hex further. A side that has nobody else left calls them early, so nobody loses while help is on the way.
+  can act at once. Who and where is said and marked from the beginning. Whoever stands in the door only sends them a hex further. A side that has nobody else left calls them early, so nobody loses while help is on the way.
 - **The edge closes in** (`closing` of a ladder): from a given round on the outermost ring of the board turns into ground that hurts, with each further round the next one, up to the middle. The
   round before, the ring is marked and the card says so. It changes when a round begins and hurts at the end of a turn, so everybody has one turn to leave. In the end there is no safe place: a middle
   that stays only moves a long battle there.

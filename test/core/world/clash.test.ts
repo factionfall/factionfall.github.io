@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { activeFaction, legalCommands, revealsNothing } from "../../../src/core/apply.ts";
 import type { BattleState } from "../../../src/core/battle/state.ts";
-import { fromOffset } from "../../../src/core/hex.ts";
+import { fromOffset, hexKey, toOffset } from "../../../src/core/hex.ts";
 import { readMap } from "../../../src/core/map.ts";
 import type { GameState } from "../../../src/core/state.ts";
 import { viewFor } from "../../../src/core/visibility.ts";
@@ -11,6 +11,8 @@ import { deploy } from "../../../src/core/world/deploy.ts";
 import { purseOf } from "../../../src/core/world/economy.ts";
 import { heroPath } from "../../../src/core/world/move.ts";
 import type { Guard } from "../../../src/core/world/state.ts";
+import type { UnitDef } from "../../../src/story/types.ts";
+import { rules } from "../../fixtures/battle.ts";
 import mini from "../../fixtures/stories/mini/story.ts";
 import { act, FOREMAN, go, heroOf, refused, withHero, worldOf, yard } from "../../fixtures/world.ts";
 
@@ -143,6 +145,39 @@ test("others learn nothing of a battle, and of guards only once they have seen t
   assert.equal(violet.battle, null);
   assert.deepEqual([worldOf(amber).guards.length, worldOf(violet).guards.length], [1, 0]);
   assert.ok(viewFor(mini, state, "strays").battle);
+});
+
+test("whoever shoots or heals others never stands beside or before a fighter", () => {
+  const medic: { units: UnitDef[] } & typeof rules = { ...rules, units: [...rules.units] };
+  const welder = medic.units.find(({ id }) => id === "welder");
+  assert.ok(welder);
+  // Range 1, but others need them alive
+  medic.units.push({ ...welder, id: "medic", abilities: [{ use: "heal", amount: 5 }] });
+  medic.units.push({ ...welder, id: "tough", abilities: [{ use: "heal", amount: 5, range: 0 }] });
+  const plain = new Map(
+    Array.from({ length: 11 * 8 }, (_, index) => {
+      const hex = fromOffset(index % 11, Math.floor(index / 11));
+      return [hexKey(hex), { hex, terrain: "deck", height: 0 }] as const;
+    }),
+  );
+  const armies = [
+    ["medic", "welder", "slinger"],
+    ["slinger", "slinger", "medic", "slinger", "welder", "slinger", "slinger", "medic", "tough"],
+    ["welder", "tough", "slinger", "welder", "welder", "medic", "welder", "welder", "welder", "welder"],
+  ];
+  for (const side of ["attacker", "defender"] as const)
+    for (const army of armies) {
+      const squads = army.map((unit, index) => ({ id: `x${index}`, unit, health: 5 }));
+      const depth = (unit: string[]) =>
+        deploy(medic, plain, side, squads)
+          .filter((one) => unit.includes(one.unit))
+          .map(({ hex }) => (side === "attacker" ? toOffset(hex).column : 10 - toOffset(hex).column));
+      const [back, front] = [
+        Math.max(...depth(["medic", "slinger"])),
+        Math.min(...depth(["welder", "tough"])),
+      ];
+      assert.ok(back < front, `${side}: ${army.join(", ")}: ${back} and ${front}`);
+    }
 });
 
 test("fighters stand in front, everyone on ground of their own that leads to the enemy", () => {
