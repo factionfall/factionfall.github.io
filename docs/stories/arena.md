@@ -326,6 +326,17 @@ The same roles everywhere, five from the beginning and four to unlock, so that w
 | Dwarves | Slow, armoured, bombs | Axeman | Bolt marksman | Shieldbearer (barrier) | Runesmith (shield) | Bombardier (blast) |
 | Necromancers | Poison and mending | Skeleton warrior | Bone archer | Tomb guard (push 2) | Caller of the dead (poison) | Reaper |
 
+**Balance between them** (`npm run peoples`, AI against AI, "normal", same roles on both sides, skirmish and fray in turn). Goal: 45–55 % in all, 35–65 % for each pairing.
+Measured on 2026-12-27, percent won:
+
+| | Humans | Orcs | Dark elves | Demons | Dwarves | Necromancers |
+|---|---|---|---|---|---|---|
+| Before, 160 battles each | 72 | 53 | 61 | 38 | 14 | 63 |
+| After, 240 battles each | 48 | 50 | 57, then one health less for the blade dancer: 52 | 47 | 48 | 50 |
+
+What made the difference: dwarves had less armour than humans although they are slow, now they have more. The battles of the tournament are as hard as before (76 of 120 won, both times),
+but dwarves win 14 of 20 there instead of 7. Whoever changes values has to run `npm run puzzles` and `npm run lessons` too: the enemies there have their own health.
+
 To unlock (`look/unlocked.ts`):
 
 | Faction | Skirmisher | Specialist | Far shooter | Colossus |
@@ -383,6 +394,25 @@ tap it falls over. When somebody heavy stamps, the letters of the name hop. Look
 ## 5. Ideas
 
 Bosses larger than one hex (D56 says why they are not)
+
+### What only one faction can do
+
+Asked for by the maintainer on 2026-12-27: the factions share nearly all abilities, so they play too much alike. Each gets something nobody else has. It replaces
+what is there, because two abilities for each fighter stay the limit. One small package for each row, measured with `npm run peoples` before and after, and the AI has to understand it first.
+Puzzles and exercises are checked again each time. None of this is built yet.
+
+| Faction | Its own | What keeps it fair |
+|---|---|---|
+| Dwarves | Stun: the enemy loses the next turn | Reloads, never twice in a row for the same one |
+| Humans | Morale: fills visibly through successes, then a critical hit or a second attack. **Decided: no chance in it** | Everybody sees how full it is |
+| Humans | Enchanted weapons: fire or ice for the weapon of an ally, the player chooses which | A little more against the undead or demons, never so much that the choice of faction decides the battle |
+| Necromancers | Raise the fallen as weak skeletons; a vampire heals by a part of the damage it does | Each of the fallen once, fixed values |
+| Orcs | Bloodlust: whoever falls, on either side, makes all orcs stronger; fear: an enemy runs two hexes away | An upper limit, so that whoever leads does not run away with it |
+| Demons | Call weaker demons | One for each caller, gone with the caller |
+| Demons | Teleport, from and to burning hexes | The enemy can stand on them |
+| Dark elves | Darken hexes: whoever stands there only reaches close by | A few rounds; nothing is hidden, both sides see everything |
+
+Order: stun, vampire and bloodlust; then raising and calling, which are the same rule; then darkness, morale, fear, teleport and weapons.
 
 ## 6. Concept: gems, talents, a team that grows
 

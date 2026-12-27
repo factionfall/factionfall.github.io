@@ -50,11 +50,11 @@ Werte mit dem jeweils ersten Talent der Auswahl, ohne Stufen und Ausrüstung.
 
 | Kämpfer | Leben ☆ / ★ / ★★ | Angriff ☆ / ★ / ★★ | Reichweite | Kann |
 | --- | --- | --- | --- | --- |
-| Schwertkämpfer | 30 / 37 / 44 | 10 / 12 / 13 | 1 | – |
+| Schwertkämpfer | 29 / 35 / 43 | 10 / 12 / 13 | 1 | – |
 | Armbrustschütze | 20 / 24 / 30 | 9 / 10 / 12 | 4 | – |
-| Schildwache | 38 / 46 / 56 | 8 / 9 / 11 | 1 | Wegstoßen |
+| Schildwache | 36 / 44 / 53 | 8 / 9 / 11 | 1 | Wegstoßen |
 | Lichtpriester | 20 / 24 / 30 | 6 / 7 / 8 | 2 | Heilen |
-| Ritter | 36 / 44 / 53 | 13 / 15 / 17 | 1 | – |
+| Ritter | 36 / 44 / 53 | 12 / 14 / 16 | 1 | – |
 | Lanzer | 26 / 32 / 38 | 9 / 10 / 12 | 2 | – |
 | Grenadier | 24 / 29 / 36 | 8 / 9 / 11 | 2 | Beschuss |
 | Erzmagier | 17 / 21 / 25 | 11 / 13 / 15 | 5 | – |
@@ -97,8 +97,8 @@ Werte mit dem jeweils ersten Talent der Auswahl, ohne Stufen und Ausrüstung.
 
 | Kämpfer | Leben ☆ / ★ / ★★ | Angriff ☆ / ★ / ★★ | Reichweite | Kann |
 | --- | --- | --- | --- | --- |
-| Raufbold | 34 / 41 / 50 | 11 / 13 / 15 | 1 | – |
-| Axtwerfer | 22 / 27 / 33 | 11 / 13 / 15 | 3 | – |
+| Raufbold | 37 / 45 / 55 | 11 / 13 / 15 | 1 | – |
+| Axtwerfer | 24 / 29 / 36 | 11 / 13 / 15 | 3 | – |
 | Rammbock | 42 / 51 / 62 | 9 / 10 / 12 | 1 | Wegstoßen |
 | Schamane | 20 / 24 / 30 | 7 / 8 / 9 | 3 | Vergiften |
 | Berserker | 36 / 44 / 53 | 16 / 18 / 21 | 1 | – |
@@ -144,12 +144,12 @@ Werte mit dem jeweils ersten Talent der Auswahl, ohne Stufen und Ausrüstung.
 
 | Kämpfer | Leben ☆ / ★ / ★★ | Angriff ☆ / ★ / ★★ | Reichweite | Kann |
 | --- | --- | --- | --- | --- |
-| Klingentänzer | 29 / 35 / 43 | 11 / 13 / 15 | 1 | – |
+| Klingentänzer | 28 / 34 / 41 | 11 / 13 / 15 | 1 | – |
 | Schattenschütze | 20 / 24 / 30 | 10 / 12 / 13 | 4 | – |
-| Kettenwächter | 33 / 40 / 49 | 9 / 10 / 12 | 1 | Heranziehen |
-| Sturmhexe | 21 / 26 / 31 | 9 / 10 / 12 | 3 | Wegstoßen |
-| Meuchler | 30 / 37 / 44 | 15 / 17 / 20 | 1 | – |
-| Messerwerfer | 22 / 27 / 33 | 10 / 12 / 13 | 2 | – |
+| Kettenwächter | 32 / 39 / 47 | 9 / 10 / 12 | 1 | Heranziehen |
+| Sturmhexe | 23 / 28 / 34 | 10 / 12 / 13 | 3 | Wegstoßen |
+| Meuchler | 35 / 43 / 52 | 16 / 18 / 21 | 1 | – |
+| Messerwerfer | 26 / 32 / 38 | 11 / 13 / 15 | 2 | – |
 | Schleierweberin | 22 / 27 / 33 | 8 / 9 / 11 | 3 | Sperren |
 | Nachtjägerin | 16 / 20 / 24 | 12 / 14 / 16 | 5 | – |
 | Obsidiankoloss | 46 / 56 / 68 | 13 / 15 / 17 | 1 | Heranziehen |
@@ -176,7 +176,7 @@ flowchart LR
 
 | Wird zu | Aus | Preis | Ab Kampf | Leben | Angriff | Reichweite | Kann |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Behemoth ★★** | zwei beliebige ab ★ | 3 Gems | 8, nach 14 Siegen | 80 | 20 | 1 | Beschuss |
+| **Behemoth ★★** | zwei beliebige ab ★ | 3 Gems | 8, nach 14 Siegen | 87 | 20 | 1 | Beschuss |
 | **Einflüsterer ✦** | Peiniger oder Blutpriester, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 55 | 14 | 3 | Anfeuern, Heranziehen |
 | **Höllentor ✦** | Hornträger oder Behemoth, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 74 | 14 | 1 | Abwehren, Wegstoßen |
 | **Seelenreißer ✦** | Kobold, Höllenfürst, Geißler, Feuerspucker oder Hexenmeister, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 61 | 16 | 2 | Wegstoßen, Kraft sammeln |
@@ -191,15 +191,15 @@ Werte mit dem jeweils ersten Talent der Auswahl, ohne Stufen und Ausrüstung.
 
 | Kämpfer | Leben ☆ / ★ / ★★ | Angriff ☆ / ★ / ★★ | Reichweite | Kann |
 | --- | --- | --- | --- | --- |
-| Kobold | 28 / 34 / 41 | 10 / 12 / 13 | 1 | – |
-| Feuerspucker | 20 / 24 / 30 | 8 / 9 / 11 | 3 | Beschuss |
-| Hornträger | 38 / 46 / 56 | 9 / 10 / 12 | 1 | Wegstoßen |
-| Peiniger | 21 / 26 / 31 | 8 / 9 / 11 | 3 | Heranziehen |
-| Höllenfürst | 36 / 44 / 53 | 14 / 16 / 18 | 1 | – |
-| Geißler | 25 / 31 / 37 | 9 / 10 / 12 | 2 | – |
-| Blutpriester | 24 / 29 / 36 | 8 / 9 / 11 | 2 | Heilen |
-| Hexenmeister | 17 / 21 / 25 | 11 / 13 / 15 | 5 | – |
-| Behemoth | 54 / 66 / 80 | 15 / 17 / 20 | 1 | Beschuss |
+| Kobold | 31 / 38 / 46 | 11 / 13 / 15 | 1 | – |
+| Feuerspucker | 22 / 27 / 33 | 9 / 10 / 12 | 3 | Beschuss |
+| Hornträger | 42 / 51 / 62 | 9 / 10 / 12 | 1 | Wegstoßen |
+| Peiniger | 23 / 28 / 34 | 8 / 9 / 11 | 3 | Heranziehen |
+| Höllenfürst | 38 / 46 / 56 | 14 / 16 / 18 | 1 | – |
+| Geißler | 28 / 34 / 41 | 9 / 10 / 12 | 2 | – |
+| Blutpriester | 26 / 32 / 38 | 8 / 9 / 11 | 2 | Heilen |
+| Hexenmeister | 19 / 23 / 28 | 11 / 13 / 15 | 5 | – |
+| Behemoth | 59 / 72 / 87 | 15 / 17 / 20 | 1 | Beschuss |
 
 ## Zwerge
 
@@ -223,7 +223,7 @@ flowchart LR
 
 | Wird zu | Aus | Preis | Ab Kampf | Leben | Angriff | Reichweite | Kann |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Steingolem ★★** | zwei beliebige ab ★ | 3 Gems | 8, nach 14 Siegen | 80 | 16 | 1 | Schützen |
+| **Steingolem ★★** | zwei beliebige ab ★ | 3 Gems | 8, nach 14 Siegen | 86 | 16 | 1 | Schützen |
 | **Hornbläser ✦** | Runenschmied oder Hakenwerfer, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 60 | 12 | 3 | Anfeuern, Schützen |
 | **Runenpanzer ✦** | Schildträger oder Steingolem, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 82 | 12 | 1 | Abwehren, Sperren |
 | **Dampfhammer ✦** | Axtkämpfer, Bombenwerfer, Hammerwerfer, Bolzenschütze oder Kanonier, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 67 | 14 | 2 | Sperren, Kraft sammeln |
@@ -238,15 +238,15 @@ Werte mit dem jeweils ersten Talent der Auswahl, ohne Stufen und Ausrüstung.
 
 | Kämpfer | Leben ☆ / ★ / ★★ | Angriff ☆ / ★ / ★★ | Reichweite | Kann |
 | --- | --- | --- | --- | --- |
-| Axtkämpfer | 32 / 39 / 47 | 10 / 12 / 13 | 1 | – |
-| Bolzenschütze | 21 / 26 / 31 | 9 / 10 / 12 | 4 | – |
-| Schildträger | 38 / 46 / 56 | 8 / 9 / 11 | 1 | Sperren |
-| Runenschmied | 24 / 29 / 36 | 7 / 8 / 9 | 2 | Schützen |
-| Bombenwerfer | 25 / 31 / 37 | 9 / 10 / 12 | 1 | Beschuss |
+| Axtkämpfer | 35 / 43 / 52 | 11 / 13 / 15 | 1 | – |
+| Bolzenschütze | 23 / 28 / 34 | 9 / 10 / 12 | 4 | – |
+| Schildträger | 39 / 48 / 58 | 9 / 10 / 12 | 1 | Sperren |
+| Runenschmied | 26 / 32 / 38 | 7 / 8 / 9 | 2 | Schützen |
+| Bombenwerfer | 27 / 33 / 40 | 9 / 10 / 12 | 1 | Beschuss |
 | Hammerwerfer | 28 / 34 / 41 | 10 / 12 / 13 | 2 | – |
-| Hakenwerfer | 30 / 37 / 44 | 9 / 10 / 12 | 1 | Heranziehen |
-| Kanonier | 20 / 24 / 30 | 12 / 14 / 16 | 5 | – |
-| Steingolem | 54 / 66 / 80 | 12 / 14 / 16 | 1 | – |
+| Hakenwerfer | 32 / 39 / 47 | 9 / 10 / 12 | 1 | Heranziehen |
+| Kanonier | 22 / 27 / 33 | 12 / 14 / 16 | 5 | – |
+| Steingolem | 58 / 71 / 86 | 12 / 14 / 16 | 1 | – |
 
 ## Nekromanten
 
@@ -285,12 +285,12 @@ Werte mit dem jeweils ersten Talent der Auswahl, ohne Stufen und Ausrüstung.
 
 | Kämpfer | Leben ☆ / ★ / ★★ | Angriff ☆ / ★ / ★★ | Reichweite | Kann |
 | --- | --- | --- | --- | --- |
-| Skelettkrieger | 30 / 37 / 44 | 10 / 12 / 13 | 1 | – |
-| Knochenschütze | 20 / 24 / 30 | 10 / 12 / 13 | 4 | – |
+| Skelettkrieger | 31 / 38 / 46 | 10 / 12 / 13 | 1 | – |
+| Knochenschütze | 20 / 24 / 30 | 9 / 10 / 12 | 4 | – |
 | Grabwächter | 36 / 44 / 53 | 9 / 10 / 12 | 1 | Wegstoßen |
-| Totenrufer | 21 / 26 / 31 | 8 / 9 / 11 | 3 | Vergiften |
-| Schnitter | 36 / 44 / 53 | 14 / 16 / 18 | 1 | – |
-| Geist | 22 / 27 / 33 | 9 / 10 / 12 | 2 | – |
+| Totenrufer | 23 / 28 / 34 | 9 / 10 / 12 | 3 | Vergiften |
+| Schnitter | 38 / 46 / 56 | 15 / 17 / 20 | 1 | – |
+| Geist | 24 / 29 / 36 | 9 / 10 / 12 | 2 | – |
 | Seuchenträger | 26 / 32 / 38 | 8 / 9 / 11 | 2 | Beschuss |
 | Lich | 18 / 22 / 27 | 11 / 13 / 15 | 5 | – |
 | Knochenriese | 54 / 66 / 80 | 14 / 16 / 18 | 1 | – |

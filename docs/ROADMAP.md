@@ -310,6 +310,11 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] A tutorial that nobody has to play: one battle, eight steps, offered once to whoever is new, asked for by the maintainer (D121)
 - [x] The ice cellar (`blast.to`, D122) and the lodestone rocks (`booms.pulls`, D123), with three plans, three laws, four lessons and six puzzles
 - [x] Something to look up in the game: rules, grounds, obstacles and abilities, made from the pack (D124)
+- [x] `npm run peoples`: every faction against every other one; values of all six brought together, from 14–72 % to 47–57 % (arena.md §3)
+- [ ] What only one faction can do, asked for by the maintainer, one package each (arena.md §5): stun for the dwarves
+- [ ] … the vampire of the necromancers and the bloodlust of the orcs
+- [ ] … raising the fallen and calling demons, one rule for both
+- [ ] … darkness, morale without chance, fear, teleport between fires, enchanted weapons
 - [ ] More that only this mode can do (`docs/stories/arena.md` §5), after the maintainer has played it
 - [ ] The Great Ebb in three dimensions as well, if the maintainer likes the look
 

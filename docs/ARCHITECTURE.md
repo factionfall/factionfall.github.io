@@ -439,7 +439,7 @@ To measure on a phone: "Show readings" on the title screen (`platform/meter.ts`)
 | Stories | `check-stories` (§7.4) | every change |
 | Invariants | Random legal commands over many seeds: no negative values, no two squads on one hex, every game ends | every change, few seeds |
 | Replays | Recorded games end in the same state. Deliberate rule change = record again | every change |
-| Balance | `npm run sim`: per story: win rate per faction 45–55 %, battle length 5–8 rounds | story changes |
+| Balance | `npm run sim`, for a ladder `npm run peoples`: per story: win rate per faction 45–55 %, each pairing 35–65 %, battle length 5–8 rounds | story changes |
 | Interface | One pass in headless Chrome: start, battle, save, offline reload | before a release |
 | Feel | The maintainer plays | end of each phase |
 

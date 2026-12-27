@@ -734,7 +734,11 @@ export const lessons = [
     },
     defender: {
       faction: "dwarves",
-      squads: [at("dwarves.axeman", 7, 1), at("dwarves.axeman", 7, 3), at("dwarves.marksman", 8, 2)],
+      squads: [
+        { ...at("dwarves.axeman", 7, 1), health: 26 },
+        { ...at("dwarves.axeman", 7, 3), health: 26 },
+        { ...at("dwarves.marksman", 8, 2), health: 18 },
+      ],
     },
   },
   {
@@ -838,17 +842,17 @@ export const lessons = [
     attacker: {
       faction: "humans",
       squads: [
-        { ...at("humans.champion", 3, 1), health: 14 },
-        { ...at("humans.swordsman", 3, 2), health: 12 },
-        { ...at("humans.swordsman", 3, 3), health: 12 },
+        { ...at("humans.champion", 3, 1), health: 16 },
+        { ...at("humans.swordsman", 3, 2), health: 14 },
+        { ...at("humans.swordsman", 3, 3), health: 14 },
       ],
     },
     defender: {
       faction: "necromancers",
       squads: [
-        at("necromancers.skeleton", 8, 1),
-        at("necromancers.skeleton", 8, 2),
-        at("necromancers.skeleton", 8, 3),
+        { ...at("necromancers.skeleton", 8, 1), health: 28 },
+        { ...at("necromancers.skeleton", 8, 2), health: 28 },
+        { ...at("necromancers.skeleton", 8, 3), health: 28 },
       ],
     },
   },
@@ -977,7 +981,10 @@ export const lessons = [
     },
     defender: {
       faction: "orcs",
-      squads: [at("orcs.troll", 7, 2), at("orcs.brawler", 7, 1)],
+      squads: [
+        { ...at("orcs.troll", 7, 2), health: 48 },
+        { ...at("orcs.brawler", 7, 1), health: 32 },
+      ],
     },
   },
   {

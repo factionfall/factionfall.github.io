@@ -587,9 +587,9 @@ export const puzzles = [
     defender: {
       faction: "dwarves",
       squads: [
-        hurt("dwarves.axeman", 7, 0, 6),
+        hurt("dwarves.axeman", 7, 0, 5),
         hurt("dwarves.axeman", 6, 4, 8),
-        hurt("dwarves.hammerer", 7, 1, 6),
+        hurt("dwarves.hammerer", 7, 1, 5),
       ],
     },
   },
@@ -611,7 +611,7 @@ export const puzzles = [
     attacker: { faction: "dwarves", squads: [at("dwarves.hookman", 1, 2), at("dwarves.hookman", 1, 3)] },
     defender: {
       faction: "necromancers",
-      squads: [at("necromancers.caller", 5, 0), at("necromancers.caller", 3, 1)],
+      squads: [hurt("necromancers.caller", 5, 0, 21), hurt("necromancers.caller", 3, 1, 21)],
     },
   },
   {
@@ -663,7 +663,7 @@ export const puzzles = [
       squads: [
         hurt("demons.horned", 6, 0, 6),
         hurt("demons.bloodpriest", 4, 2, 13),
-        at("demons.tormentor", 4, 0),
+        hurt("demons.tormentor", 4, 0, 21),
       ],
     },
   },
@@ -739,7 +739,7 @@ export const puzzles = [
     attacker: { faction: "demons", squads: [at("demons.spitter", 0, 3), at("demons.tormentor", 3, 3)] },
     defender: {
       faction: "dwarves",
-      squads: [hurt("dwarves.marksman", 5, 4, 8), hurt("dwarves.hookman", 7, 1, 13)],
+      squads: [hurt("dwarves.marksman", 5, 4, 7), hurt("dwarves.hookman", 7, 1, 13)],
     },
   },
   {
@@ -890,7 +890,7 @@ export const puzzles = [
     },
     defender: {
       faction: "darkelves",
-      squads: [hurt("darkelves.archer", 7, 3, 8), hurt("darkelves.archer", 6, 5, 10)],
+      squads: [hurt("darkelves.archer", 7, 3, 9), hurt("darkelves.archer", 6, 5, 10)],
     },
   },
   {
@@ -902,9 +902,9 @@ export const puzzles = [
     defender: {
       faction: "dwarves",
       squads: [
-        hurt("dwarves.axeman", 7, 5, 12),
-        hurt("dwarves.hammerer", 6, 3, 12),
-        at("dwarves.axeman", 4, 4),
+        hurt("dwarves.axeman", 7, 5, 11),
+        hurt("dwarves.hammerer", 6, 3, 11),
+        hurt("dwarves.axeman", 4, 4, 32),
       ],
     },
   },
@@ -923,7 +923,7 @@ export const puzzles = [
       faction: "dwarves",
       squads: [
         hurt("dwarves.cannoneer", 5, 0, 7),
-        hurt("dwarves.hammerer", 3, 1, 7),
+        hurt("dwarves.hammerer", 3, 1, 6),
         hurt("dwarves.cannoneer", 6, 2, 11),
       ],
     },
@@ -974,8 +974,8 @@ export const puzzles = [
       faction: "dwarves",
       squads: [
         hurt("dwarves.shieldbearer", 7, 3, 5),
-        hurt("dwarves.axeman", 6, 1, 12),
-        hurt("dwarves.marksman", 5, 5, 13),
+        hurt("dwarves.axeman", 6, 1, 11),
+        hurt("dwarves.marksman", 5, 5, 12),
       ],
     },
   },
@@ -1048,7 +1048,7 @@ export const puzzles = [
     attacker: { faction: "orcs", squads: [at("orcs.brawler", 1, 2), at("orcs.hunter", 0, 1)] },
     defender: {
       faction: "dwarves",
-      squads: [at("dwarves.bombardier", 4, 2), hurt("dwarves.hammerer", 4, 3, 12)],
+      squads: [hurt("dwarves.bombardier", 4, 2, 25), hurt("dwarves.hammerer", 4, 3, 11)],
     },
   },
   {
@@ -1066,7 +1066,7 @@ export const puzzles = [
         at("dwarves.hookman", 0, 2),
       ],
     },
-    defender: { faction: "orcs", squads: [hurt("orcs.hurler", 7, 2, 16), hurt("orcs.hunter", 3, 4, 16)] },
+    defender: { faction: "orcs", squads: [hurt("orcs.hurler", 7, 2, 16), hurt("orcs.hunter", 3, 4, 17)] },
   },
   // Red sand, and lightning in the ponds
   {
@@ -1102,7 +1102,7 @@ export const puzzles = [
     attacker: { faction: "orcs", squads: [at("orcs.hunter", 2, 0), at("orcs.shaman", 3, 5)] },
     defender: {
       faction: "dwarves",
-      squads: [hurt("dwarves.marksman", 6, 0, 11), hurt("dwarves.runesmith", 4, 1, 15)],
+      squads: [hurt("dwarves.marksman", 6, 0, 10), hurt("dwarves.runesmith", 4, 1, 15)],
     },
   },
   {
