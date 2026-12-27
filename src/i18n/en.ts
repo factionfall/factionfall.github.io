@@ -19,6 +19,13 @@ export const en = {
   "recommend.text": "Free turn-based hex battles in the browser. No ads, no account, works offline too.",
   "recommend.copied": "Link copied. Paste it wherever you like.",
   "recommend.byHand": "Your browser does not allow copying. Here is the link:",
+  "donate.title": "Support the game",
+  "donate.text":
+    "Herotactics is free, without ads and without tracking. If you enjoy it, you can support its development.",
+  "donate.paypal": "Donate via PayPal",
+  "donate.note": "Donating unlocks nothing. Everything stays free for everyone.",
+  "donate.hint": "You won the tournament! If you enjoy the game, you can support its development.",
+  "donate.close": "Not now",
   "meter.rate": "{rate} fps, lowest {lowest}",
   "meter.ai": "AI {last} ms, longest {most}",
   "meter.stored": "Storage {size} MB",

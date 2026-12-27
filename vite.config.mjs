@@ -26,11 +26,13 @@ const policyPlugin = {
   ],
 };
 
-const { version } = JSON.parse(readFileSync(new URL("package.json", import.meta.url), "utf8"));
+// Forks change the address for donations in package.json, or leave it out
+const { version, funding = "" } = JSON.parse(readFileSync(new URL("package.json", import.meta.url), "utf8"));
 
 export default defineConfig(({ command }) => ({
   define: {
     "import.meta.env.RELEASE": JSON.stringify(version),
+    "import.meta.env.DONATE": JSON.stringify(funding),
     "import.meta.env.WORLDS": JSON.stringify(WORLDS),
     // The dev server has every story of the repository
     "import.meta.env.DRAWN": JSON.stringify(DRAWN || command === "serve"),

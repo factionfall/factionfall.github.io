@@ -19,6 +19,8 @@ somebody into the chasm, stand behind a wall against shooters. After the first v
 **Status:** playable and growing. Works today: the Arena. Planned until version 1.0: a campaign, playing in the local network.
 What is new: [changelog](CHANGELOG.md).
 
+**Support:** the game is free and stays free. If you enjoy it, you can [donate via PayPal](https://paypal.me/ChristianPlagens). Donating unlocks nothing.
+
 | Read | About |
 |---|---|
 | [Game design](docs/GAME_DESIGN.md) | Rules for all stories |

@@ -27,6 +27,7 @@ import { takeOrder } from "./core/ladderOrders.ts";
 import { readLadder } from "./core/ladderRead.ts";
 import { settleWager, stake } from "./core/ladderWager.ts";
 import { stepsOf } from "./core/ladderWays.ts";
+import { donateHint } from "./donate.ts";
 import { language, t } from "./i18n/i18n.ts";
 import type { Models } from "./models.ts";
 import { musicChannel, playMusic } from "./music.ts";
@@ -214,7 +215,7 @@ export function openCamp(
             change(last);
           }
         : null,
-    recommend,
+    recommend: () => el("div", { class: "asides" }, recommend(), ...donateHint()),
     music: musicChannel(story),
     sound: openSounds(story)?.channel() ?? null,
   });

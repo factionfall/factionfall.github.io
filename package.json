@@ -9,6 +9,7 @@
     "type": "git",
     "url": "git+https://github.com/herotactics/herotactics.github.io.git"
   },
+  "funding": "https://paypal.me/ChristianPlagens",
   "type": "module",
   "engines": {
     "node": ">=24"

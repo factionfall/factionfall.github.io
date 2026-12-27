@@ -15,6 +15,8 @@ export type TitleOptions = {
   readonly meter: boolean;
   readonly onMeter: (shown: boolean) => void;
   readonly recommend: HTMLElement;
+  /** Null: nobody asks for donations. */
+  readonly donate: HTMLElement | null;
   /** Where figures of a story play. */
   readonly stage: HTMLElement;
 };
@@ -39,6 +41,7 @@ export function titleScreen({
   meter,
   onMeter,
   recommend,
+  donate,
   stage,
 }: TitleOptions): TitleScreen {
   // Empty at first: a live region announces only what appears in it later
@@ -65,6 +68,7 @@ export function titleScreen({
     ...(stories.length > 1 ? [el("h2", {}, t("title.stories"))] : []),
     el("ul", { class: "stories" }, ...[...cards.values()].map((card) => el("li", {}, card.element))),
     recommend,
+    ...(donate ? [donate] : []),
     meterChoice(meter, onMeter),
     el("p", { class: "muted" }, t("title.version", { version: release })),
   );

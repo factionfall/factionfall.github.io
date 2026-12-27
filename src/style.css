@@ -250,6 +250,23 @@ select {
   gap: var(--gap);
 }
 
+.asides {
+  display: grid;
+  gap: var(--gap);
+}
+
+.donate {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+}
+
+.donate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+}
+
 .link-text {
   -webkit-user-select: all;
   user-select: all;

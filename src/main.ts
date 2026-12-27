@@ -4,6 +4,7 @@ import "./hud.css";
 import type { OpenBattle } from "./battle.ts";
 import { openChallenge, openChallengeBattle } from "./challenge.ts";
 import { openDaily, openDailyBattle } from "./dailyBattle.ts";
+import { donate } from "./donate.ts";
 import { flat, loadFlat } from "./flat.ts";
 import { openFree, openFreeBattle } from "./freeBattle.ts";
 import { chooseLanguage, type language, setLanguage, storyText, t } from "./i18n/i18n.ts";
@@ -94,6 +95,7 @@ function showTitle(entries: readonly StoryIndexEntry[]): void {
       useMeter(shown);
     },
     recommend: recommend(),
+    donate: donate(),
     stage: stage.element,
   });
   // Search engines read this one

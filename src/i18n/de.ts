@@ -21,6 +21,13 @@ export const de = {
     "Kostenlose rundenbasierte Hex-Kämpfe im Browser. Ohne Werbung, ohne Konto, auch offline.",
   "recommend.copied": "Link kopiert. Füge ihn ein, wo du magst.",
   "recommend.byHand": "Dein Browser erlaubt das Kopieren nicht. Hier ist der Link:",
+  "donate.title": "Das Spiel unterstützen",
+  "donate.text":
+    "Herotactics ist kostenlos, ohne Werbung und ohne Tracking. Wenn es dir Spaß macht, kannst du die Entwicklung unterstützen.",
+  "donate.paypal": "Per PayPal spenden",
+  "donate.note": "Spenden schaltet nichts frei. Alles bleibt für alle kostenlos.",
+  "donate.hint": "Turnier gewonnen! Wenn dir das Spiel Spaß macht, kannst du die Entwicklung unterstützen.",
+  "donate.close": "Jetzt nicht",
   "meter.rate": "{rate} Bilder/s, tiefster Wert {lowest}",
   "meter.ai": "KI {last} ms, längste {most}",
   "meter.stored": "Speicher {size} MB",
