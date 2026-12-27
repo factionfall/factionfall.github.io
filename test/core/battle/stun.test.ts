@@ -106,6 +106,13 @@ test("never twice in a row: not while it lasts, and not before the next turn has
   assert.equal(refusal(over.state, stun("a1", 3, 2)), "noEffect");
 });
 
+test("somebody from an older save, whose unit has learned to stun since, has to reload as well", () => {
+  const start = battle([at("hammer", 1, 2)], [at("brute", 3, 2), at("weakling", 4, 4)], {
+    a1: { reload: [] },
+  });
+  assert.deepEqual(run(start, stun("a1", 3, 2)).squad("a1")?.reload, [4]);
+});
+
 test("no friend, nobody steady, nobody too far away", () => {
   const start = battle([at("hammer", 1, 2), at("brute", 0, 2)], [at("rock", 2, 2), at("weakling", 4, 4)]);
   assert.equal(refusal(start, stun("a1", 0, 2)), "noTarget");

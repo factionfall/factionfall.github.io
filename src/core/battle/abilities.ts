@@ -29,14 +29,19 @@ export function applyAbility(
   hex: Hex,
   luck: Luck,
 ): Effect | RuleError {
-  const ability = unitDef(rules, squad.unit).abilities?.[index];
+  const { abilities = [] } = unitDef(rules, squad.unit);
+  const ability = abilities[index];
   if (!ability) return "noAbility";
   if (squad.reload[index]) return "reloading";
   const effect = applyEffect(rules, battle, squad, ability, hex, luck);
   if (typeof effect === "string" || !ability.reload) return effect;
   // One more than the pause: the start of the next turn already counts one down
   const pause = ability.reload + 1;
-  const reload = squad.reload.map((turns, position) => (position === index ? pause : turns));
+  // In an older save the squad may know less than its unit can do today
+  const places = Math.max(abilities.length, squad.reload.length);
+  const reload = Array.from({ length: places }, (_, position) =>
+    position === index ? pause : (squad.reload[position] ?? 0),
+  );
   return { ...effect, battle: changeSquad(effect.battle, squad.id, { reload }) };
 }
 
