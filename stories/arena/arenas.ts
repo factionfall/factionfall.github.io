@@ -513,6 +513,8 @@ export const ladder = {
       from: 6,
     })),
   ],
+  // Before battles 4, 7 and 10, and one for each league
+  heirlooms: { from: [4, 7, 10], offers: 3, most: 6 },
   // Most battles are decided by then, and for the others there is no hiding in a corner
   closing: { from: 10, to: "lava", rage: 50 },
   // In the middle, as far from both: whoever opens one does not strike in that turn. Not in the first battles, where one

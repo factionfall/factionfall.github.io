@@ -47,9 +47,11 @@ export function putAway<S extends Pick<LadderState, "gear">>(state: S, ids: read
 export const armedUnit = (
   state: LadderState,
   { id, unit, growths = [], perks = [] }: Pick<LadderSquad, "id" | "unit" | "growths" | "perks">,
+  /** What the whole army has. */
+  heirlooms: readonly string[] = [],
 ): string =>
   // In whatever order they were chosen, it is the same unit
-  wearing(skilled(unit, [...growths.toSorted(), ...perks]), gearOf(state, id));
+  wearing(skilled(unit, [...growths.toSorted(), ...perks, ...heirlooms]), gearOf(state, id));
 
 /** From storage. Whatever cannot be right is left out: a piece less is better than an army less. */
 export function readGear(

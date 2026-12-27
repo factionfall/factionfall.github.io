@@ -2,6 +2,7 @@
 import type {
   BuildingDef,
   FindDef,
+  HeirloomDef,
   HeroDef,
   ItemDef,
   ObstacleDef,
@@ -38,6 +39,9 @@ export const itemOf = (unit: string): string | null => unit.split(CARRIES)[1] ??
 export const itemDef = (rules: Rules, id: string): ItemDef => find("item", rules.items ?? [], id);
 export const perkDef = (rules: Rules, id: string): PerkDef => find("perk", rules.perks ?? [], id);
 
+export const heirloomDef = (rules: Rules, id: string): HeirloomDef =>
+  find("heirloom", rules.heirlooms ?? [], id);
+
 const growthDef = (rules: Rules, id: string) => rules.growths?.find((growth) => growth.id === id);
 
 const armed = new WeakMap<object, Map<string, UnitDef>>();
@@ -49,11 +53,15 @@ function equipped(rules: Rules, id: string): UnitDef {
   const [unit, item] = [find("unit", rules.units, kindOf(id)), itemOf(id)];
   const [, ...perks] = (id.split(CARRIES)[0] ?? id).split(LEARNED);
   if (item === null && perks.length === 0) throw new Error(`Unknown unit "${id}"`);
-  const learned = perks.reduce((now, id) => withPerk(now, growthDef(rules, id) ?? perkDef(rules, id)), unit);
+  const learned = perks.reduce((now, id) => withPerk(now, learnable(rules, id)), unit);
   const def = { ...(item === null ? learned : withItem(learned, itemDef(rules, item))), id };
   all.set(id, def);
   return def;
 }
+
+/** A heirloom does the same for a whole army as a talent for one squad. */
+const learnable = (rules: Rules, id: string): Learned =>
+  growthDef(rules, id) ?? rules.heirlooms?.find((heirloom) => heirloom.id === id) ?? perkDef(rules, id);
 
 type Learned = Omit<PerkDef, "cost" | "branch">;
 function withPerk(unit: UnitDef, { ability, charge, steady, ...values }: Learned): UnitDef {

@@ -3,6 +3,7 @@ import type { Amounts, LadderDef } from "../story/types.ts";
 import { challengeOf, type LadderSquad, type LadderState } from "./ladder.ts";
 import { readDeeds } from "./ladderDeeds.ts";
 import { readGear } from "./ladderGear.ts";
+import { readHeirlooms } from "./ladderHeirlooms.ts";
 import { readGrowths } from "./ladderLevels.ts";
 import { readAncestors } from "./ladderMerge.ts";
 import { ordersOf } from "./ladderOrders.ts";
@@ -52,7 +53,7 @@ export function readLadder(rules: Rules, def: LadderDef, stored: unknown): Ladde
     ...(ordersOf(rules, faction).some(({ id }) => id === state.order) && { order: state.order as string }),
   };
   const there = state.way && otherWay(def, army) ? { ...army, way: true as const } : army;
-  return readWager(rules, def, there, state.wager);
+  return readWager(rules, def, readHeirlooms(rules, def, there, state.heirlooms), state.wager);
 }
 
 const isPurse = (purse: unknown): purse is Amounts =>

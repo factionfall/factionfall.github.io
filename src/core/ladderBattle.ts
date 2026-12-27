@@ -12,6 +12,7 @@ import { challengeOf, type LadderState, stepOf, takeBack, usual } from "./ladder
 import { doctrineOf, lawsOf, rolesOf, withMerged } from "./ladderChance.ts";
 import { armedUnit } from "./ladderGear.ts";
 import { type Drawn, type Fresh, groundOf } from "./ladderGround.ts";
+import { heirloomFeatures, heirloomShield, heirloomsOnSquads } from "./ladderHeirlooms.ts";
 import { foeGrowths, shieldOf } from "./ladderLevels.ts";
 import { originOf, recruitRoles } from "./ladderMerge.ts";
 import { foeOrder, orderChoice, ordersIn } from "./ladderOrders.ts";
@@ -224,7 +225,7 @@ export function ladderBattle(rules: Rules, def: LadderDef, state: LadderState): 
     ...{ place: stepOf(def, state)?.map, seed: state.seed, fought: state.fought, closing: def.closing },
     laws: lawsOf(def, state),
     treasure: treasureOf(def, state),
-    planned: doctrineOf(def, state)?.features ?? [],
+    planned: [...(doctrineOf(def, state)?.features ?? []), ...heirloomFeatures(rules, state)],
     orders: ordersIn(def, state),
     attacker: {
       ...{
@@ -234,8 +235,8 @@ export function ladderBattle(rules: Rules, def: LadderDef, state: LadderState): 
       // Nobody can take a level away: it is there again in every battle
       squads: state.squads.map((squad) => ({
         id: squad.id,
-        unit: armedUnit(state, squad),
-        shield: shieldOf(def, squad.level ?? 0),
+        unit: armedUnit(state, squad, heirloomsOnSquads(rules, state)),
+        shield: shieldOf(def, squad.level ?? 0) + heirloomShield(rules, state),
       })),
     },
     defender: {

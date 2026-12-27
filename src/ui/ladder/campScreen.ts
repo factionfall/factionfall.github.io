@@ -21,6 +21,7 @@ import { dailyLink } from "./dailyScreen.ts";
 import { foes } from "./foesSection.ts";
 import { freeLink } from "./freeSetup.ts";
 import { gearPage, type OnGear } from "./gearCards.ts";
+import { heirloomChoice, heirloomList, type OnHeirloom } from "./heirloomCards.ts";
 import { kindsPage } from "./kindsPage.ts";
 import { ladderBack } from "./ladderSetup.ts";
 import { mergeSection, type OnMerge } from "./mergeCards.ts";
@@ -66,6 +67,7 @@ export type OnCamp = OnSquad & {
   readonly onOrder: (id: string) => void;
   /** Null: on nothing. */
   readonly onWager: (id: string | null) => void;
+  readonly onHeirloom: OnHeirloom;
   /** Takes back the last decision. Null: there is none since the last battle. */
   readonly onUndo: (() => void) | null;
   readonly onRestart: () => void;
@@ -99,6 +101,7 @@ export function campScreen(
       if (one) return squadPage(story, def, state, one, picture, on);
       return [
         armyList(story, def, state, picture, on),
+        ...heirloomList(story, state),
         ...mergeSection(story, def, state, victories, picture, on.onMerge),
         el(
           "p",
@@ -175,6 +178,7 @@ function fightPage(
           ),
         ]
       : []),
+    ...heirloomChoice(story, def, state, on.onHeirloom),
     ...(step ? [foes(story, def, state, step.map, picture, on)] : []),
   ];
 }

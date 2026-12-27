@@ -4,6 +4,7 @@ import { boards, boons, items, ladder } from "./arenas.ts";
 import { bosses } from "./factions/bosses.ts";
 import { orders } from "./factions/orders.ts";
 import { units } from "./factions/units.ts";
+import { heirlooms } from "./heirlooms.ts";
 import { lessons, maps } from "./lessons.ts";
 import { models } from "./look/models.ts";
 import { music } from "./look/music.ts";
@@ -38,6 +39,7 @@ export default {
   items,
   perks,
   growths,
+  heirlooms,
   boons,
   battles: [...lessons, ...puzzles],
   ladders: [ladder],

@@ -20,6 +20,7 @@ import { achievedIn, fulfils } from "../../src/core/ladderBadges.ts";
 import { challengesOf, ladderBattle, takeWay } from "../../src/core/ladderBattle.ts";
 import { tally } from "../../src/core/ladderDeeds.ts";
 import { buy, canCarry, give, waresOf } from "../../src/core/ladderGear.ts";
+import { heirloomOffers, takeHeirloom } from "../../src/core/ladderHeirlooms.ts";
 import { growAll, grown, neededBy } from "../../src/core/ladderLevels.ts";
 import { fusionsOf, merge, mergersOf } from "../../src/core/ladderMerge.ts";
 import { orderChoice, takeOrder } from "../../src/core/ladderOrders.ts";
@@ -53,7 +54,7 @@ export const HABITS = ["mixed", "many", "few"];
  * The army of somebody who has won everything so far. `veteran`: and has unlocked every unit in games before.
  * `dare`: which challenge they always choose. `talent`: which one they always choose, or several with commas between, otherwise it differs.
  * `merging`: whether two become one as soon as the army is full, or a part of the ids of those they may become. `gearing`: every third time something to carry, once
- * half of the army is there: before that, one more squad is worth more than any piece.
+ * half of the army is there. `heirlooms`: "any", or the id of the one they take whenever it is offered. Gear waits, because before that, one more squad is worth more than any piece.
  */
 export function armyAt(
   rules,
@@ -70,6 +71,7 @@ export function armyAt(
     talent,
     merging,
     gearing,
+    heirlooms,
     way = false,
     order = 0,
   },
@@ -88,6 +90,18 @@ export function armyAt(
       merging,
       gearing,
     });
+    // Always one of those on offer, another one for each seed
+    for (
+      let offers = heirloomOffers(rules, def, state);
+      heirlooms && offers.length > 0;
+      offers = heirloomOffers(rules, def, state)
+    )
+      state = takeHeirloom(
+        rules,
+        def,
+        state,
+        (offers.find(({ id }) => id === heirlooms) ?? offers[seed % offers.length]).id,
+      );
     const brought = orderChoice(rules, def, state)[order];
     if (brought) state = takeOrder(rules, def, state, brought.id);
     if (state.won === step && (state.division ?? 0) === division)

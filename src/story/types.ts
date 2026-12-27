@@ -31,6 +31,8 @@ export type StoryPack = {
   readonly perks?: readonly PerkDef[];
   // What they can choose from for each level (`levels` there). Missing = nothing
   readonly growths?: readonly GrowthDef[];
+  // What an army of a ladder can have for good (`heirlooms` there). Missing = nothing
+  readonly heirlooms?: readonly HeirloomDef[];
   // What an army can get between two waves of an onslaught. Missing = nothing
   readonly boons?: readonly BoonDef[];
   readonly ladders?: readonly LadderDef[];
@@ -251,6 +253,17 @@ export type PerkDef = Omit<ItemDef, "far"> & {
 
 // A small gain for one level, as often as wanted. Texts: "growth.<id>". The id must not be that of a perk
 export type GrowthDef = Omit<ItemDef, "cost" | "far" | "ability">;
+
+// For the whole army, in every battle of a series and of the divisions after it. The values are for each squad and can be negative.
+// shield: more at the beginning. reward: more for each victory. experience: percent more of it. features: on every board, on
+// top of what it has, so for both sides. Texts: "heirloom.<id>" and "heirloom.<id>.info", which says what it does
+export type HeirloomDef = Omit<ItemDef, "cost" | "far"> & {
+  readonly steady?: true;
+  readonly shield?: number;
+  readonly reward?: Amounts;
+  readonly experience?: number;
+  readonly features?: readonly BoardFeatureDef[];
+};
 
 // Catalogue in core/battle/abilities.ts. range: 0 = only itself, missing = range of the normal attack
 export type AbilityDef = { readonly range?: number } & (
@@ -663,6 +676,9 @@ export type LadderDef = {
   // From which level on squads learn from the `perks` of the story, and how many each at most. The points are a resource like
   // any other. Needs `levels`. Text "perks.from": where the points come from. Missing = they never do
   readonly perks?: { readonly level: number; readonly most: number };
+  // The player takes one of `offers` heirlooms of the story before each of these battles (1 = the first) and at the beginning of each
+  // division, `most` in all. Each once. Missing = none
+  readonly heirlooms?: { readonly from: readonly number[]; readonly offers: number; readonly most: number };
   // By faction: proper names for the squads, the same in every language. Squads keep the position, so add only at the end.
   // At least `limit` of them. With names squads also remember their deeds. Missing = squads are only what they are
   readonly names?: Readonly<Record<string, readonly string[]>>;

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // ladder – AI against AI in the battles of a ladder: is each one winnable, how long does it take, how long does the AI think?
 //
-// Usage:   npm run ladder -- [--story arena] [--games 1] [--level normal] [--player hard] [--faction orcs] [--steps 1,12] [--division 1] [--seconds 50] [--seed 1] [--veteran] [--habit mixed] [--dare 0] [--talent brawn] [--merge] [--gear] [--count squadHealed] [--wagers] [--way] [--order 0] [--law frost] [--plan storm] [--place starfall] [--boards]
+// Usage:   npm run ladder -- [--story arena] [--games 1] [--level normal] [--player hard] [--faction orcs] [--steps 1,12] [--division 1] [--seconds 50] [--seed 1] [--veteran] [--habit mixed] [--dare 0] [--talent brawn] [--merge] [--gear] [--heirlooms any] [--count squadHealed] [--wagers] [--way] [--order 0] [--law frost] [--plan storm] [--place starfall] [--boards]
 //          --games    of each battle with each faction. The army is what somebody would have who won all battles before
 //          --division  battles of this one, from 1, by somebody who has won everything before. 0 = the ladder itself
 //          --level    of the enemy, as chosen by a player; --player: how well the other side plays
@@ -16,6 +16,7 @@
 //          --order    position of the order that is brought along where there is a choice
 //          --law      only this law in every division, by its id
 //          --plan     the enemies always come with this plan, by its id
+//          --heirlooms   the army takes heirlooms: "any", or the id of the one it prefers
 //          --place    every battle at this place, by the id of its board
 //          --boards   only show the boards as text, nothing is played: . ground, ^ hill, ~ slow, = slippery, w wet, + heals, * gift, % gives way, @ gate, > current, o circle, x closed, a d squads, capitals obstacles
 //          --seconds  no new battles after this time; the output says how many are missing
@@ -86,6 +87,7 @@ async function main() {
       talent: { type: "string" },
       merge: { type: "string" },
       gear: { type: "boolean", default: false },
+      heirlooms: { type: "string" },
       count: { type: "string" },
       wagers: { type: "boolean", default: false },
       way: { type: "boolean", default: false },
@@ -119,6 +121,7 @@ async function main() {
         talent: values.talent,
         merging: values.merge === "all" || values.merge,
         gearing: values.gear,
+        heirlooms: values.heirlooms,
         way: values.way,
         order: Number(values.order),
         law: values.law,

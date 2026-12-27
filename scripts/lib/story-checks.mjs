@@ -74,6 +74,7 @@ export function contentIds(pack) {
     item: ids(pack.items ?? []),
     perk: ids(pack.perks ?? []),
     growth: ids(pack.growths ?? []),
+    heirloom: ids(pack.heirlooms ?? []),
     branch: [...new Set((pack.perks ?? []).map(({ branch }) => branch))],
     boon: ids(pack.boons ?? []),
     talent: [...new Set(pack.units.flatMap(({ talent }) => talent ?? []))],
@@ -229,6 +230,21 @@ function checkValues(pack) {
     if (ability) problems.push(...checkAbilities(at, [ability], terrain));
     if (!ability && !charge && !steady && Object.keys(values).length === 0)
       problems.push(`${at}: does nothing`);
+    for (const [name, value] of Object.entries(values))
+      if (!Number.isSafeInteger(value) || value === 0) problems.push(`${at}: ${name} ${value}`);
+  }
+  for (const { id, ability, steady: _, reward, features = [], ...values } of pack.heirlooms ?? []) {
+    const at = `heirloom.${id}`;
+    // It becomes part of the id of a unit in battle
+    if (/[+~]/.test(id)) problems.push(`${at}: "+" and "~" are not allowed`);
+    if (ability) problems.push(...checkAbilities(at, [ability], terrain));
+    problems.push(...checkAmounts(`${at}: reward`, reward, resources));
+    for (const { terrain: ground, obstacle } of features) {
+      const known = ground
+        ? terrain.some((one) => one.id === ground)
+        : pack.obstacles?.some((one) => one.id === obstacle);
+      if (!known) problems.push(`${at}: unknown "${ground ?? obstacle}" on the board`);
+    }
     for (const [name, value] of Object.entries(values))
       if (!Number.isSafeInteger(value) || value === 0) problems.push(`${at}: ${name} ${value}`);
   }
@@ -1114,6 +1130,24 @@ function checkLadder(ladder, pack) {
     for (const role of group.flat())
       for (const [faction, army] of Object.entries(ladder.armies))
         if (!army[role]) problems.push(`${at}, ${faction}: nobody has role ${role} of division ${index + 1}`);
+  if (ladder.heirlooms) {
+    const { from, offers, most } = ladder.heirlooms;
+    if (
+      !from.every(
+        (one, index) =>
+          Number.isSafeInteger(one) && one > (from[index - 1] ?? 0) && one <= ladder.steps.length,
+      )
+    )
+      problems.push(`${at}: heirlooms before battles ${from.join(", ")}`);
+    if (
+      !(Number.isSafeInteger(offers) && offers >= 1) ||
+      !(Number.isSafeInteger(most) && most >= from.length)
+    )
+      problems.push(`${at}: ${offers} heirlooms to choose from, ${most} at most`);
+    // Otherwise the last choice would be none
+    if ((pack.heirlooms ?? []).length < most + offers - 1)
+      problems.push(`${at}: too few heirlooms in the story`);
+  }
   if (ladder.perks) {
     const { level, most } = ladder.perks;
     if (!(level >= 1 && level <= (ladder.levels?.most ?? 0)))
@@ -1358,6 +1392,7 @@ function checkTexts(pack) {
     ...contentIds(pack).law.map((id) => `law.${id}.info`),
     ...(pack.perks?.length ? ["perks.from"] : []),
     ...contentIds(pack).doctrine.map((id) => `doctrine.${id}.info`),
+    ...contentIds(pack).heirloom.map((id) => `heirloom.${id}.info`),
   ];
   // Own names for the levels: all four or none, a mixture has no order anyone could see
   const levels = DIFFICULTIES.map((id) => `difficulty.${id}`);

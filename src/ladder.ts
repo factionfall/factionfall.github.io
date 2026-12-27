@@ -21,6 +21,7 @@ import { challenge, ladderBattle, takeWay } from "./core/ladderBattle.ts";
 import { type PastArmy, readChronicle, writeDown } from "./core/ladderChronicle.ts";
 import { nameOf, tally } from "./core/ladderDeeds.ts";
 import { buy, give } from "./core/ladderGear.ts";
+import { takeHeirloom } from "./core/ladderHeirlooms.ts";
 import { grow, growAll } from "./core/ladderLevels.ts";
 import { merge } from "./core/ladderMerge.ts";
 import { takeOrder } from "./core/ladderOrders.ts";
@@ -203,6 +204,7 @@ export function openCamp(
     onGrow: (id, chosen) => decide(grow(story, def, state, id, chosen)),
     onGrowAll: () => decide(growAll(story, def, state)),
     onLearn: (id, perk) => decide(learn(story, def, state, id, perk)),
+    onHeirloom: (id) => decide(takeHeirloom(story, def, state, id)),
     onGoOn: () => {
       news = null;
       place = START;

@@ -5,6 +5,7 @@ import { everybody } from "./battle/reserves.ts";
 import type { BattleState } from "./battle/state.ts";
 import { addDeeds, bestOf, type Deeds, type Feat, freshName, learnedBy } from "./ladderDeeds.ts";
 import { putAway } from "./ladderGear.ts";
+import { heirloomReward, withHeirlooms } from "./ladderHeirlooms.ts";
 import { grown, neededBy } from "./ladderLevels.ts";
 import { pointsOf } from "./ladderPerks.ts";
 import { otherWay, usualStep } from "./ladderWays.ts";
@@ -58,6 +59,8 @@ export type LadderState = {
   readonly wager?: string;
   /** Which order the army brings along, by id. Missing = the first of the faction. */
   readonly order?: string;
+  /** What the whole army has, by id, in the order in which it was taken. Missing = nothing. */
+  readonly heirlooms?: readonly string[];
 };
 
 /** What became of the army in a battle, in the order of the army. */
@@ -274,14 +277,16 @@ export function afterBattle(
     const squad = def.names ? { ...before, deeds: addDeeds(before.deeds, feat) } : before;
     // Only after a victory: otherwise it would pay to rout somebody and to retreat, again and again
     const more = won && deeds ? learnedBy(deeds, feats.get(squad.id), best?.id === squad.id) : 0;
-    const learned = (won && stood.has(squad.id) ? victory : defeat) + more;
+    const learned = withHeirlooms(rules, state, (won && stood.has(squad.id) ? victory : defeat) + more);
     const needed = neededBy(rules, def, squad);
     if (needed === null) return { squad: { ...squad, experience: 0 }, learned: 0, ready: false };
     const experience = squad.experience + learned;
     const ready = experience >= needed && squad.experience < needed;
     return { squad: grown(rules, def, { ...squad, experience }), learned, ready };
   });
-  const earned = won ? rewardOf(def, state, state.challenge) : def.consolation;
+  const earned = won
+    ? sumOf(rewardOf(def, state, state.challenge), heirloomReward(rules, state))
+    : def.consolation;
   // Not after a defeat: otherwise it would pay to run for the chests and to retreat
   const found = won ? battle.spoils.attacker : {};
   // For one battle only

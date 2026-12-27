@@ -394,6 +394,10 @@ unlocked, both sides "normal", without merging, 12 to 16 battles each (± 25 poi
 Measured on 2026-12-25, both sides "normal", 36 battles for each league (24 for the sixth; about ± 8 points, for the sixth ± 10): league 1 about 70 % won, league 2 69 %, league 3 81 %, league 6
 29 %. `npm run ladder -- --division 2 --player normal`. In the code a league is a `division`, because "league" is a faction of the Great Ebb.
 
+**Relics** (`heirlooms.ts`, since 0.43, suggested by the maintainer): before battles 4, 7 and 10 and at the beginning of each league the player takes one of three for the whole army, six at most, each once. Twelve in all: small gains
+for everybody (initiative 3, health 6, shield 6, a gem for each victory, 30 % more experience), gains with a price (armour, speed, attack, nobody can be shoved), and three that change every board for both sides (kegs, water and storm jars, boulders). The enemies have none.
+Measured on 2026-12-27, battles 8 and 11, both sides "normal", everything unlocked: 8 of 12 won with relics, 7 of 12 without (± 28 points). `npm run ladder -- --relics any`.
+
 **Two currencies, two sources:** everything usual competes for gems. Seals come only from bosses and buy only what gems cannot (§9). The rules count in any resources of the
 pack (`purse`, `cost`), so it was data only.
 

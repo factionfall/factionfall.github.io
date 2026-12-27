@@ -2,6 +2,7 @@
 // carry, and the tree of everything they can become.
 import { costOf, formerOf, type LadderSquad, type LadderState, risesOf } from "../../core/ladder.ts";
 import { armedUnit, canCarry, gearOf } from "../../core/ladderGear.ts";
+import { heirloomsOnSquads } from "../../core/ladderHeirlooms.ts";
 import { openGrowths } from "../../core/ladderLevels.ts";
 import { canImprove } from "../../core/ladderOffers.ts";
 import { unitDef } from "../../core/rules.ts";
@@ -108,7 +109,7 @@ export function squadPage(
       button(t("army.all"), () => on.onSquad(null)),
       ...others,
     ),
-    unitCard(story, armedUnit(state, squad), state.faction, picture, {
+    unitCard(story, armedUnit(state, squad, heirloomsOnSquads(story, state)), state.faction, picture, {
       title: called,
       more: squadFacts(story, def, squad).map((text) => el("span", {}, text)),
       below: training(story, def, state, squad, on.onGrow),
