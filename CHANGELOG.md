@@ -2,6 +2,20 @@
 
 What changes for players, newest version first.
 
+## 0.40.0 – 2026-12-27
+
+Two become one, and then again: masters, legends and a titan.
+
+- Merging goes on: two experienced fighters become a master, two masters a legend, two legends a titan. Who the two are decides what they can become. The camp shows all ways, and each tier costs clearly more.
+- Whoever has merged has a star ✦ for each tier, at the name, above the head and in the order of turns, and with each star one more thing to do.
+- Three new gifts: rouse somebody, whose next attack is worth double; ward off the next three hits; gather force for some turns and then hit three times as hard.
+- A talent tree for fighters from level 5 on, with three branches. Talent points come from victories over leaders and from the leagues, and come back when somebody merges or leaves.
+- From the second league on your enemies merge as well.
+- Free battles: a clash of titans, and merged fighters for an army of your own.
+- Two more practice battles: the master stroke, and not a scratch.
+- Every ability says how long it pauses afterwards.
+- From this version on, a new version is only loaded once you press "Update now". Before that the title screen just says that there is one.
+
 ## 0.39.0 – 2026-12-27
 
 Your own server, set up the way you want it, a kitchen full of poison, and more to laugh about on the title screen.
