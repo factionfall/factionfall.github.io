@@ -30,3 +30,5 @@ jobs:
       # No dependency may run code while it installs
       - run: npm ci --ignore-scripts
       - run: npm run check
+      # The runner brings Go along, and there are no dependencies
+      - run: npm run test:server

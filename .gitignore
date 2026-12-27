@@ -16,3 +16,7 @@ Thumbs.db
 *.log
 .idea/
 .vscode/
+
+# The built game inside the server, put there by scripts/build/server.mjs
+server/site/*
+!server/site/.gitkeep

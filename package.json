@@ -28,6 +28,7 @@
     "size": "node scripts/build/check-size.mjs",
     "icons": "node scripts/build/icons.mjs",
     "pictures": "node scripts/build/pictures.mjs",
+    "server": "node scripts/build/server.mjs",
     "offline": "node scripts/build/check-offline.mjs",
     "figures": "node scripts/agent/figures.mjs",
     "effects": "node scripts/agent/effects.mjs",
@@ -43,6 +44,7 @@
     "sim": "node scripts/agent/sim.mjs",
     "world": "node scripts/agent/world.mjs",
     "test": "node --test \"test/**/*.test.{mjs,ts}\"",
+    "test:server": "go -C server vet ./... && go -C server test ./...",
     "check": "npm run types && npm run lint && npm run stories && npm test && npm run build && npm run size"
   },
   "devDependencies": {

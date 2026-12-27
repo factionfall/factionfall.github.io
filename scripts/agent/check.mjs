@@ -3,7 +3,7 @@
 // went wrong, and one line for each part.
 //
 // Usage:   node scripts/agent/check.mjs
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { helpFrom, repoRoot } from "../lib/cli.mjs";
 
 helpFrom(import.meta.url);
@@ -16,6 +16,9 @@ const PARTS = {
   test: "npm test -s",
   "build and size": "npm run -s build && npm run -s size",
 };
+// Only whoever works on the server needs Go. CI has it
+if (spawnSync("go", ["version"]).status === 0) PARTS.server = "npm run -s test:server";
+else console.log("– server: Go is not installed, left out");
 const run = ([name, command]) =>
   new Promise((done) => {
     const start = performance.now();
