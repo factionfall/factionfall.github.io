@@ -276,6 +276,8 @@ export const de = {
     "Banner: Wer direkt neben einem steht, richtet {percent} % mehr Schaden an, auch der Gegner. Feuer verbrennt sie.",
   "ladder.rams":
     "Rollsteine: Tritt sie los, statt anzugreifen. Je länger einer rollt, desto härter trifft er, und er stößt weiter, wen er trifft, auch eigene. Danach kann man ihn wieder treten.",
+  "ladder.grants":
+    "Runen: Wer auf einer den Zug beendet, bekommt ihre Kraft, einmal. Blau gibt einen Schild, Rot einen doppelt starken Angriff, Gold wehrt den nächsten Treffer ab.",
   "ladder.booms":
     "Gongs: Wer daneben steht, kann einen schlagen, statt anzugreifen. Alle anderen ringsum fliegen von ihm weg, auch eigene. Wer verteidigt, bleibt stehen.",
   "ladder.engines":
@@ -615,6 +617,11 @@ export const de = {
   "field.barrier": "Sperre: {side}, bis Ende von Runde {round}",
   "field.mends":
     "Heilt {amount} Leben, wer verletzt hier den Zug beendet, einmal. Danach ist die Quelle versiegt.",
+  "field.grants.shield": "Wer hier den Zug beendet, bekommt einmal einen Schild von {amount}.",
+  "field.grants.rouse":
+    "Wer hier den Zug beendet, macht mit dem nächsten Angriff {times}-fachen Schaden, einmal.",
+  "field.grants.ward":
+    "Wer hier den Zug beendet, wehrt die nächsten Treffer ganz ab, einmal. Treffer: {hits}.",
   "field.circles":
     "Kreis: Er gehört dem, der mehr Figuren darin hat. Wer am Ende einer Runde mehr Kreise hält, bekommt einen Punkt. {needed} Punkte sind der Sieg.",
   "field.circle":

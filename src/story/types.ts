@@ -65,6 +65,9 @@ export type TerrainDef = {
   // Heals whoever ends a turn here hurt, up to full health. That uses it up: it turns into `to`, which needs no `mends`. Not
   // while it burns, and not with moveCost null
   readonly mends?: { readonly amount: number; readonly to: string };
+  // A gift for whoever ends a turn here and can use it, once: then it turns into `to`, which needs no `grants`. shield: up to this
+  // amount. rouse: the next attack does so many percent more damage. ward: so many hits do nothing. Otherwise as for `mends`
+  readonly grants?: GrantDef & { readonly to: string };
   // Gives way under whoever ends a turn here or is shoved here: it turns into this terrain, and if that is a chasm, whoever
   // stands here is lost. Not with moveCost null
   readonly gives?: string;
@@ -79,6 +82,11 @@ export type TerrainDef = {
   // As soon as fire reaches it, all of it that hangs together turns into `to`, and burns with everything around it. `to` does not burn
   readonly burns?: BurnDef & { readonly to: string };
 };
+
+export type GrantDef =
+  | { readonly use: "shield"; readonly amount: number }
+  | { readonly use: "rouse"; readonly percent: number }
+  | { readonly use: "ward"; readonly hits: number };
 
 // The ground that a blast has struck is on fire: it does the same harm as `harm` of a terrain, the higher one counts.
 // rounds: how many more after this one
@@ -890,7 +898,7 @@ export type TerrainLook = {
   readonly other?: Colour;
   // Small things on it. Missing = those of the texture
   readonly grows?: readonly Growth[];
-  // Colours of flowers
+  // Colours of flowers and crystals
   readonly bloom?: readonly Colour[];
 };
 // Catalogue in view3d/surfaces.ts
@@ -909,7 +917,16 @@ export type Surface =
   | "mesh";
 // Catalogue in view3d/growth.ts
 export type Growth =
-  "reeds" | "tufts" | "flowers" | "stones" | "pebbles" | "barbs" | "branches" | "bushes" | "mounds";
+  | "reeds"
+  | "tufts"
+  | "flowers"
+  | "stones"
+  | "pebbles"
+  | "barbs"
+  | "branches"
+  | "bushes"
+  | "mounds"
+  | "crystals";
 export type Theme = ThemeBasics & {
   // By terrain id and faction id
   readonly terrain: Readonly<Record<string, TerrainLook>>;

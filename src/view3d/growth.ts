@@ -11,6 +11,7 @@ import {
   InstancedMesh,
   Matrix4,
   MeshStandardMaterial,
+  OctahedronGeometry,
   Quaternion,
   SphereGeometry,
   Vector3,
@@ -77,6 +78,19 @@ const KINDS: Readonly<Record<Growth, Kind>> = {
     ...{ many: 5, away: [0.62, 0.78], around: true, lean: 0.12, size: [0.75, 1.3], bright: [0, 0.4] },
     shadow: true,
   },
+  // A few cut stones that float above the edge, so that nobody takes them for thorns: here is something to fetch
+  crystals: {
+    geometry: () => new OctahedronGeometry(0.13).scale(1, 1.6, 1).translate(0, 0.42, 0),
+    ...{
+      many: 3,
+      away: [0.66, 0.7],
+      around: true,
+      lean: 0.12,
+      size: [0.9, 1.15],
+      bright: [0, 0],
+      shadow: true,
+    },
+  },
   // Long and flat, and all of them lie as the wind has left them, so that several hexes grow together
   mounds: {
     geometry: () => shaded(ridge(), 0.86),
@@ -137,7 +151,7 @@ function grown(
       mesh.setMatrixAt(index, new Matrix4().compose(spot, turn, scale));
       const part = bright[0] + bright[1] * luck(8);
       const petal = bloom[Math.floor(luck(11) * bloom.length)];
-      // Flowers have the colours that the story gives them, everything else that of its ground
+      // Flowers and crystals have the colours that the story gives them, everything else that of its ground
       const ground = mix(
         rgbOf(fill),
         part < 0 ? (other ? rgbOf(other) : WHITE) : rgbOf(line),

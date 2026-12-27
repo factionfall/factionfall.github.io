@@ -365,6 +365,19 @@ export const boards = [
       { obstacle: "barrel", count: [0, 1], columns: [5, 6] },
     ],
   },
+  // Three gifts for each side, one of each kind: fetch one, or strike whoever does?
+  {
+    id: "runes",
+    ...{ columns: 14, rows: 10, ground: "grass" },
+    features: [
+      { terrain: "rune-shield", count: [1, 1], columns: [4, 6] },
+      { terrain: "rune-might", count: [1, 1], columns: [4, 6] },
+      { terrain: "rune-ward", count: [1, 1], columns: [4, 6] },
+      { obstacle: "pillar", count: [1, 2], columns: [4, 6] },
+      { terrain: "thicket", count: [1, 2], size: [2, 3], columns: [3, 6] },
+      { terrain: "abyss", count: [0, 1], size: [2, 2], columns: [5, 6] },
+    ],
+  },
   // Everything at once
   {
     id: "coliseum",
@@ -761,6 +774,7 @@ export const ladder = {
       "muster",
       "witch-kitchen",
       "quarry",
+      "runes",
     ],
   },
   // From battle 3 on: before that every gem is needed for the army. The prizes follow how rarely it happens by itself
@@ -852,6 +866,7 @@ export const ladder = {
           "muster",
           "witch-kitchen",
           "quarry",
+          "runes",
         ],
         joins: [],
         reward: gems(13),
@@ -888,7 +903,17 @@ export const ladder = {
     },
     {
       map: "portals",
-      others: ["bridges", "lake", "throne-court", "starfall", "clockwork", "crossroads", "dungeon", "muster"],
+      others: [
+        "bridges",
+        "lake",
+        "throne-court",
+        "starfall",
+        "clockwork",
+        "crossroads",
+        "dungeon",
+        "muster",
+        "runes",
+      ],
       joins: [],
       reward: gems(7),
       foes: foes(1, FIGHTER, FIGHTER, SHOOTER, GUARD, CASTER),
@@ -914,6 +939,7 @@ export const ladder = {
         "muster",
         "witch-kitchen",
         "quarry",
+        "runes",
       ],
       joins: [],
       reward: gems(9),
@@ -944,6 +970,7 @@ export const ladder = {
         "moor",
         "arsenal",
         "garden",
+        "runes",
       ],
       joins: [],
       reward: gems(12),
@@ -973,6 +1000,7 @@ export const ladder = {
         "muster",
         "witch-kitchen",
         "quarry",
+        "runes",
       ],
       joins: [],
       reward: gems(13),

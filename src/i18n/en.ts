@@ -267,6 +267,8 @@ export const en = {
     "Banners: whoever stands right beside one does {percent} % more damage, the enemy as well. Fire burns them down.",
   "ladder.rams":
     "Boulders: kick them instead of attacking. The longer one rolls, the harder it hits, and it pushes on whoever it hits, your own as well. Afterwards it can be kicked again.",
+  "ladder.grants":
+    "Runes: whoever ends a turn on one gets its power, once. Blue gives a shield, red an attack twice as hard, gold wards off the next hit.",
   "ladder.booms":
     "Gongs: whoever stands beside one can strike it instead of attacking. Everybody else around is thrown away from it, your own as well. Whoever defends stays.",
   "ladder.engines":
@@ -605,6 +607,9 @@ export const en = {
   "field.barrier": "Barrier: {side}, until the end of round {round}",
   "field.mends":
     "Heals {amount} health of whoever is hurt and ends a turn here, once. Then the spring runs dry.",
+  "field.grants.shield": "Whoever ends a turn here gets a shield of {amount}, once.",
+  "field.grants.rouse": "The next attack of whoever ends a turn here does {times} times the damage, once.",
+  "field.grants.ward": "Whoever ends a turn here wards off the next hits completely, once. Hits: {hits}.",
   "field.circles":
     "Circle: it belongs to whoever has more figures in it. Whoever holds more circles at the end of a round gets a point. {needed} points are the victory.",
   "field.circle":

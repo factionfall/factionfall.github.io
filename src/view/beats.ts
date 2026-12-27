@@ -143,6 +143,14 @@ export const isBlast = (lead: BattleEvent | undefined): boolean =>
   lead?.type === "obstacleRammed" ||
   lead?.type === "engineFired";
 
+/** What ground can do for whoever rests on it. */
+const GIFTS: ReadonlySet<BattleEvent["type"]> = new Set([
+  "squadHealed",
+  "squadShielded",
+  "squadRoused",
+  "squadWarded",
+]);
+
 /** An order touches everybody at once. */
 const OF_ORDERS: ReadonlySet<BattleEvent["type"]> = new Set([
   "squadHit",
@@ -157,8 +165,8 @@ const OF_ORDERS: ReadonlySet<BattleEvent["type"]> = new Set([
 
 function belongsTo(lead: BattleEvent, next: BattleEvent | undefined): boolean {
   if (next?.type === "squadRouted") return true;
-  // A spring that has healed somebody dries up
-  if (lead.type === "squadHealed") return next?.type === "terrainChanged";
+  // A spring that has healed somebody dries up, and a rune goes out
+  if (GIFTS.has(lead.type)) return next?.type === "terrainChanged";
   if (lead.type === "waveCame") return next?.type === "squadHealed";
   if (lead.type === "orderGiven" || lead.type === "boonTaken")
     return next !== undefined && OF_ORDERS.has(next.type);

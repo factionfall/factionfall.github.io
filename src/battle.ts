@@ -8,6 +8,7 @@ import { ringAt } from "./core/battle/closing.ts";
 import { driftOf } from "./core/battle/current.ts";
 import { dropsAt, harmAt, mendAt } from "./core/battle/effects.ts";
 import { type Foreseen, foresee } from "./core/battle/foresee.ts";
+import { grantAt } from "./core/battle/grant.ts";
 import { reachOf } from "./core/battle/reach.ts";
 import { everybody, landingsOf } from "./core/battle/reserves.ts";
 import { turningAt } from "./core/battle/rhythm.ts";
@@ -252,6 +253,8 @@ export function openBattle(
         ends,
         harm: goes ? harmAt(story, battle, goes.to) : 0,
         mends: goes ? mendAt(story, battle, goes.to, goes.squad) : 0,
+        grants:
+          goes && harmAt(story, battle, goes.to) === 0 ? grantAt(story, battle, goes.to, goes.squad) : null,
         drops: goes !== null && dropsAt(story, battle, goes.to),
         flow,
         by: command.type === "giveOrder" ? "press" : carried ? "drop" : passing ? "click" : "tap",

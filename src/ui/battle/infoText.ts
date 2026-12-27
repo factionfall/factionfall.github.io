@@ -17,14 +17,14 @@ import { type Hex, hexKey, sameHex } from "../../core/hex.ts";
 import { obstacleDef, spellDef, unitDef } from "../../core/rules.ts";
 import { storyText, t } from "../../i18n/i18n.ts";
 import type { Refusal } from "../../session/session.ts";
-import type { AbilityDef, StoryPack } from "../../story/types.ts";
+import type { AbilityDef, GrantDef, StoryPack } from "../../story/types.ts";
 import { el } from "../el.ts";
 import { MORE } from "../hudCard.ts";
 import { amountsText } from "../world/worldEventText.ts";
 import { besideText } from "./besideText.ts";
 import { type Action, healingOf } from "./choice.ts";
 import { foreseenText } from "./eventText.ts";
-import { groundAt, isStruck } from "./groundText.ts";
+import { grantText, groundAt, isStruck } from "./groundText.ts";
 import { fullName, type Names, unitName } from "./names.ts";
 import { type ReportEntry, reportText } from "./reportText.ts";
 import { abilityText, orderText, skillTexts, squadFacts } from "./squadText.ts";
@@ -62,6 +62,8 @@ export type Info =
       readonly harm: number;
       /** Health that it brings to end the turn there. */
       readonly mends: number;
+      /** What the ground there gives to whoever ends the turn on it. */
+      readonly grants: GrantDef | null;
       /** The ground there does not hold any more: whoever ends the turn on it is lost. */
       readonly drops: boolean;
       /** Where a current takes the squad at the end of the turn, and what happens there. */
@@ -87,7 +89,7 @@ export function infoOf(story: Told, battle: BattleState, action: Action, shown: 
   }
   if (shown.kind === "preview") {
     const told = (events: readonly Foreseen[]) => foretold(story, battle, events);
-    const { events, followUp, target, to, ends, harm, mends, drops, flow, by } = shown;
+    const { events, followUp, target, to, ends, harm, mends, grants, drops, flow, by } = shown;
     const order =
       by === "press" && orderOf(story, battle, findSquad(battle, battle.active)?.side ?? "attacker");
     return [
@@ -99,6 +101,7 @@ export function infoOf(story: Told, battle: BattleState, action: Action, shown: 
       ...drop(drops),
       ...current(story, battle, flow),
       ...promise(mends),
+      ...(grants ? [el("p", {}, el("strong", {}, grantText(grants)))] : []),
       ...(followUp && followUp.length > 0 ? [el("p", {}, t("battle.then")), told(followUp)] : []),
       ...(ends === "now" ? [] : [el("p", { class: "muted" }, t(`battle.by.${by}`))]),
       ...goalInfo(story, battle, to),

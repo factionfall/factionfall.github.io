@@ -25,6 +25,11 @@ export const terrain = [
   // Dries up as soon as it has helped somebody: whoever comes first, or needs it most?
   { id: "spring", moveCost: 1, mends: { amount: 10, to: "moss" } },
   { id: "moss", moveCost: 1 },
+  // One gift each, a colour for each kind: worth a detour, but only one step out of the way of an enemy
+  { id: "rune-shield", moveCost: 1, grants: { use: "shield", amount: 12, to: "dead-rune" } },
+  { id: "rune-might", moveCost: 1, grants: { use: "rouse", percent: 100, to: "dead-rune" } },
+  { id: "rune-ward", moveCost: 1, grants: { use: "ward", hits: 1, to: "dead-rune" } },
+  { id: "dead-rune", moveCost: 1 },
   // On the hills
   { id: "heath", moveCost: 1 },
   { id: "thicket", moveCost: 2, cover: 25 },

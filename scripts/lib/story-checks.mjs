@@ -156,6 +156,17 @@ function checkValues(pack) {
     if (!to || to.moveCost === null || to.mends)
       problems.push(`terrain.${id}: dries up to "${mends.to}", where nobody can stand or which heals again`);
   }
+  for (const { id, moveCost, grants, ...more } of terrain) {
+    if (!grants) continue;
+    const [value] = [grants.amount, grants.percent, grants.hits].filter((one) => one !== undefined);
+    if (!["shield", "rouse", "ward"].includes(grants.use) || !Number.isSafeInteger(value) || value < 1)
+      problems.push(`terrain.${id}: grants ${grants.use} ${value}`);
+    if (moveCost === null || more.harm || more.mends || more.gives || more.leads || more.flows)
+      problems.push(`terrain.${id}: ground with a gift does nothing else, and everybody can enter it`);
+    const to = terrain.find((other) => other.id === grants.to);
+    if (!to || to.moveCost === null || to.grants)
+      problems.push(`terrain.${id}: becomes "${grants.to}", where nobody can stand or which gives again`);
+  }
   for (const { id, moveCost, mends, gives } of terrain) {
     if (gives === undefined) continue;
     if (moveCost === null || mends)

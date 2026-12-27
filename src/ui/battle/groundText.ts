@@ -12,8 +12,9 @@ import { gustAt, gustHarm, isSheltered } from "../../core/battle/wind.ts";
 import { type Hex, hexKey, neighbours } from "../../core/hex.ts";
 import { terrainDef } from "../../core/rules.ts";
 import { storyText, t } from "../../i18n/i18n.ts";
-import type { StoryPack } from "../../story/types.ts";
+import type { GrantDef, StoryPack } from "../../story/types.ts";
 import { describeField } from "../fieldPanel.ts";
+import { timesText } from "./squadText.ts";
 
 export type Ground = {
   readonly name: string;
@@ -22,6 +23,18 @@ export type Ground = {
   /** Whole sentences: what sets this hex apart, most of them have none. */
   readonly notes: readonly string[];
 };
+
+/** What there is to fetch, in the same words before the move and at the place itself. */
+export function grantText(grants: GrantDef): string {
+  switch (grants.use) {
+    case "shield":
+      return t("field.grants.shield", { amount: grants.amount });
+    case "rouse":
+      return t("field.grants.rouse", { times: timesText(grants.percent) });
+    case "ward":
+      return t("field.grants.ward", { hits: grants.hits });
+  }
+}
 
 /** Rounds ahead in which the edge is said to come: more would only be a number. */
 const SOON = 3;
@@ -33,7 +46,7 @@ export function groundAt(story: StoryPack, battle: BattleState, hex: Hex, going 
   if (!field) return null;
   const { name, facts } = describeField(story, field);
   const def = terrainDef(story, field.terrain);
-  const { chasm, cover, harm, slippery, mends, gives, leads, flows, spreads, burns, moveCost } = def;
+  const { chasm, cover, harm, slippery, mends, grants, gives, leads, flows, spreads, burns, moveCost } = def;
   const growth = growsHere(story, battle, hex);
   const nameOf = (side: Side) => storyText(story.texts, `faction.${battle.sides[side]}`);
   const barrier = battle.barriers[key];
@@ -43,6 +56,7 @@ export function groundAt(story: StoryPack, battle: BattleState, hex: Hex, going 
     ...(fire ? [t("field.fire", { harm: fire.harm, round: fire.until })] : []),
     ...(harm ? [t("field.harm", { harm })] : []),
     ...(mends ? [t("field.mends", { amount: mends.amount })] : []),
+    ...(grants ? [grantText(grants)] : []),
     ...(gives ? [t(terrainDef(story, gives).chasm ? "field.drops" : "field.gives")] : []),
     ...(flows ? [t("field.flows", { hexes: flows.distance })] : []),
   ];

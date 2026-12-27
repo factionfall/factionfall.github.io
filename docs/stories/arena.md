@@ -169,6 +169,7 @@ Look at some: `npm run ladder -- --boards --faction orcs --steps 5 --games 3`.
 | The field of banners | 14 × 10 | Hold the place beside the banner, shove somebody out of it, or burn it down so that nobody has it? |
 | The witch's kitchen | 14 × 10 | Let the poison do its work and keep away, or strike before it does? |
 | The quarry | 14 × 10 | Who stands in a line with a boulder, and who gets behind it first? |
+| The field of runes | 14 × 10 | Fetch a gift, or strike whoever does? |
 | Coliseum | 17 × 10 | Everything at once |
 
 **Spikes** on the ramparts, in the field of pillars and in the coliseum: 8 health for whoever is pushed in or ends a turn there, as much as a blow. Slow to cross.
@@ -245,6 +246,9 @@ together into ash. Measured on 2026-12-26, battles 5, 7, 9 and 10, both sides "n
 
 **The quarry** (in place of others in battles 7, 10 and 11, in one battle of each league, and in free battles): three boulders for each side, a hole, a wall and room to roll. Measured on 2026-12-27, battles 5, 7, 9, 10 and 11, both sides
 "normal", everything unlocked: 26 of 33 won after 7.6 rounds, boulders are kicked 8 times in each battle and hit something 4 times. Battle 9 is too easy there (9 of 9) and does not have it.
+
+**The field of runes** (in place of others in battles 5, 7, 9 and 11, in one battle of each league, and in free battles): one rune of each kind for each side. Blue: shield 12. Red: the next attack does twice the damage. Gold: the next hit does nothing.
+Measured on 2026-12-27, battles 5, 7, 9, 10 and 11, both sides "normal", everything unlocked: 24 of 30 won after 7.8 rounds, and all six runes are fetched in each battle. Battle 10 is too easy there (6 of 6) and does not have it; in the others 18 of 24.
 
 **The edge** turns into lava from round 10 on (7 health), ring by ring. Until 0.29.0 it was round 8, which was too early for the maintainer; the law "closing in" went from round 5 to 7 with it.
 With round 10, battles 7 and 11, 24 battles: the longest took 15 rounds, 10 won. Before, with round 8, measured on 2026-12-26, battles 7 and 11, both sides "normal", 24 battles with the same seeds: the longest took 12 rounds

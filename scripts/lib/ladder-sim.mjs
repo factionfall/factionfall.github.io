@@ -269,25 +269,27 @@ export function playStep(rules, def, { player, ...options }) {
   return { faction, step, won: winner === "attacker", round, left, slowest, events, wagers };
 }
 
-/** One sign for each hex: `.` ground, `a` and `d` squads, `~` slow, `=` slippery, `+` heals, `%` gives way, `@` gate, `>` current, `o` circle, `x` closed, capitals obstacles. */
+/** One sign for each hex: `.` ground, `a` and `d` squads, `~` slow, `=` slippery, `+` heals, `*` has a gift, `%` gives way, `@` gate, `>` current, `o` circle, `x` closed, capitals obstacles. */
 export function boardText(rules, { board, obstacles, squads, goal }) {
   const fields = Object.entries(board);
-  const ground = ({ moveCost, slippery, mends, gives, leads, flows }) =>
+  const ground = ({ moveCost, slippery, mends, grants, gives, leads, flows }) =>
     moveCost === null
       ? "x"
       : flows
         ? ">"
         : leads
           ? "@"
-          : mends
-            ? "+"
-            : gives
-              ? "%"
-              : slippery
-                ? "="
-                : moveCost > 1
-                  ? "~"
-                  : ".";
+          : grants
+            ? "*"
+            : mends
+              ? "+"
+              : gives
+                ? "%"
+                : slippery
+                  ? "="
+                  : moveCost > 1
+                    ? "~"
+                    : ".";
   const sides = new Map(squads.map(({ hex, side }) => [hexKey(hex), side[0]]));
   const rows = [];
   for (const [key, { hex, terrain, height }] of fields) {

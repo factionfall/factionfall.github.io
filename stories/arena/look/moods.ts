@@ -165,6 +165,13 @@ const places = {
     sky: { above: "#a8c4e0", side: "#ecd8b0", below: "#6c5c48", strength: 116 },
     air: [{ ...pollen, colours: ["#f4e4c4", "#dcc8a0"] }],
   },
+  // Night, and what is written on the ground shines
+  runes: {
+    ...{ background: "#141a30", haze: "#8fa4ff" },
+    sun: { colour: "#c4d0ff", from: [-12, 24, 8], strength: 98 },
+    sky: { above: "#7c88d8", side: "#b8a0f0", below: "#2c3450", strength: 118 },
+    air: [{ ...pollen, colours: ["#9fc8ff", "#ffb0a0", "#ffe49a"] }],
+  },
   // Below the arena: torches, and little of the day
   dungeon: {
     ...{ background: "#1c1a26", haze: "#c89a70" },

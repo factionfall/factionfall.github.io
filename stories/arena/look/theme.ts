@@ -48,6 +48,19 @@ export const theme = {
       ...{ fill: "#6f9a52", line: "#3f5c30", surface: "clumps", other: "#8a9a4a" },
       ...{ grows: ["tufts", "flowers"], bloom: ["#f2f6ff", "#c8b4f4"] },
     },
+    "rune-shield": {
+      ...{ fill: "#4f74b8", line: "#cfe4ff", shiny: true, surface: "slabs", other: "#5f8fe0" },
+      ...{ grows: ["crystals"], bloom: ["#7fc0ff", "#4f9cff"] },
+    },
+    "rune-might": {
+      ...{ fill: "#a8444c", line: "#ffd4cc", shiny: true, surface: "slabs", other: "#d8584a" },
+      ...{ grows: ["crystals"], bloom: ["#ff6a4a", "#ff3c3c"] },
+    },
+    "rune-ward": {
+      ...{ fill: "#e0b020", line: "#fff6d0", shiny: true, surface: "slabs", other: "#ffd850" },
+      ...{ grows: ["crystals"], bloom: ["#ffe06a", "#ffc83a"] },
+    },
+    "dead-rune": { fill: "#77747c", line: "#4a4850", surface: "slabs", other: "#65626c", grows: ["pebbles"] },
     heath: {
       ...{ fill: "#b7a552", line: "#6d5a34", texture: "reeds", surface: "clumps", other: "#a07a5c" },
       ...{ grows: ["tufts", "flowers", "pebbles"], bloom: ["#c878c8", "#e0a0dc", "#a868b8"] },

@@ -7,6 +7,7 @@ import { type Rules, terrainDef, unitDef } from "../rules.ts";
 import { rageOf } from "./closing.ts";
 import { cleared } from "./fire.ts";
 import { gathered } from "./force.ts";
+import { grantAt, granted } from "./grant.ts";
 import { type BattleState, changeSquad, findSquad, isStanding, type Squad, type SquadId } from "./state.ts";
 
 export type Loss = { readonly damage: number; readonly absorbed: number; readonly health: number };
@@ -133,20 +134,24 @@ export function restOnGround(rules: Rules, battle: BattleState, id: SquadId): St
   const squad = findSquad(battle, id);
   if (!squad || !isStanding(squad)) return { battle, events: [] };
   const amount = mendAt(rules, battle, squad.hex, squad);
-  if (amount <= 0) return hurtByGround(rules, battle, id);
+  const gift = harmAt(rules, battle, squad.hex) > 0 ? null : grantAt(rules, battle, squad.hex, squad);
+  if (amount <= 0 && !gift) return hurtByGround(rules, battle, id);
   const key = hexKey(squad.hex);
   const field = battle.board[key];
-  const to = field && terrainDef(rules, field.terrain).mends?.to;
+  const { mends, grants } = field ? terrainDef(rules, field.terrain) : {};
+  const to = gift ? grants?.to : mends?.to;
   if (!field || to === undefined) return { battle, events: [] };
   const { hex, terrain: from } = field;
   const health = squad.health + amount;
-  const healed = changeSquad(battle, id, { health });
+  const helped = gift
+    ? granted(battle, squad, gift)
+    : {
+        battle: changeSquad(battle, id, { health }),
+        event: { type: "squadHealed", squad: id, target: id, amount, health } as const,
+      };
   return {
-    battle: { ...healed, board: { ...battle.board, [key]: { ...field, terrain: to } } },
-    events: [
-      { type: "squadHealed", squad: id, target: id, amount, health },
-      { type: "terrainChanged", squad: id, hex, from, to },
-    ],
+    battle: { ...helped.battle, board: { ...battle.board, [key]: { ...field, terrain: to } } },
+    events: [helped.event, { type: "terrainChanged", squad: id, hex, from, to }],
   };
 }
 
