@@ -27,8 +27,11 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: server/go.mod
+          cache: false
       # No dependency may run code while it installs
       - run: npm ci --ignore-scripts
       - run: npm run check
-      # The runner brings Go along, and there are no dependencies
       - run: npm run test:server

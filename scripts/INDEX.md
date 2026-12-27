@@ -22,6 +22,7 @@ documentation (`helpFrom`). Output stays small, errors go through `fail()`. Logi
 | `lib/modes.mjs` | What the built game contains: the world map is switched off here (D83) | – | ✅ |
 | `build/check-size.mjs` | Size budgets of `dist/` (ARCHITECTURE §12), limits in `lib/size.mjs` | `npm run size`, part of `npm run check` | ✅ |
 | `build/check-offline.mjs` | Offline play, installability, update and Content Security Policy of the built game in a headless browser | `npm run build && npm run offline` | ✅ |
+| `build/check-online.mjs` | Two headless browsers play a battle through the real server, with a restart in the middle, and change between games; needs Go | `npm run build && npm run online`, for changes to `server/` or `src/online*.ts` | ✅ |
 | `build/icons.mjs` | PNG app icons from `public/icons/logo.svg` | `npm run icons`, after a change of the logo | ✅ |
 | `build/pictures.mjs` | Pictures for link previews, install dialog and README from a real battle | `npm run pictures`, after a change of the look | ✅ |
 | `lib/browser.mjs` | `withPage`: drives a headless Chrome, for other scripts | – | ✅ |

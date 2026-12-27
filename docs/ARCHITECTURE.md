@@ -8,8 +8,8 @@ Agents: don't read this file whole. `node scripts/agent/md-outline.mjs docs/ARCH
 ## 1. Goals and constraints
 
 - Playable offline on macOS first, then Windows, Linux, Android and iOS, from **one** code base.
-- Free and open source, no running costs, no server of ours, no account, no tracking. For a game in the LAN, a player's own
-  computer is the host (§5.1).
+- Free and open source, no running costs, no server of ours, no account, no tracking. For games over the network, a player's own
+  computer is the server (§5.1).
 - Built by one maintainer together with coding agents: everything is text, testable without a screen, and split so that
   a task needs only a few files.
 - **One program, many stories:** factions, units, rules in detail and look come from exchangeable packs (§7).
@@ -82,7 +82,7 @@ src/
   core/       rules as pure functions: hex, rng, commands, world/, battle/, city/, modules/, visibility
   story/      types of a pack, loading and checking
   ai/         strategy/ (world), battle/, worker.ts
-  session/    who plays which faction; local or LAN game behind one interface (§5.1)
+  session/    who plays which faction; local or online game behind one interface (§5.1)
   view/       Phaser: scenes, sprites, director (plays events as animation)
   view3d/     three.js: the battlefield of stories with models; shares with view what needs no Phaser
   ui/         HTML: city, diplomacy, menus, HUD; el() helper, no framework
@@ -94,7 +94,7 @@ src/
   ladder.ts   the same for a ladder: camp, battle, and the army between them
   keeper.ts   its saves: writing them during the game, finding one to go on with
   sw.js       offline cache
-host/         LAN relay, a Go program without game rules (§5.1)
+server/       server for games over the network, a Go program without game rules (§5.1)
 stories/      one folder per story (§7): data, texts, look
 public/       app icons, manifest
 test/         mirrors src/; fixtures/ = small game states
@@ -174,30 +174,31 @@ the interface does not care where the rules run:
 | Session | Rules run | Players |
 |---|---|---|
 | **Local** | in the browser | One, or several in turn on one device (hot seat). A handover screen hides the map between two people |
-| **LAN** | in the browser of the hosting player; a relay connects the others | Each on their own device, in the browser |
+| **Online** | in the browser of each player, from the same log | Two, each on their own device, in the LAN or over the internet |
 
 The interface is `src/session/session.ts`. The game never waits for animations: each step arrives as one update with its events and
 the view after it, and the `director` queues them. When the device passes to another person, the new view comes as an update of
 its own without events; that is where the handover screen goes. It also brings what the new viewer has missed (`missed`). The AI is a function the session is given, called with a view.
 
-**LAN host.** A web page cannot accept connections, so the host starts a small Go program (`host/`, D17). It is a **relay and knows
-no rules**: it delivers the game, manages the seats and passes messages on. Rules and AI run in the browser of the hosting
-player, with the same code as in a local game. It works without internet.
+**Server.** A web page cannot accept connections, so one player starts a small Go program (`server/`, D17, D98; for players: `docs/SERVER.md`). It **knows
+no rules**: it delivers the game and keeps a log for each game. It works without internet. Only battles so far (`core/ladderVersus.ts`); a world map would need
+what one side must not know kept from the other.
 
-- **Joining:** the program shows an address and a QR code with a join code. The others open it in the browser and pick a free
-  faction; nothing to install. Only computers can host; phones and tablets can join.
-- **The program also delivers the game**, over `http` in the LAN. The page on GitHub Pages is not used for this: browsers restrict or block
-  access from an `https` page to an unencrypted address in the LAN. Everyone thereby has the same version and story too.
-- **Transport:** messages by `POST` to the relay, and by server-sent events from it. That is enough for turn-based play, and Go's
-  standard library covers it, so no dependencies. Message contents are opaque to the relay.
-- **The hosting browser decides:** it checks each command with `apply`. The relay stamps every message with the seat it came
-  from, so nobody can play for others. Each player is sent only their own view and cannot look at hidden things; the hosting
-  player could.
-- **Dropped connection:** each player's browser keeps a secret seat key and gets the current view on reconnecting. The game waits, or
-  the host lets the AI take over.
-- **The host's tab must stay open**, otherwise the game pauses. After reopening it, the game continues from the last save.
-- **Saves** are in the hosting browser, as in a local game. Browser storage belongs to address and port, so the port is fixed, and
-  games move to and from the web version by export and import (§8).
+- **A log instead of a host:** each entry holds the commands of one turn, stamped by the server with the seat they came from. Every browser plays the log from the start
+  with the same rules and arrives at the same state (`session/online.ts`). So nobody has to keep a page open for the others, and there is no time limit.
+- **What the other side sends is untrusted:** a command counts only if it is among `legalCommands()`; anything else is skipped, by both alike, so it cannot stop a game.
+  Terms and armies are read by `readTerms()` and `readParty()`.
+- **Versions:** each turn carries a number made from the state (`print`) and the version that played it. If a later version arrives somewhere else, it
+  goes on from the last state, which the server keeps next to the log as a save.
+- **Taking back** works as long as nobody could have learned anything: such commands stay in the browser until the next one that counts.
+- **Who is who:** each browser draws a secret key; the server knows only its hash. A link carries the key to another device. A game has a code of eight letters: whoever knows it can
+  take the free seat.
+- **News:** one question to the server stays open for all games of a player (`platform/gameNews.ts`) and is answered with the next change. That passes every proxy, and the key stays
+  in a header.
+- **The program also delivers the game** and marks the page (`<meta name="herotactics-server">`), so that the game on GitHub Pages never asks for a server. That page cannot use one anyway:
+  browsers block access from `https` to an unencrypted address in the LAN. No service worker there: the game needs the server, and an update must reach everybody at once.
+- **Storage:** one file per game, written anew and renamed with each change; a change counts only once it is on the disk.
+- **Checks:** `npm run test:server` (Go), `npm run online` (real server, two browsers, a restart in the middle).
 
 ## 6. AI
 
@@ -362,7 +363,8 @@ Same approach as free-language-learning-app, one size smaller:
 
 - **`ci.yml`** on pull requests and `main`: `npm ci --ignore-scripts`, `npm run check`.
 - **`pages.yml`** only on tags `v*` and by hand: check, build, deploy `dist/`. An ordinary push never changes the live game.
-- Actions pinned to commit hashes, minimal permissions, only the deploy job may write.
+- The same tag builds the server for all systems (`npm run server -- --all`) and attaches it to a GitHub release. The title screen links to the files of the latest one.
+- Actions pinned to commit hashes, minimal permissions. Only the jobs that deploy and release may write, and they run no code of ours.
 - Address: `https://herotactics.github.io/`. Pages serves the root only from a repository named `herotactics.github.io` (D20). Vite uses **relative paths** (`base: "./"`), so the same build
   also runs in a native shell or on itch.io.
 - **Shared origin:** all projects under `herotactics.github.io` share browser storage. All names therefore start with
@@ -446,9 +448,10 @@ To measure on a phone: "Show readings" on the title screen (`platform/meter.ts`)
   `data:` and `blob:` for images, which Phaser needs. A tag in the built page (`vite.config.mjs`); `npm run offline` reports violations.
 - No `innerHTML`, no `eval`. Text goes into the page through `textContent`.
 - **Imported saves are untrusted:** size limit, structure check, unknown ids rejected.
-- **The LAN relay treats every request as untrusted:** join code and seat key, size limit, `Host` and `Origin` checked, only
-  files from the build are delivered. The hosting browser checks the structure of every message before using it. It runs only while started by hand. Traffic is unencrypted: meant for home
-  networks, not for the internet.
+- **The server treats every request as untrusted** (`server/api.go`, `guard.go`): key and seat, limits for size and number, `Host` and `Origin` checked (against websites that
+  reach into the home network), only files from the build are delivered. It runs only while somebody has started it. Without `-cert` or a proxy the traffic is unencrypted: fine at
+  home, for the internet `docs/SERVER.md` says what to do.
+- **Known and accepted:** each browser holds the whole state of an online battle, so a changed program could work out the luck of the next hit or the plan of falling stones.
 - Every third-party image or sound is listed in `docs/ASSETS.md` with source and license, before it is committed.
 
 ## 15. Decisions
@@ -554,6 +557,9 @@ New decision = new line. Reversed ones stay and point to their replacement.
 | D95 | The title screen has a small stage (`src/stage.ts`, `view3d/Theatre.ts`): short scenes without words, as data in the pack (`look.models.skits`, `src/story/skit.ts`). Where everybody is follows from the time alone (`view3d/skit.ts`) | Playful from the first moment, and no names or figures of a story in the program. It loads after the title screen, what it needs is what the first battle needs anyway, and without it (no WebGL, no network) nothing is missing. It can be stopped, and stands still for whoever wants less motion |
 | D96 | A gong (`booms` of an obstacle, `core/battle/boom.ts`) becomes another obstacle with each stroke, like an engine (D93), moves with `moveAlong()` and spares whoever defends, like the wind (D89) | Nothing new in the state, so no new save version, and one rule for everybody who is moved without being touched: defending helps |
 | D97 | A banner (`rallies` of an obstacle, `core/battle/rally.ts`) is worth something to both sides and belongs to nobody. The hexes beside all banners are kept for each set of obstacles | It follows from where one stands, so there is nothing new in the state. The AI works out thousands of blows for each command, and looking at six hexes each time would cost more than the blow |
+| D98 | Games over the network: the server keeps a log, and every browser plays it by itself. Replaces the part of D17 where the browser of the host decides | Asked for by the maintainer: no time limit, going on later, several games at once. With a host whose page has to stay open none of that works. The price: a changed browser can see what is hidden |
+| D99 | News by a question that stays open, instead of server-sent events | One for all games, no key in an address, passes every proxy |
+| D100 | Donations by a plain link to PayPal (`funding` in `package.json`), on the title screen and at most every 90 days after a tournament | Nothing is loaded from others, and donating unlocks nothing |
 
 ## 16. Open questions for the maintainer
 

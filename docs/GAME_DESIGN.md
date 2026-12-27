@@ -177,10 +177,12 @@ Catalogue; a story picks from it, names the conditions and can set mission goals
 ### 4.8 Several players
 
 Each faction is played by a person or by the AI, in any mix. Two ways to play together: **hot seat** (one device, in turn) and
-**LAN** (one player's computer is the host, everyone plays on their own device).
+**online** (one player's computer is the server, everyone plays on their own device, in the LAN or over the internet).
 
 - **Same rules for all.** Economy bonuses from the difficulty level go only to AI factions.
 - **Turns stay one after another**, in the LAN too. While waiting, you can look at your own cities, heroes and map.
+- **Online, so far for free battles:** whoever begins a game chooses place, size and law; both choose their own faction, army and order. The two factions differ. No time limit: a game rests as
+  long as both want, and everybody can be in several. Nobody arranges their squads beforehand, as in hot seat. Commands of the other side since the own last turn are played when one comes back.
 - **Hot seat:** before each turn a screen says whose turn it is and hides the map. Then you see what happened since your last turn, as
   far as your scouts could see it.
 - **Time limit:** none, or 2, 5 or 10 minutes for each turn of a person on the map. It stands still in battles, while others play and

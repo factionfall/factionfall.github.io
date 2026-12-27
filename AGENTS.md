@@ -10,6 +10,7 @@ with AI rivals is in the repository but switched off (`scripts/lib/modes.mjs`, D
 | `docs/ARCHITECTURE.md` | tech, layers, decisions (§15) |
 | `docs/GAME_DESIGN.md` | rules for all stories |
 | `docs/stories/<id>.md` | world, factions, units, look of one story |
+| `docs/SERVER.md` | the server for games over the network, for players |
 | `docs/LOOK.md` | plan for the look of the battles in 3D |
 
 Never read ARCHITECTURE, GAME_DESIGN or ROADMAP whole: `node scripts/agent/md-outline.mjs <file>`, then
@@ -41,7 +42,8 @@ Pick by folder: `src/core`, `src/ai` → `gameplay` · `stories/` → `content` 
 
 ## Commands
 `npm run dev` · `npm run check` (types, lint, tests, build; **before reporting done**) · `npm run format` ·
-`node --test test/core/hex.test.ts` (one file while working). `npm run shot` · `npm run offline` (after a build; for changes to `sw.js`, `offline.ts` or the CSP).
+`node --test test/core/hex.test.ts` (one file while working). `npm run shot` · `npm run offline` (after a build; for changes to `sw.js`, `offline.ts` or the CSP) ·
+`npm run online` (after a build; for `server/`, `src/online*.ts`, `src/session/online.ts`; needs Go).
 From Phase 2: `npm run battle` · `npm run sim`.
 
 ## Code rules

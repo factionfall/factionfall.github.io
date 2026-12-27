@@ -2,6 +2,18 @@
 
 What changes for players, newest version first.
 
+## 0.38.0 – 2026-12-27
+
+Play against friends over the network, with a server of your own.
+
+- The title screen has a server to download, for macOS, Windows and Linux. Start it on a computer, and everybody in your home network can play in the browser. It works over the internet too: the guide says how.
+- No time limit: every turn is saved on the server. Leave whenever you like, and go on tomorrow or next month, even if the server was off in between.
+- Play as many games at once as you like. The list shows where it is your turn, and in a battle a button leads to the next game that waits for you.
+- Invite friends with a link or a code. Whoever begins chooses place, size and law; both bring an army of their own.
+- When you come back, you see what the other side has done since your last turn.
+- Your games move with you: a link for yourself opens them on another device.
+- If you like the game, you can now support it via PayPal. Donating unlocks nothing, everything stays free.
+
 ## 0.37.0 – 2026-12-27
 
 A little theatre on the title screen, gongs that send everybody flying, and banners worth fighting for.

@@ -156,13 +156,14 @@ Then the first story in full:
 - [x] Sound and music (D44, D63)
 - [x] Full keyboard control, contrast, reduced motion (§11)
 
-Then playing together in the LAN (§5.1, GD §4.8):
+Playing together over the network (§5.1, GD §4.8), done early on the wish of the maintainer (2026-12-27):
 
-- [ ] Relay in Go (`host/`): deliver the game, join code, seats, pass messages on; Go tests with several clients
-- [ ] Hosting session in the browser: check commands from the others, send each their filtered view, continue after a reload
-- [ ] LAN session in the browser: join, pick a faction, waiting display, reconnect, AI takes over
-- [ ] Try it on real devices: Mac as host, iPhone and Android phone as players; macOS and Windows firewall prompts
-- [ ] Builds of the relay with the game inside for macOS, Windows and Linux, attached to the release; explain the warning for unsigned programs
+- [x] Server in Go (`server/`): deliver the game, codes, seats, a log for each game, without a time limit; Go tests with several clients
+- [x] Free battles between two browsers (`session/online.ts`), going on after a reload, a restart of the server and an update
+- [x] List of all own games, invitations, changing between games from within a battle, the same person on another device
+- [x] Programs with the game inside for macOS, Windows and Linux, attached to the release; title screen and `docs/SERVER.md`
+- [ ] Maintainer: try it on real devices, Mac as server, iPhone and Android phone as players; firewall prompts, "Open Anyway" on macOS, a Windows computer
+- [ ] QR code with the address of the server · arranging the squads before an online battle · rematch · games on the world map (hiding what the other side must not know)
 
 **Exit:** GD §10, question 5. Have at least 3 people who are not the maintainer finished a game? Do both stories run without story-specific code in `src/`?
 

@@ -81,3 +81,14 @@ const sums = readdirSync(release).map((name) => {
   return `${createHash("sha256").update(content).digest("hex")}  ${name}\n`;
 });
 writeFileSync(join(release, "SHA256SUMS.txt"), sums.join(""));
+
+// What is new, for the page of the release
+const { version, repository } = JSON.parse(readFileSync(join(repoRoot, "package.json"), "utf8"));
+const changes = readFileSync(join(repoRoot, "CHANGELOG.md"), "utf8").split(/^## /m);
+const news = changes.find((one) => one.split(/\s/)[0] === version);
+if (!news) fail(`CHANGELOG.md has no section "## ${version}"`);
+const guide = `${repository.url.replace(/^git\+|\.git$/g, "")}/blob/main/docs/SERVER.md`;
+writeFileSync(
+  join(release, "NOTES.md"),
+  `Play in the browser: https://herotactics.github.io/\n\nThe files below are the server for games with friends: [how it works](${guide}).\n${news.slice(news.indexOf("\n"))}`,
+);
