@@ -17,6 +17,7 @@ export type Setting =
   | "victories"
   | "badges"
   | "puzzles"
+  | "bench"
   | "sound"
   | "music"
   | "soundVolume"

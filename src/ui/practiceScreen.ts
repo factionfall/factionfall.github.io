@@ -2,7 +2,7 @@
 import { storyText, t } from "../i18n/i18n.ts";
 import type { BattleDef, StoryPack } from "../story/types.ts";
 import { el } from "./el.ts";
-import { battleHash, practiceHash, puzzlesHash, storyHash } from "./route.ts";
+import { battleHash, benchHash, practiceHash, puzzlesHash, storyHash } from "./route.ts";
 
 export const practiceBattles = ({ battles }: Pick<StoryPack, "battles">): readonly BattleDef[] =>
   battles.filter(({ practice }) => practice);
@@ -44,13 +44,20 @@ export function puzzlesScreen(story: StoryPack, solved: ReadonlySet<string>): HT
   const all = puzzlesOf(story);
   const count = all.filter(({ id }) => solved.has(id)).length;
   const intro = `${t("puzzles.intro")} ${t("puzzles.count", { count, all: all.length })}`;
-  return battleList(story, all, { title: t("puzzles.title"), intro }, solved);
+  // Only where there are armies to choose from
+  const build = el("a", { class: "button", attrs: { href: benchHash(story.id) } }, t("bench.title"));
+  const more = story.ladders?.length ? [build] : [];
+  return battleList(story, all, { title: t("puzzles.title"), intro, more }, solved);
 }
 
 function battleList(
   story: StoryPack,
   battles: readonly BattleDef[],
-  { title, intro }: { readonly title: string; readonly intro: string },
+  {
+    title,
+    intro,
+    more = [],
+  }: { readonly title: string; readonly intro: string; readonly more?: readonly HTMLElement[] },
   solved: ReadonlySet<string> = new Set(),
 ): HTMLElement {
   const card = (def: BattleDef, index: number) =>
@@ -69,6 +76,7 @@ function battleList(
       { class: "setup-header" },
       el("a", { class: "button", attrs: { href: storyHash(story.id) } }, t("practice.leave")),
       el("h1", {}, title),
+      ...more,
     ),
     el("p", {}, intro),
     el("ol", { class: "stories" }, ...battles.map((def, index) => el("li", {}, card(def, index)))),

@@ -2,6 +2,7 @@
 import "./style.css";
 import "./hud.css";
 import type { OpenBattle } from "./battle.ts";
+import { openBench, openRiddle, playBench, playRiddle } from "./bench.ts";
 import { openChallenge, openChallengeBattle } from "./challenge.ts";
 import { openDaily, openDailyBattle } from "./dailyBattle.ts";
 import { donate } from "./donate.ts";
@@ -35,12 +36,14 @@ import { meterPanel } from "./ui/meterPanel.ts";
 import { practiceScreen } from "./ui/practiceScreen.ts";
 import {
   battleFrom,
+  benchHash,
   challengeFrom,
   codeFrom,
   dailyFrom,
   enterFrom,
   fightFrom,
   freeFrom,
+  isBench,
   isPractice,
   isPuzzles,
   ladderFrom,
@@ -49,6 +52,7 @@ import {
   onlineHash,
   onslaughtFrom,
   puzzlesHash,
+  riddleFrom,
   serverFrom,
   storyFrom,
 } from "./ui/route.ts";
@@ -157,6 +161,41 @@ function showPuzzle(story: StoryPack, def: BattleDef, models: Models | null): vo
     onError: failed,
   });
   show(battle.element, battleTitle(story, def));
+  setVars(app, themeVars(story.look.theme));
+  leaveScreen = battle.start();
+}
+
+function showBench(story: StoryPack, def: LadderDef, models: Models | null): void {
+  const redraw = () => keepPlace(app, () => showBench(story, def, models));
+  const onPlay = () =>
+    showBuilt(story, t("bench.title"), () =>
+      playBench(story, def, {
+        ...{ models, onError: failed, onAgain: onPlay },
+        onLeave: () => showBench(story, def, models),
+      }),
+    );
+  show(openBench(story, def, models, { redraw, onPlay }), `${t("bench.title")} – Herotactics`);
+  setVars(app, themeVars(story.look.theme));
+}
+
+function showRiddle(story: StoryPack, def: LadderDef, models: Models | null, code: string): void {
+  const start = () =>
+    showBuilt(story, t("riddle.title"), () =>
+      playRiddle(story, def, code, {
+        ...{ models, onError: failed, onAgain: start },
+        onLeave: () => showRiddle(story, def, models, code),
+      }),
+    );
+  const change = () => {
+    location.hash = benchHash(story.id);
+  };
+  show(openRiddle(story, def, code, { start, change }), `${t("riddle.title")} – Herotactics`);
+  setVars(app, themeVars(story.look.theme));
+}
+
+function showBuilt(story: StoryPack, heading: string, open: () => OpenBattle): void {
+  const battle = open();
+  show(battle.element, `${heading} – Herotactics`);
   setVars(app, themeVars(story.look.theme));
   leaveScreen = battle.start();
 }
@@ -357,6 +396,8 @@ async function openAddress(): Promise<void> {
       const free = ladderOf(freeFrom(location.hash));
       const onslaught = ladderOf(onslaughtFrom(location.hash));
       const challenge = ladderOf(challengeFrom(location.hash));
+      const riddle = riddleFrom(location.hash);
+      const builds = story.ladders?.[0];
       const ladder = ladderOf(ladderFrom(location.hash)) ?? ladderOnly(story);
       // Without a ladder in the address the first one that has free battles
       const wanted = onlineFrom(location.hash);
@@ -370,6 +411,8 @@ async function openAddress(): Promise<void> {
       else if (onslaught?.onslaught) showOnslaught(story, onslaught, models);
       else if (battle?.puzzle) showPuzzle(story, battle, models);
       else if (battle) showSetup(story, battle, models);
+      else if (builds && riddle !== null) showRiddle(story, builds, models, riddle);
+      else if (builds && isBench(location.hash)) showBench(story, builds, models);
       else if (isPractice(location.hash)) showPractice(story);
       else if (isPuzzles(location.hash)) showPuzzles(story);
       else if (ladder) showLadder(story, ladder, models);

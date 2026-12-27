@@ -22,6 +22,17 @@ export const puzzlesHash = (story: string): string => `#${new URLSearchParams({ 
 
 export const isPuzzles = (hash: string): boolean => new URLSearchParams(hash.slice(1)).has("puzzles");
 
+/** Where puzzles are built. */
+export const benchHash = (story: string): string => `#${new URLSearchParams({ story, bench: "" })}`;
+
+export const isBench = (hash: string): boolean => new URLSearchParams(hash.slice(1)).has("bench");
+
+/** A puzzle that somebody has built. */
+export const riddleHash = (story: string, riddle: string): string =>
+  `#${new URLSearchParams({ story, riddle })}`;
+
+export const riddleFrom = (hash: string): string | null => new URLSearchParams(hash.slice(1)).get("riddle");
+
 export const worldHash = (story: string, world: string): string =>
   `#${new URLSearchParams({ story, world })}`;
 

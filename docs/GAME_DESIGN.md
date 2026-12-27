@@ -414,6 +414,8 @@ stronger is the question, and a wave that comes by itself brings nothing: anothe
 A **puzzle** (`puzzle` on a battle, `deadline` in its state, `src/puzzles.ts`) is a drawn battle to be won in the first round: each own squad has one turn, the enemies only strike back, some of them
 are hurt already, and there is no luck. So it is about seeing what the ground can do and in which order, and everything can be taken back up to the beginning. The AI gives no advice there. All puzzles are open from
 the start, and the device remembers which are solved. A program tries every way (`npm run puzzles`): each can be solved, and none without a turn of every squad.
+Players **build puzzles themselves** (`src/bench.ts`, `core/puzzleDraft.ts`): 8 × 6 hexes, every ground, height and obstacle, up to four fighters against six, or one of the puzzles of the story to begin with. The link to pass it
+on exists only once its author has solved it, so nobody gets one that cannot be done. Whoever opens it can solve it or build on it. If a fighter or the ground has changed since, the game says so.
 
 From the free battles also comes the **battle of the day** (`core/ladderDaily.ts`): the date is the seed, so it is the same for everybody without any server. The best result of the day counts, and a
 text with it can be passed on. The game itself sends nothing.
