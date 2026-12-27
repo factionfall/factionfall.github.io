@@ -4,7 +4,7 @@ import { HIGH_GROUND, HIGH_RANGE } from "../../core/battle/attack.ts";
 import { ringAt } from "../../core/battle/closing.ts";
 import { circlesOf } from "../../core/battle/goal.ts";
 import { omensOf } from "../../core/battle/omen.ts";
-import { rallyAt } from "../../core/battle/rally.ts";
+import { rallyAt, soothedAt } from "../../core/battle/rally.ts";
 import { turnsIn } from "../../core/battle/rhythm.ts";
 import { growsHere } from "../../core/battle/spreading.ts";
 import type { BattleState, Side } from "../../core/battle/state.ts";
@@ -61,6 +61,7 @@ export function groundAt(story: StoryPack, battle: BattleState, hex: Hex, going 
     burns,
     wet,
     melts,
+    fierce,
     moveCost,
   } = def;
   const growth = growsHere(story, battle, hex);
@@ -77,6 +78,7 @@ export function groundAt(story: StoryPack, battle: BattleState, hex: Hex, going 
     ...(flows ? [t("field.flows", { hexes: flows.distance })] : []),
   ];
   const rally = battle.obstacles[key] ? 0 : rallyAt(story, battle, hex);
+  const soothed = battle.obstacles[key] ? 0 : soothedAt(story, battle, hex);
   const others = [
     ...(barrier ? [t("field.barrier", { side: nameOf(barrier.side), round: barrier.until })] : []),
     ...(trap ? [t("field.trap", { side: nameOf(trap.side), harm: trap.harm })] : []),
@@ -89,9 +91,11 @@ export function groundAt(story: StoryPack, battle: BattleState, hex: Hex, going 
         ]
       : []),
     ...(leads ? [t("field.leads")] : []),
+    ...(fierce ? [t("field.fierce", { percent: fierce })] : []),
     ...(slippery ? [t("field.slippery")] : []),
     ...(field.height > 0 ? [t("field.high", { percent: HIGH_GROUND, hexes: HIGH_RANGE })] : []),
     ...(moveCost !== null && rally > 0 ? [t("field.rally", { percent: rally })] : []),
+    ...(moveCost !== null && soothed > 0 ? [t("field.soothed", { amount: soothed })] : []),
     ...(moveCost !== null && besideChasm(story, battle, hex) ? [t("field.edge")] : []),
     ...(isStruck(battle, hex) && battle.strikes ? [t("field.strike", { harm: battle.strikes.harm })] : []),
     ...omensOf(story, battle)

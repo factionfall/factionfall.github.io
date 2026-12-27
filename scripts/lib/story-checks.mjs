@@ -149,6 +149,13 @@ function checkValues(pack) {
   for (const { id, moveCost, slippery } of terrain) {
     if (slippery && moveCost === null) problems.push(`terrain.${id}: slippery, but nobody can come here`);
   }
+  for (const { id, moveCost, fierce } of terrain) {
+    if (fierce === undefined) continue;
+    if (!Number.isSafeInteger(fierce) || fierce < 1 || fierce > 100 || moveCost === null)
+      problems.push(
+        `terrain.${id}: fierce ${fierce} is not a percentage from 1 to 100, or nobody can stand here`,
+      );
+  }
   for (const { id, moveCost, harm, mends } of terrain) {
     if (!mends) continue;
     if (!(Number.isSafeInteger(mends.amount) && mends.amount > 0))
@@ -324,6 +331,7 @@ function checkObstacle(
     booms,
     rams,
     rallies = 0,
+    soothes,
   },
   { terrain, resources, units, factions, obstacles },
 ) {
@@ -376,6 +384,8 @@ function checkObstacle(
   }
   if (!Number.isSafeInteger(rallies) || rallies < 0 || rallies > 100)
     problems.push(`${at}: rallies ${rallies} is not a percentage from 0 to 100`);
+  if (soothes !== undefined && (!Number.isSafeInteger(soothes) || soothes < 1))
+    problems.push(`${at}: soothes ${soothes} is not a positive integer`);
   if (booms) {
     if (roll || blast || lever || loot || captive || fires) problems.push(`${at}: a gong only sounds`);
     for (const name of ["radius", "force"])

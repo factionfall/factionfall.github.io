@@ -343,6 +343,10 @@ export const de = {
     "Giftkessel: Tritt sie weg oder schieß darauf. Alle ringsum verlieren {turns} Züge lang je {amount} Leben, Rüstung und Schild helfen nicht.",
   "ladder.shocks":
     "Blitzkrüge: Tritt sie weg oder schieß darauf. Im Wasser trifft der Blitz alle, die in derselben Wasserfläche stehen, auch eigene.",
+  "ladder.fierce":
+    "{terrain}: Wer darauf steht, richtet {percent} % mehr Schaden an und steckt ebenso viel mehr ein.",
+  "ladder.soothes":
+    "Bäume heilen Freund und Feind: Wer seinen Zug daneben beendet, bekommt {amount} Leben zurück, jedes Mal wieder. Sie sind aus Holz.",
   "ladder.rallies":
     "Banner: Wer direkt neben einem steht, richtet {percent} % mehr Schaden an, auch der Gegner. Feuer verbrennt sie.",
   "ladder.rams":
@@ -740,6 +744,8 @@ export const de = {
     "Tor: Wer hier stehen bleibt oder hierher gestoßen wird, kommt sofort aus dem anderen heraus, wenn es frei ist. Danach kann man noch angreifen.",
   "field.slippery":
     "Glatt: Wer hierher gestoßen wird, rutscht weiter, bis der Boden wechselt oder etwas im Weg ist.",
+  "field.fierce": "Wer hier steht, richtet {percent} % mehr Schaden an und steckt ebenso viel mehr ein.",
+  "field.soothed": "Neben einem Heilbaum: Wer hier verletzt den Zug beendet, bekommt {amount} Leben zurück.",
   "field.rally": "Neben einem Banner: Wer hier steht, richtet {percent} % mehr Schaden an.",
   "field.high":
     "Von hier oben triffst du alles, was tiefer steht, {percent} % härter, und Schützen schießen darauf {hexes} Hex weiter.",
@@ -758,6 +764,7 @@ export const de = {
   "obstacle.lever": "Umlegen von nebenan, nur einmal: {one} und {other} tauschen auf dem ganzen Brett",
   "obstacle.shocks": "Blitz: Steht dort Wasser, trifft er die ganze Wasserfläche",
   "obstacle.poison": "Vergiftet alle im Umkreis {radius}: {amount} Schaden je Zug, Züge: {turns}",
+  "obstacle.soothes": "Wer den Zug daneben beendet, bekommt {amount} Leben zurück, Freund und Feind",
   "obstacle.rallies": "Wer daneben steht, richtet {percent} % mehr Schaden an, Freund und Feind",
   "obstacle.booms":
     "Schlagen von nebenan, statt anzugreifen: Alle anderen bis {radius} Hex ringsum fliegen {hexes} Hex weit weg, Freund und Feind. Wer verteidigt, bleibt stehen",

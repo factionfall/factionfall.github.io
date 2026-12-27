@@ -24,11 +24,17 @@ export function placeInfo(
   const rallying = obstacles.find(
     ({ id, rallies }) => rallies && board?.features.some((one) => one.obstacle === id),
   );
+  const soothing = obstacles.find(
+    ({ id, soothes }) => soothes && board?.features.some((one) => one.obstacle === id),
+  );
   const venom = obstacles.find(
     ({ id, blast }) => blast?.poison && board?.features.some((one) => one.obstacle === id),
   )?.blast?.poison;
   const shocking = obstacles.some(
     ({ id, blast }) => blast?.shocks && board?.features.some((one) => one.obstacle === id),
+  );
+  const fierce = terrain.find(
+    (one) => one.fierce && board?.features.some(({ terrain: id }) => id === one.id),
   );
   const spreading = terrain.find(
     ({ id, spreads }) => spreads && board?.features.some((one) => one.terrain === id),
@@ -59,8 +65,17 @@ export function placeInfo(
     ...(board?.features.some((one) => one.obstacle && sounding.has(one.obstacle)) ? [t("ladder.booms")] : []),
     ...(board?.features.some((one) => one.obstacle && ramming.has(one.obstacle)) ? [t("ladder.rams")] : []),
     ...(board?.features.some((one) => one.terrain && giving.has(one.terrain)) ? [t("ladder.grants")] : []),
+    ...(fierce?.fierce
+      ? [
+          t("ladder.fierce", {
+            terrain: storyText(texts, `terrain.${fierce.id}`),
+            percent: fierce.fierce,
+          }),
+        ]
+      : []),
     ...(shocking ? [t("ladder.shocks")] : []),
     ...(venom ? [t("ladder.poison", { ...venom })] : []),
+    ...(soothing?.soothes ? [t("ladder.soothes", { amount: soothing.soothes })] : []),
     ...(rallying?.rallies ? [t("ladder.rallies", { percent: rallying.rallies })] : []),
     ...(board?.features.some(({ height }) => height)
       ? [t("ladder.hills", { percent: HIGH_GROUND, hexes: HIGH_RANGE })]

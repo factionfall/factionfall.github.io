@@ -57,6 +57,8 @@ export type TerrainDef = {
   readonly id: string;
   readonly moveCost: number | null;
   readonly cover?: number;
+  // Percent more damage by whoever stands here, and as much more for them: both sides can use it. Not with moveCost null
+  readonly fierce?: number;
   // Whoever is shoved in here and cannot stand here is lost. Needs moveCost null
   readonly chasm?: true;
   // Health that it costs whoever ends a turn here or is shoved here. A shield helps against it, armour does not. Whoever
@@ -153,6 +155,8 @@ export type ObstacleDef = {
   readonly fires?: { readonly reach: number; readonly attack: number; readonly leaves: string };
   // Percent more damage for everybody who stands next to it, on either side
   readonly rallies?: number;
+  // Health for whoever ends a turn next to it hurt, on either side, again and again. Not where the ground does harm
+  readonly soothes?: number;
   // Whoever stands next to it can strike it: everybody else up to `radius` hexes around it is pushed `force` hexes away, friend and
   // foe, unless they defend or are `steady`. `leaves`: as for `fires`
   readonly booms?: { readonly radius: number; readonly force: number; readonly leaves: string };

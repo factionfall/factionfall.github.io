@@ -333,6 +333,9 @@ export const en = {
     "Poison cauldrons: kick them away or shoot at them. Everybody around loses {amount} health in each of {turns} turns, armour and shield do not help.",
   "ladder.shocks":
     "Storm jars: kick them away or shoot at them. In water the lightning strikes everybody who stands in the same water, your own as well.",
+  "ladder.fierce": "{terrain}: whoever stands on it does {percent} % more damage, and takes as much more.",
+  "ladder.soothes":
+    "Trees heal friend and foe: whoever ends a turn beside one gets {amount} health back, again and again. They are made of wood.",
   "ladder.rallies":
     "Banners: whoever stands right beside one does {percent} % more damage, the enemy as well. Fire burns them down.",
   "ladder.rams":
@@ -726,6 +729,8 @@ export const en = {
     "Gate: whoever stops here or is pushed here comes out of the other one at once, if it is free. After that one can still attack.",
   "field.slippery":
     "Slippery: whoever is pushed here slides on until the ground changes or something is in the way.",
+  "field.fierce": "Whoever stands here does {percent} % more damage, and takes as much more.",
+  "field.soothed": "Beside a healing tree: whoever ends a turn here hurt gets {amount} health back.",
   "field.rally": "Beside a banner: whoever stands here does {percent} % more damage.",
   "field.high":
     "From up here you hit everything lower down {percent} % harder, and shooters reach it from {hexes} hex further away.",
@@ -743,6 +748,7 @@ export const en = {
   "obstacle.lever": "Pull it from beside, only once: {one} and {other} swap all over the board",
   "obstacle.shocks": "Lightning: where there is water, it strikes all of that water",
   "obstacle.poison": "Poisons everybody within {radius}: {amount} damage per turn, turns: {turns}",
+  "obstacle.soothes": "Whoever ends a turn beside it gets {amount} health back, friend and foe",
   "obstacle.rallies": "Whoever stands beside it does {percent} % more damage, friend and foe",
   "obstacle.booms":
     "Strike it from beside it instead of attacking: everybody else up to {radius} hexes around is thrown {hexes} hexes away, friend and foe. Whoever defends stays",

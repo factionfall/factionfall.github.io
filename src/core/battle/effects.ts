@@ -8,6 +8,7 @@ import { rageOf } from "./closing.ts";
 import { cleared } from "./fire.ts";
 import { gathered } from "./force.ts";
 import { grantAt, granted } from "./grant.ts";
+import { soothedAt } from "./rally.ts";
 import { type BattleState, changeSquad, findSquad, isStanding, type Squad, type SquadId } from "./state.ts";
 
 export type Loss = { readonly damage: number; readonly absorbed: number; readonly health: number };
@@ -134,18 +135,48 @@ function harmedByGround(rules: Rules, battle: BattleState, id: SquadId): Step {
   };
 }
 
-/** Health that a squad gets back if it comes to rest on this hex. */
-export function mendAt(rules: Rules, battle: BattleState, hex: Hex, { unit, health }: Squad): number {
+/** Health that a squad gets back if it ends its turn on this hex, from what stands beside it and from the ground. */
+export const mendAt = (rules: Rules, battle: BattleState, hex: Hex, squad: Squad): number => {
+  const [beside, below] = mendsAt(rules, battle, hex, squad);
+  return beside + below;
+};
+
+/** The ground only makes up for what is still missing then: otherwise a spring would be spent for nothing. */
+function mendsAt(
+  rules: Rules,
+  battle: BattleState,
+  hex: Hex,
+  { unit, health }: Squad,
+): readonly [beside: number, below: number] {
   const field = battle.board[hexKey(hex)];
-  if (!field || harmAt(rules, battle, hex) > 0) return 0;
-  return Math.min(terrainDef(rules, field.terrain).mends?.amount ?? 0, unitDef(rules, unit).health - health);
+  if (!field || harmAt(rules, battle, hex) > 0) return [0, 0];
+  const missing = unitDef(rules, unit).health - health;
+  const beside = Math.min(soothedAt(rules, battle, hex), missing);
+  return [beside, Math.min(terrainDef(rules, field.terrain).mends?.amount ?? 0, missing - beside)];
 }
 
 /** What the ground does to a squad that ends its turn on it: only whoever has the time to rest is healed. */
-export function restOnGround(rules: Rules, battle: BattleState, id: SquadId): Step {
-  const squad = findSquad(battle, id);
-  if (!squad || !isStanding(squad)) return { battle, events: [] };
-  const amount = mendAt(rules, battle, squad.hex, squad);
+export function restOnGround(rules: Rules, before: BattleState, id: SquadId): Step {
+  const resting = findSquad(before, id);
+  if (!resting || !isStanding(resting)) return { battle: before, events: [] };
+  const [beside, below] = mendsAt(rules, before, resting.hex, resting);
+  const rested = mended(before, resting, beside);
+  const then = restBelow(rules, rested.battle, { ...resting, health: resting.health + beside }, below);
+  return { battle: then.battle, events: [...rested.events, ...then.events] };
+}
+
+function mended(battle: BattleState, { id, health: before }: Squad, amount: number): Step {
+  if (amount <= 0) return { battle, events: [] };
+  const health = before + amount;
+  return {
+    battle: changeSquad(battle, id, { health }),
+    events: [{ type: "squadHealed", squad: id, target: id, amount, health }],
+  };
+}
+
+/** `amount`: what the ground heals. That uses it up, as a gift does. */
+function restBelow(rules: Rules, battle: BattleState, squad: Squad, amount: number): Step {
+  const { id } = squad;
   const gift = harmAt(rules, battle, squad.hex) > 0 ? null : grantAt(rules, battle, squad.hex, squad);
   if (amount <= 0 && !gift) return hurtByGround(rules, battle, id);
   const key = hexKey(squad.hex);
@@ -154,16 +185,11 @@ export function restOnGround(rules: Rules, battle: BattleState, id: SquadId): St
   const to = gift ? grants?.to : mends?.to;
   if (!field || to === undefined) return { battle, events: [] };
   const { hex, terrain: from } = field;
-  const health = squad.health + amount;
-  const helped = gift
-    ? granted(battle, squad, gift)
-    : {
-        battle: changeSquad(battle, id, { health }),
-        event: { type: "squadHealed", squad: id, target: id, amount, health } as const,
-      };
+  const given = gift && granted(battle, squad, gift);
+  const helped = given ? { battle: given.battle, events: [given.event] } : mended(battle, squad, amount);
   return {
     battle: { ...helped.battle, board: { ...battle.board, [key]: { ...field, terrain: to } } },
-    events: [helped.event, { type: "terrainChanged", squad: id, hex, from, to }],
+    events: [...helped.events, { type: "terrainChanged", squad: id, hex, from, to }],
   };
 }
 

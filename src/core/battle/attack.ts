@@ -64,7 +64,8 @@ export function blastDamageOf(
 /** From something that went off by itself: neither who set it off nor where they stand matters. */
 export function burstDamageOf(rules: Rules, battle: BattleState, target: Squad, attack: number): number {
   const base = Math.max(1, attack - unitDef(rules, target.unit).armour);
-  const modifiers = (target.defending ? DEFENDING : 0) - coverOf(rules, battle, target);
+  const position = fierceAt(rules, battle, target.hex) - coverOf(rules, battle, target);
+  const modifiers = position + (target.defending ? DEFENDING : 0);
   return Math.max(1, Math.floor((base * (100 + modifiers)) / 100));
 }
 
@@ -79,6 +80,7 @@ function damageWith(
 ): number {
   const base = Math.max(1, attack - unitDef(rules, target.unit).armour);
   let modifiers = position + rallyAt(rules, battle, squad.hex);
+  modifiers += fierceAt(rules, battle, squad.hex) + fierceAt(rules, battle, target.hex);
   const { health, fury } = unitDef(rules, squad.unit);
   if (squad.health * 2 < health) modifiers += fury ?? WOUNDED;
   if (heightAt(battle, squad.hex) > heightAt(battle, target.hex)) modifiers += HIGH_GROUND;
@@ -101,6 +103,12 @@ function isFlanking(battle: BattleState, squad: Squad, target: Squad): boolean {
 function coverOf(rules: Rules, battle: BattleState, squad: Squad): number {
   const field = battle.board[hexKey(squad.hex)];
   return field ? (terrainDef(rules, field.terrain).cover ?? 0) : 0;
+}
+
+/** Ground on which everything counts for more: what one does there, and what one gets. */
+function fierceAt(rules: Rules, { board }: BattleState, hex: Hex): number {
+  const field = board[hexKey(hex)];
+  return field ? (terrainDef(rules, field.terrain).fierce ?? 0) : 0;
 }
 
 /** What stands right in front of the target, on the line to the attacker. Only for attacks at a distance. */
