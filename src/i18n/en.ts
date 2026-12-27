@@ -509,6 +509,9 @@ export const en = {
   "battle.rage": "The end is near! All attacks and the edge do {percent} % more damage.",
   "battle.closing": "Watch the edge! In round {round} the marked hexes turn into: {terrain}.",
   "battle.mends": "Ending the turn here heals {amount} health.",
+  "battle.omen":
+    "{squad} has taken aim (attack {attack}): the next turn hits everybody on the glowing hexes.",
+  "battle.omenHere": "Get away! {squad} has taken aim at this hex (attack {attack}).",
   "battle.strikes": "Glowing hexes: stones come down there at the end of this round ({harm} health).",
   "battle.struck": "A stone comes down here at the end of this round: −{harm} health. Get away!",
   "battle.turns": "Glowing hexes: the ground there gets dangerous at the end of this round ({harm} health).",
@@ -614,6 +617,8 @@ export const en = {
   "squad.poison": "Poison {damage}, turns: {turns}",
   "squad.defending": "defends: −25 % damage",
   "squad.steady": "Steady: nobody can push or pull this figure.",
+  "squad.omen":
+    "Takes aim: every {every} rounds, at the end of the turn, at the nearest enemy (up to {reach} hexes). When the next turn begins, everybody within {radius} of that place is hit with attack {attack}, their own as well.",
   "squad.upheaval":
     "Upheaval: when its health falls below half, all ground up to {radius} hexes around it becomes: {terrain}.",
   "squad.upheavalBurns":
@@ -627,6 +632,7 @@ export const en = {
   "field.growth": "Overgrown from round {round} on: {terrain}. Fire or an obstacle here stops that.",
   "field.spreads": "Grows onto all hexes beside it after every {rounds} rounds: {terrain}",
   "field.burns": "It burns: fire destroys all of it that hangs together, and all around it burns too.",
+  "field.omen": "Target of {squad}: a blow comes down here when their next turn begins (attack {attack}).",
   "field.wet": "Water: nothing burns here, and lightning runs through all of it.",
   "field.melts": "Melts as soon as fire reaches it.",
   "field.sheltered": "Out of the wind: the next gust moves nobody from here.",
@@ -768,6 +774,8 @@ export const en = {
   "event.trapSprung": "{squad}: caught in the trap, {damage} damage, {health} left",
   "event.squadBurned": "{squad}: {damage} damage from fire, {health} left",
   "event.ringClosed": "The edge gets dangerous: {terrain}",
+  "event.omenSet": "{squad} takes aim: {hexes} hexes glow",
+  "event.omenFell": "The announced blow comes down: {squad}",
   "event.stonesFell": "Stones come down. They leave: {terrain}",
   "event.groundTurned": "The ground moves, {hexes} hexes change",
   "event.groundGrew": "{terrain}: {hexes} hexes are overgrown",

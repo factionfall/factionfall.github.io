@@ -226,6 +226,10 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
       for (const { hex } of before.squads.filter(({ health }) => health > 0).slice(0, 4))
         add("roll", 0, null, hex);
       return;
+    case "omenSet":
+      add("cast", 0, event.squad, hexOf(event.squad));
+      return;
+    case "omenFell":
     case "stonesFell":
       // One after the other, as they would come
       for (const [index, hex] of spread(event.hexes, 4).entries())

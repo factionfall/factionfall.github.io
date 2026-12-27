@@ -98,6 +98,15 @@ export type GrantDef =
 // rounds: how many more after this one
 export type BurnDef = { readonly harm: number; readonly rounds: number };
 
+// Aims at the nearest enemy up to `reach` hexes away, in every `every`-th round from the first on. Everybody up to `radius` around that
+// place is hit with `attack`, friend and foe, whoever stands there by then
+export type OmenDef = {
+  readonly reach: number;
+  readonly radius: number;
+  readonly attack: number;
+  readonly every: number;
+};
+
 // All ground up to `radius` hexes around changes or burns, not below whoever does it. `to`: terrain that everybody can stand on
 export type UpheavalDef = { readonly radius: number } & (
   | { readonly to: string; readonly burn?: undefined }
@@ -217,6 +226,8 @@ export type UnitDef = {
   readonly tier?: number;
   // What becomes of the ground around it when it falls below half of its health
   readonly upheaval?: UpheavalDef;
+  // What it announces with the end of a turn and does when its next one begins
+  readonly omen?: OmenDef;
   // What sets it apart from the others that the same unit can become. Text: "talent.<id>", shared by many units
   readonly talent?: string;
   // One or two, more for those who have merged (GAME_DESIGN §6). Commands name them by position

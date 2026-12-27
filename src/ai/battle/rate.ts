@@ -1,6 +1,7 @@
 // How good a battle looks for one side: health, threat, position (ARCHITECTURE §6). Integers only.
 import { isCaptain } from "../../core/battle/captain.ts";
 import { balanceOf, type Circle, circlesOf, leaderOf } from "../../core/battle/goal.ts";
+import { omenHarm } from "../../core/battle/omen.ts";
 import { rallyAt } from "../../core/battle/rally.ts";
 import { turningAt } from "../../core/battle/rhythm.ts";
 import { growingAt } from "../../core/battle/spreading.ts";
@@ -89,11 +90,14 @@ export function rate(rules: Rules, distances: Distances, battle: BattleState, si
     const value =
       worth(rules, distances, battle, squad) +
       threat -
-      announced(squad, (harms.get(hexKey(squad.hex)) ?? 0) + blownBy(gust, squad)) +
+      announced(squad, (harms.get(hexKey(squad.hex)) ?? 0) + blownBy(gust, squad) + aimedAt(squad)) +
       (isCaptain(battle, squad) ? CAPTAIN * (squad.health + squad.shield) : 0);
     // Patience ends: otherwise two careful sides could wait for each other forever
     if (squad.side === side) rating += value - way * APPROACH * battle.round;
     else rating -= value;
+  }
+  function aimedAt(squad: Squad): number {
+    return battle.omens.length > 0 ? omenHarm(rules, battle, squad) : 0;
   }
   function blownBy(to: number | null, squad: Squad): number {
     return to === null || holdsOut(rules, squad) ? 0 : gustHarm(rules, battle, squad.hex, to);

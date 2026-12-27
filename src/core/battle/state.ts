@@ -112,6 +112,8 @@ export type BattleState = {
   readonly captains: Captains | null;
   /** Null: nothing falls from the sky. */
   readonly strikes: Strikes | null;
+  /** Blows that are announced, one for each squad at most, see omen.ts. */
+  readonly omens: readonly { readonly squad: SquadId; readonly hexes: readonly HexKey[] }[];
   /** Null: no ground changes by itself. */
   readonly rhythm: RhythmDef | null;
   /** Null: it is calm. */
@@ -261,6 +263,7 @@ export function startBattle(rules: Rules, setup: BattleSetup): BattleState {
     closing: setup.closing ?? null,
     captains: captains ?? null,
     strikes: setup.strikes ?? null,
+    omens: [],
     rhythm: setup.rhythm ?? null,
     wind: setup.wind ?? null,
     mist: setup.mist ?? null,

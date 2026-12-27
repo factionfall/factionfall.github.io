@@ -519,6 +519,9 @@ export const de = {
   "battle.rage": "Entscheidung! Alle Angriffe und der Rand machen {percent} % mehr Schaden.",
   "battle.closing": "Achtung, der Rand! In Runde {round} werden die markierten Felder zu: {terrain}.",
   "battle.mends": "Wer hier den Zug beendet, bekommt {amount} Leben zurück.",
+  "battle.omen":
+    "{squad} holt aus (Angriff {attack}): Mit dem nächsten Zug trifft es alle, die auf den leuchtenden Feldern stehen.",
+  "battle.omenHere": "Weg hier! {squad} hat auf dieses Feld gezielt (Angriff {attack}).",
   "battle.strikes": "Leuchtende Felder: Dort schlagen am Ende dieser Runde Steine ein ({harm} Leben).",
   "battle.struck": "Hier schlägt am Ende dieser Runde ein Stein ein: −{harm} Leben. Geh weg!",
   "battle.turns": "Leuchtende Felder: Dort wird der Boden am Ende dieser Runde gefährlich ({harm} Leben).",
@@ -624,6 +627,8 @@ export const de = {
   "squad.poison": "Gift {damage}, Züge: {turns}",
   "squad.defending": "verteidigt sich: −25 % Schaden",
   "squad.steady": "Standfest: Niemand kann diese Figur wegstoßen oder heranziehen.",
+  "squad.omen":
+    "Holt aus: Jede {every}. Runde, am Ende des Zugs, auf den nächsten Gegner (bis {reach} Hex). Mit dem Zug danach trifft es dort alle im Umkreis {radius} mit Angriff {attack}, auch die eigenen.",
   "squad.upheaval":
     "Aufruhr: Fällt sein Leben unter die Hälfte, wird aller Boden bis {radius} Hex um ihn zu: {terrain}.",
   "squad.upheavalBurns":
@@ -637,6 +642,7 @@ export const de = {
   "field.growth": "Wuchert ab Runde {round} zu: {terrain}. Feuer oder ein Hindernis hier hält das auf.",
   "field.spreads": "Wächst nach jeder {rounds}. Runde auf alle Felder daneben: {terrain}",
   "field.burns": "Brennt: Feuer vernichtet alles, was zusammenhängt, und ringsum brennt es mit.",
+  "field.omen": "Ziel von {squad}: Mit dessen nächstem Zug schlägt es hier ein (Angriff {attack}).",
   "field.wet": "Wasser: Hier brennt nichts, und ein Blitz läuft durch die ganze Wasserfläche.",
   "field.melts": "Schmilzt, sobald Feuer es erreicht.",
   "field.sheltered": "Windschatten: Die nächste Böe weht hier niemanden weg.",
@@ -784,6 +790,8 @@ export const de = {
   "event.trapSprung": "{squad}: sitzt in der Falle, {damage} Schaden, noch {health}",
   "event.squadBurned": "{squad}: {damage} Schaden durch Feuer, noch {health}",
   "event.ringClosed": "Der Rand wird gefährlich: {terrain}",
+  "event.omenSet": "{squad} holt aus: {hexes} Felder leuchten",
+  "event.omenFell": "Der angekündigte Schlag kommt: {squad}",
   "event.stonesFell": "Steine schlagen ein. Zurück bleibt: {terrain}",
   "event.groundTurned": "Der Boden bewegt sich, {hexes} Hex ändern sich",
   "event.groundGrew": "{terrain}: {hexes} Hex wuchern zu",

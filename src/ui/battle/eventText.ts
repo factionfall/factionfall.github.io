@@ -176,6 +176,10 @@ export function eventText(
       return event.sight === null ? t("event.mistLifted") : t("event.mistCame", { hexes: event.sight });
     case "windBlew":
       return t("event.windBlew");
+    case "omenSet":
+      return t("event.omenSet", { squad: name(event.squad), hexes: event.hexes.length });
+    case "omenFell":
+      return t("event.omenFell", { squad: name(event.squad) });
     case "stonesFell":
       return t("event.stonesFell", { terrain: terrain(event.to) });
     case "pointWon":

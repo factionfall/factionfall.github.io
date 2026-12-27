@@ -8,6 +8,7 @@ import { afterFiring } from "../core/battle/engine.ts";
 import { cleared, withFire } from "../core/battle/fire.ts";
 import { circlesOf, leaderOf } from "../core/battle/goal.ts";
 import { afterLoot } from "../core/battle/loot.ts";
+import { announced, without } from "../core/battle/omen.ts";
 import { afterOrder } from "../core/battle/orders.ts";
 import { afterReserves } from "../core/battle/reserves.ts";
 import type { Changed } from "../core/battle/rhythm.ts";
@@ -72,6 +73,10 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
     }
     case "groundGave":
       return { ...battle, board: withTerrain(battle.board, [event.hex], event.to) };
+    case "omenSet":
+      return announced(battle, event.squad, event.hexes);
+    case "omenFell":
+      return { ...battle, omens: without(battle, event.squad) };
     case "groundBroke":
     case "ringClosed":
       if (event.to === null) return battle;

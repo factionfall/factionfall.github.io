@@ -494,6 +494,19 @@ With the blow that takes them below half health, the ground around them breaks (
 Measured on 2026-12-26 with it: battle 6 won 13 of 18 times, battle 12 11 of 18, the last one of league 1 9 of 24 (10 of 24 without it, same seed). So it changes how such a
 battle goes, not how hard it is.
 
+Every other round each of them announces a blow (`omen`, GD §6) on the nearest enemy and everybody beside that place, about as hard as one of their own:
+
+| Leader | Reaches | Attack |
+|---|---|---|
+| Iron King | 5 hexes | 14 |
+| Warlord | 4 hexes | 17 |
+| Shadow Queen | 6 hexes | 12 |
+| Ember Lord | 5 hexes | 14 |
+| Rune Lord | 6 hexes | 15 |
+| King of the Dead | 5 hexes | 13 |
+
+Measured on 2026-12-27, battles 6 and 12, `--veteran`, both sides as usual: won 18 of 21 with it, 18 of 22 without. Battle 6 takes longer (9.4 instead of 7.7 rounds), because everybody moves away. Too few battles to see a small difference.
+
 What helps against them: poison and ground that hurts go past the armour, traps hold them, and with two at once each one flanks.
 Measured on 2026-12-25, both sides "normal", 18 battles each, before the ground broke: battle 6 won 14 times, battle 12 12 times, the last one of league 1 13 times. With larger escorts it had been 3 and 8.
 

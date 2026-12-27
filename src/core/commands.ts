@@ -171,6 +171,10 @@ export type BattleEvent =
       /** It has run through water, so `hexes` can lie far away. */
       readonly shocks?: true;
     }
+  /** The blow comes down on `hexes` when the next turn of the squad begins, whoever stands there then. */
+  | { readonly type: "omenSet"; readonly squad: SquadId; readonly hexes: readonly Hex[] }
+  /** Comes before a `squadHit` for everybody it reaches, and before the turn of the squad. */
+  | { readonly type: "omenFell"; readonly squad: SquadId; readonly hexes: readonly Hex[] }
   /** Comes before a `squadHarmed` for each squad on ground that has become dangerous. */
   | {
       readonly type: "leverPulled";

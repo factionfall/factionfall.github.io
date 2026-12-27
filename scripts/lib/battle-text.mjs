@@ -134,6 +134,10 @@ export function eventText(event) {
       return `${event.squad} strikes the area around ${place(event.target)}`;
     case "obstacleRolled":
       return `${event.squad} kicks ${event.obstacle} ${event.path.map(place).join(" > ")}${event.lost ? " (lost)" : ""}`;
+    case "omenSet":
+      return `${event.squad} takes aim at ${event.hexes.map(place).join(" ")}`;
+    case "omenFell":
+      return `the blow of ${event.squad} comes down`;
     case "obstacleRammed":
       return `${event.obstacle} rams ${place(event.hex)}`;
     case "obstacleBurst":

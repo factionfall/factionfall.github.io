@@ -3,6 +3,7 @@
 import { HIGH_GROUND, HIGH_RANGE } from "../../core/battle/attack.ts";
 import { ringAt } from "../../core/battle/closing.ts";
 import { circlesOf } from "../../core/battle/goal.ts";
+import { omensOf } from "../../core/battle/omen.ts";
 import { rallyAt } from "../../core/battle/rally.ts";
 import { turnsIn } from "../../core/battle/rhythm.ts";
 import { growsHere } from "../../core/battle/spreading.ts";
@@ -10,7 +11,7 @@ import type { BattleState, Side } from "../../core/battle/state.ts";
 import { strikesAt } from "../../core/battle/strikes.ts";
 import { gustAt, gustHarm, isSheltered } from "../../core/battle/wind.ts";
 import { type Hex, hexKey, neighbours } from "../../core/hex.ts";
-import { terrainDef } from "../../core/rules.ts";
+import { kindOf, terrainDef } from "../../core/rules.ts";
 import { storyText, t } from "../../i18n/i18n.ts";
 import type { GrantDef, StoryPack } from "../../story/types.ts";
 import { describeField } from "../fieldPanel.ts";
@@ -93,6 +94,11 @@ export function groundAt(story: StoryPack, battle: BattleState, hex: Hex, going 
     ...(moveCost !== null && rally > 0 ? [t("field.rally", { percent: rally })] : []),
     ...(moveCost !== null && besideChasm(story, battle, hex) ? [t("field.edge")] : []),
     ...(isStruck(battle, hex) && battle.strikes ? [t("field.strike", { harm: battle.strikes.harm })] : []),
+    ...omensOf(story, battle)
+      .filter(({ hexes }) => hexes.some((one) => hexKey(one) === key))
+      .map(({ squad, omen }) =>
+        t("field.omen", { squad: storyText(story.texts, `unit.${kindOf(squad.unit)}`), attack: omen.attack }),
+      ),
     ...turningNote(story, battle, field.terrain),
     ...(growth
       ? [t("field.growth", { round: growth.round, terrain: storyText(story.texts, `terrain.${growth.to}`) })]

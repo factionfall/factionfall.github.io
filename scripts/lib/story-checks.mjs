@@ -612,6 +612,7 @@ function checkUnit(
     steady: ______,
     charge,
     upheaval,
+    omen,
     ...values
   },
   terrain,
@@ -621,6 +622,8 @@ function checkUnit(
     ...checkCharge(at, charge),
     ...checkUpheaval(at, upheaval, terrain),
   ];
+  for (const [name, value] of Object.entries(omen ?? {}))
+    if (!Number.isSafeInteger(value) || value < 1) problems.push(`${at}: omen.${name} ${value}`);
   for (const [on, cost] of Object.entries(moveCosts)) {
     if (!terrain.some((entry) => entry.id === on))
       problems.push(`${at}: moveCosts names unknown terrain "${on}"`);

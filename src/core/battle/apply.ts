@@ -15,6 +15,7 @@ import { evenLuck, type Luck } from "./luck.ts";
 import { rollIn } from "./mist.ts";
 import { movePath, moveTargets } from "./move.ts";
 import { hitObstacle, obstacleTargets } from "./obstacles.ts";
+import { omenFalls, takeAim } from "./omen.ts";
 import { turnQueue } from "./order.ts";
 import { giveOrder, orderRefusal } from "./orders.ts";
 import { awaits, callReserves } from "./reserves.ts";
@@ -187,10 +188,13 @@ function nextTurn(
   // Whoever waits is not done yet and may still get away
   const rested = ending.acted ? endOnGround(rules, battle, battle.active) : { battle, events: [] };
   const broken = breakGround(rules, start, rested.battle);
-  battle = broken.battle;
-  const events = [...soFar, ...rested.events, ...broken.events];
+  const aimed = ending.acted
+    ? takeAim(rules, broken.battle, before.active)
+    : { battle: broken.battle, events: [] };
+  battle = aimed.battle;
+  const events = [...soFar, ...rested.events, ...broken.events, ...aimed.events];
 
-  // More than once only if poison routs the squad whose turn begins
+  // More than once only if poison routs the squad whose turn begins, or if its blow comes down first
   for (;;) {
     const cleared = nextWave(rules, battle, false);
     if (cleared) {
@@ -256,6 +260,14 @@ function nextTurn(
       [next] = turnQueue(rules, battle).current;
     }
     if (!next) throw new Error("Nobody is left to act");
+    const fell = omenFalls(rules, battle, next.id);
+    if (fell.events.length > 0) {
+      const cracked = breakGround(rules, battle, fell.battle);
+      battle = cracked.battle;
+      events.push(...fell.events, ...cracked.events);
+      // It can decide the battle, or set something off that takes the squad itself along
+      continue;
+    }
     const started = startTurn(rules, battle, next.id);
     // Poison can do it as well. It spares the squad whose turn begins, because only that one was poisoned now
     const erupted = breakGround(rules, battle, started.battle);

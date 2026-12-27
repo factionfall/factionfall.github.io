@@ -297,6 +297,7 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] Chain reactions, suggested by the maintainer: water puts out fire and carries lightning, ice melts, blasts bring down rotten ground; the thunder ponds, storm callers and the cloudburst (GD §6, D112)
 - [x] Relics: one of three for the whole army, before battles 4, 7 and 10 and in each league, suggested by the maintainer (arena.md §6, D113)
 - [x] The board from above (button and key V), and the tally of a tournament with titles, suggested by the maintainer (`eye.ts`, `ladderTally.ts`)
+- [x] Leaders announce a blow every other round, suggested by the maintainer (GD §6, arena.md §8, D114)
 - [ ] More that only this mode can do (`docs/stories/arena.md` §5), after the maintainer has played it
 - [ ] The Great Ebb in three dimensions as well, if the maintainer likes the look
 

@@ -141,6 +141,7 @@ export const isBlast = (lead: BattleEvent | undefined): boolean =>
   lead?.type === "areaStruck" ||
   lead?.type === "obstacleBurst" ||
   lead?.type === "obstacleRammed" ||
+  lead?.type === "omenFell" ||
   lead?.type === "engineFired";
 
 /** What ground can do for whoever rests on it. */
@@ -208,6 +209,7 @@ function durationOf(event: BattleEvent): number {
     case "boomSounded":
     case "groundBroke":
     case "stonesFell":
+    case "omenFell":
     case "orderGiven":
     case "waveCame":
     case "reservesCame":
@@ -338,6 +340,11 @@ export function frameOf(beat: Beat, time: number): Frame {
       case "ringClosed":
         area.push(...event.hexes);
         break;
+      case "omenSet":
+        area.push(...event.hexes);
+        acts.set(event.squad, { clip: "cast", time, towards: null });
+        break;
+      case "omenFell":
       case "stonesFell":
         area.push(...event.hexes);
         if (landed)

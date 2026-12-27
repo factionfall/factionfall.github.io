@@ -6,6 +6,7 @@ import { driftOf } from "../../core/battle/current.ts";
 import { dropsAt, harmAt, mendAt } from "../../core/battle/effects.ts";
 import type { Foreseen } from "../../core/battle/foresee.ts";
 import { mistTurnsIn, sightNow } from "../../core/battle/mist.ts";
+import { omensOf } from "../../core/battle/omen.ts";
 import { orderOf } from "../../core/battle/orders.ts";
 import { awaits } from "../../core/battle/reserves.ts";
 import { turningAt } from "../../core/battle/rhythm.ts";
@@ -142,6 +143,7 @@ export function infoOf(story: Told, battle: BattleState, action: Action, shown: 
     ...reservesText(story, battle),
     ...closingText(story, battle),
     ...strikesText(battle, active),
+    ...omensText(story, battle, active),
     ...turningText(story, battle, active),
     ...growingText(story, battle, active),
     ...windText(story, battle, active),
@@ -209,6 +211,16 @@ function strikesText(battle: BattleState, active: Squad | undefined): HTMLElemen
   return active && isStruck(battle, active.hex)
     ? [el("p", {}, el("strong", {}, t("battle.struck", { harm })))]
     : [el("p", { class: "muted" }, t("battle.strikes", { harm }))];
+}
+
+/** Who has taken aim: as long as the leader stands, and louder to whoever stands there. */
+function omensText(story: Told, battle: BattleState, active: Squad | undefined): HTMLElement[] {
+  return omensOf(story, battle).map(({ squad, omen, hexes }) => {
+    const values = { squad: fullName(story, squad), attack: omen.attack };
+    return active && active.id !== squad.id && hexes.some((hex) => sameHex(hex, active.hex))
+      ? el("p", {}, el("strong", {}, t("battle.omenHere", values)))
+      : el("p", { class: "muted" }, t("battle.omen", values));
+  });
 }
 
 /** The same for ground that is about to change. */
