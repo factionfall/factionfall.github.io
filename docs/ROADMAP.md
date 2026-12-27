@@ -326,11 +326,13 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 
 ## Phase 7 – Version 1.0
 
+Released on 2026-12-27 as 1.0.0 by decision of the maintainer: the Arena as it was in 0.45.0. Phase 6 and what is open here come after it.
+
 - [ ] Phone polish: touch, small screens, battery
 - [ ] Tests in Firefox and Safari
 - [ ] Decide on native packages (§10); macOS first if so
 - [x] Contribution guide, templates for issues and pull requests (the README has its pictures)
-- [ ] Two weeks without new features, bugs only; release v1.0.0
+- [x] Release v1.0.0 (without the two weeks of bugs only that were planned before it)
 
 ## Reach – getting known (alongside the phases)
 

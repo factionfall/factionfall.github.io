@@ -8,7 +8,7 @@
 - Needs: a current browser with JavaScript and WebGL
 - Players: one against the AI on four levels, several taking turns on one device, or two over the network with a server of their own
 - Server: a free program for macOS, Windows and Linux, https://github.com/herotactics/herotactics.github.io/releases/latest
-- State: playable and growing; version 1.0 is not out yet
+- State: version 1.0 is out; the game keeps growing
 - Price: free. Code under Apache-2.0, own pictures and texts under CC BY 4.0
 
 ## The story

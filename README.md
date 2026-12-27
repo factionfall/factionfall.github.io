@@ -47,7 +47,7 @@ need only a browser, and everybody can take as long as they like. [How it works]
 
 - **Offline:** after the first visit the game works without a connection. You can add it to the home screen like an app.
 - **Your games stay with you:** they are stored only in your browser.
-- **Status:** playable and growing. Version 1.0 is not out yet; a campaign is planned until then. What is new: [changelog](CHANGELOG.md).
+- **Status:** version 1.0 is out, and the game keeps growing. What is new: [changelog](CHANGELOG.md).
 - **Support:** the game is free and stays free. If you enjoy it, you can [donate via PayPal](https://paypal.me/ChristianPlagens). Donating unlocks nothing.
 
 ## For the curious and for contributors

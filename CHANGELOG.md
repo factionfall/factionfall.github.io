@@ -2,6 +2,17 @@
 
 What changes for players, newest version first.
 
+## 1.0.0 – 2026-12-27
+
+Version 1.0: the Arena stands. The game is the same as in 0.45.0, and your saved games go on as before.
+
+What is in it:
+
+- A tournament of twelve battles with six factions, and after it leagues that get harder and harder.
+- Battle of the day, free battle, onslaught, 62 puzzles and an editor for your own, 41 practice battles and a tutorial.
+- Alone against the AI on four levels, in turns on one device, or with friends over the network with a server of your own.
+- Offline, on phone and computer, in English and German. Free, without account, ads or tracking.
+
 ## 0.45.0 – 2026-12-27
 
 A tutorial for whoever wants one, frost pots, lodestones, and something to look up.
