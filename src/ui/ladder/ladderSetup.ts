@@ -102,7 +102,7 @@ export function ladderSetup(
     choiceCards("level", t("ladder.level"), levels, chosen, (level) => {
       choice = { ...choice, level };
     }),
-    ...badgeSection(story, def, badges),
+    ...badgeSection(story, def, badges, dateOf),
     ...chronicleSection(story, def, chronicle, picture, dateOf),
   );
 }

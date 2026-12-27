@@ -138,6 +138,8 @@ export function ladderPicture(story: StoryPack, models: Models | null) {
     models ? models.picture(unit, faction, true) : (drawn?.(unit, faction) ?? null);
 }
 
+const dateOf = (day: number) => dateText(day, language());
+
 /** Army and next enemy, or the choice of a faction if nothing has begun. `redraw` shows this anew. */
 export function openCamp(
   story: StoryPack,
@@ -162,7 +164,7 @@ export function openCamp(
       victories: won,
       chronicle: chronicleOf(story, def),
       badges: badgesOf(story, def),
-      dateOf: (day: number) => dateText(day, language()),
+      dateOf,
     };
     return ladderSetup(story, def, level, history, picture, (choice) => {
       writeSetting("opponent", choice.level);
@@ -172,7 +174,7 @@ export function openCamp(
       begin(startLadder(def, { faction: choice.faction, difficulty: choice.level, seed }));
     });
   }
-  const around = { news, victories: won, badges: badgesOf(story, def) };
+  const around = { news, victories: won, badges: badgesOf(story, def), dateOf };
   const decide = (next: LadderState) => {
     before = [...before, state];
     change(next);

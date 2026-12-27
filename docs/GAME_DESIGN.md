@@ -367,7 +367,7 @@ Squads have names (`names`) and remember their deeds: battles, damage, routed en
 in a battle; it is the reason to miss somebody.
 **The camp** (`src/ui/ladder/campScreen.ts`) has a menu with a page each for the next battle, the army, whoever can join, the equipment and everything else; marks say where the purse is enough for something.
 Each squad has a page of its own with the tree of its talents, also those that are still to come. Every decision there can be taken back until the next battle begins: whoever has seen the board has decided.
-**Badges** (`badges`, `core/ladderBadges.ts`): goals within one battle, such as three enemies in chasms or a victory without a loss. Each comes once for the device and brings nothing else: they
+**Badges** (`badges`, `core/ladderBadges.ts`): goals within one battle, such as three enemies in chasms or a victory without a loss. Each comes once for the device, as a medal in bronze, silver or gold (`grade`, `ui/ladder/medal.ts`), and brings nothing else: they
 show what is possible, and nobody has to have them. Only battles of the ladder count.
 **Laws** (`laws`, `lawOf()` in `core/ladderBattle.ts`): in every division something is different in all battles, for both sides alike: more of one kind of ground or things, more shield for everybody, one
 more order for each side, less health or no abilities to begin with, wind, riders who come later, or an edge that closes in earlier. All laws come before one comes again. So the endless part asks for another army each time, and not only for a stronger one. A free battle can have a law too.

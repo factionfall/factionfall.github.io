@@ -671,6 +671,8 @@ export type LadderDef = {
 // The catalogue of goals (core/ladderBadges.ts), all of them within one battle
 export type BadgeDef = {
   readonly id: string;
+  // How hard it is, 3 = the hardest. Its medal shows it. Missing = 1
+  readonly grade?: 1 | 2 | 3;
   readonly goal: // Enemies: shoved into a chasm; hit by what goes off in one turn; hurt by one lever; routed by the ground; routed by
   // one squad
     | { readonly of: "chasm" | "blast" | "lever" | "ground" | "routed"; readonly count: number }

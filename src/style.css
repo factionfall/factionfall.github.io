@@ -946,9 +946,22 @@ select {
   cursor: pointer;
 }
 
+.badge-case summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  align-items: center;
+}
+
+.medal-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem;
+}
+
 .badges {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
   gap: 0.625rem;
   padding: 0;
   list-style: none;
@@ -956,24 +969,70 @@ select {
 
 .badge {
   display: flex;
-  gap: 0.625rem;
+  flex-direction: column;
+  gap: 0.25rem;
   align-items: center;
+  padding: 0.75rem 0.5rem;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  font-size: 0.95rem;
+  text-align: center;
 }
 
-.medal {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border: 2px dashed var(--muted);
-  border-radius: 50%;
+.badge.has {
+  background: radial-gradient(
+    circle at 50% 3.5rem,
+    color-mix(in srgb, var(--accent) 28%, var(--surface)),
+    var(--surface) 6rem
+  );
 }
 
-.has .medal {
-  border: 2px solid var(--accent);
-  background: var(--accent);
-  color: var(--surface);
+.badge .medal {
+  width: 5rem;
+}
+
+.medal-row .medal {
+  width: 1.75rem;
+}
+
+.badge-day {
+  margin-top: auto;
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+.medal-place {
+  fill: color-mix(in srgb, var(--muted) 12%, transparent);
+  stroke: var(--muted);
+  stroke-dasharray: 3 3;
+}
+
+.medal-sign {
+  fill: var(--muted);
+  opacity: 0.55;
+}
+
+.medal-count {
+  font-size: 11px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.fresh .medal {
+  width: 7.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fresh .medal {
+    animation: medal-lands 0.7s cubic-bezier(0.2, 1.6, 0.4, 1) backwards;
+  }
+
+  @keyframes medal-lands {
+    from {
+      transform: scale(2.2) rotate(-25deg);
+      opacity: 0;
+    }
+  }
 }
 
 .talents summary {

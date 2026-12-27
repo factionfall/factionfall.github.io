@@ -270,7 +270,7 @@ export const en = {
   "wager.lost": "Bet lost.",
   "wager.note": "Your bet: {goal}",
   "badge.title": "Badges: {count} of {all}",
-  "badge.has": "done",
+  "badge.has": "Won on {date}",
   "badge.fresh": "New badges",
   "badge.freshOne": "New badge",
   "badge.chasmOne": "Push an enemy into a chasm.",

@@ -3,6 +3,8 @@ import type { Badges } from "../../core/ladderBadges.ts";
 import { storyText, t } from "../../i18n/i18n.ts";
 import type { BadgeDef, LadderDef, StoryPack } from "../../story/types.ts";
 import { el } from "../el.ts";
+import { fold } from "../fold.ts";
+import { medal } from "./medal.ts";
 
 /** What has to be done, in one sentence. */
 export function goalText({ goal }: Pick<BadgeDef, "goal">): string {
@@ -31,37 +33,43 @@ export function goalText({ goal }: Pick<BadgeDef, "goal">): string {
 
 const nameOf = (story: StoryPack, { id }: BadgeDef) => storyText(story.texts, `badge.${id}`);
 
-const line = (story: StoryPack, badge: BadgeDef, has: boolean) =>
+/** `day`: when it was won, if that is worth saying. */
+const card = (story: StoryPack, badge: BadgeDef, has: boolean, day = "") =>
   el(
     "li",
     { class: has ? "badge has" : "badge" },
-    // Not only by colour
-    el("span", { class: "medal", attrs: { "aria-hidden": "true" } }, has ? "★" : ""),
-    el(
-      "span",
-      {},
-      el("strong", {}, nameOf(story, badge)),
-      ...(has ? [el("span", { class: "visually-hidden" }, ` (${t("badge.has")})`)] : []),
-      el("br"),
-      el("span", { class: "muted" }, goalText(badge)),
-    ),
+    medal(badge, has),
+    el("strong", {}, nameOf(story, badge)),
+    el("span", { class: "muted" }, goalText(badge)),
+    ...(day === "" ? [] : [el("span", { class: "badge-day" }, t("badge.has", { date: day }))]),
   );
 
 /** Folded, because it is there to look something up. Nothing in a ladder without badges. */
-export function badgeSection(story: StoryPack, { badges = [] }: LadderDef, has: Badges): HTMLElement[] {
+export function badgeSection(
+  story: StoryPack,
+  { badges = [] }: LadderDef,
+  has: Badges,
+  dateOf: (day: number) => string,
+): HTMLElement[] {
   if (badges.length === 0) return [];
   const mine = badges.filter(({ id }) => Object.hasOwn(has, id));
   const others = badges.filter((badge) => !mine.includes(badge));
   return [
-    el(
-      "details",
-      { class: "more-armies" },
-      el("summary", {}, el("strong", {}, t("badge.title", { count: mine.length, all: badges.length }))),
+    fold(
+      "more-armies badge-case",
+      el(
+        "summary",
+        {},
+        el("strong", {}, t("badge.title", { count: mine.length, all: badges.length })),
+        ...(mine.length > 0
+          ? [el("span", { class: "medal-row" }, ...mine.map((badge) => medal(badge, true)))]
+          : []),
+      ),
       el(
         "ul",
         { class: "badges" },
-        ...mine.map((badge) => line(story, badge, true)),
-        ...others.map((badge) => line(story, badge, false)),
+        ...mine.map((badge) => card(story, badge, true, dateOf(has[badge.id] ?? 0))),
+        ...others.map((badge) => card(story, badge, false)),
       ),
     ),
   ];
@@ -76,6 +84,6 @@ export const freshBadges = (story: StoryPack, badges: readonly BadgeDef[]): HTML
           "section",
           { class: "unlocked" },
           el("h2", {}, t(badges.length === 1 ? "badge.freshOne" : "badge.fresh")),
-          el("ul", { class: "badges" }, ...badges.map((badge) => line(story, badge, true))),
+          el("ul", { class: "badges fresh" }, ...badges.map((badge) => card(story, badge, true))),
         ),
       ];

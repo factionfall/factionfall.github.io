@@ -38,6 +38,8 @@ export type LadderNews = {
   readonly victories: number;
   /** Of this device. */
   readonly badges: Badges;
+  /** How a day is written. */
+  readonly dateOf: (day: number) => string;
 };
 
 /** What is open. */
@@ -94,7 +96,7 @@ export function campScreen(
           ],
     recruit: () => recruitPage(story, def, state, victories, picture, on.onRecruit),
     gear: () => gearPage(story, def, state, on),
-    more: () => morePage(story, def, state, around.badges, on),
+    more: () => morePage(story, def, state, around, on),
   };
   const fight = el(
     "a",
@@ -172,7 +174,7 @@ const morePage = (
   story: StoryPack,
   def: LadderDef,
   state: LadderState,
-  badges: Badges,
+  { badges, dateOf }: LadderNews,
   { music, sound, onRestart }: OnCamp,
 ): HTMLElement[] => [
   el(
@@ -189,7 +191,7 @@ const morePage = (
       ...practiceLink(story),
     ),
   ),
-  ...badgeSection(story, def, badges),
+  ...badgeSection(story, def, badges, dateOf),
   el(
     "section",
     {},
