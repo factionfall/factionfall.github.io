@@ -2,6 +2,19 @@
 
 What changes for players, newest version first.
 
+## 0.37.0 – 2026-12-27
+
+A little theatre on the title screen, gongs that send everybody flying, and banners worth fighting for.
+
+- The title screen has a stage: figures of the Arena come on and play eight short scenes. Tap them. A button there holds them still.
+- The temple of gongs, a new place: whoever stands beside a gong can strike it instead of attacking. Everybody else around flies two hexes away, friend and foe, unless they defend. A gong takes two strokes.
+- The field of banners, a new place: whoever is right beside a war banner does 25 % more damage. Banners burn.
+- Three more plans of your enemies: gong ringers, standard bearers, and skaters who shove you over the ice.
+- Three more laws: resounding (a gong for each army), raised banners, and open gates (a pair of moon gates everywhere).
+- Four more practice battles: the gong, the banner, healing springs and spider webs.
+- Six more puzzles, with gongs and war banners.
+- A tournament you have begun goes on. Its next battles may take place somewhere else than before, and a league may get another law.
+
 ## 0.36.0 – 2026-12-26
 
 Ballistas to fire, and brambles that take over the field.
