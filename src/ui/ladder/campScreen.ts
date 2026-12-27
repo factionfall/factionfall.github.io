@@ -6,6 +6,7 @@ import { offersOf } from "../../core/ladderOffers.ts";
 import { stepsOf } from "../../core/ladderWays.ts";
 import { storyText, t } from "../../i18n/i18n.ts";
 import type { BadgeDef, LadderDef, StoryPack } from "../../story/types.ts";
+import { bookLink } from "../bookScreen.ts";
 import { button, sureButton } from "../button.ts";
 import { type Channel, channelRow } from "../channelRow.ts";
 import { el } from "../el.ts";
@@ -205,6 +206,7 @@ const morePage = (
       ...puzzlesLink(story),
       ...tutorialLink(story),
       ...practiceLink(story),
+      bookLink(story),
       watchLink(story),
     ),
   ),

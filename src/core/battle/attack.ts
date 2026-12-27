@@ -11,12 +11,12 @@ import { rallyAt } from "./rally.ts";
 import { type BattleState, changeSquad, findSquad, heightAt, isStanding, type Squad } from "./state.ts";
 
 /** Percent. */
-const WOUNDED = -25;
-const FLANKING = 25;
+export const WOUNDED = -25;
+export const FLANKING = 25;
 export const HIGH_GROUND = 15;
 /** Hexes further from above, for whoever does not need to stand beside the target anyway. */
 export const HIGH_RANGE = 1;
-const DEFENDING = -25;
+export const DEFENDING = -25;
 
 /** How far an attack of the unit goes from one height to another. */
 export const rangeFrom = (range: number, from: number, to: number): number =>

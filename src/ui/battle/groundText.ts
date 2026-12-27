@@ -13,7 +13,7 @@ import { gustAt, gustHarm, isSheltered } from "../../core/battle/wind.ts";
 import { type Hex, hexKey, neighbours } from "../../core/hex.ts";
 import { kindOf, terrainDef } from "../../core/rules.ts";
 import { storyText, t } from "../../i18n/i18n.ts";
-import type { GrantDef, StoryPack } from "../../story/types.ts";
+import type { GrantDef, StoryPack, TerrainDef } from "../../story/types.ts";
 import { describeField } from "../fieldPanel.ts";
 import { timesText } from "./squadText.ts";
 
@@ -37,6 +37,48 @@ export function grantText(grants: GrantDef): string {
   }
 }
 
+/** What happens to whoever comes to rest on ground of this kind. */
+const restingNotes = (story: StoryPack, { harm, mends, grants, gives, flows }: TerrainDef): string[] => [
+  ...(harm ? [t("field.harm", { harm })] : []),
+  ...(mends ? [t("field.mends", { amount: mends.amount })] : []),
+  ...(grants ? [grantText(grants)] : []),
+  ...(gives ? [t(terrainDef(story, gives).chasm ? "field.drops" : "field.gives")] : []),
+  ...(flows ? [t("field.flows", { hexes: flows.distance })] : []),
+];
+
+const standingNotes = ({ leads, fierce, slippery }: TerrainDef): string[] => [
+  ...(leads ? [t("field.leads")] : []),
+  ...(fierce ? [t("field.fierce", { percent: fierce })] : []),
+  ...(slippery ? [t("field.slippery")] : []),
+];
+
+const changingNotes = ({ texts }: StoryPack, { spreads, burns, wet, melts }: TerrainDef): string[] => [
+  ...(spreads
+    ? [
+        t("field.spreads", {
+          rounds: spreads.every,
+          terrain: storyText(texts, `terrain.${spreads.onto}`),
+        }),
+      ]
+    : []),
+  ...(burns ? [t("field.burns")] : []),
+  ...(wet ? [t("field.wet")] : []),
+  ...(melts ? [t("field.melts")] : []),
+];
+
+/** Everything about a kind of ground that holds in every battle. */
+export function terrainFacts(story: StoryPack, def: TerrainDef): string[] {
+  const { moveCost, cover, chasm } = def;
+  return [
+    ...(moveCost === null ? [] : [t("field.moveCost", { cost: moveCost })]),
+    ...(cover ? [t("field.cover", { percent: cover })] : []),
+    ...(chasm ? [t("field.chasm")] : moveCost === null ? [t("field.blocked")] : []),
+    ...standingNotes(def),
+    ...changingNotes(story, def),
+    ...restingNotes(story, def),
+  ];
+}
+
 /** Rounds ahead in which the edge is said to come: more would only be a number. */
 const SOON = 3;
 
@@ -47,23 +89,7 @@ export function groundAt(story: StoryPack, battle: BattleState, hex: Hex, going 
   if (!field) return null;
   const { name, facts } = describeField(story, field);
   const def = terrainDef(story, field.terrain);
-  const {
-    chasm,
-    cover,
-    harm,
-    slippery,
-    mends,
-    grants,
-    gives,
-    leads,
-    flows,
-    spreads,
-    burns,
-    wet,
-    melts,
-    fierce,
-    moveCost,
-  } = def;
+  const { chasm, cover, moveCost } = def;
   const growth = growsHere(story, battle, hex);
   const nameOf = (side: Side) => storyText(story.texts, `faction.${battle.sides[side]}`);
   const barrier = battle.barriers[key];
@@ -71,11 +97,7 @@ export function groundAt(story: StoryPack, battle: BattleState, hex: Hex, going 
   const trap = battle.traps[key];
   const landing = [
     ...(fire ? [t("field.fire", { harm: fire.harm, round: fire.until })] : []),
-    ...(harm ? [t("field.harm", { harm })] : []),
-    ...(mends ? [t("field.mends", { amount: mends.amount })] : []),
-    ...(grants ? [grantText(grants)] : []),
-    ...(gives ? [t(terrainDef(story, gives).chasm ? "field.drops" : "field.gives")] : []),
-    ...(flows ? [t("field.flows", { hexes: flows.distance })] : []),
+    ...restingNotes(story, def),
   ];
   const rally = battle.obstacles[key] ? 0 : rallyAt(story, battle, hex);
   const soothed = battle.obstacles[key] ? 0 : soothedAt(story, battle, hex);
@@ -90,9 +112,7 @@ export function groundAt(story: StoryPack, battle: BattleState, hex: Hex, going 
           }),
         ]
       : []),
-    ...(leads ? [t("field.leads")] : []),
-    ...(fierce ? [t("field.fierce", { percent: fierce })] : []),
-    ...(slippery ? [t("field.slippery")] : []),
+    ...standingNotes(def),
     ...(field.height > 0 ? [t("field.high", { percent: HIGH_GROUND, hexes: HIGH_RANGE })] : []),
     ...(moveCost !== null && rally > 0 ? [t("field.rally", { percent: rally })] : []),
     ...(moveCost !== null && soothed > 0 ? [t("field.soothed", { amount: soothed })] : []),
@@ -107,17 +127,7 @@ export function groundAt(story: StoryPack, battle: BattleState, hex: Hex, going 
     ...(growth
       ? [t("field.growth", { round: growth.round, terrain: storyText(story.texts, `terrain.${growth.to}`) })]
       : []),
-    ...(spreads
-      ? [
-          t("field.spreads", {
-            rounds: spreads.every,
-            terrain: storyText(story.texts, `terrain.${spreads.onto}`),
-          }),
-        ]
-      : []),
-    ...(burns ? [t("field.burns")] : []),
-    ...(wet ? [t("field.wet")] : []),
-    ...(melts ? [t("field.melts")] : []),
+    ...changingNotes(story, def),
     ...(moveCost === null ? [] : windNote(story, battle, hex)),
     ...closingNote(story, battle, hex),
   ];

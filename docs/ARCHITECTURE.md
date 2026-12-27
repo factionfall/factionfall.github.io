@@ -584,6 +584,7 @@ New decision = new line. Reversed ones stay and point to their replacement.
 | D121 | The tutorial is an ordinary battle with `guide`: steps that wait for a kind of command or are only read (`ui/battle/guide.ts`). It locks nothing, every step can be passed over, and whoever is new is asked once | A tutorial that forces moves needs special rules in the session and annoys whoever knows such games. This way it is data and a text, and every story can have one |
 | D122 | A blast with `to` covers the ground through `coverGround()` (`core/battle/freeze.ts`), inside `explode()` and after the hits. The event is `groundBurnt` with `covered`, after `firesOut` where something burnt | The display and the preview know both events already, and the changed board is all there is to save |
 | D123 | A lodestone is a gong with `pulls`, not a rule of its own | Same command, same event with one more flag, same end after two strokes. The AI, the preview and the camera need nothing new |
+| D124 | The reference in the game (`src/ui/bookScreen.ts`) is made from the pack, with the same functions that describe a hex in battle | A second set of texts would soon say something else than the game does. Only abilities and the basic rules have texts of their own, with the numbers from `core` |
 
 ## 16. Open questions for the maintainer
 

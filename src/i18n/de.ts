@@ -249,6 +249,50 @@ export const de = {
   "guide.step": "{now} von {all}",
   "guide.leave": "Tutorial beenden",
   "guide.done": "Zur eigenen Armee",
+  "book.title": "Nachschlagen",
+  "book.intro":
+    "Was Böden, Hindernisse und Fähigkeiten tun. Dasselbe steht im Kampf neben jedem Feld, das du antippst.",
+  "book.search": "Suchen",
+  "book.nothing": "Dazu steht hier nichts.",
+  "book.rules": "Das Wichtigste",
+  "book.ground": "Böden",
+  "book.things": "Was auf dem Brett steht",
+  "book.abilities": "Fähigkeiten",
+  "book.turn": "Ein Zug",
+  "book.turnInfo":
+    "Erst laufen, dann eine Aktion: angreifen, eine Fähigkeit, ein Hindernis oder verteidigen. Die Leiste oben zeigt, wer wann dran ist.",
+  "book.attack": "Angriff",
+  "book.attackInfo":
+    "Rüstung senkt den Schaden, Glück ändert ihn um bis zu {luck} %. Wer angegriffen wird und direkt daneben steht, schlägt zurück. Wer weniger als die Hälfte seines Lebens hat, macht {wounded} % weniger Schaden.",
+  "book.flank": "In die Zange nehmen",
+  "book.flankInfo":
+    "{percent} % mehr Schaden aus der Nähe, wenn noch jemand von dir neben dem Ziel steht, aber nicht neben dem Angreifer.",
+  "book.height": "Höhe",
+  "book.heightInfo":
+    "Von oben {percent} % mehr Schaden, und Schützen treffen {hexes} Hex weiter. Hinaufgehen kostet einen Schritt mehr.",
+  "book.zone": "Vorbeilaufen",
+  "book.zoneInfo":
+    "Neben einem Gegner endet jede Bewegung. Eine Reihe von Wächtern hält also auch auf, wer daneben vorbei will.",
+  "book.defend": "Verteidigen",
+  "book.defendInfo":
+    "Statt anzugreifen: {percent} % weniger Schaden bis zum nächsten Zug. Weder Wind noch Gong noch Magnetstein bewegen dich.",
+  "book.wait": "Warten",
+  "book.waitInfo": "Lässt alle anderen dieser Runde vor. Einmal je Runde, und nur, bevor du läufst.",
+  "book.shove": "Stoßen und Ziehen",
+  "book.shoveInfo":
+    "Geht auch mit eigenen Leuten. Es endet an Hindernissen, anderen Figuren und Wänden. In einem Loch hilft weder Leben noch Schild.",
+  "book.ability.pull": "Zieht jemanden in gerader Linie heran.",
+  "book.ability.push": "Stößt jemanden in gerader Linie weg.",
+  "book.ability.changeTerrain": "Macht aus einem Boden einen anderen.",
+  "book.ability.shield":
+    "Ein Schild fängt Schaden ab, bis er verbraucht ist. Zwei Schilde zählen nicht zusammen, der stärkere gilt.",
+  "book.ability.heal": "Gibt Leben zurück, höchstens bis zum vollen.",
+  "book.ability.poison": "Kostet zu Beginn der nächsten Züge Leben. Rüstung und Schild helfen nicht.",
+  "book.ability.blast": "Trifft ein ganzes Gebiet, Freund und Feind. Fässer und Töpfe darin gehen los.",
+  "book.ability.barrier": "Sperrt Felder für die andere Seite, einige Runden lang.",
+  "book.ability.trap": "Eine Falle, die beide Seiten sehen. Sie trifft Gegner, die hineingeraten.",
+  "book.ability.rouse": "Der nächste Angriff eines anderen eigenen Kämpfers macht mehr Schaden.",
+  "book.ability.ward": "Die nächsten Treffer richten nichts an.",
   "practice.title": "Übungen",
   "practice.intro": "Kleine Kämpfe mit je einer Idee. Am besten der Reihe nach.",
   "practice.leave": "← Zurück",
@@ -793,6 +837,8 @@ export const de = {
   "obstacle.captive":
     "Befreien von nebenan, statt anzugreifen: {unit} kämpft ab der nächsten Runde für deine Seite, mit {percent} % Leben",
   "obstacle.loot": "Öffnen von nebenan, statt anzugreifen: {loot} für dein Lager, wenn deine Seite siegt",
+  "obstacle.captiveAny":
+    "Befreien von nebenan, statt anzugreifen: Jemand aus deinem Volk kämpft ab der nächsten Runde für dich, mit {percent} % Leben",
   "obstacle.blocks": "Versperrt den Weg",
   "order.shield": "Befehl: Wer neben einem eigenen Kämpfer steht, bekommt Schild {amount}.",
   "order.heal": "Befehl: Alle eigenen Verletzten bekommen {amount} Leben zurück.",

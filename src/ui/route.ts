@@ -1,5 +1,5 @@
 // Which screen is open stands in the address: "#story=<id>", with "&battle=<id>" for one of its battles or "&practice="
-// for the list of practice battles, "&puzzles=" for that of the puzzles, "&watch=" for battles from a file, "&world=<id>" for a world map, "&save=<id>" for a game on one, "&saves=" for the
+// for the list of practice battles, "&puzzles=" for that of the puzzles, "&watch=" for battles from a file, "&book=" for what can be looked up, "&world=<id>" for a world map, "&save=<id>" for a game on one, "&saves=" for the
 // list of them, "&ladder=<id>" for the army of one of its ladders and "&fight=<id>" for the next battle there, "&free=<id>" for a
 // battle outside of it, "&daily=<id>" for the battle of the day, "&onslaught=<id>" for the waves, "&challenge=<id>&code=<text>" for a battle passed on by a friend, "&online=<id>" for the
 // games over the network with the armies of a ladder, there "&game=<code>" for one of them or "&game=new", and "&me=<key>" to be the
@@ -21,6 +21,11 @@ export const isPractice = (hash: string): boolean => new URLSearchParams(hash.sl
 export const puzzlesHash = (story: string): string => `#${new URLSearchParams({ story, puzzles: "" })}`;
 
 export const isPuzzles = (hash: string): boolean => new URLSearchParams(hash.slice(1)).has("puzzles");
+
+/** Everything to look up. */
+export const bookHash = (story: string): string => `#${new URLSearchParams({ story, book: "" })}`;
+
+export const isBook = (hash: string): boolean => new URLSearchParams(hash.slice(1)).has("book");
 
 /** Where the file of a battle is opened. */
 export const watchHash = (story: string): string => `#${new URLSearchParams({ story, watch: "" })}`;

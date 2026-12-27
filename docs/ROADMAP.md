@@ -308,6 +308,8 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] Four more lessons (red sand, healing tree, pond, announced blow) and six more puzzles with red sand and ponds
 - [x] README like the start page of the game, with pictures made by `npm run pictures`, asked for by the maintainer
 - [x] A tutorial that nobody has to play: one battle, eight steps, offered once to whoever is new, asked for by the maintainer (D121)
+- [x] The ice cellar (`blast.to`, D122) and the lodestone rocks (`booms.pulls`, D123), with three plans, three laws, four lessons and six puzzles
+- [x] Something to look up in the game: rules, grounds, obstacles and abilities, made from the pack (D124)
 - [ ] More that only this mode can do (`docs/stories/arena.md` §5), after the maintainer has played it
 - [ ] The Great Ebb in three dimensions as well, if the maintainer likes the look
 

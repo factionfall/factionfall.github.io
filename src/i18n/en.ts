@@ -242,6 +242,50 @@ export const en = {
   "guide.step": "{now} of {all}",
   "guide.leave": "Leave the tutorial",
   "guide.done": "On to my own army",
+  "book.title": "Look it up",
+  "book.intro":
+    "What grounds, obstacles and abilities do. In a battle the same is said about every hex that you tap.",
+  "book.search": "Search",
+  "book.nothing": "There is nothing about that here.",
+  "book.rules": "What matters most",
+  "book.ground": "Grounds",
+  "book.things": "What stands on the board",
+  "book.abilities": "Abilities",
+  "book.turn": "A turn",
+  "book.turnInfo":
+    "First walk, then one action: an attack, an ability, an obstacle, or defending. The bar at the top shows whose turn comes when.",
+  "book.attack": "Attack",
+  "book.attackInfo":
+    "Armour lowers the damage, luck changes it by up to {luck} %. Whoever is attacked from right beside them strikes back. Whoever has less than half of their health does {wounded} % less damage.",
+  "book.flank": "Two against one",
+  "book.flankInfo":
+    "{percent} % more damage from close by if somebody else of yours stands beside the target, but not beside the attacker.",
+  "book.height": "Height",
+  "book.heightInfo":
+    "{percent} % more damage from above, and shooters reach {hexes} hex further. Going up costs one step more.",
+  "book.zone": "Walking past",
+  "book.zoneInfo":
+    "Every move ends beside an enemy. So a row of guards also stops whoever wants to get past it.",
+  "book.defend": "Defend",
+  "book.defendInfo":
+    "Instead of attacking: {percent} % less damage until the next turn. Neither wind nor gong nor lodestone moves you.",
+  "book.wait": "Wait",
+  "book.waitInfo": "Lets everybody else of this round go first. Once per round, and only before you walk.",
+  "book.shove": "Pushing and pulling",
+  "book.shoveInfo":
+    "Works with your own people as well. It ends at obstacles, other figures and walls. In a hole neither health nor a shield helps.",
+  "book.ability.pull": "Pulls somebody closer in a straight line.",
+  "book.ability.push": "Pushes somebody away in a straight line.",
+  "book.ability.changeTerrain": "Turns one kind of ground into another.",
+  "book.ability.shield":
+    "A shield absorbs damage until it is used up. Two shields do not add up, the stronger one counts.",
+  "book.ability.heal": "Gives health back, up to full health.",
+  "book.ability.poison": "Costs health at the start of the next turns. Neither armour nor a shield helps.",
+  "book.ability.blast": "Strikes a whole area, friend and foe. Kegs and pots in it go off.",
+  "book.ability.barrier": "Bars hexes to the other side for some rounds.",
+  "book.ability.trap": "A trap that both sides see. It strikes enemies who get into it.",
+  "book.ability.rouse": "The next attack of another own fighter does more damage.",
+  "book.ability.ward": "The next hits do nothing.",
   "practice.title": "Practice",
   "practice.intro": "Small battles with one idea each. Best played in order.",
   "practice.leave": "← Back",
@@ -777,6 +821,8 @@ export const en = {
   "obstacle.captive":
     "Free from beside, instead of attacking: {unit} fights for your side from the next round on, with {percent} % health",
   "obstacle.loot": "Open it from beside, instead of attacking: {loot} for your camp if your side wins",
+  "obstacle.captiveAny":
+    "Free from beside, instead of attacking: somebody of your people fights for you from the next round on, with {percent} % health",
   "obstacle.blocks": "In the way",
   "order.shield": "Order: whoever stands beside another own fighter gets a shield of {amount}.",
   "order.heal": "Order: all own fighters who are hurt get {amount} health back.",

@@ -27,6 +27,7 @@ import { loadStory, loadStoryIndex, type ReadJson } from "./story/load.ts";
 import type { BattleDef, LadderDef, StoryIndexEntry, StoryPack } from "./story/types.ts";
 import { openTutorial } from "./tutorial.ts";
 import { type Opponent, opponentFrom, setupScreen } from "./ui/battle/setupScreen.ts";
+import { bookScreen } from "./ui/bookScreen.ts";
 import { setVars } from "./ui/el.ts";
 import { keepPlace } from "./ui/keepPlace.ts";
 import { listenForKeys } from "./ui/keys.ts";
@@ -45,6 +46,7 @@ import {
   fightFrom,
   freeFrom,
   isBench,
+  isBook,
   isPractice,
   isPuzzles,
   isWatch,
@@ -146,6 +148,11 @@ function showStory(story: StoryPack, running: SaveEntry | null): void {
 
 function showPractice(story: StoryPack): void {
   show(practiceScreen(story), `${t("practice.title")} – Herotactics`);
+  setVars(app, themeVars(story.look.theme));
+}
+
+function showBook(story: StoryPack): void {
+  show(bookScreen(story), `${t("book.title")} – Herotactics`);
   setVars(app, themeVars(story.look.theme));
 }
 
@@ -437,6 +444,7 @@ async function openAddress(): Promise<void> {
       else if (builds && riddle !== null) showRiddle(story, builds, models, riddle);
       else if (builds && isBench(location.hash)) showBench(story, builds, models);
       else if (isPractice(location.hash)) showPractice(story);
+      else if (isBook(location.hash)) showBook(story);
       else if (isWatch(location.hash)) showWatch(story, models);
       else if (isPuzzles(location.hash)) showPuzzles(story);
       else if (ladder) showLadder(story, ladder, models);

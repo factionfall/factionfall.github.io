@@ -478,6 +478,40 @@ select {
   font-size: 1.4rem;
 }
 
+/* Something to look up: name, and below it what it does */
+.book-card {
+  padding: 0.625rem 0.75rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  line-height: 1.35;
+}
+
+.book-card[hidden] {
+  display: none;
+}
+
+.book-card h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+.book-card p {
+  margin: 0.25rem 0 0;
+}
+
+.book-search {
+  flex: 1 1 12rem;
+  box-sizing: border-box;
+  min-height: var(--touch);
+  max-width: 20rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
 /* Asks once, so it may stand out */
 .invite {
   padding: 0.75rem;

@@ -6,6 +6,7 @@ import { DIFFICULTIES, type Difficulty, type FactionId } from "../../core/state.
 import { storyText, t } from "../../i18n/i18n.ts";
 import type { LadderDef, StoryPack } from "../../story/types.ts";
 import { opponentName } from "../battle/setupScreen.ts";
+import { bookLink } from "../bookScreen.ts";
 import { choiceCards } from "../choiceCards.ts";
 import { el } from "../el.ts";
 import { openBattles, practiceLink, puzzlesLink, tutorialInvite, tutorialLink } from "../practiceScreen.ts";
@@ -100,6 +101,7 @@ export function ladderSetup(
       ...puzzlesLink(story),
       ...tutorialLink(story),
       ...practiceLink(story),
+      bookLink(story),
       watchLink(story),
     ),
     ...(victories > 0 ? [el("p", { class: "muted" }, victoriesText(def, victories))] : []),

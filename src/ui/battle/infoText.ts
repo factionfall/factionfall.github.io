@@ -21,12 +21,12 @@ import type { Refusal } from "../../session/session.ts";
 import type { AbilityDef, GrantDef, StoryPack } from "../../story/types.ts";
 import { el } from "../el.ts";
 import { MORE } from "../hudCard.ts";
-import { amountsText } from "../world/worldEventText.ts";
 import { besideText } from "./besideText.ts";
 import { type Action, healingOf } from "./choice.ts";
 import { foreseenText } from "./eventText.ts";
 import { grantText, groundAt, isStruck } from "./groundText.ts";
-import { fullName, type Names, unitName } from "./names.ts";
+import { fullName, type Names } from "./names.ts";
+import { obstacleFacts } from "./obstacleText.ts";
 import { type ReportEntry, reportText } from "./reportText.ts";
 import { abilityText, orderText, skillTexts, squadFacts } from "./squadText.ts";
 
@@ -306,54 +306,11 @@ function squadInfo(story: Told, battle: BattleState, squad: Squad): Node[] {
 }
 
 function obstacleInfo(story: StoryPack, battle: BattleState, id: string): Node[] {
-  const {
-    shelter,
-    roll,
-    rams,
-    blast,
-    burns,
-    breaks,
-    crash,
-    lever,
-    loot,
-    captive,
-    fires,
-    booms,
-    rallies,
-    soothes,
-  } = obstacleDef(story, id);
   const side = findSquad(battle, battle.active)?.side ?? "attacker";
-  const unit = captive && captiveFor(battle, side, captive);
-  const nameOf = (terrain: string) => storyText(story.texts, `terrain.${terrain}`);
-  const known = [
-    ...(shelter ? [t("obstacle.shelter", { percent: shelter })] : []),
-    ...(roll ? [t("obstacle.roll", { hexes: roll })] : []),
-    ...(rams
-      ? [t("obstacle.rams", { attack: rams.attack + rams.gains, gains: rams.gains, hexes: rams.force })]
-      : []),
-    ...(blast?.attack ? [t("obstacle.blast", { attack: blast.attack, radius: blast.radius })] : []),
-    ...(blast?.shocks ? [t("obstacle.shocks")] : []),
-    ...(blast?.to ? [t("obstacle.covers", { terrain: nameOf(blast.to) })] : []),
-    ...(blast?.poison ? [t("obstacle.poison", { ...blast.poison, radius: blast.radius })] : []),
-    ...(blast?.burn ? [t("abilityInfo.burn", { ...blast.burn })] : []),
-    ...(lever ? [t("obstacle.lever", { one: nameOf(lever[0]), other: nameOf(lever[1]) })] : []),
-    ...(loot ? [t("obstacle.loot", { loot: amountsText(story, loot) })] : []),
-    ...(captive && unit
-      ? [t("obstacle.captive", { unit: unitName(story, unit), percent: captive.health })]
-      : []),
-    ...(fires ? [t("obstacle.fires", { attack: fires.attack, hexes: fires.reach })] : []),
-    ...(rallies ? [t("obstacle.rallies", { percent: rallies })] : []),
-    ...(soothes ? [t("obstacle.soothes", { amount: soothes })] : []),
-    ...(booms
-      ? [t(booms.pulls ? "obstacle.pulls" : "obstacle.booms", { radius: booms.radius, hexes: booms.force })]
-      : []),
-    ...(burns ? [t("obstacle.burns", { ...burns })] : []),
-    ...(breaks ? [t("obstacle.breaks")] : []),
-    ...(crash ? [t("obstacle.crash", { harm: crash })] : []),
-  ];
+  const { captive } = obstacleDef(story, id);
   return [
     el("p", {}, el("strong", {}, storyText(story.texts, `obstacle.${id}`))),
-    facts(known.length > 0 ? known : [t("obstacle.blocks")]),
+    facts(obstacleFacts(story, id, captive ? captiveFor(battle, side, captive) : null)),
   ];
 }
 
