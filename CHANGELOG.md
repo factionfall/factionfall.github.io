@@ -2,6 +2,20 @@
 
 What changes for players, newest version first.
 
+## 0.44.0 – 2026-12-27
+
+Keep your battles, choose armies in turn, and fight on red sand and under healing trees.
+
+- Once in each battle you can begin your last turn anew, even after the enemy has answered: in the menu of the battle, or the key R.
+- Keep a battle as a file at its end. Whoever opens it (camp → More → Watch a battle) sees it turn by turn, and can take over at any point.
+- Armies chosen in turn: for a free battle you and your opponent pick fighters one after the other, against the AI or a second person on the same device. What one takes, the other can answer.
+- The red pit, a new place: whoever stands on red sand does 30 % more damage and takes 30 % more.
+- The grove of the healing trees, another new place: end your turn beside a tree and get 5 health back. Fire burns it down.
+- Three more plans of your enemies: pit fighters, tree wardens and wreckers.
+- Three more laws: battle fever, orchard and stormy night.
+- Four more practice battles: red sand, the healing tree, the pond, and the blow a warlord announces.
+- Six more puzzles, with red sand, ponds and storm jars.
+
 ## 0.43.0 – 2026-12-27
 
 Build your own puzzles, watch leaders wind up for a blow, and let water carry the lightning.
