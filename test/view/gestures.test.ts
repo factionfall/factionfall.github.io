@@ -9,6 +9,7 @@ function record(loose = false) {
     onPan: (dx, dy) => log.push(`pan ${dx} ${dy}`),
     onZoom: (at, factor) => log.push(`zoom ${at.x},${at.y} ${factor}`),
     onTwist: (_at, by) => log.push(`twist ${by.toFixed(2)}`),
+    onTwisted: () => log.push("twisted"),
     onTap: (at) => log.push(`tap ${at.x},${at.y}`),
     onGrab: (at) => {
       if (loose) log.push(`grab ${at.x},${at.y}`);

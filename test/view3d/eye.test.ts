@@ -53,6 +53,35 @@ test("clockwise: what lies in front moves to the left", () => {
   assert.ok(eye.screenOf(front).x < x - 20);
 });
 
+test("steps lead back to a straight view, also after fingers have left it a little askew", () => {
+  for (const [width, height] of [
+    [390, 844],
+    [844, 390],
+  ] as const) {
+    const eye = eyeAt(width, height);
+    const first = eye.angle;
+    eye.spin(0.17, { x: 200, y: 200 });
+    for (let step = 0; step < 6; step++) {
+      eye.turn(1);
+      eye.update(16, true);
+    }
+    assert.ok(Math.abs(eye.angle - first - 2 * Math.PI) < 1e-9, `${eye.angle}`);
+  }
+});
+
+test("a view that is almost straight becomes straight when the fingers let go, any other stays", () => {
+  const eye = eyeAt(390, 844);
+  const first = eye.angle;
+  eye.spin(-0.15, { x: 200, y: 200 });
+  eye.settle();
+  eye.update(16, true);
+  assert.equal(eye.angle, first);
+  eye.spin(0.4, { x: 200, y: 200 });
+  eye.settle();
+  eye.update(16, true);
+  assert.ok(Math.abs(eye.angle - first - 0.4) < 1e-9);
+});
+
 test("a turned field stays turned when the window changes", () => {
   const eye = eyeAt(844, 390);
   eye.spin(0.3, null);

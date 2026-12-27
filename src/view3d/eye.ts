@@ -15,6 +15,8 @@ const CLOSE = 15;
 const UPRIGHT = -Math.PI / 2;
 /** The card with the texts then goes from edge to edge and would lie on the own squads. Part of the height. */
 const CARD = 0.23;
+/** So far from straight still counts as straight, about 11 degrees. */
+const ALMOST = 0.2;
 /** After so many milliseconds about a third of the way is left. */
 const TURN_PACE = 90;
 const LOOK_PACE = 160;
@@ -48,7 +50,7 @@ export class Eye {
     this.chosen = false;
     this.wish = null;
     this.wishedDistance = null;
-    if (!this.turned) this.goal = this.size.height > this.size.width ? UPRIGHT : 0;
+    if (!this.turned) this.goal = this.first();
     // Far enough to see all of it from every side
     this.furthest = 0;
     for (const side of [TURN_STEP, Math.PI / 2, 2 * TURN_STEP, 0]) {
@@ -114,9 +116,10 @@ export class Eye {
     }
   }
 
+  /** From one straight view to the next, also when fingers have left it somewhere in between. */
   turn(steps: number): void {
     this.turned = true;
-    this.goal += steps * TURN_STEP;
+    this.goal = this.straight() + steps * TURN_STEP;
     if (this.chosen) return;
     // From another side the field is wider or deeper: look ahead how it fits, then go there while turning
     const now = { angle: this.angle, distance: this.distance, target: this.target.clone() };
@@ -128,6 +131,22 @@ export class Eye {
     this.angle = now.angle;
     this.distance = now.distance;
     this.place();
+  }
+
+  /** The hand has let go: what is almost straight was meant to be, because nobody hits it exactly. */
+  settle(): void {
+    const straight = this.straight();
+    if (Math.abs(straight - this.angle) < ALMOST) this.goal = straight;
+  }
+
+  /** The nearest angle that a view begins with or that turning in steps leads to. */
+  private straight(): number {
+    const first = this.first();
+    return first + Math.round((this.goal - first) / TURN_STEP) * TURN_STEP;
+  }
+
+  private first(): number {
+    return this.size.height > this.size.width ? UPRIGHT : 0;
   }
 
   /** Returns whether the view has moved. */

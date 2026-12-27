@@ -66,6 +66,7 @@ function listen(parent: HTMLElement, board: Board, options: BoardOptions): () =>
     onPan: (dx, dy) => eye.pan(dx, dy),
     onZoom: (at, factor) => eye.zoom(at, factor),
     onTwist: (at, by) => eye.spin(by, at),
+    onTwisted: () => eye.settle(),
     onTap: (at) => options.onTap(board.fieldAt(at)?.hex ?? null),
     onGrab(at) {
       over = options.onGrab((hex) => board.isOnFigure(hex, at) || same(board.fieldAt(at)?.hex ?? null, hex));
@@ -118,7 +119,10 @@ function listen(parent: HTMLElement, board: Board, options: BoardOptions): () =>
   });
   // Let go over a button: what lies hidden under it cannot be meant
   on("pointerup", (event) => {
-    if (event.pointerType === "mouse") spinning = null;
+    if (event.pointerType === "mouse" && spinning !== null) {
+      spinning = null;
+      eye.settle();
+    }
     const under = document.elementFromPoint(event.clientX, event.clientY);
     gestures.up(event.pointerId, placeOf(event), under !== null && !parent.contains(under));
   });

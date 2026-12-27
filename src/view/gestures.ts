@@ -8,6 +8,8 @@ export type GestureHandlers = {
   readonly onZoom: (at: Point, factor: number) => void;
   /** Two fingers go round each other: `by` in radians, clockwise on the screen. */
   readonly onTwist?: (at: Point, by: number) => void;
+  /** One of the two is gone. */
+  readonly onTwisted?: () => void;
   readonly onTap: (at: Point) => void;
   /** Whether something lies there that can be carried. If so, the drag carries it instead of moving the map. */
   readonly onGrab: (at: Point) => boolean;
@@ -91,6 +93,10 @@ export class Gestures {
   /** `cancelled`: it ended outside, or the browser took the touch away, for example for a system gesture. */
   up(id: number, at: Point, cancelled = false): void {
     if (!this.held.delete(id)) return;
+    if (this.twisted === null) {
+      this.twisted = 0;
+      this.handlers.onTwisted?.();
+    }
     this.drop(cancelled ? null : at);
     if (!this.moved && !cancelled) this.handlers.onTap(at);
   }
