@@ -23,6 +23,8 @@ export const theme = {
     "return-belt": { fill: "#4a4a52", line: "#f2c14e" },
     weed: { fill: "#4f6b3a", line: "#c04a6a" },
     pad: { fill: "#1f4a3c", line: "#7dffb0" },
+    coolant: { fill: "#1f4c4a", line: "#7dfff0" },
+    frost: { fill: "#3a4c5c", line: "#d0f0ff" },
     charger: { fill: "#1f3a4c", line: "#7dd0ff" },
     dynamo: { fill: "#4c2a1f", line: "#ffb07d" },
     hatch: { fill: "#4a4a52", line: "#26262c" },

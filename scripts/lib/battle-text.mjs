@@ -113,7 +113,7 @@ export function eventText(event) {
     case "terrainChanged":
       return `${event.squad} changes ${place(event.hex)}: ${event.from} > ${event.to}`;
     case "groundGave":
-      return `the ground gives way under ${event.squad} on ${place(event.hex)}: ${event.from} > ${event.to}`;
+      return `the ground gives way under ${event.squad ?? "the blast"} on ${place(event.hex)}: ${event.from} > ${event.to}`;
     case "barrierRaised":
       return `${event.squad} bars ${event.hexes.map(place).join(" ")} until round ${event.until}`;
     case "barriersFell":

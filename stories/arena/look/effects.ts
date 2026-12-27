@@ -77,6 +77,14 @@ const venom: readonly PuffDef[] = [
     ...{ out: 1.9, up: 1.6, falls: 2.4 },
   },
 ];
+/** What was in a storm jar, once for each place that it reaches. */
+const lightning: readonly PuffDef[] = [
+  { many: 1, colours: ["#8fd0ff"], size: [0.9, 1.7], lasts: 170, glows: true, from: [0, 0.6] },
+  {
+    ...{ many: 14, colours: ["#ffffff", "#a8e0ff", "#fff29a"], size: [0.35, 0.1], lasts: 420, glows: true },
+    ...{ from: [0.5, 0.3], out: 1.9, up: 2.6, falls: 3 },
+  },
+];
 /** Heavy feet. */
 const heavy: EffectDefs = {
   step: [{ ...dust, many: 5 }],
@@ -220,7 +228,13 @@ export const effects: EffectsLook = {
     ],
   },
   // The last is nobody: what runs out of a pot
-  units: { ...forAll(kinds), ...asBefore(kinds), ...leaders, cauldron: { burst: venom } },
+  units: {
+    ...forAll(kinds),
+    ...asBefore(kinds),
+    ...leaders,
+    cauldron: { burst: venom },
+    "storm-jar": { burst: lightning },
+  },
   shots: { ...forAll(shots), ...asBefore(shots) },
   poisoned: [
     {
@@ -297,6 +311,18 @@ export const effects: EffectsLook = {
           glows: true,
         },
         ...{ from: [0.05, 1.5], out: 0.25, up: 0.45, falls: 0.2 },
+      },
+    ],
+    "storm-jar": [
+      {
+        ...{
+          many: 4,
+          colours: ["#ffffff", "#a8e0ff", "#fff29a"],
+          size: [0.28, 0.08],
+          lasts: 380,
+          glows: true,
+        },
+        ...{ from: [0.2, 1.5], out: 0.5, up: 0.5, falls: 0.6 },
       },
     ],
     cage: [

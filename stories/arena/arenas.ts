@@ -378,6 +378,18 @@ export const boards = [
       { terrain: "abyss", count: [0, 1], size: [2, 2], columns: [5, 6] },
     ],
   },
+  // Ponds with a way round them: straight through the water is shorter, until somebody has a jar
+  {
+    id: "thunder-ponds",
+    ...{ columns: 14, rows: 10, ground: "moss" },
+    features: [
+      { terrain: "shallows", count: [2, 2], size: [5, 7], columns: [4, 6] },
+      { obstacle: "storm-jar", count: [2, 3], columns: [3, 6] },
+      { terrain: "thicket", count: [1, 2], size: [2, 3], columns: [3, 6] },
+      { obstacle: "thorn-post", count: [0, 1], columns: [4, 6] },
+      { obstacle: "barrel", count: [0, 1], columns: [4, 6] },
+    ],
+  },
   // Everything at once
   {
     id: "coliseum",
@@ -588,6 +600,13 @@ export const ladder = {
       })),
     },
     // Slow ground, but whoever is in it is harder to hit
+    {
+      id: "downpour",
+      features: [
+        { terrain: "shallows", count: [2, 3], size: [3, 5], columns: [3, 6] },
+        { obstacle: "storm-jar", count: [1, 1], columns: [4, 6] },
+      ],
+    },
     { id: "trenches", features: [{ terrain: "crater", count: [2, 3], size: [2, 3], columns: [3, 7] }] },
     // The throne court everywhere: no army is so large that it could do without its best one
     { id: "crowned-heads", captains: { shield: 36 } },
@@ -702,6 +721,14 @@ export const ladder = {
         features: [{ obstacle: "boulder", count: [1, 2], columns: [4, 6] }],
       },
       {
+        id: "storm-callers",
+        roles: [FAR_SHOOTER, GUARD, SHOOTER, SPECIALIST, GUARD, FAR_SHOOTER, SHOOTER],
+        features: [
+          { terrain: "shallows", count: [1, 2], size: [4, 6], columns: [4, 6] },
+          { obstacle: "storm-jar", count: [1, 2], columns: [4, 6] },
+        ],
+      },
+      {
         id: "rune-hunters",
         roles: [CHAMPION, SKIRMISHER, SHOOTER, SKIRMISHER, CHAMPION, FAR_SHOOTER, SKIRMISHER],
         features: [
@@ -804,6 +831,7 @@ export const ladder = {
       "witch-kitchen",
       "quarry",
       "runes",
+      "thunder-ponds",
     ],
   },
   // From battle 3 on: before that every gem is needed for the army. The prizes follow how rarely it happens by itself
@@ -896,6 +924,7 @@ export const ladder = {
           "witch-kitchen",
           "quarry",
           "runes",
+          "thunder-ponds",
         ],
         joins: [],
         reward: gems(13),
@@ -942,6 +971,7 @@ export const ladder = {
         "dungeon",
         "muster",
         "runes",
+        "thunder-ponds",
       ],
       joins: [],
       reward: gems(7),
@@ -969,6 +999,7 @@ export const ladder = {
         "witch-kitchen",
         "quarry",
         "runes",
+        "thunder-ponds",
       ],
       joins: [],
       reward: gems(9),
@@ -1000,6 +1031,7 @@ export const ladder = {
         "arsenal",
         "garden",
         "runes",
+        "thunder-ponds",
       ],
       joins: [],
       reward: gems(12),
@@ -1030,6 +1062,7 @@ export const ladder = {
         "witch-kitchen",
         "quarry",
         "runes",
+        "thunder-ponds",
       ],
       joins: [],
       reward: gems(13),

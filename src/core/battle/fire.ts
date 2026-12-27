@@ -51,14 +51,35 @@ export function ignite(rules: Rules, before: BattleState, area: readonly Hex[], 
       const around = new Map([...hexes, ...hexes.flatMap(neighbours)].map((hex) => [hexKey(hex), hex]));
       areas.push({ hexes: [...around.values()], burn: burns });
     }
+    const thawed = thaw(rules, battle, reached);
+    battle = thawed.battle;
+    events.push(...thawed.events);
     const hexes = reached.filter((hex) => {
       const field = battle.board[hexKey(hex)];
-      return field && terrainDef(rules, field.terrain).moveCost !== null && !battle.obstacles[hexKey(hex)];
+      const { moveCost = null, wet } = field ? terrainDef(rules, field.terrain) : {};
+      return moveCost !== null && !wet && !battle.obstacles[hexKey(hex)];
     });
     if (hexes.length === 0) continue;
     const fire = { harm: by.harm, until: battle.round + by.rounds };
     battle = { ...battle, fires: withFire(battle.fires, hexes, fire) };
     events.push({ type: "fireSpread", hexes, ...fire });
+  }
+  return { battle, events };
+}
+
+/** Ice does not burn, but it does not stay either. One event for each kind of what is left. */
+function thaw(rules: Rules, before: BattleState, reached: readonly Hex[]): Step {
+  const melting = new Map<string, Hex[]>();
+  for (const hex of reached) {
+    const field = before.board[hexKey(hex)];
+    const to = field && terrainDef(rules, field.terrain).melts;
+    if (to !== undefined) melting.set(to, [...(melting.get(to) ?? []), hex]);
+  }
+  let battle = before;
+  const events: BattleEvent[] = [];
+  for (const [to, hexes] of melting) {
+    battle = { ...battle, board: withTerrain(battle.board, hexes, to) };
+    events.push({ type: "groundBurnt", hexes, to, melted: true });
   }
   return { battle, events };
 }

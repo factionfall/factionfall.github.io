@@ -46,7 +46,22 @@ export function groundAt(story: StoryPack, battle: BattleState, hex: Hex, going 
   if (!field) return null;
   const { name, facts } = describeField(story, field);
   const def = terrainDef(story, field.terrain);
-  const { chasm, cover, harm, slippery, mends, grants, gives, leads, flows, spreads, burns, moveCost } = def;
+  const {
+    chasm,
+    cover,
+    harm,
+    slippery,
+    mends,
+    grants,
+    gives,
+    leads,
+    flows,
+    spreads,
+    burns,
+    wet,
+    melts,
+    moveCost,
+  } = def;
   const growth = growsHere(story, battle, hex);
   const nameOf = (side: Side) => storyText(story.texts, `faction.${battle.sides[side]}`);
   const barrier = battle.barriers[key];
@@ -91,6 +106,8 @@ export function groundAt(story: StoryPack, battle: BattleState, hex: Hex, going 
         ]
       : []),
     ...(burns ? [t("field.burns")] : []),
+    ...(wet ? [t("field.wet")] : []),
+    ...(melts ? [t("field.melts")] : []),
     ...(moveCost === null ? [] : windNote(story, battle, hex)),
     ...closingNote(story, battle, hex),
   ];

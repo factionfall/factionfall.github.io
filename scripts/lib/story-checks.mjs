@@ -204,6 +204,13 @@ function checkValues(pack) {
         `terrain.${id}: burns down to "${burns.to}", where nobody can stand or which burns again`,
       );
   }
+  for (const { id, moveCost, wet, melts, burns } of terrain) {
+    if (wet && moveCost === null) problems.push(`terrain.${id}: wet ground, but nobody can stand there`);
+    if (melts === undefined) continue;
+    const to = terrain.find((other) => other.id === melts);
+    if (!to || to.moveCost === null || to.melts || moveCost === null || burns)
+      problems.push(`terrain.${id}: melts into "${melts}", where nobody can stand or which melts again`);
+  }
   for (const { id, moveCost, chasm } of terrain) {
     if (chasm && moveCost !== null) problems.push(`terrain.${id}: a chasm needs the moveCost null`);
   }
@@ -307,10 +314,11 @@ function checkObstacle(
   const at = `obstacle.${id}`;
   if (!Number.isSafeInteger(shelter) || shelter < 0 || shelter > 100)
     problems.push(`${at}: shelter ${shelter} is not a percentage from 0 to 100`);
-  const { burn, poison, attack, ...values } = blast ?? {};
+  const { burn, poison, attack, shocks, ...values } = blast ?? {};
   // What only poisons hurts nobody at once
   if (blast && !(Number.isSafeInteger(attack) && attack >= (poison ? 0 : 1)))
     problems.push(`${at}: attack ${attack} is not a positive integer`);
+  if (shocks && (burn || poison)) problems.push(`${at}: a shock neither burns nor poisons`);
   problems.push(...checkBurn(at, burn), ...checkBurn(at, burns));
   for (const [name, value] of Object.entries({ roll: roll ?? 1, crash: crash ?? 1, ...poison, ...values })) {
     if (!Number.isSafeInteger(value) || value < 1)

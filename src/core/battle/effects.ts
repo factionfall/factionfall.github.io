@@ -95,16 +95,28 @@ export function dropsAt(rules: Rules, { board }: BattleState, hex: Hex): boolean
 /** Ground that does not hold for long (GAME_DESIGN §6). */
 function giveWay(rules: Rules, battle: BattleState, id: SquadId): Step {
   const squad = findSquad(battle, id);
-  const field = squad && isStanding(squad) ? battle.board[hexKey(squad.hex)] : undefined;
+  return squad && isStanding(squad) ? giveWayAt(rules, battle, squad.hex, id) : { battle, events: [] };
+}
+
+/** The same without anybody who steps on it, as when a blast shakes it. Whoever or whatever is on it goes down with it. */
+export function giveWayAt(rules: Rules, battle: BattleState, at: Hex, by: SquadId | null): Step {
+  const key = hexKey(at);
+  const field = battle.board[key];
   const to = field && terrainDef(rules, field.terrain).gives;
-  if (!squad || !field || to === undefined) return { battle, events: [] };
+  if (!field || to === undefined) return { battle, events: [] };
   const { hex, terrain: from } = field;
-  const board = { ...battle.board, [hexKey(hex)]: { ...field, terrain: to } };
-  const gave: BattleEvent = { type: "groundGave", squad: id, hex, from, to };
-  if (!terrainDef(rules, to).chasm) return { battle: { ...battle, board }, events: [gave] };
+  const after = { ...battle, board: { ...battle.board, [key]: { ...field, terrain: to } } };
+  const gave: BattleEvent = { type: "groundGave", squad: by, hex, from, to };
+  if (!terrainDef(rules, to).chasm) return { battle: after, events: [gave] };
+  const { [key]: obstacle, ...obstacles } = battle.obstacles;
+  const deep = { ...cleared(after, hex), obstacles };
+  const lost: BattleEvent[] = obstacle === undefined ? [] : [{ type: "obstacleBroken", obstacle, hex }];
+  const squad = battle.squads.find((one) => isStanding(one) && hexKey(one.hex) === key);
+  if (!squad) return { battle: deep, events: [gave, ...lost] };
+  const { id } = squad;
   const loss = { damage: squad.health, absorbed: squad.shield, health: 0 };
   return {
-    battle: changeSquad(cleared({ ...battle, board }, hex), id, { health: 0, shield: 0 }),
+    battle: changeSquad(deep, id, { health: 0, shield: 0 }),
     events: [gave, { type: "squadFell", squad: id, deep: true, ...loss }, ...routed(0, id)],
   };
 }

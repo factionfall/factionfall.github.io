@@ -21,9 +21,11 @@ export const terrain = [
   { id: "snow", moveCost: 1 },
   { id: "drifts", moveCost: 2, cover: 25 },
   // Whoever is shoved onto it slides on, over the edge if there is one
-  { id: "ice", moveCost: 1, slippery: true },
+  { id: "ice", moveCost: 1, slippery: true, melts: "shallows" },
+  // Nothing burns in it, and lightning strikes everybody who stands in the same water
+  { id: "shallows", moveCost: 1, wet: true },
   // Dries up as soon as it has helped somebody: whoever comes first, or needs it most?
-  { id: "spring", moveCost: 1, mends: { amount: 10, to: "moss" } },
+  { id: "spring", moveCost: 1, wet: true, mends: { amount: 10, to: "moss" } },
   { id: "moss", moveCost: 1 },
   // One gift each, a colour for each kind: worth a detour, but only one step out of the way of an enemy
   { id: "rune-shield", moveCost: 1, grants: { use: "shield", amount: 12, to: "dead-rune" } },
@@ -45,10 +47,10 @@ export const terrain = [
   { id: "moon-gate", moveCost: 1, leads: true },
   { id: "sun-gate", moveCost: 1, leads: true },
   // Four ways, so that a river can wind. Whoever ends a turn in it is taken along: closer to the enemy, or over an edge
-  { id: "stream-east", moveCost: 1, flows: { to: 0, distance: 2 } },
-  { id: "stream-west", moveCost: 1, flows: { to: 3, distance: 2 } },
-  { id: "stream-up", moveCost: 1, flows: { to: 1, distance: 2 } },
-  { id: "stream-down", moveCost: 1, flows: { to: 4, distance: 2 } },
+  { id: "stream-east", moveCost: 1, wet: true, flows: { to: 0, distance: 2 } },
+  { id: "stream-west", moveCost: 1, wet: true, flows: { to: 3, distance: 2 } },
+  { id: "stream-up", moveCost: 1, wet: true, flows: { to: 1, distance: 2 } },
+  { id: "stream-down", moveCost: 1, wet: true, flows: { to: 4, distance: 2 } },
   // Where a stone has come down: slow, but whoever crouches in it is harder to hit
   { id: "crater", moveCost: 2, cover: 25 },
   // Where the arena closes in (`closing` in arenas.ts)
@@ -63,6 +65,8 @@ export const obstacles = [
   { id: "barrel", roll: 4, blast: { radius: 1, attack: 14, burn: { harm: 5, rounds: 1 } } },
   // As much as a keg, but only in three turns, and neither armour nor a shield helps. So the healers have something to do
   { id: "cauldron", roll: 3, blast: { radius: 1, attack: 0, poison: { amount: 4, turns: 3 } } },
+  // Less than a keg on dry ground, where nobody would want it. In water it reaches a whole pond
+  { id: "storm-jar", roll: 4, blast: { radius: 1, attack: 12, shocks: true } },
   // Less than a blow from close by, half as much again as one from five hexes away. It stays, so both sides want it on their side
   { id: "boulder", roll: 5, rams: { attack: 5, gains: 3, force: 1 } },
   { id: "wall", shelter: 50 },

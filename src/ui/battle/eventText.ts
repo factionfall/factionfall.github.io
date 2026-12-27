@@ -61,12 +61,12 @@ export function eventText(
     }
     case "terrainChanged":
       return t("event.terrainChanged", { from: terrain(event.from), to: terrain(event.to) });
-    case "groundGave":
-      return t("event.groundGave", {
-        squad: name(event.squad),
-        from: terrain(event.from),
-        to: terrain(event.to),
-      });
+    case "groundGave": {
+      const [from, to] = [terrain(event.from), terrain(event.to)];
+      return event.squad === null
+        ? t("event.groundShaken", { from, to })
+        : t("event.groundGave", { squad: name(event.squad), from, to });
+    }
     case "barrierRaised":
       return t("event.barrierRaised", {
         squad: name(event.squad),
@@ -166,7 +166,10 @@ export function eventText(
         hexes: event.changed.length,
       });
     case "groundBurnt":
-      return t("event.groundBurnt", { hexes: event.hexes.length, terrain: terrain(event.to) });
+      return t(event.melted ? "event.groundMelted" : "event.groundBurnt", {
+        hexes: event.hexes.length,
+        terrain: terrain(event.to),
+      });
     case "groundTurned":
       return t("event.groundTurned", { hexes: event.changed.length });
     case "mistMoved":

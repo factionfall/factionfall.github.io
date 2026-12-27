@@ -263,6 +263,8 @@ export const en = {
     "Three circles: whoever holds more of them at the end of a round gets a point, {needed} points are the victory. A circle belongs to whoever has more figures in it.",
   "ladder.poison":
     "Poison cauldrons: kick them away or shoot at them. Everybody around loses {amount} health in each of {turns} turns, armour and shield do not help.",
+  "ladder.shocks":
+    "Storm jars: kick them away or shoot at them. In water the lightning strikes everybody who stands in the same water, your own as well.",
   "ladder.rallies":
     "Banners: whoever stands right beside one does {percent} % more damage, the enemy as well. Fire burns them down.",
   "ladder.rams":
@@ -278,7 +280,7 @@ export const en = {
   "ladder.hills":
     "Hills: whoever stands higher than the target hits {percent} % harder, and shooters shoot {hexes} hex further. Going up costs one step more.",
   "ladder.brittle":
-    "Brittle ground: it holds whoever ends a turn there once. After that, whoever stays or is pushed there falls.",
+    "Brittle ground: it holds whoever ends a turn there once. After that, whoever stays or is pushed there falls. A blast breaks it as well.",
   "ladder.strikes":
     "Stones fall from the sky. You see where a round before: whoever is still there loses {harm} health.",
   "ladder.rhythm":
@@ -610,6 +612,8 @@ export const en = {
   "field.growth": "Overgrown from round {round} on: {terrain}. Fire or an obstacle here stops that.",
   "field.spreads": "Grows onto all hexes beside it after every {rounds} rounds: {terrain}",
   "field.burns": "It burns: fire destroys all of it that hangs together, and all around it burns too.",
+  "field.wet": "Water: nothing burns here, and lightning runs through all of it.",
+  "field.melts": "Melts as soon as fire reaches it.",
   "field.sheltered": "Out of the wind: the next gust moves nobody from here.",
   "field.gust": "Dangerous: from here the next gust blows into a chasm or against something sharp.",
   "field.fire": "Fire: costs {harm} health to end a turn here, until the end of round {round}",
@@ -647,6 +651,7 @@ export const en = {
   "obstacle.breaks": "A blast destroys it",
   "obstacle.crash": "Whoever is pushed or pulled against it loses {harm} health, even from right beside it",
   "obstacle.lever": "Pull it from beside, only once: {one} and {other} swap all over the board",
+  "obstacle.shocks": "Lightning: where there is water, it strikes all of that water",
   "obstacle.poison": "Poisons everybody within {radius}: {amount} damage per turn, turns: {turns}",
   "obstacle.rallies": "Whoever stands beside it does {percent} % more damage, friend and foe",
   "obstacle.booms":
@@ -712,6 +717,7 @@ export const en = {
   "event.squadLost": "{squad} falls into the chasm",
   "event.terrainChanged": "{from} becomes {to}",
   "event.groundGave": "{from} gives way under {squad}: {to}",
+  "event.groundShaken": "The blast brings down {from}: {to}",
   "event.barrierRaised": "{squad}: bars {hexes} hexes until the end of round {round}",
   "event.barriersFell": "Barriers on {hexes} hexes are gone",
   "event.squadShielded": "{target}: shield {shield}",
@@ -751,6 +757,7 @@ export const en = {
   "event.groundTurned": "The ground moves, {hexes} hexes change",
   "event.groundGrew": "{terrain}: {hexes} hexes are overgrown",
   "event.groundBurnt": "{hexes} hexes burn down, what is left: {terrain}",
+  "event.groundMelted": "{hexes} hexes melt, what is left: {terrain}",
   "event.mistCame": "Mist comes in: nobody reaches further than {hexes} hexes",
   "event.mistLifted": "The mist lifts",
   "event.windBlew": "A gust sweeps across the field",

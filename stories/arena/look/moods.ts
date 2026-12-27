@@ -165,6 +165,13 @@ const places = {
     sky: { above: "#a8c4e0", side: "#ecd8b0", below: "#6c5c48", strength: 116 },
     air: [{ ...pollen, colours: ["#f4e4c4", "#dcc8a0"] }],
   },
+  // Just before the storm: dark clouds, and the light comes from low down
+  "thunder-ponds": {
+    ...{ background: "#1c2530", haze: "#a8bccc" },
+    sun: { colour: "#ffe8b0", from: [-14, 18, 6], strength: 104 },
+    sky: { above: "#6c7f98", side: "#b4c4d0", below: "#38443c", strength: 112 },
+    air: [{ ...pollen, colours: ["#cfe4ff", "#fff0a0"] }],
+  },
   // Night, and what is written on the ground shines
   runes: {
     ...{ background: "#141a30", haze: "#8fa4ff" },

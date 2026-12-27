@@ -188,7 +188,8 @@ function belongsTo(lead: BattleEvent, next: BattleEvent | undefined): boolean {
     next?.type === "obstacleBurst" ||
     next?.type === "obstacleBroken" ||
     next?.type === "groundBurnt" ||
-    next?.type === "fireSpread"
+    next?.type === "fireSpread" ||
+    (next?.type === "groundGave" && next.squad === null)
   );
 }
 

@@ -4,7 +4,7 @@
 //
 // Usage:   npm run effects -- [hit shot barrel …] [--story arena] [--by humans.archmage.3] [--on orcs.brawler]
 //          [--times 0.2,0.36,0.5,0.75] [--terrain grass] [--place powder,yard] [--detail rich|plain] [--zoom 1.4] [--size 380x260] [--out tmp/effects.png]
-// Scenes:  hit block shot blast barrel spill boulder heal shield poison rout walk surrender rest fire trap crash engine boom banner broken (--by a boss). Missing: hit shot barrel heal shield poison
+// Scenes:  hit block shot blast barrel spill storm boulder heal shield poison rout walk surrender rest fire trap crash engine boom banner broken (--by a boss). Missing: hit shot barrel heal shield poison
 //          With --place: one row for each scene in the light and on the ground of each of these maps
 // Output:  path of the picture
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -85,7 +85,7 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
       fromOffset(
         shot || ["engine", "boom", "banner", "boulder"].includes(name)
           ? 5
-          : ["barrel", "spill", "rest"].includes(name)
+          : ["barrel", "spill", "storm", "rest"].includes(name)
             ? 4
             : 3,
         2,
@@ -113,6 +113,7 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
     const spiked = pack.obstacles?.find(({ crash }) => crash);
     const engine = pack.obstacles?.find(({ fires }) => fires);
     const vat = pack.obstacles?.find(({ blast }) => blast?.poison);
+    const jar = pack.obstacles?.find(({ blast }) => blast?.shocks);
     const rock = pack.obstacles?.find(({ rams }) => rams);
     const gong = pack.obstacles?.find(({ booms }) => booms);
     const last = pack.obstacles?.find(({ id }) => id === engine?.fires.leaves);
@@ -134,6 +135,19 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
           ...{ shot: false, gentle: true },
         },
         { type: "squadPoisoned", ...own, target: "d1", damage: 4, turns: 3 },
+      ],
+      storm: [
+        {
+          ...{
+            type: "obstacleBurst",
+            squad: "a1",
+            obstacle: jar?.id,
+            hex: barrel,
+            shot: false,
+            shocks: true,
+          },
+          hexes: [barrel, fromOffset(4, 2), fromOffset(4, 3), fromOffset(3, 3)],
+        },
       ],
       boulder: [
         {
@@ -194,6 +208,7 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
     };
     const obstacles = name === "barrel" || name === "rest" ? { [hexKey(barrel)]: obstacle } : {};
     if (name === "spill" && vat) obstacles[hexKey(barrel)] = vat.id;
+    if (name === "storm" && jar) obstacles[hexKey(barrel)] = jar.id;
     if (name === "boulder" && rock) {
       obstacles[hexKey(barrel)] = rock.id;
       obstacles[hexKey(fromOffset(4, 3))] = rock.id;

@@ -84,10 +84,10 @@ export type BattleEvent =
       readonly from: string;
       readonly to: string;
     }
-  /** Under the squad that has come to rest there. A deep `squadFell` follows if nothing is left below it. */
+  /** Under the squad that has come to rest there. Null: by a blast. A deep `squadFell` follows if nothing is left below somebody. */
   | {
       readonly type: "groundGave";
-      readonly squad: SquadId;
+      readonly squad: SquadId | null;
       readonly hex: Hex;
       readonly from: string;
       readonly to: string;
@@ -168,6 +168,8 @@ export type BattleEvent =
       readonly shot: boolean;
       /** It hurts nobody by itself, what counts is the poison that follows. */
       readonly gentle?: true;
+      /** It has run through water, so `hexes` can lie far away. */
+      readonly shocks?: true;
     }
   /** Comes before a `squadHarmed` for each squad on ground that has become dangerous. */
   | {
@@ -244,7 +246,13 @@ export type BattleEvent =
       readonly to: string | null;
     }
   /** Undergrowth has burnt down to this terrain. Where it still burns a `fireSpread` says. */
-  | { readonly type: "groundBurnt"; readonly hexes: readonly Hex[]; readonly to: string }
+  /** `melted`: ice, which leaves no fire behind. */
+  | {
+      readonly type: "groundBurnt";
+      readonly hexes: readonly Hex[];
+      readonly to: string;
+      readonly melted?: true;
+    }
   /** Swept away by a blast. */
   | {
       readonly type: "obstacleBroken";

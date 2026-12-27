@@ -81,6 +81,10 @@ export type TerrainDef = {
   readonly spreads?: { readonly every: number; readonly onto: string };
   // As soon as fire reaches it, all of it that hangs together turns into `to`, and burns with everything around it. `to` does not burn
   readonly burns?: BurnDef & { readonly to: string };
+  // Nothing burns here, and a blast that `shocks` runs through all of it that hangs together. Not with moveCost null
+  readonly wet?: true;
+  // As soon as fire reaches it, it turns into this terrain, on which everybody can stand. Only the hexes that the fire reaches
+  readonly melts?: string;
 };
 
 export type GrantDef =
@@ -116,6 +120,8 @@ export type ObstacleDef = {
     readonly attack: number;
     readonly burn?: BurnDef;
     readonly poison?: PoisonDef;
+    // It also reaches all `wet` ground that hangs together with a hex it reaches. It leaves the ground as it is
+    readonly shocks?: true;
   };
   // A blast sweeps it away
   readonly breaks?: true;

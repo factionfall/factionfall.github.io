@@ -27,6 +27,9 @@ export function placeInfo(
   const venom = obstacles.find(
     ({ id, blast }) => blast?.poison && board?.features.some((one) => one.obstacle === id),
   )?.blast?.poison;
+  const shocking = obstacles.some(
+    ({ id, blast }) => blast?.shocks && board?.features.some((one) => one.obstacle === id),
+  );
   const spreading = terrain.find(
     ({ id, spreads }) => spreads && board?.features.some((one) => one.terrain === id),
   );
@@ -56,6 +59,7 @@ export function placeInfo(
     ...(board?.features.some((one) => one.obstacle && sounding.has(one.obstacle)) ? [t("ladder.booms")] : []),
     ...(board?.features.some((one) => one.obstacle && ramming.has(one.obstacle)) ? [t("ladder.rams")] : []),
     ...(board?.features.some((one) => one.terrain && giving.has(one.terrain)) ? [t("ladder.grants")] : []),
+    ...(shocking ? [t("ladder.shocks")] : []),
     ...(venom ? [t("ladder.poison", { ...venom })] : []),
     ...(rallying?.rallies ? [t("ladder.rallies", { percent: rallying.rallies })] : []),
     ...(board?.features.some(({ height }) => height)

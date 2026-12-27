@@ -1,12 +1,12 @@
 // What stands on the board besides squads (GAME_DESIGN §6): kicking and shooting at it, and what goes off then.
 import type { BurnDef, ObstacleDef, PoisonDef } from "../../story/types.ts";
 import type { BattleEvent, RuleError } from "../commands.ts";
-import { distance, type Hex, type HexKey, hexKey, sameHex } from "../hex.ts";
+import { distance, type Hex, type HexKey, hexKey, neighbours, sameHex } from "../hex.ts";
 import { obstacleDef, type Rules, terrainDef } from "../rules.ts";
 import { burstDamageOf, shootsTo } from "./attack.ts";
 import { sound } from "./boom.ts";
 import { freeCaptive } from "./captive.ts";
-import { isSlippery, poisoned, routed, struck } from "./effects.ts";
+import { giveWayAt, isSlippery, poisoned, routed, struck } from "./effects.ts";
 import { afterFiring, boltPath, type EngineDef } from "./engine.ts";
 import { ignite } from "./fire.ts";
 import { pullLever } from "./lever.ts";
@@ -162,6 +162,26 @@ export function hexesAround(battle: BattleState, center: Hex, radius: number): H
     .filter((hex) => distance(hex, center) <= radius);
 }
 
+/** With all wet ground that hangs together with one of them: there a shock goes on and on. */
+function conducted(rules: Rules, { board }: BattleState, first: readonly Hex[]): Hex[] {
+  const isWet = (hex: Hex) => {
+    const field = board[hexKey(hex)];
+    return field !== undefined && terrainDef(rules, field.terrain).wet === true;
+  };
+  const hexes = [...first];
+  const seen = new Set(hexes.map(hexKey));
+  // Grows while it is walked through
+  for (const hex of hexes) {
+    if (!isWet(hex)) continue;
+    for (const next of neighbours(hex)) {
+      if (seen.has(hexKey(next)) || !isWet(next)) continue;
+      seen.add(hexKey(next));
+      hexes.push(next);
+    }
+  }
+  return hexes;
+}
+
 type Area = {
   readonly hexes: readonly Hex[];
   readonly damage: (target: Squad) => number;
@@ -169,6 +189,8 @@ type Area = {
   readonly shot?: boolean;
   readonly burn?: BurnDef;
   readonly poison?: PoisonDef;
+  /** Rotten ground does not survive it. */
+  readonly shakes?: boolean;
 };
 
 /** The obstacle on this hex goes off. */
@@ -196,13 +218,16 @@ export function explode(rules: Rules, before: BattleState, squad: Squad, first: 
         events.push({ type: "obstacleBroken", obstacle, hex });
         continue;
       }
-      const reached = hexesAround(before, hex, blast.radius);
-      const { attack, burn, poison } = blast;
+      const { attack, burn, poison, shocks = false } = blast;
+      const around = hexesAround(before, hex, blast.radius);
+      const reached = shocks ? conducted(rules, before, around) : around;
       const damage = (other: Squad) => (attack > 0 ? burstDamageOf(rules, before, other, attack) : 0);
-      areas.push({ hexes: reached, damage, ...(burn && { burn }), ...(poison && { poison }) });
+      const shakes = attack > 0 && !shocks;
+      areas.push({ hexes: reached, damage, shakes, ...(burn && { burn }), ...(poison && { poison }) });
       events.push({
         ...{ type: "obstacleBurst", squad: squad.id, obstacle, hex, hexes: reached, shot },
         ...(attack === 0 && { gentle: true }),
+        ...(shocks && { shocks: true as const }),
       });
     }
   }
@@ -231,6 +256,13 @@ export function explode(rules: Rules, before: BattleState, squad: Squad, first: 
     const lit = ignite(rules, battle, hexes, burn);
     battle = lit.battle;
     events.push(...lit.events);
+  }
+  // Last of all, and once for each hex, however many blasts have reached it
+  const shaken = areas.flatMap(({ hexes, shakes }) => (shakes ? hexes : []));
+  for (const hex of new Map(shaken.map((one) => [hexKey(one), one])).values()) {
+    const given = giveWayAt(rules, battle, hex, null);
+    battle = given.battle;
+    events.push(...given.events);
   }
   return { battle, events };
 }

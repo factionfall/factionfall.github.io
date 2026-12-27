@@ -691,6 +691,35 @@ export const models: ModelsLook = {
       ],
     },
     // A round belly of iron on three feet, and what boils over in it shines
+    // A jar of glass with a storm inside, held by two rings of copper
+    "storm-jar": {
+      ...{ shines: true, turn: 0 },
+      extra: [
+        { shape: "ball", bone: "", paint: "#3f6fb0", at: [0, 0.6, 0], size: [0.5, 0.56, 0.5] },
+        { shape: "ball", bone: "", paint: "#bfe6ff", at: [0.1, 0.72, 0.16], size: [0.32, 0.36, 0.38] },
+        ...[0.3, 0.86].map((height) => ({
+          ...{ shape: "tube" as const, bone: "", paint: "#c8803c" as const },
+          ...{
+            from: [0, height, 0] as const,
+            to: [0, height + 0.08, 0] as const,
+            width: [0.48, 0.48] as const,
+          },
+        })),
+        {
+          ...{ shape: "tube", bone: "", paint: "#c8803c" },
+          ...{ from: [0, 1.08, 0], to: [0, 1.24, 0], width: [0.22, 0.26] },
+        },
+        {
+          shape: "limb",
+          bone: "",
+          paint: "#e8b070",
+          from: [0, 1.2, 0],
+          to: [0, 1.6, 0],
+          width: [0.05, 0.03],
+        },
+        { shape: "ball", bone: "", paint: "#fff4a0", at: [0, 1.66, 0], size: [0.12, 0.12, 0.12] },
+      ],
+    },
     cauldron: {
       ...{ shines: true, turn: 0 },
       extra: [

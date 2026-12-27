@@ -24,6 +24,8 @@ export type Moment = {
 const SWING = 0.18;
 /** After the blow, whoever is routed hits the ground. */
 const GROUND = 0.6;
+/** Places at which lightning is seen: enough for a pond, and few enough for a phone. */
+const FLASHES = 7;
 /** One barrel sets off the next: heard one after the other, although all is seen at once. */
 export const CHAIN = 0.12;
 
@@ -107,6 +109,10 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
     case "obstacleBurst":
       if (event.shot) shoot(event.squad, event.hex);
       add("burst", IMPACT, null, event.hex, undefined, event.obstacle);
+      // It has gone further than its own blast, and that has to be seen
+      if (event.shocks)
+        for (const hex of spread(event.hexes, FLASHES))
+          add("burst", IMPACT + CHAIN, null, hex, undefined, event.obstacle);
       return;
     case "obstacleRammed":
       add("push", 0, null, event.hex);

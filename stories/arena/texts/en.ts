@@ -26,6 +26,7 @@ export const en = {
   "terrain.rune-shield": "Blue rune",
   "terrain.rune-might": "Red rune",
   "terrain.rune-ward": "Golden rune",
+  "terrain.shallows": "Shallow water",
   "terrain.dead-rune": "Spent rune",
   "terrain.moss": "Moss",
   "terrain.heath": "Heath",
@@ -45,6 +46,7 @@ export const en = {
   "terrain.graves": "Graves",
   "terrain.abyss": "Chasm",
   "obstacle.boulder": "Boulder",
+  "obstacle.storm-jar": "Storm jar",
   "obstacle.cauldron": "Poison cauldron",
   "obstacle.barrel": "Powder keg",
   "obstacle.wall": "Wall",
@@ -118,6 +120,7 @@ export const en = {
   "map.garden": "The wild garden",
   "map.muster": "The field of banners",
   "map.temple": "The temple of gongs",
+  "map.thunder-ponds": "The thunder ponds",
   "map.runes": "The field of runes",
   "map.quarry": "The quarry",
   "map.witch-kitchen": "The witch’s kitchen",
@@ -466,6 +469,9 @@ export const en = {
   "doctrine.spinners": "Web spinners",
   "doctrine.spinners.info":
     "Shooters behind cobwebs. Go around or shoot back: in the webs you hardly get anywhere.",
+  "doctrine.storm-callers": "Storm callers",
+  "doctrine.storm-callers.info":
+    "Many shooters, with water and storm jars. Whoever gets wet gets struck: stay on dry ground, or shoot first.",
   "doctrine.quarrymen": "Quarrymen",
   "doctrine.quarrymen.info":
     "Guards and champions, and boulders on the field. Do not stand in a line with one, or stand right behind it: without a run-up it hits nobody.",
@@ -571,6 +577,9 @@ export const en = {
   "law.rune-magic": "Rune magic",
   "law.rune-magic.info":
     "Three runes shine on each half: blue gives a shield, red an attack twice as hard, gold wards off the next hit.",
+  "law.downpour": "Cloudburst",
+  "law.downpour.info":
+    "There is water everywhere, and storm jars stand ready. Fire does not burn in it, but lightning strikes everybody in the same water.",
   "law.trenches": "Trenches",
   "law.trenches.info":
     "Craters everywhere: they are slow to cross, but whoever stands in one is harder to hit.",

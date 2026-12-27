@@ -272,6 +272,8 @@ export const de = {
     "Drei Kreise: Wer am Ende einer Runde mehr davon hält, bekommt einen Punkt, {needed} Punkte sind der Sieg. Ein Kreis gehört dem, der mehr Figuren darin hat.",
   "ladder.poison":
     "Giftkessel: Tritt sie weg oder schieß darauf. Alle ringsum verlieren {turns} Züge lang je {amount} Leben, Rüstung und Schild helfen nicht.",
+  "ladder.shocks":
+    "Blitzkrüge: Tritt sie weg oder schieß darauf. Im Wasser trifft der Blitz alle, die in derselben Wasserfläche stehen, auch eigene.",
   "ladder.rallies":
     "Banner: Wer direkt neben einem steht, richtet {percent} % mehr Schaden an, auch der Gegner. Feuer verbrennt sie.",
   "ladder.rams":
@@ -287,7 +289,7 @@ export const de = {
   "ladder.hills":
     "Hügel: Wer höher steht als sein Ziel, trifft {percent} % härter, und Schützen schießen {hexes} Hex weiter. Hinauf kostet einen Schritt mehr.",
   "ladder.brittle":
-    "Brüchiger Boden: Er hält einmal, wenn dort jemand den Zug beendet. Wer danach stehen bleibt oder hineingestoßen wird, stürzt ab.",
+    "Brüchiger Boden: Er hält einmal, wenn dort jemand den Zug beendet. Wer danach stehen bleibt oder hineingestoßen wird, stürzt ab. Auch eine Explosion bricht ihn.",
   "ladder.strikes":
     "Vom Himmel fallen Steine. Wo, siehst du eine Runde vorher: Wer dann noch dort steht, verliert {harm} Leben.",
   "ladder.rhythm":
@@ -620,6 +622,8 @@ export const de = {
   "field.growth": "Wuchert ab Runde {round} zu: {terrain}. Feuer oder ein Hindernis hier hält das auf.",
   "field.spreads": "Wächst nach jeder {rounds}. Runde auf alle Felder daneben: {terrain}",
   "field.burns": "Brennt: Feuer vernichtet alles, was zusammenhängt, und ringsum brennt es mit.",
+  "field.wet": "Wasser: Hier brennt nichts, und ein Blitz läuft durch die ganze Wasserfläche.",
+  "field.melts": "Schmilzt, sobald Feuer es erreicht.",
   "field.sheltered": "Windschatten: Die nächste Böe weht hier niemanden weg.",
   "field.gust": "Gefährlich: Die nächste Böe weht von hier in einen Abgrund oder gegen etwas Spitzes.",
   "field.fire": "Feuer: kostet {harm} Leben, wer hier den Zug beendet, bis Ende von Runde {round}",
@@ -661,6 +665,7 @@ export const de = {
   "obstacle.crash":
     "Wer dagegen gestoßen oder gezogen wird, verliert {harm} Leben, auch wenn er schon daneben steht",
   "obstacle.lever": "Umlegen von nebenan, nur einmal: {one} und {other} tauschen auf dem ganzen Brett",
+  "obstacle.shocks": "Blitz: Steht dort Wasser, trifft er die ganze Wasserfläche",
   "obstacle.poison": "Vergiftet alle im Umkreis {radius}: {amount} Schaden je Zug, Züge: {turns}",
   "obstacle.rallies": "Wer daneben steht, richtet {percent} % mehr Schaden an, Freund und Feind",
   "obstacle.booms":
@@ -728,6 +733,7 @@ export const de = {
   "event.squadLost": "{squad} stürzt in den Abgrund",
   "event.terrainChanged": "{from} wird zu {to}",
   "event.groundGave": "{from} gibt unter {squad} nach: {to}",
+  "event.groundShaken": "Die Explosion bringt {from} zum Einsturz: {to}",
   "event.barrierRaised": "{squad}: sperrt {hexes} Hex bis Ende von Runde {round}",
   "event.barriersFell": "Sperren auf {hexes} Hex sind vergangen",
   "event.squadShielded": "{target}: Schild {shield}",
@@ -767,6 +773,7 @@ export const de = {
   "event.groundTurned": "Der Boden bewegt sich, {hexes} Hex ändern sich",
   "event.groundGrew": "{terrain}: {hexes} Hex wuchern zu",
   "event.groundBurnt": "{hexes} Hex brennen nieder, übrig bleibt: {terrain}",
+  "event.groundMelted": "{hexes} Hex schmelzen, übrig bleibt: {terrain}",
   "event.mistCame": "Nebel zieht auf: Niemand trifft weiter als {hexes} Hex",
   "event.mistLifted": "Der Nebel lichtet sich",
   "event.windBlew": "Eine Böe fegt über das Feld",

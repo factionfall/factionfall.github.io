@@ -26,6 +26,7 @@ export const de = {
   "terrain.rune-shield": "Blaue Rune",
   "terrain.rune-might": "Rote Rune",
   "terrain.rune-ward": "Goldene Rune",
+  "terrain.shallows": "Flaches Wasser",
   "terrain.dead-rune": "Erloschene Rune",
   "terrain.moss": "Moos",
   "terrain.heath": "Heide",
@@ -45,6 +46,7 @@ export const de = {
   "terrain.graves": "Gräber",
   "terrain.abyss": "Abgrund",
   "obstacle.boulder": "Rollstein",
+  "obstacle.storm-jar": "Blitzkrug",
   "obstacle.cauldron": "Giftkessel",
   "obstacle.barrel": "Pulverfass",
   "obstacle.wall": "Mauer",
@@ -120,6 +122,7 @@ export const de = {
   "map.garden": "Der wilde Garten",
   "map.muster": "Das Fahnenfeld",
   "map.temple": "Der Tempel der Gongs",
+  "map.thunder-ponds": "Die Gewitterteiche",
   "map.runes": "Das Runenfeld",
   "map.quarry": "Der Steinbruch",
   "map.witch-kitchen": "Die Hexenküche",
@@ -471,6 +474,9 @@ export const de = {
   "doctrine.spinners": "Netzspinner",
   "doctrine.spinners.info":
     "Schützen hinter Spinnweben. Geh außen herum oder schieß zurück: In den Netzen kommst du kaum voran.",
+  "doctrine.storm-callers": "Gewitterrufer",
+  "doctrine.storm-callers.info":
+    "Viele Schützen, dazu Wasser und Blitzkrüge. Wer nass wird, wird getroffen: Bleib auf trockenem Boden oder schieß zuerst.",
   "doctrine.quarrymen": "Steinbrecher",
   "doctrine.quarrymen.info":
     "Wächter und Recken, dazu Rollsteine auf dem Feld. Steh nicht in einer Reihe mit einem Stein, oder stell dich direkt dahinter: Ohne Anlauf trifft er nicht.",
@@ -581,6 +587,9 @@ export const de = {
   "law.rune-magic": "Runenzauber",
   "law.rune-magic.info":
     "In jeder Hälfte leuchten drei Runen: Blau gibt einen Schild, Rot einen doppelt starken Angriff, Gold wehrt den nächsten Treffer ab.",
+  "law.downpour": "Wolkenbruch",
+  "law.downpour.info":
+    "Überall steht Wasser, und Blitzkrüge stehen bereit. Feuer brennt darin nicht, aber ein Blitz trifft alle, die im selben Wasser stehen.",
   "law.trenches": "Schützengräben",
   "law.trenches.info":
     "Überall Krater: Man kommt langsam voran, aber wer darin steht, ist schwerer zu treffen.",
