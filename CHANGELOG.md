@@ -2,6 +2,19 @@
 
 What changes for players, newest version first.
 
+## 0.43.0 – 2026-12-27
+
+Build your own puzzles, watch leaders wind up for a blow, and let water carry the lightning.
+
+- Build puzzles yourself: ground, heights, obstacles and fighters, on an empty board or on one of ours. Once you have solved yours, you get a link that lets your friends try it.
+- Leaders announce a blow every other round: the hexes glow, and with their next turn it hits everybody who still stands there, their own people too. Get away, or shove somebody in.
+- Chain reactions: water puts out fire and carries lightning, ice melts in the heat, and blasts bring down rotten planks.
+- The thunder ponds, a new place with jars full of lightning. With them come the storm callers, a new plan of your enemies, and the cloudburst, a new law.
+- Relics for the whole army: before battles 4, 7 and 10 and in each league you choose one of three.
+- Look at the board from straight above: the new button beside the board, or the key V.
+- The tournament ends with a tally: what your army has done, and titles for those who stood out.
+- "Who becomes whom?" is now in the camp, for all six factions, at the bottom of the army page.
+
 ## 0.42.0 – 2026-12-27
 
 Rolling boulders, glowing runes, and a map of who becomes whom.
