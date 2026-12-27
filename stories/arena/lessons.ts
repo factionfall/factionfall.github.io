@@ -474,6 +474,70 @@ export const maps = [
     ],
     obstacles: [{ obstacle: "storm-jar", column: 3, row: 2 }],
   },
+  // Too far from the hole for a push alone, but not across ice
+  {
+    id: "drill-frost",
+    legend: { f: legend.f, x: legend.x },
+    rows: [
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 x0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 x0 x0 f0",
+      "f0 f0 f0 f0 f0 f0 x0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+    ],
+    obstacles: [
+      { obstacle: "frost-pot", column: 4, row: 1 },
+      { obstacle: "frost-pot", column: 4, row: 3 },
+    ],
+  },
+  // The same towards a row of posts
+  {
+    id: "drill-icicles",
+    legend: { f: legend.f },
+    rows: [
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+    ],
+    obstacles: [
+      { obstacle: "frost-pot", column: 4, row: 2 },
+      { obstacle: "thorn-post", column: 6, row: 1 },
+      { obstacle: "thorn-post", column: 6, row: 2 },
+      { obstacle: "thorn-post", column: 6, row: 3 },
+    ],
+  },
+  // A stone on this side of a chasm, and shooters on the other
+  {
+    id: "drill-lodestone",
+    legend: { h: legend.h, x: legend.x },
+    rows: [
+      "h0 h0 h0 h0 h0 h0 h0 h0 h0",
+      "h0 h0 h0 h0 x0 x0 h0 h0 h0",
+      "h0 h0 h0 h0 h0 x0 h0 h0 h0",
+      "h0 h0 h0 h0 x0 x0 h0 h0 h0",
+      "h0 h0 h0 h0 h0 h0 h0 h0 h0",
+    ],
+    obstacles: [{ obstacle: "lodestone", column: 4, row: 2 }],
+  },
+  // A stone, and right beside it what goes off
+  {
+    id: "drill-heap",
+    legend: { h: legend.h },
+    rows: [
+      "h0 h0 h0 h0 h0 h0 h0 h0 h0",
+      "h0 h0 h0 h0 h0 h0 h0 h0 h0",
+      "h0 h0 h0 h0 h0 h0 h0 h0 h0",
+      "h0 h0 h0 h0 h0 h0 h0 h0 h0",
+      "h0 h0 h0 h0 h0 h0 h0 h0 h0",
+    ],
+    obstacles: [
+      { obstacle: "lodestone", column: 4, row: 2 },
+      { obstacle: "barrel", column: 5, row: 1 },
+      { obstacle: "barrel", column: 5, row: 3 },
+    ],
+  },
 ] satisfies MapDef[];
 
 const at = (unit: string, column: number, row: number) => ({ unit, column, row });
@@ -987,5 +1051,60 @@ export const lessons = [
       ],
     },
     defender: { faction: "orcs", squads: [at("orcs.warlord", 7, 2)] },
+  },
+  {
+    ...{ id: "ice-slide", map: "drill-frost", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [at("humans.guard", 2, 1), at("humans.guard", 2, 3), at("humans.crossbow", 1, 2)],
+    },
+    defender: {
+      faction: "dwarves",
+      squads: [at("dwarves.golem", 7, 1), at("dwarves.golem", 7, 3)],
+    },
+  },
+  {
+    ...{ id: "icicles", map: "drill-icicles", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [at("humans.guard", 2, 1), at("humans.guard", 2, 3), at("humans.crossbow", 1, 2)],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [at("orcs.basher", 8, 1), at("orcs.basher", 8, 3), at("orcs.brawler", 8, 2)],
+    },
+  },
+  {
+    ...{ id: "come-here", map: "drill-lodestone", practice: true },
+    attacker: {
+      faction: "orcs",
+      squads: [at("orcs.brawler", 1, 1), at("orcs.brawler", 1, 2), at("orcs.brawler", 1, 3)],
+    },
+    defender: {
+      faction: "humans",
+      squads: [at("humans.archmage", 7, 1), at("humans.archmage", 7, 2), at("humans.archmage", 7, 3)],
+    },
+  },
+  {
+    ...{ id: "one-heap", map: "drill-heap", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [
+        at("humans.crossbow", 1, 1),
+        at("humans.crossbow", 1, 3),
+        at("humans.guard", 2, 2),
+        at("humans.swordsman", 2, 3),
+      ],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [
+        at("orcs.brawler", 7, 1),
+        at("orcs.brawler", 7, 2),
+        at("orcs.brawler", 7, 3),
+        at("orcs.brawler", 8, 2),
+        at("orcs.brawler", 8, 3),
+      ],
+    },
   },
 ] satisfies BattleDef[];

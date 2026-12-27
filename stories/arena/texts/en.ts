@@ -226,6 +226,10 @@ export const en = {
   "map.drill-red-sand": "A strip of red sand",
   "map.drill-orchard": "The healing tree",
   "map.drill-pond": "The pond",
+  "map.drill-frost": "Two frost pots",
+  "map.drill-icicles": "Posts behind the pot",
+  "map.drill-lodestone": "The stone at the chasm",
+  "map.drill-heap": "Stone and kegs",
   "battle.windblown": "The gust",
   "battle.windblown.lesson":
     "After every second round the wind blows everybody two hexes towards the chasm. Push the dwarves close to the edge before that. Whoever defends or stands in the lee of the pillar stays put.",
@@ -295,6 +299,18 @@ export const en = {
   "battle.take-aim": "Fair warning",
   "battle.take-aim.lesson":
     "The warlord announces where the blow will land: the hexes glow, and on the warlord's next turn it hits everybody who still stands there. Leave before that.",
+  "battle.ice-slide": "The slide",
+  "battle.ice-slide.lesson":
+    "You cannot beat the golems, but they slide. Let a frost pot burst when one stands beside it: the ground turns into ice, and one push reaches as far as the hole.",
+  "battle.icicles": "All the way to the post",
+  "battle.icicles.lesson":
+    "Spiked posts stand behind the frost pot. Make ice, then push the orcs: they slide until a post stops them, and that costs 9 health.",
+  "battle.come-here": "Come over here",
+  "battle.come-here.lesson":
+    "There is a chasm between you and the mages. Do not walk around it: wake the lodestone from right beside it. It draws everybody within 3 hexes closer, right through the hole.",
+  "battle.one-heap": "All in one heap",
+  "battle.one-heap.lesson":
+    "Wake the lodestone when the orcs are near: then they stand beside the powder kegs. Shoot at those from far away before the orcs leave again.",
   "battle.masterstroke": "The master stroke",
   "battle.masterstroke.lesson":
     "The dragon slayer gathers force for three turns. Rouse him only once he is ready: both count together.",
@@ -501,6 +517,30 @@ export const en = {
   "battle.riddle-two-ponds": "Two ponds",
   "battle.riddle-two-ponds.lesson":
     "Three undead, one jar. Lightning gets two of them if it strikes the right pond. The third needs something warm.",
+  "map.riddle-cold-shower-place": "A cold shower",
+  "battle.riddle-cold-shower": "A cold shower",
+  "battle.riddle-cold-shower.lesson":
+    "Two runesmiths. A cold splash is enough for one of them, the other one is still in good health and simply has to go.",
+  "map.riddle-keg-meets-pot-place": "Keg meets pot",
+  "battle.riddle-keg-meets-pot": "Keg meets pot",
+  "battle.riddle-keg-meets-pot.lesson":
+    "Nobody gets to the shooter far back there. Something that rolls does, and there is a pot beside them.",
+  "map.riddle-second-blast-place": "Twice is better",
+  "battle.riddle-second-blast": "Twice is better",
+  "battle.riddle-second-blast.lesson":
+    "The swordsman can take more than one blast. Find two, and do not forget the grenadier.",
+  "map.riddle-tug-of-war-place": "Tug of war",
+  "battle.riddle-tug-of-war": "Tug of war",
+  "battle.riddle-tug-of-war.lesson":
+    "The reaper is unhurt, and you will not beat it. Look at what lies between it and the stone.",
+  "map.riddle-drawn-in-place": "Drawn in",
+  "battle.riddle-drawn-in": "Drawn in",
+  "battle.riddle-drawn-in.lesson":
+    "Three humans stand too far away. Bring them closer: one never arrives, and the others then stand in the right place.",
+  "map.riddle-one-stone-place": "One stone, three demons",
+  "battle.riddle-one-stone": "One stone, three demons",
+  "battle.riddle-one-stone.lesson":
+    "Two of them are strong. Wake the stone first, then look who stands in front of a hole now.",
   "doctrine.trappers": "Trappers",
   "doctrine.trappers.info": "They bring spikes and want to push you in. Keep away, or push first.",
   "doctrine.lookout": "Lookout",

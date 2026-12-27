@@ -228,6 +228,10 @@ export const de = {
   "map.drill-red-sand": "Ein Streifen roter Sand",
   "map.drill-orchard": "Der Heilbaum",
   "map.drill-pond": "Der Teich",
+  "map.drill-frost": "Zwei Frosttöpfe",
+  "map.drill-icicles": "Pfähle hinter dem Topf",
+  "map.drill-lodestone": "Der Stein am Abgrund",
+  "map.drill-heap": "Stein und Fässer",
   "battle.windblown": "Der Windstoß",
   "battle.windblown.lesson":
     "Nach jeder zweiten Runde weht der Wind alle zwei Felder zum Abgrund. Stoß die Zwerge vorher nah an die Kante. Wer verteidigt oder im Schutz der Säule steht, bleibt stehen.",
@@ -297,6 +301,18 @@ export const de = {
   "battle.take-aim": "Angesagt",
   "battle.take-aim.lesson":
     "Der Kriegsherr sagt an, wohin er schlägt: Die Felder leuchten, und in seinem nächsten Zug trifft es alle, die noch dort stehen. Geh vorher weg.",
+  "battle.ice-slide": "Die Eisrutsche",
+  "battle.ice-slide.lesson":
+    "Die Golems schlägst du nicht, aber sie rutschen. Lass einen Frosttopf platzen, wenn einer daneben steht: Der Boden wird zu Eis, und ein Stoß reicht bis ins Loch.",
+  "battle.icicles": "Bis zum Pfahl",
+  "battle.icicles.lesson":
+    "Hinter dem Frosttopf stehen Stachelpfähle. Mach Eis, dann stoß die Orks: Sie rutschen, bis ein Pfahl sie aufhält, und das kostet 9 Leben.",
+  "battle.come-here": "Komm mal her",
+  "battle.come-here.lesson":
+    "Zwischen dir und den Magiern liegt ein Abgrund. Lauf nicht außen herum: Weck den Magnetstein von nebenan. Er zieht alle bis 3 Felder weit zu sich, mitten durch das Loch.",
+  "battle.one-heap": "Alle auf einen Haufen",
+  "battle.one-heap.lesson":
+    "Weck den Magnetstein, wenn die Orks in der Nähe sind: Dann stehen sie bei den Pulverfässern. Schieß von weit weg darauf, bevor sie wieder gehen.",
   "battle.masterstroke": "Der Meisterschlag",
   "battle.masterstroke.lesson":
     "Der Drachentöter lädt drei Züge lang auf. Feuere ihn erst an, wenn er so weit ist: Beides zählt zusammen.",
@@ -505,6 +521,30 @@ export const de = {
   "battle.riddle-two-ponds": "Zwei Teiche",
   "battle.riddle-two-ponds.lesson":
     "Drei Untote, ein Krug. Zwei erwischt der Blitz, wenn er im richtigen Teich einschlägt. Der dritte braucht etwas Warmes.",
+  "map.riddle-cold-shower-place": "Kalte Dusche",
+  "battle.riddle-cold-shower": "Kalte Dusche",
+  "battle.riddle-cold-shower.lesson":
+    "Zwei Runenschmiede. Dem einen reicht ein kalter Guss, der andere ist noch gesund und muss einfach weg.",
+  "map.riddle-keg-meets-pot-place": "Fass trifft Topf",
+  "battle.riddle-keg-meets-pot": "Fass trifft Topf",
+  "battle.riddle-keg-meets-pot.lesson":
+    "An den Schützen ganz hinten kommt keiner heran. Etwas Rollendes schon, und neben ihm steht ein Topf.",
+  "map.riddle-second-blast-place": "Zweimal ist besser",
+  "battle.riddle-second-blast": "Zweimal ist besser",
+  "battle.riddle-second-blast.lesson":
+    "Der Schwertkämpfer hält mehr aus als eine Explosion. Such ihm zwei, und vergiss den Grenadier nicht.",
+  "map.riddle-tug-of-war-place": "Tauziehen",
+  "battle.riddle-tug-of-war": "Tauziehen",
+  "battle.riddle-tug-of-war.lesson":
+    "Der Schnitter ist unverletzt, und du schlägst ihn nicht. Schau, was zwischen ihm und dem Stein liegt.",
+  "map.riddle-drawn-in-place": "Hergezogen",
+  "battle.riddle-drawn-in": "Hergezogen",
+  "battle.riddle-drawn-in.lesson":
+    "Drei Menschen stehen zu weit weg. Hol sie heran: Einer kommt nie an, und die anderen stehen dann richtig.",
+  "map.riddle-one-stone-place": "Ein Stein, drei Dämonen",
+  "battle.riddle-one-stone": "Ein Stein, drei Dämonen",
+  "battle.riddle-one-stone.lesson":
+    "Zwei von ihnen sind stark. Weck den Stein zuerst, dann sieh nach, wer jetzt vor einem Loch steht.",
   "doctrine.trappers": "Fallensteller",
   "doctrine.trappers.info":
     "Sie bringen Stacheln mit und wollen dich hineinstoßen. Halte Abstand, oder stoß zuerst.",

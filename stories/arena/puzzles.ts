@@ -216,6 +216,30 @@ const grounds = {
       "g0 g0 a0 a0 g0 g0 g0 g0",
     ],
   },
+  // Dry stone between holes: ice makes a way into them
+  icehouse: {
+    legend: { f: "flagstone", x: "abyss", i: "ice", p: "spikes" },
+    rows: [
+      "f0 f0 f0 f0 f0 f0 f0 x0",
+      "f0 f0 f0 f0 i0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 p0 x0",
+      "f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 i0 f0 x0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0",
+    ],
+  },
+  // Holes and spikes on the way to wherever a stone may stand
+  lodestones: {
+    legend: { h: "heath", x: "abyss", p: "spikes", t: "thicket" },
+    rows: [
+      "h0 h0 h0 h0 h0 p0 h0 h0",
+      "h0 h0 t0 h0 h0 h0 x0 h0",
+      "h0 h0 h0 h0 h0 h0 h0 h0",
+      "h0 h0 h0 h0 x0 h0 h0 h0",
+      "h0 h0 h0 h0 h0 h0 p0 h0",
+      "h0 t0 h0 h0 h0 h0 h0 h0",
+    ],
+  },
 } satisfies Readonly<Record<string, Pick<MapDef, "legend" | "rows">>>;
 
 const obstacle = (id: string, column: number, row: number) => ({ obstacle: id, column, row });
@@ -506,6 +530,24 @@ export const puzzleMaps = [
     obstacles: [obstacle("storm-jar", 5, 2), obstacle("boulder", 3, 2)],
   },
   { id: "riddle-two-ponds-place", ...grounds.ponds, obstacles: [obstacle("storm-jar", 4, 4)] },
+  {
+    id: "riddle-cold-shower-place",
+    ...grounds.icehouse,
+    obstacles: [obstacle("frost-pot", 4, 5), obstacle("barrel", 6, 2)],
+  },
+  {
+    id: "riddle-keg-meets-pot-place",
+    ...grounds.icehouse,
+    obstacles: [obstacle("frost-pot", 6, 0), obstacle("barrel", 3, 1)],
+  },
+  {
+    id: "riddle-second-blast-place",
+    ...grounds.icehouse,
+    obstacles: [obstacle("frost-pot", 2, 4), obstacle("barrel", 3, 1)],
+  },
+  { id: "riddle-tug-of-war-place", ...grounds.lodestones, obstacles: [obstacle("lodestone", 5, 5)] },
+  { id: "riddle-drawn-in-place", ...grounds.lodestones, obstacles: [obstacle("lodestone", 2, 3)] },
+  { id: "riddle-one-stone-place", ...grounds.lodestones, obstacles: [obstacle("lodestone", 2, 3)] },
 ] satisfies MapDef[];
 
 export const puzzles = [
@@ -1077,6 +1119,73 @@ export const puzzles = [
         hurt("necromancers.boneguard", 6, 4, 5),
         hurt("necromancers.reaper", 6, 1, 10),
         hurt("necromancers.boneguard", 6, 0, 8),
+      ],
+    },
+  },
+  // Ice where there was none, and stones that draw everybody closer
+  {
+    ...{ id: "riddle-cold-shower", map: "riddle-cold-shower-place", puzzle: true },
+    attacker: { faction: "demons", squads: [at("demons.horned", 1, 1), at("demons.bloodpriest", 3, 5)] },
+    defender: {
+      faction: "dwarves",
+      squads: [hurt("dwarves.runesmith", 6, 5, 5), hurt("dwarves.runesmith", 4, 2, 24)],
+    },
+  },
+  {
+    ...{ id: "riddle-keg-meets-pot", map: "riddle-keg-meets-pot-place", puzzle: true },
+    attacker: { faction: "demons", squads: [at("demons.horned", 2, 4), at("demons.tormentor", 1, 1)] },
+    defender: {
+      faction: "humans",
+      squads: [hurt("humans.crossbow", 7, 1, 13), hurt("humans.champion", 3, 5, 6)],
+    },
+  },
+  {
+    ...{ id: "riddle-second-blast", map: "riddle-second-blast-place", puzzle: true },
+    attacker: { faction: "dwarves", squads: [at("dwarves.bombardier", 1, 4), at("dwarves.runesmith", 0, 0)] },
+    defender: {
+      faction: "humans",
+      squads: [hurt("humans.swordsman", 5, 1, 18), hurt("humans.grenadier", 4, 3, 9)],
+    },
+  },
+  {
+    ...{ id: "riddle-tug-of-war", map: "riddle-tug-of-war-place", puzzle: true },
+    attacker: { faction: "demons", squads: [at("demons.horned", 3, 4), at("demons.tormentor", 0, 3)] },
+    defender: {
+      faction: "necromancers",
+      squads: [
+        hurt("necromancers.reaper", 4, 2, 36),
+        hurt("necromancers.skeleton", 6, 2, 8),
+        hurt("necromancers.caller", 7, 4, 21),
+      ],
+    },
+  },
+  {
+    ...{ id: "riddle-drawn-in", map: "riddle-drawn-in-place", puzzle: true },
+    attacker: {
+      faction: "orcs",
+      squads: [at("orcs.basher", 0, 5), at("orcs.shaman", 2, 2), at("orcs.basher", 3, 5)],
+    },
+    defender: {
+      faction: "humans",
+      squads: [
+        hurt("humans.lancer", 5, 3, 26),
+        hurt("humans.guard", 5, 5, 5),
+        hurt("humans.priest", 5, 4, 20),
+      ],
+    },
+  },
+  {
+    ...{ id: "riddle-one-stone", map: "riddle-one-stone-place", puzzle: true },
+    attacker: {
+      faction: "orcs",
+      squads: [at("orcs.basher", 0, 2), at("orcs.basher", 1, 0), at("orcs.shaman", 0, 3)],
+    },
+    defender: {
+      faction: "demons",
+      squads: [
+        hurt("demons.tormentor", 4, 4, 8),
+        hurt("demons.imp", 5, 3, 28),
+        hurt("demons.fiend", 4, 0, 36),
       ],
     },
   },
