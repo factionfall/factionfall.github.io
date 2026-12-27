@@ -3,6 +3,7 @@ import { defineConfig } from "vite";
 import { DRAWN, WORLDS } from "./scripts/lib/modes.mjs";
 import { phaserPlugin } from "./scripts/lib/phaser.mjs";
 import { storiesPlugin } from "./scripts/lib/stories.mjs";
+import { threePlugin } from "./scripts/lib/three.mjs";
 import { worldsOffPlugin } from "./scripts/lib/worlds-off.mjs";
 
 // No third parties and no inline code (ARCHITECTURE §14). Phaser makes its built-in textures from data: and
@@ -48,7 +49,7 @@ export default defineConfig(({ command }) => ({
   base: "./",
   // Phaser alone is about 0.9 MB before compression; the budget that counts is gzip (ARCHITECTURE §12)
   build: { target: "es2023", chunkSizeWarningLimit: 1000 },
-  plugins: [phaserPlugin(), storiesPlugin(), policyPlugin, ...(WORLDS ? [] : [worldsOffPlugin])],
+  plugins: [phaserPlugin(), threePlugin, storiesPlugin(), policyPlugin, ...(WORLDS ? [] : [worldsOffPlugin])],
   // Its own list: the worker is a build of its own
   worker: { plugins: () => (WORLDS ? [] : [worldsOffPlugin]) },
 }));

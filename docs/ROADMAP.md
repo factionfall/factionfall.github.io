@@ -299,6 +299,7 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] The board from above (button and key V), and the tally of a tournament with titles, suggested by the maintainer (`eye.ts`, `ladderTally.ts`)
 - [x] Leaders announce a blow every other round, suggested by the maintainer (GD §6, arena.md §8, D114)
 - [x] Puzzles that players build, solve and pass on with a link, suggested by the maintainer (GD §6, D115)
+- [x] Room in the budget for code: unused shaders of three.js are left out, 317 instead of 329 KB (D116)
 - [ ] More that only this mode can do (`docs/stories/arena.md` §5), after the maintainer has played it
 - [ ] The Great Ebb in three dimensions as well, if the maintainer likes the look
 

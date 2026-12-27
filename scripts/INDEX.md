@@ -21,6 +21,7 @@ documentation (`helpFrom`). Output stays small, errors go through `fail()`. Logi
 | `build/server.mjs` | Builds the server for games over the network (Go, `server/`) with the built game inside, for this computer or with `--all` for a release; one file for both kinds of Mac through `lib/fat.mjs` | `npm run build && npm run server` | ✅ |
 | `lib/modes.mjs` | What the built game contains: the world map is switched off here (D83) | – | ✅ |
 | `lib/worlds-off.mjs` | Leaves the rules, the AI and the texts of the world map out of the built game while it is switched off, as a Vite plugin (D109) | runs in `npm run build` | ✅ |
+| `lib/three.mjs` | Leaves the shaders and parts of three.js that nothing here uses out of the built game, as a Vite plugin (D116) | runs in `npm run build` | ✅ |
 | `build/check-size.mjs` | Size budgets of `dist/` (ARCHITECTURE §12), limits in `lib/size.mjs` | `npm run size`, part of `npm run check` | ✅ |
 | `build/check-offline.mjs` | Offline play, installability, update and Content Security Policy of the built game in a headless browser | `npm run build && npm run offline` | ✅ |
 | `build/check-online.mjs` | Two headless browsers play a battle through the real server, with a restart in the middle, and change between games; needs Go | `npm run build && npm run online`, for changes to `server/` or `src/online*.ts` | ✅ |
