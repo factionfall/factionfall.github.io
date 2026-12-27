@@ -4,7 +4,7 @@
 // Usage:   npm run puzzles -- [--story arena] [--only last-powder] [--line]
 //          --line            also prints the first solution found
 //          --find riddle-ice looks for new ones on this map instead: other squads, and its obstacles in other places
-//          [--with squadFell: an event that has to be part of it] [--seconds 40] [--seed 1] [--best 5]
+//          [--with squadFell: an event that has to be part of it] [--unit orcs.herald: one of the player] [--seconds 40] [--seed 1] [--best 5]
 // Example: npm run puzzles -- --find riddle-ice --seconds 30
 // Output:  one line per puzzle: ways to win, first turns after which it can still be won, what the solution makes use of,
 //          whether the AI wins it by chance. Exit code 1 if one cannot be solved, or without all squads. --find: as JSON
@@ -30,7 +30,7 @@ if (isMainThread) {
   const rules = await readPack(dir);
   workOn((index) => {
     if (Date.now() > until) return null;
-    const { def, pack } = candidate(rules, map, seed * MANY + index, FEW);
+    const { def, pack } = candidate(rules, map, seed * MANY + index, FEW, values.unit);
     if (!def) return { why: "nothing to gain" };
     // Everybody is needed, few beginnings are right, and the ground or an ability has to help
     const flaw = (found) => {
@@ -58,6 +58,7 @@ async function main() {
       line: { type: "boolean", default: false },
       find: { type: "string" },
       with: { type: "string" },
+      unit: { type: "string" },
       seconds: { type: "string", default: "40" },
       seed: { type: "string", default: "1" },
       best: { type: "string", default: "5" },

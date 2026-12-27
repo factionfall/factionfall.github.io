@@ -720,6 +720,8 @@ export type BadgeDef = {
   readonly goal: // Enemies: shoved into a chasm; hit by what goes off in one turn; hurt by one lever; routed by the ground; routed by
   // one squad
     | { readonly of: "chasm" | "blast" | "lever" | "ground" | "routed"; readonly count: number }
+    // Ward off so many hits; so many points with one blow; win with somebody of this tier (`UnitDef.tier`)
+    | { readonly of: "warded" | "blow" | "tier"; readonly count: number }
     // Rout a leader, win by points
     | { readonly of: "leader" | "circle" }
     // Win without losing anybody, or by the end of a round, against at least so many
@@ -731,7 +733,7 @@ export type BadgeDef = {
     | { readonly of: "finish"; readonly division: number };
 };
 // Offered from battle `from` on (1 = the first), so many at once, drawn from those that the board and the enemies allow. The
-// prize is all that comes back, so more than the stake. Without "outnumbered" and "finish"
+// prize is all that comes back, so more than the stake. Without "outnumbered", "tier" and "finish"
 export type LadderWagersDef = {
   readonly from: number;
   readonly offers: number;

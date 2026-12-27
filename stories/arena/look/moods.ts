@@ -271,7 +271,12 @@ const lent = {
   "riddle-encore-place": places.temple,
   "riddle-spark-place": places.muster,
   ...{ "riddle-gap-place": places.walkways, "riddle-trapdoor-place": places.walkways },
-  ...{ "riddle-undertow-place": places.rapids, "riddle-duet-place": places.arsenal },
+  ...{
+    "riddle-undertow-place": places.rapids,
+    "riddle-downstream-place": places.rapids,
+    "riddle-rallying-place": places.arsenal,
+    "riddle-duet-place": places.arsenal,
+  },
   ...{ "riddle-swing-place": places["witch-kitchen"], "riddle-larder-place": places["witch-kitchen"] },
 };
 

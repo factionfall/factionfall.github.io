@@ -865,6 +865,11 @@ function checkLadder(ladder, pack) {
         problems.push(`${at}: badge ${id}: ${name} ${value}`);
     const cannot = {
       leader: !ladder.bosses,
+      tier: !(ladder.merges ?? []).some(({ role }) =>
+        Object.values(ladder.armies).some(
+          (army) => (pack.units.find(({ id }) => id === army[role])?.tier ?? 0) >= goal.count,
+        ),
+      ),
       finish: goal.division > 0 && !division,
       circle: ![...steps, ...(division?.steps ?? [])].some(
         ({ map }) => pack.boards?.find((board) => board.id === map)?.circle,

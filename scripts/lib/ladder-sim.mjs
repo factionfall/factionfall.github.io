@@ -259,7 +259,8 @@ export function playStep(rules, def, { player, ...options }) {
   const left = squads.filter(({ side, health }) => side === "attacker" && health > 0).length;
   const wagers = {};
   if (def.wagers && winner) {
-    const around = { before: army, steps: stepsOf(def, army).length };
+    // The tier only counts for badges
+    const around = { before: army, steps: stepsOf(def, army).length, tier: 0 };
     const done = achievedIn(start, game.battle, all, tally(start, all, def), around);
     // All that could be on offer here, not only what is drawn
     const every = { ...def, wagers: { ...def.wagers, offers: def.wagers.goals.length } };

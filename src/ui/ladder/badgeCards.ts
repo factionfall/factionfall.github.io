@@ -15,6 +15,11 @@ export function goalText({ goal }: Pick<BadgeDef, "goal">): string {
     case "ground":
     case "routed":
       return goal.count === 1 ? t(`badge.${goal.of}One`) : t(`badge.${goal.of}`, goal);
+    case "warded":
+    case "blow":
+      return t(`badge.${goal.of}`, goal);
+    case "tier":
+      return t("badge.tier", { stars: "✦".repeat(goal.count) });
     case "leader":
     case "circle":
       return t(`badge.${goal.of}`);

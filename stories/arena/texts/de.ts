@@ -225,6 +225,9 @@ export const de = {
   "battle.dominoes": "Domino",
   "battle.dominoes.lesson":
     "Ein Fass zündet das nächste. Schieß auf das vorderste, solange die Knochenwächter noch neben dem hintersten stehen.",
+  "battle.peeling": "Schicht für Schicht",
+  "battle.peeling.lesson":
+    "Der Felshaut wehrt die nächsten drei Treffer ab, egal wie stark sie sind. Verbrauche das mit leichten Schüssen, und schlag erst dann mit gesammelter Kraft zu.",
   "battle.masterstroke": "Der Meisterschlag",
   "battle.masterstroke.lesson":
     "Der Drachentöter lädt drei Züge lang auf. Feuere ihn erst an, wenn er so weit ist: Beides zählt zusammen.",
@@ -373,6 +376,13 @@ export const de = {
   "map.riddle-duet-place": "Duett",
   "battle.riddle-duet": "Duett",
   "battle.riddle-duet.lesson": "Ein Bolzen, ein Gongschlag, zwei Gegner. Es kommt darauf an, wo du stehst.",
+  "map.riddle-rallying-place": "Auf dein Zeichen",
+  "battle.riddle-rallying": "Auf dein Zeichen",
+  "battle.riddle-rallying.lesson": "Allein ist jeder zu schwach. Wen feuerst du an?",
+  "map.riddle-downstream-place": "Flussabwärts",
+  "battle.riddle-downstream": "Flussabwärts",
+  "battle.riddle-downstream.lesson":
+    "Drei Gegner, ein Fass und ein Trupp, der einmal doppelt zuschlägt. Lass dir Zeit.",
   "map.riddle-swing-place": "Schwung holen",
   "battle.riddle-swing": "Schwung holen",
   "battle.riddle-swing.lesson": "Einer fliegt gegen den Pfosten, der andere in den Abgrund. Wer schiebt wen?",
@@ -529,6 +539,11 @@ export const de = {
   "badge.short-work": "Kurzer Prozess",
   "badge.one-squad-army": "Eine Klasse für sich",
   "badge.against-the-tide": "Gegen die Übermacht",
+  "badge.joined-forces": "Zu zweit in einem",
+  "badge.brick-wall": "Kein Durchkommen",
+  "badge.thunderclap": "Donnerschlag",
+  "badge.living-legend": "Lebende Legende",
+  "badge.titanic": "Titanisch",
   "badge.champion": "Turniersieg",
   "badge.league-winner": "Aufsteiger",
   "challenge.even-match": "Ebenbürtig",

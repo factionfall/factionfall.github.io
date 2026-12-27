@@ -30,7 +30,7 @@ function played(
   const squads = start.squads.map((squad) => (down.includes(squad.id) ? { ...squad, health: 0 } : squad));
   const end: BattleState = { ...start, squads, winner, round: 4 };
   const feats = tally(start, events, def);
-  return achievedIn(start, end, events, feats, { before, steps });
+  return achievedIn(start, end, events, feats, { before, steps, tier: 2 });
 }
 
 const hex = { q: 0, r: 0 };
@@ -74,6 +74,25 @@ test("a lever counts whom it hurts at once, the ground whom it routs", () => {
   assert.deepEqual([lever, ground, most], [2, 2, 1]);
 });
 
+test("what is warded off counts for the player, a blow with what the shield took, but not a blast", () => {
+  const warded = (squad: string, target: string): BattleEvent => ({
+    ...{ type: "squadHit", squad, target, counter: false, warded: true },
+    ...{ damage: 0, absorbed: 0, health: 9 },
+  });
+  const events: BattleEvent[] = [
+    ...[
+      turn("d1"),
+      warded("d1", "a1"),
+      warded("d1", "a1"),
+      { ...hit("d1", "a2"), damage: 99 } as BattleEvent,
+    ],
+    ...[turn("a1"), warded("a1", "d1"), { ...hit("a1", "d1"), absorbed: 5 } as BattleEvent],
+    ...[turn("a2"), burst("a2"), { ...hit("a2", "d2"), damage: 50 } as BattleEvent],
+  ];
+  const { warded: off, blow } = played(events);
+  assert.deepEqual([off, blow], [2, 14]);
+});
+
 const goal = (of: BadgeDef["goal"]): BadgeDef => ({ id: "one", goal: of });
 
 test("goals of a victory need the victory", () => {
@@ -87,6 +106,8 @@ test("goals of a victory need the victory", () => {
     [goal({ of: "fast", rounds: 3, foes: 3 }), false],
     [goal({ of: "outnumbered", by: 1 }), true],
     [goal({ of: "outnumbered", by: 2 }), false],
+    [goal({ of: "tier", count: 2 }), true],
+    [goal({ of: "tier", count: 3 }), false],
     [goal({ of: "finish", division: 0 }), true],
     [goal({ of: "finish", division: 1 }), false],
     [goal({ of: "circle" }), false],

@@ -172,8 +172,8 @@ function harvest(rules, start, most) {
 
 const doesSomething = ({ moveCost, cover, ...more }) => Object.keys(more).length > 1;
 
-/** Other squads on this map, and its obstacles in other places. `pack` has only this map. */
-export function candidate(rules, id, seed, most) {
+/** Other squads on this map, and its obstacles in other places. `pack` has only this map. `must`: a unit of the player. */
+export function candidate(rules, id, seed, most, must) {
   const rng = createRng(seedRng(seed, "puzzle"));
   const map = rules.maps.find((one) => one.id === id);
   const fields = [...readMap(map).values()].map(({ hex, terrain }) => ({ ...toOffset(hex), terrain }));
@@ -201,7 +201,9 @@ export function candidate(rules, id, seed, most) {
     [fromOffset(column, row), ...neighbours(fromOffset(column, row))].some((hex) => special.has(hexKey(hex)));
   const inside = ({ column }) => column > 1 && column < columns - 1;
   const obstacles = map.obstacles.map(({ obstacle }) => ({ obstacle, ...take(inside) }));
-  const [own, other] = rng.shuffled(Object.keys(rules.ladders[0].armies));
+  const factions = rng.shuffled(Object.keys(rules.ladders[0].armies));
+  const own = factions.find((one) => !must || rules.ladders[0].armies[one].includes(must));
+  const other = factions.find((one) => one !== own);
   const units = (faction) => rules.ladders[0].armies[faction].slice(0, -1);
   // Whoever can do more than strike makes a puzzle
   const able = (faction) =>
@@ -216,6 +218,7 @@ export function candidate(rules, id, seed, most) {
     unit,
     ...take(({ column }) => column < 4),
   }));
+  if (must) attacker.squads[0].unit = must;
   const defender = side(other, 2 + rng.int(2), (unit) => ({
     unit,
     ...take(rng.int(4) > 0 && free.some(near) ? near : ({ column }) => column > 2),

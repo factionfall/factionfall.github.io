@@ -24,6 +24,10 @@ const SIGNS: Readonly<Record<BadgeDef["goal"]["of"], string>> = {
     "M1-13c1 6 8 8 8 15a9 9 0 0 1-18 1c0-4 2-6 4-9 0 3 1 4 3 4 1-4-1-7 3-11zM0 2c-2 3-4 4-4 6a4 4 0 0 0 8 0c0-2-2-3-4-6z",
   // Three swords would be too small: one, upright
   routed: "M0-14l3 4v13h5v3H3v4h1v3h-8v-3h1V6h-5V3h5v-13z",
+  // A shield with a hole, a hammer, a star of whoever has merged
+  warded: "M0-13q5 3 11 3 0 14-11 23-11-9-11-23 6 0 11-3zM0-7q-3 2-6 2 1 7 6 12 5-5 6-12-3 0-6-2z",
+  blow: "M-10-11H8l3 4-3 4H2v15h-5V-3h-7z",
+  tier: "M0-14L4-4l10 4L4 4 0 14-4 4-14 0-4-4z",
   leader: "M-11-7l6 6 5-10 5 10 6-6-2 13h-18zM-9 8H9v3H-9z",
   circle:
     "M0-12a12 12 0 1 1 0 24 12 12 0 0 1 0-24zM0-8a8 8 0 1 0 0 16A8 8 0 0 0 0-8zM0-4a4 4 0 1 1 0 8 4 4 0 0 1 0-8z",

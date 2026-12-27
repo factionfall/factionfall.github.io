@@ -412,6 +412,16 @@ export const puzzleMaps = [
     ...grounds.den,
     obstacles: [obstacle("barrel", 3, 1), obstacle("barrel", 5, 4)],
   },
+  {
+    id: "riddle-rallying-place",
+    ...grounds.range,
+    obstacles: [obstacle("ballista", 4, 4), obstacle("barrel", 3, 4)],
+  },
+  {
+    id: "riddle-downstream-place",
+    ...grounds.river,
+    obstacles: [obstacle("gong-last", 5, 4), obstacle("barrel", 5, 1)],
+  },
 ] satisfies MapDef[];
 
 export const puzzles = [
@@ -840,6 +850,34 @@ export const puzzles = [
         hurt("dwarves.shieldbearer", 7, 3, 5),
         hurt("dwarves.axeman", 6, 1, 12),
         hurt("dwarves.marksman", 5, 5, 13),
+      ],
+    },
+  },
+  // Somebody has to be roused in both, and the one who is roused comes later than the herald
+  {
+    ...{ id: "riddle-rallying", map: "riddle-rallying-place", puzzle: true },
+    attacker: {
+      faction: "necromancers",
+      squads: [
+        at("necromancers.herald", 0, 2),
+        at("necromancers.plague", 3, 1),
+        at("necromancers.boneguard", 3, 3),
+      ],
+    },
+    defender: { faction: "orcs", squads: [hurt("orcs.berserker", 7, 5, 7), hurt("orcs.brawler", 7, 4, 23)] },
+  },
+  {
+    ...{ id: "riddle-downstream", map: "riddle-downstream-place", puzzle: true },
+    attacker: {
+      faction: "humans",
+      squads: [at("humans.herald", 0, 1), at("humans.guard", 3, 1), at("humans.priest", 2, 1)],
+    },
+    defender: {
+      faction: "darkelves",
+      squads: [
+        hurt("darkelves.blade", 7, 2, 12),
+        hurt("darkelves.nighthunter", 6, 3, 14),
+        hurt("darkelves.nighthunter", 7, 0, 16),
       ],
     },
   },

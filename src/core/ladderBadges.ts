@@ -26,6 +26,12 @@ export type Achieved = {
   /** Most enemies routed by a single squad. */
   readonly routed: number;
   readonly leaders: number;
+  /** Hits of enemies that did nothing. */
+  readonly warded: number;
+  /** The most that one attack has done, with what went into a shield. */
+  readonly blow: number;
+  /** The highest of all who began the battle, 0 = nobody has merged. */
+  readonly tier: number;
   /** The victory came from a circle. */
   readonly circle: boolean;
   /** The part of the ladder that is won with this battle: 0 = the series, then the divisions. Null: none. */
@@ -40,7 +46,7 @@ export function achievedIn(
   end: BattleState,
   events: readonly BattleEvent[],
   feats: ReadonlyMap<SquadId, Feat>,
-  { before, steps }: { before: LadderState; steps: number },
+  { before, steps, tier }: { before: LadderState; steps: number; tier: number },
 ): Achieved {
   const sides = new Map([...everybody(start), ...everybody(end)].map(({ id, side }) => [id, side]));
   const isFoe = (id: SquadId) => sides.get(id) !== PLAYER;
@@ -49,7 +55,7 @@ export function achievedIn(
   const mine = own.flatMap(({ id }) => feats.get(id) ?? []);
   const won = end.winner === PLAYER;
   let acting = start.active;
-  let [chasm, blast, lever, ground] = [0, 0, 0, 0];
+  let [chasm, blast, lever, ground, warded, blow] = [0, 0, 0, 0, 0, 0];
   /** What the player has set off in this turn, and whom it has hit. */
   let cause: "blast" | "lever" | null = null;
   let hit = new Set<SquadId>();
@@ -72,7 +78,10 @@ export function achievedIn(
         if (!isFoe(acting)) cause = "lever";
         break;
       case "squadHit":
-        if (cause === "blast" && isFoe(event.target)) blast = Math.max(blast, hit.add(event.target).size);
+        if (event.warded && isFoe(event.squad) && !isFoe(event.target)) warded++;
+        if (!isFoe(event.target) || isFoe(event.squad)) break;
+        if (cause === "blast") blast = Math.max(blast, hit.add(event.target).size);
+        else blow = Math.max(blow, event.damage + event.absorbed);
         break;
       case "squadHarmed":
         burnt = event.squad;
@@ -86,7 +95,7 @@ export function achievedIn(
     if (event.type !== "squadHarmed") burnt = null;
   }
   return {
-    ...{ won, chasm, blast, lever, ground },
+    ...{ won, chasm, blast, lever, ground, warded, blow, tier },
     rounds: end.round,
     own: own.length,
     foes: all.length - own.length,
@@ -106,7 +115,11 @@ export function fulfils({ goal }: BadgeDef, done: Achieved): boolean {
     case "lever":
     case "ground":
     case "routed":
+    case "warded":
+    case "blow":
       return done[goal.of] >= goal.count;
+    case "tier":
+      return done.won && done.tier >= goal.count;
     case "leader":
       return done.leaders > 0;
     case "circle":

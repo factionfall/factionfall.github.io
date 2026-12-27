@@ -49,7 +49,11 @@ function canHappen(rules: Rules, battle: BattleState, { goal }: LadderWagerDef, 
       return battle.goal !== null;
     case "leader":
       return led;
-    // Both depend on what the player does before the battle, or come by themselves
+    // Not everybody can do that, and nobody is told beforehand
+    case "warded":
+    case "blow":
+    // These depend on what the player does before the battle, or come by themselves
+    case "tier":
     case "outnumbered":
     case "finish":
       return false;

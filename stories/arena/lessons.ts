@@ -751,4 +751,15 @@ export const lessons = [
       squads: [at("demons.imp", 7, 3), at("demons.striker", 7, 2)],
     },
   },
+  {
+    ...{ id: "peeling", map: "drill-yard", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [at("humans.striker", 1, 2), at("humans.crossbow", 1, 1), at("humans.crossbow", 1, 4)],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [at("orcs.bulwark", 7, 2), at("orcs.brawler", 7, 4)],
+    },
+  },
 ] satisfies BattleDef[];

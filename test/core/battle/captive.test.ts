@@ -63,6 +63,10 @@ test("a freed one counts as an own squad for what is achieved", () => {
   const end = { ...battle, winner: "attacker" as const };
   const before = startLadder(def, { faction: "amber", difficulty: "normal", seed: 1 });
   // In the turn of a1, as if they had shoved it themselves
-  const done = achievedIn(start.battle, end, [...events.slice(0, 1), fell], new Map(), { before, steps: 3 });
+  const done = achievedIn(start.battle, end, [...events.slice(0, 1), fell], new Map(), {
+    before,
+    steps: 3,
+    tier: 0,
+  });
   assert.deepEqual([done.own, done.foes, done.chasm], [2, 1, 0]);
 });

@@ -223,6 +223,9 @@ export const en = {
   "battle.dominoes": "Dominoes",
   "battle.dominoes.lesson":
     "One keg sets off the next. Shoot the first one while the bone guards still stand beside the last.",
+  "battle.peeling": "Layer by layer",
+  "battle.peeling.lesson":
+    "The bulwark wards off the next three hits, however strong they are. Use that up with light shots, and only then strike with gathered force.",
   "battle.masterstroke": "The master stroke",
   "battle.masterstroke.lesson":
     "The dragon slayer gathers force for three turns. Rouse him only once he is ready: both count together.",
@@ -370,6 +373,13 @@ export const en = {
   "map.riddle-duet-place": "Duet",
   "battle.riddle-duet": "Duet",
   "battle.riddle-duet.lesson": "One bolt, one stroke of the gong, two enemies. It matters where you stand.",
+  "map.riddle-rallying-place": "On your signal",
+  "battle.riddle-rallying": "On your signal",
+  "battle.riddle-rallying.lesson": "Alone everybody is too weak. Whom do you rouse?",
+  "map.riddle-downstream-place": "Downstream",
+  "battle.riddle-downstream": "Downstream",
+  "battle.riddle-downstream.lesson":
+    "Three enemies, one keg and one squad that strikes twice as hard once. Take your time.",
   "map.riddle-swing-place": "Taking a swing",
   "battle.riddle-swing": "Taking a swing",
   "battle.riddle-swing.lesson": "One flies against the post, the other into the chasm. Who shoves whom?",
@@ -520,6 +530,11 @@ export const en = {
   "badge.short-work": "Short work",
   "badge.one-squad-army": "In a class of its own",
   "badge.against-the-tide": "Against all odds",
+  "badge.joined-forces": "Two in one",
+  "badge.brick-wall": "No way through",
+  "badge.thunderclap": "Thunderclap",
+  "badge.living-legend": "Living legend",
+  "badge.titanic": "Titanic",
   "badge.champion": "Champion",
   "badge.league-winner": "Moving up",
   "challenge.even-match": "Even match",

@@ -28,6 +28,7 @@ import { learn } from "./core/ladderPerks.ts";
 import { readLadder } from "./core/ladderRead.ts";
 import { settleWager, stake } from "./core/ladderWager.ts";
 import { stepsOf } from "./core/ladderWays.ts";
+import { unitDef } from "./core/rules.ts";
 import { donateHint } from "./donate.ts";
 import { language, t } from "./i18n/i18n.ts";
 import type { Models } from "./models.ts";
@@ -274,7 +275,8 @@ export function openFight(
       const start = begun.battle ?? battle;
       const feats = tally(start, events, def);
       const after = afterBattle(story, def, state, battle, feats);
-      const around = { before: state, steps: stepsOf(def, state).length };
+      const tier = Math.max(0, ...state.squads.map(({ unit }) => unitDef(story, unit).tier ?? 0));
+      const around = { before: state, steps: stepsOf(def, state).length, tier };
       const done = achievedIn(start, battle, events, feats, around);
       const settled = settleWager(def, state, after, done);
       const badges = newBadges(def, badgesOf(story, def), done);

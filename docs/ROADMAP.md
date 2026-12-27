@@ -286,6 +286,7 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] Four more lessons: the cauldron, the wall, the row of kegs and the bridge
 - [x] Six more puzzles that need two things together
 - [x] Seven more scenes on the title screen, fifteen now
+- [x] Five badges for merging, warding and great blows, two puzzles with rousing, a lesson against a ward; harder leagues from the eighth on
 - [ ] More that only this mode can do (`docs/stories/arena.md` §5), after the maintainer has played it
 - [ ] The Great Ebb in three dimensions as well, if the maintainer likes the look
 
