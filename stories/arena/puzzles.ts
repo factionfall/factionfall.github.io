@@ -168,6 +168,18 @@ const grounds = {
       "g0 g0 g0 g0 b0 g0 f0 x0",
     ],
   },
+  // Webs in the way: not everybody gets everywhere
+  den: {
+    legend: { f: "flagstone", w: "webs", x: "abyss", r: "rubble" },
+    rows: [
+      "f0 f0 f0 f0 w0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 w0 f0",
+      "f0 r0 f0 w0 f0 f0 f0 x0",
+      "f0 f0 f0 f0 f0 w0 f0 f0",
+      "f0 f0 w0 f0 x0 f0 f0 f0",
+      "f0 f0 f0 f0 x0 f0 r0 f0",
+    ],
+  },
 } satisfies Readonly<Record<string, Pick<MapDef, "legend" | "rows">>>;
 
 const obstacle = (id: string, column: number, row: number) => ({ obstacle: id, column, row });
@@ -369,6 +381,36 @@ export const puzzleMaps = [
     id: "riddle-spark-place",
     ...grounds.parade,
     obstacles: [obstacle("war-banner", 4, 1), obstacle("barrel", 2, 2)],
+  },
+  {
+    id: "riddle-gap-place",
+    ...grounds.boards,
+    obstacles: [obstacle("gong-last", 6, 4), obstacle("ballista-last", 2, 2)],
+  },
+  {
+    id: "riddle-undertow-place",
+    ...grounds.river,
+    obstacles: [obstacle("gong-last", 2, 4), obstacle("barrel", 4, 3)],
+  },
+  {
+    id: "riddle-trapdoor-place",
+    ...grounds.boards,
+    obstacles: [obstacle("gong-last", 5, 3), obstacle("ballista-last", 6, 1)],
+  },
+  {
+    id: "riddle-duet-place",
+    ...grounds.range,
+    obstacles: [obstacle("ballista-last", 3, 4), obstacle("gong-last", 3, 2)],
+  },
+  {
+    id: "riddle-swing-place",
+    ...grounds.den,
+    obstacles: [obstacle("gong-last", 4, 2), obstacle("thorn-post", 2, 5)],
+  },
+  {
+    id: "riddle-larder-place",
+    ...grounds.den,
+    obstacles: [obstacle("barrel", 3, 1), obstacle("barrel", 5, 4)],
   },
 ] satisfies MapDef[];
 
@@ -734,5 +776,71 @@ export const puzzles = [
     ...{ id: "riddle-spark", map: "riddle-spark-place", puzzle: true },
     attacker: { faction: "demons", squads: [at("demons.bloodpriest", 1, 2), at("demons.spitter", 3, 3)] },
     defender: { faction: "orcs", squads: [hurt("orcs.shaman", 6, 3, 17), hurt("orcs.basher", 6, 1, 20)] },
+  },
+  {
+    ...{ id: "riddle-gap", map: "riddle-gap-place", puzzle: true },
+    attacker: {
+      faction: "humans",
+      squads: [at("humans.guard", 1, 5), at("humans.grenadier", 1, 0), at("humans.guard", 3, 3)],
+    },
+    defender: {
+      faction: "dwarves",
+      squads: [
+        hurt("dwarves.cannoneer", 5, 0, 7),
+        hurt("dwarves.hammerer", 3, 1, 7),
+        hurt("dwarves.cannoneer", 6, 2, 11),
+      ],
+    },
+  },
+  {
+    ...{ id: "riddle-undertow", map: "riddle-undertow-place", puzzle: true },
+    attacker: {
+      faction: "necromancers",
+      squads: [
+        at("necromancers.caller", 0, 1),
+        at("necromancers.boneguard", 0, 2),
+        at("necromancers.boneguard", 3, 1),
+      ],
+    },
+    defender: { faction: "dwarves", squads: [at("dwarves.shieldbearer", 7, 4), at("dwarves.hookman", 3, 4)] },
+  },
+  {
+    ...{ id: "riddle-trapdoor", map: "riddle-trapdoor-place", puzzle: true },
+    attacker: { faction: "darkelves", squads: [at("darkelves.weaver", 1, 1), at("darkelves.warden", 2, 3)] },
+    defender: { faction: "humans", squads: [at("humans.crossbow", 4, 1), hurt("humans.priest", 6, 3, 7)] },
+  },
+  {
+    ...{ id: "riddle-duet", map: "riddle-duet-place", puzzle: true },
+    attacker: { faction: "darkelves", squads: [at("darkelves.weaver", 0, 1), at("darkelves.weaver", 2, 5)] },
+    defender: {
+      faction: "dwarves",
+      squads: [hurt("dwarves.hookman", 4, 4, 18), hurt("dwarves.hookman", 7, 4, 10)],
+    },
+  },
+  {
+    ...{ id: "riddle-swing", map: "riddle-swing-place", puzzle: true },
+    attacker: {
+      faction: "darkelves",
+      squads: [at("darkelves.weaver", 0, 1), at("darkelves.warden", 3, 3), at("darkelves.weaver", 1, 5)],
+    },
+    defender: {
+      faction: "dwarves",
+      squads: [at("dwarves.bombardier", 4, 3), hurt("dwarves.shieldbearer", 3, 4, 14)],
+    },
+  },
+  {
+    ...{ id: "riddle-larder", map: "riddle-larder-place", puzzle: true },
+    attacker: {
+      faction: "demons",
+      squads: [at("demons.horned", 1, 0), at("demons.bloodpriest", 0, 5), at("demons.spitter", 1, 5)],
+    },
+    defender: {
+      faction: "dwarves",
+      squads: [
+        hurt("dwarves.shieldbearer", 7, 3, 5),
+        hurt("dwarves.axeman", 6, 1, 12),
+        hurt("dwarves.marksman", 5, 5, 13),
+      ],
+    },
   },
 ] satisfies BattleDef[];

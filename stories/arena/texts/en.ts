@@ -175,6 +175,10 @@ export const en = {
   "map.drill-banner": "Banner hill",
   "map.drill-spring": "The springs",
   "map.drill-webs": "The spider's nest",
+  "map.drill-pots": "The larder",
+  "map.drill-walls": "Three walls",
+  "map.drill-fuse": "The row of kegs",
+  "map.drill-bridge": "The narrow bridge",
   "battle.windblown": "The gust",
   "battle.windblown.lesson":
     "After every second round the wind blows everybody two hexes towards the chasm. Push the dwarves close to the edge before that. Whoever defends or stands in the lee of the pillar stays put.",
@@ -208,6 +212,18 @@ export const en = {
   "battle.webbed": "In the web",
   "battle.webbed.lesson":
     "Spider webs are hard to get through. Stay in front of them and shoot while the orcs are stuck inside. If one gets out, your guard shoves them back.",
+  "battle.boil-over": "Boiling over",
+  "battle.boil-over.lesson":
+    "Hardly a bolt gets through this armour, but poison does. Wait until they stand beside a cauldron, then shoot the cauldron. Keep away afterwards and let the poison do its work.",
+  "battle.undercover": "Under cover",
+  "battle.undercover.lesson":
+    "Whoever stands right behind a wall takes only half the damage from shots. Put your shooters there and leave the others in the open.",
+  "battle.dominoes": "Dominoes",
+  "battle.dominoes.lesson":
+    "One keg sets off the next. Shoot the first one while the bone guards still stand beside the last.",
+  "battle.bottleneck": "The bottleneck",
+  "battle.bottleneck.lesson":
+    "Four against three, but there is only one way across. Put your guard at the end of the bridge and shoot past them. Whoever stands on the bridge can be shoved off, too.",
   "battle.tinder": "Tinder",
   "battle.tinder.lesson":
     "Behind the wooden fence shots do only half their damage. Throw fire at it: the fence burns down, sets its neighbours alight, and whoever stands right behind it stands in the fire as well.",
@@ -332,6 +348,26 @@ export const en = {
   "battle.riddle-spark": "The spark",
   "battle.riddle-spark.lesson":
     "Only a few ways lead there. Look first for the place at the banner from which the fire reaches both.",
+  "map.riddle-gap-place": "Mind the gap",
+  "battle.riddle-gap": "Mind the gap",
+  "battle.riddle-gap.lesson":
+    "Three enemies, and the ground is rotten below two of them. Whom does the bolt hit?",
+  "map.riddle-undertow-place": "The undertow",
+  "battle.riddle-undertow": "The undertow",
+  "battle.riddle-undertow.lesson":
+    "Two healthy dwarves, and none of your people can beat them down. The water can.",
+  "map.riddle-trapdoor-place": "The trapdoor",
+  "battle.riddle-trapdoor": "The trapdoor",
+  "battle.riddle-trapdoor.lesson": "The gong stands on the other side. Strike first, then sound it.",
+  "map.riddle-duet-place": "Duet",
+  "battle.riddle-duet": "Duet",
+  "battle.riddle-duet.lesson": "One bolt, one stroke of the gong, two enemies. It matters where you stand.",
+  "map.riddle-swing-place": "Taking a swing",
+  "battle.riddle-swing": "Taking a swing",
+  "battle.riddle-swing.lesson": "One flies against the post, the other into the chasm. Who shoves whom?",
+  "map.riddle-larder-place": "Leftovers",
+  "battle.riddle-larder": "Leftovers",
+  "battle.riddle-larder.lesson": "The kegs lie far apart, and the webs hold you up. Who goes to which one?",
   "doctrine.trappers": "Trappers",
   "doctrine.trappers.info": "They bring spikes and want to push you in. Keep away, or push first.",
   "doctrine.lookout": "Lookout",

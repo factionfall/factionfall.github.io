@@ -235,6 +235,8 @@ const lent = {
   ...{ "drill-murk": places.moor, "drill-boards": places.walkways },
   ...{ "drill-gong": places.temple, "drill-banner": places.muster },
   ...{ "drill-spring": places.springs, "drill-webs": places.dungeon },
+  ...{ "drill-pots": places["witch-kitchen"], "drill-walls": places.ramparts },
+  ...{ "drill-fuse": places.powder, "drill-bridge": places.bridges },
   "riddle-brink-place": places.brink,
   "riddle-slide-place": places.lake,
   "riddle-gate-place": places.portals,
@@ -268,6 +270,9 @@ const lent = {
   "riddle-leg-up-place": places.muster,
   "riddle-encore-place": places.temple,
   "riddle-spark-place": places.muster,
+  ...{ "riddle-gap-place": places.walkways, "riddle-trapdoor-place": places.walkways },
+  ...{ "riddle-undertow-place": places.rapids, "riddle-duet-place": places.arsenal },
+  ...{ "riddle-swing-place": places["witch-kitchen"], "riddle-larder-place": places["witch-kitchen"] },
 };
 
 export const moods: Readonly<Record<string, MoodDef>> = { ...places, ...lent };

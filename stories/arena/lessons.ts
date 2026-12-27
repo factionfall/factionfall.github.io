@@ -307,6 +307,68 @@ export const maps = [
       "f0 f0 f0 f0 w0 w0 f0 f0 f0 f0",
     ],
   },
+  // Pots between the two, and enemies with armour that hardly a bolt gets through
+  {
+    id: "drill-pots",
+    legend: { f: legend.f },
+    rows: [
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+    ],
+    obstacles: [
+      { obstacle: "cauldron", column: 4, row: 1 },
+      { obstacle: "cauldron", column: 4, row: 3 },
+    ],
+  },
+  // Somewhere to stand for whoever shoots
+  {
+    id: "drill-walls",
+    legend: { d: more.d },
+    rows: [
+      "d0 d0 d0 d0 d0 d0 d0 d0 d0 d0",
+      "d0 d0 d0 d0 d0 d0 d0 d0 d0 d0",
+      "d0 d0 d0 d0 d0 d0 d0 d0 d0 d0",
+      "d0 d0 d0 d0 d0 d0 d0 d0 d0 d0",
+      "d0 d0 d0 d0 d0 d0 d0 d0 d0 d0",
+    ],
+    obstacles: [
+      { obstacle: "wall", column: 3, row: 1 },
+      { obstacle: "wall", column: 3, row: 2 },
+      { obstacle: "wall", column: 3, row: 3 },
+    ],
+  },
+  // A row of kegs, from the learner to the enemies
+  {
+    id: "drill-fuse",
+    legend: { g: legend.g },
+    rows: [
+      "g0 g0 g0 g0 g0 g0 g0 g0 g0",
+      "g0 g0 g0 g0 g0 g0 g0 g0 g0",
+      "g0 g0 g0 g0 g0 g0 g0 g0 g0",
+      "g0 g0 g0 g0 g0 g0 g0 g0 g0",
+      "g0 g0 g0 g0 g0 g0 g0 g0 g0",
+    ],
+    obstacles: [
+      { obstacle: "barrel", column: 4, row: 2 },
+      { obstacle: "barrel", column: 5, row: 2 },
+      { obstacle: "barrel", column: 6, row: 2 },
+    ],
+  },
+  // One way across
+  {
+    id: "drill-bridge",
+    legend: { f: legend.f, x: legend.x },
+    rows: [
+      "f0 f0 f0 f0 x0 x0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 x0 x0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 x0 x0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 x0 x0 f0 f0 f0 f0",
+    ],
+  },
 ] satisfies MapDef[];
 
 const at = (unit: string, column: number, row: number) => ({ unit, column, row });
@@ -599,6 +661,63 @@ export const lessons = [
     attacker: {
       faction: "humans",
       squads: [at("humans.crossbow", 2, 1), at("humans.crossbow", 2, 3), at("humans.guard", 3, 2)],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [
+        at("orcs.brawler", 7, 1),
+        at("orcs.brawler", 7, 2),
+        at("orcs.brawler", 7, 3),
+        at("orcs.brawler", 8, 2),
+      ],
+    },
+  },
+  {
+    ...{ id: "boil-over", map: "drill-pots", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [at("humans.crossbow", 1, 1), at("humans.crossbow", 1, 3), at("humans.guard", 2, 2)],
+    },
+    defender: {
+      faction: "dwarves",
+      squads: [
+        at("dwarves.shieldbearer", 6, 1),
+        at("dwarves.shieldbearer", 6, 3),
+        at("dwarves.shieldbearer", 7, 2),
+      ],
+    },
+  },
+  {
+    ...{ id: "undercover", map: "drill-walls", practice: true },
+    attacker: {
+      faction: "dwarves",
+      squads: [at("dwarves.marksman", 1, 1), at("dwarves.marksman", 1, 3), at("dwarves.marksman", 1, 2)],
+    },
+    defender: {
+      faction: "humans",
+      squads: [at("humans.crossbow", 8, 1), at("humans.crossbow", 8, 2), at("humans.crossbow", 8, 3)],
+    },
+  },
+  {
+    ...{ id: "dominoes", map: "drill-fuse", practice: true },
+    attacker: {
+      faction: "darkelves",
+      squads: [at("darkelves.archer", 1, 2), at("darkelves.archer", 1, 1)],
+    },
+    defender: {
+      faction: "necromancers",
+      squads: [
+        at("necromancers.skeleton", 7, 1),
+        at("necromancers.skeleton", 7, 2),
+        at("necromancers.skeleton", 6, 3),
+      ],
+    },
+  },
+  {
+    ...{ id: "bottleneck", map: "drill-bridge", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [at("humans.guard", 2, 2), at("humans.crossbow", 1, 1), at("humans.crossbow", 1, 3)],
     },
     defender: {
       faction: "orcs",

@@ -177,6 +177,10 @@ export const de = {
   "map.drill-banner": "Der Fahnenhügel",
   "map.drill-spring": "Bei den Quellen",
   "map.drill-webs": "Das Spinnennest",
+  "map.drill-pots": "Der Vorratskeller",
+  "map.drill-walls": "Drei Mauern",
+  "map.drill-fuse": "Die Fassreihe",
+  "map.drill-bridge": "Der schmale Steg",
   "battle.windblown": "Der Windstoß",
   "battle.windblown.lesson":
     "Nach jeder zweiten Runde weht der Wind alle zwei Felder zum Abgrund. Stoß die Zwerge vorher nah an die Kante. Wer verteidigt oder im Schutz der Säule steht, bleibt stehen.",
@@ -210,6 +214,18 @@ export const de = {
   "battle.webbed": "Im Netz",
   "battle.webbed.lesson":
     "Durch Spinnweben kommt man nur mühsam. Bleib davor stehen und schieß, solange die Orks darin stecken. Kommt einer heraus, stößt ihn dein Wächter zurück.",
+  "battle.boil-over": "Überkochen",
+  "battle.boil-over.lesson":
+    "Durch diese Rüstungen kommt kaum ein Bolzen, Gift schon. Warte, bis sie neben einem Kessel stehen, und schieß dann auf den Kessel. Danach haltet Abstand und lasst das Gift arbeiten.",
+  "battle.undercover": "Gut gedeckt",
+  "battle.undercover.lesson":
+    "Wer direkt hinter einer Mauer steht, bekommt von Schüssen nur den halben Schaden. Stell deine Schützen dahinter und lass die anderen im Freien stehen.",
+  "battle.dominoes": "Domino",
+  "battle.dominoes.lesson":
+    "Ein Fass zündet das nächste. Schieß auf das vorderste, solange die Knochenwächter noch neben dem hintersten stehen.",
+  "battle.bottleneck": "Das Nadelöhr",
+  "battle.bottleneck.lesson":
+    "Vier gegen drei, aber es gibt nur einen Weg herüber. Stell deinen Wächter ans Ende des Stegs und schieß an ihm vorbei. Wer auf dem Steg steht, lässt sich auch hinunterstoßen.",
   "battle.tinder": "Zunder",
   "battle.tinder.lesson":
     "Hinter dem Holzzaun treffen Schüsse nur halb so hart. Wirf Feuer darauf: Der Zaun brennt ab, steckt seine Nachbarn an, und auch wer direkt dahinter steht, steht im Feuer.",
@@ -336,6 +352,26 @@ export const de = {
   "battle.riddle-spark": "Der Funke",
   "battle.riddle-spark.lesson":
     "Nur wenige Wege führen zum Ziel. Such zuerst den Platz am Banner, von dem aus das Feuer beide erreicht.",
+  "map.riddle-gap-place": "Mut zur Lücke",
+  "battle.riddle-gap": "Mut zur Lücke",
+  "battle.riddle-gap.lesson": "Drei Gegner, und unter zweien ist der Boden morsch. Wen trifft der Bolzen?",
+  "map.riddle-undertow-place": "Der Sog",
+  "battle.riddle-undertow": "Der Sog",
+  "battle.riddle-undertow.lesson":
+    "Zwei gesunde Zwerge, und keiner deiner Leute schlägt sie nieder. Das Wasser schon.",
+  "map.riddle-trapdoor-place": "Die Falltür",
+  "battle.riddle-trapdoor": "Die Falltür",
+  "battle.riddle-trapdoor.lesson": "Der Gong steht auf der anderen Seite. Erst schlagen, dann läuten.",
+  "map.riddle-duet-place": "Duett",
+  "battle.riddle-duet": "Duett",
+  "battle.riddle-duet.lesson": "Ein Bolzen, ein Gongschlag, zwei Gegner. Es kommt darauf an, wo du stehst.",
+  "map.riddle-swing-place": "Schwung holen",
+  "battle.riddle-swing": "Schwung holen",
+  "battle.riddle-swing.lesson": "Einer fliegt gegen den Pfosten, der andere in den Abgrund. Wer schiebt wen?",
+  "map.riddle-larder-place": "Reste verwerten",
+  "battle.riddle-larder": "Reste verwerten",
+  "battle.riddle-larder.lesson":
+    "Die Fässer liegen weit auseinander, und die Netze halten auf. Wer geht zu welchem?",
   "doctrine.trappers": "Fallensteller",
   "doctrine.trappers.info":
     "Sie bringen Stacheln mit und wollen dich hineinstoßen. Halte Abstand, oder stoß zuerst.",
