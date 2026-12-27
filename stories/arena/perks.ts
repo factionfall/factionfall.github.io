@@ -12,7 +12,7 @@ export const perks: readonly PerkDef[] = [
   { ...{ id: "ironhide", branch: "bastion", cost: points(2) }, health: 8, armour: 2 },
   {
     ...{ id: "untouchable", branch: "bastion", cost: points(3) },
-    ability: { use: "ward", range: 0, hits: 2, reload: 4 },
+    ability: { use: "ward", range: 0, hits: 2, reload: 8 },
   },
   { ...{ id: "outrider", branch: "command", cost: points(1) }, speed: 1 },
   { ...{ id: "veteran", branch: "command", cost: points(2) }, health: 10, attack: 2, initiative: 3 },

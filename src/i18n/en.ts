@@ -216,6 +216,7 @@ export const en = {
   "free.ranks": "Which rank shall join?",
   "free.rank": "Rank {rank}",
   "free.rankFirst": "Beginner",
+  "free.merged": "Merged",
   "free.enemies": "With whom do the enemies come?",
   "free.same": "With the same roles",
   "free.sameText": "Then the better player wins.",
@@ -567,6 +568,7 @@ export const en = {
   "squad.shield": "Shield {shield}",
   "squad.ward": "wards off hits: {hits}",
   "squad.force": "next attack: {times} times the damage",
+  "squad.pause": "Pause afterwards: {turns} own turns.",
   "squad.charge":
     "Gathers force: from its own turn {turns} on the next attack does {times} times the damage. Then it begins anew. Striking back uses nothing up.",
   "squad.poison": "Poison {damage}, turns: {turns}",

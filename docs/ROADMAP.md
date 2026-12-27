@@ -196,6 +196,9 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] Three gifts in battle: rouse others, ward off hits, gather force (D104)
 - [x] Masters, legends, titan: merging over three more tiers (D105)
 - [x] Talent points and a talent tree from level 5 on (D106)
+- [x] Enemies with merged fighters from the second league on, merged fighters in free battles, two lessons about them
+- [ ] A new way to level up by experience (the maintainer: later)
+- [ ] Battles from about league 8 on take 20 rounds when both sides have titans: shorten them?
 - [x] Equipment between the battles (`docs/stories/arena.md` §7, D53)
 - [x] Traps that somebody sets (GD §6, D54)
 - [x] Levers that change the ground (GD §6, D55)

@@ -801,6 +801,9 @@ export type LadderDivisionDef = {
   readonly level: number;
   readonly raised: number;
   readonly steps: readonly LadderStepDef[];
+  // For each division, the last entry for all after it: who has merged among the enemies. Each is one of these roles by chance and
+  // takes the place of the one with the lowest rank. Missing = nobody
+  readonly merged?: readonly (readonly (readonly number[])[])[];
 };
 export type LadderUnlockDef = { readonly role: number; readonly wins: number; readonly from: number };
 // raised: percent of the enemies that come one rank higher, the lowest first, rounded down. Where that is nobody, only

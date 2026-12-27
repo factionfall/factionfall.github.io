@@ -90,3 +90,22 @@ function traded(foes: LadderStepDef["foes"], trade: LadderDoctrineDef["trade"]):
     (a, b) => b.rank - a.rank,
   );
 }
+
+/** Those among the enemies of a division who have merged, each in the place of one other. Always the same for the same battle. */
+export function withMerged(
+  { division: later }: LadderDef,
+  { division = 0, won, seed }: Place,
+  foes: LadderStepDef["foes"],
+): LadderStepDef["foes"] {
+  const all = later?.merged ?? [];
+  const wanted = division > 0 ? (all[Math.min(division, all.length) - 1] ?? []) : [];
+  if (wanted.length === 0) return foes;
+  const rng = createRng(seedRng(seed, `merged ${division} ${won}`));
+  const merged: number[] = [];
+  for (const roles of wanted) {
+    const fresh = roles.filter((role) => !merged.includes(role));
+    merged.push(rng.pick(fresh.length > 0 ? fresh : roles));
+  }
+  const stay = foes.toSorted((a, b) => b.rank - a.rank).slice(0, Math.max(1, foes.length - merged.length));
+  return [...merged.map((role) => ({ role, rank: 1 })), ...stay];
+}

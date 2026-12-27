@@ -67,7 +67,7 @@ type Role = Values &
   };
 
 const rouse: UnitAbilityDef = { use: "rouse", range: 3, percent: 100, reload: 1 };
-const ward: UnitAbilityDef = { use: "ward", range: 1, hits: 3, reload: 3 };
+const ward: UnitAbilityDef = { use: "ward", range: 1, hits: 3, reload: 8 };
 
 /** In the order of their roles, after those that can be recruited. */
 const ROLES: readonly Role[] = [

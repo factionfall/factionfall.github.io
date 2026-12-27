@@ -402,12 +402,18 @@ ability comes from the people. None of them can be recruited or has ranks; what 
 
 Each tier is one star and one more thing to do: masters ✦ have two (the gift and what their people can do), legends ✦✦ three, a titan ✦✦✦ four.
 
+Warding off pauses 8 turns: with 3 to 5 some battles took 30 rounds, because three hits in four turns make somebody nearly invulnerable against a single enemy.
+
 A pair that fits several masters chooses. A titan is eight fighters and more than 130 gems, so it is a goal for the leagues. First measurement on 2026-12-27, league 1, battles 2, 3 and 5,
 everything unlocked: 13 of 17 won without merging, 17 of 18 with merging whenever possible (`--merge all`; a small sample, about ± 20 points).
 
 **Talent tree** (`perks.ts`): wrath (attack, at the end gathering force), bastion (health and armour, at the end warding off 2 hits from oneself), command (speed, at the end rousing others). Points:
 1 for each leader in the tournament, in each league 1 for the third battle and 2 for the leader, 3 with long odds. So a whole branch takes two leagues, and the points are a reason
 to dare more. An old fighter who never merges can get a master's gift this way.
+
+**Enemies merge too** (`merged` of the division): from the second league on one master, then two, a legend, a legend and a master, a titan, at last all three tiers. Each takes the place of the enemy with
+the lowest rank; in the place of two it changed nothing (14 of 20 won against 15 of 22). Measured on 2026-12-27, everything unlocked, both sides "normal", 11 to 18 battles each (± 20 points or more):
+league 4 without merging 12 of 18, with merging 10 of 11 in 10 rounds; league 9 without merging 0 of 12, with merging 4 of 8, but in 21 rounds, which is long.
 
 ## 7. Equipment
 

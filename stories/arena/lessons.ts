@@ -729,4 +729,26 @@ export const lessons = [
       ],
     },
   },
+  {
+    ...{ id: "masterstroke", map: "drill-yard", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [at("humans.striker", 1, 2), at("humans.herald", 0, 3)],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [at("orcs.troll.3", 7, 2), at("orcs.brawler.2", 7, 4), at("orcs.brawler.2", 7, 1)],
+    },
+  },
+  {
+    ...{ id: "unscathed", map: "drill-ledge", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [at("humans.bulwark", 2, 2), at("humans.crossbow.2", 1, 1), at("humans.crossbow.2", 1, 4)],
+    },
+    defender: {
+      faction: "demons",
+      squads: [at("demons.imp", 7, 3), at("demons.striker", 7, 2)],
+    },
+  },
 ] satisfies BattleDef[];

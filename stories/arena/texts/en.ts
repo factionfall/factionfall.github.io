@@ -123,6 +123,7 @@ export const en = {
   "free.fray": "Fray",
   "free.with-leaders": "With the leaders",
   "free.great-battle": "Great battle",
+  "free.clash-of-titans": "Clash of titans",
   "free.own-army": "An army of your own",
   "map.drill-yard": "Drill yard",
   "map.drill-ledge": "The narrow ledge",
@@ -222,6 +223,12 @@ export const en = {
   "battle.dominoes": "Dominoes",
   "battle.dominoes.lesson":
     "One keg sets off the next. Shoot the first one while the bone guards still stand beside the last.",
+  "battle.masterstroke": "The master stroke",
+  "battle.masterstroke.lesson":
+    "The dragon slayer gathers force for three turns. Rouse him only once he is ready: both count together.",
+  "battle.unscathed": "Not a scratch",
+  "battle.unscathed.lesson":
+    "The castellan wards off three hits, however hard they are. Let whoever hits hardest come to him.",
   "battle.bottleneck": "The bottleneck",
   "battle.bottleneck.lesson":
     "Four against three, but there is only one way across. Put your guard at the end of the bridge and shoot past them. Whoever stands on the bridge can be shoved off, too.",

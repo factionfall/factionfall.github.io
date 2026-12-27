@@ -1,6 +1,7 @@
 // The army that the player puts together for a free battle or an onslaught: who is in it, what is left, and who else could come.
 import { type Army, armyWorth, fits, leftOf, ranksOf, type Slot } from "../../core/ladderCustom.ts";
 import { type FreeChoice, unitsOf } from "../../core/ladderFree.ts";
+import { unitDef } from "../../core/rules.ts";
 import { t } from "../../i18n/i18n.ts";
 import type { LadderDef, StoryPack } from "../../story/types.ts";
 import { unitName } from "../battle/names.ts";
@@ -11,7 +12,7 @@ import { amountsText } from "../world/worldEventText.ts";
 import type { UnitPicture } from "../world/worldInfo.ts";
 import { unitCard } from "./unitCards.ts";
 
-/** Of those who can be added now. Only as long as the page is open. */
+/** Of those who can be added now, or 0: those who have merged. Only as long as the page is open. */
 let rank = 1;
 
 /** Nothing for the other sizes. */
@@ -74,9 +75,15 @@ export function armyBuilder(
     });
 
   const others = roles
-    .filter((role) => rank <= ranksOf(story, def, own, role))
+    .filter((role) => {
+      const slot = { role, rank: Math.max(1, rank) };
+      const merged = unitDef(story, unitOf({ role, rank: 1 })).tier !== undefined;
+      // Whoever costs more than everything there is would only be in the way
+      if (merged) return rank === 0 && fits(story, def, own, [slot]);
+      return rank > 0 && rank <= ranksOf(story, def, own, role);
+    })
     .map((role) => {
-      const slot = { role, rank };
+      const slot = { role, rank: Math.max(1, rank) };
       const unit = unitOf(slot);
       const price = amountsText(story, armyWorth(story, def, own, [slot]));
       const can = fits(story, def, own, [...army, slot]);
@@ -90,6 +97,9 @@ export function armyBuilder(
     const value = String(index + 1);
     return { value, title: "★".repeat(index) || t("free.rankFirst"), text: t("free.rank", { rank: value }) };
   });
+  const tiers = roles.some((role) => unitDef(story, unitOf({ role, rank: 1 })).tier !== undefined)
+    ? [{ value: "0", title: "✦", text: t("free.merged") }]
+    : [];
   return [
     el(
       "section",
@@ -104,7 +114,7 @@ export function armyBuilder(
         }),
       ),
       el("ul", { class: "foes" }, ...members),
-      choiceCards("rank", t("free.ranks"), ranks, String(rank), (next) => {
+      choiceCards("rank", t("free.ranks"), [...ranks, ...tiers], String(rank), (next) => {
         rank = Number(next);
         onChange(army);
       }),

@@ -1060,6 +1060,10 @@ function checkLadder(ladder, pack) {
       problems.push(`${at}: item ${item} is for sale from battle ${from}, which does not exist`);
   }
   problems.push(...checkMerges(ladder, pack).map((problem) => `${at}: merge: ${problem}`));
+  for (const [index, group] of (division?.merged ?? []).entries())
+    for (const role of group.flat())
+      for (const [faction, army] of Object.entries(ladder.armies))
+        if (!army[role]) problems.push(`${at}, ${faction}: nobody has role ${role} of division ${index + 1}`);
   if (ladder.perks) {
     const { level, most } = ladder.perks;
     if (!(level >= 1 && level <= (ladder.levels?.most ?? 0)))

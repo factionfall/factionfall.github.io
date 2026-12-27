@@ -377,6 +377,10 @@ const [SKIRMISHER, SPECIALIST, FAR_SHOOTER, COLOSSUS] = [5, 6, 7, 8];
 const [HERALD, BULWARK, STRIKER] = [9, 10, 11];
 // Two of those, with the gifts of both, and at last one who has everything
 const [GUARDIAN, MARSHAL, CONQUEROR, TITAN] = [12, 13, 14, 15];
+const [MASTERS, LEGENDS] = [
+  [HERALD, BULWARK, STRIKER],
+  [GUARDIAN, MARSHAL, CONQUEROR],
+];
 const BASIC = [FIGHTER, SHOOTER, GUARD, CASTER, CHAMPION, SKIRMISHER, SPECIALIST, FAR_SHOOTER];
 const foes = (rank: number, ...roles: readonly number[]) => roles.map((role) => ({ role, rank }));
 
@@ -442,7 +446,7 @@ export const ladder = {
       { role: MARSHAL, of: [HERALD, STRIKER] },
       { role: CONQUEROR, of: [BULWARK, STRIKER] },
     ].map((one) => ({ ...one, ...{ to: 1, from: 1, battle: 8, cost: gems(14) } })),
-    { role: TITAN, to: 1, of: [GUARDIAN, MARSHAL, CONQUEROR], from: 1, battle: 12, cost: gems(30) },
+    { role: TITAN, to: 1, of: LEGENDS, from: 1, battle: 12, cost: gems(30) },
   ],
   challenges: [
     { id: "even-match", raised: 0, reward: 100 },
@@ -682,6 +686,7 @@ export const ladder = {
         ...foes(2, SKIRMISHER, GUARD, CHAMPION, SPECIALIST, FAR_SHOOTER),
       ],
     },
+    { id: "clash-of-titans", squads: foes(1, TITAN, MARSHAL, CONQUEROR, HERALD, BULWARK, STRIKER) },
   ],
   // Between a fray (46) and a great battle (105): ten beginners cost about half of it, four masters all
   custom: {
@@ -758,6 +763,17 @@ export const ladder = {
   perks: { level: 5, most: 5 },
   division: {
     ...{ level: 1, raised: 20 },
+    // The enemies have learned to merge as well: from the second league on, and a titan at last
+    merged: [
+      [],
+      [MASTERS],
+      [MASTERS, MASTERS],
+      [LEGENDS],
+      [LEGENDS, MASTERS],
+      [[TITAN]],
+      [[TITAN], LEGENDS],
+      [[TITAN], LEGENDS, MASTERS],
+    ],
     steps: [
       {
         map: "ramparts",

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { findLadder, type LadderState, startLadder } from "../../src/core/ladder.ts";
 import { foesOf, ladderBattle, takeWay } from "../../src/core/ladderBattle.ts";
-import { doctrineOf, lawOf, lawsOf, rolesOf, twistOf } from "../../src/core/ladderChance.ts";
+import { doctrineOf, lawOf, lawsOf, rolesOf, twistOf, withMerged } from "../../src/core/ladderChance.ts";
 import type { LadderDef, StoryPack } from "../../src/story/types.ts";
 import story from "../fixtures/stories/mini/story.ts";
 
@@ -13,7 +13,7 @@ const foes = [
   { role: 0, rank: 1 },
   { role: 0, rank: 1 },
 ];
-const step = { map: "arcade", joins: [], reward: {}, foes };
+const step = { map: "arcade", joins: [0, 1], reward: {}, foes };
 const def: LadderDef = {
   ...roster,
   steps: [step, step, { ...step, boss: true }],
@@ -121,4 +121,46 @@ test("the other way has a chance of its own", () => {
     return [twistOf(wide, usual)?.id, twistOf(wide, takeWay(wide, usual, true))?.id];
   });
   assert.ok(twists.some(([one, other]) => one !== other));
+});
+
+test("in later divisions enemies have merged, each in the place of the lowest", () => {
+  const merged = [
+    [],
+    [[1, 2]],
+    [
+      [1, 2],
+      [1, 2],
+    ],
+  ];
+  const later: LadderDef = { ...def, division: { level: 0, raised: 0, steps: [step, step], merged } };
+  const before = [3, 1, 2, 1, 2].map((rank) => ({ role: 0, rank }));
+  const after = (division: number, seed = 5) => withMerged(later, army({ division, won: 0, seed }), before);
+  assert.deepEqual(after(0), before);
+  assert.deepEqual(after(1), before);
+  const [first, ...others] = after(2);
+  assert.ok(first && first.role > 0 && first.rank === 1);
+  assert.deepEqual(
+    others.map(({ rank }) => rank),
+    [3, 2, 2, 1],
+  );
+  assert.deepEqual(after(2), after(2));
+  assert.equal(new Set([...Array(20).keys()].map((seed) => after(2, seed)[0]?.role)).size, 2);
+  // The last entry goes on, nobody is there twice as long as there are others, and somebody of the usual ones stays
+  assert.deepEqual(
+    after(9)
+      .map(({ role }) => role)
+      .toSorted(),
+    [0, 0, 0, 1, 2],
+  );
+});
+
+test("a plan that mirrors the player leaves out those who have merged", () => {
+  // Nobody can recruit the medic here, so it has no rank to copy
+  const armies = { amber: ["welder", "slinger", "medic"], violet: ["medic", "slinger", "medic"] };
+  const kinds = [{ id: "ranged", roles: [1], mirror: true as const }];
+  const steps = [step, { ...step, foes: [{ role: 0, rank: 1 }] }];
+  const plan: LadderDef = { ...def, armies, steps, doctrines: { from: 2, chance: 100, kinds } };
+  const foesFor = (unit: string) => foesOf(mini, plan, army({ squads: [{ id: "a1", unit, experience: 0 }] }));
+  assert.deepEqual(foesFor("welder"), ["medic"]);
+  assert.deepEqual(foesFor("medic"), ["slinger"], "then the roles of the plan count");
 });

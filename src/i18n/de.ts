@@ -222,6 +222,7 @@ export const de = {
   "free.ranks": "Welcher Rang soll dazukommen?",
   "free.rank": "Rang {rank}",
   "free.rankFirst": "Anfänger",
+  "free.merged": "Verschmolzene",
   "free.enemies": "Mit wem kommt der Gegner?",
   "free.same": "Mit denselben Rollen",
   "free.sameText": "Dann entscheidet, wer besser spielt.",
@@ -577,6 +578,7 @@ export const de = {
   "squad.shield": "Schild {shield}",
   "squad.ward": "wehrt Treffer ab: {hits}",
   "squad.force": "nächster Angriff: {times}-facher Schaden",
+  "squad.pause": "Pause danach: {turns} eigene Züge.",
   "squad.charge":
     "Aufladen: Ab dem {turns}. eigenen Zug macht der nächste Angriff {times}-fachen Schaden. Danach lädt er neu auf. Gegenschläge verbrauchen nichts.",
   "squad.poison": "Gift {damage}, Züge: {turns}",

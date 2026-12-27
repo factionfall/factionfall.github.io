@@ -125,6 +125,7 @@ export const de = {
   "free.fray": "Gefecht",
   "free.with-leaders": "Mit den Anführern",
   "free.great-battle": "Große Schlacht",
+  "free.clash-of-titans": "Kampf der Titanen",
   "free.own-army": "Eigene Armee",
   "map.drill-yard": "Übungshof",
   "map.drill-ledge": "Der schmale Steg",
@@ -224,6 +225,12 @@ export const de = {
   "battle.dominoes": "Domino",
   "battle.dominoes.lesson":
     "Ein Fass zündet das nächste. Schieß auf das vorderste, solange die Knochenwächter noch neben dem hintersten stehen.",
+  "battle.masterstroke": "Der Meisterschlag",
+  "battle.masterstroke.lesson":
+    "Der Drachentöter lädt drei Züge lang auf. Feuere ihn erst an, wenn er so weit ist: Beides zählt zusammen.",
+  "battle.unscathed": "Ohne einen Kratzer",
+  "battle.unscathed.lesson":
+    "Der Burgwächter wehrt drei Treffer ab, egal wie hart sie sind. Lass den kommen, der am stärksten zuschlägt.",
   "battle.bottleneck": "Das Nadelöhr",
   "battle.bottleneck.lesson":
     "Vier gegen drei, aber es gibt nur einen Weg herüber. Stell deinen Wächter ans Ende des Stegs und schieß an ihm vorbei. Wer auf dem Steg steht, lässt sich auch hinunterstoßen.",

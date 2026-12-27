@@ -9,10 +9,10 @@ import type {
 } from "../story/types.ts";
 import { type Placement, startBattle, type Waves } from "./battle/state.ts";
 import { challengeOf, type LadderState, shieldOf, stepOf, takeBack, usual } from "./ladder.ts";
-import { doctrineOf, lawsOf, rolesOf } from "./ladderChance.ts";
+import { doctrineOf, lawsOf, rolesOf, withMerged } from "./ladderChance.ts";
 import { armedUnit } from "./ladderGear.ts";
 import { type Drawn, type Fresh, groundOf } from "./ladderGround.ts";
-import { originOf } from "./ladderMerge.ts";
+import { originOf, recruitRoles } from "./ladderMerge.ts";
 import { foeOrder, orderChoice, ordersIn } from "./ladderOrders.ts";
 import { otherWay, usualFoe } from "./ladderWays.ts";
 import { createRng, seedRng } from "./rng.ts";
@@ -43,8 +43,13 @@ export function bossOf(def: LadderDef, state: LadderState): string | null {
 export function foesOf(rules: Rules, def: LadderDef, state: LadderState): readonly string[] {
   const army = def.armies[foeOf(def, state)] ?? [];
   const own = state.squads.map(({ unit }) => originOf(rules, unit)).toSorted((a, b) => b.rank - a.rank);
-  const roles = own.map(({ first }) => def.armies[state.faction]?.indexOf(first) ?? 0);
-  const foes = rolesOf(def, state, stepOf(def, state)?.foes ?? [], roles).map(({ role, rank }) => {
+  // Those who have merged have no ranks, and a few of them would become a whole army of titans
+  const usualRoles = recruitRoles(def);
+  const roles = own
+    .map(({ first }) => def.armies[state.faction]?.indexOf(first) ?? 0)
+    .filter((role) => usualRoles.has(role));
+  const others = rolesOf(def, state, stepOf(def, state)?.foes ?? [], roles);
+  const foes = withMerged(def, state, others).map(({ role, rank }) => {
     return { rank, unit: unitOf(rules, army[role], rank) };
   });
   let raised = raisedBy(def, state);

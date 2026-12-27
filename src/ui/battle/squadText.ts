@@ -5,7 +5,7 @@ import { strikeRange } from "../../core/battle/reach.ts";
 import type { Squad } from "../../core/battle/state.ts";
 import { heroDef, itemOf, type Rules, spellDef, unitDef } from "../../core/rules.ts";
 import { language, storyText, t } from "../../i18n/i18n.ts";
-import type { AbilityDef, OrderDef, StoryPack, UpheavalDef } from "../../story/types.ts";
+import type { AbilityDef, OrderDef, StoryPack, UnitAbilityDef, UpheavalDef } from "../../story/types.ts";
 
 /** 100 percent more is twice as much, for everybody who does not like percent. */
 export const timesText = (percent: number): string =>
@@ -69,9 +69,14 @@ function upheavalText(story: Pick<StoryPack, "texts">, { radius, to, burn }: Uph
 }
 
 /** `ownRange`: range of the normal attack, which counts if the ability has none of its own. */
-export function abilityText(story: Pick<StoryPack, "texts">, ability: AbilityDef, ownRange: number): string {
+export function abilityText(
+  story: Pick<StoryPack, "texts">,
+  ability: AbilityDef & Pick<UnitAbilityDef, "reload">,
+  ownRange: number,
+): string {
   const range = t("squad.range", { range: ability.range ?? ownRange });
-  return `${effectText(story, ability)} ${range}.`;
+  const pause = ability.reload ? ` ${t("squad.pause", { turns: ability.reload })}` : "";
+  return `${effectText(story, ability)} ${range}.${pause}`;
 }
 
 function effectText(story: Pick<StoryPack, "texts">, ability: AbilityDef): string {
