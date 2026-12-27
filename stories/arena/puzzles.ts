@@ -132,6 +132,30 @@ const grounds = {
       "f0 f0 f0 f0 p0 f0 x0 f0",
     ],
   },
+  // Narrow ground between two chasms: whoever flies far falls
+  terrace: {
+    legend: { f: "flagstone", x: "abyss", r: "rubble", p: "spikes" },
+    rows: [
+      "f0 f0 f0 f0 f0 x0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 x0",
+      "f0 r0 f0 f0 f0 f0 f0 x0",
+      "f0 f0 f0 x0 f0 f0 f0 f0",
+      "f0 f0 f0 x0 f0 f0 p0 f0",
+      "f0 f0 f0 f0 f0 x0 x0 f0",
+    ],
+  },
+  // Open, with little to hide behind
+  parade: {
+    legend: { h: "heath", t: "thicket", x: "abyss" },
+    rows: [
+      "h0 h0 h0 h0 h0 t0 h0 h0",
+      "h0 h0 h0 h0 h0 h0 h0 h0",
+      "h0 t0 h0 h0 h0 h0 h0 x0",
+      "h0 h0 h0 h0 h0 h0 t0 h0",
+      "h0 h0 h0 x0 h0 h0 h0 h0",
+      "h0 h0 h0 h0 h0 h0 h0 h0",
+    ],
+  },
   // All that hangs together burns at once, and somebody stands in it
   hedges: {
     legend: { g: "grass", b: "brambles", f: "flagstone", x: "abyss" },
@@ -315,6 +339,36 @@ export const puzzleMaps = [
     id: "riddle-blaze-place",
     ...grounds.hedges,
     obstacles: [obstacle("barrel", 2, 5), obstacle("ballista-last", 2, 4)],
+  },
+  {
+    id: "riddle-gongside-place",
+    ...grounds.terrace,
+    obstacles: [obstacle("gong", 2, 2), obstacle("barrel", 3, 5)],
+  },
+  {
+    id: "riddle-colours-place",
+    ...grounds.parade,
+    obstacles: [obstacle("war-banner", 3, 5), obstacle("gong-last", 2, 4)],
+  },
+  {
+    id: "riddle-strokes-place",
+    ...grounds.terrace,
+    obstacles: [obstacle("gong-last", 3, 5), obstacle("gong-last", 4, 2)],
+  },
+  {
+    id: "riddle-leg-up-place",
+    ...grounds.parade,
+    obstacles: [obstacle("war-banner", 5, 5), obstacle("gong-last", 3, 2)],
+  },
+  {
+    id: "riddle-encore-place",
+    ...grounds.terrace,
+    obstacles: [obstacle("gong", 5, 4), obstacle("barrel", 2, 2)],
+  },
+  {
+    id: "riddle-spark-place",
+    ...grounds.parade,
+    obstacles: [obstacle("war-banner", 4, 1), obstacle("barrel", 2, 2)],
   },
 ] satisfies MapDef[];
 
@@ -622,5 +676,63 @@ export const puzzles = [
       faction: "dwarves",
       squads: [hurt("dwarves.hookman", 6, 1, 6), hurt("dwarves.shieldbearer", 5, 5, 10)],
     },
+  },
+  // Six more with gongs and war banners, and again from easy to hard
+  {
+    ...{ id: "riddle-gongside", map: "riddle-gongside-place", puzzle: true },
+    attacker: { faction: "darkelves", squads: [at("darkelves.weaver", 0, 2), at("darkelves.weaver", 1, 3)] },
+    defender: { faction: "humans", squads: [hurt("humans.priest", 5, 1, 7), at("humans.lancer", 3, 1)] },
+  },
+  {
+    ...{ id: "riddle-colours", map: "riddle-colours-place", puzzle: true },
+    attacker: { faction: "humans", squads: [at("humans.crossbow", 3, 3), at("humans.guard", 3, 2)] },
+    defender: { faction: "orcs", squads: [at("orcs.basher", 6, 2), hurt("orcs.brawler", 6, 1, 10)] },
+  },
+  {
+    ...{ id: "riddle-strokes", map: "riddle-strokes-place", puzzle: true },
+    attacker: {
+      faction: "dwarves",
+      squads: [
+        at("dwarves.shieldbearer", 2, 0),
+        at("dwarves.shieldbearer", 2, 5),
+        at("dwarves.hookman", 1, 3),
+      ],
+    },
+    defender: { faction: "darkelves", squads: [at("darkelves.blade", 4, 5), at("darkelves.warden", 5, 1)] },
+  },
+  {
+    ...{ id: "riddle-leg-up", map: "riddle-leg-up-place", puzzle: true },
+    attacker: {
+      faction: "necromancers",
+      squads: [
+        at("necromancers.boneguard", 0, 3),
+        at("necromancers.boneguard", 3, 1),
+        at("necromancers.caller", 2, 3),
+      ],
+    },
+    defender: {
+      faction: "darkelves",
+      squads: [hurt("darkelves.archer", 7, 3, 8), hurt("darkelves.archer", 6, 5, 10)],
+    },
+  },
+  {
+    ...{ id: "riddle-encore", map: "riddle-encore-place", puzzle: true },
+    attacker: {
+      faction: "orcs",
+      squads: [at("orcs.basher", 3, 1), at("orcs.shaman", 1, 1), at("orcs.brewer", 3, 5)],
+    },
+    defender: {
+      faction: "dwarves",
+      squads: [
+        hurt("dwarves.axeman", 7, 5, 12),
+        hurt("dwarves.hammerer", 6, 3, 12),
+        at("dwarves.axeman", 4, 4),
+      ],
+    },
+  },
+  {
+    ...{ id: "riddle-spark", map: "riddle-spark-place", puzzle: true },
+    attacker: { faction: "demons", squads: [at("demons.bloodpriest", 1, 2), at("demons.spitter", 3, 3)] },
+    defender: { faction: "orcs", squads: [hurt("orcs.shaman", 6, 3, 17), hurt("orcs.basher", 6, 1, 20)] },
   },
 ] satisfies BattleDef[];

@@ -313,6 +313,27 @@ export const de = {
   "map.riddle-blaze-place": "Flächenbrand",
   "battle.riddle-blaze": "Flächenbrand",
   "battle.riddle-blaze.lesson": "Zuerst muss es brennen. Dann muss jemand hinein, auch wenn es weh tut.",
+  "map.riddle-gongside-place": "Mit einem Schlag",
+  "battle.riddle-gongside": "Mit einem Schlag",
+  "battle.riddle-gongside.lesson": "Einer der beiden hat noch volles Leben. Ein Gong fragt nicht danach.",
+  "map.riddle-colours-place": "Farbe bekennen",
+  "battle.riddle-colours": "Farbe bekennen",
+  "battle.riddle-colours.lesson": "Der Armbrust fehlt ein klein wenig Kraft. Wo bekommt sie die her?",
+  "map.riddle-strokes-place": "Zwei Schläge",
+  "battle.riddle-strokes": "Zwei Schläge",
+  "battle.riddle-strokes.lesson":
+    "Zwei Gongs, und jeder trägt nur noch einen Schlag. Wer muss vorher näher heran?",
+  "map.riddle-leg-up-place": "Starthilfe",
+  "battle.riddle-leg-up": "Starthilfe",
+  "battle.riddle-leg-up.lesson":
+    "Einer deiner Wächter kommt allein nicht weit genug. Ein Schubs unter Freunden hat noch keinem geschadet.",
+  "map.riddle-encore-place": "Zugabe",
+  "battle.riddle-encore": "Zugabe",
+  "battle.riddle-encore.lesson": "Das Fass wird mehr als einmal gebraucht, und der Gong kommt nicht zuerst.",
+  "map.riddle-spark-place": "Der Funke",
+  "battle.riddle-spark": "Der Funke",
+  "battle.riddle-spark.lesson":
+    "Nur wenige Wege führen zum Ziel. Such zuerst den Platz am Banner, von dem aus das Feuer beide erreicht.",
   "doctrine.trappers": "Fallensteller",
   "doctrine.trappers.info":
     "Sie bringen Stacheln mit und wollen dich hineinstoßen. Halte Abstand, oder stoß zuerst.",

@@ -255,6 +255,12 @@ const lent = {
   "riddle-volley-place": places.arsenal,
   "riddle-tinderbox-place": places.garden,
   "riddle-blaze-place": places.garden,
+  "riddle-gongside-place": places.temple,
+  "riddle-colours-place": places.muster,
+  "riddle-strokes-place": places.temple,
+  "riddle-leg-up-place": places.muster,
+  "riddle-encore-place": places.temple,
+  "riddle-spark-place": places.muster,
 };
 
 export const moods: Readonly<Record<string, MoodDef>> = { ...places, ...lent };
