@@ -614,8 +614,9 @@ export type LadderDef = {
   readonly id: string;
   // Units of each faction by role: the same position is the same role everywhere
   readonly armies: Readonly<Record<string, readonly string[]>>;
-  // For each squad that is still standing after a victory, and for everyone after a defeat, so that nobody gets stuck
-  readonly experience: { readonly victory: number; readonly defeat: number };
+  // victory: for each squad that is still standing after one. defeat: for everyone after one, and for whoever has fallen in a
+  // victory, so that nobody gets stuck. deeds: what a squad gets on top of it after a victory
+  readonly experience: { readonly victory: number; readonly defeat: number; readonly deeds?: LadderDeedsDef };
   // By faction: who leads it in battles with `boss`. Nobody can recruit them
   readonly bosses?: Readonly<Record<string, string>>;
   // Squads at most
@@ -698,6 +699,13 @@ export type LadderDef = {
   // One more size: the player puts the army together, up to `limit` squads for this budget. It begins with `squads`. Prices: `cost`
   // of the units, all ranks before included, so every unit of the armies needs one. Needs `free`. Text: "free.<id>"
   readonly custom?: Pick<LadderFreeDef, "id" | "squads"> & { readonly budget: Amounts };
+};
+// best: for whoever has done the most damage. routed, helped: for each time. Never more than `most` in all
+export type LadderDeedsDef = {
+  readonly best: number;
+  readonly routed: number;
+  readonly helped: number;
+  readonly most: number;
 };
 // The catalogue of goals (core/ladderBadges.ts), all of them within one battle
 export type BadgeDef = {

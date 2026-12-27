@@ -372,6 +372,8 @@ Two experienced squads of different roles can become one strong one (`merges`): 
 A ladder lists the ways: who can go them, what they become, from which battle on and for how much. Who the two are decides the result, and whoever has merged can go on merging
 where there is a way for them. Roles that only come from merging are never for sale. The camp shows what becomes of whom before anybody has to decide. Whoever can only come about this way has a star ✦ for each tier (`tier`), at the name, above the head
 and in the order of turns, and with each tier one more thing to do. The stars ★ of the ranks are others.
+**Experience** (`experience`): after a victory everybody who still stands learns, and more for deeds: the most damage, each routed enemy, each time somebody else was healed, shielded, warded or roused, up
+to a limit. Whoever fell learns as much as from a defeat. After a defeat deeds do not count, or it would pay to rout somebody and to retreat.
 **The talent tree** (`perks`, `core/ladderPerks.ts`): from a level on, whoever has no rank left to rise to learns talents for points that only few victories bring. Branches are learned from
 the beginning, each squad only so many in all. A gift that somebody has already gets better instead of being there twice. Points are never lost: they come back when somebody merges or
 leaves, so that nobody has to be afraid of spending them.

@@ -424,7 +424,8 @@ export const boons = [
 
 export const ladder = {
   id: "tournament",
-  experience: { victory: 45, defeat: 20 },
+  // 38 for each on average (measured on 2026-12-27; 31 when all who stood got 45). Helping counts, so that healers keep up
+  experience: { victory: 35, defeat: 20, deeds: { best: 15, routed: 10, helped: 5, most: 30 } },
   limit: 10,
   // Enough for a fighter
   start: gems(3),

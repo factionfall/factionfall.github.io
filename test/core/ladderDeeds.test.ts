@@ -126,6 +126,34 @@ test("deeds add up over the battles, and the report names the best of the last o
   assert.equal(quiet.report.best, null);
 });
 
+test("whoever does more learns more, but only after a victory and only so much", () => {
+  const deeds = { best: 10, routed: 4, helped: 3, most: 15 };
+  const keen: LadderDef = { ...def, experience: { victory: 20, defeat: 5, deeds } };
+  const state = army(3);
+  const { battle } = ladderBattle(mini, keen, state);
+  assert.ok(battle);
+  const feats = new Map([
+    ["a1", { damage: 30, routed: 2, leaders: 0 }],
+    ["a2", { damage: 0, routed: 0, leaders: 0, helped: 2 }],
+  ]);
+  const learned = (winner: "attacker" | "defender") =>
+    afterBattle(mini, keen, state, { ...battle, winner }, feats).report.squads.map((squad) => squad.learned);
+  assert.deepEqual(learned("attacker"), [20 + 15, 20 + 6, 20]);
+  assert.deepEqual(learned("defender"), [5, 5, 5]);
+});
+
+test("help counts for whoever gives it to somebody else", () => {
+  const { battle } = battleOf([at("medic", 1, 2), at("welder", 0, 0)], [at("hulk", 4, 4)]);
+  assert.ok(battle);
+  const feats = tally(battle, [
+    { type: "squadHealed", squad: "a1", target: "a2", amount: 3, health: 9 },
+    { type: "squadShielded", squad: "a1", target: "a1", shield: 5 },
+    { type: "squadWarded", squad: "a1", target: "a2", hits: 2 },
+  ]);
+  assert.deepEqual(feats.get("a1"), { damage: 0, routed: 0, leaders: 0, helped: 2 });
+  assert.equal(feats.size, 1);
+});
+
 test("whoever merges keeps the name of the first and the deeds of both", () => {
   const units = mini.units.map((unit) => ({ ...unit }));
   const rules = { ...mini, units };

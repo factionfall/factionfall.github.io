@@ -3,7 +3,7 @@
 import type { Amounts, LadderChallengeDef, LadderDef, LadderStepDef } from "../story/types.ts";
 import { everybody } from "./battle/reserves.ts";
 import type { BattleState } from "./battle/state.ts";
-import { addDeeds, bestOf, type Deeds, type Feat, freshName } from "./ladderDeeds.ts";
+import { addDeeds, bestOf, type Deeds, type Feat, freshName, learnedBy } from "./ladderDeeds.ts";
 import { putAway } from "./ladderGear.ts";
 import { pointsOf } from "./ladderPerks.ts";
 import { otherWay, usualStep } from "./ladderWays.ts";
@@ -288,10 +288,14 @@ export function afterBattle(
       .filter(({ health }) => health > 0)
       .map(({ id }) => id),
   );
+  const best = bestOf(state.squads, feats);
+  const { victory, defeat, deeds } = def.experience;
   const after = state.squads.map((before) => {
     const feat = { ...feats.get(before.id), battles: 1 };
     const squad = def.names ? { ...before, deeds: addDeeds(before.deeds, feat) } : before;
-    const learned = won ? (stood.has(squad.id) ? def.experience.victory : 0) : def.experience.defeat;
+    // Only after a victory: otherwise it would pay to rout somebody and to retreat, again and again
+    const more = won && deeds ? learnedBy(deeds, feats.get(squad.id), best?.id === squad.id) : 0;
+    const learned = (won && stood.has(squad.id) ? victory : defeat) + more;
     const needed = neededBy(rules, def, squad);
     if (needed === null) return { squad: { ...squad, experience: 0 }, learned: 0, ready: false };
     const experience = squad.experience + learned;
@@ -316,7 +320,7 @@ export function afterBattle(
       won,
       earned,
       ...(Object.keys(found).length > 0 && { found }),
-      best: bestOf(state.squads, feats),
+      best,
       squads: after.map(({ squad: { id, unit }, learned, ready }) => ({ id, unit, learned, ready })),
     },
   };

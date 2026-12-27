@@ -1,6 +1,6 @@
 // Who the squads of a ladder are (GAME_DESIGN §6): each has a name and remembers what it has done. It changes nothing in
 // a battle, but it is the reason to miss somebody.
-import type { LadderDef } from "../story/types.ts";
+import type { LadderDeedsDef, LadderDef } from "../story/types.ts";
 import { type BattleState, findSquad, type SquadId } from "./battle/state.ts";
 import type { BattleEvent } from "./commands.ts";
 import type { LadderSquad, LadderState } from "./ladder.ts";
@@ -14,6 +14,8 @@ export type Feat = {
   readonly routed: number;
   /** How many of the routed have led the enemies. */
   readonly leaders: number;
+  /** How many times it has healed, shielded, warded or roused somebody else. Missing = never. */
+  readonly helped?: number;
 };
 /** All battles together. */
 export type Deeds = Feat & { readonly battles: number };
@@ -61,16 +63,21 @@ export const areDeeds = (deeds: unknown): deeds is Deeds =>
   ["battles", "damage", "routed", "leaders"].every((key) => {
     const value = (deeds as Record<string, unknown>)[key];
     return Number.isSafeInteger(value) && Number(value) >= 0;
-  });
+  }) &&
+  Number.isSafeInteger((deeds as Partial<Deeds>).helped ?? 0);
 
 const NOTHING: Deeds = { battles: 0, damage: 0, routed: 0, leaders: 0 };
 
-export const addDeeds = (one: Deeds = NOTHING, other: Partial<Deeds> = {}): Deeds => ({
-  battles: one.battles + (other.battles ?? 0),
-  damage: one.damage + (other.damage ?? 0),
-  routed: one.routed + (other.routed ?? 0),
-  leaders: one.leaders + (other.leaders ?? 0),
-});
+export const addDeeds = (one: Deeds = NOTHING, other: Partial<Deeds> = {}): Deeds => {
+  const helped = (one.helped ?? 0) + (other.helped ?? 0);
+  return {
+    battles: one.battles + (other.battles ?? 0),
+    damage: one.damage + (other.damage ?? 0),
+    routed: one.routed + (other.routed ?? 0),
+    leaders: one.leaders + (other.leaders ?? 0),
+    ...(helped > 0 && { helped }),
+  };
+};
 
 /** Who has done what in a battle, from its events. Whatever hits the own side counts for nobody. */
 export function tally(
@@ -90,9 +97,11 @@ export function tally(
   };
   const credit = (by: SquadId | undefined, target: SquadId, more: Partial<Feat>) => {
     const [own, foe] = [by === undefined ? null : findSquad(start, by), findSquad(start, target)];
-    if (!own || !foe || own.side === foe.side) return;
-    const { battles: _, ...feat } = addDeeds({ ...NOTHING, ...feats.get(own.id) }, more);
-    feats.set(own.id, feat);
+    if (own && foe && own.side !== foe.side) add(own.id, more);
+  };
+  const add = (id: SquadId, more: Partial<Feat>) => {
+    const { battles: _, ...feat } = addDeeds({ ...NOTHING, ...feats.get(id) }, more);
+    feats.set(id, feat);
   };
   for (const event of events) {
     switch (event.type) {
@@ -102,6 +111,15 @@ export function tally(
       case "squadHit":
         against(event.squad, event.target, event.damage);
         break;
+      case "squadHealed":
+      case "squadShielded":
+      case "squadWarded":
+      case "squadRoused": {
+        // Whoever only looks after itself has helped nobody
+        const [own, other] = [findSquad(start, event.squad), findSquad(start, event.target)];
+        if (own && other && own !== other && own.side === other.side) add(own.id, { helped: 1 });
+        break;
+      }
       case "squadPoisoned":
         poisoners.set(event.target, event.squad);
         break;
@@ -123,6 +141,12 @@ export function tally(
     }
   }
   return feats;
+}
+
+/** Experience on top of what everybody gets. */
+export function learnedBy(def: LadderDeedsDef, feat: Partial<Feat> | undefined, best: boolean): number {
+  const { routed = 0, helped = 0 } = feat ?? {};
+  return Math.min(def.most, (best ? def.best : 0) + routed * def.routed + helped * def.helped);
 }
 
 /** Whoever has taken the most from the enemies, the first of equals. Null if nobody has. */

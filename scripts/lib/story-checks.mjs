@@ -839,8 +839,8 @@ function checkLadder(ladder, pack) {
   });
   const at = `ladder.${ladder.id}`;
   const problems = [];
-  const { victory, defeat } = ladder.experience;
-  for (const [name, value] of Object.entries({ victory, defeat })) {
+  const { victory, defeat, deeds = {} } = ladder.experience;
+  for (const [name, value] of Object.entries({ victory, defeat, ...deeds })) {
     if (!Number.isSafeInteger(value) || value < 0) problems.push(`${at}: experience.${name} ${value}`);
   }
   if (!(Number.isSafeInteger(ladder.limit) && ladder.limit > 0))

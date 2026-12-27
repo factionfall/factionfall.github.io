@@ -80,7 +80,11 @@ export function calledText(
 
 function deedsText({ deeds }: LadderSquad): string[] {
   if (!deeds) return [];
-  return [t("ladder.deeds", deeds), ...(deeds.leaders > 0 ? [t("ladder.deedsLeaders", deeds)] : [])];
+  return [
+    t("ladder.deeds", deeds),
+    ...(deeds.helped ? [t("ladder.deedsHelped", { helped: deeds.helped })] : []),
+    ...(deeds.leaders > 0 ? [t("ladder.deedsLeaders", deeds)] : []),
+  ];
 }
 
 /** What it has learned, first how far it is on its way. */

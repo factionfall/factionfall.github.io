@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { armyAt, HABITS, ladderJobs, ladderText, playStep } from "../../scripts/lib/ladder-sim.mjs";
 import { readPack, storiesRoot } from "../../scripts/lib/stories.mjs";
+import { worthOf } from "../../src/core/ladder.ts";
 import mini from "../fixtures/stories/mini/story.ts";
 
 const [ladder] = mini.ladders;
@@ -20,9 +21,9 @@ test("the army has grown with the battles before", () => {
     squads.map(({ unit, experience }) => [unit, experience]),
     // The purse of the beginning is enough for the whole army, and nobody has the parts to rise
     [
-      ["welder", 28],
-      ["welder", 28],
-      ["welder", 28],
+      ["welder", 30],
+      ["welder", 30],
+      ["welder", 30],
     ],
   );
 });
@@ -41,13 +42,22 @@ test("whatever goes first, the purse is spent within the rules", async () => {
   assert.equal(army({ habit: "many" }).squads.length, tournament.limit);
   const mighty = army({ talent: "brawn" }).squads.filter(({ unit }) => /\.[23]/.test(unit));
   assert.ok(mighty.length > 0 && mighty.every(({ unit }) => unit.includes(".brawn")));
-  const merged = (merging) =>
-    army({ veteran: true, habit: "many", merging }).squads.map(({ unit }) => unit.slice("orcs.".length));
+  const merged = (merging, later = {}) =>
+    army({ veteran: true, habit: "many", merging, ...later }).squads.map(({ unit }) =>
+      unit.slice("orcs.".length),
+    );
   assert.ok(merged("troll").some((unit) => unit.startsWith("troll.3")));
   // Those who have become one go on merging as far as the purse goes
   assert.ok(merged("herald").includes("herald"));
-  assert.ok(merged(true).some((unit) => /^(?:guardian|marshal|conqueror|titan)$/.test(unit)));
-  assert.ok(army({ dare: 1 }).purse.gems > army({}).purse.gems);
+  assert.ok(
+    merged(true, { division: 1, step: 5 }).some((unit) =>
+      /^(?:guardian|marshal|conqueror|titan)$/.test(unit),
+    ),
+  );
+  // Whether it is spent already or not
+  const wealth = ({ squads, purse }) =>
+    squads.reduce((sum, { unit }) => sum + worthOf(arena, unit).gems, purse.gems);
+  assert.ok(wealth(army({ dare: 1 })) > wealth(army({})));
 });
 
 test("in a division the army of the whole ladder goes on and trains", async () => {

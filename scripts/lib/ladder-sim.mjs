@@ -32,8 +32,10 @@ import { terrainDef, unitDef } from "../../src/core/rules.ts";
 import { canPay, sumOf } from "../../src/core/world/economy.ts";
 
 const MAX_ROUNDS = 30;
-// Of its battles a squad is still standing at the end, in percent: only then it learns
+// Of its battles a squad is still standing at the end, in percent: the others learn as much as from a defeat
 const STANDS = 70;
+// And of the most that deeds can bring, on average
+const DEEDS = 27;
 
 // Long battles first: otherwise one of them is left over at the end and all cores wait for it
 // `division`: battles of this one instead of the ladder itself
@@ -85,7 +87,10 @@ export function armyAt(
     if (brought) state = takeOrder(rules, def, state, brought.id);
     if (state.won === step && (state.division ?? 0) === division)
       return takeWay(def, { ...state, fought, challenge: daring }, way && otherWay(def, state) !== null);
-    const learned = Math.floor((def.experience.victory * STANDS) / 100);
+    const { victory, defeat, deeds } = def.experience;
+    const learned = Math.floor(
+      (victory * STANDS + defeat * (100 - STANDS) + (deeds?.most ?? 0) * DEEDS) / 100,
+    );
     const squads = state.squads.map((squad) => ({
       ...squad,
       experience: neededBy(rules, def, squad) === null ? 0 : squad.experience + learned,
@@ -178,7 +183,10 @@ function spend(rules, def, start, { seed, veteran, habit, talent, merging, geari
       .filter(({ unit }) => merging === true || merging.split(",").some((part) => unit.includes(part)));
     // As high as possible, and whoever is close to it saves for it
     const highest = Math.max(0, ...ways.map(({ cost }) => totalOf(cost)));
-    const best = ways.filter(({ cost }) => totalOf(cost) === highest);
+    // Whoever thinks ahead does not collect the same ones: only different ones merge
+    const has = ({ unit }) => state.squads.filter((squad) => squad.unit === unit).length;
+    const high = ways.filter(({ cost }) => totalOf(cost) === highest);
+    const best = high.filter((one) => has(one) === Math.min(...high.map(has)));
     const way = best[(shift + turn) % Math.max(1, best.length)];
     if (!way) return false;
     if (!canPay(state.purse, way.cost)) {

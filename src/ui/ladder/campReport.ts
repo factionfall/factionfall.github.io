@@ -34,6 +34,15 @@ function wagerText(story: StoryPack, def: LadderDef, wager: LadderReport["wager"
   return [wager.won ? t("wager.won", { prize: amountsText(story, staked.prize, true) }) : t("wager.lost")];
 }
 
+/** Those who stand out. Nothing where everybody has learned the same. */
+function learnedText(squads: readonly { readonly name: string; readonly learned: number }[]): string[] {
+  const least = Math.min(...squads.map(({ learned }) => learned));
+  const first = squads.filter(({ learned }) => learned > least).toSorted((a, b) => b.learned - a.learned);
+  if (first.length === 0) return [];
+  const list = first.slice(0, 3).map(({ name, learned }) => `${name} +${learned}`);
+  return [t("ladder.learned", { list: list.join(" · ") })];
+}
+
 export function reportOf(
   story: StoryPack,
   def: LadderDef,
@@ -55,6 +64,7 @@ export function reportOf(
     ...wagerText(story, def, wager),
     ...(hero ? [t("ladder.best", { ...best, name: called(hero.id, hero.unit) })] : []),
     ...(hero && best.leaders > 0 ? [t("ladder.bestLeader", { name: called(hero.id, hero.unit) })] : []),
+    ...learnedText(squads.map((one) => ({ ...one, name: called(one.id, one.unit) }))),
     ...squads.flatMap(({ id, unit, ready }) =>
       ready && waits(id) ? [t("ladder.canRise", { unit: called(id, unit) })] : [],
     ),

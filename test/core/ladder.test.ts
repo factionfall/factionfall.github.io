@@ -165,12 +165,12 @@ test("after a victory those who are still standing learn, and can rise for a pri
   assert.deepEqual(risen.purse, { credits: 486, parts: 8 });
 });
 
-test("whoever fell comes back without having learned", () => {
+test("whoever fell comes back, and has learned as much as from a defeat", () => {
   const one = recruit(mini, def, rich(decided(begun, "attacker").state), "welder", 0);
   const { state } = decided(one, "attacker", ["a1"]);
   assert.deepEqual(
     state.squads.map(({ experience }) => experience),
-    [20, 20],
+    [25, 20],
   );
 });
 

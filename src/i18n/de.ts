@@ -351,6 +351,8 @@ export const de = {
   "ladder.called": "{name}, {unit}",
   "ladder.deeds": "Kämpfe: {battles} · Schaden: {damage} · Besiegt: {routed}",
   "ladder.deedsLeaders": "Anführer besiegt: {leaders}",
+  "ladder.deedsHelped": "Geholfen: {helped}",
+  "ladder.learned": "Am meisten gelernt: {list}",
   "ladder.best": "Held des Kampfes: {name}. Schaden: {damage}, besiegt: {routed}",
   "ladder.bestLeader": "{name} hat den Anführer besiegt!",
   "ladder.won": "Sieg! Wer am Ende noch stand, hat dazugelernt.",
