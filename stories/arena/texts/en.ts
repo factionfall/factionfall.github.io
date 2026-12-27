@@ -169,6 +169,10 @@ export const en = {
   "map.drill-thorns": "The hedge",
   "map.drill-murk": "The open heath",
   "map.drill-boards": "The old boards",
+  "map.drill-gong": "The gong yard",
+  "map.drill-banner": "Banner hill",
+  "map.drill-spring": "The springs",
+  "map.drill-webs": "The spider's nest",
   "battle.windblown": "The gust",
   "battle.windblown.lesson":
     "After every second round the wind blows everybody two hexes towards the chasm. Push the dwarves close to the edge before that. Whoever defends or stands in the lee of the pillar stays put.",
@@ -190,6 +194,18 @@ export const en = {
   "battle.old-boards": "Old boards",
   "battle.old-boards.lesson":
     "Each board carries somebody who stops on it only once. The second time it breaks. Let the undead come, or shove them onto the cracked ones.",
+  "battle.resound": "Strike the gong",
+  "battle.resound.lesson":
+    "Stand beside the gong and wait until the orcs are close. Tap it: everybody around flies two hexes away, and behind them is the chasm. Whoever strikes it stays where they are.",
+  "battle.under-banner": "Under the banner",
+  "battle.under-banner.lesson":
+    "Whoever is right beside a war banner does 25 % more damage. Put your crossbows there and let the orcs come. The guard holds them up.",
+  "battle.wellspring": "A drink first",
+  "battle.wellspring.lesson":
+    "Your people are badly hurt. End your turn on a spring, which gives back 10 health. After that it is dry: spread out before the skeletons arrive.",
+  "battle.webbed": "In the web",
+  "battle.webbed.lesson":
+    "Spider webs are hard to get through. Stay in front of them and shoot while the orcs are stuck inside. If one gets out, your guard shoves them back.",
   "battle.tinder": "Tinder",
   "battle.tinder.lesson":
     "Behind the wooden fence shots do only half their damage. Throw fire at it: the fence burns down, sets its neighbours alight, and whoever stands right behind it stands in the fire as well.",

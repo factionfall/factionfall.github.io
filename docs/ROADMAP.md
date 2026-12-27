@@ -268,6 +268,7 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] Gongs that throw everybody around away, and the temple of gongs (GD §6, D96)
 - [x] Banners that make whoever stands beside them strike harder, and the field of banners (GD §6, D97)
 - [x] Three more plans of the enemies (gong ringers, standard bearers, skaters) and three more laws (resounding, raised banners, open gates)
+- [x] Four more lessons: the gong, the banner, the springs and the webs
 - [ ] More that only this mode can do (`docs/stories/arena.md` §5), after the maintainer has played it
 - [ ] The Great Ebb in three dimensions as well, if the maintainer likes the look
 

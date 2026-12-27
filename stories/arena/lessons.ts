@@ -5,6 +5,7 @@ import type { BattleDef, MapDef } from "../../src/story/types.ts";
 const legend = { g: "grass", s: "snow", i: "ice", x: "abyss", f: "flagstone", h: "heath", m: "moss" };
 const more = { d: "sand", p: "spikes", r: "grate", u: "dunes", o: "moon-gate", w: "stream-up" };
 const latest = { b: "brambles", k: "planks", t: "thicket" };
+const rare = { w: "webs", q: "spring" };
 
 export const maps = [
   {
@@ -255,6 +256,57 @@ export const maps = [
       "f0 f0 f0 f0 x0 f0 f0 f0 f0",
     ],
   },
+  // One way through, with the chasm on both sides, and the gong in front of it
+  {
+    id: "drill-gong",
+    legend: { f: legend.f, x: legend.x },
+    rows: [
+      "f0 f0 f0 f0 f0 x0 x0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 x0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 x0 f0 f0",
+      "f0 f0 f0 f0 f0 x0 x0 f0 f0",
+    ],
+    obstacles: [{ obstacle: "gong", column: 4, row: 2 }],
+  },
+  // A banner far behind, for those who shoot
+  {
+    id: "drill-banner",
+    legend: { h: legend.h },
+    rows: [
+      "h0 h0 h0 h0 h0 h0 h0 h0 h0",
+      "h0 h0 h0 h0 h0 h0 h0 h0 h0",
+      "h0 h0 h0 h0 h0 h0 h0 h0 h0",
+      "h0 h0 h0 h0 h0 h0 h0 h0 h0",
+      "h0 h0 h0 h0 h0 h0 h0 h0 h0",
+      "h0 h0 h0 h0 h0 h0 h0 h0 h0",
+    ],
+    obstacles: [{ obstacle: "war-banner", column: 1, row: 2 }],
+  },
+  // Springs behind the learner
+  {
+    id: "drill-spring",
+    legend: { m: legend.m, q: rare.q },
+    rows: [
+      "m0 q0 m0 m0 m0 m0 m0 m0 m0 m0",
+      "m0 m0 m0 m0 m0 m0 m0 m0 m0 m0",
+      "q0 m0 q0 m0 m0 m0 m0 m0 m0 m0",
+      "m0 m0 m0 m0 m0 m0 m0 m0 m0 m0",
+      "m0 q0 m0 m0 m0 m0 m0 m0 m0 m0",
+    ],
+  },
+  // Webs from edge to edge
+  {
+    id: "drill-webs",
+    legend: { f: legend.f, w: rare.w },
+    rows: [
+      "f0 f0 f0 f0 w0 w0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 w0 w0 w0 f0 f0 f0",
+      "f0 f0 f0 f0 w0 w0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 w0 w0 w0 f0 f0 f0",
+      "f0 f0 f0 f0 w0 w0 f0 f0 f0 f0",
+    ],
+  },
 ] satisfies MapDef[];
 
 const at = (unit: string, column: number, row: number) => ({ unit, column, row });
@@ -488,6 +540,73 @@ export const lessons = [
         at("necromancers.skeleton", 6, 2),
         at("necromancers.skeleton", 6, 3),
         at("necromancers.reaper", 7, 2),
+      ],
+    },
+  },
+  {
+    ...{ id: "resound", map: "drill-gong", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [at("humans.lancer", 2, 2), at("humans.crossbow", 1, 1)],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [at("orcs.brawler", 7, 1), at("orcs.brawler", 7, 2), at("orcs.brawler", 7, 3)],
+    },
+  },
+  {
+    ...{ id: "under-banner", map: "drill-banner", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [
+        at("humans.guard", 3, 2),
+        at("humans.crossbow", 2, 1),
+        at("humans.crossbow", 2, 3),
+        at("humans.crossbow", 1, 4),
+      ],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [
+        at("orcs.brawler", 7, 1),
+        at("orcs.brawler", 7, 2),
+        at("orcs.brawler", 7, 4),
+        at("orcs.brawler", 8, 3),
+      ],
+    },
+  },
+  {
+    ...{ id: "wellspring", map: "drill-spring", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [
+        { ...at("humans.champion", 3, 1), health: 14 },
+        { ...at("humans.swordsman", 3, 2), health: 12 },
+        { ...at("humans.swordsman", 3, 3), health: 12 },
+      ],
+    },
+    defender: {
+      faction: "necromancers",
+      squads: [
+        at("necromancers.skeleton", 8, 1),
+        at("necromancers.skeleton", 8, 2),
+        at("necromancers.skeleton", 8, 3),
+      ],
+    },
+  },
+  {
+    ...{ id: "webbed", map: "drill-webs", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [at("humans.crossbow", 2, 1), at("humans.crossbow", 2, 3), at("humans.guard", 3, 2)],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [
+        at("orcs.brawler", 7, 1),
+        at("orcs.brawler", 7, 2),
+        at("orcs.brawler", 7, 3),
+        at("orcs.brawler", 8, 2),
       ],
     },
   },

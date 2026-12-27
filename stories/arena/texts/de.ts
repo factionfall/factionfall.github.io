@@ -171,6 +171,10 @@ export const de = {
   "map.drill-thorns": "Die Hecke",
   "map.drill-murk": "Die offene Heide",
   "map.drill-boards": "Die alten Bohlen",
+  "map.drill-gong": "Der Gongplatz",
+  "map.drill-banner": "Der Fahnenhügel",
+  "map.drill-spring": "Bei den Quellen",
+  "map.drill-webs": "Das Spinnennest",
   "battle.windblown": "Der Windstoß",
   "battle.windblown.lesson":
     "Nach jeder zweiten Runde weht der Wind alle zwei Felder zum Abgrund. Stoß die Zwerge vorher nah an die Kante. Wer verteidigt oder im Schutz der Säule steht, bleibt stehen.",
@@ -192,6 +196,18 @@ export const de = {
   "battle.old-boards": "Alte Bohlen",
   "battle.old-boards.lesson":
     "Jede Bohle trägt nur einmal jemanden, der darauf stehen bleibt. Beim zweiten Mal bricht sie. Lass die Untoten kommen, oder stoß sie auf die angebrochenen.",
+  "battle.resound": "Der Gongschlag",
+  "battle.resound.lesson":
+    "Stell dich neben den Gong und warte, bis die Orks nah sind. Tipp ihn an: Alle ringsum fliegen zwei Felder weit weg, und hinter ihnen ist der Abgrund. Wer schlägt, bleibt stehen.",
+  "battle.under-banner": "Unter dem Banner",
+  "battle.under-banner.lesson":
+    "Wer direkt neben einem Kriegsbanner steht, richtet 25 % mehr Schaden an. Stell deine Schützen dorthin und lass die Orks kommen. Der Wächter hält sie auf.",
+  "battle.wellspring": "Erst einmal trinken",
+  "battle.wellspring.lesson":
+    "Deine Leute sind schwer verletzt. Beende deinen Zug auf einer Quelle, das heilt 10 Leben. Danach ist sie leer: Verteilt euch, bevor die Skelette da sind.",
+  "battle.webbed": "Im Netz",
+  "battle.webbed.lesson":
+    "Durch Spinnweben kommt man nur mühsam. Bleib davor stehen und schieß, solange die Orks darin stecken. Kommt einer heraus, stößt ihn dein Wächter zurück.",
   "battle.tinder": "Zunder",
   "battle.tinder.lesson":
     "Hinter dem Holzzaun treffen Schüsse nur halb so hart. Wirf Feuer darauf: Der Zaun brennt ab, steckt seine Nachbarn an, und auch wer direkt dahinter steht, steht im Feuer.",
