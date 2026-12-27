@@ -2,6 +2,16 @@
 
 What changes for players, newest version first.
 
+## 1.1.0 – 2026-12-27
+
+All six factions are now about equally strong.
+
+- Dwarves are as tough as they always claimed to be: better armour, more health, harder blows, and their marksmen are quicker on their feet.
+- Demons and orcs can take more.
+- Humans have a little less health and armour, and their knights hit a little less hard.
+- Dark elves and necromancers: small changes. Assassins, knife throwers, storm witches, reapers and callers of the dead are stronger, bone archers, blade dancers and chain wardens a little weaker.
+- Puzzles and practice battles are adjusted, their solutions are the same as before.
+
 ## 1.0.0 – 2026-12-27
 
 Version 1.0: the Arena stands. The game is the same as in 0.45.0, and your saved games go on as before.
