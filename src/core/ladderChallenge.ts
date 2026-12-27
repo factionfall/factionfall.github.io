@@ -14,8 +14,9 @@ export type Challenge = {
 /** Of the text. Old links must stay readable, or be refused. */
 const VERSION = "2";
 
-/** Two people on one device have no result to beat. */
-export const canChallenge = ({ opponent }: FreeChoice): boolean => opponent !== "human";
+/** Two people on one device have no result to beat, and armies chosen in turn have no place in the text. */
+export const canChallenge = ({ opponent, rivals }: FreeChoice): boolean =>
+  opponent !== "human" && rivals === undefined;
 
 export const challengeCode = (rules: Rules, def: LadderDef, challenge: Challenge): string =>
   [...fieldsOf(def, challenge), printOf(rules, def, challenge)].join(".");

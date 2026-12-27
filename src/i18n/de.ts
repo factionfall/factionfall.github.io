@@ -286,6 +286,17 @@ export const de = {
   "free.sameText": "Dann entscheidet, wer besser spielt.",
   "free.drawn": "Überraschung",
   "free.drawnText": "Eine zufällige Armee, die genauso viel kosten darf wie deine.",
+  "draft.title": "Im Wechsel wählen",
+  "draft.text":
+    "Ihr nehmt abwechselnd einen Kämpfer und seht, was der andere nimmt. Gegen einen Schützen hilft jemand Schnelles …",
+  "draft.start": "Armeen wählen",
+  "draft.turn": "{faction} sind dran",
+  "draft.order":
+    "Erst einer, dann immer zwei hintereinander. Für beide gilt: höchstens {limit} Kämpfer für {budget}.",
+  "draft.rivals": "Bei {faction}",
+  "draft.nobody": "Noch niemand.",
+  "draft.enough": "Das reicht mir",
+  "draft.undo": "Zurücknehmen",
   "free.place": "Wo?",
   "free.placeInfo": "Jedes Mal neu gezeichnet",
   "onslaught.title": "Ansturm",

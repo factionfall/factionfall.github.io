@@ -27,14 +27,19 @@ export function freeArmy(
   const enemies = [
     { value: "same", title: t("free.same"), text: t("free.sameText") },
     { value: "drawn", title: t("free.drawn"), text: t("free.drawnText") },
+    { value: "inTurn", title: t("draft.title"), text: t("draft.text") },
   ] as const;
   const { own, army = [] } = choice;
+  const chosen = choice.inTurn ? "inTurn" : choice.drawn ? "drawn" : "same";
   return [
-    ...armyBuilder(story, def, { own, army }, picture, (next) => onChange({ ...choice, army: next })),
-    choiceCards("enemies", t("free.enemies"), enemies, choice.drawn ? "drawn" : "same", (value) => {
-      const { drawn: _, ...rest } = choice;
-      onChange(value === "drawn" ? { ...rest, drawn: true } : rest);
+    choiceCards("enemies", t("free.enemies"), enemies, chosen, (value) => {
+      const { drawn: _, inTurn: _none, ...rest } = choice;
+      onChange(value === "same" ? rest : { ...rest, [value]: true });
     }),
+    // In turn it begins with nobody
+    ...(choice.inTurn
+      ? []
+      : armyBuilder(story, def, { own, army }, picture, (next) => onChange({ ...choice, army: next }))),
   ];
 }
 
@@ -45,6 +50,8 @@ export function armyBuilder(
   { own, army }: { readonly own: string; readonly army: Army },
   picture: UnitPicture,
   onChange: (army: Army) => void,
+  /** Who has come stays. */
+  settled = false,
 ): HTMLElement[] {
   const { custom } = def;
   if (!custom) return [];
@@ -70,7 +77,7 @@ export function armyBuilder(
         {},
         ...[picture(unit, own)].flatMap((canvas) => canvas ?? []),
         el("span", {}, name),
-        less,
+        ...(settled ? [] : [less]),
       );
     });
 

@@ -279,6 +279,17 @@ export const en = {
   "free.sameText": "Then the better player wins.",
   "free.drawn": "Surprise",
   "free.drawnText": "A random army that may cost as much as yours.",
+  "draft.title": "Choose in turn",
+  "draft.text":
+    "You take one fighter each in turn and see what the other one takes. Somebody quick helps against an archer …",
+  "draft.start": "Choose armies",
+  "draft.turn": "{faction} to choose",
+  "draft.order":
+    "First one, then always two in a row. The same for both: at most {limit} fighters for {budget}.",
+  "draft.rivals": "With {faction}",
+  "draft.nobody": "Nobody yet.",
+  "draft.enough": "That is enough",
+  "draft.undo": "Undo",
   "free.place": "Where?",
   "free.placeInfo": "Drawn anew each time",
   "onslaught.title": "Onslaught",

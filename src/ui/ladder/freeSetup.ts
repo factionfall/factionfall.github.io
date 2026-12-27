@@ -30,7 +30,7 @@ export function freeSetup(
   }: {
     readonly choice: FreeChoice;
     /** Of the battle just played, if somebody else could play it too. */
-    readonly last: { readonly result: DailyResult; readonly share: HTMLElement } | null;
+    readonly last: { readonly result: DailyResult; readonly share: HTMLElement | null } | null;
   },
   picture: UnitPicture,
   {
@@ -44,6 +44,7 @@ export function freeSetup(
     readonly onSame: () => void;
   },
 ): HTMLElement {
+  const drafts = choice.inTurn && choice.size === def.custom?.id;
   // Drawn once for each question: a picture can only be in one place
   const factions = () => factionCards(story, def, choice, picture);
   const opponents = ([...DIFFICULTIES, "human"] as const).map((value) => ({
@@ -67,7 +68,11 @@ export function freeSetup(
       { class: "setup-header" },
       el("a", { class: "button", attrs: { href: ladderHash(story.id, def.id) } }, t("ladder.back")),
       el("h1", {}, t("free.title")),
-      el("button", { class: "button primary", attrs: { type: "submit" } }, t("setup.start")),
+      el(
+        "button",
+        { class: "button primary", attrs: { type: "submit" } },
+        t(drafts ? "draft.start" : "setup.start"),
+      ),
     ),
     ...(last
       ? [
@@ -75,8 +80,7 @@ export function freeSetup(
             "div",
             { class: "lesson", attrs: { role: "status" } },
             el("p", {}, el("strong", {}, `${t("free.last")} ${resultText(last.result)}`)),
-            el("p", {}, t("challenge.hint")),
-            last.share,
+            ...(last.share ? [el("p", {}, t("challenge.hint")), last.share] : []),
             button(t("free.sameAgain"), onSame),
           ),
         ]

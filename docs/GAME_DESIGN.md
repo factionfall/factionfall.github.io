@@ -402,7 +402,7 @@ is stuck at one place tries the other. The choice is open again after each battl
 enemies allow is on offer, one wager for each battle, and it counts after a defeat too. So the same battle can be fought in another way, and whoever wants none of it just wins.
 A ladder can also offer **free battles** (`free`, `core/ladderFree.ts`): any faction against any other at any of its places, with the same roles on both sides, against the AI or for two
 people on one device. Everything is unlocked there and nothing can be won, so it never stands in for the ladder: it is for trying things out and for playing together.
-One size can be an **army of the own** (`custom`, `core/ladderCustom.ts`): the player picks squads and ranks for a budget, and the enemies come with the same roles or with an army drawn for the same budget.
+One size can be an **army of the own** (`custom`, `core/ladderCustom.ts`): the player picks squads and ranks for a budget, and the enemies come with the same roles or with an army drawn for the same budget. Or both armies are chosen **in turn** (`core/ladderDraft.ts`): one fighter first, then always two in a row, everybody sees what the other one takes, and either can stop early. The AI spreads its budget over as many as may come.
 
 The **onslaught** (`onslaught`, `core/ladderOnslaught.ts`, `core/battle/waves.ts`) is one battle with such an army against wave after wave, each worth more than the last, and the question is how far
 it gets. When nobody of a wave is left the next one stands at its edge, and after some rounds it comes in any case, so nobody can hide behind a last enemy. Whoever has cleared the field gets some health back and can give the

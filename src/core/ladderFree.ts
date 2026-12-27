@@ -23,6 +23,10 @@ export type FreeChoice = {
   readonly army?: Army;
   /** The enemies do not come with the same roles, but with an army that is drawn for the same budget. */
   readonly drawn?: true;
+  /** Both armies are chosen in turn before the battle (ladderDraft.ts). */
+  readonly inTurn?: true;
+  /** What came out of that for the other side. Never kept: the next time it is another one. */
+  readonly rivals?: Army;
   /** Of the own side, by id. Missing = the first of the faction. */
   readonly order?: string;
 };
@@ -41,13 +45,15 @@ export const freeLaws = (rules: Rules, { laws = [] }: LadderDef): readonly Ladde
   );
 
 export function freeBattle(rules: Rules, def: LadderDef, choice: FreeChoice, seed: number): GameState {
-  const { own, other, place, size, opponent } = choice;
+  const { own, other, place, size, opponent, rivals } = choice;
   const army = sizeOf(def, choice);
   if (!army) throw new Error(`"${def.id}" has no free battle "${size}"`);
   const surprise = def.custom?.id === size && choice.drawn;
-  const enemies = surprise
-    ? { ...army, squads: drawArmy(rules, def, other, createRng(seedRng(seed, "army"))) }
-    : { ...army, squads: sameRoles(rules, def, other, army.squads) };
+  const enemies = rivals
+    ? { ...army, squads: rivals }
+    : surprise
+      ? { ...army, squads: drawArmy(rules, def, other, createRng(seedRng(seed, "army"))) }
+      : { ...army, squads: sameRoles(rules, def, other, army.squads) };
   const squads = (faction: FactionId, prefix: string, those: LadderFreeDef) =>
     unitsOf(rules, def, faction, those).map((unit, index) => ({ id: `${prefix}${index + 1}`, unit }));
   return battleOn(rules, {
@@ -110,5 +116,6 @@ export function readFreeChoice(rules: Rules, def: LadderDef, stored: unknown): F
     ...(order !== undefined && { order }),
     ...(def.custom && { army: readArmy(rules, def, own, wish.army) ?? def.custom.squads }),
     ...(def.custom && wish.drawn === true && { drawn: true as const }),
+    ...(def.custom && wish.inTurn === true && { inTurn: true as const }),
   };
 }
