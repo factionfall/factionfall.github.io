@@ -12,7 +12,7 @@ A tutorial for whoever wants one, frost pots, lodestones, and something to look 
 - The lodestone rocks, another new place: wake a stone, and everybody around slides towards it, friend and foe. Holes and spikes lie in the way.
 - Three more plans of your enemies: frost bringers, stone wakers and river folk.
 - Three more laws: deep freeze, magnetism and field hospital.
-- Four more practice battles: the slide, down to the stake, come here, and all in one heap.
+- Four more practice battles: the slide, all the way to the post, come over here, and all in one heap.
 - Six more puzzles, with frost pots and lodestones.
 
 ## 0.44.0 – 2026-12-27
