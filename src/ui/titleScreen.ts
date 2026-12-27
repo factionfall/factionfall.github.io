@@ -33,7 +33,7 @@ export type TitleScreen = {
 };
 
 /** `ready`: complete, otherwise still loading. */
-type NextVersion = { readonly ready: boolean; readonly release: string | null };
+type NextVersion = { readonly state: "there" | "loading" | "failed"; readonly release: string | null };
 
 export function titleScreen({
   stories,
@@ -83,12 +83,17 @@ export function titleScreen({
     showUpdate(next) {
       if (!next) return update.replaceChildren();
       const version = next.release;
-      const text = version
-        ? t(next.ready ? "title.updateTo" : "title.loadingVersion", { version })
-        : t(next.ready ? "title.update" : "title.loadingUpdate");
+      const loading = next.state === "loading";
+      const text =
+        next.state === "failed"
+          ? t("title.updateFailed")
+          : version
+            ? t(loading ? "title.loadingVersion" : "title.updateTo", { version })
+            : t(loading ? "title.loadingUpdate" : "title.update");
       if (news.textContent !== text) news.textContent = text;
       if (!news.isConnected) update.append(news);
-      if (next.ready && !change.isConnected) update.append(change);
+      if (loading) change.remove();
+      else if (!change.isConnected) update.append(change);
     },
   };
 }

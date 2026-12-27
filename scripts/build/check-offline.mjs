@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // check-offline – plays through offline use and an update of the built game in a headless browser: everything is
 // stored, title, every story and a battle against the AI open without a server, the browser finds the app installable, a
-// new version waits for the button on the title screen, old files are removed. In a build with world maps also that a game there is saved and survives a reload. Also reports what the Content Security Policy blocks.
+// new version is loaded only after the button on the title screen, old files are removed. In a build with world maps also that a game there is saved and survives a reload. Also reports what the Content Security Policy blocks.
 // Needs an installed Chrome, Chromium or Edge (or CHROME_PATH). Works on a copy of dist/ in tmp/.
 //
 // Usage:   npm run build && npm run offline
@@ -54,7 +54,8 @@ try {
     await send("Page.navigate", { url });
     await until(`${CARDS} && ${STORED}`);
     await evaluate(`caches.open("other-project")`);
-    const before = await evaluate("caches.keys()");
+    const current = await evaluate("caches.keys()");
+    const before = [...current];
     done("program and stories stored");
 
     const { installabilityErrors } = await send("Page.getInstallabilityErrors");
@@ -143,11 +144,26 @@ try {
     const index = stories.map((entry) => (entry === changed ? { ...entry, path: next } : entry));
     writeFileSync(join(site, "stories/index.json"), JSON.stringify(index));
     asked.length = 0;
-    const { version } = stampDist(site, "99.0.0");
+    const deploy = (release) => {
+      writeFileSync(join(site, "version.json"), JSON.stringify({ version: release }));
+      return stampDist(site, release).version;
+    };
+    const version = deploy("99.0.0");
     await send("Page.navigate", { url: "about:blank" });
     await send("Page.navigate", { url });
     await until(`Boolean(document.querySelector(".update button"))`);
     await until(`document.querySelector(".update p").textContent.includes("99.0.0")`);
+    // The browser has found the new worker by now, but nobody has asked for its files
+    await until(
+      `navigator.serviceWorker.getRegistration().then((found) => found.update()).then(() => true, () => true)`,
+    );
+    await new Promise((later) => setTimeout(later, 1500));
+    const early = asked.filter((path) => path !== "sw.js" && path !== "version.json");
+    const kept = await evaluate("caches.keys()");
+    const same = [...kept].sort().join() === [...current].sort().join();
+    if (early.length > 0 || !same) throw new Error(`Loaded unasked: ${early} ${kept}`);
+    if (!asked.includes("sw.js")) throw new Error("The browser has not looked for a new worker");
+    done("a new version is announced with its number, nothing of it is loaded");
     await evaluate(`window.old = true; document.querySelector(".update button").click()`);
     await until(`!window.old && ${CARDS} && ${STORED}`);
     const after = await evaluate("caches.keys()");
@@ -162,6 +178,18 @@ try {
     const loaded = asked.filter((path) => path.startsWith("stories/") && path !== "stories/index.json");
     if (loaded.join() !== `stories/${next}/story.json`) throw new Error(`Loaded again: ${loaded}`);
     done("files of a story that did not change are not loaded again");
+
+    // Pages from before 0.40 cannot ask: they leave no such cache, and for them everything is loaded and waits
+    await evaluate(`caches.delete("herotactics-update")`);
+    appendFileSync(join(site, "index.html"), "<!-- one more -->\n");
+    const last = deploy("99.1.0");
+    await send("Page.navigate", { url: "about:blank" });
+    await send("Page.navigate", { url });
+    await until(`navigator.serviceWorker.getRegistration().then((found) => Boolean(found.waiting))`);
+    await evaluate(`window.old = true; document.querySelector(".update button").click()`);
+    await until(`!window.old && ${CARDS} && ${STORED}`);
+    await until(`caches.has("herotactics-shell-${last}")`);
+    done("whoever comes from a version that cannot ask gets the new one as before");
   });
 } catch (error) {
   problems.push(error.message);

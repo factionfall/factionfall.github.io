@@ -1,5 +1,6 @@
 // Service worker (ARCHITECTURE §8): stores the program and every story while it installs, then answers from there.
-// A new version waits until the title screen asks it to take over, so a running game never changes underneath.
+// A new version is loaded only when somebody on the title screen asks for it: until then its install fails on purpose and
+// the old one stays. So nobody's data volume is used unasked, and a running game never changes underneath.
 // The origin is shared with other projects: only caches with our prefix, only files from our own lists.
 // Classic script without imports, copied as it is; the build fills in the marked lines (scripts/lib/sw.mjs).
 
@@ -17,6 +18,10 @@ const SHELL_CACHE = `${PREFIX}shell-${VERSION}`;
 const storyCache = (path) => `${PREFIX}story-${path}`;
 
 const absolute = (url) => new URL(url, self.registration.scope).href;
+
+// There once a version is active whose page can ask for updates. An older page cannot: for it everything is loaded as before
+const UPDATE_CACHE = `${PREFIX}update`;
+const ASKED = absolute("asked");
 
 const cacheOf = new Map();
 for (const { url } of SHELL) cacheOf.set(absolute(url), SHELL_CACHE);
@@ -53,8 +58,15 @@ async function store(cache, { url, integrity }) {
   await cache.put(absolute(url), response);
 }
 
-// All or nothing: if anything is missing the install fails, and the browser tries again on a later visit
+// The browser finds new versions by itself, and would load all of them
+async function wanted() {
+  if (!self.registration.active || !(await caches.has(UPDATE_CACHE))) return true;
+  return Boolean(await (await caches.open(UPDATE_CACHE)).match(ASKED));
+}
+
+// All or nothing: if anything is missing the install fails, and what was loaded so far is there for the next time
 async function install() {
+  if (!(await wanted())) throw new Error("Nobody has asked for this version yet");
   const shell = await caches.open(SHELL_CACHE);
   await Promise.all(SHELL.map((file) => store(shell, file)));
   for (const { path, files } of STORIES) {
@@ -71,6 +83,8 @@ async function activate() {
     (name) => (name.startsWith(`${PREFIX}shell-`) || name.startsWith(storyCache(""))) && !current.has(name),
   );
   await Promise.all(old.map((name) => caches.delete(name)));
+  // From here on the next version has to be asked for
+  await (await caches.open(UPDATE_CACHE)).delete(ASKED);
   await self.clients.claim();
 }
 

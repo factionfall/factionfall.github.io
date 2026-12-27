@@ -409,7 +409,9 @@ function useMeter(shown: boolean): void {
 }
 
 // Not in dev: stored files would hide every edit
-const offline: Offline | null = import.meta.env.PROD ? startOffline(() => void showOfflineState()) : null;
+const offline: Offline | null = import.meta.env.PROD
+  ? startOffline(import.meta.env.RELEASE, () => void showOfflineState())
+  : null;
 
 useLanguage(chooseLanguage([readSetting("language"), ...navigator.languages]));
 useMeter(readSetting("meter") === "1");

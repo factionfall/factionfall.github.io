@@ -354,8 +354,9 @@ counted separately, and their counter restarts with every use [3]. Therefore:
 - **export and import saves as a file**, with a reminder on longer games. This is also how you move to another device.
 
 **Offline:** `sw.js` stores all files of the program; each story is stored separately with its own hash, so an update loads only changed ones. The build writes the list and a hash over the content into it (approach from
-free-language-learning-app). The game shows "ready for offline play" per story, only once everything of it is there. New versions load in the background and
-are applied **only from the title screen**, never in the middle of a game. `npm run offline` plays through all of this.
+free-language-learning-app). The game shows "ready for offline play" per story, only once everything of it is there. The title screen asks `version.json`
+for the number of the newest version and loads it **only after "Update now"**, never in the background and never in the middle of a game: the install of a new worker fails until the page has left a
+note in the cache `herotactics-update` (D107). Without that cache the page is from before 0.40 and cannot ask, so its update loads as it used to. `npm run offline` plays through all of this.
 
 ## 9. Publishing on GitHub Pages
 
@@ -566,6 +567,7 @@ New decision = new line. Reversed ones stay and point to their replacement.
 | D104 | A squad has three more numbers in a battle (`ward`, `boost`, `charge`; save version 18). Rousing and warding are abilities of the catalogue, gathering force is a value of the unit | An ability that is only used to be ready later would cost a turn in which nothing happens. By itself, the question is when to strike, and everybody can see it coming |
 | D105 | Merging is a list of ways (`merges`), and those who come out of it are ordinary units in further roles of `armies` | A graph of its own for fusions would need its own look-ups for pictures, prices, refunds and saves. As roles they have all of that already; roles without `joins` or `unlocks` are simply never for sale |
 | D106 | What a squad has learned is part of the id of its unit in battle (`archer~aim+boots`), like what it carries | Rules, AI, saves and the network know units by id only, so nothing there had to change. In the ladder it is a list at the squad (`perks`) |
+| D107 | An update is loaded only when the player asks for it; until then the install of the new worker fails on purpose | The browser installs whatever new worker it finds. One that only pretends to be installed would take over without its files as soon as all tabs are closed |
 
 ## 16. Open questions for the maintainer
 

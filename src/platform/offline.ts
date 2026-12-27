@@ -1,57 +1,84 @@
 // Page side of the service worker (ARCHITECTURE §8): what is there for offline play, and changing to a new version.
 // Without a service worker (old browser, plain http in a local network) the game runs online only.
 
+export type NextVersion = {
+  /** there: nothing of it is loaded yet, unless an older page has done so. */
+  readonly state: "there" | "loading" | "failed";
+  /** Null until it is known. */
+  readonly release: string | null;
+};
+
 export type Offline = {
   /** True once the program and everything of this story are stored. `path` as in the story index. */
   readonly hasStory: (path: string) => Promise<boolean>;
-  /** A new version that is being loaded, or is complete and waits. `release`: null until it has said its number. */
-  readonly next: () => { readonly ready: boolean; readonly release: string | null } | null;
-  /** Changes to the waiting version and reloads the page. */
+  /** Null: this is the newest one, as far as anybody knows. */
+  readonly next: () => NextVersion | null;
+  /** Only now loads the new version, changes to it and reloads the page. */
   readonly update: () => void;
   /** Another tab changed the version: this page is older than the stored files. */
   readonly outdated: () => boolean;
+  /** Only asks for the number. */
   readonly lookForUpdate: () => void;
 };
 
-export function startOffline(onChange: () => void): Offline {
+// The worker looks for the same names (sw.js)
+const UPDATE_CACHE = "herotactics-update";
+const ASKED = "asked";
+
+/** `release`: the number of this page. */
+export function startOffline(release: string, onChange: () => void): Offline {
   const worker = "serviceWorker" in navigator ? navigator.serviceWorker : null;
   let registration: ServiceWorkerRegistration | null = null;
   let controlled = Boolean(worker?.controller);
-  let asked = false;
   let outdated = false;
-  const releases = new WeakMap<ServiceWorker, string>();
+  let latest: string | null = null;
+  let state: NextVersion["state"] = "there";
 
   worker?.addEventListener("controllerchange", () => {
-    if (asked) return location.reload();
+    if (state === "loading") return location.reload();
     // The first worker takes over a page of its own version
     outdated = controlled;
     controlled = true;
     onChange();
   });
 
-  /** The worker itself knows best: the number on the server may already belong to a later version. */
-  const ask = (next: ServiceWorker) => {
-    const { port1, port2 } = new MessageChannel();
-    port1.onmessage = ({ data }: MessageEvent<unknown>) => {
-      port1.close();
-      if (typeof data !== "string") return;
-      releases.set(next, data);
-      onChange();
-    };
-    next.postMessage("which-release", [port2]);
+  const turn = (next: typeof state) => {
+    state = next;
+    onChange();
   };
-  const watch = (next: ServiceWorker | null) => {
-    if (!next) return;
-    next.addEventListener("statechange", onChange);
-    ask(next);
+  /** Otherwise the browser would load the next version unasked. */
+  const failed = async () => {
+    await caches.open(UPDATE_CACHE).then((cache) => cache.delete(ASKED));
+    turn("failed");
+  };
+  /** Until it is complete, then it takes over. */
+  const follow = (next: ServiceWorker) => {
+    const look = () => {
+      if (state !== "loading") return;
+      if (next.state === "installed") next.postMessage("take-over");
+      if (next.state === "redundant") void failed();
+    };
+    next.addEventListener("statechange", look);
+    look();
+  };
+  const load = async (found: ServiceWorkerRegistration) => {
+    if (found.waiting) return follow(found.waiting);
+    await caches.open(UPDATE_CACHE).then((cache) => cache.put(ASKED, new Response()));
+    await found.update();
+    const next = found.installing ?? found.waiting;
+    // The number was there before the files
+    if (!next) throw new Error("Nothing new yet");
+    follow(next);
   };
 
   worker?.register("./sw.js").then(
     (found) => {
       registration = found;
-      watch(found.installing);
-      watch(found.waiting);
-      found.addEventListener("updatefound", () => watch(found.installing));
+      // The first one ever stores this version: then every story can say that it is there
+      found.installing?.addEventListener("statechange", onChange);
+      found.addEventListener("updatefound", () =>
+        found.installing?.addEventListener("statechange", onChange),
+      );
       onChange();
     },
     // Offline, or storage is forbidden: the page itself works
@@ -70,17 +97,27 @@ export function startOffline(onChange: () => void): Offline {
       }
     },
     next() {
-      // The first one ever is no update
       if (!registration?.active) return null;
-      const { waiting, installing } = registration;
-      const next = waiting ?? installing;
-      return next && { ready: next === waiting, release: releases.get(next) ?? null };
+      const known = latest !== null && latest !== release;
+      return known || registration.waiting ? { state, release: known ? latest : null } : null;
     },
     update() {
-      asked = true;
-      registration?.waiting?.postMessage("take-over");
+      if (!registration || state === "loading") return;
+      turn("loading");
+      load(registration).catch(failed);
     },
     outdated: () => outdated,
-    lookForUpdate: () => void registration?.update().catch(() => {}),
+    lookForUpdate() {
+      fetch("./version.json", { cache: "no-store" })
+        .then((response) => (response.ok ? response.json() : null))
+        .then((stored: unknown) => {
+          const { version } = (stored ?? {}) as { version?: unknown };
+          if (typeof version !== "string" || version === latest) return;
+          latest = version;
+          onChange();
+        })
+        // Offline: then there is nothing to load either
+        .catch(() => {});
+    },
   };
 }
