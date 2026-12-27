@@ -81,8 +81,10 @@ try {
     const packs = stories.map(({ path }) =>
       JSON.parse(readFileSync(join(site, "stories", path, "story.json"), "utf8")),
     );
-    const { id, battles, worlds } = packs.find((pack) => pack.battles.some(({ puzzle }) => !puzzle));
-    const battle = battles.find(({ puzzle }) => !puzzle);
+    // With a page of its own before it begins, which puzzles and the tutorial do not have
+    const plain = ({ puzzle, guide }) => !puzzle && !guide;
+    const { id, battles, worlds } = packs.find((pack) => pack.battles.some(plain));
+    const battle = battles.find(plain);
     await evaluate(`location.hash = "#story=${id}&battle=${battle.id}"`);
     await until(`Boolean(document.querySelector(".setup-screen"))`);
     await evaluate(`document.querySelector(".setup-screen [type=submit]").click()`);
@@ -91,6 +93,16 @@ try {
     await evaluate(`dispatchEvent(new KeyboardEvent("keydown", { key: "a", code: "KeyA", bubbles: true }))`);
     await until(`document.querySelectorAll(".battle-log li").length > 0`);
     done("battle opens offline, the AI answers");
+
+    const tutor = packs.find((pack) => pack.battles.some(({ guide }) => guide));
+    if (tutor) {
+      const { id: first } = tutor.battles.find(({ guide }) => guide);
+      await evaluate(`location.hash = "#story=${tutor.id}&battle=${first}"`);
+      await until(
+        `Boolean(document.querySelector(".board-area canvas") && document.querySelector(".guide"))`,
+      );
+      done("tutorial opens offline");
+    }
 
     // Pick a faction and the first squad, then the battle in three dimensions: its code and models are files too
     const arena = packs.find(({ ladders = [], look }) => ladders.length > 0 && look.models);

@@ -2,6 +2,19 @@
 
 What changes for players, newest version first.
 
+## 0.45.0 – 2026-12-27
+
+A tutorial for whoever wants one, frost pots, lodestones, and something to look up.
+
+- Tutorial: a short battle that explains itself step by step. The game offers it once to whoever is new. You can leave it at any time, and find it again in the camp under "More".
+- Look it up (camp → More): the most important rules, every ground, everything that stands on the boards, and all abilities, with a search.
+- The ice cellar, a new place with frost pots: where one bursts, the ground turns to ice, even over fire. Whoever is pushed onto ice slides on.
+- The lodestone rocks, another new place: wake a stone, and everybody around slides towards it, friend and foe. Holes and spikes lie in the way.
+- Three more plans of your enemies: frost bringers, stone wakers and river folk.
+- Three more laws: deep freeze, magnetism and field hospital.
+- Four more practice battles: the slide, down to the stake, come here, and all in one heap.
+- Six more puzzles, with frost pots and lodestones.
+
 ## 0.44.0 – 2026-12-27
 
 Keep your battles, choose armies in turn, and fight on red sand and under healing trees.
