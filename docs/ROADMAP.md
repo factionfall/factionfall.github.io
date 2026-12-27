@@ -303,6 +303,10 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] Once in a battle the last turn begins anew, suggested by the maintainer (GD §7, D117)
 - [x] Battles as files: save one at its end, pass it on, watch it turn by turn and take over at any point (GD §7, D118)
 - [x] Armies chosen in turn before a free battle, against the AI or a second person, suggested by the maintainer (GD §6, `ladderDraft.ts`)
+- [x] Measured: wet currents and breaking planks (D112) make no place harder or easier (arena.md §2)
+- [x] The red pit (`fierce`, D119) and the grove of the healing trees (`soothes`, D120), with three plans and three laws
+- [x] Four more lessons (red sand, healing tree, pond, announced blow) and six more puzzles with red sand and ponds
+- [x] README like the start page of the game, with pictures made by `npm run pictures`, asked for by the maintainer
 - [ ] More that only this mode can do (`docs/stories/arena.md` §5), after the maintainer has played it
 - [ ] The Great Ebb in three dimensions as well, if the maintainer likes the look
 
@@ -322,7 +326,7 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [ ] Phone polish: touch, small screens, battery
 - [ ] Tests in Firefox and Safari
 - [ ] Decide on native packages (§10); macOS first if so
-- [ ] README with pictures, contribution guide, issue templates
+- [ ] Contribution guide, issue templates (the README has its pictures)
 - [ ] Two weeks without new features, bugs only; release v1.0.0
 
 ## Reach – getting known (alongside the phases)

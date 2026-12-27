@@ -4,7 +4,7 @@
 // pictures are committed, so the build needs no browser. Needs an installed Chrome, Chromium or Edge (or CHROME_PATH).
 //
 // Usage:   npm run pictures
-// Output:  public/pictures/*.jpg. Look at them before you commit
+// Output:  public/pictures/*.jpg, and docs/pictures/*.jpg for the README alone. Look at them before you commit
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
@@ -18,6 +18,26 @@ const PICTURES = [
   { file: "battle-wide.jpg", width: 960, height: 540, sharp: 1.5 },
   { file: "battle-tall.jpg", width: 412, height: 824, sharp: 1.5 },
 ];
+// Only for the README, so not a part of the game: the head of the start page and places of the Arena
+const README = [
+  { file: "start.jpg", width: 960, height: 260, sharp: 2, address: "", ready: ".title-screen canvas" },
+  {
+    file: "grove.jpg",
+    width: 844,
+    height: 475,
+    sharp: 1.5,
+    free: { place: "heal-grove", other: "darkelves" },
+  },
+  {
+    file: "ponds.jpg",
+    width: 844,
+    height: 475,
+    sharp: 1.5,
+    free: { place: "thunder-ponds", own: "dwarves" },
+  },
+  { file: "pit.jpg", width: 844, height: 475, sharp: 1.5, free: { place: "red-pit", other: "demons" } },
+];
+const FREE = { own: "humans", other: "orcs", size: "fray", opponent: "normal" };
 const CLAIM = "Turn-based hex battles. Free, works offline, no account.";
 const ADDRESS = "#story=arena&fight=tournament";
 const roles = [
@@ -37,8 +57,12 @@ const SETTLE = 2500;
 
 helpFrom(import.meta.url);
 const logo = Buffer.from(readFileSync(join(repoRoot, "public/icons/logo.svg"))).toString("base64");
-const folder = join(repoRoot, "public/pictures");
-mkdirSync(folder, { recursive: true });
+const folders = { game: "public/pictures", readme: "docs/pictures" };
+for (const folder of Object.values(folders)) mkdirSync(join(repoRoot, folder), { recursive: true });
+const all = [
+  ...PICTURES.map((picture) => ({ ...picture, folder: folders.game })),
+  ...README.map((picture) => ({ ...picture, folder: folders.readme })),
+];
 
 const server = await createServer({
   root: repoRoot,
@@ -49,7 +73,7 @@ const problems = [];
 try {
   await server.listen();
   const url = `http://127.0.0.1:${server.httpServer.address().port}/`;
-  const taken = await Promise.all(PICTURES.map((picture) => withPage((page) => take(page, url, picture))));
+  const taken = await Promise.all(all.map((picture) => withPage((page) => take(page, url, picture))));
   problems.push(...taken.flat());
 } catch (error) {
   problems.push(error.message);
@@ -58,31 +82,64 @@ try {
 }
 if (problems.length > 0) fail(problems.join("\n✗ "));
 
-async function take({ send, evaluate, until }, url, { file, width, height, sharp, card = false }) {
+async function take({ send, evaluate, until }, url, picture) {
+  const { file, folder, width, height, sharp, card = false, free } = picture;
+  const { address = free ? "#story=arena&free=tournament" : ADDRESS, ready = ".battle-screen canvas" } =
+    picture;
   await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: sharp, mobile: true });
-  const settings = { language: "en", speed: "0", moved: "9", ladder: JSON.stringify(army) };
+  const settings = {
+    language: "en",
+    speed: "0",
+    moved: "9",
+    ladder: JSON.stringify(army),
+    free: JSON.stringify({ ...FREE, ...free }),
+  };
   await send("Page.addScriptToEvaluateOnNewDocument", {
     source: `for (const [name, value] of Object.entries(${JSON.stringify(settings)}))
       localStorage.setItem("herotactics-" + name, value);`,
   });
-  await send("Page.navigate", { url: url + ADDRESS });
-  await until(`Boolean(document.querySelector(".battle-screen canvas"))`);
+  await send("Page.navigate", { url: url + address });
+  if (free) await until(`(${press})("Start battle")`);
+  await until(`Boolean(document.querySelector(${JSON.stringify(ready)}))`);
+  if (file === "start.jpg") await evaluate(`(${headOnly})()`);
   if (card) await evaluate(`(${overlay})(${JSON.stringify(logo)}, ${JSON.stringify(CLAIM)})`);
   await sleep(SETTLE);
   const { data } = await send("Page.captureScreenshot", { format: "jpeg", quality: 82 });
   const jpeg = Buffer.from(data, "base64");
-  writeFileSync(join(folder, file), jpeg);
-  console.log(`✓ public/pictures/${file} ${Math.ceil(jpeg.length / 1024)} KB`);
+  writeFileSync(join(repoRoot, folder, file), jpeg);
+  console.log(`✓ ${folder}/${file} ${Math.ceil(jpeg.length / 1024)} KB`);
 }
 
-// Runs in the page
+// The next three run in the page
+function press(text) {
+  const button = [...document.querySelectorAll("button, a.button")].find(
+    (one) => one.textContent.trim() === text,
+  );
+  button?.click();
+  return Boolean(button);
+}
+
+/** Nothing below the stage, and nothing to press: it is only a picture. */
+function headOnly() {
+  const [header, stage] = [
+    document.querySelector(".title-header"),
+    document.querySelector(".title-screen canvas"),
+  ];
+  for (const one of document.querySelectorAll(".title-header .language, .title-screen button"))
+    one.style.display = "none";
+  for (const one of document.querySelector(".title-screen").children)
+    if (one !== header && !one.contains(stage)) one.style.visibility = "hidden";
+}
+
 function overlay(logoData, claim) {
   const add = (parent, name, style) => {
     const element = parent.appendChild(document.createElement(name));
     Object.assign(element.style, style);
     return element;
   };
-  for (const one of document.querySelectorAll(".battle-header, .hud-bottom, .turn-buttons, .board-labels"))
+  for (const one of document.querySelectorAll(
+    ".battle-header, .circle-bar, .hud-bottom, .turn-buttons, .board-labels",
+  ))
     one.style.display = "none";
   const card = add(document.body, "div", {
     ...{ position: "fixed", inset: "auto 0 0 0", zIndex: 99, display: "flex", alignItems: "center" },
