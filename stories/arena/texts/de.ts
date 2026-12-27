@@ -433,6 +433,15 @@ export const de = {
   "doctrine.spinners": "Netzspinner",
   "doctrine.spinners.info":
     "Schützen hinter Spinnweben. Geh außen herum oder schieß zurück: In den Netzen kommst du kaum voran.",
+  "doctrine.quarrymen": "Steinbrecher",
+  "doctrine.quarrymen.info":
+    "Wächter und Recken, dazu Rollsteine auf dem Feld. Steh nicht in einer Reihe mit einem Stein, oder stell dich direkt dahinter: Ohne Anlauf trifft er nicht.",
+  "doctrine.rune-hunters": "Runenjäger",
+  "doctrine.rune-hunters.info":
+    "Schnelle Kämpfer und Recken, die sich Runen in der Mitte holen. Sei schneller, oder triff sie, wenn sie darauf stehen.",
+  "doctrine.wellkeepers": "Brunnenwächter",
+  "doctrine.wellkeepers.info":
+    "Recken und Schützen, dazu Quellen in der Mitte. Nimm ihnen die Quellen weg, und erledige einen nach dem anderen, statt alle nur zu verletzen.",
   "doctrine.mirror": "Spiegelbild",
   "doctrine.mirror.info":
     "Sie kommen mit denselben Rollen wie du. Was wäre gegen deine eigene Armee das beste Mittel?",
@@ -528,6 +537,15 @@ export const de = {
   "law.cobwebs.info": "Überall hängen Netze: Jedes Feld darin kostet drei Schritte.",
   "law.wilderness": "Wildnis",
   "law.wilderness.info": "Dickicht gibt Deckung, Dornen tun weh. Auf Gras wachsen die Dornen weiter.",
+  "law.rolling-stones": "Rollende Steine",
+  "law.rolling-stones.info":
+    "Rollsteine liegen im Feld. Je länger einer nach dem Tritt rollt, desto härter trifft er, Freund und Feind.",
+  "law.rune-magic": "Runenzauber",
+  "law.rune-magic.info":
+    "In jeder Hälfte leuchten drei Runen: Blau gibt einen Schild, Rot einen doppelt starken Angriff, Gold wehrt den nächsten Treffer ab.",
+  "law.trenches": "Schützengräben",
+  "law.trenches.info":
+    "Überall Krater: Man kommt langsam voran, aber wer darin steht, ist schwerer zu treffen.",
   "law.crowned-heads": "Gekrönte Häupter",
   "law.crowned-heads.info":
     "Jede Armee hat einen Hauptmann mit 36 Schild. Fällt er, ist der Kampf entschieden. Gilt nicht, wo es um Kreise geht oder Reserven kommen.",

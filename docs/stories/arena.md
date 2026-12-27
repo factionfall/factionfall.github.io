@@ -60,6 +60,7 @@ siege 20 of 24 won, crowned heads 14 of 24 after 4 to 8 rounds, drumbeat 18 of 2
 Since 0.37.0 resounding (a gong for each army), raised banners (one or two war banners for each army) and open gates (a pair of moon gates everywhere). Measured on 2026-12-27, league 1, battles 3 and 5, both sides "normal":
 resounding 10 of 12 won, 0.8 strokes per battle, raised banners 10 of 12, open gates 9 of 12, 1.7 times somebody goes through.
 Since 0.39.0 witches' brew (one or two cauldrons for each army), cobwebs (two or three webs) and wilderness (thickets and brambles). Measured the same way: witches' brew 8 of 12 won, cobwebs 22 of 32, wilderness 9 of 12.
+Since 0.42.0 rolling stones (one or two boulders for each army), rune magic (one rune of each kind on each half) and trenches (craters). Measured the same way: rolling stones 10 of 11 won, a boulder hits 2.5 times per battle, rune magic 10 of 12, trenches 8 of 11.
 
 **Never the same tournament twice.** The maintainer asked on 2026-12-26 that battles do not become the same from some point on. Four things are drawn for each game, each league and each battle:
 - **Places** (`others` of a step): from battle 3 on and in the leagues each battle has two to five places it can be fought at. Measured on 2026-12-26, battles 3, 4, 5, 7, 9 and 11, both sides "normal": 27 of 36 won.
@@ -73,6 +74,8 @@ Since 0.39.0 witches' brew (one or two cauldrons for each army), cobwebs (two or
   gong ringers 12 of 18 won, standard bearers 11 of 18, skaters 10 of 15. With guards and skirmishers instead of champions the first two were won 26 times of 29.
   Since 0.39.0 poison brewers (specialists who bring cauldrons), gatekeepers (champions and shooters with a pair of moon gates) and web spinners (shooters behind webs): the same battles, poison brewers 18 of 28 won, gatekeepers 21 of 29, web spinners 11 of 23.
   With casters and skirmishers instead of champions and shooters the first two were won 29 times of 32.
+  Since 0.42.0 quarrymen (guards and champions who bring boulders), rune hunters (fast ones and champions with red and blue runes) and wellkeepers (champions and shooters with springs): the same battles, quarrymen 12 of 15 won, rune hunters 12 of 18,
+  wellkeepers 21 of 29. With healers and guards they were won 15 times of 16.
 - **A law for one battle** (`twists`): from battle 4 on in 35 of 100 battles, one of the laws of the leagues. Plans and laws together, battles 5, 7, 9, 10 and 11, both sides "normal": 17 of 30 won.
 - **Another way to win**: circles, altars, and captains (§2).
 

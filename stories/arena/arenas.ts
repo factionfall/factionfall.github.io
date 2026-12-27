@@ -579,6 +579,16 @@ export const ladder = {
         { terrain: "brambles", count: [1, 1], size: [1, 2], columns: [4, 6] },
       ],
     },
+    { id: "rolling-stones", features: [{ obstacle: "boulder", count: [1, 2], columns: [4, 6] }] },
+    // One of each kind on each half
+    {
+      id: "rune-magic",
+      features: ["rune-shield", "rune-might", "rune-ward"].map((terrain) => ({
+        ...{ terrain, count: [1, 1] as const, columns: [4, 6] as const },
+      })),
+    },
+    // Slow ground, but whoever is in it is harder to hit
+    { id: "trenches", features: [{ terrain: "crater", count: [2, 3], size: [2, 3], columns: [3, 7] }] },
     // The throne court everywhere: no army is so large that it could do without its best one
     { id: "crowned-heads", captains: { shield: 36 } },
     // The clockwork everywhere
@@ -684,6 +694,25 @@ export const ladder = {
         id: "spinners",
         roles: [SHOOTER, GUARD, FAR_SHOOTER, SKIRMISHER, GUARD, SHOOTER, CASTER],
         features: [{ terrain: "webs", count: [2, 2], size: [2, 3], columns: [4, 6] }],
+      },
+      // Three with something in the middle that is worth more to them than to others, unless somebody is there first
+      {
+        id: "quarrymen",
+        roles: [GUARD, CHAMPION, FIGHTER, GUARD, SHOOTER, CHAMPION, SPECIALIST],
+        features: [{ obstacle: "boulder", count: [1, 2], columns: [4, 6] }],
+      },
+      {
+        id: "rune-hunters",
+        roles: [CHAMPION, SKIRMISHER, SHOOTER, SKIRMISHER, CHAMPION, FAR_SHOOTER, SKIRMISHER],
+        features: [
+          { terrain: "rune-might", count: [1, 1], columns: [5, 6] },
+          { terrain: "rune-shield", count: [1, 1], columns: [5, 6] },
+        ],
+      },
+      {
+        id: "wellkeepers",
+        roles: [CHAMPION, SHOOTER, CHAMPION, CASTER, FIGHTER, SHOOTER, CHAMPION],
+        features: [{ terrain: "spring", count: [1, 2], size: [1, 2], columns: [5, 6] }],
       },
       // Whatever somebody has built up, now they have to find its weakness
       { id: "mirror", roles: [FIGHTER, SHOOTER, GUARD, CASTER, CHAMPION], mirror: true },

@@ -428,6 +428,15 @@ export const en = {
   "doctrine.spinners": "Web spinners",
   "doctrine.spinners.info":
     "Shooters behind cobwebs. Go around or shoot back: in the webs you hardly get anywhere.",
+  "doctrine.quarrymen": "Quarrymen",
+  "doctrine.quarrymen.info":
+    "Guards and champions, and boulders on the field. Do not stand in a line with one, or stand right behind it: without a run-up it hits nobody.",
+  "doctrine.rune-hunters": "Rune hunters",
+  "doctrine.rune-hunters.info":
+    "Fast fighters and champions who fetch runes in the middle. Be faster, or strike them while they stand there.",
+  "doctrine.wellkeepers": "Wellkeepers",
+  "doctrine.wellkeepers.info":
+    "Champions, shooters and springs in the middle. Take the springs away from them, and finish one after the other instead of only hurting them all.",
   "doctrine.mirror": "Mirror image",
   "doctrine.mirror.info": "They come with the same roles as you. What would work best against your own army?",
   "doctrine.swarm": "Swarm",
@@ -518,6 +527,15 @@ export const en = {
   "law.cobwebs.info": "Webs hang everywhere: each hex of them costs three steps.",
   "law.wilderness": "Wilderness",
   "law.wilderness.info": "Thickets give cover, brambles hurt. On grass the brambles keep growing.",
+  "law.rolling-stones": "Rolling stones",
+  "law.rolling-stones.info":
+    "Boulders lie on the field. The longer one rolls after a kick, the harder it hits, friend and foe.",
+  "law.rune-magic": "Rune magic",
+  "law.rune-magic.info":
+    "Three runes shine on each half: blue gives a shield, red an attack twice as hard, gold wards off the next hit.",
+  "law.trenches": "Trenches",
+  "law.trenches.info":
+    "Craters everywhere: they are slow to cross, but whoever stands in one is harder to hit.",
   "law.crowned-heads": "Crowned heads",
   "law.crowned-heads.info":
     "Each army has a captain with 36 shield. When one falls, the battle is decided. Not where there are circles to hold or reserves to come.",
