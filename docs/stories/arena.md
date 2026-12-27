@@ -391,6 +391,8 @@ to rise: from two *different* roles, never "three of the same", which would be c
 The player chooses the last talent. Experience begins anew, the higher level of the two stays. Measured on 2026-12-25, league 1, battles 2, 3
 and 5, everything unlocked, both sides "normal", 54 battles each: 43 won without merging, 47 with merging whenever the army is full.
 
+The whole overview for players, by faction and with names: [arena-units.md](arena-units.md), made by `npm run unit-pages`.
+
 **Masters, legends, titan** (`factions/fused.ts`, `look/fused.ts`): the same roles with the same gift in every faction, so that whoever knows one knows what is coming. The other
 ability comes from the people. None of them can be recruited or has ranks; what they can still get are levels and equipment.
 

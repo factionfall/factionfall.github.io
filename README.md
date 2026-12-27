@@ -28,6 +28,7 @@ What is new: [changelog](CHANGELOG.md).
 |---|---|
 | [Game design](docs/GAME_DESIGN.md) | Rules for all stories |
 | [The Arena](docs/stories/arena.md) | Nothing but battles: factions, roles, boards |
+| [Who becomes whom](docs/stories/arena-units.md) ([deutsch](docs/stories/arena-units.de.md)) | The Arena: all fighters, and what two of them become together |
 | [The Great Ebb](docs/stories/great-ebb.md) | First story: world, factions, units (spoilers) |
 | [Architecture](docs/ARCHITECTURE.md) | Technology and why it was chosen |
 | [Server](docs/SERVER.md) | Playing with friends over the network |

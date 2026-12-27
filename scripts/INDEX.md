@@ -25,6 +25,7 @@ documentation (`helpFrom`). Output stays small, errors go through `fail()`. Logi
 | `build/check-online.mjs` | Two headless browsers play a battle through the real server, with a restart in the middle, and change between games; needs Go | `npm run build && npm run online`, for changes to `server/` or `src/online*.ts` | ✅ |
 | `build/icons.mjs` | PNG app icons from `public/icons/logo.svg` | `npm run icons`, after a change of the logo | ✅ |
 | `build/pictures.mjs` | Pictures for link previews, install dialog and README from a real battle | `npm run pictures`, after a change of the look | ✅ |
+| `build/unit-pages.mjs` | Pages for players: all fighters and who can become whom, from the pack; logic in `lib/unit-pages.mjs` | `npm run unit-pages`, after a change of units, prices or merges (a test notices) | ✅ |
 | `lib/browser.mjs` | `withPage`: drives a headless Chrome, for other scripts | – | ✅ |
 | `build/shot.mjs` | Headless screenshot as a phone, `mini` included; reports page errors. `--tap x,y`, `--drag x,y,x,y` (`--hold`: without letting go), `--pinch x,y,factor`, `--run <js>`, `--lang`; `?fixture=` from phase 2 | `npm run shot -- "#story=mini" --width 844` | ✅ |
 | `agent/play.mjs` | Goes through the running app by the names of its buttons, or by keys (`^Tab`), `+name=value` sets a setting: whole flows, with texts and screenshots on the way | `npm run play -- "#story=mini&world=yard" "Spiel starten" "!" =yard` | ✅ |
