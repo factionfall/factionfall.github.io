@@ -75,6 +75,7 @@ export function battleScreen(
     readonly done: string;
     readonly lost?: string;
     readonly beside?: HTMLElement;
+    readonly atEnd?: HTMLElement;
     readonly waiting?: string;
   },
   letters: ReadonlyMap<string, string>,
@@ -236,7 +237,7 @@ export function battleScreen(
       drawActions(battle, latest.legal);
       if (battle.winner && !done.isConnected) {
         if (frame.lost && battle.winner === "defender") done.textContent = frame.lost;
-        buttons.replaceChildren(done);
+        buttons.replaceChildren(...(frame.atEnd ? [frame.atEnd] : []), done);
         card.unfold();
         done.focus();
       }

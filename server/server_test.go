@@ -265,6 +265,41 @@ func TestAGameGoesWhenNobodyWantsItAnyMore(t *testing.T) {
 	}
 }
 
+func TestARematchIsOneGameHoweverManyAsk(t *testing.T) {
+	table := open(t, t.TempDir(), plenty, "")
+	id := table.beginWithBen()
+	again := func(key string) answer { return table.ask(key, "POST", "/api/games/"+id+"/rematch", nil) }
+	if early := again(anna); early.Status != 409 {
+		t.Fatalf("%+v", early)
+	}
+	table.ask(anna, "POST", "/api/games/"+id+"/entries", fields{"at": 1, "data": "end", "next": 0, "over": true})
+	if stranger := again(eve); stranger.Status != 404 {
+		t.Errorf("%+v", stranger)
+	}
+	first, second := again(ben), again(anna)
+	if first.Status != 200 || first.Game.ID == id || first.Game.ID != second.Game.ID || first.Game.Me != 1 || second.Game.Me != 0 {
+		t.Fatalf("%+v and %+v", first, second)
+	}
+	read := table.ask(anna, "GET", "/api/games/"+first.Game.ID, nil)
+	old := table.ask(anna, "GET", "/api/games/"+id, nil)
+	if len(read.Entries) != 1 || string(read.Entries[0].Data) != "1" || read.Seed == old.Seed || read.Game.Over || read.State != nil {
+		t.Errorf("%+v", read)
+	}
+	if list := table.ask(ben, "GET", "/api/games", nil); len(list.Games) != 2 {
+		t.Errorf("%+v", list)
+	}
+}
+
+func TestNoRematchWithSomebodyWhoHasGone(t *testing.T) {
+	table := open(t, t.TempDir(), plenty, "")
+	id := table.beginWithBen()
+	table.ask(anna, "POST", "/api/games/"+id+"/entries", fields{"at": 1, "data": "end", "next": 0, "over": true})
+	table.ask(ben, "DELETE", "/api/games/"+id, nil)
+	if got := table.ask(anna, "POST", "/api/games/"+id+"/rematch", nil); got.Status != 404 {
+		t.Errorf("%+v", got)
+	}
+}
+
 func TestOpenGamesAndThePassword(t *testing.T) {
 	table := open(t, t.TempDir(), plenty, "sésame")
 	setup := fields{"name": "Anna", "setup": 1}

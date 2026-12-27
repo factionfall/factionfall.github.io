@@ -81,6 +81,7 @@ func (api *API) handler() http.Handler {
 	mux.HandleFunc("GET /api/games/{id}", api.asPlayer(api.read))
 	mux.HandleFunc("POST /api/games/{id}/join", api.asPlayer(api.join))
 	mux.HandleFunc("POST /api/games/{id}/entries", api.asPlayer(api.add))
+	mux.HandleFunc("POST /api/games/{id}/rematch", api.asPlayer(api.rematch))
 	mux.HandleFunc("DELETE /api/games/{id}", api.asPlayer(api.leave))
 	return mux
 }
@@ -240,6 +241,11 @@ func (api *API) add(answer http.ResponseWriter, request *http.Request, player st
 		return
 	}
 	game, err := api.store.add(gameID(request), player, body.At, body.Sent)
+	api.finish(answer, game, err, player)
+}
+
+func (api *API) rematch(answer http.ResponseWriter, request *http.Request, player string) {
+	game, err := api.store.rematch(gameID(request), player)
 	api.finish(answer, game, err, player)
 }
 

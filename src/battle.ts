@@ -97,6 +97,8 @@ export type BattleFrame = {
   readonly note?: string;
   /** Something from outside of the battle, next to the menu. */
   readonly beside?: HTMLElement;
+  /** Next to the button once it is decided. */
+  readonly atEnd?: HTMLElement;
   /** Said while somebody else thinks, instead of the usual text. */
   readonly waiting?: string;
   /** Shows the battle in three dimensions. */

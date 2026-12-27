@@ -4,7 +4,7 @@ import { type Party, readParty, readTerms, type Terms } from "./core/ladderVersu
 import { language, storyText, t } from "./i18n/i18n.ts";
 import type { Models } from "./models.ts";
 import { gameNews } from "./platform/gameNews.ts";
-import { type GameInfo, server } from "./platform/server.ts";
+import { type GameInfo, type Refused, server } from "./platform/server.ts";
 import { agoText } from "./platform/today.ts";
 import type { LadderDef, StoryPack } from "./story/types.ts";
 import type { GameLine } from "./ui/online/lobby.ts";
@@ -96,6 +96,22 @@ export const linesOf = (around: Around, games: readonly GameInfo[]): GameLine[] 
 /** Those where somebody waits for the player. */
 export const waitingIn = (around: Around, games: readonly GameInfo[]): GameLine[] =>
   linesOf(around, games).filter(({ status }) => status === "yours" || status === "ready");
+
+/** Begins the same battle once more, or goes to the one that the other side has begun. Null, or why it does not work. */
+export async function rematch({ story, def, stage }: Around, id: string): Promise<Refused | null> {
+  // The last move may still be on its way
+  for (let tries = 0; ; tries++) {
+    const answer = await server.rematch(id);
+    if (!stage.isOpen()) return null;
+    if (answer.ok) {
+      news.refresh();
+      location.hash = onlineHash(story.id, def.id, answer.body.game.id);
+      return null;
+    }
+    if (answer.reason !== "stale" || tries === 5) return answer.reason;
+    await new Promise((done) => setTimeout(done, 500));
+  }
+}
 
 /** "(2) Herotactics": seen while another tab is open. */
 export function markTab(): void {

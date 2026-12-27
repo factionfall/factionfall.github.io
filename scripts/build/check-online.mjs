@@ -171,6 +171,14 @@ async function play(anna, ben) {
   );
   await anna.shot("7-end");
 
+  // Both want another one, and it is the same
+  await Promise.all([anna, ben].map(({ press }) => press("Revanche")));
+  const others = ({ until }) =>
+    until(`!location.hash.includes(${JSON.stringify(code)}) && ${battle} && location.hash`);
+  const [one, other] = await Promise.all([anna, ben].map(others));
+  if (one !== other) throw new Error(`two rematches: ${one} and ${other}`);
+  anna.say("plays a rematch");
+
   // Two more games: from one of them a button leads to the other
   const codes = [];
   for (let number = 0; number < 2; number++) {
@@ -184,7 +192,7 @@ async function play(anna, ben) {
     await anna.until(battle);
   }
   await anna.press("Ben wartet");
-  await anna.until(`location.hash.includes(${JSON.stringify(codes[0])}) && ${battle}`);
+  await anna.until(`!location.hash.includes(${JSON.stringify(codes[1])}) && ${battle}`);
   anna.say("has changed to the other game");
   await anna.shot("8-other");
   await anna.open(LIST);

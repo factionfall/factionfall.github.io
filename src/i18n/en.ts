@@ -67,6 +67,9 @@ export const en = {
   "online.waitingInfo":
     "Send the link or the code to somebody. You need not wait here: the game stays in your list.",
   "online.left": "{name} has left",
+  "online.rematch": "Rematch",
+  "online.rematchNot": "Not possible now",
+  "online.rematchFull": "Too many games",
   "online.remove": "Remove",
   "online.removeSure": "Really remove?",
   "online.removeRunning": "It is still running. Remove?",

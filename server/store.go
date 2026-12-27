@@ -41,10 +41,12 @@ type Game struct {
 	State   json.RawMessage `json:"state,omitempty"`
 	StateAt int             `json:"stateAt,omitempty"`
 	// Next is the seat the game waits for, as the players say. Only for the list.
-	Next    int   `json:"next"`
-	Over    bool  `json:"over"`
-	Created int64 `json:"created"`
-	Updated int64 `json:"updated"`
+	Next int  `json:"next"`
+	Over bool `json:"over"`
+	// Rematch is the game that these two have begun after this one
+	Rematch string `json:"rematch,omitempty"`
+	Created int64  `json:"created"`
+	Updated int64  `json:"updated"`
 }
 
 const seatsPerGame = 2
@@ -167,15 +169,20 @@ func (store *Store) create(player, name string, setup json.RawMessage) (*Game, e
 	if len(store.games) >= store.limits.Games || len(store.listOf(player)) >= store.limits.PerPlayer {
 		return nil, errTooMany
 	}
+	game := &Game{
+		ID: store.freeID(), Setup: setup, Seed: randomNumber(), Seats: []Seat{{Player: player, Name: name}},
+		Entries: []Entry{}, Next: -1, Created: store.now().UnixMilli(),
+	}
+	return game, store.keep(game)
+}
+
+// With the lock held.
+func (store *Store) freeID() string {
 	id := newID()
 	for store.games[id] != nil {
 		id = newID()
 	}
-	game := &Game{
-		ID: id, Setup: setup, Seed: randomNumber(), Seats: []Seat{{Player: player, Name: name}},
-		Entries: []Entry{}, Next: -1, Created: store.now().UnixMilli(),
-	}
-	return game, store.keep(game)
+	return id
 }
 
 func (store *Store) join(id, player, name string, data json.RawMessage) (*Game, error) {
@@ -196,6 +203,52 @@ func (store *Store) join(id, player, name string, data json.RawMessage) (*Game, 
 	next.Seats = append(slices.Clone(game.Seats), Seat{Player: player, Name: name})
 	next.Entries = append(slices.Clone(game.Entries), Entry{Seat: len(game.Seats), Data: data})
 	return &next, store.keep(&next)
+}
+
+// rematch begins another game of the same two with the same armies, on another seed. Whoever of them asks second gets the
+// one that is there already.
+func (store *Store) rematch(id, player string) (*Game, error) {
+	store.mutex.Lock()
+	defer store.mutex.Unlock()
+	game := store.games[id]
+	if game == nil {
+		return nil, errUnknown
+	}
+	seat := game.seatOf(player)
+	if seat < 0 {
+		return nil, errNotYours
+	}
+	if again := store.games[game.Rematch]; again != nil {
+		return store.comeBack(again, seat)
+	}
+	if !game.Over || game.open() || len(game.Entries) == 0 {
+		return nil, errStale
+	}
+	seats := make([]Seat, len(game.Seats))
+	for index, one := range game.Seats {
+		// Whoever has taken the old game off their list does not want another one
+		if one.Left {
+			return nil, errUnknown
+		}
+		if len(store.listOf(one.Player)) >= store.limits.PerPlayer {
+			return nil, errTooMany
+		}
+		seats[index] = Seat{Player: one.Player, Name: one.Name}
+	}
+	if len(store.games) >= store.limits.Games {
+		return nil, errTooMany
+	}
+	again := &Game{
+		ID: store.freeID(), Setup: game.Setup, Seed: randomNumber(), Seats: seats,
+		// The first entry is the army of whoever had joined
+		Entries: slices.Clone(game.Entries[:1]), Next: -1, Created: store.now().UnixMilli(),
+	}
+	if err := store.keep(again); err != nil {
+		return nil, err
+	}
+	next := *game
+	next.Rematch = again.ID
+	return again, store.keep(&next)
 }
 
 // comeBack puts a game back on the list of somebody who had taken it off. With the lock held.

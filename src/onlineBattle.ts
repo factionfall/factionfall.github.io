@@ -4,10 +4,11 @@ import { type Party, readParty, type Terms, versusBattle } from "./core/ladderVe
 import { readSave } from "./core/save.ts";
 import type { GameState } from "./core/state.ts";
 import { storyText, t } from "./i18n/i18n.ts";
-import { type Around, foeOf, news, othersBegin, waitingIn } from "./onlineGames.ts";
+import { type Around, foeOf, news, othersBegin, rematch, waitingIn } from "./onlineGames.ts";
 import { type FullGame, server } from "./platform/server.ts";
 import { onlineSession } from "./session/online.ts";
 import { workerAi } from "./session/workerAi.ts";
+import { button } from "./ui/button.ts";
 import { el } from "./ui/el.ts";
 import { switcher } from "./ui/online/switcher.ts";
 import { onlineHash } from "./ui/route.ts";
@@ -95,6 +96,11 @@ export function openOnlineBattle(
       offline: offline || unsent,
     });
   }
+  const again = button(t("online.rematch"), () => {
+    void rematch(around, game.id).then((reason) => {
+      if (reason) again.textContent = t(reason === "tooMany" ? "online.rematchFull" : "online.rematchNot");
+    });
+  });
   const frame: BattleFrame = {
     title: heading,
     back: el("a", { class: "button", attrs: { href: list } }, t("online.back")),
@@ -103,6 +109,7 @@ export function openOnlineBattle(
       location.hash = list;
     },
     beside: switchTo.element,
+    atEnd: again,
     waiting: t("online.theirTurn", { name: foe }),
     ...{ models, place: terms.place, onError: stage.onError },
   };

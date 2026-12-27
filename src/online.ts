@@ -5,7 +5,16 @@ import type { Party, Terms } from "./core/ladderVersus.ts";
 import { storyText, t } from "./i18n/i18n.ts";
 import { ladderPicture } from "./ladder.ts";
 import { openOnlineBattle } from "./onlineBattle.ts";
-import { type Around, lineOf, linesOf, markTab, news, readSetup, type Setup } from "./onlineGames.ts";
+import {
+  type Around,
+  lineOf,
+  linesOf,
+  markTab,
+  news,
+  readSetup,
+  rematch,
+  type Setup,
+} from "./onlineGames.ts";
 import type { News } from "./platform/gameNews.ts";
 import { passOn } from "./platform/passOn.ts";
 import { becomePlayer, type GameInfo, playerKey, type Refused, server } from "./platform/server.ts";
@@ -94,6 +103,15 @@ function showLobby(around: Around): void {
   const screen = lobby(links, personBox(row, codeOf(mine())), {
     onRemove(id) {
       void server.leave(id).then(() => news.refresh());
+    },
+    onRematch(id) {
+      void rematch(around, id).then((reason) => {
+        if (reason)
+          stage.show(
+            noticeScreen(listHash(around), t("online.rematch"), t("online.rematchNot")),
+            t("online.title"),
+          );
+      });
     },
     onCode(code) {
       location.hash = onlineHash(story.id, def.id, code.toLowerCase());

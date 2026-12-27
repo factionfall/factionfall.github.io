@@ -43,6 +43,8 @@ export function lobby(
   person: HTMLElement,
   on: {
     readonly onRemove: (id: string) => void;
+    /** The same two once more. */
+    readonly onRematch: (id: string) => void;
     readonly onCode: (code: string) => void;
     readonly onPassword: (password: string) => void;
   },
@@ -85,7 +87,7 @@ export function lobby(
       const now = JSON.stringify([games, open, wrong]);
       if (now === drawn) return;
       drawn = now;
-      mine.replaceChildren(...(games ?? []).map((game) => gameCard(game, on.onRemove)));
+      mine.replaceChildren(...(games ?? []).map((game) => gameCard(game, on)));
       others.replaceChildren(
         ...(open === null
           ? [
@@ -106,7 +108,13 @@ export function lobby(
 const about = (foe: string, { place, when }: GameLine, ...more: string[]) =>
   el("div", {}, el("strong", {}, foe), el("p", { class: "muted" }, [place, ...more, when].join(" · ")));
 
-function gameCard(game: GameLine, onRemove: (id: string) => void): HTMLElement {
+function gameCard(
+  game: GameLine,
+  {
+    onRemove,
+    onRematch,
+  }: { readonly onRemove: (id: string) => void; readonly onRematch: (id: string) => void },
+): HTMLElement {
   const { status, id, href, foe, foeLeft } = game;
   const name = foe ?? t("online.nobodyYet");
   const needed = status === "yours" || status === "ready";
@@ -133,6 +141,7 @@ function gameCard(game: GameLine, onRemove: (id: string) => void): HTMLElement {
               t(needed ? "online.play" : status === "waiting" ? "online.invite" : "online.look"),
             ),
           ]),
+      ...(status === "over" && !foeLeft ? [button(t("online.rematch"), () => onRematch(id))] : []),
       sureButton(
         t("online.remove"),
         t(running ? "online.removeRunning" : "online.removeSure"),

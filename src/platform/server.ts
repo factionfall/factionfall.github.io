@@ -177,6 +177,8 @@ export const server = {
       readonly over: boolean;
     },
   ) => ask<One>("POST", `${at(id)}/entries`, { body: entry }),
+  /** The same two once more, with the same armies. Whoever asks second gets the game that is there already. */
+  rematch: (id: string) => ask<One>("POST", `${at(id)}/rematch`),
   leave: (id: string) => ask<unknown>("DELETE", at(id)),
   /** `owner`: the key that the window of the program shows. Only on the computer of the server. */
   settings: (owner: string) => ask<ServerState>("GET", "settings", { owner }),

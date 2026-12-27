@@ -70,6 +70,9 @@ export const de = {
   "online.waitingInfo":
     "Schick den Link oder den Code an jemanden. Du musst hier nicht warten: Die Partie bleibt in deiner Liste.",
   "online.left": "{name} ist gegangen",
+  "online.rematch": "Revanche",
+  "online.rematchNot": "Geht gerade nicht",
+  "online.rematchFull": "Zu viele Partien",
   "online.remove": "Entfernen",
   "online.removeSure": "Wirklich entfernen?",
   "online.removeRunning": "Sie läuft noch. Entfernen?",
