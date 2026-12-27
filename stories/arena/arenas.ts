@@ -341,6 +341,18 @@ export const boards = [
       { obstacle: "barrel", count: [1, 1], columns: [4, 6] },
     ],
   },
+  // Poison works while one waits, and there is a little that heals: strike first, or let it do its work?
+  {
+    id: "witch-kitchen",
+    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    features: [
+      { obstacle: "cauldron", count: [3, 3], columns: [4, 6] },
+      { terrain: "spring", count: [1, 1], size: [1, 2], columns: [4, 6] },
+      { terrain: "webs", count: [1, 2], size: [2, 3], columns: [3, 6] },
+      { obstacle: "pillar", count: [1, 1], columns: [4, 6] },
+      { obstacle: "crates", count: [1, 1], size: [1, 2], columns: [3, 5] },
+    ],
+  },
   // Everything at once
   {
     id: "coliseum",
@@ -674,6 +686,7 @@ export const ladder = {
       "garden",
       "temple",
       "muster",
+      "witch-kitchen",
     ],
   },
   // From battle 3 on: before that every gem is needed for the army. The prizes follow how rarely it happens by itself
@@ -739,7 +752,16 @@ export const ladder = {
       },
       {
         map: "columns",
-        others: ["bridges", "portals", "rapids", "clockwork", "crossroads", "dungeon", "muster"],
+        others: [
+          "bridges",
+          "portals",
+          "rapids",
+          "clockwork",
+          "crossroads",
+          "dungeon",
+          "muster",
+          "witch-kitchen",
+        ],
         joins: [],
         reward: gems(13),
         foes: [
@@ -790,7 +812,17 @@ export const ladder = {
     },
     {
       map: "heights",
-      others: ["ramparts", "bridges", "starfall", "ice-river", "moor", "garden", "temple", "muster"],
+      others: [
+        "ramparts",
+        "bridges",
+        "starfall",
+        "ice-river",
+        "moor",
+        "garden",
+        "temple",
+        "muster",
+        "witch-kitchen",
+      ],
       joins: [],
       reward: gems(9),
       foes: [
@@ -840,7 +872,7 @@ export const ladder = {
     },
     {
       map: "rapids",
-      others: ["columns", "walkways", "bridges", "ice-river", "storm-ridge", "muster"],
+      others: ["columns", "walkways", "bridges", "ice-river", "storm-ridge", "muster", "witch-kitchen"],
       joins: [],
       reward: gems(13),
       foes: [

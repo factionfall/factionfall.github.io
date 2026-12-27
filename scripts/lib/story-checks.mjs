@@ -269,9 +269,12 @@ function checkObstacle(
   const at = `obstacle.${id}`;
   if (!Number.isSafeInteger(shelter) || shelter < 0 || shelter > 100)
     problems.push(`${at}: shelter ${shelter} is not a percentage from 0 to 100`);
-  const { burn, ...values } = blast ?? {};
+  const { burn, poison, attack, ...values } = blast ?? {};
+  // What only poisons hurts nobody at once
+  if (blast && !(Number.isSafeInteger(attack) && attack >= (poison ? 0 : 1)))
+    problems.push(`${at}: attack ${attack} is not a positive integer`);
   problems.push(...checkBurn(at, burn), ...checkBurn(at, burns));
-  for (const [name, value] of Object.entries({ roll: roll ?? 1, crash: crash ?? 1, ...values })) {
+  for (const [name, value] of Object.entries({ roll: roll ?? 1, crash: crash ?? 1, ...poison, ...values })) {
     if (!Number.isSafeInteger(value) || value < 1)
       problems.push(`${at}: ${name} ${value} is not a positive integer`);
   }
@@ -1532,8 +1535,11 @@ function checkEffects(pack, kit) {
     grounds = {},
   } = effects;
   const known = [...pack.units, ...pack.heroes].map(({ id }) => id);
+  // What bursts by itself may look different, too
+  const bursting = (pack.obstacles ?? []).filter(({ blast }) => blast).map(({ id }) => id);
   for (const id of [...Object.keys(units), ...Object.keys(shots)]) {
-    if (!known.includes(id)) problems.push(`effects: "${id}" is no unit`);
+    if (!known.includes(id) && !(units[id] && bursting.includes(id)))
+      problems.push(`effects: "${id}" is no unit`);
   }
   for (const id of Object.keys(obstacles)) {
     if (!contentIds(pack).obstacle.includes(id)) problems.push(`effects.obstacles: "${id}" is no obstacle`);

@@ -29,7 +29,15 @@ export const CHAIN = 0.12;
 
 const isOn = (hexes: readonly Hex[], hex: Hex) => hexes.some((one) => hexKey(one) === hexKey(hex));
 
-type Add = (cue: EffectCue, at: number, by: SquadId | null, where: Hex | Spot | null, other?: Hex) => void;
+/** `thing`: an obstacle that does it by itself. */
+type Add = (
+  cue: EffectCue,
+  at: number,
+  by: SquadId | null,
+  where: Hex | Spot | null,
+  other?: Hex,
+  thing?: string,
+) => void;
 
 export function momentsOf({ events, before, after }: Beat): Moment[] {
   const moments: Moment[] = [];
@@ -38,8 +46,8 @@ export function momentsOf({ events, before, after }: Beat): Moment[] {
     const unit = id === null ? null : findSquad(before, id)?.unit;
     return unit ? kindOf(unit) : null;
   };
-  const add: Add = (cue, at, by, where, other) => {
-    const unit = unitOf(by);
+  const add: Add = (cue, at, by, where, other, thing) => {
+    const unit = thing ?? unitOf(by);
     const spots = where ? ["q" in where ? spotAt(where) : where] : [];
     moments.push({ cue, at, unit, spots, other: other ? spotAt(other) : null });
   };
@@ -51,7 +59,7 @@ export function momentsOf({ events, before, after }: Beat): Moment[] {
     events.flatMap((event) => (event.type === "squadFell" && event.deep ? event.squad : [])),
   );
   for (const event of events) {
-    if (blast && event.type === "squadHit") continue;
+    if (blast && (event.type === "squadHit" || event.type === "squadPoisoned")) continue;
     if (lead?.type === "orderGiven" && event.type === "squadHit") {
       add("strike", IMPACT, null, findSquad(before, event.target)?.hex ?? null);
       continue;
@@ -98,7 +106,7 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
       return;
     case "obstacleBurst":
       if (event.shot) shoot(event.squad, event.hex);
-      add("burst", IMPACT, null, event.hex);
+      add("burst", IMPACT, null, event.hex, undefined, event.obstacle);
       return;
     case "engineFired": {
       const goal = event.hexes.at(-1) ?? event.hex;

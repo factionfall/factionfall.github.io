@@ -259,6 +259,8 @@ export const en = {
     "Hold the circle: whoever has more figures in it at the end of a round gets a point, {needed} points are the victory.",
   "ladder.circles":
     "Three circles: whoever holds more of them at the end of a round gets a point, {needed} points are the victory. A circle belongs to whoever has more figures in it.",
+  "ladder.poison":
+    "Poison cauldrons: kick them away or shoot at them. Everybody around loses {amount} health in each of {turns} turns, armour and shield do not help.",
   "ladder.rallies":
     "Banners: whoever stands right beside one does {percent} % more damage, the enemy as well. Fire burns them down.",
   "ladder.booms":
@@ -595,6 +597,7 @@ export const en = {
   "obstacle.breaks": "A blast destroys it",
   "obstacle.crash": "Whoever is pushed or pulled against it loses {harm} health, even from right beside it",
   "obstacle.lever": "Pull it from beside, only once: {one} and {other} swap all over the board",
+  "obstacle.poison": "Poisons everybody within {radius}: {amount} damage per turn, turns: {turns}",
   "obstacle.rallies": "Whoever stands beside it does {percent} % more damage, friend and foe",
   "obstacle.booms":
     "Strike it from beside it instead of attacking: everybody else up to {radius} hexes around is thrown {hexes} hexes away, friend and foe. Whoever defends stays",
@@ -662,6 +665,7 @@ export const en = {
   "event.areaStruck": "{squad}: blast on {hexes} hexes",
   "event.obstacleRolled": "{obstacle} rolls {steps} hex",
   "event.obstacleLost": "{obstacle} rolls into the chasm",
+  "event.obstacleSpilt": "{obstacle} spills, {hexes} hexes",
   "event.obstacleBurst": "{obstacle} goes off, {hexes} hexes",
   "event.groundBroke": "{squad}: the ground breaks. {hexes} hexes become: {terrain}",
   "event.groundBurns": "{squad}: the ground breaks and burns, {hexes} hexes",

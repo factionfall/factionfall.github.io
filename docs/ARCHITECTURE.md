@@ -562,6 +562,7 @@ New decision = new line. Reversed ones stay and point to their replacement.
 | D100 | Donations by a plain link to PayPal (`funding` in `package.json`), on the title screen and at most every 90 days after a tournament | Nothing is loaded from others, and donating unlocks nothing |
 | D101 | The owner sets up the server on a page (`server/settings.go`, `src/onlineServer.ts`), which needs a key from the window of the program **and** a request from the same computer. Home network only unless changed, the internet only with a password | Whoever starts it with a double click never sees options. A tunnel makes strangers look like the computer itself, so neither key nor place is enough alone |
 | D102 | QR codes from an encoder of our own (`src/ui/qr.ts`, 200 lines) | A service that draws them would learn links that open games, and a package would be a dependency for one screen |
+| D103 | What a pot spills is the `blast` of an obstacle with `poison` and an attack of 0, not a new kind of obstacle | Kicks, shots, chains of blasts, the AI and the preview know blasts already. So it was one rule in `explode()` and nothing in the state |
 
 ## 16. Open questions for the maintainer
 

@@ -143,6 +143,8 @@ export type BattleEvent =
       readonly hex: Hex;
       readonly hexes: readonly Hex[];
       readonly shot: boolean;
+      /** It hurts nobody by itself, what counts is the poison that follows. */
+      readonly gentle?: true;
     }
   /** Comes before a `squadHarmed` for each squad on ground that has become dangerous. */
   | {

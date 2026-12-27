@@ -46,7 +46,7 @@ export type ShotDef = {
 
 export type EffectsLook = {
   readonly cues: EffectDefs;
-  // By unit id, instead of the usual ones
+  // By unit id, instead of the usual ones. For "burst" also by the id of the obstacle that goes off
   readonly units?: Readonly<Record<string, EffectDefs>>;
   // By unit id. Missing = a bright bolt
   readonly shots?: Readonly<Record<string, ShotDef>>;

@@ -93,7 +93,7 @@ export function eventText(
       return t(event.lost ? "event.obstacleLost" : "event.obstacleRolled", values);
     }
     case "obstacleBurst":
-      return t("event.obstacleBurst", {
+      return t(event.gentle ? "event.obstacleSpilt" : "event.obstacleBurst", {
         obstacle: obstacle(event.obstacle),
         hexes: event.hexes.length,
       });

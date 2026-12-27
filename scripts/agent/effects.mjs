@@ -4,7 +4,7 @@
 //
 // Usage:   npm run effects -- [hit shot barrel …] [--story arena] [--by humans.archmage.3] [--on orcs.brawler]
 //          [--times 0.2,0.36,0.5,0.75] [--terrain grass] [--place powder,yard] [--detail rich|plain] [--zoom 1.4] [--size 380x260] [--out tmp/effects.png]
-// Scenes:  hit block shot blast barrel heal shield poison rout walk surrender rest fire trap crash engine boom banner broken (--by a boss). Missing: hit shot barrel heal shield poison
+// Scenes:  hit block shot blast barrel spill heal shield poison rout walk surrender rest fire trap crash engine boom banner broken (--by a boss). Missing: hit shot barrel heal shield poison
 //          With --place: one row for each scene in the light and on the ground of each of these maps
 // Output:  path of the picture
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -85,7 +85,7 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
       fromOffset(
         shot || ["engine", "boom", "banner"].includes(name)
           ? 5
-          : name === "barrel" || name === "rest"
+          : ["barrel", "spill", "rest"].includes(name)
             ? 4
             : 3,
         2,
@@ -112,6 +112,7 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
     const barrel = fromOffset(3, 2);
     const spiked = pack.obstacles?.find(({ crash }) => crash);
     const engine = pack.obstacles?.find(({ fires }) => fires);
+    const vat = pack.obstacles?.find(({ blast }) => blast?.poison);
     const gong = pack.obstacles?.find(({ booms }) => booms);
     const last = pack.obstacles?.find(({ id }) => id === engine?.fires.leaves);
     const events = {
@@ -125,6 +126,13 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
       blast: [{ type: "areaStruck", squad: "a1", target: goal, hexes: [goal] }],
       barrel: [
         { type: "obstacleBurst", squad: "a1", obstacle: "barrel", hex: barrel, hexes: [], shot: false },
+      ],
+      spill: [
+        {
+          ...{ type: "obstacleBurst", squad: "a1", obstacle: vat?.id, hex: barrel, hexes: [] },
+          ...{ shot: false, gentle: true },
+        },
+        { type: "squadPoisoned", ...own, target: "d1", damage: 4, turns: 3 },
       ],
       heal: [{ type: "squadHealed", ...own, amount: 7, health: 20 }],
       shield: [{ type: "squadShielded", ...own, shield: 6 }],
@@ -172,6 +180,7 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
     const obstacle = pack.obstacles?.[0]?.id;
     const change = { a2: { shield: 4 }, d1: { poison: { damage: 2, turns: 2 } } };
     const obstacles = name === "barrel" || name === "rest" ? { [hexKey(barrel)]: obstacle } : {};
+    if (name === "spill" && vat) obstacles[hexKey(barrel)] = vat.id;
     if (name === "crash" && spiked) obstacles[hexKey(fromOffset(4, 2))] = spiked.id;
     // The one that is fired, and beside it what becomes of it afterwards
     if (name === "engine" && last) {

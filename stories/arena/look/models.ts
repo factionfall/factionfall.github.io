@@ -672,6 +672,40 @@ export const models: ModelsLook = {
         }),
       ],
     },
+    // A round belly of iron on three feet, and what boils over in it shines
+    cauldron: {
+      ...{ shines: true, turn: 0 },
+      extra: [
+        ...[0, 1, 2].map((index) => {
+          const [x, z] = [Math.cos((index * 2 * Math.PI) / 3), Math.sin((index * 2 * Math.PI) / 3)];
+          return {
+            ...{ shape: "limb" as const, bone: "", paint: "#2e3138" as const },
+            ...{ from: [x * 0.42, 0, z * 0.42] as const, to: [x * 0.3, 0.4, z * 0.3] as const },
+            width: [0.08, 0.1] as const,
+          };
+        }),
+        { shape: "ball", bone: "", paint: "#3c4048", at: [0, 0.68, 0], size: [0.6, 0.5, 0.6] },
+        {
+          shape: "tube",
+          bone: "",
+          paint: "#565c68",
+          from: [0, 0.98, 0],
+          to: [0, 1.12, 0],
+          width: [0.5, 0.58],
+        },
+        { shape: "ball", bone: "", paint: "#8fe04a", at: [0, 1.08, 0], size: [0.5, 0.1, 0.5] },
+        ...(
+          [
+            [0.18, 0.12, 0.13],
+            [-0.2, 0.05, 0.1],
+            [0.02, -0.22, 0.09],
+          ] as const
+        ).map(([x, z, size]) => ({
+          ...{ shape: "ball" as const, bone: "", paint: "#d4ff8a" as const },
+          ...{ at: [x, 1.17, z] as const, size: [size, size, size] as const },
+        })),
+      ],
+    },
     gong: gong(2),
     "gong-last": gong(1),
     "gong-cracked": gong(0),

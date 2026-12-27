@@ -87,14 +87,21 @@ export type UpheavalDef = { readonly radius: number } & (
 );
 
 // Nobody can enter its hex, nobody is stopped from attacking across it. Without further values it is only in the way
+export type PoisonDef = { readonly amount: number; readonly turns: number };
 export type ObstacleDef = {
   readonly id: string;
   // Percent less damage from attacks at a distance for whoever stands right behind it, seen from the attacker
   readonly shelter?: number;
   // Whoever stands next to it can kick it away, so many hexes far
   readonly roll?: number;
-  // Goes off when it rolls against something, when it is shot at, or when another blast reaches it. Hits friend and foe
-  readonly blast?: { readonly radius: number; readonly attack: number; readonly burn?: BurnDef };
+  // Goes off when it rolls against something, when it is shot at, or when another blast reaches it. Hits friend and foe. poison:
+  // everybody it reaches loses `amount` at the start of each of their next `turns` turns. With it `attack` can be 0
+  readonly blast?: {
+    readonly radius: number;
+    readonly attack: number;
+    readonly burn?: BurnDef;
+    readonly poison?: PoisonDef;
+  };
   // A blast sweeps it away
   readonly breaks?: true;
   // Made of wood: as soon as fire reaches its hex it burns down, and that hex and all around it are on fire like this

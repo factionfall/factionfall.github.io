@@ -212,3 +212,37 @@ test("a chain that takes the last ones of both sides is the victory of whoever s
   assert.equal(healthOf(battle, "d1"), 0);
   assert.equal(battle.winner, "attacker");
 });
+
+test("a vat poisons everybody around it, friend and foe, past shield and armour, and hurts nobody at once", () => {
+  const start = withThings(
+    onDeck([at("slinger", 0, 2), at("welder", 2, 1)], [at("welder", 3, 2), at("welder", 4, 4)], {
+      d1: { shield: 9 },
+    }),
+    ["vat", 2, 2],
+  );
+  const { battle, events } = play(start, kick(2, 2));
+  // The turn of "a2" has begun, so it has worked there once
+  const poisonOf = (id: string) => findSquad(battle, id)?.poison;
+  assert.deepEqual(["a1", "a2", "d1", "d2"].map(poisonOf), [
+    null,
+    { damage: 2, turns: 1 },
+    { damage: 2, turns: 2 },
+    null,
+  ]);
+  assert.deepEqual([healthOf(battle, "d1"), findSquad(battle, "d1")?.shield], [20, 9]);
+  assert.equal(battle.obstacles[key(2, 2)], undefined);
+  const [first] = events;
+  assert.ok(first?.type === "obstacleBurst" && first.gentle);
+  assert.equal(events.filter(({ type }) => type === "squadPoisoned").length, 2);
+});
+
+test("a vat that is kicked spills where it hits something", () => {
+  const start = withThings(onDeck([at("welder", 0, 2)], [at("welder", 4, 2)]), ["vat", 1, 2]);
+  const { battle, events } = play(start, kick(1, 2));
+  assert.deepEqual(
+    events.slice(0, 3).map(({ type }) => type),
+    ["obstacleRolled", "obstacleBurst", "squadPoisoned"],
+  );
+  assert.deepEqual(findSquad(battle, "d1")?.poison, { damage: 2, turns: 1 });
+  assert.equal(findSquad(battle, "a1")?.poison, null);
+});

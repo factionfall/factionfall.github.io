@@ -173,6 +173,7 @@ function belongsTo(lead: BattleEvent, next: BattleEvent | undefined): boolean {
   if (!isBlast(lead)) return false;
   return (
     next?.type === "squadHit" ||
+    next?.type === "squadPoisoned" ||
     next?.type === "obstacleBurst" ||
     next?.type === "obstacleBroken" ||
     next?.type === "groundBurnt" ||
@@ -376,7 +377,7 @@ export function frameOf(beat: Beat, time: number): Frame {
       case "obstacleBurst":
         if (event.shot) reach(event.squad, event.hex);
         area.push(...event.hexes);
-        if (landed) bursts.push({ at: placeOf(event.hex), part: since });
+        if (landed && !event.gentle) bursts.push({ at: placeOf(event.hex), part: since });
         break;
       case "squadHit":
         if (!ordered && !isBlast(events[0])) reach(event.squad, hexOf(before, event.target));

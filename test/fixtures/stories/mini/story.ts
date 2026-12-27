@@ -34,6 +34,7 @@ export default {
   obstacles: [
     { id: "drum", roll: 3, blast: { radius: 1, attack: 8 } },
     { id: "canister", roll: 3, blast: { radius: 1, attack: 8, burn: { harm: 3, rounds: 1 } } },
+    { id: "vat", roll: 3, blast: { radius: 1, attack: 0, poison: { amount: 2, turns: 2 } } },
     { id: "slab", shelter: 50 },
     { id: "locker", breaks: true },
     { id: "pallet", burns: { harm: 2, rounds: 1 } },
@@ -471,6 +472,7 @@ export default {
       "terrain.loose": "Loose hatch",
       "obstacle.drum": "Fuel drum",
       "obstacle.canister": "Gas canister",
+      "obstacle.vat": "Acid vat",
       "obstacle.slab": "Armour plate",
       "obstacle.locker": "Box",
       "obstacle.stakes": "Sharpened stakes",
@@ -564,6 +566,7 @@ export default {
       "terrain.loose": "Lose Luke",
       "obstacle.drum": "Treibstofffass",
       "obstacle.canister": "Gasflasche",
+      "obstacle.vat": "Säurebottich",
       "obstacle.slab": "Panzerplatte",
       "obstacle.locker": "Kiste",
       "obstacle.stakes": "Spitze Pfähle",

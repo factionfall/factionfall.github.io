@@ -1,4 +1,6 @@
 // What happens to the health of a squad outside of the attack formula: losing it, shields, poison (GAME_DESIGN §6).
+
+import type { PoisonDef } from "../../story/types.ts";
 import type { BattleEvent } from "../commands.ts";
 import { type Hex, hexKey } from "../hex.ts";
 import { type Rules, terrainDef, unitDef } from "../rules.ts";
@@ -22,6 +24,23 @@ export function hurt(battle: BattleState, id: SquadId, amount: number): { battle
 
 export function routed(health: number, squad: SquadId): BattleEvent[] {
   return health === 0 ? [{ type: "squadRouted", squad }] : [];
+}
+
+/** Poisons do not add up: the higher damage and the longer duration count. Null if nothing changes. */
+export function poisoned(
+  battle: BattleState,
+  by: SquadId,
+  { id, poison }: Squad,
+  { amount, turns: long }: PoisonDef,
+): Step | null {
+  const old = poison ?? { damage: 0, turns: 0 };
+  const damage = Math.max(old.damage, amount);
+  const turns = Math.max(old.turns, long);
+  if (damage === old.damage && turns === old.turns) return null;
+  return {
+    battle: changeSquad(battle, id, { poison: { damage, turns } }),
+    events: [{ type: "squadPoisoned", squad: by, target: id, damage, turns }],
+  };
 }
 
 /** Whether something in motion does not come to rest here by itself. */

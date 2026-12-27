@@ -7,6 +7,7 @@ import { moveCostOf, type Rules, unitDef } from "../rules.ts";
 import { blastDamageOf } from "./attack.ts";
 import { barrier } from "./barrier.ts";
 import { shoveOn } from "./current.ts";
+import { poisoned } from "./effects.ts";
 import { evenLuck, type Luck } from "./luck.ts";
 import { sightNow } from "./mist.ts";
 import { explode, hexesAround } from "./obstacles.ts";
@@ -66,7 +67,9 @@ export function applyEffect(
     case "heal":
       return target.side === squad.side ? heal(rules, battle, squad, target, ability) : "noTarget";
     case "poison":
-      return target.side === squad.side ? "noTarget" : poison(battle, squad, target, ability);
+      return target.side === squad.side
+        ? "noTarget"
+        : (poisoned(battle, squad.id, target, ability) ?? "noEffect");
   }
 }
 
@@ -141,23 +144,6 @@ function heal(
   return {
     battle: changeSquad(battle, target.id, { health }),
     events: [{ type: "squadHealed", squad: squad.id, target: target.id, amount, health }],
-  };
-}
-
-/** Poisons do not add up: the higher damage and the longer duration count. */
-function poison(
-  battle: BattleState,
-  squad: Squad,
-  target: Squad,
-  ability: Use<"poison">,
-): Effect | RuleError {
-  const old = target.poison ?? { damage: 0, turns: 0 };
-  const damage = Math.max(old.damage, ability.amount);
-  const turns = Math.max(old.turns, ability.turns);
-  if (damage === old.damage && turns === old.turns) return "noEffect";
-  return {
-    battle: changeSquad(battle, target.id, { poison: { damage, turns } }),
-    events: [{ type: "squadPoisoned", squad: squad.id, target: target.id, damage, turns }],
   };
 }
 

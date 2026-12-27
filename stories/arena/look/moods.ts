@@ -151,6 +151,13 @@ const places = {
     sky: { above: "#a090d0", side: "#ffb890", below: "#5e4440", strength: 112 },
     air: [embers],
   },
+  // A cellar with a fire below every pot, and green vapour above
+  "witch-kitchen": {
+    ...{ background: "#1a2420", haze: "#a8d880" },
+    sun: { colour: "#ffe0a0", from: [12, 22, -10], strength: 98 },
+    sky: { above: "#94b8a0", side: "#ffc080", below: "#3c4a34", strength: 114 },
+    air: [{ ...pollen, colours: ["#c8f07a", "#8fd14a"] }],
+  },
   // Below the arena: torches, and little of the day
   dungeon: {
     ...{ background: "#1c1a26", haze: "#c89a70" },

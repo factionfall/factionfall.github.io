@@ -218,7 +218,8 @@ export const effects: EffectsLook = {
       },
     ],
   },
-  units: { ...forAll(kinds), ...leaders },
+  // The last is nobody: what runs out of a pot
+  units: { ...forAll(kinds), ...leaders, cauldron: { burst: venom } },
   shots: forAll(shots),
   poisoned: [
     {
@@ -281,6 +282,13 @@ export const effects: EffectsLook = {
       {
         ...{ many: 5, colours: ["#fffbe0", "#ffd34d"], size: [0.26, 0.05], lasts: 1100, glows: true },
         ...{ from: [0.5, 1.5], out: 0.1, up: 0.5 },
+      },
+    ],
+    // It boils, and says what is in it
+    cauldron: [
+      {
+        ...{ many: 9, colours: ["#e4ffb0", "#8fd14a", "#4a7a2a"], size: [0.2, 0.5], lasts: 1300, thick: 45 },
+        ...{ from: [0.32, 1.2], out: 0.15, up: 0.8, turns: 0.1 },
       },
     ],
     // Up to the middle of the hexes around: so far it helps

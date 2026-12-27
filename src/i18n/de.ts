@@ -268,6 +268,8 @@ export const de = {
     "Haltet den Kreis: Wer am Ende einer Runde mehr Figuren darin hat, bekommt einen Punkt, {needed} Punkte sind der Sieg.",
   "ladder.circles":
     "Drei Kreise: Wer am Ende einer Runde mehr davon hält, bekommt einen Punkt, {needed} Punkte sind der Sieg. Ein Kreis gehört dem, der mehr Figuren darin hat.",
+  "ladder.poison":
+    "Giftkessel: Tritt sie weg oder schieß darauf. Alle ringsum verlieren {turns} Züge lang je {amount} Leben, Rüstung und Schild helfen nicht.",
   "ladder.rallies":
     "Banner: Wer direkt neben einem steht, richtet {percent} % mehr Schaden an, auch der Gegner. Feuer verbrennt sie.",
   "ladder.booms":
@@ -607,6 +609,7 @@ export const de = {
   "obstacle.crash":
     "Wer dagegen gestoßen oder gezogen wird, verliert {harm} Leben, auch wenn er schon daneben steht",
   "obstacle.lever": "Umlegen von nebenan, nur einmal: {one} und {other} tauschen auf dem ganzen Brett",
+  "obstacle.poison": "Vergiftet alle im Umkreis {radius}: {amount} Schaden je Zug, Züge: {turns}",
   "obstacle.rallies": "Wer daneben steht, richtet {percent} % mehr Schaden an, Freund und Feind",
   "obstacle.booms":
     "Schlagen von nebenan, statt anzugreifen: Alle anderen bis {radius} Hex ringsum fliegen {hexes} Hex weit weg, Freund und Feind. Wer verteidigt, bleibt stehen",
@@ -676,6 +679,7 @@ export const de = {
   "event.areaStruck": "{squad}: Beschuss auf {hexes} Hex",
   "event.obstacleRolled": "{obstacle} rollt {steps} Hex",
   "event.obstacleLost": "{obstacle} rollt in den Abgrund",
+  "event.obstacleSpilt": "{obstacle} läuft aus, {hexes} Hex",
   "event.obstacleBurst": "{obstacle} explodiert, {hexes} Hex",
   "event.groundBroke": "{squad}: Der Boden bricht auf. {hexes} Hex werden zu: {terrain}",
   "event.groundBurns": "{squad}: Der Boden bricht auf und brennt, {hexes} Hex",

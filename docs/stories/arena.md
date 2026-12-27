@@ -163,6 +163,7 @@ Look at some: `npm run ladder -- --boards --faction orcs --steps 5 --games 3`.
 | The wild garden | 14 × 10 | Where will there still be a place to stand in four rounds? Who burns the brambles down at the right moment? |
 | The temple of gongs | 14 × 10 | What lies behind whom? And who stands beside the gong first, or defends in time? |
 | The field of banners | 14 × 10 | Hold the place beside the banner, shove somebody out of it, or burn it down so that nobody has it? |
+| The witch's kitchen | 14 × 10 | Let the poison do its work and keep away, or strike before it does? |
 | Coliseum | 17 × 10 | Everything at once |
 
 **Spikes** on the ramparts, in the field of pillars and in the coliseum: 8 health for whoever is pushed in or ends a turn there, as much as a blow. Slow to cross.
@@ -234,6 +235,9 @@ together into ash. Measured on 2026-12-26, battles 5, 7, 9 and 10, both sides "n
 **The field of banners** (in place of others in battles 5, 7 and 11, in one battle of each league, and in free battles): two war banners for each side in the middle, with kegs near them. Measured on 2026-12-27, battles 5, 7, 9, 10 and 11, both sides "normal":
 24 of 30 won after 8 rounds. Battles 9 and 10 are too easy there (12 of 12) and do not have it; in the others 12 of 18.
 
+**The witch's kitchen** (in place of others in battles 5 and 11, in one battle of each league, and in free battles): three cauldrons for each side, a spring, webs, and little cover. Measured on 2026-12-27, battles 5, 7 and 11, both sides "normal":
+31 of 41 won, all six cauldrons boil over in each battle, 4.6 times somebody is poisoned.
+
 **The edge** turns into lava from round 10 on (7 health), ring by ring. Until 0.29.0 it was round 8, which was too early for the maintainer; the law "closing in" went from round 5 to 7 with it.
 With round 10, battles 7 and 11, 24 battles: the longest took 15 rounds, 10 won. Before, with round 8, measured on 2026-12-26, battles 7 and 11, both sides "normal", 24 battles with the same seeds: the longest took 12 rounds
 instead of 15 and 17, and as many were won (12). With a middle that stays safe battles took as long as before, also when it began in round 6.
@@ -254,6 +258,7 @@ Measured on 2026-12-25, strong AI against normal: battles 2 to 12 78 % won (188 
 | Obstacle | Rule |
 |---|---|
 | Powder keg | Rolls 4 hexes when kicked. Blows up when it hits something, is shot at, or another blast reaches it: 14 attack on it and around it, friend and foe |
+| Poison cauldron | Rolls 3 hexes when kicked. Boils over when it hits something, is shot at, or a blast reaches it: poisons everybody on it and around it, 4 in each of three turns, friend and foe |
 | Wall | Half the damage from shots for whoever stands right behind it |
 | Crates | In the way until a blast sweeps them away or fire burns them down |
 | Palisade | As a wall, but made of wood |

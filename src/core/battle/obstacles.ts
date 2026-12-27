@@ -1,18 +1,18 @@
 // What stands on the board besides squads (GAME_DESIGN §6): kicking and shooting at it, and what goes off then.
-import type { BurnDef } from "../../story/types.ts";
+import type { BurnDef, PoisonDef } from "../../story/types.ts";
 import type { BattleEvent, RuleError } from "../commands.ts";
-import { distance, type Hex, type HexKey, hexKey } from "../hex.ts";
+import { distance, type Hex, type HexKey, hexKey, sameHex } from "../hex.ts";
 import { obstacleDef, type Rules, terrainDef } from "../rules.ts";
 import { burstDamageOf, shootsTo } from "./attack.ts";
 import { sound } from "./boom.ts";
 import { freeCaptive } from "./captive.ts";
-import { hurt, isSlippery, routed } from "./effects.ts";
+import { hurt, isSlippery, poisoned, routed } from "./effects.ts";
 import { afterFiring, boltPath, type EngineDef } from "./engine.ts";
 import { ignite } from "./fire.ts";
 import { pullLever } from "./lever.ts";
 import { openChest } from "./loot.ts";
 import { evenLuck, type Luck, withLuck } from "./luck.ts";
-import { type BattleState, heightAt, isStanding, type Squad } from "./state.ts";
+import { type BattleState, findSquad, heightAt, isStanding, type Squad } from "./state.ts";
 
 type Step = { readonly battle: BattleState; readonly events: readonly BattleEvent[] };
 
@@ -123,6 +123,7 @@ type Area = {
   /** Only a shot at the obstacle that stands there. */
   readonly shot?: boolean;
   readonly burn?: BurnDef;
+  readonly poison?: PoisonDef;
 };
 
 /** The obstacle on this hex goes off. */
@@ -151,9 +152,13 @@ export function explode(rules: Rules, before: BattleState, squad: Squad, first: 
         continue;
       }
       const reached = hexesAround(before, hex, blast.radius);
-      const damage = (other: Squad) => burstDamageOf(rules, before, other, blast.attack);
-      areas.push({ hexes: reached, damage, ...(blast.burn && { burn: blast.burn }) });
-      events.push({ type: "obstacleBurst", squad: squad.id, obstacle, hex, hexes: reached, shot });
+      const { attack, burn, poison } = blast;
+      const damage = (other: Squad) => (attack > 0 ? burstDamageOf(rules, before, other, attack) : 0);
+      areas.push({ hexes: reached, damage, ...(burn && { burn }), ...(poison && { poison }) });
+      events.push({
+        ...{ type: "obstacleBurst", squad: squad.id, obstacle, hex, hexes: reached, shot },
+        ...(attack === 0 && { gentle: true }),
+      });
     }
   }
   let battle: BattleState = events.length > 0 ? { ...before, obstacles } : before;
@@ -168,7 +173,15 @@ export function explode(rules: Rules, before: BattleState, squad: Squad, first: 
       ...routed(hit.loss.health, other.id),
     );
   }
-  for (const { hexes, burn } of areas) {
+  for (const { hexes, burn, poison } of areas) {
+    for (const { id, hex } of poison ? before.squads : []) {
+      const other = findSquad(battle, id);
+      if (!poison || !other || !isStanding(other) || !hexes.some((one) => sameHex(one, hex))) continue;
+      const after = poisoned(battle, squad.id, other, poison);
+      if (!after) continue;
+      battle = after.battle;
+      events.push(...after.events);
+    }
     if (!burn) continue;
     const lit = ignite(rules, battle, hexes, burn);
     battle = lit.battle;

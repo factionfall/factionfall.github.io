@@ -22,6 +22,9 @@ export function placeInfo(
   const rallying = obstacles.find(
     ({ id, rallies }) => rallies && board?.features.some((one) => one.obstacle === id),
   );
+  const venom = obstacles.find(
+    ({ id, blast }) => blast?.poison && board?.features.some((one) => one.obstacle === id),
+  )?.blast?.poison;
   const spreading = terrain.find(
     ({ id, spreads }) => spreads && board?.features.some((one) => one.terrain === id),
   );
@@ -49,6 +52,7 @@ export function placeInfo(
       : []),
     ...(board?.features.some((one) => one.obstacle && loaded.has(one.obstacle)) ? [t("ladder.engines")] : []),
     ...(board?.features.some((one) => one.obstacle && sounding.has(one.obstacle)) ? [t("ladder.booms")] : []),
+    ...(venom ? [t("ladder.poison", { ...venom })] : []),
     ...(rallying?.rallies ? [t("ladder.rallies", { percent: rallying.rallies })] : []),
     ...(board?.features.some(({ height }) => height)
       ? [t("ladder.hills", { percent: HIGH_GROUND, hexes: HIGH_RANGE })]
