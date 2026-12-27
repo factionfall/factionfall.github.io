@@ -103,6 +103,8 @@ export type BattleFrame = {
   readonly atEnd?: HTMLElement;
   /** Said while somebody else thinks, instead of the usual text. */
   readonly waiting?: string;
+  /** Begins with the AI on the side of the player, because it plays what is written down. False: no longer. */
+  readonly watching?: () => boolean;
   /** Shows the battle in three dimensions. */
   readonly models?: Models | null;
   /** Id of the map. */
@@ -345,6 +347,8 @@ export function openBattle(
     onError,
   });
 
+  if (frameOf.watching?.()) automatic.toggle(shown.viewer);
+
   const { sides } = battleNow();
   const pictures = models
     ? (unit: string, side: Side) => models.picture(unit, sides[side])
@@ -508,6 +512,7 @@ export function openBattle(
       draw = board.show;
       turn = board.turn;
       screen.update(shown);
+      screen.setAutomatic(automatic.has(shown.viewer));
       choose(NOTHING);
       session.start();
       // The enemy is heard first: that is what changes from battle to battle

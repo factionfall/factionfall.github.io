@@ -46,6 +46,7 @@ import {
   isBench,
   isPractice,
   isPuzzles,
+  isWatch,
   ladderFrom,
   ladderHash,
   onlineFrom,
@@ -59,6 +60,7 @@ import {
 import type { SaveEntry } from "./ui/savesScreen.ts";
 import { themeVars } from "./ui/theme.ts";
 import { type TitleScreen, titleScreen } from "./ui/titleScreen.ts";
+import { openRecording, openWatch } from "./watch.ts";
 
 const root = document.querySelector<HTMLElement>("#app");
 if (!root) throw new Error("index.html has no #app element");
@@ -257,6 +259,14 @@ const showFree = (story: StoryPack, def: LadderDef, models: Models | null) =>
     (on) => openFreeBattle(story, def, models, on),
   );
 
+const showWatch = (story: StoryPack, models: Models | null) =>
+  showAround(
+    story,
+    t("watch.title"),
+    (on) => openWatch(story, on),
+    (on) => openRecording(story, models, on),
+  );
+
 const showDaily = (story: StoryPack, def: LadderDef, models: Models | null) =>
   showAround(
     story,
@@ -414,6 +424,7 @@ async function openAddress(): Promise<void> {
       else if (builds && riddle !== null) showRiddle(story, builds, models, riddle);
       else if (builds && isBench(location.hash)) showBench(story, builds, models);
       else if (isPractice(location.hash)) showPractice(story);
+      else if (isWatch(location.hash)) showWatch(story, models);
       else if (isPuzzles(location.hash)) showPuzzles(story);
       else if (ladder) showLadder(story, ladder, models);
       else if (import.meta.env.WORLDS) await showWorlds(story, mine);

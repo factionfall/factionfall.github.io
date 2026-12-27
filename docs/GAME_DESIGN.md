@@ -445,7 +445,7 @@ The board of a battle can be drawn anew each time (`boards`): the same for both 
 | The AI cheats | It sees and pays the same as you. If a difficulty level gives bonuses, the menu lists them |
 | Long won, still 2 hours to go | Rivals offer surrender once you clearly dominate; the story can set an end, as the tide does in The Great Ebb |
 | Tedious routine | Quick battle, build queues, "next hero who can move" button |
-| No idea why I lost | Battle report: three turning points and what else was possible |
+| No idea why I lost | Battle report: three turning points and what else was possible. The battle can be kept as a file, watched again turn by turn, and taken over at any point |
 
 **Difficulty is set separately for the world map and for battles**, in any mix: someone who likes planning an empire but not
 fighting takes Storm for the world and Calm water for battles. Both use the same four levels; a story may rename them.

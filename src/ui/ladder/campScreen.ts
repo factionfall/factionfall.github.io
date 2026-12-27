@@ -12,6 +12,7 @@ import { el } from "../el.ts";
 import { withKey } from "../keys.ts";
 import { practiceLink, puzzlesLink } from "../practiceScreen.ts";
 import { fightHash, freeHash } from "../route.ts";
+import { watchLink } from "../watchScreen.ts";
 import type { UnitPicture } from "../world/worldInfo.ts";
 import { armyList, type OnSquad, squadPage } from "./armyPage.ts";
 import { badgeSection, freshBadges } from "./badgeCards.ts";
@@ -203,6 +204,7 @@ const morePage = (
       ...onslaughtLink(story, def),
       ...puzzlesLink(story),
       ...practiceLink(story),
+      watchLink(story),
     ),
   ),
   ...tallySection(story, def, state),

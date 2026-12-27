@@ -10,6 +10,7 @@ import { choiceCards } from "../choiceCards.ts";
 import { el } from "../el.ts";
 import { openBattles, practiceLink, puzzlesLink } from "../practiceScreen.ts";
 import { freeHash, storyHash } from "../route.ts";
+import { watchLink } from "../watchScreen.ts";
 import type { UnitPicture } from "../world/worldInfo.ts";
 import { badgeSection } from "./badgeCards.ts";
 import { chronicleSection, farthestText } from "./chronicle.ts";
@@ -94,6 +95,7 @@ export function ladderSetup(
       ...onslaughtLink(story, def),
       ...puzzlesLink(story),
       ...practiceLink(story),
+      watchLink(story),
     ),
     ...(victories > 0 ? [el("p", { class: "muted" }, victoriesText(def, victories))] : []),
     choiceCards("faction", t("ladder.faction"), factions, choice.faction, (faction) => {

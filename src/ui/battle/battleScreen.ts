@@ -80,6 +80,7 @@ export function battleScreen(
     readonly beside?: HTMLElement;
     readonly atEnd?: HTMLElement;
     readonly waiting?: string;
+    readonly watching?: () => boolean;
   },
   letters: ReadonlyMap<string, string>,
   portraits: Portraits,
@@ -284,6 +285,8 @@ export function battleScreen(
       end.textContent = t(battle.moved ? "battle.endTurn" : "battle.defend");
       retreat.offer(can("retreat"));
       if (shown.kind === "waiting" && frame.waiting) card.show(el("p", { class: "muted" }, frame.waiting));
+      else if (shown.kind === "automatic" && frame.watching?.())
+        card.show(el("p", { class: "muted" }, t("watch.running")));
       else card.show(...infoOf(story, battle, action, shown));
       boons.update(view, busy);
     },

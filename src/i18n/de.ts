@@ -222,6 +222,22 @@ export const de = {
   "riddle.solved": "✓ Gelöst!",
   "battle.puzzle": "Rätsel: Besiege alle in dieser Runde",
   "battle.puzzleLeft": "noch {count} am Zug",
+  "watch.title": "Kampf ansehen",
+  "watch.save": "Kampf als Datei",
+  "watch.intro":
+    "Öffne die Datei eines Kampfes, von dir oder von jemand anderem. Er läuft noch einmal ab, genau wie gespielt. Mit „Selbst spielen“ übernimmst du, wann du willst, und machst es besser.",
+  "watch.how": "Eine Datei bekommst du am Ende jedes Kampfes mit „Kampf als Datei“.",
+  "watch.open": "Datei öffnen",
+  "watch.last": "Zuletzt geöffnet: {attacker} gegen {defender}, {rounds} Runden.",
+  "watch.again": "Noch einmal ansehen",
+  "watch.running": "Aufzeichnung. Mit „Selbst spielen“ übernimmst du ab hier.",
+  "watch.error.noSave": "In dieser Datei steckt kein Kampf. Wähle eine andere.",
+  "watch.error.otherStory": "Dieser Kampf gehört zu einer anderen Geschichte. Öffne ihn dort.",
+  "watch.error.newer":
+    "Dieser Kampf kommt aus einer neueren Version. Aktualisiere zuerst auf der Startseite.",
+  "watch.error.older":
+    "Dieser Kampf wurde mit anderen Regeln gespielt, in einer anderen Version. Er lässt sich hier nicht mehr abspielen.",
+  "watch.error.damaged": "Diese Datei ist beschädigt. Lass sie dir noch einmal schicken.",
   "practice.title": "Übungen",
   "practice.intro": "Kleine Kämpfe mit je einer Idee. Am besten der Reihe nach.",
   "practice.leave": "← Zurück",

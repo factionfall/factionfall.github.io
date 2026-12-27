@@ -301,6 +301,7 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] Puzzles that players build, solve and pass on with a link, suggested by the maintainer (GD §6, D115)
 - [x] Room in the budget for code: unused shaders of three.js are left out, 317 instead of 329 KB (D116)
 - [x] Once in a battle the last turn begins anew, suggested by the maintainer (GD §7, D117)
+- [x] Battles as files: save one at its end, pass it on, watch it turn by turn and take over at any point (GD §7, D118)
 - [ ] More that only this mode can do (`docs/stories/arena.md` §5), after the maintainer has played it
 - [ ] The Great Ebb in three dimensions as well, if the maintainer likes the look
 

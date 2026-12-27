@@ -2,25 +2,50 @@
 import { type BattleFrame, type OpenBattle, openBattle } from "./battle.ts";
 import { battleGame } from "./core/battle/fromStory.ts";
 import type { BattleState } from "./core/battle/state.ts";
-import { type BattleEvent, battleEvents } from "./core/commands.ts";
+import { createPrompter, toRecording } from "./core/battleFile.ts";
+import { type BattleEvent, battleEvents, type Command } from "./core/commands.ts";
 import type { GameState } from "./core/state.ts";
 import { storyText, t } from "./i18n/i18n.ts";
 import type { Models } from "./models.ts";
-import { localSession } from "./session/local.ts";
+import { offerFile } from "./platform/files.ts";
+import { type ChooseCommand, localSession } from "./session/local.ts";
 import { workerAi } from "./session/workerAi.ts";
 import type { BattleDef, StoryPack } from "./story/types.ts";
 import type { Opponent } from "./ui/battle/setupScreen.ts";
+import { button } from "./ui/button.ts";
 import { backLink } from "./ui/practiceScreen.ts";
+
+/** `recorded`: the commands of another battle that began like this one. It goes the same way until somebody takes over. */
+export type SingleFrame = Omit<BattleFrame, "watching"> & { readonly recorded?: readonly Command[] };
 
 /** `onDecided`: once, as soon as there is a winner, with all events, while the player still looks at the board. */
 export function playBattle(
   story: StoryPack,
   state: GameState,
-  frame: BattleFrame,
+  { recorded, ...frame }: SingleFrame,
   onDecided: (battle: BattleState, events: readonly BattleEvent[]) => void = () => {},
 ): OpenBattle {
   const ai = workerAi(story);
-  const session = localSession({ rules: story, state, ai: ai.choose, onError: frame.onError });
+  const prompter = createPrompter(recorded ?? []);
+  const choose: ChooseCommand = async (...asked) => prompter.next() ?? ai.choose(...asked);
+  let now = state;
+  let commands: readonly Command[] = [];
+  const session = localSession({
+    rules: story,
+    state,
+    ai: choose,
+    onError: frame.onError,
+    onStep(next, command, back = 1) {
+      now = next;
+      commands = command ? [...commands, command] : commands.slice(0, -back);
+      prompter.step(command, back);
+    },
+  });
+  const save = button(t("watch.save"), () => {
+    const file = toRecording(story, now, { from: state, commands }, frame.place);
+    const day = new Date().toISOString().slice(0, 10);
+    offerFile(`herotactics-${story.id}-${day}.json`, JSON.stringify(file)).catch(frame.onError);
+  });
   let decided = false;
   /** One entry for each update that was not taken back. */
   const all: (readonly BattleEvent[])[] = [];
@@ -32,7 +57,17 @@ export function playBattle(
     decided = true;
     onDecided(battle, all.flat());
   });
-  const battle = openBattle(story, session, ai, frame);
+  const battle = openBattle(
+    story,
+    session,
+    { ...ai, choose },
+    {
+      ...frame,
+      // A puzzle is about finding out
+      ...(!state.battle?.deadline && !recorded && { atEnd: save }),
+      ...(recorded && { watching: () => prompter.next() !== null }),
+    },
+  );
   return {
     element: battle.element,
     start() {
