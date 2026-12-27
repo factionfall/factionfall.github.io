@@ -370,7 +370,11 @@ So an army grows and still loses one day; what counts is how far it gets.
 A squad can be let go for a part of what it has cost (`refund`), except the last one: it makes room for somebody else, and it always costs something.
 Two experienced squads of different roles can become one strong one (`merges`): that frees a place, and the player gives up two ways to fight for one that takes a lot.
 A ladder lists the ways: who can go them, what they become, from which battle on and for how much. Who the two are decides the result, and whoever has merged can go on merging
-where there is a way for them. Roles that only come from merging are never for sale. The camp shows what becomes of whom before anybody has to decide.
+where there is a way for them. Roles that only come from merging are never for sale. The camp shows what becomes of whom before anybody has to decide. Whoever can only come about this way has a star ✦ for each tier (`tier`), at the name, above the head
+and in the order of turns, and with each tier one more thing to do. The stars ★ of the ranks are others.
+**The talent tree** (`perks`, `core/ladderPerks.ts`): from a level on, whoever has no rank left to rise to learns talents for points that only few victories bring. Branches are learned from
+the beginning, each squad only so many in all. A gift that somebody has already gets better instead of being there twice. Points are never lost: they come back when somebody merges or
+leaves, so that nobody has to be afraid of spending them.
 Squads have names (`names`) and remember their deeds: battles, damage, routed enemies and beaten leaders (`core/ladderDeeds.ts`). After each battle the camp names the best one. That changes nothing
 in a battle; it is the reason to miss somebody.
 **The camp** (`src/ui/ladder/campScreen.ts`) has a menu with a page each for the next battle, the army, whoever can join, the equipment and everything else; marks say where the purse is enough for something.

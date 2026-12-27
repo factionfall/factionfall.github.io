@@ -361,6 +361,7 @@ collecting over many battles would soon be work. **Every victory has to lead to 
 | Larger talent trees | A third talent on the third rank (§3) | 3 ✅ |
 | Merging | Two of different roles, both at least of the second rank, become a colossus of the third for 3 gems, or a master, a legend, a titan (below) | 3 ✅ |
 | Equipment | One piece each, for whoever needs it most (§7) | 4 ✅ |
+| Talent tree | From level 5 on, three branches of three talents, 1, 2 and 3 points, 5 talents each at most (`perks.ts`) | 6 ✅ |
 | Bosses | Lead three kinds of battles (§8) | 5 ✅ |
 | Seals | A second currency that only bosses bring (§9) | 5 ✅ |
 
@@ -399,8 +400,14 @@ ability comes from the people. None of them can be recruited or has ranks; what 
 | Legend | Conqueror | Bulwark and striker | Wards and gathers force | 8 | 14 |
 | Titan | Titan | Two different legends | All three, force after 2 turns, cannot be shoved | 12 | 30 |
 
+Each tier is one star and one more thing to do: masters ✦ have two (the gift and what their people can do), legends ✦✦ three, a titan ✦✦✦ four.
+
 A pair that fits several masters chooses. A titan is eight fighters and more than 130 gems, so it is a goal for the leagues. First measurement on 2026-12-27, league 1, battles 2, 3 and 5,
 everything unlocked: 13 of 17 won without merging, 17 of 18 with merging whenever possible (`--merge all`; a small sample, about ± 20 points).
+
+**Talent tree** (`perks.ts`): wrath (attack, at the end gathering force), bastion (health and armour, at the end warding off 2 hits from oneself), command (speed, at the end rousing others). Points:
+1 for each leader in the tournament, in each league 1 for the third battle and 2 for the leader, 3 with long odds. So a whole branch takes two leagues, and the points are a reason
+to dare more. An old fighter who never merges can get a master's gift this way.
 
 ## 7. Equipment
 

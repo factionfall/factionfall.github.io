@@ -9,6 +9,7 @@ import { models } from "./look/models.ts";
 import { music } from "./look/music.ts";
 import { sounds } from "./look/sounds.ts";
 import { theme } from "./look/theme.ts";
+import { perks } from "./perks.ts";
 import { puzzleMaps, puzzles } from "./puzzles.ts";
 import { obstacles, terrain } from "./terrain.ts";
 import { de } from "./texts/de.ts";
@@ -23,6 +24,7 @@ export default {
     { id: "timber", role: "build" },
     { id: "gems", role: "rare" },
     { id: "seals", role: "rare" },
+    { id: "talent-points", role: "rare" },
   ],
   terrain,
   obstacles,
@@ -34,6 +36,7 @@ export default {
   maps: [...maps, ...puzzleMaps],
   boards,
   items,
+  perks,
   boons,
   battles: [...lessons, ...puzzles],
   ladders: [ladder],

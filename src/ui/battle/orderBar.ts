@@ -23,7 +23,7 @@ export function orderBar(
   const element = el("ol", { class: "order-bar", attrs: { "aria-label": t("battle.order") } });
 
   const chip = (battle: BattleState, squad: Squad, active: boolean) => {
-    const { health } = unitDef(story, squad.unit);
+    const { health, tier = 0 } = unitDef(story, squad.unit);
     const leads = isCaptain(battle, squad);
     const values = t("squad.health", { health: squad.health, most: health });
     const name = [
@@ -41,7 +41,12 @@ export function orderBar(
         {
           class: `order-chip ${squad.side}${active ? " active" : ""}${leads ? " captain" : ""}`,
           vars: colour ? { "--faction": colour } : {},
-          attrs: { type: "button", "aria-label": name, title: name },
+          attrs: {
+            type: "button",
+            "aria-label": name,
+            title: name,
+            ...(tier > 0 && { "data-stars": "✦".repeat(tier) }),
+          },
           on: { click: () => onInspect(squad.hex) },
         },
         portraits(kindOf(squad.unit), squad.side) ?? el("strong", {}, letters.get(kindOf(squad.unit)) ?? "?"),

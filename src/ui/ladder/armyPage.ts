@@ -11,6 +11,7 @@ import { el } from "../el.ts";
 import type { UnitPicture } from "../world/worldInfo.ts";
 import type { OnGear } from "./gearCards.ts";
 import { itemName, itemTexts } from "./gearCards.ts";
+import { type OnLearn, perkTree } from "./perkCards.ts";
 import {
   calledText,
   gains,
@@ -27,6 +28,7 @@ export type OnSquad = {
   readonly onSquad: (id: string | null) => void;
   readonly onRise: (id: string, unit: string) => void;
   readonly onTrain: (id: string) => void;
+  readonly onLearn: OnLearn;
   readonly onDismiss: (id: string) => void;
   readonly onGive: OnGear["onGive"];
 };
@@ -105,6 +107,7 @@ export function squadPage(
       below: training(story, def, state, squad, on.onTrain),
     }),
     tree(story, state, squad, called, on.onRise),
+    ...perkTree(story, def, state, squad, called, on.onLearn),
     ...carries(story, def, state, squad, called, on.onGive),
     ...leaving(story, def, state, squad, called, on.onDismiss),
   ];

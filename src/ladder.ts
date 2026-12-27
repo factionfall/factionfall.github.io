@@ -24,6 +24,7 @@ import { nameOf, tally } from "./core/ladderDeeds.ts";
 import { buy, give } from "./core/ladderGear.ts";
 import { merge } from "./core/ladderMerge.ts";
 import { takeOrder } from "./core/ladderOrders.ts";
+import { learn } from "./core/ladderPerks.ts";
 import { readLadder } from "./core/ladderRead.ts";
 import { settleWager, stake } from "./core/ladderWager.ts";
 import { stepsOf } from "./core/ladderWays.ts";
@@ -195,6 +196,7 @@ export function openCamp(
     onBuy: (item) => decide(buy(story, def, state, item)),
     onGive: (item, id) => decide(give(story, state, item, id)),
     onTrain: (id) => decide(train(story, def, state, id)),
+    onLearn: (id, perk) => decide(learn(story, def, state, id, perk)),
     onGoOn: () => {
       news = null;
       place = START;

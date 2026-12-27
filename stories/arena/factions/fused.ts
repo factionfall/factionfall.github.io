@@ -3,7 +3,8 @@
 //   herald   rouses others     from a caster or specialist
 //   bulwark  wards off hits    from a guard or colossus
 //   striker  gathers force     from a fighter or shooter
-// Two of those become a legend with the gifts of both, and two legends a titan with all three.
+// Two of those become a legend with the gifts of both, and two legends a titan with all three. Each tier is a star and one more
+// thing that they can do: masters two, legends three, a titan four.
 import type { UnitAbilityDef, UnitDef } from "../../../src/story/types.ts";
 
 export const FACTIONS = ["humans", "orcs", "darkelves", "demons", "dwarves", "necromancers"] as const;
@@ -57,6 +58,7 @@ type Values = Pick<UnitDef, "health" | "attack" | "armour" | "speed" | "initiati
 type Role = Values &
   Pick<UnitDef, "charge" | "steady"> & {
     readonly end: string;
+    readonly tier: number;
     /** Everything that went into one: prices of recruiting and rising, and of every merging. For free armies and refunds. */
     readonly worth: number;
     readonly gifts: readonly UnitAbilityDef[];
@@ -70,31 +72,101 @@ const ward: UnitAbilityDef = { use: "ward", range: 1, hits: 3, reload: 3 };
 /** In the order of their roles, after those that can be recruited. */
 const ROLES: readonly Role[] = [
   {
-    ...{ end: "herald", worth: 20, health: 56, attack: 13, armour: 2, speed: 3, initiative: 8, range: 3 },
+    ...{
+      end: "herald",
+      tier: 1,
+      worth: 20,
+      health: 56,
+      attack: 13,
+      armour: 2,
+      speed: 3,
+      initiative: 8,
+      range: 3,
+    },
     ...{ gifts: [rouse], also: "magic" },
   },
   {
-    ...{ end: "bulwark", worth: 20, health: 76, attack: 13, armour: 4, speed: 3, initiative: 5, range: 1 },
+    ...{
+      end: "bulwark",
+      tier: 1,
+      worth: 20,
+      health: 76,
+      attack: 13,
+      armour: 4,
+      speed: 3,
+      initiative: 5,
+      range: 1,
+    },
     ...{ gifts: [ward], also: "force" },
   },
   {
-    ...{ end: "striker", worth: 20, health: 62, attack: 15, armour: 3, speed: 4, initiative: 9, range: 2 },
-    ...{ gifts: [], charge: { turns: 3, percent: 200 } },
+    ...{
+      end: "striker",
+      tier: 1,
+      worth: 20,
+      health: 62,
+      attack: 15,
+      armour: 3,
+      speed: 4,
+      initiative: 9,
+      range: 2,
+    },
+    ...{ gifts: [], also: "force", charge: { turns: 3, percent: 200 } },
   },
   {
-    ...{ end: "guardian", worth: 54, health: 112, attack: 18, armour: 4, speed: 3, initiative: 7, range: 2 },
-    gifts: [rouse, { ...ward, range: 2 }],
+    ...{
+      end: "guardian",
+      tier: 2,
+      worth: 54,
+      health: 112,
+      attack: 18,
+      armour: 4,
+      speed: 3,
+      initiative: 7,
+      range: 2,
+    },
+    ...{ gifts: [rouse, { ...ward, range: 2 }], also: "magic" },
   },
   {
-    ...{ end: "marshal", worth: 54, health: 98, attack: 21, armour: 3, speed: 4, initiative: 10, range: 2 },
+    ...{
+      end: "marshal",
+      tier: 2,
+      worth: 54,
+      health: 98,
+      attack: 21,
+      armour: 3,
+      speed: 4,
+      initiative: 10,
+      range: 2,
+    },
     ...{ gifts: [rouse], also: "magic", charge: { turns: 3, percent: 200 } },
   },
   {
-    ...{ end: "conqueror", worth: 54, health: 118, attack: 21, armour: 5, speed: 3, initiative: 6, range: 1 },
+    ...{
+      end: "conqueror",
+      tier: 2,
+      worth: 54,
+      health: 118,
+      attack: 21,
+      armour: 5,
+      speed: 3,
+      initiative: 6,
+      range: 1,
+    },
     ...{ gifts: [ward], also: "force", charge: { turns: 3, percent: 200 } },
   },
   {
-    ...{ end: "titan", worth: 138, health: 190, attack: 30, armour: 6, speed: 3, initiative: 8, range: 2 },
+    ...{
+      end: "titan",
+      tier: 3,
+      worth: 138,
+      health: 190,
+      attack: 30,
+      armour: 6,
+      speed: 3,
+      initiative: 8,
+      range: 2,
+    },
     ...{ gifts: [rouse, { ...ward, range: 2 }], charge: { turns: 2, percent: 200 }, steady: true },
   },
 ];
@@ -125,3 +197,6 @@ export const fused: Readonly<Record<Faction, readonly UnitDef[]>> = {
   dwarves: unitsOf("dwarves"),
   necromancers: unitsOf("necromancers"),
 };
+
+/** Stars by the end of the id. */
+export const tiers: ReadonlyMap<string, number> = new Map(ROLES.map(({ end, tier }) => [end, tier]));

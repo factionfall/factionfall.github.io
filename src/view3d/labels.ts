@@ -10,6 +10,8 @@ export type TagText = {
   readonly full: number;
   /** Least and most that is left after what is being chosen, from 0 to 1. */
   readonly after: readonly [number, number] | null;
+  /** How many times it has merged: "✦✦". */
+  readonly stars: string;
   /** What is on the squad, as short signs. */
   readonly signs: string;
   readonly forecast: string | null;
@@ -88,6 +90,7 @@ export class Labels {
   private create(): Tag {
     const root = make("board-tag", this.element);
     const forecast = make("board-forecast", root);
+    const stars = make("board-stars", root);
     const signs = make("board-signs", root);
     const bar = make("board-bar", root);
     const [left, unsure] = [make("board-left", bar), make("board-unsure", bar)];
@@ -107,6 +110,7 @@ export class Labels {
         unsure.style.left = left.style.width;
         unsure.style.width = `${100 * Math.max(0, Math.max(most, text.full) - least)}%`;
         number.textContent = String(text.health);
+        stars.textContent = text.stars;
         signs.textContent = text.signs;
         forecast.textContent = text.forecast ?? "";
       },

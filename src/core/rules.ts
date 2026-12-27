@@ -5,6 +5,7 @@ import type {
   HeroDef,
   ItemDef,
   ObstacleDef,
+  PerkDef,
   SkillDef,
   SpellDef,
   StoryPack,
@@ -22,15 +23,20 @@ export function unitDef(rules: Rules, id: string): UnitDef {
 }
 
 const CARRIES = "+";
+const LEARNED = "~";
 /** A unit that carries something is one of its own for the rules: "archer+boots". Nothing else has to know of it. */
 export const wearing = (unit: string, item: string | null): string =>
   item === null ? unit : `${unit}${CARRIES}${item}`;
-/** Without what it carries: for names and pictures. */
-export const kindOf = (unit: string): string => unit.split(CARRIES)[0] ?? unit;
+/** The same for what it has learned: "archer~aim~calm". Before it gets something to carry. */
+export const skilled = (unit: string, perks: readonly string[] = []): string =>
+  [unit, ...perks].join(LEARNED);
+/** Without what it carries and what it has learned: for names and pictures. */
+export const kindOf = (unit: string): string => unit.split(/[+~]/)[0] ?? unit;
 /** Null: it carries nothing. */
 export const itemOf = (unit: string): string | null => unit.split(CARRIES)[1] ?? null;
 
 export const itemDef = (rules: Rules, id: string): ItemDef => find("item", rules.items ?? [], id);
+export const perkDef = (rules: Rules, id: string): PerkDef => find("perk", rules.perks ?? [], id);
 
 const armed = new WeakMap<object, Map<string, UnitDef>>();
 function equipped(rules: Rules, id: string): UnitDef {
@@ -39,20 +45,38 @@ function equipped(rules: Rules, id: string): UnitDef {
   const before = all.get(id);
   if (before) return before;
   const [unit, item] = [find("unit", rules.units, kindOf(id)), itemOf(id)];
-  if (item === null) throw new Error(`Unknown unit "${id}"`);
-  const {
-    health = 0,
-    attack = 0,
-    armour = 0,
-    speed = 0,
-    range = 0,
-    initiative = 0,
-    ability,
-  } = itemDef(rules, item);
+  const [, ...perks] = (id.split(CARRIES)[0] ?? id).split(LEARNED);
+  if (item === null && perks.length === 0) throw new Error(`Unknown unit "${id}"`);
+  const learned = perks.reduce((now, perk) => withPerk(now, perkDef(rules, perk)), unit);
+  const def = { ...(item === null ? learned : withItem(learned, itemDef(rules, item))), id };
+  all.set(id, def);
+  return def;
+}
+
+function withPerk(unit: UnitDef, { ability, charge, steady, ...values }: PerkDef): UnitDef {
+  const same = unit.abilities?.some(({ use }) => use === ability?.use);
+  const abilities = unit.abilities?.map((one) => {
+    if (one.use !== ability?.use || !one.reload) return one;
+    const { reload, ...always } = one;
+    return reload > 1 ? { ...one, reload: reload - 1 } : always;
+  });
+  return {
+    ...withItem(
+      { ...unit, ...(abilities && { abilities }) },
+      { ...values, ...(!same && ability && { ability }) },
+    ),
+    ...(charge && {
+      charge: unit.charge ? { ...unit.charge, percent: unit.charge.percent + charge.percent } : charge,
+    }),
+    ...(steady && { steady }),
+  };
+}
+
+function withItem(unit: UnitDef, item: Omit<ItemDef, "id" | "cost">): UnitDef {
+  const { health = 0, attack = 0, armour = 0, speed = 0, range = 0, initiative = 0, ability } = item;
   const abilities = [...(unit.abilities ?? []), ...(ability ? [ability] : [])];
-  const def: UnitDef = {
+  return {
     ...unit,
-    id,
     health: Math.max(1, unit.health + health),
     attack: Math.max(1, unit.attack + attack),
     armour: Math.max(0, unit.armour + armour),
@@ -62,8 +86,6 @@ function equipped(rules: Rules, id: string): UnitDef {
     // Last, because commands name abilities by position
     ...(abilities.length > 0 && { abilities }),
   };
-  all.set(id, def);
-  return def;
 }
 
 /** Undefined for an ordinary unit. */

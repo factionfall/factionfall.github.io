@@ -17,7 +17,7 @@ export function unitLooks(story: StoryPack, letters: ReadonlyMap<string, string>
   ].map((unit) => ({ ...unit, attack: strikePower(story, unit.id) }));
   return new Map(
     units.map((unit) => {
-      const { id, key, health, attack, armour, charge } = unit;
+      const { id, key, health, attack, armour, charge, tier } = unit;
       const [figure, build] = [figures[key] ?? null, buildOf(unit, units)];
       const range = strikeRange(story, id);
       return [
@@ -31,6 +31,7 @@ export function unitLooks(story: StoryPack, letters: ReadonlyMap<string, string>
           armour,
           range,
           ...(charge && { charge }),
+          ...(tier && { tier }),
         },
       ];
     }),

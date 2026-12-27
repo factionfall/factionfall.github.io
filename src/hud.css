@@ -81,6 +81,12 @@
   text-align: center;
 }
 
+.board-stars {
+  color: #ffd24a;
+  font-size: 1.27em;
+  letter-spacing: 0.05em;
+}
+
 .board-signs {
   font-size: 1.09em;
 }
@@ -479,6 +485,24 @@
   font-size: 1rem;
   line-height: 1;
   text-shadow: 0 0 3px #000;
+}
+
+/* Whoever has merged, once for each time */
+.order-chip[data-stars] {
+  position: relative;
+}
+
+.order-chip[data-stars]::after {
+  content: attr(data-stars);
+  position: absolute;
+  top: -0.375rem;
+  left: -0.125rem;
+  color: #ffd24a;
+  font-size: 0.8rem;
+  line-height: 1;
+  text-shadow:
+    0 0 3px #000,
+    0 0 2px #000;
 }
 
 /* The same colour as the arrow on the board */

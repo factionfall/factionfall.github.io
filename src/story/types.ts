@@ -27,6 +27,8 @@ export type StoryPack = {
   // Series of battles with an army that grows. Missing = none
   // What squads of a ladder can carry
   readonly items?: readonly ItemDef[];
+  // What squads of a ladder can learn (`perks` there). Missing = nothing
+  readonly perks?: readonly PerkDef[];
   // What an army can get between two waves of an onslaught. Missing = nothing
   readonly boons?: readonly BoonDef[];
   readonly ladders?: readonly LadderDef[];
@@ -190,11 +192,13 @@ export type UnitDef = {
   readonly fury?: number;
   // Gathers force: once so many of its turns have begun, its next attack does so much more damage, in percent. Then anew
   readonly charge?: ChargeDef;
+  // How many times others have merged to become this. Shown as so many stars wherever it stands. Missing = never
+  readonly tier?: number;
   // What becomes of the ground around it when it falls below half of its health
   readonly upheaval?: UpheavalDef;
   // What sets it apart from the others that the same unit can become. Text: "talent.<id>", shared by many units
   readonly talent?: string;
-  // One or two (GAME_DESIGN §6). Commands name them by position
+  // One or two, more for those who have merged (GAME_DESIGN §6). Commands name them by position
   readonly abilities?: readonly UnitAbilityDef[];
 };
 
@@ -215,6 +219,15 @@ export type ItemDef = {
   readonly ability?: UnitAbilityDef;
   // Only for whoever attacks from afar anyway
   readonly far?: true;
+};
+
+// A talent of the tree in a ladder. Those with the same `branch` are learned one after the other, in this order. Values are added
+// to those of the unit. ability: whoever can do that already pauses one turn less after it instead. charge: whoever gathers force
+// already gets the percent on top of it. Texts: "perk.<id>" and "branch.<branch>"
+export type PerkDef = Omit<ItemDef, "far"> & {
+  readonly branch: string;
+  readonly charge?: ChargeDef;
+  readonly steady?: true;
 };
 
 // Catalogue in core/battle/abilities.ts. range: 0 = only itself, missing = range of the normal attack
@@ -624,6 +637,9 @@ export type LadderDef = {
   readonly gear?: readonly { readonly item: string; readonly from: number }[];
   // What squads on the highest rank go on learning. Missing = nothing
   readonly levels?: LadderLevelsDef;
+  // From which level on squads learn from the `perks` of the story, and how many each at most. The points are a resource like
+  // any other. Needs `levels`. Text "perks.from": where the points come from. Missing = they never do
+  readonly perks?: { readonly level: number; readonly most: number };
   // By faction: proper names for the squads, the same in every language. Squads keep the position, so add only at the end.
   // At least `limit` of them. With names squads also remember their deeds. Missing = squads are only what they are
   readonly names?: Readonly<Record<string, readonly string[]>>;

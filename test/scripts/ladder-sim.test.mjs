@@ -81,6 +81,12 @@ test("every faction of the arena has the same roles in three ranks", async () =>
       ["herald", "bulwark", "striker", "guardian", "marshal", "conqueror", "titan"],
       faction,
     );
+    // A star for each tier, and with each one more thing to do
+    for (const unit of fused.map((id) => arena.units.find((one) => one.id === id))) {
+      const { tier, abilities = [], charge, steady } = unit;
+      assert.equal(abilities.length + (charge ? 1 : 0) + (steady ? 1 : 0), tier + 1, unit.id);
+      assert.ok(arena.texts.de[`unit.${unit.id}`].endsWith(` ${"✦".repeat(tier)}`), unit.id);
+    }
     for (const id of recruits) {
       const ranks = [id, `${id}.2`, `${id}.3`].map((unit) => arena.units.find((one) => one.id === unit));
       assert.ok(ranks.every(Boolean), id);

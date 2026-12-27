@@ -5,6 +5,7 @@ import { everybody } from "./battle/reserves.ts";
 import type { BattleState } from "./battle/state.ts";
 import { addDeeds, bestOf, type Deeds, type Feat, freshName } from "./ladderDeeds.ts";
 import { putAway } from "./ladderGear.ts";
+import { pointsOf } from "./ladderPerks.ts";
 import { otherWay, usualStep } from "./ladderWays.ts";
 import { type Rules, unitDef } from "./rules.ts";
 import type { Difficulty, FactionId } from "./state.ts";
@@ -16,6 +17,8 @@ export type LadderSquad = {
   readonly experience: number;
   /** Beyond the highest rank, missing = 0. */
   readonly level?: number;
+  /** What it has learned from the talent tree, in this order. Missing = nothing. */
+  readonly perks?: readonly string[];
   /** Position in `names` of the ladder. Missing = none, or from before there were any. */
   readonly name?: number;
   /** Missing = none so far. */
@@ -235,12 +238,17 @@ export function worthOf(rules: Rules, unit: string): Amounts {
   return former === undefined ? costOf(rules, unit) : sumOf(worthOf(rules, former), costOf(rules, unit));
 }
 
-/** What comes back when somebody leaves: a part of everything that was paid for them, rounded down. */
-export function refundOf(rules: Rules, def: LadderDef, { unit, level = 0 }: LadderSquad): Amounts {
+/** What comes back when somebody leaves: a part of everything that was paid for them, rounded down, and what was learned. */
+export function refundOf(
+  rules: Rules,
+  def: LadderDef,
+  { unit, level = 0, perks = [] }: LadderSquad,
+): Amounts {
   let paid = worthOf(rules, unit);
   for (let now = 0; now < level; now++) paid = sumOf(paid, def.levels?.cost ?? {});
   const part = (amount: number) => Math.floor((amount * (def.refund ?? 0)) / 100);
-  return Object.fromEntries(Object.entries(paid).map(([resource, amount]) => [resource, part(amount)]));
+  const back = Object.fromEntries(Object.entries(paid).map(([resource, amount]) => [resource, part(amount)]));
+  return sumOf(back, pointsOf(rules, { perks }));
 }
 
 /** What a unit was one rank before, undefined on the first one. */

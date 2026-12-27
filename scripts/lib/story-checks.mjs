@@ -72,6 +72,8 @@ export function contentIds(pack) {
     law: [...new Set((pack.ladders ?? []).flatMap(({ laws = [] }) => ids(laws)))],
     doctrine: [...new Set((pack.ladders ?? []).flatMap(({ doctrines }) => ids(doctrines?.kinds ?? [])))],
     item: ids(pack.items ?? []),
+    perk: ids(pack.perks ?? []),
+    branch: [...new Set((pack.perks ?? []).map(({ branch }) => branch))],
     boon: ids(pack.boons ?? []),
     talent: [...new Set(pack.units.flatMap(({ talent }) => talent ?? []))],
     building: ids(pack.buildings),
@@ -193,15 +195,20 @@ function checkValues(pack) {
   for (const { id, moveCost, chasm } of terrain) {
     if (chasm && moveCost !== null) problems.push(`terrain.${id}: a chasm needs the moveCost null`);
   }
-  for (const item of pack.items ?? []) {
-    const { id, cost, far, ability, ...values } = item;
-    problems.push(...checkAmounts(`item.${id}: cost`, cost, resources));
-    // The sign keeps unit and item apart in `wearing()`
-    if (id.includes("+")) problems.push(`item.${id}: "+" is not allowed`);
-    if (ability) problems.push(...checkAbilities(`item.${id}`, [ability], terrain));
-    if (!ability && Object.keys(values).length === 0) problems.push(`item.${id}: does nothing`);
+  const pieces = [
+    ...(pack.items ?? []).map((one) => ["item", one]),
+    ...(pack.perks ?? []).map((one) => ["perk", one]),
+  ];
+  for (const [kind, { id, cost, far, ability, charge, steady, branch: _, ...values }] of pieces) {
+    const at = `${kind}.${id}`;
+    problems.push(...checkAmounts(`${at}: cost`, cost, resources), ...checkCharge(at, charge));
+    // The signs keep a unit apart from what it carries and what it has learned
+    if (/[+~]/.test(id)) problems.push(`${at}: "+" and "~" are not allowed`);
+    if (ability) problems.push(...checkAbilities(at, [ability], terrain));
+    if (!ability && !charge && !steady && Object.keys(values).length === 0)
+      problems.push(`${at}: does nothing`);
     for (const [name, value] of Object.entries(values))
-      if (!Number.isSafeInteger(value) || value === 0) problems.push(`item.${id}: ${name} ${value}`);
+      if (!Number.isSafeInteger(value) || value === 0) problems.push(`${at}: ${name} ${value}`);
   }
   for (const { id, order } of pack.factions) {
     const { use: _use, id: _id, ...values } = order ?? {};
@@ -549,7 +556,7 @@ function checkUnit(
   terrain,
 ) {
   const problems = [
-    ...checkAbilities(at, abilities, terrain),
+    ...checkAbilities(at, abilities, terrain, abilitiesFor(values.tier)),
     ...checkCharge(at, charge),
     ...checkUpheaval(at, upheaval, terrain),
   ];
@@ -609,11 +616,12 @@ const ABILITIES = {
   ward: ["hits"],
 };
 const MAX_ABILITIES = 2;
+// Whoever is a merger of mergers has one more (GAME_DESIGN §6)
+const abilitiesFor = (tier = 0) => MAX_ABILITIES + (tier > 1 ? 1 : 0);
 
-function checkAbilities(unit, abilities, terrain) {
+function checkAbilities(unit, abilities, terrain, most = MAX_ABILITIES) {
   const problems = [];
-  if (abilities.length > MAX_ABILITIES)
-    problems.push(`${unit}: ${abilities.length} abilities, allowed: ${MAX_ABILITIES}`);
+  if (abilities.length > most) problems.push(`${unit}: ${abilities.length} abilities, allowed: ${most}`);
   abilities.forEach((ability, index) => {
     const at = `${unit}: ability ${index}`;
     problems.push(...checkEffect(at, ability, terrain));
@@ -1052,6 +1060,13 @@ function checkLadder(ladder, pack) {
       problems.push(`${at}: item ${item} is for sale from battle ${from}, which does not exist`);
   }
   problems.push(...checkMerges(ladder, pack).map((problem) => `${at}: merge: ${problem}`));
+  if (ladder.perks) {
+    const { level, most } = ladder.perks;
+    if (!(level >= 1 && level <= (ladder.levels?.most ?? 0)))
+      problems.push(`${at}: perks from level ${level}`);
+    if (!(Number.isSafeInteger(most) && most >= 1)) problems.push(`${at}: ${most} perks at most`);
+    if (!pack.perks?.length) problems.push(`${at}: the story has no perks`);
+  }
   problems.push(...checkTalents(ladder, pack).map((problem) => `${at}: ${problem}`));
   for (const faction of Object.keys(ladder.armies)) {
     if (!pack.factions.some(({ id }) => id === faction)) {
@@ -1287,6 +1302,7 @@ function checkTexts(pack) {
     ...lessons,
     ...intros,
     ...contentIds(pack).law.map((id) => `law.${id}.info`),
+    ...(pack.perks?.length ? ["perks.from"] : []),
     ...contentIds(pack).doctrine.map((id) => `doctrine.${id}.info`),
   ];
   // Own names for the levels: all four or none, a mixture has no order anyone could see

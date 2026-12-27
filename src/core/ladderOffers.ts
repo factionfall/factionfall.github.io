@@ -2,13 +2,14 @@
 import type { LadderDef } from "../story/types.ts";
 import { canTrain, costOf, type LadderSquad, type LadderState, recruitsOf, risesOf } from "./ladder.ts";
 import { waresOf } from "./ladderGear.ts";
+import { canLearn } from "./ladderPerks.ts";
 import type { Rules } from "./rules.ts";
 import { canPay } from "./world/economy.ts";
 
 export type Offers = {
   /** Kinds that can join. */
   readonly recruits: number;
-  /** Squads that can rise or train. */
+  /** Squads that can rise, train or learn. */
   readonly rises: number;
   /** Pieces that can be bought. */
   readonly wares: number;
@@ -18,6 +19,7 @@ export type Offers = {
 export function canImprove(rules: Rules, def: LadderDef, state: LadderState, squad: LadderSquad): boolean {
   const { purse } = state;
   if (risesOf(rules, squad).some((unit) => canPay(purse, costOf(rules, unit)))) return true;
+  if (canLearn(rules, def, state, squad)) return true;
   return def.levels !== undefined && canTrain(rules, def, squad) && canPay(purse, def.levels.cost);
 }
 

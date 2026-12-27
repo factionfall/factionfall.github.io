@@ -25,6 +25,7 @@ import { tally } from "../../src/core/ladderDeeds.ts";
 import { buy, canCarry, give, waresOf } from "../../src/core/ladderGear.ts";
 import { fusionsOf, merge, mergersOf } from "../../src/core/ladderMerge.ts";
 import { orderChoice, takeOrder } from "../../src/core/ladderOrders.ts";
+import { learn, perksOf } from "../../src/core/ladderPerks.ts";
 import { wagersOf } from "../../src/core/ladderWager.ts";
 import { otherWay, stepsOf } from "../../src/core/ladderWays.ts";
 import { terrainDef, unitDef } from "../../src/core/rules.ts";
@@ -148,6 +149,22 @@ function spend(rules, def, start, { seed, veteran, habit, talent, merging, geari
     state = train(rules, def, state, squad.id);
     return true;
   };
+  // Points buy nothing else. The strongest first, one branch after the other, each beginning with another one
+  const study = () => {
+    for (const squad of byStrength(rules, state.squads)) {
+      const branches = perksOf(rules, def, squad);
+      const first = (shift + state.squads.indexOf(squad)) % Math.max(1, branches.length);
+      const next = [...branches.slice(first), ...branches.slice(0, first)]
+        .flatMap(({ perks }) => perks)
+        .find(({ known }) => !known);
+      if (!next?.open) continue;
+      // Whoever has begun a branch waits for the rest of it
+      if (!canPay(state.purse, next.perk.cost)) return false;
+      state = learn(rules, def, state, squad.id, next.perk.id);
+      return true;
+    }
+    return false;
+  };
   const unite = (turn) => {
     if (!merging || state.squads.length < def.limit) return false;
     const able = mergersOf(rules, def, state, victories);
@@ -181,7 +198,7 @@ function spend(rules, def, start, { seed, veteran, habit, talent, merging, geari
     return true;
   };
   for (let turn = state.won; ; turn++) {
-    if (unite(turn)) continue;
+    if (unite(turn) || study()) continue;
     if (saving) return handOut(rules, state);
     if (turn % 3 === 2 && shop(turn)) continue;
     const hiresFirst = habit === "many" || (habit === "mixed" && turn % 2 === 0);
@@ -190,11 +207,15 @@ function spend(rules, def, start, { seed, veteran, habit, talent, merging, geari
   }
 }
 
+function byStrength(rules, squads) {
+  const worth = ({ unit }) => unitDef(rules, unit).attack * unitDef(rules, unit).health;
+  return squads.toSorted((a, b) => worth(b) - worth(a));
+}
+
 /** Each piece to the strongest who can carry it and has nothing yet. */
 function handOut(rules, start) {
-  const worth = ({ unit }) => unitDef(rules, unit).attack * unitDef(rules, unit).health;
   let state = start;
-  const free = start.squads.toSorted((a, b) => worth(b) - worth(a));
+  const free = byStrength(rules, start.squads);
   // Those that only some can carry first
   const items = Object.keys(start.gear ?? {}).toSorted(
     (a, b) => ableTo(rules, free, a).length - ableTo(rules, free, b).length,

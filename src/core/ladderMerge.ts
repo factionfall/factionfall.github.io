@@ -4,7 +4,9 @@ import type { Amounts, LadderDef, LadderMergeDef } from "../story/types.ts";
 import { formerOf, type LadderSquad, type LadderState, openRoles, pay, stepOf } from "./ladder.ts";
 import { addDeeds } from "./ladderDeeds.ts";
 import { putAway } from "./ladderGear.ts";
+import { pointsOf } from "./ladderPerks.ts";
 import { type Rules, unitDef } from "./rules.ts";
+import { sumOf } from "./world/economy.ts";
 
 /** Something that two squads can become. */
 export type Fusion = { readonly unit: string; readonly cost: Amounts };
@@ -96,7 +98,7 @@ export function fusionsOf(
     );
 }
 
-/** Takes the place of the first one, with the higher level of the two. Its experience begins anew. */
+/** Takes the place of the first one, with the higher level of the two. Experience and talents begin anew, the points come back. */
 export function merge(
   rules: Rules,
   def: LadderDef,
@@ -112,7 +114,7 @@ export function merge(
   const [first] = pair;
   return {
     ...putAway(state, ids),
-    purse: pay(state, fusion.cost, unit),
+    purse: pair.reduce((purse, squad) => sumOf(purse, pointsOf(rules, squad)), pay(state, fusion.cost, unit)),
     squads: state.squads.flatMap((squad) => {
       if (!pair.includes(squad)) return [squad];
       if (squad !== first) return [];

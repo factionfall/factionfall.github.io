@@ -23,6 +23,8 @@ export type UnitLook = {
   readonly armour: number;
   /** 1 = only neighbours: then the token has no bow. */
   readonly range: number;
+  /** So many stars. Missing = none. */
+  readonly tier?: number;
   /** Missing = it gathers no force. */
   readonly charge?: ChargeDef;
 };

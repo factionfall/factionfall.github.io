@@ -4,6 +4,7 @@ import { challengeOf, type LadderSquad, type LadderState } from "./ladder.ts";
 import { readDeeds } from "./ladderDeeds.ts";
 import { readGear } from "./ladderGear.ts";
 import { ordersOf } from "./ladderOrders.ts";
+import { readPerks } from "./ladderPerks.ts";
 import { readWager } from "./ladderWager.ts";
 import { otherWay, stepsOf } from "./ladderWays.ts";
 import type { Rules } from "./rules.ts";
@@ -41,7 +42,7 @@ export function readLadder(rules: Rules, def: LadderDef, stored: unknown): Ladde
     ...{
       purse: paid,
       challenge: next,
-      squads: readDeeds(def, { faction, seed, fought, squads }),
+      squads: readDeeds(def, { faction, seed, fought, squads }).map((squad) => readPerks(rules, def, squad)),
       ...readGear(rules, def, squads, state.gear),
     },
     ...(ordersOf(rules, faction).some(({ id }) => id === state.order) && { order: state.order as string }),

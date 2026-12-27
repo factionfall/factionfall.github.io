@@ -383,6 +383,7 @@ const foes = (rank: number, ...roles: readonly number[]) => roles.map((role) => 
 const gems = (count: number) => ({ gems: count });
 /** Only leaders bring them, so what they buy is worth a harder battle. */
 const seals = (count: number) => ({ seals: count });
+const talents = (count: number) => ({ "talent-points": count });
 
 /** One piece each. Every one asks who needs it most, and two of them take something as well. */
 export const items = [
@@ -754,6 +755,7 @@ export const ladder = {
   },
   // Only for whoever is on the third rank: something to spend gems on in the leagues
   levels: { experience: 60, cost: gems(3), shield: 2, most: 5 },
+  perks: { level: 5, most: 5 },
   division: {
     ...{ level: 1, raised: 20 },
     steps: [
@@ -782,7 +784,7 @@ export const ladder = {
         map: "powder",
         others: ["rapids", "starfall", "clockwork", "storm-ridge", "moor", "garden", "temple"],
         joins: [],
-        reward: gems(12),
+        reward: { ...gems(12), ...talents(1) },
         foes: [
           ...foes(3, FIGHTER, CHAMPION),
           ...foes(2, FIGHTER, SKIRMISHER, SHOOTER, GUARD, CASTER, SPECIALIST, COLOSSUS),
@@ -821,7 +823,7 @@ export const ladder = {
       {
         map: "coliseum",
         joins: [],
-        reward: { ...gems(15), ...seals(2) },
+        reward: { ...gems(15), ...seals(2), ...talents(2) },
         boss: true,
         foes: [...foes(3, FIGHTER, SHOOTER), ...foes(2, SKIRMISHER, GUARD, CASTER, FAR_SHOOTER, SPECIALIST)],
       },
@@ -855,7 +857,7 @@ export const ladder = {
       map: "powder",
       others: ["columns", "ramparts"],
       joins: [CHAMPION],
-      reward: { ...gems(8), ...seals(1) },
+      reward: { ...gems(8), ...seals(1), ...talents(1) },
       boss: true,
       foes: foes(1, FIGHTER, SHOOTER),
     },
@@ -933,7 +935,7 @@ export const ladder = {
     {
       map: "coliseum",
       joins: [],
-      reward: { ...gems(13), ...seals(2) },
+      reward: { ...gems(13), ...seals(2), ...talents(1) },
       boss: true,
       foes: [...foes(3, FIGHTER), ...foes(2, SHOOTER, SKIRMISHER, CASTER), ...foes(1, GUARD, FAR_SHOOTER)],
     },

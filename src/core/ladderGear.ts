@@ -2,7 +2,7 @@
 // battle, so the question is never "how many" but "who".
 import type { ItemDef, LadderDef } from "../story/types.ts";
 import { type LadderSquad, type LadderState, pay, stepOf } from "./ladder.ts";
-import { itemDef, kindOf, type Rules, unitDef, wearing } from "./rules.ts";
+import { itemDef, kindOf, type Rules, skilled, unitDef, wearing } from "./rules.ts";
 
 /** Pieces that can be bought now, whether or not the purse is full enough. */
 export function waresOf(rules: Rules, def: LadderDef, state: LadderState): readonly ItemDef[] {
@@ -44,8 +44,10 @@ export function putAway<S extends Pick<LadderState, "gear">>(state: S, ids: read
 }
 
 /** The unit as it goes into battle. */
-export const armedUnit = (state: LadderState, { id, unit }: Pick<LadderSquad, "id" | "unit">): string =>
-  wearing(unit, gearOf(state, id));
+export const armedUnit = (
+  state: LadderState,
+  { id, unit, perks }: Pick<LadderSquad, "id" | "unit" | "perks">,
+): string => wearing(skilled(unit, perks), gearOf(state, id));
 
 /** From storage. Whatever cannot be right is left out: a piece less is better than an army less. */
 export function readGear(

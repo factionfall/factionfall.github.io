@@ -30,6 +30,7 @@ export function tagText(
     health: squad.health,
     full: squad.health / most,
     after: change && [change.after[0] / most, change.after[1] / most],
+    stars: "✦".repeat(units.get(squad.unit)?.tier ?? 0),
     signs: signs.filter(Boolean).join(" "),
     forecast: change && changeText(change.before, change.after),
     active: squad.id === battle.active && !battle.winner,
