@@ -1039,6 +1039,8 @@ function checkLadder(ladder, pack) {
     // In the first round nobody would have been warned
     if (!(Number.isSafeInteger(closing.from) && closing.from > 1))
       problems.push(`${at}: closing from round ${closing.from}`);
+    const { rage = 1 } = closing;
+    if (!(Number.isSafeInteger(rage) && rage >= 1)) problems.push(`${at}: closing with rage ${rage}`);
     if (!to?.harm || to.moveCost === null) problems.push(`${at}: closing into "${closing.to}" without harm`);
   }
   const led = [...steps, ...(division?.steps ?? [])].some(({ boss }) => boss);

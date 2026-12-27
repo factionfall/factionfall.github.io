@@ -481,6 +481,7 @@ export const de = {
   "battle.by.press":
     "Noch einmal auf den Knopf drücken: Der Befehl gilt, und der Zug geht weiter. Nur einmal je Kampf.",
   "battle.hintMoved": "Wähle noch ein Ziel oder eine Fähigkeit. Fertig? Tippe zweimal auf die Figur.",
+  "battle.rage": "Entscheidung! Alle Angriffe und der Rand machen {percent} % mehr Schaden.",
   "battle.closing": "Achtung, der Rand! In Runde {round} werden die markierten Felder zu: {terrain}.",
   "battle.mends": "Wer hier den Zug beendet, bekommt {amount} Leben zurück.",
   "battle.strikes": "Leuchtende Felder: Dort schlagen am Ende dieser Runde Steine ein ({harm} Leben).",

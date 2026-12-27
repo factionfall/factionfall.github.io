@@ -199,7 +199,7 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] Enemies with merged fighters from the second league on, merged fighters in free battles, two lessons about them
 - [x] Experience for deeds, not only for standing
 - [x] Levels by experience alone, with a choice at each (D108)
-- [ ] Battles from about league 8 on take 20 rounds when both sides have titans: shorten them?
+- [x] Late battles: rage from round 10 on, at most 18 rounds instead of 30
 - [x] Equipment between the battles (`docs/stories/arena.md` §7, D53)
 - [x] Traps that somebody sets (GD §6, D54)
 - [x] Levers that change the ground (GD §6, D55)

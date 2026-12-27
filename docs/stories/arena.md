@@ -417,6 +417,8 @@ to dare more. An old fighter who never merges can get a master's gift this way.
 **Enemies merge too** (`merged` of the division): from the second league on one master, then two, a legend, a legend and a master, a titan, at last all three tiers. Each takes the place of the enemy with
 the lowest rank; in the place of two it changed nothing (14 of 20 won against 15 of 22). Measured on 2026-12-27, everything unlocked, both sides "normal", 11 to 18 battles each (± 20 points or more):
 league 4 without merging 12 of 18, with merging 10 of 11 in 10 rounds; league 9 without merging 0 of 12, with merging 4 of 8, but in 21 rounds, which is long.
+Two charged titans waited for each other: whoever came close first got four times the blow. Since then lava, attacks and answers get 50 % harder with each round from round 10 on (`rage`): league 9 with
+merging 15 rounds, 18 at most. With 20 % for the attacks alone nothing changed.
 
 ## 7. Equipment
 

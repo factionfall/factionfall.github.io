@@ -471,6 +471,7 @@ export const en = {
   "battle.by.press":
     "Press the button once more: the order counts, and the turn goes on. Only once in each battle.",
   "battle.hintMoved": "Choose a target or an ability. Done? Tap the figure twice.",
+  "battle.rage": "The end is near! All attacks and the edge do {percent} % more damage.",
   "battle.closing": "Watch the edge! In round {round} the marked hexes turn into: {terrain}.",
   "battle.mends": "Ending the turn here heals {amount} health.",
   "battle.strikes": "Glowing hexes: stones come down there at the end of this round ({harm} health).",

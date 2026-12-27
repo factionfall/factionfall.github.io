@@ -477,7 +477,7 @@ export const ladder = {
     })),
   ],
   // Most battles are decided by then, and for the others there is no hiding in a corner
-  closing: { from: 10, to: "lava" },
+  closing: { from: 10, to: "lava", rage: 50 },
   // In the middle, as far from both: whoever opens one does not strike in that turn. Not in the first battles, where one
   // fighter more or less decides
   treasure: { from: 3, chance: 50, features: [{ obstacle: "chest", count: [1, 1], columns: [4, 6] }] },
@@ -486,7 +486,7 @@ export const ladder = {
     { id: "frost", features: [{ terrain: "ice", count: [2, 3], size: [3, 5], columns: [3, 6] }] },
     { id: "gunpowder", features: [{ obstacle: "barrel", count: [3, 4], size: [1, 2], columns: [4, 7] }] },
     { id: "iron-skin", shield: 8 },
-    { id: "narrowing", closing: { from: 7, to: "lava" } },
+    { id: "narrowing", closing: { from: 7, to: "lava", rage: 50 } },
     { id: "thorns", features: [{ terrain: "spikes", count: [3, 4], size: [1, 3], columns: [3, 7] }] },
     { id: "wells", features: [{ terrain: "spring", count: [2, 3], size: [1, 2], columns: [3, 7] }] },
     { id: "rot", features: [{ terrain: "planks", count: [2, 2], size: [2, 4], columns: [4, 7] }] },
@@ -775,6 +775,8 @@ export const ladder = {
       [[TITAN]],
       [[TITAN], LEGENDS],
       [[TITAN], LEGENDS, MASTERS],
+      [[TITAN], LEGENDS, LEGENDS],
+      [[TITAN], [TITAN], LEGENDS],
     ],
     steps: [
       {

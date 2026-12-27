@@ -21,6 +21,10 @@ export function ringAt(rules: Rules, { closing, board }: BattleState, round: num
   });
 }
 
+/** Percent that attacks and answers do on top, for everybody: whatever keeps a battle going, it ends. */
+export const rageOf = ({ closing }: Pick<BattleState, "closing">, round: number): number =>
+  (closing?.rage ?? 0) * Math.max(0, round - (closing?.from ?? 0) + 1);
+
 /** A round has begun. */
 export function closeRing(
   rules: Rules,

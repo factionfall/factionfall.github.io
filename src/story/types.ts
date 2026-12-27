@@ -740,8 +740,9 @@ export type LadderWagersDef = {
 };
 export type LadderWagerDef = BadgeDef & { readonly prize: Amounts };
 // When the round `from` begins, the outermost ring of the board turns into `to`, with each further round the next one,
-// up to the middle. `to` has `harm`, and everybody can stand on it
-export type ClosingDef = { readonly from: number; readonly to: string };
+// up to the middle. `to` has `harm`, and everybody can stand on it. rage: percent that every attack, every answer and
+// `to` itself do on top, so much more with each round from there on. Missing = none
+export type ClosingDef = { readonly from: number; readonly to: string; readonly rage?: number };
 // Both sides come with these, each with its own units, and with their leaders if `boss`. Text: "free.<id>"
 export type LadderFreeDef = {
   readonly id: string;

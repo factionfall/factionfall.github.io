@@ -4,6 +4,7 @@ import type { PoisonDef } from "../../story/types.ts";
 import type { BattleEvent } from "../commands.ts";
 import { type Hex, hexKey } from "../hex.ts";
 import { type Rules, terrainDef, unitDef } from "../rules.ts";
+import { rageOf } from "./closing.ts";
 import { cleared } from "./fire.ts";
 import { gathered } from "./force.ts";
 import { type BattleState, changeSquad, findSquad, isStanding, type Squad, type SquadId } from "./state.ts";
@@ -67,7 +68,10 @@ export function isSlippery(rules: Rules, { board }: BattleState, hex: Hex): bool
 /** Health that it costs to come to rest on this hex. */
 export function harmAt(rules: Rules, battle: BattleState, hex: Hex): number {
   const field = battle.board[hexKey(hex)];
-  const ground = field ? (terrainDef(rules, field.terrain).harm ?? 0) : 0;
+  const usual = field ? (terrainDef(rules, field.terrain).harm ?? 0) : 0;
+  // What closes in gets worse, so that nobody can just stand in it and wait for the other side
+  const rage = field?.terrain === battle.closing?.to ? rageOf(battle, battle.round) : 0;
+  const ground = Math.floor((usual * (100 + rage)) / 100);
   return Math.max(ground, battle.fires[hexKey(hex)]?.harm ?? 0);
 }
 

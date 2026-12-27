@@ -2,6 +2,7 @@
 import type { BattleEvent } from "../commands.ts";
 import { distance, type Hex, hexKey, line } from "../hex.ts";
 import { obstacleDef, type Rules, terrainDef, unitDef } from "../rules.ts";
+import { rageOf } from "./closing.ts";
 import { routed, struck } from "./effects.ts";
 import { forceOf, spent } from "./force.ts";
 import { type Luck, withLuck } from "./luck.ts";
@@ -131,7 +132,7 @@ export function strike(
 
 function hit(rules: Rules, battle: BattleState, squad: Squad, target: Squad, luck: Luck, counter: boolean) {
   // An answer comes too quickly for that
-  const force = counter ? 0 : forceOf(rules, squad);
+  const force = (counter ? 0 : forceOf(rules, squad)) + rageOf(battle, battle.round);
   const usual = Math.floor((damageOf(rules, battle, squad, target) * (100 + force)) / 100);
   const { battle: after, loss } = struck(battle, target.id, withLuck(battle, usual, luck, counter));
   const events: BattleEvent[] = [

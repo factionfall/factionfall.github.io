@@ -1,7 +1,7 @@
 // What the panel beside the board explains: the preview, a hex with its squad, or what to do next.
 import { isCaptain } from "../../core/battle/captain.ts";
 import { captiveFor } from "../../core/battle/captive.ts";
-import { ringAt } from "../../core/battle/closing.ts";
+import { rageOf, ringAt } from "../../core/battle/closing.ts";
 import { driftOf } from "../../core/battle/current.ts";
 import { dropsAt, harmAt, mendAt } from "../../core/battle/effects.ts";
 import type { Foreseen } from "../../core/battle/foresee.ts";
@@ -190,9 +190,12 @@ function reservesText(story: Told, battle: BattleState): HTMLElement[] {
 /** Said a round before, while there is still time to leave. */
 function closingText(story: StoryPack, battle: BattleState): HTMLElement[] {
   const round = battle.round + 1;
-  if (!battle.closing || ringAt(story, battle, round).length === 0) return [];
-  const terrain = storyText(story.texts, `terrain.${battle.closing.to}`);
-  return [el("p", {}, el("strong", {}, t("battle.closing", { round, terrain })))];
+  const rage = rageOf(battle, battle.round);
+  const terrain = battle.closing ? storyText(story.texts, `terrain.${battle.closing.to}`) : "";
+  return [
+    ...(ringAt(story, battle, round).length > 0 ? [t("battle.closing", { round, terrain })] : []),
+    ...(rage > 0 ? [t("battle.rage", { percent: rage })] : []),
+  ].map((text) => el("p", {}, el("strong", {}, text)));
 }
 
 /** Said for everybody in a line, and louder to whoever stands there. */

@@ -340,6 +340,7 @@ Each faction is played by a person or by the AI, in any mix. Two ways to play to
 - **The edge closes in** (`closing` of a ladder): from a given round on the outermost ring of the board turns into ground that hurts, with each further round the next one, up to the middle. The
   round before, the ring is marked and the card says so. It changes when a round begins and hurts at the end of a turn, so everybody has one turn to leave. In the end there is no safe place: a middle
   that stays only moves a long battle there.
+  With `rage` every attack, every answer and that ground get harder with each round from then on, so that two strong sides cannot wait for each other.
 - **Goals other than wiping out**, not built yet: break through, save someone, hold out until a given round.
 - **Ask the ground:** a tap on a free hex tells its height, what a step costs, cover, harm, and what will happen there soon.
 - **Target:** 5–8 rounds, 3–8 minutes.

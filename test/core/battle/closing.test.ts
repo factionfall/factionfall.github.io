@@ -1,7 +1,8 @@
 // The board gets dangerous from its edge (GAME_DESIGN §6). Of `mini`: wires cost 4 health for whoever ends a turn there.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { ringAt } from "../../../src/core/battle/closing.ts";
+import { rageOf, ringAt } from "../../../src/core/battle/closing.ts";
+import { harmAt } from "../../../src/core/battle/effects.ts";
 import { type BattleState, findSquad } from "../../../src/core/battle/state.ts";
 import { fromOffset, type Hex, hexKey, toOffset } from "../../../src/core/hex.ts";
 import type { Field } from "../../../src/core/map.ts";
@@ -59,4 +60,40 @@ test("the picture follows the events", () => {
   const start = closing(2);
   const { battle, events } = play(start, end("a1"), end("d1"));
   assert.deepEqual(events.reduce(afterEvent, start.battle).board, battle.board);
+});
+
+test("with rage every blow and every answer gets harder from that round on", () => {
+  const blow = (round: number, rage?: number) => {
+    const state = battleOf([at("welder", 4, 4)], [at("hulk", 5, 4)], {}, ground);
+    assert.ok(state.battle);
+    const closing = { from: 3, to: "wires", ...(rage !== undefined && { rage }) };
+    const { events } = play(
+      { ...state, battle: { ...state.battle, round, closing } },
+      { type: "attack", squad: "a1", target: "d1" },
+    );
+    return events.flatMap((event) => (event.type === "squadHit" ? [event.damage] : []));
+  };
+  const [hit = 0, answer = 0] = blow(2, 50);
+  assert.ok(hit > 0 && answer > 0);
+  assert.deepEqual(blow(9), [hit, answer]);
+  assert.equal(blow(4, 50)[0], 2 * hit);
+  assert.ok((blow(3, 100)[1] ?? 0) > answer);
+  const { battle } = closing(3);
+  assert.equal(rageOf(battle, 9), 0);
+  assert.equal(rageOf({ closing: null }, 9), 0);
+});
+
+test("with rage the edge hurts more from round to round, other ground does not", () => {
+  const harmed = (round: number, terrain: string) => {
+    const state = battleOf([at("welder", 0, 0)], [at("welder", 5, 4)], {}, ground);
+    assert.ok(state.battle);
+    const key = hexKey(fromOffset(0, 0));
+    const field = state.battle.board[key];
+    assert.ok(field);
+    const board = { ...state.battle.board, [key]: { ...field, terrain } };
+    const battle = { ...state.battle, round, board, closing: { from: 3, to: "wires", rage: 50 } };
+    return harmAt(rules, battle, field.hex);
+  };
+  assert.deepEqual([harmed(2, "wires"), harmed(3, "wires"), harmed(4, "wires")], [4, 6, 8]);
+  assert.equal(harmed(9, "deck"), 0);
 });
