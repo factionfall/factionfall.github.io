@@ -73,6 +73,13 @@ export function eventText(
         hexes: event.hexes.length,
         round: event.until,
       });
+    case "wallRaised":
+      return t("event.wallRaised", {
+        ...{ squad: name(event.squad), obstacle: obstacle(event.obstacle) },
+        ...{ hexes: event.hexes.length, round: event.until },
+      });
+    case "wallCrumbled":
+      return t("event.wallCrumbled", { obstacle: obstacle(event.obstacle), hexes: event.hexes.length });
     case "barriersFell":
       return t("event.barriersFell", { hexes: event.hexes.length });
     case "squadShielded":

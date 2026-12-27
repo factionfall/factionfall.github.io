@@ -92,6 +92,9 @@ export type Waves = {
   readonly coming: readonly (readonly { readonly id: SquadId; readonly unit: string }[])[];
 };
 
+/** `until`: the last round in which it stands, unless something has swept it away before. */
+export type Crumbling = { readonly obstacle: string; readonly until: number };
+
 export type Obstacles = Readonly<Record<HexKey, string>>;
 
 export type BattleState = {
@@ -103,6 +106,8 @@ export type BattleState = {
   readonly barriers: Barriers;
   /** What stands on the board besides squads: ids of the story. */
   readonly obstacles: Obstacles;
+  /** Which of them somebody has raised, see raise.ts. */
+  readonly crumbles: Readonly<Record<HexKey, Crumbling>>;
   /** Hexes that burn: they hurt both sides. */
   readonly fires: Fires;
   readonly traps: Traps;
@@ -259,6 +264,7 @@ export function startBattle(rules: Rules, setup: BattleSetup): BattleState {
     board: Object.fromEntries(setup.board),
     barriers: {},
     obstacles,
+    crumbles: {},
     fires: {},
     traps: {},
     goal: setup.goal ? { ...setup.goal, points: { attacker: 0, defender: 0 } } : null,

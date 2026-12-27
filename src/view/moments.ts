@@ -67,7 +67,10 @@ export function momentsOf({ events, before, after }: Beat): Moment[] {
       continue;
     }
     if (event.type === "squadRouted" && gone.has(event.squad)) continue;
-    if (event.type === "barrierRaised") {
+    if (event.type === "wallRaised") {
+      add("cast", 0, event.squad, findSquad(before, event.squad)?.hex ?? null);
+      for (const hex of event.hexes) add("break", IMPACT, null, hex);
+    } else if (event.type === "barrierRaised") {
       const spots = event.hexes.map(spotAt);
       const unit = unitOf(event.squad);
       moments.push({ cue: "barrier", at: IMPACT / 2, unit, spots, other: null });
@@ -161,6 +164,9 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
     case "groundBroke":
       add("burst", IMPACT, event.squad, hexOf(event.squad));
       for (const hex of event.hexes) add("break", IMPACT + CHAIN, null, hex);
+      return;
+    case "wallCrumbled":
+      for (const hex of spread(event.hexes, 3)) add("break", IMPACT, null, hex);
       return;
     case "obstacleBroken":
       add("break", IMPACT + CHAIN, null, event.hex);
@@ -260,6 +266,7 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
     // Told above, or nothing of it is seen either
     case "squadMoved":
     case "barrierRaised":
+    case "wallRaised":
     case "roundStarted":
     case "turnStarted":
     case "turnLost":

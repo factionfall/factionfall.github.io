@@ -650,6 +650,8 @@ export const models: ModelsLook = {
       ],
     },
     pillar: { thing: "pillar", size: [0.72, 0.6] },
+    // Broken out of the ground, too close to squeeze through, and low enough to see who stands behind it
+    rocks: { thing: "rubble_large", size: [0.5, 0.42] },
     // A thick post with spikes to all sides, three rows of them: dangerous from wherever one comes
     "thorn-post": {
       shines: true,

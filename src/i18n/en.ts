@@ -285,6 +285,8 @@ export const en = {
     "An enemy loses the next turn. They still strike back, and poison and the ground go on. Never twice in a row, and not whoever is steady.",
   "book.ability.blast": "Strikes a whole area, friend and foe. Kegs and pots in it go off.",
   "book.ability.barrier": "Bars hexes to the other side for some rounds.",
+  "book.ability.raise":
+    "Raises obstacles on free hexes for some rounds. They stop both sides: a way to part enemies from their friends. Blasts sweep them away.",
   "book.ability.trap": "A trap that both sides see. It strikes enemies who get into it.",
   "book.ability.rouse": "The next attack of another own fighter does more damage.",
   "book.ability.ward": "The next hits do nothing.",
@@ -763,6 +765,7 @@ export const en = {
   "squad.fury": "Fury: below half health {percent} % more damage.",
   "field.cover": "Cover {percent} % against shots",
   "field.edge": "At the edge: whoever stands here can be pushed into the chasm.",
+  "field.crumbles": "Crumbles at the end of round {round}.",
   "field.closes": "Turns into this in round {round}: {terrain}.",
   "field.strike": "Impact: at the end of this round everybody here loses {harm} health.",
   "field.turns": "Changes from round {round} on to: {terrain}",
@@ -856,6 +859,7 @@ export const en = {
   "ability.stun": "Stun",
   "ability.blast": "Blast",
   "ability.barrier": "Bar the way",
+  "ability.raise": "Raise a wall",
   "ability.trap": "Set a trap",
   "ability.rouse": "Rouse",
   "ability.ward": "Ward off",
@@ -872,6 +876,8 @@ export const en = {
   "abilityInfo.burn": "Then the ground burns: {harm} health for each turn in it, further rounds: {rounds}.",
   "abilityInfo.blast": "Hits friend and foe with attack {attack}, radius {radius}.",
   "abilityInfo.barrier": "Keeps enemies out of up to {hexes} hexes in an arc, for {rounds} more rounds.",
+  "abilityInfo.raise":
+    "{obstacle}: blocks up to {hexes} free hexes in an arc, for friend and foe, for {rounds} more rounds.",
   "abilityInfo.trap":
     "A trap on free ground: the first enemy to step on it is held there and loses {harm} health.",
   "event.squadMoved": "{squad}: move by {steps} hex",
@@ -887,6 +893,8 @@ export const en = {
   "event.groundGave": "{from} gives way under {squad}: {to}",
   "event.groundShaken": "The blast brings down {from}: {to}",
   "event.barrierRaised": "{squad}: bars {hexes} hexes until the end of round {round}",
+  "event.wallRaised": "{squad}: {obstacle} on {hexes} hexes until the end of round {round}",
+  "event.wallCrumbled": "{obstacle} crumbles, {hexes} hexes",
   "event.barriersFell": "Barriers on {hexes} hexes are gone",
   "event.squadShielded": "{target}: shield {shield}",
   "event.squadHealed": "{target}: {amount} healed, now {health}",

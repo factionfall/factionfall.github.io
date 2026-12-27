@@ -225,11 +225,11 @@ flowchart LR
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Steingolem ★★** | zwei beliebige ab ★ | 3 Gems | 8, nach 14 Siegen | 86 | 16 | 1 | Schützen |
 | **Hornbläser ✦** | Runenschmied oder Hakenwerfer, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 60 | 12 | 3 | Anfeuern, Schützen |
-| **Runenpanzer ✦** | Schildträger oder Steingolem, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 82 | 12 | 1 | Abwehren, Sperren |
-| **Dampfhammer ✦** | Axtkämpfer, Bombenwerfer, Hammerwerfer, Bolzenschütze oder Kanonier, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 67 | 14 | 2 | Sperren, Kraft sammeln |
+| **Runenpanzer ✦** | Schildträger oder Steingolem, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 82 | 12 | 1 | Abwehren, Wall errichten |
+| **Dampfhammer ✦** | Axtkämpfer, Bombenwerfer, Hammerwerfer, Bolzenschütze oder Kanonier, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 67 | 14 | 2 | Wall errichten, Kraft sammeln |
 | **Thronwächter ✦✦** | Hornbläser ✦ und Runenpanzer ✦ | 14 Gems | 8 | 121 | 17 | 2 | Anfeuern, Abwehren, Schützen |
 | **Schmiedekönig ✦✦** | Hornbläser ✦ und Dampfhammer ✦ | 14 Gems | 8 | 106 | 20 | 2 | Anfeuern, Schützen, Kraft sammeln |
-| **Sturmamboss ✦✦** | Runenpanzer ✦ und Dampfhammer ✦ | 14 Gems | 8 | 127 | 20 | 1 | Abwehren, Sperren, Kraft sammeln |
+| **Sturmamboss ✦✦** | Runenpanzer ✦ und Dampfhammer ✦ | 14 Gems | 8 | 127 | 20 | 1 | Abwehren, Wall errichten, Kraft sammeln |
 | **Urberg ✦✦✦** | zwei von Thronwächter ✦✦, Schmiedekönig ✦✦, Sturmamboss ✦✦ | 30 Gems | 12 | 205 | 28 | 2 | Anfeuern, Abwehren, Kraft sammeln |
 
 ### Kämpfer zum Anwerben
@@ -240,7 +240,7 @@ Werte mit dem jeweils ersten Talent der Auswahl, ohne Stufen und Ausrüstung.
 | --- | --- | --- | --- | --- |
 | Axtkämpfer | 35 / 43 / 52 | 11 / 13 / 15 | 1 | – |
 | Bolzenschütze | 23 / 28 / 34 | 9 / 10 / 12 | 4 | – |
-| Schildträger | 39 / 48 / 58 | 9 / 10 / 12 | 1 | Sperren |
+| Schildträger | 39 / 48 / 58 | 9 / 10 / 12 | 1 | Wall errichten |
 | Runenschmied | 26 / 32 / 38 | 7 / 8 / 9 | 2 | Schützen |
 | Bombenwerfer | 27 / 33 / 40 | 9 / 10 / 12 | 1 | Beschuss |
 | Hammerwerfer | 28 / 34 / 41 | 10 / 12 / 13 | 2 | Betäuben |

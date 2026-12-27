@@ -10,6 +10,7 @@ import { circlesOf, leaderOf } from "../core/battle/goal.ts";
 import { afterLoot } from "../core/battle/loot.ts";
 import { announced, without } from "../core/battle/omen.ts";
 import { afterOrder } from "../core/battle/orders.ts";
+import { withoutWall, withWall } from "../core/battle/raise.ts";
 import { afterReserves } from "../core/battle/reserves.ts";
 import type { Changed } from "../core/battle/rhythm.ts";
 import { type BattleState, changeSquad, findSquad, type Side, type SquadId } from "../core/battle/state.ts";
@@ -118,6 +119,10 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
       const raised = event.hexes.map((hex) => [hexKey(hex), { side, until }]);
       return { ...battle, barriers: { ...battle.barriers, ...Object.fromEntries(raised) } };
     }
+    case "wallRaised":
+      return withWall(battle, event);
+    case "wallCrumbled":
+      return withoutWall(battle, event.hexes);
     case "barriersFell": {
       const gone = new Set<string>(event.hexes.map(hexKey));
       const left = Object.entries(battle.barriers).filter(([key]) => !gone.has(key));

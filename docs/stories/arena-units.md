@@ -225,11 +225,11 @@ flowchart LR
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Stone golem ★★** | any two from ★ on | 3 Gems | 8, after 14 wins | 86 | 16 | 1 | Shield |
 | **Horn blower ✦** | Runesmith or Hook thrower, with anybody else, both from ★ on | 6 Gems | 5 | 60 | 12 | 3 | Rouse, Shield |
-| **Rune armour ✦** | Shieldbearer or Stone golem, with anybody else, both from ★ on | 6 Gems | 5 | 82 | 12 | 1 | Ward off, Bar the way |
-| **Steam hammer ✦** | Axeman, Bombardier, Hammer thrower, Bolt marksman, or Cannoneer, with anybody else, both from ★ on | 6 Gems | 5 | 67 | 14 | 2 | Bar the way, Gather force |
+| **Rune armour ✦** | Shieldbearer or Stone golem, with anybody else, both from ★ on | 6 Gems | 5 | 82 | 12 | 1 | Ward off, Raise a wall |
+| **Steam hammer ✦** | Axeman, Bombardier, Hammer thrower, Bolt marksman, or Cannoneer, with anybody else, both from ★ on | 6 Gems | 5 | 67 | 14 | 2 | Raise a wall, Gather force |
 | **Throne guard ✦✦** | Horn blower ✦ and Rune armour ✦ | 14 Gems | 8 | 121 | 17 | 2 | Rouse, Ward off, Shield |
 | **Forge king ✦✦** | Horn blower ✦ and Steam hammer ✦ | 14 Gems | 8 | 106 | 20 | 2 | Rouse, Shield, Gather force |
-| **Storm anvil ✦✦** | Rune armour ✦ and Steam hammer ✦ | 14 Gems | 8 | 127 | 20 | 1 | Ward off, Bar the way, Gather force |
+| **Storm anvil ✦✦** | Rune armour ✦ and Steam hammer ✦ | 14 Gems | 8 | 127 | 20 | 1 | Ward off, Raise a wall, Gather force |
 | **First mountain ✦✦✦** | two of Throne guard ✦✦, Forge king ✦✦, Storm anvil ✦✦ | 30 Gems | 12 | 205 | 28 | 2 | Rouse, Ward off, Gather force |
 
 ### Fighters you can recruit
@@ -240,7 +240,7 @@ Values with the first talent of each choice, without levels and equipment.
 | --- | --- | --- | --- | --- |
 | Axeman | 35 / 43 / 52 | 11 / 13 / 15 | 1 | – |
 | Bolt marksman | 23 / 28 / 34 | 9 / 10 / 12 | 4 | – |
-| Shieldbearer | 39 / 48 / 58 | 9 / 10 / 12 | 1 | Bar the way |
+| Shieldbearer | 39 / 48 / 58 | 9 / 10 / 12 | 1 | Raise a wall |
 | Runesmith | 26 / 32 / 38 | 7 / 8 / 9 | 2 | Shield |
 | Bombardier | 27 / 33 / 40 | 9 / 10 / 12 | 1 | Blast |
 | Hammer thrower | 28 / 34 / 41 | 10 / 12 / 13 | 2 | Stun |

@@ -311,6 +311,14 @@ export type AbilityDef = { readonly range?: number } & (
   // Enemies cannot enter the target and `spread` hexes to each side of it, in an arc around the user, until `rounds`
   // more rounds are over. Not where one of them stands
   | { readonly use: "barrier"; readonly spread: number; readonly rounds: number }
+  // Free hexes in the same arc get this obstacle, which blocks both sides, until `rounds` more rounds are over. Best one that
+  // `breaks`, and it must not roll
+  | {
+      readonly use: "raise";
+      readonly obstacle: string;
+      readonly spread: number;
+      readonly rounds: number;
+    }
   // Lies on free ground until an enemy comes onto it: that costs so much health, and they get no further
   | { readonly use: "trap"; readonly harm: number }
   // Another own squad: its next attack does so much more damage, in percent

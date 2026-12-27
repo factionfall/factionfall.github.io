@@ -436,6 +436,7 @@ export function frameOf(beat: Beat, time: number): Frame {
         cast(event.squad, event.hex);
         break;
       case "barrierRaised":
+      case "wallRaised":
         area.push(...event.hexes);
         // The first one is the target
         cast(event.squad, event.hexes[0] ?? hexOf(before, event.squad));

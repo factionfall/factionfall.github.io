@@ -12,6 +12,7 @@ import { rouse, ward } from "./force.ts";
 import { evenLuck, type Luck } from "./luck.ts";
 import { sightNow } from "./mist.ts";
 import { explode, hexesAround } from "./obstacles.ts";
+import { raiseWall } from "./raise.ts";
 import { type BattleState, changeSquad, isStanding, type Squad } from "./state.ts";
 import { stun } from "./stun.ts";
 import { setTrap } from "./trap.ts";
@@ -53,6 +54,7 @@ export function applyEffect(
 
   if (ability.use === "changeTerrain") return changeTerrain(rules, battle, squad, ability, hex);
   if (ability.use === "barrier") return barrier(battle, squad, ability, hex);
+  if (ability.use === "raise") return raiseWall(rules, battle, squad, ability, hex);
   if (ability.use === "trap") return setTrap(rules, battle, squad, ability, hex);
   if (ability.use === "blast") return blast(rules, battle, squad, ability, hex, luck);
   const target = battle.squads.find((other) => isStanding(other) && sameHex(other.hex, hex));

@@ -266,7 +266,7 @@ function withOmens(state: Json): Json {
   return battle ? { ...state, battle: { ...battle, omens: [] } } : state;
 }
 
-/** 19 → 20: squads can be stunned. */
+/** 19 → 20: squads can be stunned, and walls that somebody has raised crumble. */
 function withStuns(state: Json): Json {
   const battle = state.battle as Json | null;
   if (!battle) return state;
@@ -275,7 +275,7 @@ function withStuns(state: Json): Json {
   return {
     ...state,
     battle: {
-      ...{ ...battle, squads: awake(battle.squads) },
+      ...{ ...battle, squads: awake(battle.squads), crumbles: {} },
       reserves: reserves && { ...reserves, squads: awake(reserves.squads) },
     },
   };

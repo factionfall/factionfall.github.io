@@ -103,6 +103,11 @@ function effectText(story: Pick<StoryPack, "texts">, ability: AbilityDef): strin
       return t("abilityInfo.stun");
     case "barrier":
       return t("abilityInfo.barrier", { hexes: 1 + 2 * ability.spread, rounds: ability.rounds });
+    case "raise":
+      return t("abilityInfo.raise", {
+        obstacle: storyText(story.texts, `obstacle.${ability.obstacle}`),
+        ...{ hexes: 1 + 2 * ability.spread, rounds: ability.rounds },
+      });
     case "rouse":
       return t("abilityInfo.rouse", { times: timesText(ability.percent) });
     case "ward":

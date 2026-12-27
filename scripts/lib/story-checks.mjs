@@ -235,7 +235,7 @@ function checkValues(pack) {
     if (/[+~]/.test(id)) problems.push(`${at}: "+" and "~" are not allowed`);
     if (kind === "growth" && pack.perks?.some((perk) => perk.id === id))
       problems.push(`${at}: a perk has the same id`);
-    if (ability) problems.push(...checkAbilities(at, [ability], terrain));
+    if (ability) problems.push(...checkAbilities(at, [ability], pack));
     if (!ability && !charge && !steady && Object.keys(values).length === 0)
       problems.push(`${at}: does nothing`);
     for (const [name, value] of Object.entries(values))
@@ -245,7 +245,7 @@ function checkValues(pack) {
     const at = `heirloom.${id}`;
     // It becomes part of the id of a unit in battle
     if (/[+~]/.test(id)) problems.push(`${at}: "+" and "~" are not allowed`);
-    if (ability) problems.push(...checkAbilities(at, [ability], terrain));
+    if (ability) problems.push(...checkAbilities(at, [ability], pack));
     problems.push(...checkAmounts(`${at}: reward`, reward, resources));
     for (const { terrain: ground, obstacle } of features) {
       const known = ground
@@ -266,7 +266,7 @@ function checkValues(pack) {
       ...checkObstacle(obstacle, { terrain, resources, units, factions, obstacles: pack.obstacles }),
     );
   for (const unit of units) {
-    problems.push(...checkUnit(`unit.${unit.id}`, unit, terrain));
+    problems.push(...checkUnit(`unit.${unit.id}`, unit, pack));
     problems.push(...checkAmounts(`unit.${unit.id}: upkeep`, unit.upkeep, resources));
     problems.push(...checkAmounts(`unit.${unit.id}: cost`, unit.cost, resources));
   }
@@ -299,7 +299,7 @@ function checkValues(pack) {
   }
   for (const spell of pack.spells) {
     const at = `spell.${spell.id}`;
-    problems.push(...checkEffect(at, spell, terrain));
+    problems.push(...checkEffect(at, spell, pack));
     if (!Number.isSafeInteger(spell.cost) || spell.cost < 1)
       problems.push(`${at}: cost ${spell.cost} is not a positive integer`);
     if (!pack.heroes.some((hero) => hero.spells.includes(spell.id))) problems.push(`${at}: no hero has it`);
@@ -631,10 +631,11 @@ function checkUnit(
     omen,
     ...values
   },
-  terrain,
+  pack,
 ) {
+  const { terrain } = pack;
   const problems = [
-    ...checkAbilities(at, abilities, terrain, abilitiesFor(values.tier)),
+    ...checkAbilities(at, abilities, pack, abilitiesFor(values.tier)),
     ...checkCharge(at, charge),
     ...checkUpheaval(at, upheaval, terrain),
   ];
@@ -666,10 +667,7 @@ const MAX_SPELLS = 2;
 
 function checkHero({ faction, spells, ...unit }, pack) {
   const at = `hero.${unit.id}`;
-  const problems = [
-    ...checkUnit(at, unit, pack.terrain),
-    ...checkAmounts(`${at}: cost`, unit.cost, pack.resources),
-  ];
+  const problems = [...checkUnit(at, unit, pack), ...checkAmounts(`${at}: cost`, unit.cost, pack.resources)];
   if (!pack.factions.some(({ id }) => id === faction)) problems.push(`${at}: unknown faction "${faction}"`);
   if (spells.length < 1 || spells.length > MAX_SPELLS)
     problems.push(`${at}: ${spells.length} spells, allowed: 1–${MAX_SPELLS}`);
@@ -693,6 +691,7 @@ const ABILITIES = {
   blast: ["radius", "attack"],
   barrier: ["rounds"],
   trap: ["harm"],
+  raise: ["rounds"],
   rouse: ["percent"],
   ward: ["hits"],
 };
@@ -700,12 +699,12 @@ const MAX_ABILITIES = 2;
 // Whoever is a merger of mergers has one more (GAME_DESIGN §6)
 const abilitiesFor = (tier = 0) => MAX_ABILITIES + (tier > 1 ? 1 : 0);
 
-function checkAbilities(unit, abilities, terrain, most = MAX_ABILITIES) {
+function checkAbilities(unit, abilities, pack, most = MAX_ABILITIES) {
   const problems = [];
   if (abilities.length > most) problems.push(`${unit}: ${abilities.length} abilities, allowed: ${most}`);
   abilities.forEach((ability, index) => {
     const at = `${unit}: ability ${index}`;
-    problems.push(...checkEffect(at, ability, terrain));
+    problems.push(...checkEffect(at, ability, pack));
     const { reload = 1 } = ability;
     // Or two of them could take turns with the same enemy for a whole battle
     if (ability.use === "stun" && !ability.reload) problems.push(`${at} (stun): needs a reload`);
@@ -716,7 +715,7 @@ function checkAbilities(unit, abilities, terrain, most = MAX_ABILITIES) {
 }
 
 // One entry of the catalogue, as an ability or as a spell
-function checkEffect(where, ability, terrain) {
+function checkEffect(where, ability, { terrain, obstacles = [] }) {
   const at = `${where} (${ability.use})`;
   if (!Object.hasOwn(ABILITIES, ability.use)) return [`${at} is not in the catalogue`];
   const problems = [];
@@ -728,8 +727,17 @@ function checkEffect(where, ability, terrain) {
   const { range = 0 } = ability;
   if (!Number.isSafeInteger(range) || range < 0)
     problems.push(`${at}: range ${range} is not an integer of at least 0`);
-  if (ability.use === "barrier" && (!Number.isSafeInteger(ability.spread) || ability.spread < 0))
+  if (
+    ["barrier", "raise"].includes(ability.use) &&
+    (!Number.isSafeInteger(ability.spread) || ability.spread < 0)
+  )
     problems.push(`${at}: spread ${ability.spread} is not an integer of at least 0`);
+  if (ability.use === "raise") {
+    const raised = obstacles.find(({ id }) => id === ability.obstacle);
+    if (!raised) problems.push(`${at} names unknown obstacle "${ability.obstacle}"`);
+    // It would no longer be where it crumbles
+    else if (raised.roll) problems.push(`${at}: "${ability.obstacle}" rolls`);
+  }
   // Otherwise no hex is far enough away to be a target
   if (ability.use === "blast" && range <= ability.radius)
     problems.push(`${at}: range ${range} is not larger than radius ${ability.radius}`);

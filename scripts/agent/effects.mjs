@@ -4,7 +4,7 @@
 //
 // Usage:   npm run effects -- [hit shot barrel …] [--story arena] [--by humans.archmage.3] [--on orcs.brawler]
 //          [--times 0.2,0.36,0.5,0.75] [--terrain grass] [--place powder,yard] [--detail rich|plain] [--zoom 1.4] [--size 380x260] [--out tmp/effects.png]
-// Scenes:  hit block shot blast barrel spill storm frost lodestone boulder heal shield poison rout walk surrender rest fire trap crash engine boom banner broken (--by a boss). Missing: hit shot barrel heal shield poison
+// Scenes:  hit block shot blast barrel spill storm frost lodestone boulder heal shield poison rout walk surrender rest fire trap crash engine boom banner raise stun broken (--by a boss). Missing: hit shot barrel heal shield poison
 //          With --place: one row for each scene in the light and on the ground of each of these maps
 // Output:  path of the picture
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -119,6 +119,7 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
     const rock = pack.obstacles?.find(({ rams }) => rams);
     const gong = pack.obstacles?.find(({ booms }) => booms);
     const last = pack.obstacles?.find(({ id }) => id === engine?.fires.leaves);
+    const wall = pack.units.flatMap(({ abilities = [] }) => abilities).find(({ use }) => use === "raise");
     const events = {
       hit: [{ ...blow, damage: 6, health: 9 }],
       shot: [{ ...blow, damage: 6, health: 9 }],
@@ -174,6 +175,12 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
       rouse: [{ type: "squadRoused", ...own, percent: 100 }],
       ward: [{ type: "squadWarded", ...own, hits: 3 }],
       stun: [{ type: "squadStunned", ...own, target: "d1" }],
+      raise: [
+        {
+          ...{ type: "wallRaised", squad: "a1", obstacle: wall?.obstacle, until: 2 },
+          hexes: [fromOffset(4, 1), fromOffset(4, 2), fromOffset(3, 3)],
+        },
+      ],
       poison: [{ type: "squadPoisoned", ...own, target: "d1", damage: 3, turns: 3 }],
       walk: [{ type: "squadMoved", squad: "a1", path: [start, fromOffset(2, 1), fromOffset(3, 1)] }],
       surrender: [

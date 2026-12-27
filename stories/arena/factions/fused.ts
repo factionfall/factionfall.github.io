@@ -45,7 +45,7 @@ const PEOPLES: Record<Faction, People> = {
   dwarves: {
     ...{ health: 108, attack: 94, armour: 1, initiative: -3 },
     magic: { use: "shield", range: 3, amount: 14, reload: 1 },
-    force: { use: "barrier", range: 1, spread: 1, rounds: 1, reload: 2 },
+    force: { use: "raise", obstacle: "rocks", range: 3, spread: 1, rounds: 1, reload: 2 },
   },
   necromancers: {
     ...{ health: 100, attack: 102 },

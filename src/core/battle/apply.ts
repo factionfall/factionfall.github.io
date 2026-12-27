@@ -18,6 +18,7 @@ import { hitObstacle, obstacleTargets } from "./obstacles.ts";
 import { omenFalls, takeAim } from "./omen.ts";
 import { turnQueue } from "./order.ts";
 import { giveOrder, orderRefusal } from "./orders.ts";
+import { endWalls } from "./raise.ts";
 import { awaits, callReserves } from "./reserves.ts";
 import { retreat, retreatRefusal } from "./retreat.ts";
 import { turnGround } from "./rhythm.ts";
@@ -255,9 +256,11 @@ function nextTurn(
       events.push(...closed.events);
       const ended = endBarriers(battle);
       battle = ended.battle;
+      const crumbled = endWalls(battle);
+      battle = crumbled.battle;
       const out = endFires(battle);
       battle = out.battle;
-      events.push(...ended.events, ...out.events);
+      events.push(...ended.events, ...crumbled.events, ...out.events);
       [next] = turnQueue(rules, battle).current;
     }
     if (!next) throw new Error("Nobody is left to act");

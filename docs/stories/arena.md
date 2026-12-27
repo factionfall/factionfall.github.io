@@ -323,7 +323,7 @@ The same roles everywhere, five from the beginning and four to unlock, so that w
 | Orcs | Hit hard, little armour, long shoves | Brawler | Axe thrower | Battering ram (push 3) | Shaman (poison) | Berserker |
 | Dark elves | First to act, fragile | Blade dancer | Shadow archer | Chain warden (pull) | Storm witch (push from afar) | Assassin |
 | Demons | Fire that hits everyone, pull enemies close | Imp | Fire spitter (blast) | Hornbearer (push 2) | Tormentor (pull 3) | Fiend |
-| Dwarves | Slow, armoured, bombs | Axeman | Bolt marksman | Shieldbearer (barrier) | Runesmith (shield) | Bombardier (blast) |
+| Dwarves | Slow, armoured, bombs, the only ones who stun and raise rocks | Axeman (later stuns) | Bolt marksman | Shieldbearer (rock wall) | Runesmith (shield) | Bombardier (blast) |
 | Necromancers | Poison and mending | Skeleton warrior | Bone archer | Tomb guard (push 2) | Caller of the dead (poison) | Reaper |
 
 **Balance between them** (`npm run peoples`, AI against AI, "normal", same roles on both sides, skirmish and fray in turn). Goal: 45–55 % in all, 35–65 % for each pairing.
@@ -345,7 +345,7 @@ To unlock (`look/unlocked.ts`):
 | Orcs | Spear hunter (later pulls) | Brewmaster (heal) | Rock hurler | Troll (heals itself) |
 | Dark elves | Knife thrower | Veil weaver (barrier) | Night hunter | Obsidian colossus (pull) |
 | Demons | Lasher (later pulls) | Blood priest (heal) | Warlock | Behemoth (breathes fire) |
-| Dwarves | Hammer thrower | Hook thrower (pull) | Cannoneer | Stone golem |
+| Dwarves | Hammer thrower (stuns) | Hook thrower (pull) | Cannoneer | Stone golem |
 | Necromancers | Wraith | Plague bearer (blast) | Lich | Bone giant |
 
 **Traps:** from the second rank on (talent "Craft"), five kinds who shove, pull or throw bombs learn to set one beside themselves, ready again after two turns: grenadier and tomb
@@ -399,11 +399,12 @@ Bosses larger than one hex (D56 says why they are not)
 
 Asked for by the maintainer on 2026-12-27: the factions share nearly all abilities, so they play too much alike. Each gets something nobody else has. It replaces
 what is there, because two abilities for each fighter stay the limit. One small package for each row, measured with `npm run peoples` before and after, and the AI has to understand it first.
-Puzzles and exercises are checked again each time. None of this is built yet.
+Puzzles and exercises are checked again each time. Built so far: both rows of the dwarves.
 
 | Faction | Its own | What keeps it fair |
 |---|---|---|
-| Dwarves | Stun: the enemy loses the next turn | Reloads, never twice in a row for the same one |
+| Dwarves ✅ | Stun: the enemy loses the next turn. Hammer thrower from the beginning (two hexes), axeman from the second rank on (beside them) | Reloads for three turns, never twice in a row for the same one, never against leaders and others who are steady |
+| Dwarves ✅ | Rock walls, an idea of the maintainer: three hexes in an arc, up to three away, to part enemies from their friends. The shieldbearer, and masters among the dwarves, instead of the barrier that the dark elves have as well | They stop both sides, crumble after the next round, and blasts sweep them away |
 | Humans | Morale: fills visibly through successes, then a critical hit or a second attack. **Decided: no chance in it** | Everybody sees how full it is |
 | Humans | Enchanted weapons: fire or ice for the weapon of an ally, the player chooses which | A little more against the undead or demons, never so much that the choice of faction decides the battle |
 | Necromancers | Raise the fallen as weak skeletons; a vampire heals by a part of the damage it does | Each of the fallen once, fixed values |

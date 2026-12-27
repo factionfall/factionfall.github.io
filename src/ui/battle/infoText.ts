@@ -305,12 +305,14 @@ function squadInfo(story: Told, battle: BattleState, squad: Squad): Node[] {
   ];
 }
 
-function obstacleInfo(story: StoryPack, battle: BattleState, id: string): Node[] {
+function obstacleInfo(story: StoryPack, battle: BattleState, id: string, hex: Hex): Node[] {
   const side = findSquad(battle, battle.active)?.side ?? "attacker";
   const { captive } = obstacleDef(story, id);
+  const crumbles = battle.crumbles[hexKey(hex)];
   return [
     el("p", {}, el("strong", {}, storyText(story.texts, `obstacle.${id}`))),
     facts(obstacleFacts(story, id, captive ? captiveFor(battle, side, captive) : null)),
+    ...(crumbles?.obstacle === id ? paragraphs([t("field.crumbles", { round: crumbles.until })]) : []),
   ];
 }
 
@@ -325,7 +327,7 @@ function hexInfo(story: Told, battle: BattleState, hex: Hex): Node[] {
   const minor = Boolean(squad || obstacle);
   return [
     ...(squad ? squadInfo(story, battle, squad) : []),
-    ...(obstacle ? obstacleInfo(story, battle, obstacle) : []),
+    ...(obstacle ? obstacleInfo(story, battle, obstacle, hex) : []),
     ...(minor ? paragraphs(ground.notes) : []),
     el("div", { class: minor ? MORE : "" }, el("p", {}, el("strong", {}, ground.name)), facts(ground.facts)),
     // The name first: what follows is about it

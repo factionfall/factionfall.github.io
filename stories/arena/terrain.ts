@@ -78,6 +78,8 @@ export const obstacles = [
   { id: "palisade", shelter: 50, burns: { harm: 5, rounds: 1 } },
   { id: "crates", breaks: true, burns: { harm: 5, rounds: 1 } },
   { id: "pillar", shelter: 25 },
+  // Not on any board: dwarves raise it between enemies and their friends (factions/units.ts), and a round later it crumbles
+  { id: "rocks", shelter: 50, breaks: true },
   // As much as a blow, and nobody needs to stand on the right side of a chasm for it
   { id: "thorn-post", crash: 9, burns: { harm: 5, rounds: 1 } },
   { id: "spike-lever", lever: ["grate", "spikes"] },

@@ -36,7 +36,7 @@ export function barrier(
 }
 
 /** The target and its neighbours to each side that are as far from the middle as itself. */
-function arc(middle: Hex, target: Hex, spread: number): Hex[] {
+export function arc(middle: Hex, target: Hex, spread: number): Hex[] {
   const away = distance(middle, target);
   const hexes = [{ q: target.q, r: target.r }];
   let ends = hexes;

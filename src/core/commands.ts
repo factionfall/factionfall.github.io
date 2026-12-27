@@ -102,6 +102,16 @@ export type BattleEvent =
     }
   /** Their time is up. Comes after `roundStarted`. */
   | { readonly type: "barriersFell"; readonly hexes: readonly Hex[] }
+  /** Obstacles that stand until the round `until` is over. The first hex is the target. */
+  | {
+      readonly type: "wallRaised";
+      readonly squad: SquadId;
+      readonly obstacle: string;
+      readonly hexes: readonly Hex[];
+      readonly until: number;
+    }
+  /** Their time is up. Comes after `roundStarted`. */
+  | { readonly type: "wallCrumbled"; readonly obstacle: string; readonly hexes: readonly Hex[] }
   | {
       readonly type: "squadShielded";
       readonly squad: SquadId;

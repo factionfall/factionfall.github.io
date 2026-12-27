@@ -279,7 +279,7 @@ Behaviour is in the engine as a catalogue; stories choose from it and set values
 
 | Catalogue | Where | Examples |
 |---|---|---|
-| Abilities | `core/battle/abilities.ts` | pull, push, change terrain, barrier, shield, heal, poison, stun, blast, trap, rouse, ward (any of them with reloading; `force.ts`), later split |
+| Abilities | `core/battle/abilities.ts` | pull, push, change terrain, barrier, raise (obstacles for a while), shield, heal, poison, stun, blast, trap, rouse, ward (any of them with reloading; `force.ts`), later split |
 | Spells of heroes | `core/battle/spells.ts` | no catalogue of their own: abilities with an id and a price in spell power |
 | Faction traits | `core/world/traits.ts` | buy squads at once, better trade rates |
 | Obstacles in battle | `core/battle/obstacles.ts` | shelter from shots, roll when kicked, blast, break |
@@ -586,6 +586,7 @@ New decision = new line. Reversed ones stay and point to their replacement.
 | D123 | A lodestone is a gong with `pulls`, not a rule of its own | Same command, same event with one more flag, same end after two strokes. The AI, the preview and the camera need nothing new |
 | D124 | The reference in the game (`src/ui/bookScreen.ts`) is made from the pack, with the same functions that describe a hex in battle | A second set of texts would soon say something else than the game does. Only abilities and the basic rules have texts of their own, with the numbers from `core` |
 | D125 | Being stunned is a value of the squad (`stun`: "coming", "over", null). The lost turn runs through `startTurn()` and the end of a turn inside `nextTurn()`, with an event of its own (`turnLost`). `steady` covers it as well. Save version 20 | Whoever takes the squad out of the order instead would have to repeat poison, reloading and ground. "over" is all that is needed so that two fighters cannot keep somebody out for a whole battle |
+| D126 | A wall that somebody raises is an ordinary obstacle of the story. The battle only remembers where and until when (`BattleState.crumbles`), in save version 20 as well. The AI considers only walls right in front of an enemy | Moving, shoving, shelter, blasts, the AI and the display know obstacles already. An entry whose obstacle has been swept away is simply forgotten. With every place on the board the AI used up its budget on walls and played worse |
 
 ## 16. Open questions for the maintainer
 

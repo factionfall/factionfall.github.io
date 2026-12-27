@@ -66,13 +66,14 @@ const visible = ({ board, barriers, obstacles, fires, squads, round, active, win
   round,
   active,
   winner,
-  squads: squads.map(({ id, hex, health, shield, poison, power }) => ({
+  squads: squads.map(({ id, hex, health, shield, poison, power, stun }) => ({
     id,
     hex,
     health,
     shield,
     poison,
     power,
+    stun,
   })),
 });
 

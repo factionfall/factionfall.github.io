@@ -292,6 +292,8 @@ export const de = {
     "Ein Gegner verliert seinen nächsten Zug. Er schlägt aber weiter zurück, Gift und Boden wirken weiter. Nie zweimal nacheinander, und nicht bei Standfesten.",
   "book.ability.blast": "Trifft ein ganzes Gebiet, Freund und Feind. Fässer und Töpfe darin gehen los.",
   "book.ability.barrier": "Sperrt Felder für die andere Seite, einige Runden lang.",
+  "book.ability.raise":
+    "Lässt auf freien Feldern Hindernisse wachsen, einige Runden lang. Sie halten beide Seiten auf: So trennt man Gegner von ihren Freunden. Explosionen räumen sie weg.",
   "book.ability.trap": "Eine Falle, die beide Seiten sehen. Sie trifft Gegner, die hineingeraten.",
   "book.ability.rouse": "Der nächste Angriff eines anderen eigenen Kämpfers macht mehr Schaden.",
   "book.ability.ward": "Die nächsten Treffer richten nichts an.",
@@ -775,6 +777,7 @@ export const de = {
   "squad.fury": "Zorn: Unter der Hälfte des Lebens {percent} % mehr Schaden.",
   "field.cover": "Deckung {percent} % gegen Schüsse",
   "field.edge": "Am Abgrund: Wer hier steht, kann hineingestoßen werden.",
+  "field.crumbles": "Zerfällt am Ende von Runde {round}.",
   "field.closes": "Wird in Runde {round} zu: {terrain}.",
   "field.strike": "Einschlag: Am Ende dieser Runde verliert hier jeder {harm} Leben.",
   "field.turns": "Wechselt ab Runde {round} zu: {terrain}",
@@ -874,6 +877,7 @@ export const de = {
   "ability.stun": "Betäuben",
   "ability.blast": "Beschuss",
   "ability.barrier": "Sperren",
+  "ability.raise": "Wall errichten",
   "ability.trap": "Falle stellen",
   "ability.rouse": "Anfeuern",
   "ability.ward": "Abwehren",
@@ -890,6 +894,8 @@ export const de = {
   "abilityInfo.burn": "Danach brennt der Boden: {harm} Leben je Zug darin, weitere Runden: {rounds}.",
   "abilityInfo.blast": "Trifft Freund und Feind mit Angriff {attack}, Umkreis {radius}.",
   "abilityInfo.barrier": "Hält Gegner von bis zu {hexes} Hex im Bogen fern, noch {rounds} weitere Runden.",
+  "abilityInfo.raise":
+    "{obstacle}: versperrt bis zu {hexes} freie Hex im Bogen, für Freund und Feind, noch {rounds} weitere Runden.",
   "abilityInfo.trap":
     "Eine Falle auf freiem Boden: Der erste Gegner darauf bleibt hängen und verliert {harm} Leben.",
   "event.squadMoved": "{squad}: Bewegung um {steps} Hex",
@@ -905,6 +911,8 @@ export const de = {
   "event.groundGave": "{from} gibt unter {squad} nach: {to}",
   "event.groundShaken": "Die Explosion bringt {from} zum Einsturz: {to}",
   "event.barrierRaised": "{squad}: sperrt {hexes} Hex bis Ende von Runde {round}",
+  "event.wallRaised": "{squad}: {obstacle} auf {hexes} Hex bis Ende von Runde {round}",
+  "event.wallCrumbled": "{obstacle} zerfällt, {hexes} Hex",
   "event.barriersFell": "Sperren auf {hexes} Hex sind vergangen",
   "event.squadShielded": "{target}: Schild {shield}",
   "event.squadHealed": "{target}: {amount} geheilt, jetzt {health}",

@@ -264,6 +264,9 @@ Each faction is played by a person or by the AI, in any mix. Two ways to play to
   - **Barrier:** keeps the other side out of a few hexes until the end of a given round. They lie in an arc around the user: the
     target and its neighbours to both sides. Own squads pass and may stand there, attacks reach across, shoves of the enemy stop there.
     Never on a hex where an enemy stands, so nobody is walled in on the spot. A new barrier replaces an old one on the same hex.
+  - **Raise a wall** (`raise`): free hexes in the same arc get an obstacle of the story until the end of a given round. Other than a barrier it stops both sides, and it is an obstacle like any other: shoves end there, it
+    gives the shelter that its kind gives, and if its kind breaks, a blast sweeps it away. Not where somebody or something stands, nor on a trap, so nobody is walled in on the spot, and by itself it goes again. So it parts enemies from
+    their friends, and it can cut off one's own way as well.
   - **Trap:** lies on a free hex until an enemy comes onto it. That costs them health, past the armour but not past a shield, and they are held there: nobody walks across
     the trap of an enemy, and a shove ends in it. Then it is gone. Both sides see all traps, the own side passes. So a trap bars a way, and it is a place to shove somebody to.
   - **Rouse** (`rouse`): the next attack of another own squad does so many percent more damage, whenever it comes. 100 percent is twice as much. It does not add up, the stronger one counts. Blows in answer
