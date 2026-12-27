@@ -288,6 +288,7 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] Seven more scenes on the title screen, fifteen now
 - [x] Five badges for merging, warding and great blows, two puzzles with rousing, a lesson against a ward; harder leagues from the eighth on
 - [x] Overview for players, made from the data: who can become whom, in every faction (`docs/stories/arena-units.md` and `.de.md`)
+- [x] The switched-off world map no longer takes room in the built game: 317 instead of 343 KB (D109)
 - [ ] More that only this mode can do (`docs/stories/arena.md` §5), after the maintainer has played it
 - [ ] The Great Ebb in three dimensions as well, if the maintainer likes the look
 

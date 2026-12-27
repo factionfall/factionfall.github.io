@@ -569,6 +569,7 @@ New decision = new line. Reversed ones stay and point to their replacement.
 | D106 | What a squad has learned is part of the id of its unit in battle (`archer~aim+boots`), like what it carries | Rules, AI, saves and the network know units by id only, so nothing there had to change. In the ladder it is a list at the squad (`perks`) |
 | D107 | An update is loaded only when the player asks for it; until then the install of the new worker fails on purpose | The browser installs whatever new worker it finds. One that only pretends to be installed would take over without its files as soon as all tabs are closed |
 | D108 | What was chosen for levels is part of the id of the unit in battle as well (`archer~hardier~hardier~aim`), sorted, for both sides | The same way as D106. A squad with a level but without choices is one from before: it may choose, so no migration is needed |
+| D109 | While worlds are switched off, a Vite plugin (`scripts/lib/worlds-off.mjs`) closes the doors to their rules and AI when the game is built: the modules named there become functions that only throw, and texts by topic are left out. The build fails if something still asks for such a text | 26 KB (gzip) of 343 were code nobody can reach. Conditions in `core` would have needed a build variable in code that Node runs directly, and removing the code would be against D83 |
 
 ## 16. Open questions for the maintainer
 
