@@ -95,6 +95,10 @@ export type BattleFrame = {
   readonly called?: ReadonlyMap<string, string>;
   /** What the player wants to keep in mind. */
   readonly note?: string;
+  /** Something from outside of the battle, next to the menu. */
+  readonly beside?: HTMLElement;
+  /** Said while somebody else thinks, instead of the usual text. */
+  readonly waiting?: string;
   /** Shows the battle in three dimensions. */
   readonly models?: Models | null;
   /** Id of the map. */

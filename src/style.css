@@ -255,12 +255,14 @@ select {
   gap: var(--gap);
 }
 
+.network,
 .donate {
   display: grid;
   gap: 0.5rem;
   justify-items: start;
 }
 
+.network-links,
 .donate-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1155,4 +1157,72 @@ select {
   background: var(--surface);
   font: inherit;
   white-space: pre;
+}
+
+/* Games over the network */
+.online-part {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.online-part summary {
+  min-height: 2.75rem;
+  align-content: center;
+  cursor: pointer;
+}
+
+.online-games {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.online-game {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem var(--gap);
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
+}
+
+.online-game.yours {
+  border-color: var(--accent);
+}
+
+.online-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.online-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.5rem var(--gap);
+}
+
+.online-form label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.text-field {
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.online-code {
+  font-size: 1.5rem;
+  letter-spacing: 0.1em;
 }

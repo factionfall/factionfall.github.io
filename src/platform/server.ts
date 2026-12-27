@@ -76,6 +76,12 @@ export async function ask<Body>(
   path: string,
   { body, signal }: { readonly body?: unknown; readonly signal?: AbortSignal } = {},
 ): Promise<Answer<Body>> {
+  // By hand, because phones that are a few years old do not know `AbortSignal.any`
+  const gone = new AbortController();
+  const stop = () => gone.abort();
+  signal?.addEventListener("abort", stop);
+  // A question for news stays open for 25 seconds, everything else is quick
+  const timer = setTimeout(stop, 40_000);
   try {
     const response = await fetch(`./api/${path}`, {
       method,
@@ -85,14 +91,16 @@ export async function ask<Body>(
         "X-Password": encodeURIComponent(readSetting("password") ?? ""),
       },
       ...(body !== undefined && { body: JSON.stringify(body) }),
-      // A question for news stays open for 25 seconds, everything else is quick
-      signal: AbortSignal.any([AbortSignal.timeout(40_000), ...(signal ? [signal] : [])]),
+      signal: gone.signal,
     });
     const content = await response.json();
     if (response.ok) return { ok: true, body: content };
     return { ok: false, reason: REASONS.find((reason) => reason === content?.error) ?? "offline" };
   } catch {
     return { ok: false, reason: "offline" };
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener("abort", stop);
   }
 }
 

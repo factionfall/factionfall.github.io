@@ -6,9 +6,10 @@ import { el } from "./el.ts";
 /** The same as `PassedOn` in platform/passOn.ts, which ui does not know. */
 type Outcome = "shared" | "dismissed" | "copied" | "failed";
 
+/** `onRecommend`: may answer with the link itself if it was not known before and has to be copied by hand. */
 export function recommendRow(
   link: string,
-  onRecommend: () => Promise<Outcome>,
+  onRecommend: () => Promise<Outcome | URL>,
   label = t("recommend.button"),
 ): HTMLElement {
   // Empty at first: a live region announces only what appears in it later
@@ -17,8 +18,9 @@ export function recommendRow(
     answer.replaceChildren();
     const outcome = await onRecommend();
     if (outcome === "copied") answer.replaceChildren(t("recommend.copied"));
-    if (outcome === "failed")
-      answer.replaceChildren(t("recommend.byHand"), " ", el("strong", { class: "link-text" }, link));
+    const known = outcome instanceof URL ? outcome.href : outcome === "failed" ? link : null;
+    if (known !== null)
+      answer.replaceChildren(t("recommend.byHand"), " ", el("strong", { class: "link-text" }, known));
   };
   return el(
     "div",

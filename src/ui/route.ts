@@ -1,7 +1,9 @@
 // Which screen is open stands in the address: "#story=<id>", with "&battle=<id>" for one of its battles or "&practice="
 // for the list of practice battles, "&puzzles=" for that of the puzzles, "&world=<id>" for a world map, "&save=<id>" for a game on one, "&saves=" for the
 // list of them, "&ladder=<id>" for the army of one of its ladders and "&fight=<id>" for the next battle there, "&free=<id>" for a
-// battle outside of it, "&daily=<id>" for the battle of the day, "&onslaught=<id>" for the waves, "&challenge=<id>&code=<text>" for a battle passed on by a friend, or nothing for the title. So the back button of browser
+// battle outside of it, "&daily=<id>" for the battle of the day, "&onslaught=<id>" for the waves, "&challenge=<id>&code=<text>" for a battle passed on by a friend, "&online=<id>" for the
+// games over the network with the armies of a ladder, there "&game=<code>" for one of them or "&game=new", and "&me=<key>" to be the
+// same person as on another device, or nothing for the title. So the back button of browser
 // and phone works, and a reload stays where the player was.
 export const storyHash = (id: string): string => `#${new URLSearchParams({ story: id })}`;
 
@@ -65,3 +67,19 @@ export const challengeFrom = (hash: string): string | null =>
   new URLSearchParams(hash.slice(1)).get("challenge");
 
 export const codeFrom = (hash: string): string => new URLSearchParams(hash.slice(1)).get("code") ?? "";
+
+/** Without a ladder: the first that has free battles. */
+export const onlineHash = (story: string, online = "", game?: string): string =>
+  `#${new URLSearchParams({ story, online, ...(game !== undefined && { game }) })}`;
+
+/** Codes of games are longer. */
+export const NEW_GAME = "new";
+
+export const personHash = (story: string, online: string, me: string): string =>
+  `#${new URLSearchParams({ story, online, me })}`;
+
+export const onlineFrom = (hash: string): string | null => new URLSearchParams(hash.slice(1)).get("online");
+
+export const gameFrom = (hash: string): string | null => new URLSearchParams(hash.slice(1)).get("game");
+
+export const personFrom = (hash: string): string | null => new URLSearchParams(hash.slice(1)).get("me");

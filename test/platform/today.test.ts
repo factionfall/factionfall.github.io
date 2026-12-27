@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { dateText, dayOf } from "../../src/platform/today.ts";
+import { agoText, dateText, dayOf } from "../../src/platform/today.ts";
 
 test("a day is the one of the calendar on the wall, from midnight to midnight", () => {
   const morning = dayOf(new Date(2026, 11, 26, 0, 1));
@@ -10,4 +10,14 @@ test("a day is the one of the calendar on the wall, from midnight to midnight", 
   assert.equal(dayOf(new Date(2026, 2, 30)) - dayOf(new Date(2026, 2, 28)), 2);
   assert.equal(dateText(morning, "de"), "26. Dezember 2026");
   assert.equal(dateText(morning, "en"), "December 26, 2026");
+});
+
+test("how long ago something was, in the largest unit that fits", () => {
+  const minute = 60_000;
+  const now = 1_800_000_000_000;
+  const ago = (minutes: number) => agoText(now - minutes * minute, now, "en");
+  assert.deepEqual(
+    [ago(0), ago(-5), ago(1), ago(119), ago(24 * 60), ago(24 * 60 * 9)],
+    [...["this minute", "this minute", "1 minute ago", "1 hour ago", "yesterday", "9 days ago"]],
+  );
 });

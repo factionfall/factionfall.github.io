@@ -11,9 +11,11 @@ import { chooseLanguage, type language, setLanguage, storyText, t } from "./i18n
 import { campMusic, openCamp, openFight } from "./ladder.ts";
 import { loadModels, type Models } from "./models.ts";
 import { stopMusic } from "./music.ts";
+import { networkCard } from "./network.ts";
 import { openOnslaught, openOnslaughtBattle } from "./onslaught.ts";
 import { startMeter } from "./platform/meter.ts";
 import { type Offline, startOffline } from "./platform/offline.ts";
+import { hasServer } from "./platform/server.ts";
 import { readSetting, writeSetting } from "./platform/settings.ts";
 import { openPuzzle, openPuzzles } from "./puzzles.ts";
 import { recommend } from "./recommend.ts";
@@ -42,6 +44,7 @@ import {
   isPuzzles,
   ladderFrom,
   ladderHash,
+  onlineFrom,
   onslaughtFrom,
   puzzlesHash,
   storyFrom,
@@ -96,6 +99,7 @@ function showTitle(entries: readonly StoryIndexEntry[]): void {
     },
     recommend: recommend(),
     donate: donate(),
+    network: networkCard(entries),
     stage: stage.element,
   });
   // Search engines read this one
@@ -274,6 +278,33 @@ async function showWorlds(story: StoryPack, mine: number): Promise<void> {
   });
 }
 
+/** Fetched only where a server has delivered the page. */
+async function showOnline(
+  story: StoryPack,
+  def: LadderDef,
+  models: Models | null,
+  mine: number,
+): Promise<void> {
+  const { openOnline, markTab } = await import("./online.ts");
+  if (mine !== visit) return;
+  await openOnline({
+    ...{ story, def, models },
+    stage: {
+      show(screen, heading) {
+        show(screen, `${heading} – Herotactics`);
+        setVars(app, themeVars(story.look.theme));
+        markTab();
+      },
+      onLeave(leave) {
+        leaveScreen = leave;
+      },
+      isOpen: () => mine === visit,
+      redraw: (draw) => keepPlace(app, draw),
+      onError: failed,
+    },
+  });
+}
+
 /** A game cannot go on: nothing is left but to start again. */
 function failed(error: unknown): void {
   console.error(error);
@@ -306,7 +337,12 @@ async function openAddress(): Promise<void> {
       const onslaught = ladderOf(onslaughtFrom(location.hash));
       const challenge = ladderOf(challengeFrom(location.hash));
       const ladder = ladderOf(ladderFrom(location.hash)) ?? ladderOnly(story);
-      if (fight) showFight(story, fight, models);
+      // Without a ladder in the address the first one that has free battles
+      const wanted = onlineFrom(location.hash);
+      const online =
+        wanted === null ? undefined : (ladderOf(wanted) ?? story.ladders?.find(({ free }) => free));
+      if (online?.free && hasServer()) await showOnline(story, online, models, mine);
+      else if (fight) showFight(story, fight, models);
       else if (daily?.free) showDaily(story, daily, models);
       else if (free?.free) showFree(story, free, models);
       else if (challenge?.free) showChallenge(story, challenge, models, codeFrom(location.hash));

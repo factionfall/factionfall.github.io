@@ -29,6 +29,7 @@
     "icons": "node scripts/build/icons.mjs",
     "pictures": "node scripts/build/pictures.mjs",
     "server": "node scripts/build/server.mjs",
+    "online": "node scripts/build/check-online.mjs",
     "offline": "node scripts/build/check-offline.mjs",
     "figures": "node scripts/agent/figures.mjs",
     "effects": "node scripts/agent/effects.mjs",

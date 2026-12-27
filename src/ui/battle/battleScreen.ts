@@ -74,6 +74,8 @@ export function battleScreen(
     readonly back: HTMLElement;
     readonly done: string;
     readonly lost?: string;
+    readonly beside?: HTMLElement;
+    readonly waiting?: string;
   },
   letters: ReadonlyMap<string, string>,
   portraits: Portraits,
@@ -161,6 +163,7 @@ export function battleScreen(
       "header",
       { class: "battle-header" },
       extras.element,
+      ...(frame.beside ? [frame.beside] : []),
       el("h1", { class: "visually-hidden" }, frame.title),
       order.element,
     ),
@@ -272,7 +275,8 @@ export function battleScreen(
       enable(end, can("endTurn"));
       end.textContent = t(battle.moved ? "battle.endTurn" : "battle.defend");
       retreat.offer(can("retreat"));
-      card.show(...infoOf(story, battle, action, shown));
+      if (shown.kind === "waiting" && frame.waiting) card.show(el("p", { class: "muted" }, frame.waiting));
+      else card.show(...infoOf(story, battle, action, shown));
       boons.update(view, busy);
     },
   };

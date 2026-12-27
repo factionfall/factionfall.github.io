@@ -25,6 +25,7 @@ export type Setting =
   | "stage"
   | "donate"
   | "player"
+  | "versus"
   | "playerName"
   | "password";
 

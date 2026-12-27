@@ -179,8 +179,13 @@ func (api *API) read(answer http.ResponseWriter, request *http.Request, player s
 	}
 	from, _ := strconv.Atoi(request.URL.Query().Get("from"))
 	from = min(max(from, 0), len(game.Entries))
+	seed := game.Seed
+	if game.open() {
+		// Nobody picks an army by the luck it would have
+		seed = 0
+	}
 	full := map[string]any{
-		"game": infoOf(game, player), "seed": game.Seed, "from": from, "entries": game.Entries[from:],
+		"game": infoOf(game, player), "seed": seed, "from": from, "entries": game.Entries[from:],
 	}
 	if from == 0 && len(game.State) > 0 {
 		full["state"], full["stateAt"] = game.State, game.StateAt

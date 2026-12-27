@@ -1,21 +1,20 @@
 // Before a free battle: who against whom, how many, where, and who plays the other side.
 import type { DailyResult } from "../../core/ladderDaily.ts";
-import { type FreeChoice, freeLaws, freePlaces, sizeOf, unitsOf } from "../../core/ladderFree.ts";
+import type { FreeChoice } from "../../core/ladderFree.ts";
 import { ordersOf } from "../../core/ladderOrders.ts";
 import { DIFFICULTIES } from "../../core/state.ts";
-import { storyText, t } from "../../i18n/i18n.ts";
+import { t } from "../../i18n/i18n.ts";
 import type { LadderDef, StoryPack } from "../../story/types.ts";
 import { opponentName } from "../battle/setupScreen.ts";
 import { button } from "../button.ts";
 import { choiceCards } from "../choiceCards.ts";
 import { el } from "../el.ts";
 import { ladderHash } from "../route.ts";
-import { amountsText } from "../world/worldEventText.ts";
 import type { UnitPicture } from "../world/worldInfo.ts";
 import { resultText } from "./battleSheet.ts";
 import { freeArmy } from "./freeArmy.ts";
+import { factionCards, lawCards, placeCards, sizeCards } from "./freeCards.ts";
 import { orderCards } from "./orderCards.ts";
-import { placeInfo } from "./placeInfo.ts";
 
 /** Out of the way of the ladder, but easy to find. Nothing if the story has no free battles. */
 export const freeLink = (def: LadderDef, href: string): HTMLElement[] =>
@@ -45,20 +44,8 @@ export function freeSetup(
     readonly onSame: () => void;
   },
 ): HTMLElement {
-  const text = (key: string) => storyText(story.texts, key);
-  const laws = freeLaws(story, def);
-  const sizes = def.free ?? [];
-  const size = sizeOf(def, choice);
   // Drawn once for each question: a picture can only be in one place
-  const factions = () =>
-    Object.keys(def.armies).map((faction) => ({
-      value: faction,
-      title: text(`faction.${faction}`),
-      text: text(`faction.${faction}.intro`),
-      pictures: size
-        ? unitsOf(story, def, faction, size).flatMap((unit) => picture(unit, faction) ?? [])
-        : [],
-    }));
+  const factions = () => factionCards(story, def, choice, picture);
   const opponents = ([...DIFFICULTIES, "human"] as const).map((value) => ({
     value,
     title: opponentName(story, value),
@@ -106,69 +93,18 @@ export function freeSetup(
       choice.other,
       (other) => onChange({ ...choice, other }),
     ),
-    choiceCards(
-      "size",
-      t("free.size"),
-      [
-        ...sizes.map((one) => ({
-          value: one.id,
-          title: text(`free.${one.id}`),
-          text: t("free.sizeInfo", { count: unitsOf(story, def, choice.own, one).length }),
-        })),
-        ...(def.custom
-          ? [
-              {
-                value: def.custom.id,
-                title: text(`free.${def.custom.id}`),
-                text: t("free.customInfo", { budget: amountsText(story, def.custom.budget) }),
-              },
-            ]
-          : []),
-      ],
-      choice.size,
-      (id) => onChange({ ...choice, size: id }),
-    ),
+    sizeCards(story, def, choice, (id) => onChange({ ...choice, size: id })),
     ...freeArmy(story, def, choice, picture, onChange),
     ...(def.orders
       ? orderCards(story, ordersOf(story, choice.own), choice.order, (order) =>
           onChange({ ...choice, order }),
         )
       : []),
-    choiceCards(
-      "place",
-      t("free.place"),
-      freePlaces(def).map((place) => ({
-        value: place,
-        title: text(`map.${place}`),
-        text: [
-          ...(story.boards?.some(({ id }) => id === place) ? [t("free.placeInfo")] : []),
-          ...placeInfo(story, place),
-        ].join(". "),
-      })),
-      choice.place,
-      (place) => onChange({ ...choice, place }),
-    ),
-    ...(laws.length > 0
-      ? [
-          choiceCards(
-            "law",
-            t("law.title"),
-            [
-              { value: "", title: t("law.none"), text: t("law.noneText") },
-              ...laws.map(({ id }) => ({
-                value: id,
-                title: text(`law.${id}`),
-                text: text(`law.${id}.info`),
-              })),
-            ],
-            choice.law ?? "",
-            (law) => {
-              const { law: _, ...rest } = choice;
-              onChange(law ? { ...rest, law } : rest);
-            },
-          ),
-        ]
-      : []),
+    placeCards(story, def, choice.place, (place) => onChange({ ...choice, place })),
+    ...lawCards(story, def, choice.law, (law) => {
+      const { law: _, ...rest } = choice;
+      onChange(law ? { ...rest, law } : rest);
+    }),
     choiceCards("opponent", t("setup.opponent"), opponents, choice.opponent, (opponent) =>
       onChange({ ...choice, opponent }),
     ),
