@@ -2,6 +2,19 @@
 
 What changes for players, newest version first.
 
+## 0.41.0 – 2026-12-27
+
+Your fighters learn from what they do, and remember who they were.
+
+- Experience for deeds: whoever beats enemies, helps others or was the best in a battle learns more than somebody who only stood there.
+- Levels come from experience alone, without gems, and go up to 10. With each one you choose: more health, a stronger attack or being on turn earlier. Your enemies in the leagues train as well.
+- Long battles come to an end: from round 10 on every attack and the lava at the edge do 50 % more damage with each round.
+- A family tree: whoever has merged remembers the two they came from, and those before them. The camp shows all ways to merge as pictures.
+- Five more badges, for merging, for warding off hits and for one enormous blow.
+- Two more puzzles in which you have to rouse the right one, and a practice battle against somebody who wards off your hits.
+- The late leagues are harder: more legends from the eighth league on, two titans from the ninth.
+- Crowns and horns are no longer cut off in the pictures of the fighters.
+
 ## 0.40.0 – 2026-12-27
 
 Two become one, and then again: masters, legends and a titan.
