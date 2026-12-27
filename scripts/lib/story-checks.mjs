@@ -8,6 +8,7 @@ import { costOf, recruit, recruitsOf, startLadder } from "../../src/core/ladder.
 import { challenge, challengesOf, foesOf, ladderBattle } from "../../src/core/ladderBattle.ts";
 import { fits } from "../../src/core/ladderCustom.ts";
 import { freeBattle, freePlaces, readFreeChoice } from "../../src/core/ladderFree.ts";
+import { formsOf, recruitRoles } from "../../src/core/ladderMerge.ts";
 import { stepsOf } from "../../src/core/ladderWays.ts";
 import { readMap } from "../../src/core/map.ts";
 import { DIFFICULTIES } from "../../src/core/state.ts";
@@ -1050,7 +1051,7 @@ function checkLadder(ladder, pack) {
     if (!(from >= 1 && from <= ladder.steps.length))
       problems.push(`${at}: item ${item} is for sale from battle ${from}, which does not exist`);
   }
-  problems.push(...checkMerge(ladder, pack).map((problem) => `${at}: merge: ${problem}`));
+  problems.push(...checkMerges(ladder, pack).map((problem) => `${at}: merge: ${problem}`));
   problems.push(...checkTalents(ladder, pack).map((problem) => `${at}: ${problem}`));
   for (const faction of Object.keys(ladder.armies)) {
     if (!pack.factions.some(({ id }) => id === faction)) {
@@ -1094,17 +1095,28 @@ function checkLadder(ladder, pack) {
   return problems;
 }
 
-function checkMerge({ merge, armies }, { units, resources }) {
-  if (!merge) return [];
-  const problems = checkAmounts("cost", merge.cost, resources);
-  if (!(Number.isSafeInteger(merge.from) && merge.from >= 1)) problems.push(`from rank ${merge.from}`);
-  for (const [faction, army] of Object.entries(armies)) {
-    let forms = [army[merge.role]];
-    for (let rank = 1; rank < merge.to; rank++)
-      forms = units.find(({ id }) => id === forms[0])?.evolves?.to ?? [];
-    if (!forms[0]) problems.push(`${faction} has no role ${merge.role} of rank ${merge.to}`);
-  }
-  return problems;
+function checkMerges(ladder, pack) {
+  const { merges = [], armies, steps } = ladder;
+  const recruited = recruitRoles(ladder);
+  const reached = new Set(recruited);
+  return merges.flatMap((merge) => {
+    const { role, to, of, from, with: one = of, battle = 1, cost } = merge;
+    const problems = checkAmounts("cost", cost, pack.resources);
+    if (!(Number.isSafeInteger(from) && from >= 1)) problems.push(`from rank ${from}`);
+    if (!(battle >= 1 && battle <= steps.length))
+      problems.push(`from battle ${battle}, which does not exist`);
+    if (new Set(of).size < 2) problems.push(`role ${role} needs two different ones`);
+    if (of.includes(role)) problems.push(`role ${role} merges into itself`);
+    if (!one.some((id) => of.includes(id))) problems.push(`nobody can become role ${role}`);
+    // In the order of the pack: what comes later may need what came before
+    for (const id of of)
+      if (!reached.has(id)) problems.push(`role ${role} needs role ${id}, which nobody can have`);
+    reached.add(role);
+    for (const faction of Object.keys(armies))
+      if (formsOf(pack, ladder, faction, merge).length === 0)
+        problems.push(`${faction} has no role ${role} of rank ${to}`);
+    return problems;
+  });
 }
 
 // Whoever has a choice must be able to tell the answers apart

@@ -1,6 +1,7 @@
 // Nine kinds for each faction, always in the same order of roles: fighter, shooter, guard, caster, champion, then those
 // that victories unlock (arenas.ts): skirmisher, specialist, far shooter, colossus. The fighter is what everybody begins
 // with, so it has nothing to explain until its second rank.
+import { fused } from "./fused.ts";
 import { ranks } from "./ranks.ts";
 
 // Balanced: a wall in front, somebody who heals behind it
@@ -247,12 +248,18 @@ const necromancers = [
 const PRICES = [3, 3, 3, 4, 5, 4, 4, 5, 6];
 
 const all = { humans, orcs, darkelves, demons, dwarves, necromancers };
-export const units = Object.values(all).flatMap((kinds) =>
-  kinds.flatMap(([first, ...higher], role) =>
-    first ? [{ ...first, cost: { gems: PRICES[role] ?? 0 } }, ...higher] : [],
+export const units = [
+  ...Object.values(all).flatMap((kinds) =>
+    kinds.flatMap(([first, ...higher], role) =>
+      first ? [{ ...first, cost: { gems: PRICES[role] ?? 0 } }, ...higher] : [],
+    ),
   ),
-);
-/** Kinds of the first rank, by role. */
+  ...Object.values(fused).flat(),
+];
+/** Kinds of the first rank, by role, and then those who have merged. */
 export const armies: Record<string, string[]> = Object.fromEntries(
-  Object.entries(all).map(([faction, kinds]) => [faction, kinds.map(([first]) => first?.id ?? "")]),
+  Object.entries(all).map(([faction, kinds]) => [
+    faction,
+    [...kinds.map(([first]) => first?.id ?? ""), ...fused[faction as keyof typeof all].map(({ id }) => id)],
+  ]),
 );

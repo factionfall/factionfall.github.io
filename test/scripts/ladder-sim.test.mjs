@@ -41,8 +41,10 @@ test("whatever goes first, the purse is spent within the rules", async () => {
   assert.equal(army({ habit: "many" }).squads.length, tournament.limit);
   const mighty = army({ talent: "brawn" }).squads.filter(({ unit }) => /\.[23]/.test(unit));
   assert.ok(mighty.length > 0 && mighty.every(({ unit }) => unit.includes(".brawn")));
-  const giants = army({ veteran: true, habit: "many", merging: true });
-  assert.ok(giants.squads.some(({ unit }) => unit.startsWith("orcs.troll.3")));
+  const merged = (merging) =>
+    army({ veteran: true, habit: "many", merging }).squads.map(({ unit }) => unit.slice("orcs.".length));
+  assert.ok(merged("troll").some((unit) => unit.startsWith("troll.3")));
+  assert.ok(merged(true).some((unit) => /^(?:herald|bulwark|striker)$/.test(unit)));
   assert.ok(army({ dare: 1 }).purse.gems > army({}).purse.gems);
 });
 
@@ -70,8 +72,14 @@ test("every faction of the arena has the same roles in three ranks", async () =>
   const arena = await readPack(join(storiesRoot, "arena"));
   const [tournament] = arena.ladders;
   for (const [faction, army] of Object.entries(tournament.armies)) {
-    assert.equal(army.length, 9, faction);
-    for (const id of army) {
+    // Nine to recruit, and those that others become. Those have no ranks
+    const [recruits, fused] = [army.slice(0, 9), army.slice(9)];
+    assert.deepEqual(
+      fused.map((id) => id.split(".")[1]),
+      ["herald", "bulwark", "striker"],
+      faction,
+    );
+    for (const id of recruits) {
       const ranks = [id, `${id}.2`, `${id}.3`].map((unit) => arena.units.find((one) => one.id === unit));
       assert.ok(ranks.every(Boolean), id);
       assert.ok(ranks[0].health < ranks[1].health && ranks[1].health < ranks[2].health, id);

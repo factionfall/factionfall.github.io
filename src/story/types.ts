@@ -615,8 +615,8 @@ export type LadderDef = {
   readonly steps: readonly LadderStepDef[];
   // Percent of what a squad has cost so far that comes back when it is let go. Missing = everybody stays
   readonly refund?: number;
-  // How two squads become one. Missing = they never do
-  readonly merge?: LadderMergeDef;
+  // How two squads become one, and what. Missing = they never do
+  readonly merges?: readonly LadderMergeDef[];
   // Roles that can only be recruited after so many victories, counted over all games. They join from battle `from` on
   // (1 = the first), besides the roles of the step. Enemies may have them at any time
   readonly unlocks?: readonly LadderUnlockDef[];
@@ -758,12 +758,18 @@ export type LadderDoctrineDef = {
   // They come with the roles of the player's own army, whoever has the highest rank first. `roles` then does not matter
   readonly mirror?: true;
 };
-// Two squads of different roles, both at least on the rank `from`, become one of `role` on the rank `to`. Only where that
-// role can be recruited as well, and never with one that has it already
+// Two squads of different roles become one of `role` on the rank `to`. A role that nobody can recruit is there for this only. If it
+// can be recruited, that has to be open first
 export type LadderMergeDef = {
   readonly role: number;
-  readonly from: number;
   readonly to: number;
+  // Both have one of these roles and are at least on the rank `from`
+  readonly of: readonly number[];
+  readonly from: number;
+  // One of the two has one of these. Missing = it does not matter who
+  readonly with?: readonly number[];
+  // Not before this battle (1 = the first). Missing = from the first on
+  readonly battle?: number;
   readonly cost: Amounts;
 };
 // Each level costs experience and money and brings so much more shield at the beginning of each battle, up to `most`

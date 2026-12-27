@@ -133,7 +133,7 @@ test("whoever merges keeps the name of the first and the deeds of both", () => {
     ...def,
     armies: { ...def.armies, amber: ["welder", "slinger", "hulk"] },
     steps: def.steps.map((step) => ({ ...step, joins: [0, 1, 2] })),
-    merge: { role: 2, from: 1, to: 1, cost: {} },
+    merges: [{ role: 2, to: 1, of: [0, 1], from: 1, cost: {} }],
   };
   const deeds = { battles: 1, damage: 5, routed: 1, leaders: 0 };
   let state = recruit(rules, both, recruit(rules, both, rich, "welder", 0), "slinger", 0);

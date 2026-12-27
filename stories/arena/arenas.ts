@@ -373,6 +373,9 @@ export const boards = [
 const [FIGHTER, SHOOTER, GUARD, CASTER, CHAMPION] = [0, 1, 2, 3, 4];
 // Unlocked by victories. The enemies show them earlier, so that everybody knows what to look forward to
 const [SKIRMISHER, SPECIALIST, FAR_SHOOTER, COLOSSUS] = [5, 6, 7, 8];
+// Only from two others, see `merges`: rouses, wards off, gathers force
+const [HERALD, BULWARK, STRIKER] = [9, 10, 11];
+const BASIC = [FIGHTER, SHOOTER, GUARD, CASTER, CHAMPION, SKIRMISHER, SPECIALIST, FAR_SHOOTER];
 const foes = (rank: number, ...roles: readonly number[]) => roles.map((role) => ({ role, rank }));
 
 const gems = (count: number) => ({ gems: count });
@@ -420,7 +423,18 @@ export const ladder = {
   start: gems(3),
   consolation: gems(2),
   refund: 50,
-  merge: { role: COLOSSUS, from: 2, to: 3, cost: gems(3) },
+  // Who the two are decides what they can become. What is worth more costs more, and takes more fighters: the army has ten places
+  merges: [
+    { role: COLOSSUS, to: 3, of: BASIC, from: 2, cost: gems(3) },
+    ...[
+      { role: HERALD, with: [CASTER, SPECIALIST] },
+      { role: BULWARK, with: [GUARD, COLOSSUS] },
+      { role: STRIKER, with: [FIGHTER, CHAMPION, SKIRMISHER, SHOOTER, FAR_SHOOTER] },
+    ].map((one) => ({
+      ...one,
+      ...{ to: 1, of: [...BASIC, COLOSSUS], from: 2, battle: 5, cost: gems(6) },
+    })),
+  ],
   challenges: [
     { id: "even-match", raised: 0, reward: 100 },
     { id: "long-odds", raised: 40, reward: 150 },

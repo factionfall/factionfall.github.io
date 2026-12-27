@@ -3,6 +3,7 @@
 import type { Amounts, LadderDef, LadderFreeDef } from "../story/types.ts";
 import { worthOf } from "./ladder.ts";
 import { ledArmy } from "./ladderBattle.ts";
+import { recruitRoles } from "./ladderMerge.ts";
 import type { Rng } from "./rng.ts";
 import { type Rules, unitDef } from "./rules.ts";
 import type { FactionId } from "./state.ts";
@@ -54,7 +55,8 @@ export function drawArmy(
   rng: Rng,
   budget = def.custom?.budget,
 ): Army {
-  const roles = (def.armies[faction] ?? []).map((_, role) => role);
+  // Those who have merged are for whoever thinks about it: drawn, one of them would take the place of a whole army
+  const roles = [...recruitRoles(def)].sort((a, b) => a - b).filter((role) => def.armies[faction]?.[role]);
   let army: Army = [];
   const hire = (most: number) => {
     while (army.length < most) {

@@ -139,10 +139,17 @@ export function rosterOf(
 ): { readonly open: readonly string[]; readonly locked: readonly { unit: string; wins: number }[] } {
   const army = def.armies[faction] ?? [];
   const winsFor = (role: number) => def.unlocks?.find((unlock) => unlock.role === role)?.wins ?? 0;
-  const all = army.map((unit, role) => ({ unit, wins: winsFor(role) }));
+  // Whoever nobody can recruit is not something to wait for
+  const joins = new Set(def.steps.flatMap((step) => step.joins));
+  const all = army
+    .map((unit, role) => ({ unit, role, wins: winsFor(role) }))
+    .filter(({ role, wins }) => wins > 0 || joins.has(role));
   return {
     open: all.filter(({ wins }) => wins <= victories).map(({ unit }) => unit),
-    locked: all.filter(({ wins }) => wins > victories).sort((a, b) => a.wins - b.wins),
+    locked: all
+      .filter(({ wins }) => wins > victories)
+      .sort((a, b) => a.wins - b.wins)
+      .map(({ unit, wins }) => ({ unit, wins })),
   };
 }
 

@@ -3,6 +3,7 @@
 import type { EffectDefs, EffectsLook, PuffDef, ShotDef } from "../../../src/story/effect.ts";
 import type { Colour } from "../../../src/story/types.ts";
 import { FORMS } from "../factions/ranks.ts";
+import { asBefore } from "./fused.ts";
 
 // What several of them are made of
 const sparks: PuffDef = {
@@ -219,8 +220,8 @@ export const effects: EffectsLook = {
     ],
   },
   // The last is nobody: what runs out of a pot
-  units: { ...forAll(kinds), ...leaders, cauldron: { burst: venom } },
-  shots: forAll(shots),
+  units: { ...forAll(kinds), ...asBefore(kinds), ...leaders, cauldron: { burst: venom } },
+  shots: { ...forAll(shots), ...asBefore(shots) },
   poisoned: [
     {
       ...{

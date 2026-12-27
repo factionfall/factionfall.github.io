@@ -23,7 +23,7 @@ import { achievedIn, fulfils } from "../../src/core/ladderBadges.ts";
 import { challengesOf, ladderBattle, takeWay } from "../../src/core/ladderBattle.ts";
 import { tally } from "../../src/core/ladderDeeds.ts";
 import { buy, canCarry, give, waresOf } from "../../src/core/ladderGear.ts";
-import { merge, mergedForms, mergersOf } from "../../src/core/ladderMerge.ts";
+import { fusionsOf, merge, mergersOf } from "../../src/core/ladderMerge.ts";
 import { orderChoice, takeOrder } from "../../src/core/ladderOrders.ts";
 import { wagersOf } from "../../src/core/ladderWager.ts";
 import { otherWay, stepsOf } from "../../src/core/ladderWays.ts";
@@ -51,7 +51,7 @@ export const HABITS = ["mixed", "many", "few"];
 /**
  * The army of somebody who has won everything so far. `veteran`: and has unlocked every unit in games before.
  * `dare`: which challenge they always choose. `talent`: which one they always choose, or several with commas between, otherwise it differs.
- * `merging`: whether two become one as soon as the army is full. `gearing`: every third time something to carry, once
+ * `merging`: whether two become one as soon as the army is full, or a part of the ids of those they may become. `gearing`: every third time something to carry, once
  * half of the army is there: before that, one more squad is worth more than any piece.
  */
 export function armyAt(
@@ -101,6 +101,10 @@ function formsOf(rules, first) {
   return forms;
 }
 
+/** Gems that somebody is ready to wait for. */
+const SAVES = 24;
+const totalOf = (cost) => Object.values(cost).reduce((sum, amount) => sum + amount, 0);
+
 function spend(rules, def, start, { seed, veteran, habit, talent, merging, gearing }) {
   let state = start;
   // Somebody in the first tournament has won only what came before in it
@@ -145,17 +149,30 @@ function spend(rules, def, start, { seed, veteran, habit, talent, merging, geari
     return true;
   };
   const unite = (turn) => {
-    if (!merging || state.squads.length < def.limit || !canPay(state.purse, def.merge.cost)) return false;
-    const [one, ...others] = mergersOf(rules, def, state, victories);
-    for (const other of others) {
-      const pair = [one.id, other.id];
-      const forms = mergedForms(rules, def, state, victories, pair);
-      if (forms.length === 0) continue;
-      state = merge(rules, def, state, victories, pair, forms[(shift + turn) % forms.length]);
-      return true;
+    if (!merging || state.squads.length < def.limit) return false;
+    const able = mergersOf(rules, def, state, victories);
+    const ways = able
+      .flatMap((one, index) =>
+        able.slice(index + 1).flatMap((other) => {
+          const pair = [one.id, other.id];
+          return fusionsOf(rules, def, state, victories, pair).map((fusion) => ({ pair, ...fusion }));
+        }),
+      )
+      .filter(({ unit }) => merging === true || merging.split(",").some((part) => unit.includes(part)));
+    // As high as possible, and whoever is close to it saves for it
+    const highest = Math.max(0, ...ways.map(({ cost }) => totalOf(cost)));
+    const best = ways.filter(({ cost }) => totalOf(cost) === highest);
+    const way = best[(shift + turn) % Math.max(1, best.length)];
+    if (!way) return false;
+    if (!canPay(state.purse, way.cost)) {
+      saving = totalOf(way.cost) <= totalOf(state.purse) + SAVES;
+      return false;
     }
-    return false;
+    state = merge(rules, def, state, victories, way.pair, way.unit);
+    return true;
   };
+  // For something that costs more than one victory brings
+  let saving = false;
   const shop = (turn) => {
     if (!gearing || state.squads.length < def.limit / 2) return false;
     const wares = waresOf(rules, def, state).filter(({ cost }) => canPay(state.purse, cost));
@@ -164,7 +181,9 @@ function spend(rules, def, start, { seed, veteran, habit, talent, merging, geari
     return true;
   };
   for (let turn = state.won; ; turn++) {
-    if (unite(turn) || (turn % 3 === 2 && shop(turn))) continue;
+    if (unite(turn)) continue;
+    if (saving) return handOut(rules, state);
+    if (turn % 3 === 2 && shop(turn)) continue;
     const hiresFirst = habit === "many" || (habit === "mixed" && turn % 2 === 0);
     const done = hiresFirst ? hire(turn) || promote(turn) : promote(turn) || hire(turn);
     if (!done && !shop(turn) && !drill()) return handOut(rules, state);

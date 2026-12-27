@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { findLadder, type LadderState, startLadder } from "../../src/core/ladder.ts";
-import { merge, mergedForms, mergersOf } from "../../src/core/ladderMerge.ts";
+import { findLadder, type LadderState, recruitsOf, rosterOf, startLadder } from "../../src/core/ladder.ts";
+import { fusionsOf, merge, mergersOf } from "../../src/core/ladderMerge.ts";
 import { readLadder } from "../../src/core/ladderRead.ts";
 import type { LadderDef } from "../../src/story/types.ts";
 import mini from "../fixtures/stories/mini/story.ts";
@@ -10,7 +10,8 @@ import mini from "../fixtures/stories/mini/story.ts";
 const roster = findLadder(mini, "roster") as LadderDef;
 const armies = { ...roster.armies, amber: ["slinger", "medic", "welder"] };
 const steps = roster.steps.map((step) => ({ ...step, joins: [0, 1, 2] }));
-const def = { ...roster, armies, steps, merge: { role: 2, from: 1, to: 2, cost: { credits: 9 } } };
+const toLauncher = { role: 2, to: 2, of: [0, 1], from: 1, cost: { credits: 9 } };
+const def: LadderDef = { ...roster, armies, steps, merges: [toLauncher] };
 
 const army = (units: readonly string[], more: Partial<LadderState> = {}): LadderState => ({
   ...startLadder(def, { faction: "amber", difficulty: "normal", seed: 1 }),
@@ -26,15 +27,16 @@ test("two of different roles can merge, and nobody who has become one already", 
   assert.deepEqual(ids(army(["slinger", "welder"])), []);
   assert.deepEqual(ids(army(["slinger", "launcher"])), []);
   assert.deepEqual(ids(army(["slinger", "medic"]), roster), [], "the story has to want it");
-  assert.deepEqual(ids(army(["slinger", "medic"]), { ...def, merge: { ...def.merge, from: 2 } }), []);
-  // Nobody recruits this role yet
-  const later = { ...def, steps: steps.map((step) => ({ ...step, joins: [0, 1] })) };
+  assert.deepEqual(ids(army(["slinger", "medic"]), { ...def, merges: [{ ...toLauncher, from: 2 }] }), []);
+  // It has to be unlocked first
+  const joins = steps.map((step) => ({ ...step, joins: [0, 1] }));
+  const later = { ...def, steps: joins, unlocks: [{ role: 2, wins: 5, from: 1 }] };
   assert.deepEqual(ids(army(["slinger", "medic"]), later), []);
 });
 
 test("exactly two, and only of different roles", () => {
   const state = army(["slinger", "medic", "slinger"]);
-  const forms = (...chosen: string[]) => mergedForms(mini, def, state, 0, chosen);
+  const forms = (...chosen: string[]) => fusionsOf(mini, def, state, 0, chosen).map(({ unit }) => unit);
   assert.deepEqual(forms("a1", "a2"), ["launcher"]);
   for (const chosen of [["a1"], ["a1", "a3"], ["a1", "a1"], ["a1", "a2", "a3"], ["a1", "a9"]])
     assert.deepEqual(forms(...chosen), [], chosen.join());
@@ -53,4 +55,37 @@ test("the new one takes the first place, costs its price and keeps the higher le
   assert.throws(() => merge(mini, def, { ...levels, purse: {} }, 0, ["a1", "a2"], "launcher"), /Too little/);
   const plain = merge(mini, def, state, 0, ["a1", "a2"], "launcher");
   assert.deepEqual(readLadder(mini, def, JSON.parse(JSON.stringify(plain))), plain);
+});
+
+// A role that nobody can recruit, and one more that only those who have merged can become
+const higher: LadderDef = {
+  ...def,
+  armies: { ...armies, amber: ["slinger", "medic", "welder", "winch", "chemist"] },
+  merges: [
+    toLauncher,
+    { role: 3, to: 1, of: [0, 1, 2], from: 1, with: [1], battle: 2, cost: { credits: 4 } },
+    { role: 4, to: 1, of: [2, 3], from: 1, cost: { credits: 20 } },
+  ],
+};
+
+test("who the two are decides what they can become", () => {
+  const state = army(["slinger", "medic", "welder"], { won: 1 });
+  const forms = (...chosen: string[]) => fusionsOf(mini, higher, state, 0, chosen);
+  const winch = { unit: "winch", cost: { credits: 4 } };
+  assert.deepEqual(forms("a1", "a2"), [{ unit: "launcher", cost: { credits: 9 } }, winch]);
+  assert.deepEqual(forms("a2", "a3"), [winch]);
+  assert.deepEqual(forms("a1", "a3"), [], "nobody of them is a medic");
+  const early = fusionsOf(mini, higher, { ...state, won: 0 }, 0, ["a2", "a3"]);
+  assert.deepEqual(early, [], "not before battle 2");
+});
+
+test("those who have merged can go on, and nobody can recruit them", () => {
+  const state = army(["slinger", "medic", "welder"], { won: 1, purse: { credits: 30 } });
+  const once = merge(mini, higher, state, 0, ["a1", "a2"], "winch");
+  const twice = merge(mini, higher, once, 0, ["a1", "a3"], "chemist");
+  assert.deepEqual(twice.squads, [{ id: "a1", unit: "chemist", experience: 0 }]);
+  assert.deepEqual(twice.purse, { credits: 6 });
+  assert.ok(recruitsOf(higher, state, 99).every((unit) => unit !== "winch" && unit !== "chemist"));
+  const { open, locked } = rosterOf(higher, "amber", 99);
+  assert.deepEqual([open, locked], [["slinger", "medic", "welder"], []]);
 });

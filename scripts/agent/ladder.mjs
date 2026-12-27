@@ -8,7 +8,7 @@
 //          --veteran  all units are unlocked from the start, otherwise as in the first tournament
 //          --habit    what the purse goes to first: many (new squads), few (squads that rise), mixed (in turn)
 //          --dare     position of the challenge that is always chosen; --talent: the one that is always chosen
-//          --merge    two become one as soon as the army is full
+//          --merge all  two become one as soon as the army is full; `herald,colossus`: only into those with this in their id
 //          --gear     part of the purse goes into equipment
 //          --count    types of events, how often each happens in a battle
 //          --wagers   how often each wager that is possible is won by somebody who does not try
@@ -84,7 +84,7 @@ async function main() {
       habit: { type: "string", default: "mixed" },
       dare: { type: "string", default: "0" },
       talent: { type: "string" },
-      merge: { type: "boolean", default: false },
+      merge: { type: "string" },
       gear: { type: "boolean", default: false },
       count: { type: "string" },
       wagers: { type: "boolean", default: false },
@@ -117,7 +117,7 @@ async function main() {
         habit: values.habit,
         dare: Number(values.dare),
         talent: values.talent,
-        merging: values.merge,
+        merging: values.merge === "all" || values.merge,
         gearing: values.gear,
         way: values.way,
         order: Number(values.order),
