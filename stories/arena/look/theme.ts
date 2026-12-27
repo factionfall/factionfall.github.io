@@ -58,7 +58,7 @@ export const theme = {
     },
     "rune-ward": {
       ...{ fill: "#e0b020", line: "#fff6d0", shiny: true, surface: "slabs", other: "#ffd850" },
-      ...{ grows: ["crystals"], bloom: ["#ffe06a", "#ffc83a"] },
+      ...{ grows: ["crystals"], bloom: ["#fff05a", "#ffe63c"] },
     },
     "dead-rune": { fill: "#77747c", line: "#4a4850", surface: "slabs", other: "#65626c", grows: ["pebbles"] },
     heath: {

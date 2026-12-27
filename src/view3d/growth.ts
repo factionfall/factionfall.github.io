@@ -80,7 +80,7 @@ const KINDS: Readonly<Record<Growth, Kind>> = {
   },
   // A few cut stones that float above the edge, so that nobody takes them for thorns: here is something to fetch
   crystals: {
-    geometry: () => new OctahedronGeometry(0.13).scale(1, 1.6, 1).translate(0, 0.42, 0),
+    geometry: () => new OctahedronGeometry(0.22).scale(1, 1.6, 1).translate(0, 0.55, 0),
     ...{
       many: 3,
       away: [0.66, 0.7],

@@ -2,6 +2,19 @@
 
 What changes for players, newest version first.
 
+## 0.42.0 – 2026-12-27
+
+Rolling boulders, glowing runes, and a map of who becomes whom.
+
+- The quarry, a new place: kick a boulder, and it rolls until it hits somebody. The further it has rolled, the harder it hits.
+- The field of runes, another new place: rest on a rune at the end of your turn. Blue gives a shield, red makes your next attack worth double, gold wards off the next hit. Then the rune is spent.
+- Three more plans of your enemies: quarrymen, rune hunters and wellkeepers.
+- Three more laws: rolling stones, rune magic and trenches.
+- Four more practice battles: boulders, the red rune, the golden rune and craters.
+- Six more puzzles with boulders.
+- An overview of who merges into whom, for all six factions and all tiers, on GitHub: `docs/stories/arena-units.md`.
+- The game is smaller and loads faster.
+
 ## 0.41.0 – 2026-12-27
 
 Your fighters learn from what they do, and remember who they were.

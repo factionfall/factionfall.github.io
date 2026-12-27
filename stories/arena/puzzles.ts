@@ -180,6 +180,18 @@ const grounds = {
       "f0 f0 f0 f0 x0 f0 r0 f0",
     ],
   },
+  // Long lines for whatever rolls, and an edge at the end of some of them
+  quarry: {
+    legend: { d: "sand", x: "abyss", r: "rubble" },
+    rows: [
+      "d0 d0 d0 d0 d0 d0 d0 x0",
+      "d0 d0 r0 d0 d0 d0 d0 d0",
+      "d0 d0 d0 d0 d0 x0 d0 d0",
+      "d0 d0 d0 d0 d0 d0 d0 x0",
+      "d0 r0 d0 d0 x0 d0 d0 d0",
+      "d0 d0 d0 d0 d0 d0 d0 d0",
+    ],
+  },
 } satisfies Readonly<Record<string, Pick<MapDef, "legend" | "rows">>>;
 
 const obstacle = (id: string, column: number, row: number) => ({ obstacle: id, column, row });
@@ -421,6 +433,36 @@ export const puzzleMaps = [
     id: "riddle-downstream-place",
     ...grounds.river,
     obstacles: [obstacle("gong-last", 5, 4), obstacle("barrel", 5, 1)],
+  },
+  {
+    id: "riddle-skittles-place",
+    ...grounds.quarry,
+    obstacles: [obstacle("boulder", 2, 2), obstacle("barrel", 5, 3)],
+  },
+  {
+    id: "riddle-nudge-place",
+    ...grounds.quarry,
+    obstacles: [obstacle("boulder", 5, 4), obstacle("thorn-post", 6, 4)],
+  },
+  {
+    id: "riddle-millstones-place",
+    ...grounds.quarry,
+    obstacles: [obstacle("boulder", 5, 4), obstacle("boulder", 3, 3)],
+  },
+  {
+    id: "riddle-hot-cold-place",
+    ...grounds.ice,
+    obstacles: [obstacle("boulder", 3, 4), obstacle("thorn-post", 3, 5)],
+  },
+  {
+    id: "riddle-curling-place",
+    ...grounds.ice,
+    obstacles: [obstacle("boulder", 2, 2), obstacle("thorn-post", 2, 0)],
+  },
+  {
+    id: "riddle-rockslide-place",
+    ...grounds.quarry,
+    obstacles: [obstacle("boulder", 5, 5), obstacle("ballista-last", 2, 1)],
   },
 ] satisfies MapDef[];
 
@@ -880,5 +922,66 @@ export const puzzles = [
         hurt("darkelves.nighthunter", 7, 0, 16),
       ],
     },
+  },
+  // Boulders: the longer the run-up, the harder the blow
+  {
+    ...{ id: "riddle-nudge", map: "riddle-nudge-place", puzzle: true },
+    attacker: { faction: "dwarves", squads: [at("dwarves.runesmith", 1, 5), at("dwarves.bombardier", 3, 3)] },
+    defender: {
+      faction: "necromancers",
+      squads: [
+        hurt("necromancers.plague", 7, 1, 9),
+        hurt("necromancers.lich", 6, 3, 9),
+        hurt("necromancers.wraith", 6, 2, 16),
+      ],
+    },
+  },
+  {
+    ...{ id: "riddle-rockslide", map: "riddle-rockslide-place", puzzle: true },
+    attacker: {
+      faction: "orcs",
+      squads: [at("orcs.brewer", 0, 4), at("orcs.shaman", 3, 2), at("orcs.basher", 2, 4)],
+    },
+    defender: {
+      faction: "darkelves",
+      squads: [
+        hurt("darkelves.blade", 7, 4, 5),
+        hurt("darkelves.nighthunter", 7, 5, 8),
+        hurt("darkelves.assassin", 3, 0, 11),
+      ],
+    },
+  },
+  {
+    ...{ id: "riddle-hot-cold", map: "riddle-hot-cold-place", puzzle: true },
+    attacker: { faction: "demons", squads: [at("demons.spitter", 3, 0), at("demons.spitter", 0, 5)] },
+    defender: {
+      faction: "orcs",
+      squads: [hurt("orcs.basher", 4, 1, 7), hurt("orcs.thrower", 5, 4, 22), hurt("orcs.brawler", 5, 3, 8)],
+    },
+  },
+  {
+    ...{ id: "riddle-skittles", map: "riddle-skittles-place", puzzle: true },
+    attacker: { faction: "orcs", squads: [at("orcs.brawler", 1, 2), at("orcs.hunter", 0, 1)] },
+    defender: {
+      faction: "dwarves",
+      squads: [at("dwarves.bombardier", 4, 2), hurt("dwarves.hammerer", 4, 3, 12)],
+    },
+  },
+  {
+    ...{ id: "riddle-millstones", map: "riddle-millstones-place", puzzle: true },
+    attacker: { faction: "dwarves", squads: [at("dwarves.hookman", 0, 3), at("dwarves.bombardier", 1, 3)] },
+    defender: { faction: "darkelves", squads: [at("darkelves.blade", 5, 3), at("darkelves.warden", 6, 3)] },
+  },
+  {
+    ...{ id: "riddle-curling", map: "riddle-curling-place", puzzle: true },
+    attacker: {
+      faction: "dwarves",
+      squads: [
+        at("dwarves.shieldbearer", 1, 4),
+        at("dwarves.shieldbearer", 1, 0),
+        at("dwarves.hookman", 0, 2),
+      ],
+    },
+    defender: { faction: "orcs", squads: [hurt("orcs.hurler", 7, 2, 16), hurt("orcs.hunter", 3, 4, 16)] },
   },
 ] satisfies BattleDef[];

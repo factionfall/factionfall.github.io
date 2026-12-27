@@ -190,6 +190,10 @@ export const de = {
   "map.drill-walls": "Drei Mauern",
   "map.drill-fuse": "Die Fassreihe",
   "map.drill-bridge": "Der schmale Steg",
+  "map.drill-boulders": "Die Schutthalde",
+  "map.drill-red-runes": "Zwei rote Runen",
+  "map.drill-gold-runes": "Drei goldene Runen",
+  "map.drill-craters": "Das Kraterfeld",
   "battle.windblown": "Der Windstoß",
   "battle.windblown.lesson":
     "Nach jeder zweiten Runde weht der Wind alle zwei Felder zum Abgrund. Stoß die Zwerge vorher nah an die Kante. Wer verteidigt oder im Schutz der Säule steht, bleibt stehen.",
@@ -235,6 +239,18 @@ export const de = {
   "battle.peeling": "Schicht für Schicht",
   "battle.peeling.lesson":
     "Der Felshaut wehrt die nächsten drei Treffer ab, egal wie stark sie sind. Verbrauche das mit leichten Schüssen, und schlag erst dann mit gesammelter Kraft zu.",
+  "battle.run-up": "Mit Anlauf",
+  "battle.run-up.lesson":
+    "Tritt die Steine los, solange die Orks noch weit weg sind: Je länger einer rollt, desto härter trifft er. Danach liegt er vor ihnen, und sie können ihn zurücktreten.",
+  "battle.red-rune": "Die rote Rune",
+  "battle.red-rune.lesson":
+    "Beende einen Zug auf der roten Rune, und dein nächster Angriff trifft doppelt so hart. Heb ihn für den Troll auf.",
+  "battle.golden-rune": "Die goldene Rune",
+  "battle.golden-rune.lesson":
+    "Erzmagier treffen hart und von weit her. Beende deinen Zug auf einer goldenen Rune: Sie wehrt den nächsten Treffer ganz ab. So kommst du heran.",
+  "battle.dug-in": "Eingegraben",
+  "battle.dug-in.lesson":
+    "Schützen gegen Schützen: Wer in einem Krater steht, bekommt ein Viertel weniger Schaden. Bleib darin und lass die anderen im Freien stehen.",
   "battle.masterstroke": "Der Meisterschlag",
   "battle.masterstroke.lesson":
     "Der Drachentöter lädt drei Züge lang auf. Feuere ihn erst an, wenn er so weit ist: Beides zählt zusammen.",
@@ -397,6 +413,28 @@ export const de = {
   "battle.riddle-larder": "Reste verwerten",
   "battle.riddle-larder.lesson":
     "Die Fässer liegen weit auseinander, und die Netze halten auf. Wer geht zu welchem?",
+  "map.riddle-nudge-place": "Schubs",
+  "battle.riddle-nudge": "Schubs",
+  "battle.riddle-nudge.lesson":
+    "Drei Gegner, zwei Leute. Ein Stein schiebt seinen Gegner auch dorthin, wo du ihn haben willst.",
+  "map.riddle-hot-cold-place": "Heiß und kalt",
+  "battle.riddle-hot-cold": "Heiß und kalt",
+  "battle.riddle-hot-cold.lesson": "Zweimal Feuer reicht nicht für drei. Aber am Ufer liegt noch ein Stein.",
+  "map.riddle-skittles-place": "Kegeln",
+  "battle.riddle-skittles": "Kegeln",
+  "battle.riddle-skittles.lesson": "Ein Stein, ein Fass, zwei Kegel. Alle neune sind heute nur zwei.",
+  "map.riddle-millstones-place": "Mühlsteine",
+  "battle.riddle-millstones": "Mühlsteine",
+  "battle.riddle-millstones.lesson":
+    "Beide sind kerngesund, und du hast nur eine Runde. Schlagen bringt nichts, der Abgrund schon.",
+  "map.riddle-curling-place": "Eisstockschießen",
+  "battle.riddle-curling": "Eisstockschießen",
+  "battle.riddle-curling.lesson":
+    "Der eine steht weit weg, der andere hält viel aus. Drei Leute, ein Stein: Wer macht was?",
+  "map.riddle-rockslide-place": "Steinschlag",
+  "battle.riddle-rockslide": "Steinschlag",
+  "battle.riddle-rockslide.lesson":
+    "Ein Stein, eine Balliste, eine Faust. Drei Gegner, und jeder braucht etwas anderes.",
   "doctrine.trappers": "Fallensteller",
   "doctrine.trappers.info":
     "Sie bringen Stacheln mit und wollen dich hineinstoßen. Halte Abstand, oder stoß zuerst.",

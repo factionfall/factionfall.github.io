@@ -292,6 +292,7 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] Boulders that hit harder the longer they roll, and the quarry (GD §6, D110)
 - [x] Runes with a gift for whoever rests on them, and the field of runes (GD §6, D111)
 - [x] Three more plans of the enemies (quarrymen, rune hunters, wellkeepers) and three more laws (rolling stones, rune magic, trenches)
+- [x] Four more lessons (boulders, red and golden runes, craters) and six more puzzles with boulders
 - [ ] More that only this mode can do (`docs/stories/arena.md` §5), after the maintainer has played it
 - [ ] The Great Ebb in three dimensions as well, if the maintainer likes the look
 

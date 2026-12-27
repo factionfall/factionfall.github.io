@@ -188,6 +188,10 @@ export const en = {
   "map.drill-walls": "Three walls",
   "map.drill-fuse": "The row of kegs",
   "map.drill-bridge": "The narrow bridge",
+  "map.drill-boulders": "The scree",
+  "map.drill-red-runes": "Two red runes",
+  "map.drill-gold-runes": "Three golden runes",
+  "map.drill-craters": "The field of craters",
   "battle.windblown": "The gust",
   "battle.windblown.lesson":
     "After every second round the wind blows everybody two hexes towards the chasm. Push the dwarves close to the edge before that. Whoever defends or stands in the lee of the pillar stays put.",
@@ -233,6 +237,18 @@ export const en = {
   "battle.peeling": "Layer by layer",
   "battle.peeling.lesson":
     "The bulwark wards off the next three hits, however strong they are. Use that up with light shots, and only then strike with gathered force.",
+  "battle.run-up": "With a run-up",
+  "battle.run-up.lesson":
+    "Kick the boulders while the orcs are still far away: the longer one rolls, the harder it hits. Then it lies in front of them, and they can kick it back.",
+  "battle.red-rune": "The red rune",
+  "battle.red-rune.lesson":
+    "End a turn on the red rune, and your next attack hits twice as hard. Save it for the troll.",
+  "battle.golden-rune": "The golden rune",
+  "battle.golden-rune.lesson":
+    "Archmages hit hard and from far away. End your turn on a golden rune: it wards off the next hit completely. That is how you get close.",
+  "battle.dug-in": "Dug in",
+  "battle.dug-in.lesson":
+    "Shooters against shooters: whoever stands in a crater takes a quarter less damage. Stay in there and leave the others in the open.",
   "battle.masterstroke": "The master stroke",
   "battle.masterstroke.lesson":
     "The dragon slayer gathers force for three turns. Rouse him only once he is ready: both count together.",
@@ -393,6 +409,28 @@ export const en = {
   "map.riddle-larder-place": "Leftovers",
   "battle.riddle-larder": "Leftovers",
   "battle.riddle-larder.lesson": "The kegs lie far apart, and the webs hold you up. Who goes to which one?",
+  "map.riddle-nudge-place": "A nudge",
+  "battle.riddle-nudge": "A nudge",
+  "battle.riddle-nudge.lesson":
+    "Three enemies, two people. A boulder also pushes its enemy to where you want them.",
+  "map.riddle-hot-cold-place": "Hot and cold",
+  "battle.riddle-hot-cold": "Hot and cold",
+  "battle.riddle-hot-cold.lesson": "Two fires are not enough for three. But there is a boulder on the shore.",
+  "map.riddle-skittles-place": "Skittles",
+  "battle.riddle-skittles": "Skittles",
+  "battle.riddle-skittles.lesson": "One boulder, one keg, two skittles. Knock them all down.",
+  "map.riddle-millstones-place": "Millstones",
+  "battle.riddle-millstones": "Millstones",
+  "battle.riddle-millstones.lesson":
+    "Both are in perfect health, and you have a single round. Blows will not do it, the chasm will.",
+  "map.riddle-curling-place": "Curling",
+  "battle.riddle-curling": "Curling",
+  "battle.riddle-curling.lesson":
+    "One stands far away, the other can take a lot. Three people, one boulder: who does what?",
+  "map.riddle-rockslide-place": "Rockslide",
+  "battle.riddle-rockslide": "Rockslide",
+  "battle.riddle-rockslide.lesson":
+    "One boulder, one ballista, one fist. Three enemies, and each needs something else.",
   "doctrine.trappers": "Trappers",
   "doctrine.trappers.info": "They bring spikes and want to push you in. Keep away, or push first.",
   "doctrine.lookout": "Lookout",

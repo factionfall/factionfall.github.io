@@ -204,7 +204,9 @@ export function candidate(rules, id, seed, most, must) {
   const factions = rng.shuffled(Object.keys(rules.ladders[0].armies));
   const own = factions.find((one) => !must || rules.ladders[0].armies[one].includes(must));
   const other = factions.find((one) => one !== own);
-  const units = (faction) => rules.ladders[0].armies[faction].slice(0, -1);
+  // Whoever only comes from merging is too strong for a single round, but can be asked for with `must`
+  const [{ armies, merges = [] }] = rules.ladders;
+  const units = (faction) => armies[faction].filter((_, role) => !merges.some((one) => one.role === role));
   // Whoever can do more than strike makes a puzzle
   const able = (faction) =>
     units(faction).filter((unit) => rules.units.find((one) => one.id === unit).abilities?.length > 0);

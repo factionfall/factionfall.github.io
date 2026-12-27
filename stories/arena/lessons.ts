@@ -6,6 +6,7 @@ const legend = { g: "grass", s: "snow", i: "ice", x: "abyss", f: "flagstone", h:
 const more = { d: "sand", p: "spikes", r: "grate", u: "dunes", o: "moon-gate", w: "stream-up" };
 const latest = { b: "brambles", k: "planks", t: "thicket" };
 const rare = { w: "webs", q: "spring" };
+const runes = { m: "rune-might", v: "rune-ward", c: "crater" };
 
 export const maps = [
   {
@@ -367,6 +368,57 @@ export const maps = [
       "f0 f0 f0 f0 f0 f0 f0 f0 f0 f0",
       "f0 f0 f0 f0 x0 x0 f0 f0 f0 f0",
       "f0 f0 f0 f0 x0 x0 f0 f0 f0 f0",
+    ],
+  },
+  // Room for a run-up
+  {
+    id: "drill-boulders",
+    legend: { d: more.d },
+    rows: [
+      "d0 d0 d0 d0 d0 d0 d0 d0 d0",
+      "d0 d0 d0 d0 d0 d0 d0 d0 d0",
+      "d0 d0 d0 d0 d0 d0 d0 d0 d0",
+      "d0 d0 d0 d0 d0 d0 d0 d0 d0",
+      "d0 d0 d0 d0 d0 d0 d0 d0 d0",
+    ],
+    obstacles: [
+      { obstacle: "boulder", column: 2, row: 1 },
+      { obstacle: "boulder", column: 2, row: 2 },
+      { obstacle: "boulder", column: 2, row: 3 },
+    ],
+  },
+  {
+    id: "drill-red-runes",
+    legend: { g: legend.g, m: runes.m },
+    rows: [
+      "g0 g0 g0 g0 g0 g0 g0 g0 g0",
+      "g0 g0 g0 m0 g0 g0 g0 g0 g0",
+      "g0 g0 g0 g0 g0 g0 g0 g0 g0",
+      "g0 g0 g0 m0 g0 g0 g0 g0 g0",
+      "g0 g0 g0 g0 g0 g0 g0 g0 g0",
+    ],
+  },
+  // Within reach of those who shoot, so that nobody stands there without the rune
+  {
+    id: "drill-gold-runes",
+    legend: { g: legend.g, v: runes.v },
+    rows: [
+      "g0 g0 g0 g0 g0 g0 g0 g0 g0 g0",
+      "g0 g0 g0 v0 g0 g0 g0 g0 g0 g0",
+      "g0 g0 g0 v0 g0 g0 g0 g0 g0 g0",
+      "g0 g0 g0 v0 g0 g0 g0 g0 g0 g0",
+      "g0 g0 g0 g0 g0 g0 g0 g0 g0 g0",
+    ],
+  },
+  {
+    id: "drill-craters",
+    legend: { d: more.d, c: runes.c },
+    rows: [
+      "d0 d0 d0 d0 d0 d0 d0 d0 d0 d0",
+      "d0 d0 c0 c0 d0 d0 d0 d0 d0 d0",
+      "d0 d0 c0 c0 d0 d0 d0 d0 d0 d0",
+      "d0 d0 c0 c0 d0 d0 d0 d0 d0 d0",
+      "d0 d0 d0 d0 d0 d0 d0 d0 d0 d0",
     ],
   },
 ] satisfies MapDef[];
@@ -760,6 +812,50 @@ export const lessons = [
     defender: {
       faction: "orcs",
       squads: [at("orcs.bulwark", 7, 2), at("orcs.brawler", 7, 4)],
+    },
+  },
+  {
+    ...{ id: "run-up", map: "drill-boulders", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [at("humans.guard", 1, 1), at("humans.swordsman", 1, 3), at("humans.crossbow", 0, 2)],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [at("orcs.brawler", 7, 1), at("orcs.brawler", 7, 2), at("orcs.brawler", 7, 3)],
+    },
+  },
+  {
+    ...{ id: "red-rune", map: "drill-red-runes", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [at("humans.champion", 1, 1), at("humans.champion", 1, 3)],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [at("orcs.troll", 7, 2), at("orcs.brawler", 7, 1)],
+    },
+  },
+  {
+    ...{ id: "golden-rune", map: "drill-gold-runes", practice: true },
+    attacker: {
+      faction: "orcs",
+      squads: [at("orcs.brawler", 1, 1), at("orcs.brawler", 1, 2), at("orcs.brawler", 1, 3)],
+    },
+    defender: {
+      faction: "humans",
+      squads: [at("humans.archmage", 8, 1), at("humans.priest", 8, 2), at("humans.archmage", 8, 3)],
+    },
+  },
+  {
+    ...{ id: "dug-in", map: "drill-craters", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [at("humans.crossbow", 1, 1), at("humans.crossbow", 1, 2), at("humans.crossbow", 1, 3)],
+    },
+    defender: {
+      faction: "darkelves",
+      squads: [at("darkelves.archer", 8, 1), at("darkelves.archer", 8, 2), at("darkelves.archer", 8, 3)],
     },
   },
 ] satisfies BattleDef[];
