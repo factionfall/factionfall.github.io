@@ -266,6 +266,7 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] Six more puzzles, with ballistas and with brambles that burn
 - [x] A small stage on the title screen: eight scenes with figures of the Arena (D95)
 - [x] Gongs that throw everybody around away, and the temple of gongs (GD §6, D96)
+- [x] Banners that make whoever stands beside them strike harder, and the field of banners (GD §6, D97)
 - [ ] More that only this mode can do (`docs/stories/arena.md` §5), after the maintainer has played it
 - [ ] The Great Ebb in three dimensions as well, if the maintainer likes the look
 

@@ -292,6 +292,18 @@ export const boards = [
       { terrain: "rubble", count: [1, 2], size: [2, 3], columns: [3, 6] },
     ],
   },
+  // Banners in the middle: whoever stands beside one strikes harder. Hold the place, shove somebody out of it, or burn it down?
+  {
+    id: "muster",
+    ...{ columns: 14, rows: 10, ground: "heath" },
+    features: [
+      { obstacle: "war-banner", count: [2, 2], columns: [5, 6] },
+      { obstacle: "barrel", count: [1, 2], columns: [4, 6] },
+      { obstacle: "palisade", count: [1, 1], size: [2, 2], columns: [3, 5], upright: true },
+      { terrain: "thicket", count: [1, 2], size: [2, 3], columns: [3, 6] },
+      { terrain: "mud", count: [1, 1], size: [2, 4], columns: [4, 6] },
+    ],
+  },
   // Gongs that push everybody away: what lies behind whom, and who is there first?
   {
     id: "temple",
@@ -637,6 +649,7 @@ export const ladder = {
       "arsenal",
       "garden",
       "temple",
+      "muster",
     ],
   },
   // From battle 3 on: before that every gem is needed for the army. The prizes follow how rarely it happens by itself
@@ -702,7 +715,7 @@ export const ladder = {
       },
       {
         map: "columns",
-        others: ["bridges", "portals", "rapids", "clockwork", "crossroads", "dungeon"],
+        others: ["bridges", "portals", "rapids", "clockwork", "crossroads", "dungeon", "muster"],
         joins: [],
         reward: gems(13),
         foes: [
@@ -738,7 +751,7 @@ export const ladder = {
     },
     {
       map: "portals",
-      others: ["bridges", "lake", "throne-court", "starfall", "clockwork", "crossroads", "dungeon"],
+      others: ["bridges", "lake", "throne-court", "starfall", "clockwork", "crossroads", "dungeon", "muster"],
       joins: [],
       reward: gems(7),
       foes: foes(1, FIGHTER, FIGHTER, SHOOTER, GUARD, CASTER),
@@ -753,7 +766,7 @@ export const ladder = {
     },
     {
       map: "heights",
-      others: ["ramparts", "bridges", "starfall", "ice-river", "moor", "garden", "temple"],
+      others: ["ramparts", "bridges", "starfall", "ice-river", "moor", "garden", "temple", "muster"],
       joins: [],
       reward: gems(9),
       foes: [
@@ -803,7 +816,7 @@ export const ladder = {
     },
     {
       map: "rapids",
-      others: ["columns", "walkways", "bridges", "ice-river", "storm-ridge"],
+      others: ["columns", "walkways", "bridges", "ice-river", "storm-ridge", "muster"],
       joins: [],
       reward: gems(13),
       foes: [

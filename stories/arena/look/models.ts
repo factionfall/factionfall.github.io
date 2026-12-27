@@ -627,6 +627,51 @@ export const models: ModelsLook = {
     ballista: ballista(2),
     "ballista-last": ballista(1),
     "ballista-empty": ballista(0),
+    // A pole with a golden point and a long cloth that is torn below
+    "war-banner": {
+      ...{ shines: true, turn: 0 },
+      extra: [
+        { shape: "tube", bone: "", paint: "#6d6a70", from: [0, 0, 0], to: [0, 0.16, 0], width: [0.42, 0.34] },
+        {
+          shape: "limb",
+          bone: "",
+          paint: "#6b4a33",
+          from: [0, 0.1, 0],
+          to: [0, 2.75, 0],
+          width: [0.07, 0.06],
+        },
+        { shape: "limb", bone: "", paint: GOLD, from: [0, 2.72, 0], to: [0, 3.08, 0], width: [0.13, 0.01] },
+        {
+          ...{ shape: "limb", bone: "", paint: "#6b4a33", width: [0.05, 0.05] },
+          ...{ from: [-0.55, 2.55, 0.06], to: [0.55, 2.55, 0.06] },
+        },
+        {
+          ...{ shape: "plate", bone: "", paint: "#c0392b" },
+          points: [
+            ...([
+              [-0.5, 2.54, 0.09],
+              [0.5, 2.54, 0.09],
+              [0.48, 1.05, 0.2],
+              [0, 1.38, 0.17],
+              [-0.48, 1.05, 0.2],
+            ] as const),
+          ],
+        },
+        { shape: "ball", bone: "", paint: "#ffd95c", at: [0, 2.02, 0.15], size: [0.22, 0.22, 0.03] },
+        ...[0, 1, 2, 3].map((index) => {
+          const [x, y] = [Math.cos((index * Math.PI) / 4) * 0.36, Math.sin((index * Math.PI) / 4) * 0.36];
+          return {
+            ...{
+              shape: "limb" as const,
+              bone: "",
+              paint: "#ffd95c" as const,
+              width: [0.035, 0.035] as const,
+            },
+            ...{ from: [-x, 2.02 - y, 0.15] as const, to: [x, 2.02 + y, 0.15] as const },
+          };
+        }),
+      ],
+    },
     gong: gong(2),
     "gong-last": gong(1),
     "gong-cracked": gong(0),

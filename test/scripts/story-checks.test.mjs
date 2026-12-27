@@ -288,6 +288,10 @@ const broken = {
     (p) => (p.obstacles.find(({ fires }) => fires).fires.leaves = "nothing"),
     /obstacle\.rail: leaves the unknown obstacle "nothing"/,
   ],
+  "banner that does too much": [
+    (p) => (p.obstacles.find(({ rallies }) => rallies).rallies = 150),
+    /obstacle\.beacon: rallies 150 is not a percentage/,
+  ],
   "gong that never breaks": [
     (p) => (p.obstacles.find(({ booms }) => booms).booms.leaves = "klaxon"),
     /obstacle\.klaxon: a gong that never breaks/,

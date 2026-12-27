@@ -5,6 +5,7 @@ import { obstacleDef, type Rules, terrainDef, unitDef } from "../rules.ts";
 import { hurt, routed } from "./effects.ts";
 import { type Luck, withLuck } from "./luck.ts";
 import { sightNow } from "./mist.ts";
+import { rallyAt } from "./rally.ts";
 import { type BattleState, changeSquad, findSquad, heightAt, isStanding, type Squad } from "./state.ts";
 
 /** Percent. */
@@ -75,7 +76,7 @@ function damageWith(
   position: number,
 ): number {
   const base = Math.max(1, attack - unitDef(rules, target.unit).armour);
-  let modifiers = position;
+  let modifiers = position + rallyAt(rules, battle, squad.hex);
   const { health, fury } = unitDef(rules, squad.unit);
   if (squad.health * 2 < health) modifiers += fury ?? WOUNDED;
   if (heightAt(battle, squad.hex) > heightAt(battle, target.hex)) modifiers += HIGH_GROUND;

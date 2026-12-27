@@ -143,6 +143,8 @@ export const en = {
     "Hold the circle: whoever has more figures in it at the end of a round gets a point, {needed} points are the victory.",
   "ladder.circles":
     "Three circles: whoever holds more of them at the end of a round gets a point, {needed} points are the victory. A circle belongs to whoever has more figures in it.",
+  "ladder.rallies":
+    "Banners: whoever stands right beside one does {percent} % more damage, the enemy as well. Fire burns them down.",
   "ladder.booms":
     "Gongs: whoever stands beside one can strike it instead of attacking. Everybody else around is thrown away from it, your own as well. Whoever defends stays.",
   "ladder.engines":
@@ -470,6 +472,7 @@ export const en = {
     "Gate: whoever stops here or is pushed here comes out of the other one at once, if it is free. After that one can still attack.",
   "field.slippery":
     "Slippery: whoever is pushed here slides on until the ground changes or something is in the way.",
+  "field.rally": "Beside a banner: whoever stands here does {percent} % more damage.",
   "field.high":
     "From up here you hit everything lower down {percent} % harder, and shooters reach it from {hexes} hex further away.",
   "field.harm": "Costs {harm} health to end a turn here or to be pushed in",
@@ -482,6 +485,7 @@ export const en = {
   "obstacle.breaks": "A blast destroys it",
   "obstacle.crash": "Whoever is pushed or pulled against it loses {harm} health, even from right beside it",
   "obstacle.lever": "Pull it from beside, only once: {one} and {other} swap all over the board",
+  "obstacle.rallies": "Whoever stands beside it does {percent} % more damage, friend and foe",
   "obstacle.booms":
     "Strike it from beside it instead of attacking: everybody else up to {radius} hexes around is thrown {hexes} hexes away, friend and foe. Whoever defends stays",
   "obstacle.fires":

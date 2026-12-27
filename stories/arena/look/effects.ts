@@ -283,6 +283,19 @@ export const effects: EffectsLook = {
         ...{ from: [0.5, 1.5], out: 0.1, up: 0.5 },
       },
     ],
+    // Up to the middle of the hexes around: so far it helps
+    "war-banner": [
+      {
+        ...{
+          many: 24,
+          colours: ["#fff0c0", "#ff9a5a", "#c0392b"],
+          size: [0.6, 0.2],
+          lasts: 1900,
+          glows: true,
+        },
+        ...{ from: [1.9, 0.15], ring: true, up: 0.9, turns: 0.12 },
+      },
+    ],
     // Seen from afar that something is to be had here
     chest: [
       {

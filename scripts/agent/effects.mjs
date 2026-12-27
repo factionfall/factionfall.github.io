@@ -4,7 +4,7 @@
 //
 // Usage:   npm run effects -- [hit shot barrel …] [--story arena] [--by humans.archmage.3] [--on orcs.brawler]
 //          [--times 0.2,0.36,0.5,0.75] [--terrain grass] [--place powder,yard] [--detail rich|plain] [--zoom 1.4] [--size 380x260] [--out tmp/effects.png]
-// Scenes:  hit block shot blast barrel heal shield poison rout walk surrender rest fire trap crash engine boom broken (--by a boss). Missing: hit shot barrel heal shield poison
+// Scenes:  hit block shot blast barrel heal shield poison rout walk surrender rest fire trap crash engine boom banner broken (--by a boss). Missing: hit shot barrel heal shield poison
 //          With --place: one row for each scene in the light and on the ground of each of these maps
 // Output:  path of the picture
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -83,7 +83,11 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
     const [start, goal] = [
       fromOffset(shot ? 1 : 2, 2),
       fromOffset(
-        shot || name === "engine" || name === "boom" ? 5 : name === "barrel" || name === "rest" ? 4 : 3,
+        shot || ["engine", "boom", "banner"].includes(name)
+          ? 5
+          : name === "barrel" || name === "rest"
+            ? 4
+            : 3,
         2,
       ),
     ];
@@ -137,6 +141,7 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
           ...{ obstacle: spiked?.id, damage: 9, absorbed: 0, health: 6 },
         },
       ],
+      banner: null,
       boom: [
         {
           ...{ type: "boomSounded", squad: "a1", obstacle: gong?.id, hex: barrel },
@@ -173,6 +178,8 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
       obstacles[hexKey(barrel)] = engine.id;
       obstacles[hexKey(fromOffset(4, 1))] = last.fires?.leaves ?? last.id;
     }
+    const banner = pack.obstacles?.find(({ rallies }) => rallies);
+    if (name === "banner" && banner) obstacles[hexKey(barrel)] = banner.id;
     // The same for the one that is struck: all its states
     if (name === "boom" && gong) {
       const next = pack.obstacles.find(({ id }) => id === gong.booms.leaves);

@@ -262,7 +262,7 @@ function checkValues(pack) {
 }
 
 function checkObstacle(
-  { id, shelter = 0, roll, blast, breaks, crash, lever, loot, captive, burns, fires, booms },
+  { id, shelter = 0, roll, blast, breaks, crash, lever, loot, captive, burns, fires, booms, rallies = 0 },
   { terrain, resources, units, factions, obstacles },
 ) {
   const problems = [];
@@ -302,6 +302,8 @@ function checkObstacle(
     if (!obstacles.some((one) => one.id === fires.leaves))
       problems.push(`${at}: leaves the unknown obstacle "${fires.leaves}"`);
   }
+  if (!Number.isSafeInteger(rallies) || rallies < 0 || rallies > 100)
+    problems.push(`${at}: rallies ${rallies} is not a percentage from 0 to 100`);
   if (booms) {
     if (roll || blast || lever || loot || captive || fires) problems.push(`${at}: a gong only sounds`);
     for (const name of ["radius", "force"])

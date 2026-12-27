@@ -46,6 +46,7 @@ export default {
     { id: "rail-empty" },
     { id: "klaxon", booms: { radius: 2, force: 2, leaves: "klaxon-broken" } },
     { id: "klaxon-broken" },
+    { id: "beacon", rallies: 50, burns: { harm: 2, rounds: 1 } },
   ],
   factions: [
     { id: "amber", income: { credits: 10, parts: 1 } },
@@ -478,6 +479,7 @@ export default {
       "obstacle.rail": "Launcher rail",
       "obstacle.rail-last": "Launcher rail (one bolt)",
       "obstacle.rail-empty": "Empty launcher rail",
+      "obstacle.beacon": "Beacon",
       "obstacle.klaxon": "Klaxon",
       "obstacle.klaxon-broken": "Broken klaxon",
       "obstacle.pallet": "Pallet",
@@ -570,6 +572,7 @@ export default {
       "obstacle.rail": "Werferschiene",
       "obstacle.rail-last": "Werferschiene (ein Bolzen)",
       "obstacle.rail-empty": "Leere Werferschiene",
+      "obstacle.beacon": "Leuchtfeuer",
       "obstacle.klaxon": "Hupe",
       "obstacle.klaxon-broken": "Kaputte Hupe",
       "obstacle.pallet": "Palette",

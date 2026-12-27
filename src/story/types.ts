@@ -112,6 +112,8 @@ export type ObstacleDef = {
   // Whoever stands next to it can fire it: a bolt flies straight away from them, up to `reach` hexes behind it, and hits friend and
   // foe on its way with `attack`. Obstacles and higher ground stop it. `leaves`: the obstacle that it is afterwards
   readonly fires?: { readonly reach: number; readonly attack: number; readonly leaves: string };
+  // Percent more damage for everybody who stands next to it, on either side
+  readonly rallies?: number;
   // Whoever stands next to it can strike it: everybody else up to `radius` hexes around it is pushed `force` hexes away, friend and
   // foe, unless they defend or are `steady`. `leaves`: as for `fires`
   readonly booms?: { readonly radius: number; readonly force: number; readonly leaves: string };

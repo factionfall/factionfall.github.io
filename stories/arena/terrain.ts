@@ -71,6 +71,8 @@ export const obstacles = [
     fires: { reach: 5, attack: 13, leaves: "ballista-empty" },
   },
   { id: "ballista-empty", burns: { harm: 5, rounds: 1 } },
+  // As much as a blow from the flank. Cloth and wood: whoever cannot get there burns it down
+  { id: "war-banner", rallies: 25, burns: { harm: 5, rounds: 1 } },
   // Two strokes each. It hurts nobody by itself: what counts is what lies behind those around it
   { id: "gong", booms: { radius: 2, force: 2, leaves: "gong-last" } },
   { id: "gong-last", booms: { radius: 2, force: 2, leaves: "gong-cracked" } },

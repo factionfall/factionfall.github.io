@@ -148,6 +148,8 @@ export const de = {
     "Haltet den Kreis: Wer am Ende einer Runde mehr Figuren darin hat, bekommt einen Punkt, {needed} Punkte sind der Sieg.",
   "ladder.circles":
     "Drei Kreise: Wer am Ende einer Runde mehr davon hält, bekommt einen Punkt, {needed} Punkte sind der Sieg. Ein Kreis gehört dem, der mehr Figuren darin hat.",
+  "ladder.rallies":
+    "Banner: Wer direkt neben einem steht, richtet {percent} % mehr Schaden an, auch der Gegner. Feuer verbrennt sie.",
   "ladder.booms":
     "Gongs: Wer daneben steht, kann einen schlagen, statt anzugreifen. Alle anderen ringsum fliegen von ihm weg, auch eigene. Wer verteidigt, bleibt stehen.",
   "ladder.engines":
@@ -478,6 +480,7 @@ export const de = {
     "Tor: Wer hier stehen bleibt oder hierher gestoßen wird, kommt sofort aus dem anderen heraus, wenn es frei ist. Danach kann man noch angreifen.",
   "field.slippery":
     "Glatt: Wer hierher gestoßen wird, rutscht weiter, bis der Boden wechselt oder etwas im Weg ist.",
+  "field.rally": "Neben einem Banner: Wer hier steht, richtet {percent} % mehr Schaden an.",
   "field.high":
     "Von hier oben triffst du alles, was tiefer steht, {percent} % härter, und Schützen schießen darauf {hexes} Hex weiter.",
   "field.harm": "Kostet {harm} Leben, wer hier den Zug beendet oder hineingestoßen wird",
@@ -491,6 +494,7 @@ export const de = {
   "obstacle.crash":
     "Wer dagegen gestoßen oder gezogen wird, verliert {harm} Leben, auch wenn er schon daneben steht",
   "obstacle.lever": "Umlegen von nebenan, nur einmal: {one} und {other} tauschen auf dem ganzen Brett",
+  "obstacle.rallies": "Wer daneben steht, richtet {percent} % mehr Schaden an, Freund und Feind",
   "obstacle.booms":
     "Schlagen von nebenan, statt anzugreifen: Alle anderen bis {radius} Hex ringsum fliegen {hexes} Hex weit weg, Freund und Feind. Wer verteidigt, bleibt stehen",
   "obstacle.fires":

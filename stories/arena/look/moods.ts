@@ -144,6 +144,13 @@ const places = {
     sky: { above: "#a4a8e0", side: "#ffcfae", below: "#5c4a54", strength: 112 },
     air: [{ ...pollen, colours: ["#ffd8e0", "#ffb0c4"] }],
   },
+  // A camp at sunset, and the wind has died down
+  muster: {
+    ...{ background: "#33202c", haze: "#ff9f80" },
+    sun: { colour: "#ffc48c", from: [18, 17, 10], strength: 108 },
+    sky: { above: "#a090d0", side: "#ffb890", below: "#5e4440", strength: 112 },
+    air: [embers],
+  },
   // Below the arena: torches, and little of the day
   dungeon: {
     ...{ background: "#1c1a26", haze: "#c89a70" },

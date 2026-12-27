@@ -1,6 +1,7 @@
 // How good a battle looks for one side: health, threat, position (ARCHITECTURE §6). Integers only.
 import { isCaptain } from "../../core/battle/captain.ts";
 import { balanceOf, type Circle, circlesOf, leaderOf } from "../../core/battle/goal.ts";
+import { rallyAt } from "../../core/battle/rally.ts";
 import { turningAt } from "../../core/battle/rhythm.ts";
 import { growingAt } from "../../core/battle/spreading.ts";
 import {
@@ -37,6 +38,8 @@ const THREAT_ROUT = 30;
 /** One turn of reloading. Only decides between equals: nobody uses up an ability for nothing. */
 const RELOAD = 1;
 const HEIGHT = 3;
+/** Percent of its attack that a squad gains beside a banner, for one point. */
+const RALLY = 25;
 /** Percent of cover for one point. */
 const COVER = 6;
 /** One point of harm of a trap that an enemy is close to. Less than a blow: they can go around it. */
@@ -173,6 +176,7 @@ function worth(rules: Rules, distances: Distances, battle: BattleState, squad: S
     POWER * squad.power -
     RELOAD * squad.reload.reduce((sum, turns) => sum + turns, 0) +
     HEIGHT * heightAt(battle, squad.hex) +
+    Math.floor((attack * rallyAt(rules, battle, squad.hex)) / RALLY) +
     Math.floor(cover / COVER)
   );
 }
