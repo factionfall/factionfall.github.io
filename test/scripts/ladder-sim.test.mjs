@@ -44,7 +44,9 @@ test("whatever goes first, the purse is spent within the rules", async () => {
   const merged = (merging) =>
     army({ veteran: true, habit: "many", merging }).squads.map(({ unit }) => unit.slice("orcs.".length));
   assert.ok(merged("troll").some((unit) => unit.startsWith("troll.3")));
-  assert.ok(merged(true).some((unit) => /^(?:herald|bulwark|striker)$/.test(unit)));
+  // Those who have become one go on merging as far as the purse goes
+  assert.ok(merged("herald").includes("herald"));
+  assert.ok(merged(true).some((unit) => /^(?:guardian|marshal|conqueror|titan)$/.test(unit)));
   assert.ok(army({ dare: 1 }).purse.gems > army({}).purse.gems);
 });
 
@@ -76,7 +78,7 @@ test("every faction of the arena has the same roles in three ranks", async () =>
     const [recruits, fused] = [army.slice(0, 9), army.slice(9)];
     assert.deepEqual(
       fused.map((id) => id.split(".")[1]),
-      ["herald", "bulwark", "striker"],
+      ["herald", "bulwark", "striker", "guardian", "marshal", "conqueror", "titan"],
       faction,
     );
     for (const id of recruits) {

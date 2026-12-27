@@ -3,6 +3,7 @@
 //   herald   rouses others     from a caster or specialist
 //   bulwark  wards off hits    from a guard or colossus
 //   striker  gathers force     from a fighter or shooter
+// Two of those become a legend with the gifts of both, and two legends a titan with all three.
 import type { UnitAbilityDef, UnitDef } from "../../../src/story/types.ts";
 
 export const FACTIONS = ["humans", "orcs", "darkelves", "demons", "dwarves", "necromancers"] as const;
@@ -79,6 +80,22 @@ const ROLES: readonly Role[] = [
   {
     ...{ end: "striker", worth: 20, health: 62, attack: 15, armour: 3, speed: 4, initiative: 9, range: 2 },
     ...{ gifts: [], charge: { turns: 3, percent: 200 } },
+  },
+  {
+    ...{ end: "guardian", worth: 54, health: 112, attack: 18, armour: 4, speed: 3, initiative: 7, range: 2 },
+    gifts: [rouse, { ...ward, range: 2 }],
+  },
+  {
+    ...{ end: "marshal", worth: 54, health: 98, attack: 21, armour: 3, speed: 4, initiative: 10, range: 2 },
+    ...{ gifts: [rouse], also: "magic", charge: { turns: 3, percent: 200 } },
+  },
+  {
+    ...{ end: "conqueror", worth: 54, health: 118, attack: 21, armour: 5, speed: 3, initiative: 6, range: 1 },
+    ...{ gifts: [ward], also: "force", charge: { turns: 3, percent: 200 } },
+  },
+  {
+    ...{ end: "titan", worth: 138, health: 190, attack: 30, armour: 6, speed: 3, initiative: 8, range: 2 },
+    ...{ gifts: [rouse, { ...ward, range: 2 }], charge: { turns: 2, percent: 200 }, steady: true },
   },
 ];
 

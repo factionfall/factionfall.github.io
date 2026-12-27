@@ -375,6 +375,8 @@ const [FIGHTER, SHOOTER, GUARD, CASTER, CHAMPION] = [0, 1, 2, 3, 4];
 const [SKIRMISHER, SPECIALIST, FAR_SHOOTER, COLOSSUS] = [5, 6, 7, 8];
 // Only from two others, see `merges`: rouses, wards off, gathers force
 const [HERALD, BULWARK, STRIKER] = [9, 10, 11];
+// Two of those, with the gifts of both, and at last one who has everything
+const [GUARDIAN, MARSHAL, CONQUEROR, TITAN] = [12, 13, 14, 15];
 const BASIC = [FIGHTER, SHOOTER, GUARD, CASTER, CHAMPION, SKIRMISHER, SPECIALIST, FAR_SHOOTER];
 const foes = (rank: number, ...roles: readonly number[]) => roles.map((role) => ({ role, rank }));
 
@@ -434,6 +436,12 @@ export const ladder = {
       ...one,
       ...{ to: 1, of: [...BASIC, COLOSSUS], from: 2, battle: 5, cost: gems(6) },
     })),
+    ...[
+      { role: GUARDIAN, of: [HERALD, BULWARK] },
+      { role: MARSHAL, of: [HERALD, STRIKER] },
+      { role: CONQUEROR, of: [BULWARK, STRIKER] },
+    ].map((one) => ({ ...one, ...{ to: 1, from: 1, battle: 8, cost: gems(14) } })),
+    { role: TITAN, to: 1, of: [GUARDIAN, MARSHAL, CONQUEROR], from: 1, battle: 12, cost: gems(30) },
   ],
   challenges: [
     { id: "even-match", raised: 0, reward: 100 },

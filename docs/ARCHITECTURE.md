@@ -564,6 +564,7 @@ New decision = new line. Reversed ones stay and point to their replacement.
 | D102 | QR codes from an encoder of our own (`src/ui/qr.ts`, 200 lines) | A service that draws them would learn links that open games, and a package would be a dependency for one screen |
 | D103 | What a pot spills is the `blast` of an obstacle with `poison` and an attack of 0, not a new kind of obstacle | Kicks, shots, chains of blasts, the AI and the preview know blasts already. So it was one rule in `explode()` and nothing in the state |
 | D104 | A squad has three more numbers in a battle (`ward`, `boost`, `charge`; save version 18). Rousing and warding are abilities of the catalogue, gathering force is a value of the unit | An ability that is only used to be ready later would cost a turn in which nothing happens. By itself, the question is when to strike, and everybody can see it coming |
+| D105 | Merging is a list of ways (`merges`), and those who come out of it are ordinary units in further roles of `armies` | A graph of its own for fusions would need its own look-ups for pictures, prices, refunds and saves. As roles they have all of that already; roles without `joins` or `unlocks` are simply never for sale |
 
 ## 16. Open questions for the maintainer
 

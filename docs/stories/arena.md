@@ -359,7 +359,7 @@ collecting over many battles would soon be work. **Every victory has to lead to 
 | Levels | On the third rank 60 experience and 3 gems buy a level: shield 2 more at the start of each battle, 5 levels at most | 2 ✅ |
 | Team that stays | After the tournament on into the leagues, six battles each, against ever harder enemies | 2 ✅ |
 | Larger talent trees | A third talent on the third rank (§3) | 3 ✅ |
-| Merging | Two of different roles, both at least of the second rank, become a colossus of the third for 3 gems | 3 ✅ |
+| Merging | Two of different roles, both at least of the second rank, become a colossus of the third for 3 gems, or a master, a legend, a titan (below) | 3 ✅ |
 | Equipment | One piece each, for whoever needs it most (§7) | 4 ✅ |
 | Bosses | Lead three kinds of battles (§8) | 5 ✅ |
 | Seals | A second currency that only bosses bring (§9) | 5 ✅ |
@@ -382,9 +382,25 @@ pack (`purse`, `cost`), so it was data only.
 against 44 % without merging); of the second rank it is 29 %, of the first 20 %. With 10 places it makes more sense than before, because it frees one. It would be a special way
 to rise: from two *different* roles, never "three of the same", which would be collecting, not deciding.
 
-**Built like this** (`merge` in `arenas.ts`, `src/core/ladderMerge.ts`): only once the colossus itself is unlocked and its battle has come, so nothing is given away early.
-The player chooses the last talent. Experience begins anew, the higher level of the two stays. A colossus cannot merge again. Measured on 2026-12-25, league 1, battles 2, 3
+**Built like this** (`merges` in `arenas.ts`, `src/core/ladderMerge.ts`): only once the colossus itself is unlocked and its battle has come, so nothing is given away early.
+The player chooses the last talent. Experience begins anew, the higher level of the two stays. Measured on 2026-12-25, league 1, battles 2, 3
 and 5, everything unlocked, both sides "normal", 54 battles each: 43 won without merging, 47 with merging whenever the army is full.
+
+**Masters, legends, titan** (`factions/fused.ts`, `look/fused.ts`): the same roles with the same gift in every faction, so that whoever knows one knows what is coming. The other
+ability comes from the people. None of them can be recruited or has ranks; what they can still get are levels and equipment.
+
+| Tier | Role | From | Gift | Battle | Gems |
+|---|---|---|---|---|---|
+| Master | Herald | Caster or specialist, with any other | Rouses: the next attack of somebody else is worth double | 5 | 6 |
+| Master | Bulwark | Guard or colossus, with any other | Wards off the next 3 hits | 5 | 6 |
+| Master | Striker | Fighter, champion, skirmisher or a shooter, with any other | Gathers force for 3 turns, then hits three times as hard | 5 | 6 |
+| Legend | Guardian | Herald and bulwark | Rouses and wards | 8 | 14 |
+| Legend | Marshal | Herald and striker | Rouses and gathers force | 8 | 14 |
+| Legend | Conqueror | Bulwark and striker | Wards and gathers force | 8 | 14 |
+| Titan | Titan | Two different legends | All three, force after 2 turns, cannot be shoved | 12 | 30 |
+
+A pair that fits several masters chooses. A titan is eight fighters and more than 130 gems, so it is a goal for the leagues. First measurement on 2026-12-27, league 1, battles 2, 3 and 5,
+everything unlocked: 13 of 17 won without merging, 17 of 18 with merging whenever possible (`--merge all`; a small sample, about ± 20 points).
 
 ## 7. Equipment
 

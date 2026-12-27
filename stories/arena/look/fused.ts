@@ -1,14 +1,15 @@
 // Those who two others have become (factions/fused.ts): they look like one of the two at its best, larger, and everybody of a
 // role wears the same sign, whatever the faction. So a herald is known by the banner on its back, a bulwark by the plates
-// around its shoulders, a striker by what glows in its fists.
+// around its shoulders, a striker by what glows in its fists. A legend wears two of these signs and a crown, a titan all of them.
 import type { PartDef, Vec } from "../../../src/story/figure.ts";
 import type { HaloDef, ModelDef } from "../../../src/story/model.ts";
 import type { Colour } from "../../../src/story/types.ts";
 import { FACTIONS } from "../factions/fused.ts";
 import { armies } from "../factions/units.ts";
 import { both, GOLD, shine } from "./peoples.ts";
+import { crown } from "./unlocked.ts";
 
-const [GUARD, CASTER, CHAMPION] = [2, 3, 4];
+const [GUARD, CASTER, CHAMPION, COLOSSUS] = [2, 3, 4, 8];
 
 /** The colour of their magic. */
 const GLOW: Record<(typeof FACTIONS)[number], Colour> = {
@@ -79,6 +80,22 @@ const SIGNS: readonly Sign[] = [
   { from: CASTER, size: 1.14, extra: () => banner(1.75) },
   { from: GUARD, size: 1.2, extra: () => plates(GOLD) },
   { from: CHAMPION, size: 1.16, extra: fists, halos: burning, reach: true },
+  { from: CASTER, size: 1.34, extra: () => [...banner(1.75), ...plates(GOLD), ...crown(GOLD)] },
+  {
+    ...{ from: CHAMPION, size: 1.32, halos: burning, reach: true },
+    extra: (glow) => [...banner(1.75), ...fists(glow), ...crown(glow)],
+  },
+  {
+    from: GUARD,
+    size: 1.38,
+    extra: (glow) => [...plates(glow), ...fists(glow), ...crown(GOLD)],
+    halos: burning,
+  },
+  {
+    ...{ from: COLOSSUS, size: 1.12, reach: true },
+    extra: (glow) => [...banner(1.9), ...plates(GOLD), ...fists(glow), ...crown(glow)],
+    halos: (glow) => [...burning(glow), ...shine(glow, [0, 0.1, 0.5], "chest", 1.6)],
+  },
 ];
 const BASIC = 9;
 
