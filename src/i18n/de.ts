@@ -432,6 +432,16 @@ export const de = {
   "army.next": "Nächster",
   "army.family": "Stammbaum",
   "army.tree": "Aufstieg",
+  "kinds.title": "Wer wird was?",
+  "kinds.back": "← Armee",
+  "kinds.rise":
+    "Aufsteigen: Mit genug Erfahrung steigt jeder angeworbene Kämpfer auf, mehr als einmal. Jedes Mal wählst du ein Talent.",
+  "kinds.merge":
+    "Verschmelzen: Aus zwei verschiedenen Kämpfern wird einer, und wer verschmolzen ist, kann es wieder tun. Talente und Erfahrung beginnen von vorn, die höhere Stufe bleibt.",
+  "kinds.recruits": "Zum Anwerben",
+  "kinds.merged": "Was aus zweien wird",
+  "kinds.leads": "Verschmilzt zu: {units}",
+  "kinds.talents": "Aufstieg und Talente",
   "perk.title": "Talentbaum",
   "perk.later": "Ab Stufe {level} zu lernen.",
   "perk.count": "{count} von {most} Talenten gelernt.",

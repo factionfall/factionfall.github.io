@@ -55,7 +55,7 @@ let news: {
   readonly unlocked: readonly string[];
   readonly badges: readonly BadgeDef[];
 } | null = null;
-const START: CampPlace = { page: "fight", squad: null };
+const START: CampPlace = { page: "fight", squad: null, kinds: null };
 /** Page of the camp that is open. */
 let place = START;
 /** Armies since the last battle, the oldest first: what was bought or let go can be taken back until the next one. */
@@ -183,11 +183,15 @@ export function openCamp(
   };
   return campScreen(story, def, state, around, place, picture, {
     onPage: (page) => {
-      place = { page, squad: null };
+      place = { ...START, page };
       redraw();
     },
     onSquad: (squad) => {
-      place = { page: "army", squad };
+      place = { ...START, page: "army", squad };
+      redraw();
+    },
+    onKinds: (kinds) => {
+      place = { ...START, page: "army", kinds };
       redraw();
     },
     onRecruit: (unit) => decide(recruit(story, def, state, unit, won)),

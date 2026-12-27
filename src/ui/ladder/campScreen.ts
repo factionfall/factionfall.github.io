@@ -21,6 +21,7 @@ import { dailyLink } from "./dailyScreen.ts";
 import { foes } from "./foesSection.ts";
 import { freeLink } from "./freeSetup.ts";
 import { gearPage, type OnGear } from "./gearCards.ts";
+import { kindsPage } from "./kindsPage.ts";
 import { ladderBack } from "./ladderSetup.ts";
 import { mergeSection, type OnMerge } from "./mergeCards.ts";
 import { onslaughtLink } from "./onslaughtScreen.ts";
@@ -47,10 +48,14 @@ export type CampPlace = {
   readonly page: CampPage;
   /** Whose page of the army it is. Null: everybody. */
   readonly squad: string | null;
+  /** Of the army as well: whose overview of all fighters is open. Null: nobody's. */
+  readonly kinds: string | null;
 };
 
 export type OnCamp = OnSquad & {
   readonly onPage: (page: CampPage) => void;
+  /** Opens the overview of a faction. Null: back to the army. */
+  readonly onKinds: (faction: string | null) => void;
   readonly onRecruit: (unit: string) => void;
   readonly onMerge: OnMerge;
   readonly onBuy: OnGear["onBuy"];
@@ -85,15 +90,23 @@ export function campScreen(
   // Without an army there is only one thing to do
   const page = state.squads.length === 0 ? "recruit" : place.page;
   const one = state.squads.find(({ id }) => id === place.squad);
+  const kinds = page === "army" ? place.kinds : null;
+  const deeper = kinds === null ? page === "army" && one?.id : `kinds-${kinds}`;
   const pages: Record<CampPage, () => readonly HTMLElement[]> = {
     fight: () => fightPage(story, def, state, around, picture, on),
-    army: () =>
-      one
-        ? squadPage(story, def, state, one, picture, on)
-        : [
-            armyList(story, def, state, picture, on),
-            ...mergeSection(story, def, state, victories, picture, on.onMerge),
-          ],
+    army: () => {
+      if (kinds !== null) return kindsPage(story, def, state, kinds, victories, picture, on.onKinds);
+      if (one) return squadPage(story, def, state, one, picture, on);
+      return [
+        armyList(story, def, state, picture, on),
+        ...mergeSection(story, def, state, victories, picture, on.onMerge),
+        el(
+          "p",
+          {},
+          button(t("kinds.title"), () => on.onKinds(state.faction)),
+        ),
+      ];
+    },
     recruit: () => recruitPage(story, def, state, victories, picture, on.onRecruit),
     gear: () => gearPage(story, def, state, on),
     more: () => morePage(story, def, state, around, on),
@@ -118,12 +131,8 @@ export function campScreen(
       ...(step || def.division ? [el("p", { class: "ladder-purse" }, purseText(story, def, state))] : []),
       ...(step && state.squads.length > 0 ? [fight] : []),
     ),
-    campMenu(page, one !== undefined, offersOf(story, def, state, victories), on.onPage),
-    el(
-      "main",
-      { class: "camp-page", attrs: { "data-scroll": page === "army" && one ? one.id : page } },
-      ...pages[page](),
-    ),
+    campMenu(page, Boolean(deeper), offersOf(story, def, state, victories), on.onPage),
+    el("main", { class: "camp-page", attrs: { "data-scroll": deeper || page } }, ...pages[page]()),
   );
 }
 

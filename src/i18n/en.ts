@@ -422,6 +422,16 @@ export const en = {
   "army.next": "Next",
   "army.family": "Family tree",
   "army.tree": "Rising",
+  "kinds.title": "Who becomes whom?",
+  "kinds.back": "← Army",
+  "kinds.rise":
+    "Rising: with enough experience every recruited fighter rises, more than once. Each time you choose a talent.",
+  "kinds.merge":
+    "Merging: two different fighters become one, and whoever has merged can do it again. Talents and experience begin anew, the higher level stays.",
+  "kinds.recruits": "To recruit",
+  "kinds.merged": "What two become",
+  "kinds.leads": "Merges into: {units}",
+  "kinds.talents": "Ranks and talents",
   "perk.title": "Talent tree",
   "perk.later": "To be learned from level {level} on.",
   "perk.count": "{count} of {most} talents learned.",

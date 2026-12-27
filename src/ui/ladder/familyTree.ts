@@ -40,14 +40,21 @@ export function familyTree(
   ];
 }
 
-/** One row for each way, those that are still to come included: who, and what they become. */
-export function mergeWays(
+/** One way to merge, ready to be shown: the unit it leads to, and who becomes it as pictures and in words. */
+export type ShownWay = {
+  readonly unit: string;
+  readonly parts: readonly HTMLElement[];
+  readonly later: boolean;
+};
+
+/** All of them, those that are still to come included. */
+export function shownWays(
   story: StoryPack,
   def: LadderDef,
   state: LadderState,
   victories: number,
   picture: UnitPicture,
-): HTMLElement {
+): readonly ShownWay[] {
   const open = openMerges(def, state, victories);
   const first = (role: number) => def.armies[state.faction]?.[role] ?? "";
   const portraits = (units: readonly string[]) => units.flatMap((unit) => picture(unit, state.faction) ?? []);
@@ -59,17 +66,26 @@ export function mergeWays(
     const [one = 0, other = 0] = merge.of;
     return [...portraits([first(one)]), sign("+"), ...portraits([first(other)])];
   };
-  const rows = (def.merges ?? []).map((merge) => {
+  return (def.merges ?? []).map((merge) => {
     const [unit = ""] = formsOf(story, def, state.faction, merge);
     const later = !open.includes(merge) && merge.battle;
-    return el(
-      "li",
-      { class: later ? "way muted" : "way" },
-      el("div", { class: "way-who" }, ...who(merge), sign("→"), ...portraits([unit])),
-      el("span", {}, wayText(story, def, state, merge, unitName(story, unit))),
-      ...(later ? [el("span", {}, t("ladder.mergeFrom", { battle: later }))] : []),
-    );
+    return {
+      unit,
+      later: Boolean(later),
+      parts: [
+        el("div", { class: "way-who" }, ...who(merge), sign("→"), ...portraits([unit])),
+        el("span", {}, wayText(story, def, state, merge, unitName(story, unit))),
+        ...(later ? [el("span", {}, t("ladder.mergeFrom", { battle: later }))] : []),
+      ],
+    };
   });
+}
+
+/** One row for each way. */
+export function mergeWays(...around: Parameters<typeof shownWays>): HTMLElement {
+  const rows = shownWays(...around).map(({ parts, later }) =>
+    el("li", { class: later ? "way muted" : "way" }, ...parts),
+  );
   return el("ul", { class: "way-list" }, ...rows);
 }
 
