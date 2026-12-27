@@ -30,6 +30,7 @@
     "offline": "node scripts/build/check-offline.mjs",
     "figures": "node scripts/agent/figures.mjs",
     "effects": "node scripts/agent/effects.mjs",
+    "skits": "node scripts/agent/skits.mjs",
     "shot": "node scripts/build/shot.mjs",
     "play": "node scripts/agent/play.mjs",
     "battle": "node scripts/agent/battle-text.mjs",

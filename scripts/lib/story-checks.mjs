@@ -1440,7 +1440,44 @@ function checkModels(pack, dir) {
       problems.push(`models.obstacles.${id}: unknown thing "${thing}"`);
     checkPaint(`models.obstacles.${id}`, paint);
   }
-  return [...problems, ...checkEffects(pack, kit)];
+  return [...problems, ...checkEffects(pack, kit), ...checkSkits(pack, kit)];
+}
+
+// The scenes of the title screen: whoever plays has to exist, and has to be gone or done in time
+function checkSkits(pack, kit) {
+  const { skits: look, figures, obstacles } = pack.look.models;
+  if (!look) return [];
+  const problems = [];
+  const { terrain, map, faction } = contentIds(pack);
+  if (!terrain.includes(look.ground)) problems.push(`skits: "${look.ground}" is no terrain`);
+  if (look.mood !== undefined && !map.includes(look.mood)) problems.push(`skits: "${look.mood}" is no map`);
+  const ids = look.skits.map(({ id }) => id);
+  if (ids.length === 0) problems.push("skits: there is none");
+  if (new Set(ids).size < ids.length) problems.push("skits: an id is there twice");
+  for (const { id, lasts, still, cast, cues } of look.skits) {
+    const at = `skits.${id}`;
+    if (!(still > 0 && still < lasts)) problems.push(`${at}: still ${still} is not within the scene`);
+    for (const [who, { unit, thing, faction: side }] of Object.entries(cast)) {
+      if ((unit === undefined) === (thing === undefined))
+        problems.push(`${at}.${who}: is either a unit or a thing`);
+      if (unit !== undefined && !figures[`unit.${unit}`]) problems.push(`${at}.${who}: "${unit}" is no unit`);
+      if (unit !== undefined && !faction.includes(side))
+        problems.push(`${at}.${who}: "${side}" is no faction`);
+      if (typeof thing === "string" && !obstacles[thing])
+        problems.push(`${at}.${who}: "${thing}" is no obstacle`);
+    }
+    for (const { at: when, who, clip, says = "", puff } of cues) {
+      const cue = `${at} at ${when}`;
+      if (!cast[who]) problems.push(`${cue}: nobody is called "${who}"`);
+      if (!(when >= 0 && when <= lasts)) problems.push(`${cue}: is not within the scene`);
+      if (clip !== undefined && !kit.clips.has(clip)) problems.push(`${cue}: unknown clip "${clip}"`);
+      // It has to work in every language
+      if (/\p{L}{2}/u.test(says)) problems.push(`${cue}: "${says}" is a word, only signs are allowed`);
+      if (typeof puff === "string" && puff !== "fly" && !SOUND_CUES.includes(puff))
+        problems.push(`${cue}: unknown cue "${puff}"`);
+    }
+  }
+  return problems;
 }
 
 // Particles are drawn all in one, with an upper limit for a whole battle

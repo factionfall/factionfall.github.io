@@ -1,6 +1,7 @@
 // Three-dimensional figures and things of a story, put together from the parts of a kit (`npm run models`, docs/ASSETS.md).
 import type { EffectsLook, PuffDef } from "./effect.ts";
 import type { ClipName, Paint, PartDef, Vec } from "./figure.ts";
+import type { SkitsLook } from "./skit.ts";
 import type { Colour } from "./types.ts";
 
 // `hit`: from 0 to 1, when the blow lands in this clip. Missing = in the middle
@@ -69,4 +70,6 @@ export type ModelsLook = {
   readonly moods?: Readonly<Record<string, MoodDef>>;
   // Fire, smoke and sparks. Without it only shots and blasts are seen
   readonly effects?: EffectsLook;
+  // What is played on the title screen
+  readonly skits?: SkitsLook;
 };

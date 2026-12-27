@@ -313,6 +313,10 @@ smokes, colossi raise dust, a spark on the barrel says that it can burst. Bubble
 **Music** (`look/music.ts`): one piece for each faction. In the camp one's own is heard, in battle first that of the enemy, then one's own, in turn. Silence for the blow that
 decides, so that victory and defeat are heard.
 
+**Title screen** (`look/skits.ts`): eight short scenes without words, about 12 seconds each. The chase (whoever hunts is hunted next), the keg (it does go off), the cure (healing hurts
+the dead), the shrunk troll, the thief (takes the chest and its sleeping guard), the dance, the apple, the steps (the small one stamps loudest). A figure that is tapped jumps, at the third
+tap it falls over. When somebody heavy stamps, the letters of the name hop. Look at them: `npm run skits`.
+
 ## 5. Ideas
 
 Bosses larger than one hex (D56 says why they are not)

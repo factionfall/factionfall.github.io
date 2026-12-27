@@ -13,6 +13,8 @@ export const de = {
   "title.loadingVersion": "Version {version} wird geladen …",
   "title.version": "Version {version}",
   "title.updateNow": "Jetzt aktualisieren",
+  "title.stageOff": "Figuren anhalten",
+  "title.stageOn": "Figuren spielen lassen",
   "title.meter": "Messwerte anzeigen (Bildrate, Speicher)",
   "recommend.button": "Spiel empfehlen",
   "recommend.text":

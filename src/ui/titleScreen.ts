@@ -15,6 +15,8 @@ export type TitleOptions = {
   readonly meter: boolean;
   readonly onMeter: (shown: boolean) => void;
   readonly recommend: HTMLElement;
+  /** Where figures of a story play. */
+  readonly stage: HTMLElement;
 };
 
 export type TitleScreen = {
@@ -22,6 +24,8 @@ export type TitleScreen = {
   readonly showOffline: (storyId: string) => void;
   /** Null: there is none. */
   readonly showUpdate: (next: NextVersion | null) => void;
+  /** The letters of the name hop, 0 to 1. */
+  readonly shake: (strength: number) => void;
 };
 
 /** `ready`: complete, otherwise still loading. */
@@ -35,6 +39,7 @@ export function titleScreen({
   meter,
   onMeter,
   recommend,
+  stage,
 }: TitleOptions): TitleScreen {
   // Empty at first: a live region announces only what appears in it later
   const update = el("div", { class: "update", attrs: { role: "status" } });
@@ -44,6 +49,7 @@ export function titleScreen({
     { class: "button", attrs: { type: "button" }, on: { click: onUpdate } },
     t("title.updateNow"),
   );
+  const name = hoppingName("Herotactics");
   const cards = new Map(stories.map((story) => [story.id, storyCard(story)]));
   const element = el(
     "div",
@@ -51,9 +57,10 @@ export function titleScreen({
     el(
       "header",
       { class: "title-header" },
-      el("div", {}, el("h1", {}, "Herotactics"), el("p", { class: "tagline" }, t("title.tagline"))),
+      el("div", {}, name.element, el("p", { class: "tagline" }, t("title.tagline"))),
       languageChoice(onLanguage),
     ),
+    stage,
     update,
     ...(stories.length > 1 ? [el("h2", {}, t("title.stories"))] : []),
     el("ul", { class: "stories" }, ...[...cards.values()].map((card) => el("li", {}, card.element))),
@@ -63,6 +70,7 @@ export function titleScreen({
   );
   return {
     element,
+    shake: name.hop,
     showOffline: (storyId) => cards.get(storyId)?.showOffline(),
     showUpdate(next) {
       if (!next) return update.replaceChildren();
@@ -75,6 +83,36 @@ export function titleScreen({
       if (next.ready && !change.isConnected) update.append(change);
     },
   };
+}
+
+/** Each letter on its own feet. Read out it is one word all the same. */
+function hoppingName(name: string) {
+  const letters = [...name].map((letter) => {
+    const one = el("span", { attrs: { "aria-hidden": "true" } }, letter);
+    one.addEventListener("click", () => hop(one, 1, 0));
+    return one;
+  });
+  const element = el("h1", { class: "hopping", attrs: { "aria-label": name } }, ...letters);
+  return {
+    element,
+    hop(strength: number) {
+      for (const [index, one] of letters.entries()) hop(one, strength, index);
+    },
+  };
+}
+
+function hop(letter: HTMLElement, strength: number, index: number): void {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const tilt = (index % 2 === 0 ? -1 : 1) * 9 * strength;
+  letter.animate(
+    [
+      { transform: "none" },
+      { transform: `translateY(${-0.42 * strength}em) rotate(${tilt}deg)`, offset: 0.4, easing: "ease-in" },
+      { transform: "scale(1.1, 0.86)", offset: 0.75 },
+      { transform: "none" },
+    ],
+    { duration: 480, delay: index * 28, easing: "ease-out" },
+  );
 }
 
 // One link around everything: the whole card is the touch target

@@ -21,7 +21,8 @@ export type Setting =
   | "music"
   | "soundVolume"
   | "musicVolume"
-  | "detail";
+  | "detail"
+  | "stage";
 
 // Browsers can forbid storage, and then the mere access throws
 export function readSetting(name: Setting): string | null {

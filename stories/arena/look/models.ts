@@ -42,6 +42,7 @@ import {
   tail,
   WINE,
 } from "./peoples.ts";
+import { skits } from "./skits.ts";
 import { unlocked } from "./unlocked.ts";
 
 const figures: Record<string, ModelDef> = Object.fromEntries([
@@ -639,4 +640,5 @@ export const models: ModelsLook = {
   moods,
   // Steel, bright and dark, and what we have painted golden
   metals: ["#98a4aa", "#737c81", "#d0d8db", GOLD],
+  skits,
 };

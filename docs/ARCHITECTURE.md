@@ -270,7 +270,7 @@ export const harpooner = {
 ```
 
 **Data only, no functions.** The build (Vite plugin in `scripts/lib/stories.mjs`) turns each pack into `dist/stories/<id>/<hash>/story.json` plus its files;
-`dist/stories/index.json` lists all packs with name, introduction, colours and path, enough for the title screen. The app loads only the chosen story. The dev server serves the same paths, plus `mini`. So stories can be added and downloaded separately, and the program does not grow with them.
+`dist/stories/index.json` lists all packs with name, introduction, colours and path, enough for the title screen. The app loads only the chosen story, and once the title screen is there the first one with scenes for it (D95). The dev server serves the same paths, plus `mini`. So stories can be added and downloaded separately, and the program does not grow with them.
 
 ### 7.2 Generic building blocks
 
@@ -551,6 +551,7 @@ New decision = new line. Reversed ones stay and point to their replacement.
 | D92 | Mist (`mist` of a board or a law, save version 17) follows from the number of the round alone: `sightIn()` in `core/battle/mist.ts`. Every range is capped there, also in the ways of the AI, which are kept for each sight | No state that changes means nothing that a command could forget. The AI plans over the end of a round and sees the mist come |
 | D93 | An engine (`fires` of an obstacle, `core/battle/engine.ts`) becomes another obstacle with each bolt (`leaves`), and is aimed by where one stands | The number of bolts needs no state and so no new save version, and every obstacle id has its own look. No command with a second target, so taps, preview and AI stay as they are |
 | D94 | Ground that spreads (`spreads` of a terrain, `core/battle/spreading.ts`) and undergrowth that burns down (`burns` of a terrain, in `fire.ts`) are rules of the terrain and not of a board | What grows is on the board already, so the state needs nothing new and there is no new save version. Nothing is drawn: everybody sees where it will be next, and laws can bring it anywhere its ground is |
+| D95 | The title screen has a small stage (`src/stage.ts`, `view3d/Theatre.ts`): short scenes without words, as data in the pack (`look.models.skits`, `src/story/skit.ts`). Where everybody is follows from the time alone (`view3d/skit.ts`) | Playful from the first moment, and no names or figures of a story in the program. It loads after the title screen, what it needs is what the first battle needs anyway, and without it (no WebGL, no network) nothing is missing. It can be stopped, and stands still for whoever wants less motion |
 
 ## 16. Open questions for the maintainer
 

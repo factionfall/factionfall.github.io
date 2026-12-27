@@ -12,6 +12,7 @@ import type { Detail } from "./quality.ts";
 export { readKit } from "./kit.ts";
 export { painter } from "./portraits.ts";
 export type { Detail } from "./quality.ts";
+export { Theatre, type TheatreOptions } from "./Theatre.ts";
 
 export type BattleView3d = BattleView & {
   /** How much the picture may cost. */

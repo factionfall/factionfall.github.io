@@ -12,6 +12,8 @@ export const en = {
   "title.loadingVersion": "Loading version {version} …",
   "title.version": "Version {version}",
   "title.updateNow": "Update now",
+  "title.stageOff": "Pause the figures",
+  "title.stageOn": "Let the figures play",
   "title.meter": "Show readings (frame rate, storage)",
   "recommend.button": "Recommend the game",
   "recommend.text": "Free turn-based hex battles in the browser. No ads, no account, works offline too.",

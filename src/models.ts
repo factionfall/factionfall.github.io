@@ -1,12 +1,17 @@
 // The models of a story, if it has any: loaded together with the code that draws them. Belongs to the entry point.
 import type { StoryPack } from "./story/types.ts";
 import type { BattleViewOptions } from "./view/game.ts";
-import type { BattleView3d } from "./view3d/open.ts";
+import type { BattleView3d, Theatre, TheatreOptions } from "./view3d/open.ts";
 
 export type Models = {
   readonly show: (options: BattleViewOptions) => BattleView3d;
   /** `whole`: from head to foot instead of the face. */
   readonly picture: (unit: string, faction: string, whole?: boolean) => HTMLCanvasElement | null;
+  /** Null: the story has nothing to play there. */
+  readonly theatre: (
+    parent: HTMLElement,
+    options: Pick<TheatreOptions, "still" | "onShake" | "only">,
+  ) => Theatre | null;
 };
 
 const loaded = new Map<string, Promise<Models>>();
@@ -34,6 +39,8 @@ export function loadModels(story: StoryPack, path: string): Promise<Models | nul
       show: (options) => code.showBattle3d({ ...options, kit, models, chasms, flows }),
       picture: (unit, faction, whole = false) =>
         picture(unit, theme.factions[faction]?.colour ?? theme.colours.muted, whole),
+      theatre: (parent, options) =>
+        models.skits ? new code.Theatre(parent, { ...options, kit, models, theme }) : null,
     };
   };
   const loading = load();

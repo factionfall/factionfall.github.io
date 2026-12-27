@@ -18,6 +18,7 @@ import { openPuzzle, openPuzzles } from "./puzzles.ts";
 import { recommend } from "./recommend.ts";
 import { openSingle } from "./singleBattle.ts";
 import { knowSounds } from "./sounds.ts";
+import { openStage } from "./stage.ts";
 import { loadStory, loadStoryIndex, type ReadJson } from "./story/load.ts";
 import type { BattleDef, LadderDef, StoryIndexEntry, StoryPack } from "./story/types.ts";
 import { type Opponent, opponentFrom, setupScreen } from "./ui/battle/setupScreen.ts";
@@ -81,6 +82,7 @@ function showTitle(entries: readonly StoryIndexEntry[]): void {
     // The list was rebuilt: keyboard users stay where they were
     app.querySelector("select")?.focus();
   };
+  const stage = openStage(entries, readStoryFile, (strength) => screen.shake(strength));
   const screen = titleScreen({
     stories: entries,
     onLanguage,
@@ -92,10 +94,12 @@ function showTitle(entries: readonly StoryIndexEntry[]): void {
       useMeter(shown);
     },
     recommend: recommend(),
+    stage: stage.element,
   });
   // Search engines read this one
   show(screen.element, t("title.page"));
   title = { screen, entries };
+  leaveScreen = stage.start();
   void showOfflineState();
 }
 
