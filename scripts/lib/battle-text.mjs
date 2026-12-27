@@ -165,7 +165,7 @@ export function eventText(event) {
     case "groundGrew":
       return `overgrown: ${event.changed.map(({ hex, to }) => `${place(hex)} > ${to}`).join(", ")}`;
     case "groundBurnt":
-      return `burns down to ${event.to}: ${event.hexes.map(place).join(" ")}`;
+      return `${event.covered ? "turns into" : "burns down to"} ${event.to}: ${event.hexes.map(place).join(" ")}`;
     case "firesOut":
       return `fire is out: ${event.hexes.map(place).join(" ")}`;
     case "ringClosed":

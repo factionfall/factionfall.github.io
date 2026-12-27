@@ -9,6 +9,7 @@ import { freeCaptive } from "./captive.ts";
 import { giveWayAt, isSlippery, poisoned, routed, struck } from "./effects.ts";
 import { afterFiring, boltPath, type EngineDef } from "./engine.ts";
 import { ignite } from "./fire.ts";
+import { coverGround } from "./freeze.ts";
 import { pullLever } from "./lever.ts";
 import { openChest } from "./loot.ts";
 import { evenLuck, type Luck, withLuck } from "./luck.ts";
@@ -189,6 +190,8 @@ type Area = {
   readonly shot?: boolean;
   readonly burn?: BurnDef;
   readonly poison?: PoisonDef;
+  /** What the ground turns into. */
+  readonly to?: string;
   /** Rotten ground does not survive it. */
   readonly shakes?: boolean;
 };
@@ -218,12 +221,13 @@ export function explode(rules: Rules, before: BattleState, squad: Squad, first: 
         events.push({ type: "obstacleBroken", obstacle, hex });
         continue;
       }
-      const { attack, burn, poison, shocks = false } = blast;
+      const { attack, burn, poison, to, shocks = false } = blast;
       const around = hexesAround(before, hex, blast.radius);
       const reached = shocks ? conducted(rules, before, around) : around;
       const damage = (other: Squad) => (attack > 0 ? burstDamageOf(rules, before, other, attack) : 0);
       const shakes = attack > 0 && !shocks;
-      areas.push({ hexes: reached, damage, shakes, ...(burn && { burn }), ...(poison && { poison }) });
+      const more = { ...(burn && { burn }), ...(poison && { poison }), ...(to && { to }) };
+      areas.push({ hexes: reached, damage, shakes, ...more });
       events.push({
         ...{ type: "obstacleBurst", squad: squad.id, obstacle, hex, hexes: reached, shot },
         ...(attack === 0 && { gentle: true }),
@@ -243,7 +247,7 @@ export function explode(rules: Rules, before: BattleState, squad: Squad, first: 
       ...routed(hit.loss.health, other.id),
     );
   }
-  for (const { hexes, burn, poison } of areas) {
+  for (const { hexes, burn, poison, to } of areas) {
     for (const { id, hex } of poison ? before.squads : []) {
       const other = findSquad(battle, id);
       if (!poison || !other || !isStanding(other) || !hexes.some((one) => sameHex(one, hex))) continue;
@@ -251,6 +255,11 @@ export function explode(rules: Rules, before: BattleState, squad: Squad, first: 
       if (!after) continue;
       battle = after.battle;
       events.push(...after.events);
+    }
+    if (to) {
+      const covered = coverGround(rules, battle, hexes, to);
+      battle = covered.battle;
+      events.push(...covered.events);
     }
     if (!burn) continue;
     const lit = ignite(rules, battle, hexes, burn);

@@ -354,6 +354,8 @@ export const de = {
     "Giftkessel: Tritt sie weg oder schieß darauf. Alle ringsum verlieren {turns} Züge lang je {amount} Leben, Rüstung und Schild helfen nicht.",
   "ladder.shocks":
     "Blitzkrüge: Tritt sie weg oder schieß darauf. Im Wasser trifft der Blitz alle, die in derselben Wasserfläche stehen, auch eigene.",
+  "ladder.covers":
+    "{obstacle}: Tritt oder schieß darauf, dann wird der Boden ringsum zu: {terrain}. Feuer geht dort aus.",
   "ladder.fierce":
     "{terrain}: Wer darauf steht, richtet {percent} % mehr Schaden an und steckt ebenso viel mehr ein.",
   "ladder.soothes":
@@ -773,6 +775,7 @@ export const de = {
   "obstacle.crash":
     "Wer dagegen gestoßen oder gezogen wird, verliert {harm} Leben, auch wenn er schon daneben steht",
   "obstacle.lever": "Umlegen von nebenan, nur einmal: {one} und {other} tauschen auf dem ganzen Brett",
+  "obstacle.covers": "Der Boden ringsum wird zu: {terrain}. Feuer geht dort aus",
   "obstacle.shocks": "Blitz: Steht dort Wasser, trifft er die ganze Wasserfläche",
   "obstacle.poison": "Vergiftet alle im Umkreis {radius}: {amount} Schaden je Zug, Züge: {turns}",
   "obstacle.soothes": "Wer den Zug daneben beendet, bekommt {amount} Leben zurück, Freund und Feind",
@@ -884,6 +887,7 @@ export const de = {
   "event.groundTurned": "Der Boden bewegt sich, {hexes} Hex ändern sich",
   "event.groundGrew": "{terrain}: {hexes} Hex wuchern zu",
   "event.groundBurnt": "{hexes} Hex brennen nieder, übrig bleibt: {terrain}",
+  "event.groundCovered": "{hexes} Hex werden zu: {terrain}",
   "event.groundMelted": "{hexes} Hex schmelzen, übrig bleibt: {terrain}",
   "event.mistCame": "Nebel zieht auf: Niemand trifft weiter als {hexes} Hex",
   "event.mistLifted": "Der Nebel lichtet sich",

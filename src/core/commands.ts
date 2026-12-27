@@ -250,12 +250,13 @@ export type BattleEvent =
       readonly to: string | null;
     }
   /** Undergrowth has burnt down to this terrain. Where it still burns a `fireSpread` says. */
-  /** `melted`: ice, which leaves no fire behind. */
+  /** `melted`: ice, which leaves no fire behind. `covered`: not burnt at all, a blast has put this terrain there. */
   | {
       readonly type: "groundBurnt";
       readonly hexes: readonly Hex[];
       readonly to: string;
       readonly melted?: true;
+      readonly covered?: true;
     }
   /** Swept away by a blast. */
   | {

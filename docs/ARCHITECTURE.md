@@ -582,6 +582,7 @@ New decision = new line. Reversed ones stay and point to their replacement.
 | D119 | `fierce` belongs to the ground and adds to the percent of an attack like height and banners do, once for whoever strikes and once for whoever is hit | One formula and one preview, and the AI weighs it without knowing about it, because it compares damage |
 | D120 | `soothes` belongs to an obstacle and works at the end of a turn, where springs already heal. `rally.ts` answers for both kinds of obstacle that reach whoever stands beside them | The end of a turn stays the only moment at which the ground does something to those who rest |
 | D121 | The tutorial is an ordinary battle with `guide`: steps that wait for a kind of command or are only read (`ui/battle/guide.ts`). It locks nothing, every step can be passed over, and whoever is new is asked once | A tutorial that forces moves needs special rules in the session and annoys whoever knows such games. This way it is data and a text, and every story can have one |
+| D122 | A blast with `to` covers the ground through `coverGround()` (`core/battle/freeze.ts`), inside `explode()` and after the hits. The event is `groundBurnt` with `covered`, after `firesOut` where something burnt | The display and the preview know both events already, and the changed board is all there is to save |
 
 ## 16. Open questions for the maintainer
 

@@ -344,6 +344,8 @@ export const en = {
     "Poison cauldrons: kick them away or shoot at them. Everybody around loses {amount} health in each of {turns} turns, armour and shield do not help.",
   "ladder.shocks":
     "Storm jars: kick them away or shoot at them. In water the lightning strikes everybody who stands in the same water, your own as well.",
+  "ladder.covers":
+    "{obstacle}: kick it or shoot at it, and the ground around it turns into: {terrain}. Fire there goes out.",
   "ladder.fierce": "{terrain}: whoever stands on it does {percent} % more damage, and takes as much more.",
   "ladder.soothes":
     "Trees heal friend and foe: whoever ends a turn beside one gets {amount} health back, again and again. They are made of wood.",
@@ -757,6 +759,7 @@ export const en = {
   "obstacle.breaks": "A blast destroys it",
   "obstacle.crash": "Whoever is pushed or pulled against it loses {harm} health, even from right beside it",
   "obstacle.lever": "Pull it from beside, only once: {one} and {other} swap all over the board",
+  "obstacle.covers": "The ground around it turns into: {terrain}. Fire there goes out",
   "obstacle.shocks": "Lightning: where there is water, it strikes all of that water",
   "obstacle.poison": "Poisons everybody within {radius}: {amount} damage per turn, turns: {turns}",
   "obstacle.soothes": "Whoever ends a turn beside it gets {amount} health back, friend and foe",
@@ -866,6 +869,7 @@ export const en = {
   "event.groundTurned": "The ground moves, {hexes} hexes change",
   "event.groundGrew": "{terrain}: {hexes} hexes are overgrown",
   "event.groundBurnt": "{hexes} hexes burn down, what is left: {terrain}",
+  "event.groundCovered": "{hexes} hexes turn into: {terrain}",
   "event.groundMelted": "{hexes} hexes melt, what is left: {terrain}",
   "event.mistCame": "Mist comes in: nobody reaches further than {hexes} hexes",
   "event.mistLifted": "The mist lifts",

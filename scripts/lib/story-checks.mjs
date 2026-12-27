@@ -339,11 +339,17 @@ function checkObstacle(
   const at = `obstacle.${id}`;
   if (!Number.isSafeInteger(shelter) || shelter < 0 || shelter > 100)
     problems.push(`${at}: shelter ${shelter} is not a percentage from 0 to 100`);
-  const { burn, poison, attack, shocks, ...values } = blast ?? {};
+  const { burn, poison, attack, shocks, to, ...values } = blast ?? {};
   // What only poisons hurts nobody at once
   if (blast && !(Number.isSafeInteger(attack) && attack >= (poison ? 0 : 1)))
     problems.push(`${at}: attack ${attack} is not a positive integer`);
   if (shocks && (burn || poison)) problems.push(`${at}: a shock neither burns nor poisons`);
+  if (to !== undefined) {
+    const { moveCost = null, harm, leads, gives } = terrain.find((one) => one.id === to) ?? {};
+    // Nobody may be hurt or lost by it without a blow
+    if (moveCost === null || harm || leads || gives) problems.push(`${at}: covers the ground with "${to}"`);
+    if (burn || shocks) problems.push(`${at}: what covers the ground neither burns nor shocks`);
+  }
   problems.push(...checkBurn(at, burn), ...checkBurn(at, burns));
   for (const [name, value] of Object.entries({ roll: roll ?? 1, crash: crash ?? 1, ...poison, ...values })) {
     if (!Number.isSafeInteger(value) || value < 1)

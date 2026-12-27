@@ -333,6 +333,7 @@ function obstacleInfo(story: StoryPack, battle: BattleState, id: string): Node[]
       : []),
     ...(blast?.attack ? [t("obstacle.blast", { attack: blast.attack, radius: blast.radius })] : []),
     ...(blast?.shocks ? [t("obstacle.shocks")] : []),
+    ...(blast?.to ? [t("obstacle.covers", { terrain: nameOf(blast.to) })] : []),
     ...(blast?.poison ? [t("obstacle.poison", { ...blast.poison, radius: blast.radius })] : []),
     ...(blast?.burn ? [t("abilityInfo.burn", { ...blast.burn })] : []),
     ...(lever ? [t("obstacle.lever", { one: nameOf(lever[0]), other: nameOf(lever[1]) })] : []),

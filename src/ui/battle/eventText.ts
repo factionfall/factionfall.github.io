@@ -166,10 +166,13 @@ export function eventText(
         hexes: event.changed.length,
       });
     case "groundBurnt":
-      return t(event.melted ? "event.groundMelted" : "event.groundBurnt", {
-        hexes: event.hexes.length,
-        terrain: terrain(event.to),
-      });
+      return t(
+        event.covered ? "event.groundCovered" : event.melted ? "event.groundMelted" : "event.groundBurnt",
+        {
+          hexes: event.hexes.length,
+          terrain: terrain(event.to),
+        },
+      );
     case "groundTurned":
       return t("event.groundTurned", { hexes: event.changed.length });
     case "mistMoved":

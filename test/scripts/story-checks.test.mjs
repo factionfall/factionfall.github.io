@@ -292,6 +292,10 @@ const broken = {
     (p) => (p.obstacles.find(({ blast }) => blast?.poison).blast.poison = undefined),
     /obstacle\.vat: attack 0 is not a positive integer/,
   ],
+  "pot that covers the ground with something that hurts": [
+    (p) => (p.obstacles.find(({ blast }) => blast?.to).blast.to = "wires"),
+    /obstacle\.chiller: covers the ground with "wires"/,
+  ],
   "banner that does too much": [
     (p) => (p.obstacles.find(({ rallies }) => rallies).rallies = 150),
     /obstacle\.beacon: rallies 150 is not a percentage/,
