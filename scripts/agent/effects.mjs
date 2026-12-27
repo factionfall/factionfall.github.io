@@ -136,6 +136,8 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
       ],
       heal: [{ type: "squadHealed", ...own, amount: 7, health: 20 }],
       shield: [{ type: "squadShielded", ...own, shield: 6 }],
+      rouse: [{ type: "squadRoused", ...own, percent: 100 }],
+      ward: [{ type: "squadWarded", ...own, hits: 3 }],
       poison: [{ type: "squadPoisoned", ...own, target: "d1", damage: 3, turns: 3 }],
       walk: [{ type: "squadMoved", squad: "a1", path: [start, fromOffset(2, 1), fromOffset(3, 1)] }],
       surrender: [
@@ -178,7 +180,11 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
     };
     if (!(name in events)) throw new Error(`No scene ${name}: ${Object.keys(events).join(" ")}`);
     const obstacle = pack.obstacles?.[0]?.id;
-    const change = { a2: { shield: 4 }, d1: { poison: { damage: 2, turns: 2 } } };
+    const change = {
+      a1: { boost: 100 },
+      a2: { shield: 4, ward: 3 },
+      d1: { poison: { damage: 2, turns: 2 } },
+    };
     const obstacles = name === "barrel" || name === "rest" ? { [hexKey(barrel)]: obstacle } : {};
     if (name === "spill" && vat) obstacles[hexKey(barrel)] = vat.id;
     if (name === "crash" && spiked) obstacles[hexKey(fromOffset(4, 2))] = spiked.id;

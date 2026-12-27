@@ -166,6 +166,18 @@ test("no mist lies over a battle of an older save", () => {
   assert.equal(read.save.state.battle?.mist, null);
 });
 
+test("squads of an older save have neither wards nor gathered force", () => {
+  const save = stored(act(yard(), go(yard(), 0, 5)).state) as { state: { battle: { squads: object[] } } };
+  const squads = save.state.battle.squads.map((squad) => {
+    const { ward: _, boost: __, charge: ___, ...before } = squad as Record<string, unknown>;
+    return before;
+  });
+  const battle = { ...save.state.battle, squads };
+  const read = readSave(mini, { ...save, saveVersion: 17, state: { ...save.state, battle } });
+  assert.ok(read.ok);
+  assert.deepEqual(read.save.state.battle?.squads, save.state.battle.squads);
+});
+
 test("the newest stored save has the shape of today: a change of it needs a new version", () => {
   const today = shapeOf(old(`v${SAVE_VERSION}`));
   const { state } = old(`v${SAVE_VERSION}`) as Save;

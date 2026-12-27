@@ -33,6 +33,10 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
     case "squadPassed":
       return changeSquad(battle, event.squad, { hex: event.to });
     case "squadHit":
+      if (event.warded)
+        return changeSquad(battle, event.target, {
+          ward: (findSquad(battle, event.target)?.ward ?? 1) - 1,
+        });
       return lose(battle, event.target, event);
     case "squadFell": {
       const hex = event.deep ? findSquad(battle, event.squad)?.hex : undefined;
@@ -54,6 +58,10 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
       return changeSquad(battle, event.target, { shield: event.shield });
     case "squadPoisoned":
       return changeSquad(battle, event.target, { poison: { damage: event.damage, turns: event.turns } });
+    case "squadRoused":
+      return changeSquad(battle, event.target, { boost: event.percent });
+    case "squadWarded":
+      return changeSquad(battle, event.target, { ward: event.hits });
     case "spellCast":
       return changeSquad(battle, event.squad, { power: event.power });
     case "terrainChanged": {
@@ -203,7 +211,7 @@ export function labelsOf(battle: BattleState, events: readonly BattleEvent[]): L
           text: `+${Object.values(event.loot).reduce((sum, one) => sum + one, 0)}`,
         },
       ];
-    if (event.type === "squadHit") return label(event.target, `−${event.damage}`);
+    if (event.type === "squadHit") return label(event.target, event.warded ? "❖" : `−${event.damage}`);
     if (
       event.type === "squadFell" ||
       event.type === "squadHarmed" ||

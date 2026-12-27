@@ -3,7 +3,7 @@ import { isCaptain } from "../core/battle/captain.ts";
 import type { Squad } from "../core/battle/state.ts";
 import type { Theme } from "../story/types.ts";
 import type { BattlePicture } from "../view/BattleScene.ts";
-import type { UnitLooks } from "../view/tokens.ts";
+import type { UnitLook, UnitLooks } from "../view/tokens.ts";
 import type { TagText } from "./labels.ts";
 
 type Change = NonNullable<BattlePicture["preview"]>["health"][number];
@@ -18,6 +18,8 @@ export function tagText(
   const signs = [
     isCaptain(battle, squad) ? "♛" : "",
     squad.shield > 0 ? `⛨${squad.shield}` : "",
+    squad.ward > 0 ? `❖${squad.ward}` : "",
+    forceText(squad, units.get(squad.unit)),
     squad.poison ? "☠" : "",
     squad.defending ? "⛊" : "",
     healed.some(({ q, r }) => q === squad.hex.q && r === squad.hex.r) ? "✚" : "",
@@ -32,6 +34,20 @@ export function tagText(
     forecast: change && changeText(change.before, change.after),
     active: squad.id === battle.active && !battle.winner,
   };
+}
+
+type Force = Pick<Squad, "boost" | "charge">;
+type Gathers = Pick<UnitLook, "charge"> | undefined;
+
+/** Percent on top of the next attack. */
+export const forceIn = ({ boost, charge }: Force, look: Gathers): number =>
+  boost + (look?.charge && charge >= look.charge.turns ? look.charge.percent : 0);
+
+/** "↯×3": how hard the next attack is. "↯1/3": how far it has got with gathering force. */
+export function forceText(squad: Force, look: Gathers): string {
+  const force = forceIn(squad, look);
+  if (force > 0) return `↯×${(100 + force) / 100}`;
+  return look?.charge ? `↯${squad.charge}/${look.charge.turns}` : "";
 }
 
 /** "−7–9 ✕?": loses 7 to 9 health and may be routed. */

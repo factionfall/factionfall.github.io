@@ -45,8 +45,9 @@ export function deploy(rules: Rules, board: FieldMap, side: Side, army: readonly
     // The first and the last column belong to one kind each, as long as there is room
     const fits = (field: Field) => (back ? depthOf(field) <= depth : depthOf(field) > 0 || zone < 2);
     // Nobody should watch a battle from a rock that has no way down
-    const open = free.filter(({ hex }) => leadsAcross(rules, board, squad.unit, hex, wide));
-    const field = open.find(fits) ?? open[0] ?? free.find(fits) ?? free[0];
+    const open = ({ hex }: Field) => leadsAcross(rules, board, squad.unit, hex, wide);
+    // Looking for a way takes long, so it comes last and only for as many as needed
+    const field = free.find((one) => fits(one) && open(one)) ?? free.find(open) ?? free.find(fits) ?? free[0];
     if (!field) throw new Error(`No room for ${squad.unit}`);
     if (!back) line = Math.min(line, depthOf(field));
     taken.add(hexKey(field.hex));

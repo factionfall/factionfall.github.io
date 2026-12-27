@@ -263,8 +263,14 @@ Each faction is played by a person or by the AI, in any mix. Two ways to play to
     Never on a hex where an enemy stands, so nobody is walled in on the spot. A new barrier replaces an old one on the same hex.
   - **Trap:** lies on a free hex until an enemy comes onto it. That costs them health, past the armour but not past a shield, and they are held there: nobody walks across
     the trap of an enemy, and a shove ends in it. Then it is gone. Both sides see all traps, the own side passes. So a trap bars a way, and it is a place to shove somebody to.
+  - **Rouse** (`rouse`): the next attack of another own squad does so many percent more damage, whenever it comes. 100 percent is twice as much. It does not add up, the stronger one counts. Blows in answer
+    neither have it nor use it up, blasts and other abilities do not either.
+  - **Ward off** (`ward`): the next hits on an own squad do nothing at all, neither to health nor to the shield. Attacks, answers and blasts count as hits, however strong they are. So a weak blow uses
+    up as much as a strong one, and poison, shoves, chasms, traps and dangerous ground go past it: that is how one gets rid of it.
   - **Reloading:** a unit's ability can pause for a number of its own turns after each use. It reloads by itself; moving,
     attacking and the other ability stay possible.
+- **Gathering force** (`charge` of a unit): once so many of its own turns have begun, its next attack does so many percent more damage. Then it begins anew. An attack that comes too early uses nothing up, answers
+  neither. Everybody sees how far it has got (↯1/3, then ↯×3), so the enemy can get out of the way, and it asks its owner whom such a blow is worth. Together with being roused the percentages are added.
 - **Ground that hurts** (`harm`): costs health, past the armour but not past a shield. It counts for whoever comes to rest there: shoved onto it, at once; and at the
   end of a turn on it, each time. Passing through is free, also when shoved across. Whoever waits is not done yet. The preview warns before a move and as long as the
   active squad stands on it. So shoving is worth something in more places, and a good place can have its price.

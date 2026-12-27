@@ -2,7 +2,8 @@
 import type { BattleEvent } from "../commands.ts";
 import { distance, type Hex, hexKey, line } from "../hex.ts";
 import { obstacleDef, type Rules, terrainDef, unitDef } from "../rules.ts";
-import { hurt, routed } from "./effects.ts";
+import { routed, struck } from "./effects.ts";
+import { forceOf, spent } from "./force.ts";
 import { type Luck, withLuck } from "./luck.ts";
 import { sightNow } from "./mist.ts";
 import { rallyAt } from "./rally.ts";
@@ -116,11 +117,12 @@ export function strike(
   target: Squad,
   luck: Luck,
 ): { battle: BattleState; events: BattleEvent[] } {
-  const first = hit(rules, battle, squad, target, luck, false);
-  const struck = findSquad(first.battle, target.id) ?? target;
-  if (!isStanding(struck) || target.countered || distance(squad.hex, target.hex) > 1) return first;
+  const blow = hit(rules, battle, squad, target, luck, false);
+  const first = { ...blow, battle: spent(rules, blow.battle, squad) };
+  const other = findSquad(first.battle, target.id) ?? target;
+  if (!isStanding(other) || target.countered || distance(squad.hex, target.hex) > 1) return first;
 
-  const answer = hit(rules, first.battle, struck, squad, luck, true);
+  const answer = hit(rules, first.battle, other, squad, luck, true);
   return {
     battle: changeSquad(answer.battle, target.id, { countered: true }),
     events: [...first.events, ...answer.events],
@@ -128,8 +130,10 @@ export function strike(
 }
 
 function hit(rules: Rules, battle: BattleState, squad: Squad, target: Squad, luck: Luck, counter: boolean) {
-  const damage = withLuck(battle, damageOf(rules, battle, squad, target), luck, counter);
-  const { battle: after, loss } = hurt(battle, target.id, damage);
+  // An answer comes too quickly for that
+  const force = counter ? 0 : forceOf(rules, squad);
+  const usual = Math.floor((damageOf(rules, battle, squad, target) * (100 + force)) / 100);
+  const { battle: after, loss } = struck(battle, target.id, withLuck(battle, usual, luck, counter));
   const events: BattleEvent[] = [
     { type: "squadHit", squad: squad.id, target: target.id, ...loss, counter },
     ...routed(loss.health, target.id),

@@ -188,6 +188,8 @@ export type UnitDef = {
   readonly steady?: true;
   // Percent more damage when it has less than half of its health, instead of the usual less
   readonly fury?: number;
+  // Gathers force: once so many of its turns have begun, its next attack does so much more damage, in percent. Then anew
+  readonly charge?: ChargeDef;
   // What becomes of the ground around it when it falls below half of its health
   readonly upheaval?: UpheavalDef;
   // What sets it apart from the others that the same unit can become. Text: "talent.<id>", shared by many units
@@ -195,6 +197,8 @@ export type UnitDef = {
   // One or two (GAME_DESIGN §6). Commands name them by position
   readonly abilities?: readonly UnitAbilityDef[];
 };
+
+export type ChargeDef = { readonly turns: number; readonly percent: number };
 
 // Something a squad of a ladder can carry, one piece each. Values are added to those of the unit, negative ones make it
 // weaker. Texts: "item.<id>"
@@ -237,6 +241,10 @@ export type AbilityDef = { readonly range?: number } & (
   | { readonly use: "barrier"; readonly spread: number; readonly rounds: number }
   // Lies on free ground until an enemy comes onto it: that costs so much health, and they get no further
   | { readonly use: "trap"; readonly harm: number }
+  // Another own squad: its next attack does so much more damage, in percent
+  | { readonly use: "rouse"; readonly percent: number }
+  // The next attacks and blasts that hit an own squad do nothing at all
+  | { readonly use: "ward"; readonly hits: number }
 );
 
 // reload: own turns the ability pauses after each use, missing = none. Spells have their price instead

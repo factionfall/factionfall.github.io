@@ -256,7 +256,7 @@ function nextTurn(
       [next] = turnQueue(rules, battle).current;
     }
     if (!next) throw new Error("Nobody is left to act");
-    const started = startTurn(battle, next.id);
+    const started = startTurn(rules, battle, next.id);
     // Poison can do it as well. It spares the squad whose turn begins, because only that one was poisoned now
     const erupted = breakGround(rules, battle, started.battle);
     battle = erupted.battle;

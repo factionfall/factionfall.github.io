@@ -279,7 +279,7 @@ Behaviour is in the engine as a catalogue; stories choose from it and set values
 
 | Catalogue | Where | Examples |
 |---|---|---|
-| Abilities | `core/battle/abilities.ts` | pull, push, change terrain, barrier, shield, heal, poison, blast (any of them with reloading), later split |
+| Abilities | `core/battle/abilities.ts` | pull, push, change terrain, barrier, shield, heal, poison, blast, trap, rouse, ward (any of them with reloading; `force.ts`), later split |
 | Spells of heroes | `core/battle/spells.ts` | no catalogue of their own: abilities with an id and a price in spell power |
 | Faction traits | `core/world/traits.ts` | buy squads at once, better trade rates |
 | Obstacles in battle | `core/battle/obstacles.ts` | shelter from shots, roll when kicked, blast, break |
@@ -563,6 +563,7 @@ New decision = new line. Reversed ones stay and point to their replacement.
 | D101 | The owner sets up the server on a page (`server/settings.go`, `src/onlineServer.ts`), which needs a key from the window of the program **and** a request from the same computer. Home network only unless changed, the internet only with a password | Whoever starts it with a double click never sees options. A tunnel makes strangers look like the computer itself, so neither key nor place is enough alone |
 | D102 | QR codes from an encoder of our own (`src/ui/qr.ts`, 200 lines) | A service that draws them would learn links that open games, and a package would be a dependency for one screen |
 | D103 | What a pot spills is the `blast` of an obstacle with `poison` and an attack of 0, not a new kind of obstacle | Kicks, shots, chains of blasts, the AI and the preview know blasts already. So it was one rule in `explode()` and nothing in the state |
+| D104 | A squad has three more numbers in a battle (`ward`, `boost`, `charge`; save version 18). Rousing and warding are abilities of the catalogue, gathering force is a value of the unit | An ability that is only used to be ready later would cost a turn in which nothing happens. By itself, the question is when to strike, and everybody can see it coming |
 
 ## 16. Open questions for the maintainer
 

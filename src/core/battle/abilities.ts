@@ -8,6 +8,7 @@ import { blastDamageOf } from "./attack.ts";
 import { barrier } from "./barrier.ts";
 import { shoveOn } from "./current.ts";
 import { poisoned } from "./effects.ts";
+import { rouse, ward } from "./force.ts";
 import { evenLuck, type Luck } from "./luck.ts";
 import { sightNow } from "./mist.ts";
 import { explode, hexesAround } from "./obstacles.ts";
@@ -64,6 +65,10 @@ export function applyEffect(
       return shoveOn(rules, battle, squad, target, ability);
     case "shield":
       return target.side === squad.side ? shield(battle, squad, target, ability) : "noTarget";
+    case "rouse":
+      return target.side === squad.side ? rouse(battle, squad, target, ability.percent) : "noTarget";
+    case "ward":
+      return target.side === squad.side ? ward(battle, squad, target, ability.hits) : "noTarget";
     case "heal":
       return target.side === squad.side ? heal(rules, battle, squad, target, ability) : "noTarget";
     case "poison":

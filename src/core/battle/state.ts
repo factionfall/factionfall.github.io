@@ -5,6 +5,7 @@ import type { Field, FieldMap } from "../map.ts";
 import { heroDef, moveCostOf, type Rules, unitDef } from "../rules.ts";
 import type { FactionId } from "../state.ts";
 import { strongestOf } from "./captain.ts";
+import { gathered } from "./force.ts";
 import { LUCK } from "./luck.ts";
 import { turnOrder } from "./order.ts";
 import { ridersOf } from "./reserves.ts";
@@ -29,6 +30,12 @@ export type Squad = {
   readonly countered: boolean;
   /** Damage it still absorbs, for as long as it takes. */
   readonly shield: number;
+  /** Hits that will do nothing to it, for as long as it takes. */
+  readonly ward: number;
+  /** Percent more damage with its next attack, see force.ts. */
+  readonly boost: number;
+  /** Own turns for which it has gathered force. 0 for everybody who does not. */
+  readonly charge: number;
   /** Hurts at the start of its next `turns` turns. */
   readonly poison: { readonly damage: number; readonly turns: number } | null;
   /** One number for each ability of the unit, 0 = ready. Goes down by 1 when a turn of the squad begins. */
@@ -196,6 +203,7 @@ export const squadOf = (rules: Rules, side: Side, { silence = 0, ...squad }: Pla
   defending: false,
   countered: false,
   shield: squad.shield ?? 0,
+  ...{ ward: 0, boost: 0, charge: 0 },
   poison: null,
   reload: (unitDef(rules, squad.unit).abilities ?? []).map(() => (silence > 0 ? silence + 1 : 0)),
   power: (heroDef(rules, squad.unit)?.power ?? 0) + (squad.power ?? 0),
@@ -264,7 +272,13 @@ export function startBattle(rules: Rules, setup: BattleSetup): BattleState {
     deadline: puzzle ? 1 : null,
     // Its first turn has begun already, so everything it can do is one turn nearer (startTurn() in effects.ts)
     squads: squads.map((squad) =>
-      squad === first ? { ...squad, reload: squad.reload.map((turns) => Math.max(0, turns - 1)) } : squad,
+      squad === first
+        ? {
+            ...squad,
+            reload: squad.reload.map((turns) => Math.max(0, turns - 1)),
+            charge: gathered(rules, squad),
+          }
+        : squad,
     ),
     round: 1,
     active: first.id,

@@ -34,6 +34,7 @@ import { Marks, markPicture } from "./marks.ts";
 import { type Detail, pace, qualityOf } from "./quality.ts";
 import { rim, STEP, spaceAt, groundOf as underneath } from "./space.ts";
 import { Squads } from "./squads.ts";
+import { forceIn } from "./tags.ts";
 import { Things } from "./things.ts";
 
 export type BoardOptions = Omit<BattleSceneOptions, "pixelRatio"> & {
@@ -107,6 +108,7 @@ export class Board {
     const field = new Box3().setFromPoints(this.corners()).getBoundingSphere(new Sphere());
     this.effects = new Effects({
       ...{ look: models.effects ?? null, heightOf: this.heightOf, flows: options.flows },
+      hasForce: (squad) => forceIn(squad, options.units.get(squad.unit)) > 0,
       ...{ air: this.mood.air ?? [], middle: field.center.setY(0), radius: field.radius },
     });
     this.arrow = new Mesh(

@@ -6,7 +6,7 @@ import { obstacleDef, type Rules, terrainDef } from "../rules.ts";
 import { burstDamageOf, shootsTo } from "./attack.ts";
 import { sound } from "./boom.ts";
 import { freeCaptive } from "./captive.ts";
-import { hurt, isSlippery, poisoned, routed } from "./effects.ts";
+import { isSlippery, poisoned, routed, struck } from "./effects.ts";
 import { afterFiring, boltPath, type EngineDef } from "./engine.ts";
 import { ignite } from "./fire.ts";
 import { pullLever } from "./lever.ts";
@@ -166,7 +166,7 @@ export function explode(rules: Rules, before: BattleState, squad: Squad, first: 
   for (const other of before.squads) {
     const damage = strongest.get(other.id);
     if (!damage) continue;
-    const hit = hurt(battle, other.id, withLuck(before, damage, luck, false));
+    const hit = struck(battle, other.id, withLuck(before, damage, luck, false));
     battle = hit.battle;
     events.push(
       { type: "squadHit", squad: squad.id, target: other.id, ...hit.loss, counter: false },

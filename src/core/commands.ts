@@ -48,6 +48,8 @@ export type BattleEvent =
       readonly absorbed: number;
       readonly health: number;
       readonly counter: boolean;
+      /** The target has warded it off: neither damage nor shield. */
+      readonly warded?: true;
     }
   /** Comes before the events of the effect. `power` is what the hero has left. */
   | {
@@ -119,6 +121,20 @@ export type BattleEvent =
       readonly target: SquadId;
       readonly damage: number;
       readonly turns: number;
+    }
+  /** Its next attack does so much more damage. */
+  | {
+      readonly type: "squadRoused";
+      readonly squad: SquadId;
+      readonly target: SquadId;
+      readonly percent: number;
+    }
+  /** So many hits will do nothing to it. */
+  | {
+      readonly type: "squadWarded";
+      readonly squad: SquadId;
+      readonly target: SquadId;
+      readonly hits: number;
     }
   /** Comes before a `squadHit` for each squad in the area. `hexes` are those on the board, `target` included. */
   | {

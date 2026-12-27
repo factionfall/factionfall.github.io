@@ -6,6 +6,7 @@ import type { BattleEvent } from "../../core/commands.ts";
 import { storyText, t } from "../../i18n/i18n.ts";
 import { amountsText } from "../world/worldEventText.ts";
 import { type Names, squadName, unitName } from "./names.ts";
+import { timesText } from "./squadText.ts";
 
 /** What may happen, with both ends where luck decides. */
 export function foreseenText(story: Names, battle: BattleState, { event, certain, span }: Foreseen): string {
@@ -34,6 +35,8 @@ export function eventText(
       return t("event.squadPassed", { squad: name(event.squad) });
     case "squadHit": {
       const { absorbed, counter } = event;
+      if (event.warded)
+        return t("event.squadWards", { squad: name(event.squad), target: name(event.target) });
       const values = {
         squad: name(event.squad),
         target: name(event.target),
@@ -86,6 +89,10 @@ export function eventText(
         damage: event.damage,
         turns: event.turns,
       });
+    case "squadRoused":
+      return t("event.squadRoused", { target: name(event.target), times: timesText(event.percent) });
+    case "squadWarded":
+      return t("event.squadWarded", { target: name(event.target), hits: event.hits });
     case "areaStruck":
       return t("event.areaStruck", { squad: name(event.squad), hexes: event.hexes.length });
     case "obstacleRolled": {

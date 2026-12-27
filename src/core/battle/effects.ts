@@ -5,6 +5,7 @@ import type { BattleEvent } from "../commands.ts";
 import { type Hex, hexKey } from "../hex.ts";
 import { type Rules, terrainDef, unitDef } from "../rules.ts";
 import { cleared } from "./fire.ts";
+import { gathered } from "./force.ts";
 import { type BattleState, changeSquad, findSquad, isStanding, type Squad, type SquadId } from "./state.ts";
 
 export type Loss = { readonly damage: number; readonly absorbed: number; readonly health: number };
@@ -19,6 +20,20 @@ export function hurt(battle: BattleState, id: SquadId, amount: number): { battle
   return {
     battle: changeSquad(battle, id, { health, shield: squad.shield - absorbed }),
     loss: { damage, absorbed, health },
+  };
+}
+
+/** The same for an attack or a blast: whoever wards off hits loses nothing by it. */
+export function struck(
+  battle: BattleState,
+  id: SquadId,
+  amount: number,
+): { battle: BattleState; loss: Loss & { readonly warded?: true } } {
+  const squad = findSquad(battle, id);
+  if (!squad?.ward) return hurt(battle, id, amount);
+  return {
+    battle: changeSquad(battle, id, { ward: squad.ward - 1 }),
+    loss: { damage: 0, absorbed: 0, health: squad.health, warded: true },
   };
 }
 
@@ -132,15 +147,20 @@ export function restOnGround(rules: Rules, battle: BattleState, id: SquadId): St
 }
 
 /**
- * A turn of the squad begins: abilities reload, then poison works, past armour and shield. It can rout the squad.
+ * A turn of the squad begins: abilities reload, force gathers, then poison works, past armour and shield. It can rout the squad.
  * After waiting it is still the same turn, so nothing of that happens again.
  */
-export function startTurn(battle: BattleState, id: SquadId): { battle: BattleState; events: BattleEvent[] } {
+export function startTurn(
+  rules: Rules,
+  battle: BattleState,
+  id: SquadId,
+): { battle: BattleState; events: BattleEvent[] } {
   const events: BattleEvent[] = [{ type: "turnStarted", squad: id }];
   const squad = findSquad(battle, id);
   if (squad?.waited) return { battle: { ...battle, active: id }, events };
   const reload = squad?.reload.map((turns) => Math.max(0, turns - 1)) ?? [];
-  const after: BattleState = { ...changeSquad(battle, id, { reload, defending: false }), active: id };
+  const charge = squad ? gathered(rules, squad) : 0;
+  const after: BattleState = { ...changeSquad(battle, id, { reload, charge, defending: false }), active: id };
   if (!squad?.poison) return { battle: after, events };
 
   const { damage, turns } = squad.poison;

@@ -224,6 +224,10 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
     case "pointWon":
       add("shield", IMPACT / 2, null, goalHexes(after)[0] ?? null);
       return;
+    case "squadRoused":
+      add("cast", IMPACT / 2, event.squad, hexOf(event.target));
+      return;
+    case "squadWarded":
     case "squadShielded":
       add("shield", IMPACT / 2, event.squad, hexOf(event.target));
       return;

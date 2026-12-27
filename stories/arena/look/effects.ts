@@ -240,6 +240,26 @@ export const effects: EffectsLook = {
       ...{ thick: 90, from: [0.92, 0.15], ring: true, up: 0.4, turns: 0.5 },
     },
   ],
+  // Plates of gold that go around it, higher up than a shield
+  warded: [
+    {
+      ...{ many: 8, colours: ["#fff6d0", "#e0b04a"], size: [0.6, 0.6], lasts: 2600, glows: true },
+      ...{ thick: 95, from: [0.95, 1.1], ring: true, turns: 0.6 },
+    },
+  ],
+  // Embers that rise: the next blow of this one is worth getting out of the way
+  roused: [
+    {
+      ...{
+        many: 18,
+        colours: ["#fff0a0", "#ff8a2a", "#c02a10"],
+        size: [0.62, 0.16],
+        lasts: 900,
+        glows: true,
+      },
+      ...{ from: [0.6, 0.2], up: 2.1, turns: 0.15 },
+    },
+  ],
   // Low banks that drift over the whole field, thin enough to look through
   mist: [
     {

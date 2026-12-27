@@ -17,10 +17,22 @@ export function unitLooks(story: StoryPack, letters: ReadonlyMap<string, string>
   ].map((unit) => ({ ...unit, attack: strikePower(story, unit.id) }));
   return new Map(
     units.map((unit) => {
-      const { id, key, health, attack, armour } = unit;
+      const { id, key, health, attack, armour, charge } = unit;
       const [figure, build] = [figures[key] ?? null, buildOf(unit, units)];
       const range = strikeRange(story, id);
-      return [id, { letters: letters.get(id) ?? "?", figure, build, health, attack, armour, range }];
+      return [
+        id,
+        {
+          letters: letters.get(id) ?? "?",
+          figure,
+          build,
+          health,
+          attack,
+          armour,
+          range,
+          ...(charge && { charge }),
+        },
+      ];
     }),
   );
 }
@@ -34,8 +46,9 @@ export function looksInBattle(
   const armed = squads.flatMap(({ unit }): [string, UnitLook][] => {
     const look = looks.get(kindOf(unit));
     if (!look || looks.has(unit)) return [];
-    const { health, attack, armour } = unitDef(story, unit);
-    return [[unit, { ...look, health, attack, armour, range: strikeRange(story, unit) }]];
+    const { health, attack, armour, charge } = unitDef(story, unit);
+    const range = strikeRange(story, unit);
+    return [[unit, { ...look, health, attack, armour, range, ...(charge && { charge }) }]];
   });
   return new Map([...looks, ...armed]);
 }

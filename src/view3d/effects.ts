@@ -12,7 +12,7 @@ import {
   Vector3,
 } from "three";
 import { sightNow } from "../core/battle/mist.ts";
-import { type BattleState, isStanding } from "../core/battle/state.ts";
+import { type BattleState, isStanding, type Squad } from "../core/battle/state.ts";
 import type { Hex, HexKey } from "../core/hex.ts";
 import { kindOf } from "../core/rules.ts";
 import type { EffectCue, EffectsLook, PuffDef, ShotDef } from "../story/effect.ts";
@@ -44,6 +44,8 @@ export type Scenery = {
 export type EffectsOptions = {
   readonly look: EffectsLook | null;
   readonly flows: Flows;
+  /** Whether the next attack of the squad does more than usual. */
+  readonly hasForce: (squad: Squad) => boolean;
   readonly heightOf: (hex: Hex) => number;
   /** What hangs in the air over the whole field, and how far that goes. */
   readonly air: readonly PuffDef[];
@@ -135,7 +137,7 @@ export class Effects {
 
   /** What is there all the time. */
   private linger({ battle, frame, clock }: Scenery): void {
-    const { look, heightOf, air, middle, radius, flows } = this.options;
+    const { look, heightOf, air, middle, radius, flows, hasForce } = this.options;
     const misty = Number.isFinite(sightNow(battle));
     for (const def of misty ? [...air, ...(look?.mist ?? [])] : air) {
       const [wide, high] = def.from ?? [1, 0];
@@ -151,11 +153,13 @@ export class Effects {
       for (const def of defs ?? []) this.addAll(driftAt(def, clock, { seed, towards }, this.share), place);
     };
     battle.squads.forEach((squad, index) => {
-      if (!isStanding(squad) || (!squad.poison && squad.shield <= 0)) return;
+      if (!isStanding(squad)) return;
       const at = frame?.squads.get(squad.id)?.at;
       const place = at ? spaceOf(at) : spaceAt(squad.hex, heightOf(squad.hex));
       if (squad.poison) drift(look.poisoned, place, index);
       if (squad.shield > 0) drift(look.shielded, place, index);
+      if (squad.ward > 0) drift(look.warded, place, index);
+      if (hasForce(squad)) drift(look.roused, place, index);
     });
     for (const key of Object.keys(battle.fires)) {
       const hex = battle.board[key as HexKey]?.hex;

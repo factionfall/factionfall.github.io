@@ -6,7 +6,7 @@ import type { GameState } from "./state.ts";
 import { viewFor } from "./visibility.ts";
 
 /** Goes up with every change of `GameState` that old saves do not have, together with a step in `MIGRATIONS`. */
-export const SAVE_VERSION = 17;
+export const SAVE_VERSION = 18;
 
 /** The way to a state, for `npm run replay`: `commands` lead from `from` to it. */
 export type Replay = { readonly from: GameState; readonly commands: readonly Command[] };
@@ -42,6 +42,7 @@ const MIGRATIONS: readonly ((state: Json) => Json)[] = [
   withRhythm,
   withWind,
   withMist,
+  withForce,
 ];
 
 export function toSave(rules: Rules, state: GameState, replay: Replay | null): Save {
@@ -239,6 +240,22 @@ function withWind(state: Json): Json {
 function withMist(state: Json): Json {
   const battle = state.battle as Json | null;
   return battle ? { ...state, battle: { ...battle, mist: null } } : state;
+}
+
+/** 17 → 18: squads ward off hits, rouse each other and gather force. */
+function withForce(state: Json): Json {
+  const battle = state.battle as Json | null;
+  if (!battle) return state;
+  const calm = (list: unknown) =>
+    (list as Json[]).map((squad) => ({ ...squad, ...{ ward: 0, boost: 0, charge: 0 } }));
+  const reserves = battle.reserves as Json | null;
+  return {
+    ...state,
+    battle: {
+      ...{ ...battle, squads: calm(battle.squads) },
+      reserves: reserves && { ...reserves, squads: calm(reserves.squads) },
+    },
+  };
 }
 
 const isObject = (value: unknown): value is Json =>

@@ -16,7 +16,7 @@ import { strikesAt } from "../../core/battle/strikes.ts";
 import { gustAt, gustHarm, holdsOut } from "../../core/battle/wind.ts";
 import { distance, type Hex, type HexKey, hexKey } from "../../core/hex.ts";
 import { type Rules, terrainDef } from "../../core/rules.ts";
-import type { Distances } from "./distances.ts";
+import type { Distances, Profile } from "./distances.ts";
 
 /** More than everything else together. */
 const VICTORY = 1_000_000;
@@ -25,6 +25,10 @@ const HEALTH = 10;
 /** A shield may never be needed. Counts 1 less every third round, or two sides could hide behind theirs forever. */
 const SHIELD = 7;
 const SHIELD_ROUNDS = 3;
+/** A hit that will do nothing, in points of a shield: a little less than most of them take. */
+const WARD = 7;
+/** One point of damage that the next attack does on top. Less than damage done, so that somebody uses it at last. */
+const FORCE = 6;
 /** For a squad that still stands, whatever its health: it can act and it blocks. */
 const PRESENCE = 60;
 /** The same, for each point of its attack. */
@@ -164,13 +168,14 @@ function toCircle(circles: readonly Wanted[], { hex }: Squad): number {
 }
 
 function worth(rules: Rules, distances: Distances, battle: BattleState, squad: Squad): number {
-  const { attack } = distances.profile(squad.unit);
+  const { attack, charge } = distances.profile(squad.unit);
   const field = battle.board[hexKey(squad.hex)];
   const cover = field ? (terrainDef(rules, field.terrain).cover ?? 0) : 0;
   const poison = squad.poison ? squad.poison.damage * squad.poison.turns : 0;
   return (
     HEALTH * (squad.health - Math.min(squad.health, poison)) +
-    Math.max(1, SHIELD - Math.floor(battle.round / SHIELD_ROUNDS)) * squad.shield +
+    Math.max(1, SHIELD - Math.floor(battle.round / SHIELD_ROUNDS)) * (squad.shield + WARD * squad.ward) +
+    Math.floor((FORCE * attack * promised(squad, charge)) / 100) +
     PRESENCE +
     PRESENCE_ATTACK * attack +
     POWER * squad.power -
@@ -181,6 +186,11 @@ function worth(rules: Rules, distances: Distances, battle: BattleState, squad: S
   );
 }
 
+/** Percent on top of its next attack. What it has gathered so far counts in part. */
+function promised(squad: Squad, charge: Profile["charge"]): number {
+  return squad.boost + (charge ? Math.floor((charge.percent * squad.charge) / charge.turns) : 0);
+}
+
 /** What the squad could do with its next turn, and how far it is from the nearest enemy it could hit. */
 function outlook(
   distances: Distances,
@@ -188,7 +198,9 @@ function outlook(
   standing: readonly Squad[],
   squad: Squad,
 ): { threat: number; way: number } {
-  const { attack, speed } = distances.profile(squad.unit);
+  const { attack: usual, speed, charge } = distances.profile(squad.unit);
+  const force = squad.boost + (charge && squad.charge >= charge.turns ? charge.percent : 0);
+  const attack = force > 0 ? Math.floor((usual * (100 + force)) / 100) : usual;
   const wayTo = distances.on(battle, squad.side)(squad.unit);
   const from = distances.numberOf(squad.hex);
   let threat = 0;
@@ -197,7 +209,7 @@ function outlook(
     if (target.side === squad.side) continue;
     const cost = wayTo(from, distances.numberOf(target.hex));
     way = Math.min(way, cost);
-    if (cost > speed) continue;
+    if (cost > speed || target.ward > 0) continue;
     const left = target.health + target.shield;
     const damage = Math.max(1, attack - distances.profile(target.unit).armour);
     const rout = isCaptain(battle, target) ? THREAT_CAPTAIN : THREAT_ROUT;

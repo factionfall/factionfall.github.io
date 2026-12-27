@@ -2,7 +2,7 @@
 import type Phaser from "phaser";
 import type { BattleState, Squad } from "../core/battle/state.ts";
 import type { FigureDef } from "../story/figure.ts";
-import type { Colour, Theme } from "../story/types.ts";
+import type { ChargeDef, Colour, Theme } from "../story/types.ts";
 import type { Inks } from "./figures/draw.ts";
 import { FigureImage } from "./figures/FigureImage.ts";
 import type { Moment } from "./figures/pose.ts";
@@ -23,6 +23,8 @@ export type UnitLook = {
   readonly armour: number;
   /** 1 = only neighbours: then the token has no bow. */
   readonly range: number;
+  /** Missing = it gathers no force. */
+  readonly charge?: ChargeDef;
 };
 
 type Graphics = Phaser.GameObjects.Graphics;
@@ -134,7 +136,7 @@ export class TokenPainter {
     const [text, surface] = [toNumber(colours.text), toNumber(colours.surface)];
     const at = { x: 0, y: -LIFT };
     // A shield is a shell around the squad, poison three drops
-    if (squad.shield > 0) {
+    if (squad.shield > 0 || squad.ward > 0) {
       graphics.fillStyle(surface, 0.1).fillEllipse(at.x, at.y - 2, 42, 46);
       graphics.lineStyle(2.5, text, 1).strokeEllipse(at.x, at.y - 2, 43, 47);
       graphics.lineStyle(1.5, surface, 1).strokeEllipse(at.x, at.y - 2, 42, 46);

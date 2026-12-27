@@ -124,6 +124,10 @@ export function eventText(event) {
       return `${event.squad} heals ${event.target}: +${event.amount}, ${event.health} left`;
     case "squadPoisoned":
       return `${event.squad} poisons ${event.target}: ${event.damage} for ${event.turns} turns`;
+    case "squadRoused":
+      return `${event.squad} rouses ${event.target}: +${event.percent} %`;
+    case "squadWarded":
+      return `${event.squad} wards ${event.target}: ${event.hits} hits`;
     case "squadPassed":
       return `${event.squad} passes the gate ${place(event.from)} > ${place(event.to)}`;
     case "areaStruck":
@@ -258,6 +262,9 @@ function squadText(rules, battle, squad) {
         squad.countered && "countered",
         squad.power > 0 && `power ${squad.power}`,
         squad.shield > 0 && `shield ${squad.shield}`,
+        squad.ward > 0 && `ward ${squad.ward}`,
+        squad.boost > 0 && `boost ${squad.boost}`,
+        squad.charge > 0 && `charge ${squad.charge}`,
         squad.reload.some(Boolean) && `reload ${squad.reload.join("/")}`,
         squad.poison && `poison ${squad.poison.damage} for ${squad.poison.turns}`,
       ]

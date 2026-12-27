@@ -541,12 +541,17 @@ function checkUnit(
     moveCosts = {},
     abilities = [],
     steady: ______,
+    charge,
     upheaval,
     ...values
   },
   terrain,
 ) {
-  const problems = [...checkAbilities(at, abilities, terrain), ...checkUpheaval(at, upheaval, terrain)];
+  const problems = [
+    ...checkAbilities(at, abilities, terrain),
+    ...checkCharge(at, charge),
+    ...checkUpheaval(at, upheaval, terrain),
+  ];
   for (const [on, cost] of Object.entries(moveCosts)) {
     if (!terrain.some((entry) => entry.id === on))
       problems.push(`${at}: moveCosts names unknown terrain "${on}"`);
@@ -559,6 +564,14 @@ function checkUnit(
       problems.push(`${at}: ${name} ${value} is not an integer of at least ${least}`);
   }
   return problems;
+}
+
+function checkCharge(at, charge) {
+  return Object.entries(charge ?? {}).flatMap(([name, value]) =>
+    Number.isSafeInteger(value) && value >= 1
+      ? []
+      : [`${at}: charge.${name} ${value} is not a positive integer`],
+  );
 }
 
 const MAX_SPELLS = 2;
@@ -591,6 +604,8 @@ const ABILITIES = {
   blast: ["radius", "attack"],
   barrier: ["rounds"],
   trap: ["harm"],
+  rouse: ["percent"],
+  ward: ["hits"],
 };
 const MAX_ABILITIES = 2;
 
@@ -1531,6 +1546,8 @@ function checkEffects(pack, kit) {
     shots = {},
     poisoned = [],
     shielded = [],
+    warded = [],
+    roused = [],
     obstacles = {},
     grounds = {},
   } = effects;
@@ -1557,7 +1574,7 @@ function checkEffects(pack, kit) {
   for (const id of Object.keys(grounds)) {
     if (!contentIds(pack).terrain.includes(id)) problems.push(`effects.grounds: "${id}" is no terrain`);
   }
-  const always = { poisoned, shielded, ...obstacles, ...grounds };
+  const always = { poisoned, shielded, warded, roused, ...obstacles, ...grounds };
   for (const [group, puffs] of Object.entries(always)) checkPuffs(`effects.${group}`, puffs);
   return problems;
 }

@@ -1,10 +1,15 @@
 // Values of a squad and what its abilities and spells do, as short texts.
 
+import { forceOf } from "../../core/battle/force.ts";
 import { strikeRange } from "../../core/battle/reach.ts";
 import type { Squad } from "../../core/battle/state.ts";
 import { heroDef, itemOf, type Rules, spellDef, unitDef } from "../../core/rules.ts";
-import { storyText, t } from "../../i18n/i18n.ts";
+import { language, storyText, t } from "../../i18n/i18n.ts";
 import type { AbilityDef, OrderDef, StoryPack, UpheavalDef } from "../../story/types.ts";
+
+/** 100 percent more is twice as much, for everybody who does not like percent. */
+export const timesText = (percent: number): string =>
+  new Intl.NumberFormat(language(), { maximumFractionDigits: 2 }).format((100 + percent) / 100);
 
 export function squadFacts(story: StoryPack, squad: Squad): string[] {
   const { health, attack, armour, speed, range, initiative } = unitDef(story, squad.unit);
@@ -21,6 +26,9 @@ export function squadFacts(story: StoryPack, squad: Squad): string[] {
   if (item) facts.push(t("squad.carries", { item: storyText(story.texts, `item.${item}`) }));
   if (squad.power > 0) facts.push(t("squad.power", { power: squad.power }));
   if (squad.shield > 0) facts.push(t("squad.shield", { shield: squad.shield }));
+  if (squad.ward > 0) facts.push(t("squad.ward", { hits: squad.ward }));
+  const force = forceOf(story, squad);
+  if (force > 0) facts.push(t("squad.force", { times: timesText(force) }));
   if (squad.poison) facts.push(t("squad.poison", squad.poison));
   if (squad.defending) facts.push(t("squad.defending"));
   return facts;
@@ -42,9 +50,10 @@ export function unitFacts(rules: Rules, unit: string): string[] {
 
 /** Everything a unit can do besides its normal attack, by name. */
 export function skillTexts(story: StoryPack, unit: string): string[] {
-  const { abilities = [], range, steady, fury, upheaval } = unitDef(story, unit);
+  const { abilities = [], range, charge, steady, fury, upheaval } = unitDef(story, unit);
   return [
     ...abilities.map((ability) => `${t(`ability.${ability.use}`)}: ${abilityText(story, ability, range)}`),
+    ...(charge ? [t("squad.charge", { turns: charge.turns, times: timesText(charge.percent) })] : []),
     ...(steady ? [t("squad.steady")] : []),
     ...(fury ? [t("squad.fury", { percent: fury })] : []),
     ...(upheaval ? [upheavalText(story, upheaval)] : []),
@@ -85,6 +94,10 @@ function effectText(story: Pick<StoryPack, "texts">, ability: AbilityDef): strin
       return t("abilityInfo.poison", { amount: ability.amount, turns: ability.turns });
     case "barrier":
       return t("abilityInfo.barrier", { hexes: 1 + 2 * ability.spread, rounds: ability.rounds });
+    case "rouse":
+      return t("abilityInfo.rouse", { times: timesText(ability.percent) });
+    case "ward":
+      return t("abilityInfo.ward", { hits: ability.hits });
     case "trap":
       return t("abilityInfo.trap", { harm: ability.harm });
     case "blast": {
