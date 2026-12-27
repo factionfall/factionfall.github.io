@@ -18,7 +18,8 @@ export function placeInfo(
   const flowing = new Set(terrain.filter(({ flows }) => flows).map(({ id }) => id));
   const holding = new Set(obstacles.filter(({ captive }) => captive).map(({ id }) => id));
   const loaded = new Set(obstacles.filter(({ fires }) => fires).map(({ id }) => id));
-  const sounding = new Set(obstacles.filter(({ booms }) => booms).map(({ id }) => id));
+  const sounding = new Set(obstacles.filter(({ booms }) => booms && !booms.pulls).map(({ id }) => id));
+  const pulling = new Set(obstacles.filter(({ booms }) => booms?.pulls).map(({ id }) => id));
   const giving = new Set(terrain.filter(({ grants }) => grants).map(({ id }) => id));
   const ramming = new Set(obstacles.filter(({ rams }) => rams).map(({ id }) => id));
   const rallying = obstacles.find(
@@ -66,6 +67,7 @@ export function placeInfo(
       : []),
     ...(board?.features.some((one) => one.obstacle && loaded.has(one.obstacle)) ? [t("ladder.engines")] : []),
     ...(board?.features.some((one) => one.obstacle && sounding.has(one.obstacle)) ? [t("ladder.booms")] : []),
+    ...(board?.features.some((one) => one.obstacle && pulling.has(one.obstacle)) ? [t("ladder.pulls")] : []),
     ...(board?.features.some((one) => one.obstacle && ramming.has(one.obstacle)) ? [t("ladder.rams")] : []),
     ...(board?.features.some((one) => one.terrain && giving.has(one.terrain)) ? [t("ladder.grants")] : []),
     ...(fierce?.fierce

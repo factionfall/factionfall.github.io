@@ -83,3 +83,42 @@ test("over the edge nobody comes back", () => {
   const { battle } = play({ ...start, battle: { ...start.battle, board } }, strike("a1"));
   assert.equal(findSquad(battle, "d1")?.health, 0);
 });
+
+const WINDER = { [key(3, 2)]: "winder" };
+
+test("a lodestone draws everybody closer, the inner ones first, and stops them beside it", () => {
+  const start = withThings(
+    battleOf(
+      [at("welder", 2, 2), at("welder", 1, 2)],
+      [at("welder", 5, 2), at("welder", 6, 2), at("welder", 7, 2)],
+      {},
+      deck,
+    ),
+    WINDER,
+  );
+  assert.ok(start.battle);
+  const { battle, events } = play(start, strike("a1"));
+  const places = ["a1", "a2", "d1", "d2", "d3"].map((id) => findSquad(battle, id)?.hex);
+  // The own one behind whoever wakes it has no room, and the last one is out of reach
+  const expected = [fromOffset(2, 2), fromOffset(1, 2), fromOffset(4, 2), fromOffset(5, 2), fromOffset(7, 2)];
+  assert.deepEqual(places, expected);
+  const [first] = events;
+  assert.ok(first?.type === "boomSounded" && first.pulls);
+  assert.deepEqual(afterEvent(start.battle, first).obstacles, { [key(3, 2)]: "winder-spent" });
+});
+
+test("a hole on the way to a lodestone swallows whoever is drawn over it, and defending helps", () => {
+  const over = (defending: boolean) => {
+    const start = withThings(
+      battleOf([at("welder", 2, 2)], [at("welder", 6, 2)], { d1: { defending } }, deck),
+      WINDER,
+    );
+    assert.ok(start.battle);
+    const field = start.battle.board[key(5, 2)];
+    assert.ok(field);
+    const board = { ...start.battle.board, [key(5, 2)]: { ...field, terrain: "shaft" } };
+    return { ...start, battle: { ...start.battle, board } };
+  };
+  assert.equal(findSquad(play(over(false), strike("a1")).battle, "d1")?.health, 0);
+  assert.equal(refusal(over(true), strike("a1")), "noEffect");
+});

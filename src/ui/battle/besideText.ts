@@ -31,7 +31,16 @@ export function besideText(story: StoryPack, battle: BattleState, active: Squad 
   const gongs = neighbours(active.hex).flatMap((hex) => {
     const id = battle.obstacles[hexKey(hex)];
     const booms = id ? obstacleDef(story, id).booms : undefined;
-    return id && booms ? [{ id, radius: booms.radius, hexes: booms.force }] : [];
+    return id && booms
+      ? [
+          {
+            id,
+            key: booms.pulls ? "battle.pull" : "battle.boom",
+            radius: booms.radius,
+            hexes: booms.force,
+          } as const,
+        ]
+      : [];
   });
   const taken = amountsText(story, battle.spoils[active.side]);
   return [
@@ -43,9 +52,9 @@ export function besideText(story: StoryPack, battle: BattleState, active: Squad 
       const obstacle = storyText(story.texts, `obstacle.${id}`);
       return el("p", {}, el("strong", {}, t("battle.engine", { obstacle, hexes })));
     }),
-    ...gongs.slice(0, 1).map(({ id, ...values }) => {
+    ...gongs.slice(0, 1).map(({ id, key, ...values }) => {
       const obstacle = storyText(story.texts, `obstacle.${id}`);
-      return el("p", {}, el("strong", {}, t("battle.boom", { obstacle, ...values })));
+      return el("p", {}, el("strong", {}, t(key, { obstacle, ...values })));
     }),
     ...beside.slice(0, 1).map(({ id, loot }) => {
       const obstacle = storyText(story.texts, `obstacle.${id}`);

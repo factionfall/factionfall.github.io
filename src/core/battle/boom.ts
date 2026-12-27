@@ -1,8 +1,9 @@
 // Gongs (GAME_DESIGN §6): whoever stands beside one can strike it instead of an enemy. Its sound pushes everybody around away from it,
-// friend and foe, but not whoever strikes it. Whoever defends holds their ground, as against the wind.
+// friend and foe, but not whoever strikes it. Whoever defends holds their ground, as against the wind. Lodestones are the same the
+// other way round: everybody comes closer.
 import type { ObstacleDef } from "../../story/types.ts";
 import type { BattleEvent, RuleError } from "../commands.ts";
-import { distance, type Hex, hexKey } from "../hex.ts";
+import { distance, type Hex, hexKey, line } from "../hex.ts";
 import type { Rules } from "../rules.ts";
 import { moveAlong, wayFrom } from "./shove.ts";
 import { type BattleState, findSquad, isStanding, type Squad } from "./state.ts";
@@ -17,18 +18,19 @@ export function sound(
   squad: Squad,
   { obstacle, hex, booms }: { obstacle: string; hex: Hex; booms: BoomDef },
 ): Step | RuleError {
-  const { radius, force, leaves } = booms;
+  const { radius, force, leaves, pulls = false } = booms;
   const near = before.squads
     .filter((other) => other.id !== squad.id && isStanding(other) && distance(other.hex, hex) <= radius)
-    // The outermost first, so that they make room
-    .sort((a, b) => distance(b.hex, hex) - distance(a.hex, hex));
-  const sounded = { squad: squad.id, obstacle, hex, radius, leaves };
+    // Whoever goes first makes room for the others: the outermost, or whoever is closest to where all are drawn
+    .sort((a, b) => (distance(b.hex, hex) - distance(a.hex, hex)) * (pulls ? -1 : 1));
+  const sounded = { squad: squad.id, obstacle, hex, radius, leaves, ...(pulls && { pulls }) };
   let battle = afterBoom(before, sounded);
   const events: BattleEvent[] = [];
   for (const { id } of near) {
     const target = findSquad(battle, id);
     if (!target || !isStanding(target) || holdsOut(rules, target)) continue;
-    const moved = moveAlong(rules, battle, target, wayFrom(hex, target.hex, force), force);
+    const way = pulls ? line(target.hex, hex).slice(1) : wayFrom(hex, target.hex, force);
+    const moved = moveAlong(rules, battle, target, way, force);
     if (!moved) continue;
     battle = moved.battle;
     if (moved.path.length > 1) events.push({ type: "squadCarried", squad: id, path: moved.path });

@@ -153,7 +153,7 @@ export function eventText(event) {
     case "captiveFreed":
       return `${event.squad} frees ${event.freed.unit} from ${event.obstacle} on ${place(event.hex)}`;
     case "boomSounded":
-      return `${event.squad} strikes ${event.obstacle} on ${place(event.hex)}`;
+      return `${event.squad} ${event.pulls ? "wakes" : "strikes"} ${event.obstacle} on ${place(event.hex)}`;
     case "engineFired":
       return `${event.squad} fires ${event.obstacle} on ${place(event.hex)}: ${event.hexes.map(place).join(" > ")}`;
     case "groundBroke":

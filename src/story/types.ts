@@ -160,8 +160,13 @@ export type ObstacleDef = {
   // Health for whoever ends a turn next to it hurt, on either side, again and again. Not where the ground does harm
   readonly soothes?: number;
   // Whoever stands next to it can strike it: everybody else up to `radius` hexes around it is pushed `force` hexes away, friend and
-  // foe, unless they defend or are `steady`. `leaves`: as for `fires`
-  readonly booms?: { readonly radius: number; readonly force: number; readonly leaves: string };
+  // foe, unless they defend or are `steady`. `leaves`: as for `fires`. `pulls`: towards it instead
+  readonly booms?: {
+    readonly radius: number;
+    readonly force: number;
+    readonly leaves: string;
+    readonly pulls?: true;
+  };
 };
 
 // By resource id, integers

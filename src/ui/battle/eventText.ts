@@ -141,7 +141,10 @@ export function eventText(
         health: event.freed.health,
       });
     case "boomSounded":
-      return t("event.boomSounded", { squad: name(event.squad), obstacle: obstacle(event.obstacle) });
+      return t(event.pulls ? "event.boomPulled" : "event.boomSounded", {
+        squad: name(event.squad),
+        obstacle: obstacle(event.obstacle),
+      });
     case "engineFired":
       return t("event.engineFired", { squad: name(event.squad), obstacle: obstacle(event.obstacle) });
     case "groundBroke":

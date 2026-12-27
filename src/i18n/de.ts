@@ -368,6 +368,8 @@ export const de = {
     "Runen: Wer auf einer den Zug beendet, bekommt ihre Kraft, einmal. Blau gibt einen Schild, Rot einen doppelt starken Angriff, Gold wehrt den nächsten Treffer ab.",
   "ladder.booms":
     "Gongs: Wer daneben steht, kann einen schlagen, statt anzugreifen. Alle anderen ringsum fliegen von ihm weg, auch eigene. Wer verteidigt, bleibt stehen.",
+  "ladder.pulls":
+    "Magnetsteine: Wer daneben steht, kann einen wecken, statt anzugreifen. Alle anderen ringsum rutschen auf ihn zu, auch eigene. Wer verteidigt, bleibt stehen.",
   "ladder.engines":
     "Geschütze: Wer daneben steht, kann eines abfeuern, statt anzugreifen. Der Bolzen fliegt gerade von ihm weg und trifft alle auf dem Weg, auch eigene.",
   "ladder.captives":
@@ -623,6 +625,8 @@ export const de = {
     "Neben dir: {obstacle}. Antippen, um sie zu öffnen, statt anzugreifen: {loot} für dein Lager, wenn du siegst.",
   "battle.boom":
     "Neben dir: {obstacle}. Antippen, um ihn statt eines Angriffs zu schlagen: Alle anderen bis {radius} Hex um ihn herum fliegen {hexes} Hex weit weg, auch eigene.",
+  "battle.pull":
+    "Neben dir: {obstacle}. Antippen, um ihn statt eines Angriffs zu wecken: Alle anderen bis {radius} Hex um ihn herum rutschen {hexes} Hex auf ihn zu, auch eigene.",
   "battle.engine":
     "Neben dir: {obstacle}. Antippen, um statt eines Angriffs zu feuern: Der Bolzen fliegt gerade von dir weg, {hexes} Hex weit, und trifft alle auf dem Weg.",
   "battle.captive":
@@ -782,6 +786,8 @@ export const de = {
   "obstacle.rallies": "Wer daneben steht, richtet {percent} % mehr Schaden an, Freund und Feind",
   "obstacle.booms":
     "Schlagen von nebenan, statt anzugreifen: Alle anderen bis {radius} Hex ringsum fliegen {hexes} Hex weit weg, Freund und Feind. Wer verteidigt, bleibt stehen",
+  "obstacle.pulls":
+    "Wecken von nebenan, statt anzugreifen: Alle anderen bis {radius} Hex ringsum rutschen {hexes} Hex auf ihn zu, Freund und Feind. Wer verteidigt, bleibt stehen",
   "obstacle.fires":
     "Abfeuern von nebenan, statt anzugreifen: Der Bolzen fliegt gerade vom Schützen weg, {hexes} Hex weit, und trifft Freund und Feind mit Angriff {attack}. Hindernisse und höherer Boden halten ihn auf",
   "obstacle.captive":
@@ -866,6 +872,7 @@ export const de = {
   "event.obstacleBroken": "{obstacle} zerbricht",
   "event.leverPulled": "{squad}: legt um: {obstacle}, {hexes} Hex ändern sich",
   "event.boomSounded": "{squad} schlägt: {obstacle}",
+  "event.boomPulled": "{squad} weckt: {obstacle}",
   "event.engineFired": "{squad} feuert: {obstacle}",
   "event.captiveFreed": "{squad} befreit {unit}: {health} Leben, ab der nächsten Runde am Zug",
   "event.lootTaken": "{squad} öffnet {obstacle}: {loot} für das Lager, falls diese Seite siegt",

@@ -357,6 +357,8 @@ export const en = {
     "Runes: whoever ends a turn on one gets its power, once. Blue gives a shield, red an attack twice as hard, gold wards off the next hit.",
   "ladder.booms":
     "Gongs: whoever stands beside one can strike it instead of attacking. Everybody else around is thrown away from it, your own as well. Whoever defends stays.",
+  "ladder.pulls":
+    "Lodestones: whoever stands beside one can wake it instead of attacking. Everybody else around is drawn towards it, your own as well. Whoever defends stays.",
   "ladder.engines":
     "Engines: whoever stands beside one can fire it instead of attacking. The bolt flies straight away from them and hits everybody on its way, their own side too.",
   "ladder.captives":
@@ -612,6 +614,8 @@ export const en = {
     "Beside you: {obstacle}. Tap it to open it instead of attacking: {loot} for your camp if you win.",
   "battle.boom":
     "Beside you: {obstacle}. Tap to strike it instead of attacking: everybody else up to {radius} hexes around it is thrown {hexes} hexes away, your own as well.",
+  "battle.pull":
+    "Beside you: {obstacle}. Tap to wake it instead of attacking: everybody else up to {radius} hexes around it is drawn {hexes} hexes closer, your own as well.",
   "battle.engine":
     "Beside you: {obstacle}. Tap it to fire instead of attacking: the bolt flies straight away from you, {hexes} hexes far, and hits everybody on its way.",
   "battle.captive":
@@ -766,6 +770,8 @@ export const en = {
   "obstacle.rallies": "Whoever stands beside it does {percent} % more damage, friend and foe",
   "obstacle.booms":
     "Strike it from beside it instead of attacking: everybody else up to {radius} hexes around is thrown {hexes} hexes away, friend and foe. Whoever defends stays",
+  "obstacle.pulls":
+    "Wake it from beside it instead of attacking: everybody else up to {radius} hexes around is drawn {hexes} hexes closer, friend and foe. Whoever defends stays",
   "obstacle.fires":
     "Fire it from beside, instead of attacking: the bolt flies straight away from whoever does, {hexes} hexes far, and hits friend and foe with attack {attack}. Obstacles and higher ground stop it",
   "obstacle.captive":
@@ -848,6 +854,7 @@ export const en = {
   "event.obstacleBroken": "{obstacle} breaks",
   "event.leverPulled": "{squad}: pulls {obstacle}, {hexes} hexes change",
   "event.boomSounded": "{squad} strikes: {obstacle}",
+  "event.boomPulled": "{squad} wakes: {obstacle}",
   "event.engineFired": "{squad} fires: {obstacle}",
   "event.captiveFreed": "{squad} frees {unit}: {health} health, can act from the next round on",
   "event.lootTaken": "{squad} opens {obstacle}: {loot} for the camp if this side wins",

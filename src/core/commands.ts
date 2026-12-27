@@ -238,6 +238,8 @@ export type BattleEvent =
       readonly hex: Hex;
       readonly radius: number;
       readonly leaves: string;
+      /** Everybody comes closer instead of flying away. */
+      readonly pulls?: true;
     }
   /**
    * The squad has fallen below half of its health, and the ground around it changes. `to`: null if it burns, then a
