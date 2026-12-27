@@ -363,6 +363,15 @@ export const de = {
   "doctrine.skaters": "Eisläufer",
   "doctrine.skaters.info":
     "Viele Wächter, die stoßen, und Eis mit Stachelpfosten. Bleib auf festem Boden, oder lass sie selbst rutschen.",
+  "doctrine.brewers": "Giftmischer",
+  "doctrine.brewers.info":
+    "Spezialisten und Recken, dazu Giftkessel auf dem Feld. Bleib nicht neben einem Kessel stehen, und nimm jemanden mit, der heilt.",
+  "doctrine.gatekeepers": "Torwächter",
+  "doctrine.gatekeepers.info":
+    "Recken, Schützen und ein Paar Mondtore. Lass deine Schützen nicht allein: Der Gegner steht plötzlich hinter dir.",
+  "doctrine.spinners": "Netzspinner",
+  "doctrine.spinners.info":
+    "Schützen hinter Spinnweben. Geh außen herum oder schieß zurück: In den Netzen kommst du kaum voran.",
   "doctrine.mirror": "Spiegelbild",
   "doctrine.mirror.info":
     "Sie kommen mit denselben Rollen wie du. Was wäre gegen deine eigene Armee das beste Mittel?",
@@ -451,6 +460,13 @@ export const de = {
   "law.siege": "Belagerung",
   "law.siege.info":
     "Bei jeder Armee steht eine Balliste. Wer daneben steht, kann sie abfeuern: Der Bolzen trifft alle in einer Reihe.",
+  "law.witches-brew": "Hexengebräu",
+  "law.witches-brew.info":
+    "Giftkessel stehen im Feld. Wer einen tritt oder beschießt, vergiftet alle ringsum, Freund und Feind.",
+  "law.cobwebs": "Spinnweben",
+  "law.cobwebs.info": "Überall hängen Netze: Jedes Feld darin kostet drei Schritte.",
+  "law.wilderness": "Wildnis",
+  "law.wilderness.info": "Dickicht gibt Deckung, Dornen tun weh. Auf Gras wachsen die Dornen weiter.",
   "law.crowned-heads": "Gekrönte Häupter",
   "law.crowned-heads.info":
     "Jede Armee hat einen Hauptmann mit 36 Schild. Fällt er, ist der Kampf entschieden. Gilt nicht, wo es um Kreise geht oder Reserven kommen.",

@@ -515,6 +515,17 @@ export const ladder = {
     { id: "raised-banners", features: [{ obstacle: "war-banner", count: [1, 2], columns: [5, 6] }] },
     // From one half into the other with one step, on every board
     { id: "open-gates", features: [{ terrain: "moon-gate", count: [1, 1], columns: [3, 5] }] },
+    { id: "witches-brew", features: [{ obstacle: "cauldron", count: [1, 2], columns: [4, 6] }] },
+    // Whoever wants to be quick has to go around
+    { id: "cobwebs", features: [{ terrain: "webs", count: [2, 3], size: [2, 3], columns: [3, 7] }] },
+    // Cover for whoever stands in it. On grass the thorns take one place after the other
+    {
+      id: "wilderness",
+      features: [
+        { terrain: "thicket", count: [2, 2], size: [2, 3], columns: [3, 6] },
+        { terrain: "brambles", count: [1, 1], size: [1, 2], columns: [4, 6] },
+      ],
+    },
     // The throne court everywhere: no army is so large that it could do without its best one
     { id: "crowned-heads", captains: { shield: 36 } },
     // The clockwork everywhere
@@ -604,6 +615,22 @@ export const ladder = {
           { terrain: "ice", count: [1, 2], size: [4, 6], columns: [3, 6] },
           { obstacle: "thorn-post", count: [1, 1], columns: [4, 6] },
         ],
+      },
+      // Three that use what most only walk around: poison, gates in their back, webs before their bows
+      {
+        id: "brewers",
+        roles: [CHAMPION, SHOOTER, SPECIALIST, SHOOTER, CHAMPION, GUARD, SPECIALIST],
+        features: [{ obstacle: "cauldron", count: [1, 2], columns: [4, 6] }],
+      },
+      {
+        id: "gatekeepers",
+        roles: [CHAMPION, SHOOTER, FIGHTER, CHAMPION, SHOOTER, SKIRMISHER, FIGHTER],
+        features: [{ terrain: "moon-gate", count: [1, 1], columns: [3, 5] }],
+      },
+      {
+        id: "spinners",
+        roles: [SHOOTER, GUARD, FAR_SHOOTER, SKIRMISHER, GUARD, SHOOTER, CASTER],
+        features: [{ terrain: "webs", count: [2, 2], size: [2, 3], columns: [4, 6] }],
       },
       // Whatever somebody has built up, now they have to find its weakness
       { id: "mirror", roles: [FIGHTER, SHOOTER, GUARD, CASTER, CHAMPION], mirror: true },

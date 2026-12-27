@@ -358,6 +358,15 @@ export const en = {
   "doctrine.skaters": "Skaters",
   "doctrine.skaters.info":
     "Many guards who shove, and ice with spiked posts. Stay on firm ground, or make them slide themselves.",
+  "doctrine.brewers": "Poison brewers",
+  "doctrine.brewers.info":
+    "Specialists and champions, and cauldrons of poison on the field. Do not stay beside a cauldron, and bring somebody who heals.",
+  "doctrine.gatekeepers": "Gatekeepers",
+  "doctrine.gatekeepers.info":
+    "Champions, shooters and a pair of moon gates. Do not leave your shooters alone: the enemy may suddenly stand behind you.",
+  "doctrine.spinners": "Web spinners",
+  "doctrine.spinners.info":
+    "Shooters behind cobwebs. Go around or shoot back: in the webs you hardly get anywhere.",
   "doctrine.mirror": "Mirror image",
   "doctrine.mirror.info": "They come with the same roles as you. What would work best against your own army?",
   "doctrine.swarm": "Swarm",
@@ -441,6 +450,13 @@ export const en = {
   "law.siege": "Siege",
   "law.siege.info":
     "Each army has a ballista. Whoever stands beside it can fire it: the bolt hits everybody in a line.",
+  "law.witches-brew": "Witches' brew",
+  "law.witches-brew.info":
+    "Cauldrons of poison stand on the field. Whoever kicks or shoots one poisons everybody around it, friend and foe.",
+  "law.cobwebs": "Cobwebs",
+  "law.cobwebs.info": "Webs hang everywhere: each hex of them costs three steps.",
+  "law.wilderness": "Wilderness",
+  "law.wilderness.info": "Thickets give cover, brambles hurt. On grass the brambles keep growing.",
   "law.crowned-heads": "Crowned heads",
   "law.crowned-heads.info":
     "Each army has a captain with 36 shield. When one falls, the battle is decided. Not where there are circles to hold or reserves to come.",

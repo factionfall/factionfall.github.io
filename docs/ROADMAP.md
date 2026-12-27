@@ -274,6 +274,7 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] Four more lessons: the gong, the banner, the springs and the webs
 - [x] Six more puzzles, three with gongs and three with war banners
 - [x] Pots of poison that are kicked and shot at like kegs, and the witch's kitchen (GD §6, D103)
+- [x] Three more plans of the enemies (poison brewers, gatekeepers, web spinners) and three more laws (witches' brew, cobwebs, wilderness)
 - [ ] More that only this mode can do (`docs/stories/arena.md` §5), after the maintainer has played it
 - [ ] The Great Ebb in three dimensions as well, if the maintainer likes the look
 
