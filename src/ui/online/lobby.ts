@@ -2,6 +2,7 @@
 import { t } from "../../i18n/i18n.ts";
 import { button, sureButton } from "../button.ts";
 import { el } from "../el.ts";
+import { fold } from "../fold.ts";
 
 /** `broken`: this version does not know what it is about. */
 /** `ready`: both are there, and nobody has moved yet. */
@@ -191,9 +192,8 @@ const passwordForm = (onPassword: (password: string) => void): HTMLElement =>
 
 /** `share`: the row with the link that makes another browser the same person. */
 export const personBox = (share: HTMLElement): HTMLElement =>
-  el(
-    "details",
-    { class: "online-part" },
+  fold(
+    "online-part",
     el("summary", {}, t("online.elsewhere")),
     el("p", {}, t("online.elsewhereInfo")),
     share,

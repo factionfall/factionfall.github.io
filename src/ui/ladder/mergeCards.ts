@@ -6,6 +6,7 @@ import type { LadderDef, StoryPack } from "../../story/types.ts";
 import { unitName } from "../battle/names.ts";
 import { tickCards } from "../choiceCards.ts";
 import { el } from "../el.ts";
+import { fold, reveal } from "../fold.ts";
 import type { UnitPicture } from "../world/worldInfo.ts";
 import { calledText, levelText, priced, talentsOf, talentText, unitCard } from "./unitCards.ts";
 
@@ -52,15 +53,18 @@ export function mergeSection(
   };
   show([]);
   return [
-    el(
-      "details",
-      { class: "talents merge" },
+    fold(
+      "talents merge",
       el("summary", { class: "button" }, t("ladder.mergeOpen")),
       el(
         "div",
         {},
         el("p", {}, t("ladder.mergeInfo", { unit: storyText(story.texts, `unit.${kind}`) })),
-        tickCards("merge", t("ladder.mergeWho"), cards, [], show),
+        tickCards("merge", t("ladder.mergeWho"), cards, [], (ids) => {
+          show(ids);
+          // Below all the cards, where nobody would look for it
+          if (ids.length === 2) reveal(outcome, "nearest");
+        }),
         outcome,
       ),
     ),

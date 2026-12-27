@@ -6,6 +6,7 @@ import type { LadderDef, StoryPack } from "../../story/types.ts";
 import { unitName } from "../battle/names.ts";
 import { opponentName } from "../battle/setupScreen.ts";
 import { el } from "../el.ts";
+import { fold } from "../fold.ts";
 import type { UnitPicture } from "../world/worldInfo.ts";
 
 /** So many are shown at once, the rest unfolds. */
@@ -61,14 +62,7 @@ export function chronicleSection(
       el("h2", {}, t("chronicle.title")),
       cards(chronicle.slice(0, FIRST)),
       ...(more.length > 0
-        ? [
-            el(
-              "details",
-              { class: "more-armies" },
-              el("summary", {}, t("chronicle.more", { count: more.length })),
-              cards(more),
-            ),
-          ]
+        ? [fold("more-armies", el("summary", {}, t("chronicle.more", { count: more.length })), cards(more))]
         : []),
     ),
   ];
