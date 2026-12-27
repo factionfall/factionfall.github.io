@@ -292,6 +292,18 @@ export const boards = [
       { terrain: "rubble", count: [1, 2], size: [2, 3], columns: [3, 6] },
     ],
   },
+  // Gongs that push everybody away: what lies behind whom, and who is there first?
+  {
+    id: "temple",
+    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    features: [
+      { obstacle: "gong", count: [2, 2], columns: [4, 6] },
+      { terrain: "abyss", count: [1, 2], size: [2, 3], columns: [3, 6] },
+      { terrain: "spikes", count: [1, 2], size: [1, 2], columns: [3, 6] },
+      { obstacle: "thorn-post", count: [1, 1], columns: [4, 6] },
+      { terrain: "moss", count: [1, 2], size: [2, 4], columns: [3, 6] },
+    ],
+  },
   // Brambles that grow over the grass: where will there still be a place to stand, and who burns them down at the right moment?
   {
     id: "garden",
@@ -624,6 +636,7 @@ export const ladder = {
       "moor",
       "arsenal",
       "garden",
+      "temple",
     ],
   },
   // From battle 3 on: before that every gem is needed for the army. The prizes follow how rarely it happens by itself
@@ -668,7 +681,7 @@ export const ladder = {
       },
       {
         map: "powder",
-        others: ["rapids", "starfall", "clockwork", "storm-ridge", "moor", "garden"],
+        others: ["rapids", "starfall", "clockwork", "storm-ridge", "moor", "garden", "temple"],
         joins: [],
         reward: gems(12),
         foes: [
@@ -740,7 +753,7 @@ export const ladder = {
     },
     {
       map: "heights",
-      others: ["ramparts", "bridges", "starfall", "ice-river", "moor", "garden"],
+      others: ["ramparts", "bridges", "starfall", "ice-river", "moor", "garden", "temple"],
       joins: [],
       reward: gems(9),
       foes: [
@@ -780,7 +793,7 @@ export const ladder = {
     },
     {
       map: "walkways",
-      others: ["powder", "portals", "starfall", "storm-ridge", "crossroads", "arsenal"],
+      others: ["powder", "portals", "starfall", "storm-ridge", "crossroads", "arsenal", "temple"],
       joins: [],
       reward: gems(12),
       foes: [

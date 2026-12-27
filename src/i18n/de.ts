@@ -148,6 +148,8 @@ export const de = {
     "Haltet den Kreis: Wer am Ende einer Runde mehr Figuren darin hat, bekommt einen Punkt, {needed} Punkte sind der Sieg.",
   "ladder.circles":
     "Drei Kreise: Wer am Ende einer Runde mehr davon hält, bekommt einen Punkt, {needed} Punkte sind der Sieg. Ein Kreis gehört dem, der mehr Figuren darin hat.",
+  "ladder.booms":
+    "Gongs: Wer daneben steht, kann einen schlagen, statt anzugreifen. Alle anderen ringsum fliegen von ihm weg, auch eigene. Wer verteidigt, bleibt stehen.",
   "ladder.engines":
     "Geschütze: Wer daneben steht, kann eines abfeuern, statt anzugreifen. Der Bolzen fliegt gerade von ihm weg und trifft alle auf dem Weg, auch eigene.",
   "ladder.captives":
@@ -350,6 +352,8 @@ export const de = {
   "battle.gustPeril": "Die Böe am Ende dieser Runde bläst dich hier ins Verderben. Geh weg oder verteidige!",
   "battle.openable":
     "Neben dir: {obstacle}. Antippen, um sie zu öffnen, statt anzugreifen: {loot} für dein Lager, wenn du siegst.",
+  "battle.boom":
+    "Neben dir: {obstacle}. Antippen, um ihn statt eines Angriffs zu schlagen: Alle anderen bis {radius} Hex um ihn herum fliegen {hexes} Hex weit weg, auch eigene.",
   "battle.engine":
     "Neben dir: {obstacle}. Antippen, um statt eines Angriffs zu feuern: Der Bolzen fliegt gerade von dir weg, {hexes} Hex weit, und trifft alle auf dem Weg.",
   "battle.captive":
@@ -487,6 +491,8 @@ export const de = {
   "obstacle.crash":
     "Wer dagegen gestoßen oder gezogen wird, verliert {harm} Leben, auch wenn er schon daneben steht",
   "obstacle.lever": "Umlegen von nebenan, nur einmal: {one} und {other} tauschen auf dem ganzen Brett",
+  "obstacle.booms":
+    "Schlagen von nebenan, statt anzugreifen: Alle anderen bis {radius} Hex ringsum fliegen {hexes} Hex weit weg, Freund und Feind. Wer verteidigt, bleibt stehen",
   "obstacle.fires":
     "Abfeuern von nebenan, statt anzugreifen: Der Bolzen fliegt gerade vom Schützen weg, {hexes} Hex weit, und trifft Freund und Feind mit Angriff {attack}. Hindernisse und höherer Boden halten ihn auf",
   "obstacle.captive":
@@ -559,6 +565,7 @@ export const de = {
   "event.obstacleBurnt": "{obstacle} brennt nieder",
   "event.obstacleBroken": "{obstacle} zerbricht",
   "event.leverPulled": "{squad}: legt um: {obstacle}, {hexes} Hex ändern sich",
+  "event.boomSounded": "{squad} schlägt: {obstacle}",
   "event.engineFired": "{squad} feuert: {obstacle}",
   "event.captiveFreed": "{squad} befreit {unit}: {health} Leben, ab der nächsten Runde am Zug",
   "event.lootTaken": "{squad} öffnet {obstacle}: {loot} für das Lager, falls diese Seite siegt",

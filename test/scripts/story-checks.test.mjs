@@ -288,6 +288,10 @@ const broken = {
     (p) => (p.obstacles.find(({ fires }) => fires).fires.leaves = "nothing"),
     /obstacle\.rail: leaves the unknown obstacle "nothing"/,
   ],
+  "gong that never breaks": [
+    (p) => (p.obstacles.find(({ booms }) => booms).booms.leaves = "klaxon"),
+    /obstacle\.klaxon: a gong that never breaks/,
+  ],
   "onslaught without an army": [
     (p) =>
       (p.ladders[0].onslaught = {

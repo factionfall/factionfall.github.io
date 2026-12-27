@@ -264,6 +264,8 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] Three more plans and three more laws: besiegers, thornkeepers, mirror image; siege, crowned heads, drumbeat
 - [x] Practice: four more lessons for ballistas, brambles, mist and rotten boards
 - [x] Six more puzzles, with ballistas and with brambles that burn
+- [x] A small stage on the title screen: eight scenes with figures of the Arena (D95)
+- [x] Gongs that throw everybody around away, and the temple of gongs (GD §6, D96)
 - [ ] More that only this mode can do (`docs/stories/arena.md` §5), after the maintainer has played it
 - [ ] The Great Ebb in three dimensions as well, if the maintainer likes the look
 

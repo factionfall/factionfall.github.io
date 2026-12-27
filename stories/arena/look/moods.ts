@@ -137,6 +137,13 @@ const places = {
     sky: { above: "#a8c0e4", side: "#f4dcb8", below: "#64584c", strength: 112 },
     air: [pollen],
   },
+  // High in the mountains, before the sun is up: red wood, bronze and thin air
+  temple: {
+    ...{ background: "#2c2236", haze: "#ffc4a8" },
+    sun: { colour: "#ffd8b0", from: [-18, 18, 12], strength: 104 },
+    sky: { above: "#a4a8e0", side: "#ffcfae", below: "#5c4a54", strength: 112 },
+    air: [{ ...pollen, colours: ["#ffd8e0", "#ffb0c4"] }],
+  },
   // Below the arena: torches, and little of the day
   dungeon: {
     ...{ background: "#1c1a26", haze: "#c89a70" },

@@ -110,6 +110,11 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
         add("impact", IMPACT, null, hex, event.hex);
       return;
     }
+    case "boomSounded":
+      add("swing", 0, event.squad, event.hex);
+      add("block", IMPACT, null, event.hex);
+      add("push", IMPACT, null, event.hex);
+      return;
     case "leverPulled":
       add("kick", 0, event.squad, event.hex);
       add("block", IMPACT, null, event.hex);

@@ -143,6 +143,8 @@ export const en = {
     "Hold the circle: whoever has more figures in it at the end of a round gets a point, {needed} points are the victory.",
   "ladder.circles":
     "Three circles: whoever holds more of them at the end of a round gets a point, {needed} points are the victory. A circle belongs to whoever has more figures in it.",
+  "ladder.booms":
+    "Gongs: whoever stands beside one can strike it instead of attacking. Everybody else around is thrown away from it, your own as well. Whoever defends stays.",
   "ladder.engines":
     "Engines: whoever stands beside one can fire it instead of attacking. The bolt flies straight away from them and hits everybody on its way, their own side too.",
   "ladder.captives":
@@ -345,6 +347,8 @@ export const en = {
     "The gust at the end of this round will blow you to your ruin from here. Leave, or defend!",
   "battle.openable":
     "Beside you: {obstacle}. Tap it to open it instead of attacking: {loot} for your camp if you win.",
+  "battle.boom":
+    "Beside you: {obstacle}. Tap to strike it instead of attacking: everybody else up to {radius} hexes around it is thrown {hexes} hexes away, your own as well.",
   "battle.engine":
     "Beside you: {obstacle}. Tap it to fire instead of attacking: the bolt flies straight away from you, {hexes} hexes far, and hits everybody on its way.",
   "battle.captive":
@@ -478,6 +482,8 @@ export const en = {
   "obstacle.breaks": "A blast destroys it",
   "obstacle.crash": "Whoever is pushed or pulled against it loses {harm} health, even from right beside it",
   "obstacle.lever": "Pull it from beside, only once: {one} and {other} swap all over the board",
+  "obstacle.booms":
+    "Strike it from beside it instead of attacking: everybody else up to {radius} hexes around is thrown {hexes} hexes away, friend and foe. Whoever defends stays",
   "obstacle.fires":
     "Fire it from beside, instead of attacking: the bolt flies straight away from whoever does, {hexes} hexes far, and hits friend and foe with attack {attack}. Obstacles and higher ground stop it",
   "obstacle.captive":
@@ -548,6 +554,7 @@ export const en = {
   "event.obstacleBurnt": "{obstacle} burns down",
   "event.obstacleBroken": "{obstacle} breaks",
   "event.leverPulled": "{squad}: pulls {obstacle}, {hexes} hexes change",
+  "event.boomSounded": "{squad} strikes: {obstacle}",
   "event.engineFired": "{squad} fires: {obstacle}",
   "event.captiveFreed": "{squad} frees {unit}: {health} health, can act from the next round on",
   "event.lootTaken": "{squad} opens {obstacle}: {loot} for the camp if this side wins",

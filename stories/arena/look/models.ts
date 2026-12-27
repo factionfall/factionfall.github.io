@@ -506,6 +506,37 @@ function ballista(bolts: number): ThingDef {
   };
 }
 
+/** A bronze disc between two posts. A tassel for each stroke that is left, and in the end it hangs down on one side. */
+function gong(strokes: number): ThingDef {
+  const limb = (paint: Colour, from: Vec, to: Vec, width: readonly [number, number]) =>
+    ({ shape: "limb", bone: "", paint, from, to, width }) as const;
+  const disc = (paint: Colour, wide: number, deep: number, [x, y]: readonly [number, number]) =>
+    ({ shape: "tube", bone: "", paint, from: [x, y, -deep], to: [x, y, deep], width: [wide, wide] }) as const;
+  const middle = strokes > 0 ? ([0, 1.02] as const) : ([0.16, 0.72] as const);
+  const [x, y] = middle;
+  return {
+    ...{ shines: true, turn: 0 },
+    extra: [
+      ...[-0.86, 0.86].flatMap((side) => [
+        limb("#a83232", [side, 0, 0], [side, 1.95, 0], [0.11, 0.09]),
+        limb("#5a3a2c", [side, 0.06, -0.36], [side, 0.06, 0.36], [0.1, 0.1]),
+      ]),
+      limb("#a83232", [-1.08, 1.86, 0], [1.08, 1.86, 0], [0.09, 0.09]),
+      limb("#efe6d0", [-0.42, 1.86, 0], [x - 0.42, y + 0.36, 0], [0.025, 0.025]),
+      ...(strokes > 0 ? [limb("#efe6d0", [0.42, 1.86, 0], [x + 0.42, y + 0.36, 0], [0.025, 0.025])] : []),
+      disc(strokes > 0 ? GOLD : "#8a7440", 0.62, 0.05, middle),
+      disc(strokes > 0 ? "#f0cc74" : "#6b5a34", 0.44, 0.07, middle),
+      disc(strokes > 0 ? GOLD : "#4a3f28", 0.17, 0.11, middle),
+      ...[-1, 1]
+        .slice(0, strokes)
+        .flatMap((side) => [
+          limb("#ffe14d", [side * 0.98, 1.84, 0], [side * 0.98, 1.5, 0], [0.05, 0.05]),
+          limb("#d8352b", [side * 0.98, 1.54, 0], [side * 0.98, 1.16, 0], [0.07, 0.13]),
+        ]),
+    ],
+  };
+}
+
 export const models: ModelsLook = {
   kit: "kit.bin",
   moves: {
@@ -596,6 +627,9 @@ export const models: ModelsLook = {
     ballista: ballista(2),
     "ballista-last": ballista(1),
     "ballista-empty": ballista(0),
+    gong: gong(2),
+    "gong-last": gong(1),
+    "gong-cracked": gong(0),
     // Bars on all six sides, and somebody who waits behind them
     cage: {
       ...{ shines: true, turn: 0 },

@@ -1,5 +1,6 @@
 // Turns the events of a battle into beats: short scenes one after another, each with a picture for every moment.
 // Works out no rules: events carry the results, and the next state of the game has the last word (see director.ts).
+import { hexesAround } from "../core/battle/obstacles.ts";
 import {
   type BattleState,
   findSquad,
@@ -191,6 +192,7 @@ function durationOf(event: BattleEvent): number {
     case "areaStruck":
     case "obstacleBurst":
     case "engineFired":
+    case "boomSounded":
     case "groundBroke":
     case "stonesFell":
     case "orderGiven":
@@ -366,6 +368,11 @@ export function frameOf(beat: Beat, time: number): Frame {
         if (!landed) shot = between(from, goal, time / IMPACT);
         break;
       }
+      case "boomSounded":
+        area.push(...hexesAround(before, event.hex, event.radius));
+        acts.set(event.squad, { clip: "strike", time, towards: placeOf(event.hex) });
+        if (landed) bursts.push({ at: placeOf(event.hex), part: since });
+        break;
       case "obstacleBurst":
         if (event.shot) reach(event.squad, event.hex);
         area.push(...event.hexes);

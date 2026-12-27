@@ -199,6 +199,15 @@ export type BattleEvent =
       readonly hexes: readonly Hex[];
       readonly leaves: string;
     }
+  /** Comes before everything that happens to those around it. */
+  | {
+      readonly type: "boomSounded";
+      readonly squad: SquadId;
+      readonly obstacle: string;
+      readonly hex: Hex;
+      readonly radius: number;
+      readonly leaves: string;
+    }
   /**
    * The squad has fallen below half of its health, and the ground around it changes. `to`: null if it burns, then a
    * `fireSpread` follows. Comes before a `squadHarmed` for each squad that it hurts.

@@ -1,5 +1,7 @@
 // What a command does, taken from what can be foreseen: as marks for the board. Computes nothing itself.
+
 import type { Foreseen, Span } from "../../core/battle/foresee.ts";
+import { hexesAround } from "../../core/battle/obstacles.ts";
 import type { BattleState, SquadId } from "../../core/battle/state.ts";
 import type { Hex } from "../../core/hex.ts";
 
@@ -62,6 +64,9 @@ export function previewMarks(battle: BattleState, foreseen: readonly Foreseen[])
       case "barrierRaised":
       case "groundBroke":
         area.push(...event.hexes);
+        break;
+      case "boomSounded":
+        area.push(...hexesAround(battle, event.hex, event.radius));
         break;
       case "orderGiven":
         area.push(...battle.squads.flatMap(({ id, hex }) => (event.ready.includes(id) ? [hex] : [])));

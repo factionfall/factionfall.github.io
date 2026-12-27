@@ -262,7 +262,7 @@ function checkValues(pack) {
 }
 
 function checkObstacle(
-  { id, shelter = 0, roll, blast, breaks, crash, lever, loot, captive, burns, fires },
+  { id, shelter = 0, roll, blast, breaks, crash, lever, loot, captive, burns, fires, booms },
   { terrain, resources, units, factions, obstacles },
 ) {
   const problems = [];
@@ -301,6 +301,15 @@ function checkObstacle(
     if (fires.leaves === id) problems.push(`${at}: an engine that never runs out`);
     if (!obstacles.some((one) => one.id === fires.leaves))
       problems.push(`${at}: leaves the unknown obstacle "${fires.leaves}"`);
+  }
+  if (booms) {
+    if (roll || blast || lever || loot || captive || fires) problems.push(`${at}: a gong only sounds`);
+    for (const name of ["radius", "force"])
+      if (!Number.isSafeInteger(booms[name]) || booms[name] < 1)
+        problems.push(`${at}: ${name} ${booms[name]} is not a positive integer`);
+    if (booms.leaves === id) problems.push(`${at}: a gong that never breaks`);
+    if (!obstacles.some((one) => one.id === booms.leaves))
+      problems.push(`${at}: leaves the unknown obstacle "${booms.leaves}"`);
   }
   if (lever && lever[0] === lever[1]) problems.push(`${at}: lever changes nothing`);
   for (const one of lever ?? []) {

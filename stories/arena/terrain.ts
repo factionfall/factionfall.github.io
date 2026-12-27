@@ -71,6 +71,10 @@ export const obstacles = [
     fires: { reach: 5, attack: 13, leaves: "ballista-empty" },
   },
   { id: "ballista-empty", burns: { harm: 5, rounds: 1 } },
+  // Two strokes each. It hurts nobody by itself: what counts is what lies behind those around it
+  { id: "gong", booms: { radius: 2, force: 2, leaves: "gong-last" } },
+  { id: "gong-last", booms: { radius: 2, force: 2, leaves: "gong-cracked" } },
+  { id: "gong-cracked" },
   // Champions, so that a turn without a blow is worth it, but hurt and only from the next round on
   {
     id: "cage",

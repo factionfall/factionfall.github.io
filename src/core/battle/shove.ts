@@ -44,12 +44,16 @@ export function shove(
 
 /** The hexes the target would pass, nearest first, also those that only a slide leads to. */
 function shoveLine(from: Hex, target: Hex, ability: Shove): Hex[] {
-  if (ability.use === "pull") return line(target, from).slice(1);
+  return ability.use === "pull" ? line(target, from).slice(1) : wayFrom(from, target, ability.distance);
+}
+
+/** Straight on, away from `from`. */
+export function wayFrom(from: Hex, target: Hex, force: number): Hex[] {
   // Extended by whole multiples, so that the line passes exactly through the target
-  const factor = 1 + ability.distance + SLIDE;
+  const factor = 1 + force + SLIDE;
   const end = { q: from.q + (target.q - from.q) * factor, r: from.r + (target.r - from.r) * factor };
   const start = distance(from, target) + 1;
-  return line(from, end).slice(start, start + ability.distance + SLIDE);
+  return line(from, end).slice(start, start + force + SLIDE);
 }
 
 /**

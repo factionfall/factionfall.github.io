@@ -18,6 +18,7 @@ export function placeInfo(
   const flowing = new Set(terrain.filter(({ flows }) => flows).map(({ id }) => id));
   const holding = new Set(obstacles.filter(({ captive }) => captive).map(({ id }) => id));
   const loaded = new Set(obstacles.filter(({ fires }) => fires).map(({ id }) => id));
+  const sounding = new Set(obstacles.filter(({ booms }) => booms).map(({ id }) => id));
   const spreading = terrain.find(
     ({ id, spreads }) => spreads && board?.features.some((one) => one.terrain === id),
   );
@@ -44,6 +45,7 @@ export function placeInfo(
       ? [t("ladder.captives")]
       : []),
     ...(board?.features.some((one) => one.obstacle && loaded.has(one.obstacle)) ? [t("ladder.engines")] : []),
+    ...(board?.features.some((one) => one.obstacle && sounding.has(one.obstacle)) ? [t("ladder.booms")] : []),
     ...(board?.features.some(({ height }) => height)
       ? [t("ladder.hills", { percent: HIGH_GROUND, hexes: HIGH_RANGE })]
       : []),

@@ -157,6 +157,7 @@ Look at some: `npm run ladder -- --boards --faction orcs --steps 5 --games 3`.
 | The misty moor | 14 × 10 | Two rounds in which archers rule, then two in which they do not: when to come close? |
 | The arsenal | 14 × 10 | Who stands in a line with whom? And who comes at the ballista from behind? |
 | The wild garden | 14 × 10 | Where will there still be a place to stand in four rounds? Who burns the brambles down at the right moment? |
+| The temple of gongs | 14 × 10 | What lies behind whom? And who stands beside the gong first, or defends in time? |
 | Coliseum | 17 × 10 | Everything at once |
 
 **Spikes** on the ramparts, in the field of pillars and in the coliseum: 8 health for whoever is pushed in or ends a turn there, as much as a blow. Slow to cross.
@@ -222,6 +223,9 @@ Measured on 2026-12-26, battles 5, 7 and 9, both sides "normal": 20 of 36 won af
 **The wild garden** (in place of others in battles 7 and 9, in one battle of each league, and in free battles): brambles (5 health) that grow one hex further over the grass after every second round, but not over the stone paths. Fire from a keg or a blast turns all that hangs
 together into ash. Measured on 2026-12-26, battles 5, 7, 9 and 10, both sides "normal": 17 of 24 won after 9.5 rounds, they grow 2.9 times and burn down 2.3 times in each battle. In battle 10 it took 11 rounds, too long, so it is not used there.
 
+**The temple of gongs** (in place of others in battles 7 and 10, in one battle of each league, and in free battles): two gongs for each side, two strokes each, between holes, spikes and a spiked post. Measured on 2026-12-27, battles 5, 7, 9, 10 and 11, both sides
+"normal": 22 of 30 won after 7.3 rounds, 4.3 strokes and 4.4 falls in each. Battle 5 is too easy there (6 of 6) and does not have it.
+
 **The edge** turns into lava from round 10 on (7 health), ring by ring. Until 0.29.0 it was round 8, which was too early for the maintainer; the law "closing in" went from round 5 to 7 with it.
 With round 10, battles 7 and 11, 24 battles: the longest took 15 rounds, 10 won. Before, with round 8, measured on 2026-12-26, battles 7 and 11, both sides "normal", 24 battles with the same seeds: the longest took 12 rounds
 instead of 15 and 17, and as many were won (12). With a middle that stays safe battles took as long as before, also when it began in round 6.
@@ -248,6 +252,7 @@ Measured on 2026-12-25, strong AI against normal: battles 2 to 12 78 % won (188 
 | Cage | Whoever stands next to it can free a champion of their own people instead of attacking: 60 % health, fights from the next round on |
 | Lever | Whoever stands next to it can pull it once: spike grates and spikes swap |
 | Ballista | Whoever stands next to it can fire it: 13 attack for everybody within 5 hexes in a line, straight away from them, friend and foe. Two bolts. Made of wood |
+| Gong | Whoever stands next to it can strike it: everybody else up to 2 hexes around flies 2 hexes away, friend and foe, unless they defend. Two strokes |
 | Pillar | In the way, 25 % less damage from shots |
 | Spiked post | 9 health for whoever is pushed or pulled against it, also from right beside it. On the ramparts, in the field of pillars and in the coliseum. Measured on 2026-12-26, battles 3 and 11, both sides "normal", 24 battles: 1.2 times in each |
 
