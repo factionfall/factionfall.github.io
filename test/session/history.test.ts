@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { setImmediate as settle } from "node:timers/promises";
 import type { Command } from "../../src/core/commands.ts";
 import { fromOffset } from "../../src/core/hex.ts";
 import type { GameState } from "../../src/core/state.ts";
@@ -52,4 +53,28 @@ test("the last turn ends with the battle", async () => {
   await session.send({ type: "attack", squad: "a1", target: "d1" });
   assert.equal(history.turns().length, 1);
   assert.equal(history.turns()[0]?.after.winner, "attacker");
+});
+
+test("a turn that begins anew leaves nothing behind", async () => {
+  const state = battleOf([at("slinger", 0, 2)], [at("welder", 4, 2)]);
+  const session = localSession({
+    rules,
+    state: { ...state, controllers: { amber: "human", violet: "ai" } },
+    ai: async (view) => ({ type: "endTurn", squad: view.battle?.active ?? "" }),
+    onError: (error) => assert.fail(String(error)),
+  });
+  const history = createHistory(session.view());
+  session.subscribe(history.add);
+  session.start();
+  await session.send({ type: "endTurn", squad: "a1" });
+  await settle();
+  assert.equal(history.turns().length, 2);
+  await session.restart();
+  assert.equal(history.turns().length, 0);
+  await session.send(move("a1", 1, 2));
+  await session.send({ type: "endTurn", squad: "a1" });
+  assert.deepEqual(
+    history.turns()[0]?.events.map(({ type }) => type),
+    ["squadMoved"],
+  );
 });

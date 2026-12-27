@@ -116,7 +116,7 @@ test("a move can be taken back until the squad does something else", async () =>
   assert.equal((await session.send(move)).ok, false);
   assert.equal(await session.undo(), true);
   assert.deepEqual(session.view(), before);
-  assert.deepEqual(updates.at(-1), { events: [], view: before, undone: true });
+  assert.deepEqual(updates.at(-1), { events: [], view: before, undone: { updates: 1, turn: false } });
   assert.equal(await session.undo(), false);
 
   await session.send(move);
@@ -346,4 +346,46 @@ test("time is up: the AI ends the turn of a person, who only watches, and the ne
   assert.ok(legal.some(({ type }) => type === "endDay"));
   assert.ok(asked.length > 0 && asked.every((one) => one === true));
   assert.ok(updates.slice(0, -2).every(({ view }) => view.standIn && !view.canUndo));
+});
+
+test("once in a battle the last turn begins anew, with everything the AI has done since", async () => {
+  const { session, updates } = open("human", "ai");
+  session.start();
+  const first = session.view().state;
+  assert.equal(session.view().canRestart, false);
+  await session.send(end("a1"));
+  await settle();
+  assert.equal(session.view().state.battle?.round, 2);
+  assert.equal(session.view().canRestart, true);
+  assert.equal(await session.restart(), true);
+  assert.deepEqual(session.view().state, first);
+  assert.deepEqual(updates.at(-1)?.undone, { updates: 2, turn: true });
+  // Now it is used up
+  await session.send(end("a1"));
+  await settle();
+  assert.equal(session.view().canRestart, false);
+  assert.equal(await session.restart(), false);
+});
+
+test("a move that can be taken back by itself does not count as the last turn", async () => {
+  const { session } = open("human", "ai");
+  session.start();
+  const first = session.view().state;
+  await session.send(end("a1"));
+  await settle();
+  const move = session.view().legal.find(({ type }) => type === "moveSquad");
+  assert.ok(move);
+  await session.send(move);
+  assert.equal(session.view().canUndo, true);
+  await session.restart();
+  assert.deepEqual(session.view().state, first);
+});
+
+test("two people on one device cannot begin a turn anew: the other has seen it", async () => {
+  const { session } = open("human", "human");
+  session.start();
+  await session.send(end("a1"));
+  await session.send(end("d1"));
+  assert.equal(session.view().viewer, "amber");
+  assert.equal(session.view().canRestart, false);
 });

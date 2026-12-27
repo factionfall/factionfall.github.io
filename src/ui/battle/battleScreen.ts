@@ -34,6 +34,8 @@ export type BattleHandlers = {
   readonly onAdvise: () => void;
   readonly onConfirm: () => void;
   readonly onUndo: () => void;
+  /** Begins the last turn anew. */
+  readonly onRestart: () => void;
   /** Something that an army gets between two waves. */
   readonly onBoon: (boon: string) => void;
   /** Sends one of the commands that need no target. */
@@ -61,8 +63,8 @@ export type BattleScreen = {
   /** A step of the game, once its events have been told. */
   readonly update: (view: SessionView) => void;
   readonly tell: (battle: BattleState, events: readonly BattleEvent[]) => void;
-  /** The last command was taken back. */
-  readonly tellUndone: () => void;
+  /** The last command was taken back, or a whole turn. */
+  readonly tellUndone: (turn: boolean) => void;
   readonly setAutomatic: (on: boolean) => void;
   /** Something else was chosen, the game is the same. */
   readonly choose: (action: Action, info: Info) => void;
@@ -106,6 +108,7 @@ export function battleScreen(
   const advise = withKey(button(t("battle.advise"), handlers.onAdvise), "H");
   const confirm = button(t("battle.confirm"), handlers.onConfirm, "primary by-key");
   const undo = withKey(button(t("battle.undo"), handlers.onUndo), "Z");
+  const restart = withKey(button(t("battle.restart"), handlers.onRestart), "R");
   const wait = withKey(
     button(t("battle.wait"), () => handlers.onPlain("wait")),
     "W",
@@ -161,7 +164,7 @@ export function battleScreen(
   const buttons = el("div", { class: "battle-buttons" }, next, confirm, takeOver, undo, wait, end);
   const element = el("div", { class: "battle-screen" }, ...board.parts);
   const keys = keyList();
-  const extras = menu(element, advise, automatic, staying, keys.opener, retreat.element, frame.back);
+  const extras = menu(element, advise, restart, automatic, staying, keys.opener, retreat.element, frame.back);
   element.append(
     el(
       "header",
@@ -249,7 +252,7 @@ export function battleScreen(
       for (const event of events) card.tell(eventText(story, battle, event));
     },
     // A line of its own instead of removing one: a screen reader announces only what is added
-    tellUndone: () => card.tell(t("battle.undone")),
+    tellUndone: (turn) => card.tell(t(turn ? "battle.restarted" : "battle.undone")),
     setAutomatic(on) {
       automatic.setAttribute("aria-pressed", String(on));
       takeOver.hidden = !on;
@@ -274,6 +277,7 @@ export function battleScreen(
       const undoable = !busy && view.canUndo;
       if (!undoable && document.activeElement === undo) next.focus();
       undo.hidden = !undoable;
+      restart.hidden = busy || !view.canRestart;
       const can = (type: string) => !busy && view?.legal.some((command) => command.type === type) === true;
       enable(wait, can("wait"));
       enable(end, can("endTurn"));

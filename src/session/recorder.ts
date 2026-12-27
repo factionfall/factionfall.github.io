@@ -13,8 +13,8 @@ export type Moment = "running" | "day" | "battle";
 export type Recorder = {
   /** Once, before the first command: a new game begins with its first morning. */
   readonly begin: () => void;
-  /** After every command. Null: the last one was taken back. */
-  readonly step: (state: GameState, command: Command | null) => void;
+  /** After every command. Null: the last ones were taken back, `back` of them. */
+  readonly step: (state: GameState, command: Command | null, back?: number) => void;
   /** The game as it is now. */
   readonly now: () => Save;
 };
@@ -36,11 +36,11 @@ export function createRecorder(
       onMoment("day", now());
       onMoment("running", now());
     },
-    step(next, command) {
+    step(next, command, back = 1) {
       const before = now();
       state = next;
       const { from, commands } = replay;
-      replay = { from, commands: command ? [...commands, command] : commands.slice(0, -1) };
+      replay = { from, commands: command ? [...commands, command] : commands.slice(0, -back) };
       // Of others it would tell the player that they fight, and one could not avoid it by going back
       if (!before.state.battle && next.battle && isTurnOfPerson(before.state)) onMoment("battle", before);
       if (isMorning(before.state, next)) {

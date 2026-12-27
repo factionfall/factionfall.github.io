@@ -628,6 +628,8 @@ export const de = {
   "battle.speed.2": "» 2×",
   "battle.undo": "Zurücknehmen",
   "battle.undone": "Zurückgenommen.",
+  "battle.restart": "Letzten Zug neu (1×)",
+  "battle.restarted": "Dein letzter Zug beginnt von vorn. Das geht einmal je Kampf.",
   "battle.endTurn": "Zug beenden",
   "battle.wait": "Warten",
   "battle.defend": "Verteidigen",

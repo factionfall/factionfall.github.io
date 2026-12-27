@@ -619,6 +619,8 @@ export const en = {
   "battle.speed.2": "» 2×",
   "battle.undo": "Undo",
   "battle.undone": "Taken back.",
+  "battle.restart": "Redo last turn (1×)",
+  "battle.restarted": "Your last turn begins anew. That works once in a battle.",
   "battle.endTurn": "End turn",
   "battle.wait": "Wait",
   "battle.defend": "Defend",

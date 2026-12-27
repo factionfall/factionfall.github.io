@@ -22,14 +22,15 @@ export function playBattle(
   const ai = workerAi(story);
   const session = localSession({ rules: story, state, ai: ai.choose, onError: frame.onError });
   let decided = false;
-  const all: BattleEvent[] = [];
-  session.subscribe(({ events, view }) => {
-    // Only moves can be taken back, and nobody counts those
-    all.push(...battleEvents(events));
+  /** One entry for each update that was not taken back. */
+  const all: (readonly BattleEvent[])[] = [];
+  session.subscribe(({ events, view, undone }) => {
+    if (undone) all.splice(-undone.updates);
+    else all.push(battleEvents(events));
     const { battle } = view.state;
     if (decided || !battle?.winner) return;
     decided = true;
-    onDecided(battle, all);
+    onDecided(battle, all.flat());
   });
   const battle = openBattle(story, session, ai, frame);
   return {

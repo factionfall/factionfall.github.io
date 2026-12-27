@@ -21,8 +21,8 @@ export type LocalGame = {
   readonly ai: ChooseCommand;
   /** The AI failed or broke the rules. The game stands still then, so this must reach the player. */
   readonly onError: (error: unknown) => void;
-  /** Everything that happens, unseen by any player: for saves. Null: the last command was taken back. */
-  readonly onStep?: (state: GameState, command: Command | null) => void;
+  /** Everything that happens, unseen by any player: for saves. Null: the last commands were taken back, `back` of them. */
+  readonly onStep?: (state: GameState, command: Command | null, back?: number) => void;
 };
 
 export function localSession({ rules, state: initial, ai, onError, onStep }: LocalGame): Session {
@@ -31,6 +31,11 @@ export function localSession({ rules, state: initial, ai, onError, onStep }: Loc
   let viewer = firstViewer(initial);
   /** The states before the last commands that their player may still take back: one, but in a puzzle all of them. */
   let before: readonly GameState[] = [];
+  /** Updates of the battle so far, one for each command. */
+  let told = 0;
+  /** Where the last turns of the viewer began: this one and the one before. */
+  let turns: readonly { readonly state: GameState; readonly told: number }[] = [];
+  let restarted = false;
   let started = false;
   let closed = false;
   /** The AI plays the running battle for everyone, and nobody is told before it is decided. */
@@ -55,6 +60,19 @@ export function localSession({ rules, state: initial, ai, onError, onStep }: Loc
     );
   };
 
+  /** Not among people, who would have seen it, and not in a puzzle, where everything can be taken back anyway. */
+  const lastTurn = () => {
+    const { battle, world } = state;
+    if (restarted || world || quick || standIn || !battle || battle.winner || battle.deadline) return null;
+    if (activeFaction(state) !== viewer || !isHuman(viewer) || others().length > 0) return null;
+    // A move that can be taken back by itself is no reason to spend it on this turn
+    const untouched = turns.at(-1)?.state === (before[0] ?? state);
+    return turns.at(untouched ? -2 : -1) ?? null;
+  };
+  const turnBegins = () => {
+    if (state.battle && activeFaction(state) === viewer) turns = [...turns.slice(-1), { state, told }];
+  };
+
   const view = (): SessionView => {
     const seen = viewFor(rules, state, viewer);
     const legal = isHuman(viewer) && !standIn ? legalCommands(rules, seen, viewer) : [];
@@ -66,6 +84,7 @@ export function localSession({ rules, state: initial, ai, onError, onStep }: Loc
       attitudes: attitudes(),
       standIn,
       canUndo: before.length > 0,
+      canRestart: lastTurn() !== null,
     };
   };
 
@@ -96,6 +115,8 @@ export function localSession({ rules, state: initial, ai, onError, onStep }: Loc
     if (same && state.battle?.deadline) before = [...before, state];
     else before = same && revealsNothing(events) ? [state] : [];
     state = after;
+    told++;
+    if (events.some(({ type }) => type === "turnStarted")) turnBegins();
     onStep?.(state, command);
     // A battle among others: nothing of it is told, and there are hundreds of commands
     if (events.length > 0 || isWorldCommand(command) || view().state.battle) publish(events);
@@ -151,6 +172,7 @@ export function localSession({ rules, state: initial, ai, onError, onStep }: Loc
     }
   };
 
+  turnBegins();
   return {
     view,
     preview(command) {
@@ -176,8 +198,24 @@ export function localSession({ rules, state: initial, ai, onError, onStep }: Loc
       if (!last) return false;
       state = last;
       before = before.slice(0, -1);
+      told--;
       onStep?.(state, null);
-      tell({ events: [], view: view(), undone: true });
+      tell({ events: [], view: view(), undone: { updates: 1, turn: false } });
+      return true;
+    },
+    async restart() {
+      // As with `send`
+      await null;
+      if (closed) throw new Error("The session is closed");
+      const last = lastTurn();
+      if (!last) return false;
+      const updates = told - last.told;
+      ({ state, told } = last);
+      restarted = true;
+      before = [];
+      turns = [last];
+      onStep?.(state, null, updates);
+      tell({ events: [], view: view(), undone: { updates, turn: true } });
       return true;
     },
     async quick() {

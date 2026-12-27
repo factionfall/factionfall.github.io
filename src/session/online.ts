@@ -82,6 +82,7 @@ export function onlineSession(game: OnlineGame): OnlineSession | null {
       ...{ viewer, state: seen, active: activeFaction(state) },
       ...{ legal: legalCommands(rules, seen, viewer), attitudes: {}, standIn: false },
       canUndo: before.length > 0,
+      canRestart: false,
     };
   };
   const tell = (update: SessionUpdate) => {
@@ -181,9 +182,11 @@ export function onlineSession(game: OnlineGame): OnlineSession | null {
       state = last;
       before = before.slice(0, -1);
       held = held.slice(0, -1);
-      tell({ events: [], view: view(), undone: true });
+      tell({ events: [], view: view(), undone: { updates: 1, turn: false } });
       return true;
     },
+    // The other side has seen it
+    restart: async () => false,
     // Nobody plays for the other one
     quick: async () => false,
     finishTurn: async () => false,

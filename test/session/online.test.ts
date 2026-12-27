@@ -89,7 +89,7 @@ test("a move stays at home until it can no longer be taken back", async () => {
   await settle();
   assert.equal(log.length, 0);
   assert.equal(await session.undo(), true);
-  assert.equal(updates.at(-1)?.undone, true);
+  assert.deepEqual(updates.at(-1)?.undone, { updates: 1, turn: false });
   await session.send(move(session));
   await session.send(end("a1"));
   await waitFor(() => log.length === 1);

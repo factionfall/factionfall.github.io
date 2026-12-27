@@ -441,7 +441,7 @@ The board of a battle can be drawn anew each time (`boards`): the same for both 
 | One mistake ruins 3 hours | Autosave each turn, **go back up to 10 turns**; routed instead of dead; heroes return |
 | What can that squad do to me? | Health, damage and armour stand on the token, a bow with the range marks whoever strikes from a distance; bigger figures take more, bigger weapons deal more; a tap shows where it can go and strike in its next turn, enemies too |
 | No idea what a good move is | "Suggest" shows the turn the strongest AI would play, with the same preview |
-| Slip of the finger | Every command takes two taps, or carrying the figure, with a preview before it counts; carried back to its place it stays; undo a move as long as the squad can still act |
+| Slip of the finger | Every command takes two taps, or carrying the figure, with a preview before it counts; carried back to its place it stays; undo a move as long as the squad can still act. Once in a battle against the AI the last turn begins anew, with everything that has happened since (menu, key R): an attack thought better of, or an answer nobody saw coming. Luck stays the same, so the same command does the same again. Not in puzzles, where everything can be taken back, nor among people |
 | The AI cheats | It sees and pays the same as you. If a difficulty level gives bonuses, the menu lists them |
 | Long won, still 2 hours to go | Rivals offer surrender once you clearly dominate; the story can set an end, as the tide does in The Great Ebb |
 | Tedious routine | Quick battle, build queues, "next hero who can move" button |

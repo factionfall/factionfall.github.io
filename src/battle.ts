@@ -146,7 +146,7 @@ export function openBattle(
     onShown(update) {
       shown = update.view;
       frame = null;
-      if (update.undone) screen.tellUndone();
+      if (update.undone) screen.tellUndone(update.undone.turn);
       screen.update(shown);
       screen.setAutomatic(automatic.has(shown.viewer));
       choose(NOTHING);
@@ -408,6 +408,11 @@ export function openBattle(
         if (skipped() || !shown.canUndo) return;
         choose(NOTHING);
         session.undo().catch(onError);
+      },
+      onRestart() {
+        if (skipped() || !shown.canRestart) return;
+        choose(NOTHING);
+        session.restart().catch(onError);
       },
       onBoon(boon) {
         const command = shown.legal.find((one) => one.type === "takeBoon" && one.boon === boon);

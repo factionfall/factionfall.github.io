@@ -30,6 +30,7 @@ const viewOf = (state: GameState): SessionUpdate["view"] => ({
   attitudes: {},
   standIn: false,
   canUndo: false,
+  canRestart: false,
 });
 
 function battleIn(state: GameState): BattleState {

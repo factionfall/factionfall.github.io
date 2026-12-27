@@ -21,6 +21,8 @@ export type SessionView = {
   readonly standIn: boolean;
   /** Whether the viewer can take back their last command. */
   readonly canUndo: boolean;
+  /** Whether the viewer can still begin their last turn anew: once in a battle, and only against the AI. */
+  readonly canRestart: boolean;
 };
 
 /**
@@ -33,8 +35,11 @@ export type SessionUpdate = {
   readonly view: SessionView;
   /** Only with a new `viewer`: what they would have seen since they last had the device, in order. */
   readonly missed?: readonly GameEvent[];
-  /** The last command was taken back: the view is the one before it, and there are no events. */
-  readonly undone?: true;
+  /**
+   * The last updates were taken back, that many of them: the view is the one before, and there are no events. `turn`: a
+   * whole turn with everything after it, not only a move.
+   */
+  readonly undone?: { readonly updates: number; readonly turn: boolean };
 };
 
 export type SendResult = { readonly ok: true } | { readonly ok: false; readonly reason: Refusal };
@@ -52,6 +57,11 @@ export type Session = {
   send(command: Command): Promise<SendResult>;
   /** Takes back the last command, as long as `canUndo`. Answers whether it did; the update comes before that. */
   undo(): Promise<boolean>;
+  /**
+   * Takes back the last turn of the viewer and what the others have done since, as long as `canRestart`. With luck and
+   * all: the same command would do the same again.
+   */
+  restart(): Promise<boolean>;
   /**
    * The AI plays the battle to its end for everyone, at the level of battles among AIs (GAME_DESIGN §6). Comes as a
    * single update without events, once it is decided. False: there is none to play.
