@@ -172,6 +172,20 @@ const places = {
     sky: { above: "#6c7f98", side: "#b4c4d0", below: "#38443c", strength: 112 },
     air: [{ ...pollen, colours: ["#cfe4ff", "#fff0a0"] }],
   },
+  // The last hour of the day: long shadows, and everything glows
+  "red-pit": {
+    ...{ background: "#2c1c22", haze: "#ffa878" },
+    sun: { colour: "#ffc48c", from: [-20, 14, 8], strength: 114 },
+    sky: { above: "#9484b8", side: "#ffb088", below: "#5c3830", strength: 108 },
+    air: [{ ...pollen, colours: ["#ffd0a0", "#ff9c70"] }],
+  },
+  // A clearing in the morning, and what falls from the trees shines
+  "heal-grove": {
+    ...{ background: "#1a2c26", haze: "#c8f0b0" },
+    sun: { colour: "#fff4cc", from: [12, 26, 14], strength: 104 },
+    sky: { above: "#a8d8c8", side: "#f0f4c0", below: "#48603c", strength: 114 },
+    air: [{ ...pollen, colours: ["#ffd0e4", "#fff0b8", "#c8ffb0"] }],
+  },
   // Night, and what is written on the ground shines
   runes: {
     ...{ background: "#141a30", haze: "#8fa4ff" },
@@ -260,6 +274,8 @@ const lent = {
   ...{ "drill-fuse": places.powder, "drill-bridge": places.bridges },
   ...{ "drill-boulders": places.quarry, "drill-red-runes": places.runes },
   ...{ "drill-gold-runes": places.runes, "drill-craters": places.starfall },
+  ...{ "drill-red-sand": places["red-pit"], "drill-orchard": places["heal-grove"] },
+  "drill-pond": places["thunder-ponds"],
   "riddle-brink-place": places.brink,
   "riddle-slide-place": places.lake,
   "riddle-gate-place": places.portals,
@@ -304,6 +320,12 @@ const lent = {
   ...{ "riddle-nudge-place": places.quarry, "riddle-hot-cold-place": places.lake },
   ...{ "riddle-skittles-place": places.quarry, "riddle-millstones-place": places.quarry },
   ...{ "riddle-curling-place": places.lake, "riddle-rockslide-place": places.quarry },
+  "riddle-red-edge-place": places["red-pit"],
+  "riddle-red-carpet-place": places["red-pit"],
+  "riddle-red-hot-place": places["red-pit"],
+  "riddle-splash-place": places["thunder-ponds"],
+  "riddle-thunderclap-place": places["thunder-ponds"],
+  "riddle-two-ponds-place": places["thunder-ponds"],
 };
 
 export const moods: Readonly<Record<string, MoodDef>> = { ...places, ...lent };

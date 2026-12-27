@@ -34,6 +34,13 @@ export const theme = {
     },
     cinders: { fill: "#5a4548", line: "#2d2025", surface: "cobbles", other: "#7a4a3a", grows: ["stones"] },
     sand: { fill: "#d8b878", line: "#8b6a3e", surface: "drifted", other: "#c9a062", grows: ["pebbles"] },
+    "red-sand": {
+      fill: "#a9432f",
+      line: "#ffb089",
+      surface: "drifted",
+      other: "#c25a3a",
+      grows: ["pebbles"],
+    },
     dunes: {
       ...{ fill: "#c59c5c", line: "#7c5a32", texture: "reeds", surface: "drifted", other: "#d8b47a" },
       grows: ["mounds", "tufts"],

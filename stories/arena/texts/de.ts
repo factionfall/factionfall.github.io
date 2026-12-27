@@ -26,6 +26,7 @@ export const de = {
   "terrain.rune-shield": "Blaue Rune",
   "terrain.rune-might": "Rote Rune",
   "terrain.rune-ward": "Goldene Rune",
+  "terrain.red-sand": "Roter Sand",
   "terrain.shallows": "Flaches Wasser",
   "terrain.dead-rune": "Erloschene Rune",
   "terrain.moss": "Moos",
@@ -58,6 +59,7 @@ export const de = {
   "obstacle.ballista": "Balliste",
   "obstacle.ballista-last": "Balliste (letzter Bolzen)",
   "obstacle.ballista-empty": "Leere Balliste",
+  "obstacle.heal-tree": "Heilbaum",
   "obstacle.war-banner": "Kriegsbanner",
   "obstacle.gong": "Gong",
   "obstacle.gong-last": "Gong (letzter Schlag)",
@@ -123,6 +125,8 @@ export const de = {
   "map.muster": "Das Fahnenfeld",
   "map.temple": "Der Tempel der Gongs",
   "map.thunder-ponds": "Die Gewitterteiche",
+  "map.red-pit": "Die rote Grube",
+  "map.heal-grove": "Der Hain der Heilbäume",
   "map.runes": "Das Runenfeld",
   "map.quarry": "Der Steinbruch",
   "map.witch-kitchen": "Die Hexenküche",
@@ -197,6 +201,9 @@ export const de = {
   "map.drill-red-runes": "Zwei rote Runen",
   "map.drill-gold-runes": "Drei goldene Runen",
   "map.drill-craters": "Das Kraterfeld",
+  "map.drill-red-sand": "Ein Streifen roter Sand",
+  "map.drill-orchard": "Der Heilbaum",
+  "map.drill-pond": "Der Teich",
   "battle.windblown": "Der Windstoß",
   "battle.windblown.lesson":
     "Nach jeder zweiten Runde weht der Wind alle zwei Felder zum Abgrund. Stoß die Zwerge vorher nah an die Kante. Wer verteidigt oder im Schutz der Säule steht, bleibt stehen.",
@@ -254,6 +261,18 @@ export const de = {
   "battle.dug-in": "Eingegraben",
   "battle.dug-in.lesson":
     "Schützen gegen Schützen: Wer in einem Krater steht, bekommt ein Viertel weniger Schaden. Bleib darin und lass die anderen im Freien stehen.",
+  "battle.red-ground": "Roter Boden",
+  "battle.red-ground.lesson":
+    "Wer auf rotem Sand steht, teilt 30 % mehr aus und steckt 30 % mehr ein. Bleib davor stehen und schieß, solange die Orks darauf stehen.",
+  "battle.in-the-shade": "Im Schatten",
+  "battle.in-the-shade.lesson":
+    "Wer seinen Zug neben dem Heilbaum beendet, bekommt 5 Leben zurück. Bleib mit allen dreien dort und lass die Orks kommen.",
+  "battle.wet-feet": "Nasse Füße",
+  "battle.wet-feet.lesson":
+    "Ein Blitz trifft alle, die im selben Wasser stehen. Warte, bis die Orks im Teich sind, und tritt dann den Blitzkrug hinein. Bleib selbst im Trockenen.",
+  "battle.take-aim": "Angesagt",
+  "battle.take-aim.lesson":
+    "Der Kriegsherr sagt an, wohin er schlägt: Die Felder leuchten, und in seinem nächsten Zug trifft es alle, die noch dort stehen. Geh vorher weg.",
   "battle.masterstroke": "Der Meisterschlag",
   "battle.masterstroke.lesson":
     "Der Drachentöter lädt drei Züge lang auf. Feuere ihn erst an, wenn er so weit ist: Beides zählt zusammen.",
@@ -438,6 +457,30 @@ export const de = {
   "battle.riddle-rockslide": "Steinschlag",
   "battle.riddle-rockslide.lesson":
     "Ein Stein, eine Balliste, eine Faust. Drei Gegner, und jeder braucht etwas anderes.",
+  "map.riddle-red-edge-place": "Am roten Rand",
+  "battle.riddle-red-edge": "Am roten Rand",
+  "battle.riddle-red-edge.lesson":
+    "Drei Orks, drei Untote und viel roter Sand. Einer der Untoten steht zu nah am Abgrund.",
+  "map.riddle-splash-place": "Falsche Fährte",
+  "battle.riddle-splash": "Falsche Fährte",
+  "battle.riddle-splash.lesson":
+    "Zwei Zwerge mit nassen Füßen, und ein Blitzkrug steht bereit. Muss es wirklich der Blitz sein?",
+  "map.riddle-red-carpet-place": "Roter Teppich",
+  "battle.riddle-red-carpet": "Roter Teppich",
+  "battle.riddle-red-carpet.lesson":
+    "Zwei Ehrengäste auf dem roten Teppich. Einer bekommt den Stein. Und wo stehst du selbst?",
+  "map.riddle-red-hot-place": "Heißer Sand",
+  "battle.riddle-red-hot": "Heißer Sand",
+  "battle.riddle-red-hot.lesson":
+    "Das Fass reicht nicht für beide, und der Pfeil allein ist zu schwach. Es kommt auf den Boden an.",
+  "map.riddle-thunderclap-place": "Donnerschlag",
+  "battle.riddle-thunderclap": "Donnerschlag",
+  "battle.riddle-thunderclap.lesson":
+    "Ein Krug, ein Stein und zwei Dämonen. Wer rollt was, und wer muss vorher noch umziehen?",
+  "map.riddle-two-ponds-place": "Zwei Teiche",
+  "battle.riddle-two-ponds": "Zwei Teiche",
+  "battle.riddle-two-ponds.lesson":
+    "Drei Untote, ein Krug. Zwei erwischt der Blitz, wenn er im richtigen Teich einschlägt. Der dritte braucht etwas Warmes.",
   "doctrine.trappers": "Fallensteller",
   "doctrine.trappers.info":
     "Sie bringen Stacheln mit und wollen dich hineinstoßen. Halte Abstand, oder stoß zuerst.",
@@ -477,6 +520,15 @@ export const de = {
   "doctrine.storm-callers": "Gewitterrufer",
   "doctrine.storm-callers.info":
     "Viele Schützen, dazu Wasser und Blitzkrüge. Wer nass wird, wird getroffen: Bleib auf trockenem Boden oder schieß zuerst.",
+  "doctrine.pit-fighters": "Grubenkämpfer",
+  "doctrine.pit-fighters.info":
+    "Lauter Nahkämpfer, dazu roter Sand, auf dem jeder Schlag mehr zählt. Lock sie hinein und schlag von außen zu, oder sei zuerst dort.",
+  "doctrine.tree-wardens": "Baumhüter",
+  "doctrine.tree-wardens.info":
+    "Sie bringen einen Heilbaum mit, neben dem sie wieder zu Kräften kommen. Stoß sie von ihm weg, oder zünde ihn an.",
+  "doctrine.wreckers": "Abrisstrupp",
+  "doctrine.wreckers.info":
+    "Sie treten alles, was rollt: Felsbrocken und Pulverfässer. Halte Abstand, oder tritt zuerst.",
   "doctrine.quarrymen": "Steinbrecher",
   "doctrine.quarrymen.info":
     "Wächter und Recken, dazu Rollsteine auf dem Feld. Steh nicht in einer Reihe mit einem Stein, oder stell dich direkt dahinter: Ohne Anlauf trifft er nicht.",
@@ -587,6 +639,15 @@ export const de = {
   "law.rune-magic": "Runenzauber",
   "law.rune-magic.info":
     "In jeder Hälfte leuchten drei Runen: Blau gibt einen Schild, Rot einen doppelt starken Angriff, Gold wehrt den nächsten Treffer ab.",
+  "law.battle-fever": "Kampffieber",
+  "law.battle-fever.info":
+    "Überall liegt roter Sand: Wer darauf steht, richtet 30 % mehr Schaden an und steckt ebenso viel mehr ein.",
+  "law.orchard": "Obstgarten",
+  "law.orchard.info":
+    "Vor jeder Armee steht ein Heilbaum: Wer seinen Zug daneben beendet, bekommt 5 Leben zurück. Feuer verbrennt ihn.",
+  "law.stormy-night": "Sturmnacht",
+  "law.stormy-night.info":
+    "Nebel kommt und geht, und nach jeder dritten Runde schiebt eine Böe alle um ein Hex weiter. Wer verteidigt, bleibt stehen.",
   "law.downpour": "Wolkenbruch",
   "law.downpour.info":
     "Überall steht Wasser, und Blitzkrüge stehen bereit. Feuer brennt darin nicht, aber ein Blitz trifft alle, die im selben Wasser stehen.",

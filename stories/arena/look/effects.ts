@@ -351,6 +351,19 @@ export const effects: EffectsLook = {
         ...{ from: [1.9, 0.15], ring: true, up: 0.9, turns: 0.12 },
       },
     ],
+    // As far as it helps, like the banner
+    "heal-tree": [
+      {
+        ...{
+          many: 18,
+          colours: ["#f4ffd8", "#a8f08a", "#ffb8d8"],
+          size: [0.4, 0.16],
+          lasts: 2600,
+          glows: true,
+        },
+        ...{ from: [1.9, 0.15], ring: true, up: 0.7, turns: 0.08 },
+      },
+    ],
     // Seen from afar that something is to be had here
     chest: [
       {

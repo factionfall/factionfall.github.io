@@ -192,6 +192,30 @@ const grounds = {
       "d0 d0 d0 d0 d0 d0 d0 d0",
     ],
   },
+  // Whoever stands on the red sand takes more, and gives more
+  pit: {
+    legend: { d: "sand", e: "red-sand", x: "abyss", r: "rubble" },
+    rows: [
+      "d0 d0 d0 e0 e0 d0 d0 d0",
+      "d0 d0 r0 d0 e0 e0 d0 x0",
+      "d0 d0 d0 e0 e0 d0 d0 d0",
+      "d0 d0 d0 d0 e0 e0 r0 d0",
+      "d0 d0 d0 e0 d0 d0 e0 d0",
+      "d0 r0 d0 d0 d0 x0 d0 d0",
+    ],
+  },
+  // Two ponds: lightning finds everybody in the same one
+  ponds: {
+    legend: { g: "moss", a: "shallows", x: "abyss", t: "thicket" },
+    rows: [
+      "g0 g0 g0 g0 a0 a0 g0 g0",
+      "g0 g0 g0 a0 a0 a0 g0 x0",
+      "g0 t0 g0 g0 g0 a0 g0 g0",
+      "g0 g0 g0 g0 g0 g0 a0 a0",
+      "g0 g0 g0 a0 g0 a0 a0 g0",
+      "g0 g0 a0 a0 g0 g0 g0 g0",
+    ],
+  },
 } satisfies Readonly<Record<string, Pick<MapDef, "legend" | "rows">>>;
 
 const obstacle = (id: string, column: number, row: number) => ({ obstacle: id, column, row });
@@ -464,6 +488,24 @@ export const puzzleMaps = [
     ...grounds.quarry,
     obstacles: [obstacle("boulder", 5, 5), obstacle("ballista-last", 2, 1)],
   },
+  { id: "riddle-red-edge-place", ...grounds.pit, obstacles: [obstacle("boulder", 5, 2)] },
+  {
+    id: "riddle-splash-place",
+    ...grounds.ponds,
+    obstacles: [obstacle("storm-jar", 4, 4), obstacle("barrel", 2, 1)],
+  },
+  { id: "riddle-red-carpet-place", ...grounds.pit, obstacles: [obstacle("boulder", 3, 1)] },
+  {
+    id: "riddle-red-hot-place",
+    ...grounds.pit,
+    obstacles: [obstacle("barrel", 2, 4), obstacle("thorn-post", 4, 3)],
+  },
+  {
+    id: "riddle-thunderclap-place",
+    ...grounds.ponds,
+    obstacles: [obstacle("storm-jar", 5, 2), obstacle("boulder", 3, 2)],
+  },
+  { id: "riddle-two-ponds-place", ...grounds.ponds, obstacles: [obstacle("storm-jar", 4, 4)] },
 ] satisfies MapDef[];
 
 export const puzzles = [
@@ -983,5 +1025,59 @@ export const puzzles = [
       ],
     },
     defender: { faction: "orcs", squads: [hurt("orcs.hurler", 7, 2, 16), hurt("orcs.hunter", 3, 4, 16)] },
+  },
+  // Red sand, and lightning in the ponds
+  {
+    ...{ id: "riddle-red-edge", map: "riddle-red-edge-place", puzzle: true },
+    attacker: {
+      faction: "orcs",
+      squads: [at("orcs.basher", 3, 1), at("orcs.shaman", 2, 4), at("orcs.brewer", 0, 1)],
+    },
+    defender: {
+      faction: "necromancers",
+      squads: [
+        hurt("necromancers.skeleton", 5, 3, 8),
+        hurt("necromancers.archer", 6, 1, 20),
+        hurt("necromancers.boneguard", 3, 3, 6),
+      ],
+    },
+  },
+  {
+    ...{ id: "riddle-splash", map: "riddle-splash-place", puzzle: true },
+    attacker: { faction: "demons", squads: [at("demons.tormentor", 0, 3), at("demons.spitter", 1, 3)] },
+    defender: {
+      faction: "dwarves",
+      squads: [hurt("dwarves.shieldbearer", 6, 3, 10), hurt("dwarves.hookman", 5, 1, 11)],
+    },
+  },
+  {
+    ...{ id: "riddle-red-carpet", map: "riddle-red-carpet-place", puzzle: true },
+    attacker: { faction: "demons", squads: [at("demons.tormentor", 2, 5), at("demons.horned", 1, 0)] },
+    defender: { faction: "humans", squads: [hurt("humans.lancer", 4, 4, 7), hurt("humans.guard", 4, 3, 5)] },
+  },
+  {
+    ...{ id: "riddle-red-hot", map: "riddle-red-hot-place", puzzle: true },
+    attacker: { faction: "orcs", squads: [at("orcs.hunter", 2, 0), at("orcs.shaman", 3, 5)] },
+    defender: {
+      faction: "dwarves",
+      squads: [hurt("dwarves.marksman", 6, 0, 11), hurt("dwarves.runesmith", 4, 1, 15)],
+    },
+  },
+  {
+    ...{ id: "riddle-thunderclap", map: "riddle-thunderclap-place", puzzle: true },
+    attacker: { faction: "dwarves", squads: [at("dwarves.hookman", 3, 5), at("dwarves.shieldbearer", 2, 3)] },
+    defender: { faction: "demons", squads: [hurt("demons.imp", 4, 0, 10), hurt("demons.fiend", 6, 1, 10)] },
+  },
+  {
+    ...{ id: "riddle-two-ponds", map: "riddle-two-ponds-place", puzzle: true },
+    attacker: { faction: "demons", squads: [at("demons.tormentor", 2, 3), at("demons.spitter", 0, 2)] },
+    defender: {
+      faction: "necromancers",
+      squads: [
+        hurt("necromancers.boneguard", 6, 4, 5),
+        hurt("necromancers.reaper", 6, 1, 10),
+        hurt("necromancers.boneguard", 6, 0, 8),
+      ],
+    },
   },
 ] satisfies BattleDef[];

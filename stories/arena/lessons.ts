@@ -7,6 +7,8 @@ const more = { d: "sand", p: "spikes", r: "grate", u: "dunes", o: "moon-gate", w
 const latest = { b: "brambles", k: "planks", t: "thicket" };
 const rare = { w: "webs", q: "spring" };
 const runes = { m: "rune-might", v: "rune-ward", c: "crater" };
+const red = { d: "sand", e: "red-sand" };
+const pond = { g: "moss", a: "shallows" };
 
 export const maps = [
   {
@@ -420,6 +422,44 @@ export const maps = [
       "d0 d0 c0 c0 d0 d0 d0 d0 d0 d0",
       "d0 d0 d0 d0 d0 d0 d0 d0 d0 d0",
     ],
+  },
+  // Whoever comes has to cross it
+  {
+    id: "drill-red-sand",
+    legend: red,
+    rows: [
+      "d0 d0 d0 d0 e0 e0 d0 d0 d0 d0",
+      "d0 d0 d0 d0 e0 e0 e0 d0 d0 d0",
+      "d0 d0 d0 e0 e0 e0 d0 d0 d0 d0",
+      "d0 d0 d0 d0 e0 e0 e0 d0 d0 d0",
+      "d0 d0 d0 d0 e0 e0 d0 d0 d0 d0",
+    ],
+  },
+  // Room for three around the tree, and nobody behind it
+  {
+    id: "drill-orchard",
+    legend: { g: legend.g },
+    rows: [
+      "g0 g0 g0 g0 g0 g0 g0 g0 g0",
+      "g0 g0 g0 g0 g0 g0 g0 g0 g0",
+      "g0 g0 g0 g0 g0 g0 g0 g0 g0",
+      "g0 g0 g0 g0 g0 g0 g0 g0 g0",
+      "g0 g0 g0 g0 g0 g0 g0 g0 g0",
+    ],
+    obstacles: [{ obstacle: "heal-tree", column: 2, row: 2 }],
+  },
+  // The enemies wade through the pond, and the jar rolls right into it
+  {
+    id: "drill-pond",
+    legend: pond,
+    rows: [
+      "g0 g0 g0 g0 g0 g0 g0 g0 g0 g0",
+      "g0 g0 g0 g0 g0 a0 a0 g0 g0 g0",
+      "g0 g0 g0 g0 a0 a0 a0 g0 g0 g0",
+      "g0 g0 g0 g0 g0 a0 a0 g0 g0 g0",
+      "g0 g0 g0 g0 g0 g0 g0 g0 g0 g0",
+    ],
+    obstacles: [{ obstacle: "storm-jar", column: 3, row: 2 }],
   },
 ] satisfies MapDef[];
 
@@ -857,5 +897,55 @@ export const lessons = [
       faction: "darkelves",
       squads: [at("darkelves.archer", 8, 1), at("darkelves.archer", 8, 2), at("darkelves.archer", 8, 3)],
     },
+  },
+  {
+    ...{ id: "red-ground", map: "drill-red-sand", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [at("humans.crossbow", 1, 1), at("humans.crossbow", 1, 3), at("humans.guard", 2, 2)],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [at("orcs.brawler", 7, 1), at("orcs.brawler", 7, 2), at("orcs.brawler", 7, 3)],
+    },
+  },
+  {
+    ...{ id: "in-the-shade", map: "drill-orchard", practice: true },
+    attacker: {
+      faction: "dwarves",
+      squads: [
+        at("dwarves.shieldbearer", 2, 1),
+        at("dwarves.shieldbearer", 2, 3),
+        at("dwarves.marksman", 1, 2),
+      ],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [at("orcs.brawler", 7, 1), at("orcs.brawler", 7, 2), at("orcs.brawler", 7, 3)],
+    },
+  },
+  {
+    ...{ id: "wet-feet", map: "drill-pond", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [at("humans.swordsman", 2, 2), at("humans.crossbow", 1, 1), at("humans.crossbow", 1, 3)],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [at("orcs.brawler", 7, 1), at("orcs.brawler", 7, 2), at("orcs.brawler", 7, 3)],
+    },
+  },
+  {
+    ...{ id: "take-aim", map: "drill-yard", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [
+        at("humans.swordsman.2", 2, 2),
+        at("humans.guard.2", 2, 3),
+        at("humans.crossbow.2", 0, 1),
+        at("humans.crossbow.2", 0, 4),
+      ],
+    },
+    defender: { faction: "orcs", squads: [at("orcs.warlord", 7, 2)] },
   },
 ] satisfies BattleDef[];

@@ -32,6 +32,8 @@ export const terrain = [
   { id: "rune-might", moveCost: 1, grants: { use: "rouse", percent: 100, to: "dead-rune" } },
   { id: "rune-ward", moveCost: 1, grants: { use: "ward", hits: 1, to: "dead-rune" } },
   { id: "dead-rune", moveCost: 1 },
+  // Where every blow counts for more, on either side: strike from it, or wait until somebody has to stand in it
+  { id: "red-sand", moveCost: 1, fierce: 30 },
   // On the hills
   { id: "heath", moveCost: 1 },
   { id: "thicket", moveCost: 2, cover: 25 },
@@ -86,6 +88,8 @@ export const obstacles = [
   { id: "ballista-empty", burns: { harm: 5, rounds: 1 } },
   // As much as a blow from the flank. Cloth and wood: whoever cannot get there burns it down
   { id: "war-banner", rallies: 25, burns: { harm: 5, rounds: 1 } },
+  // Half of what a spring gives, but every turn: worth holding, and worth burning down
+  { id: "heal-tree", shelter: 25, soothes: 5, burns: { harm: 5, rounds: 1 } },
   // Two strokes each. It hurts nobody by itself: what counts is what lies behind those around it
   { id: "gong", booms: { radius: 2, force: 2, leaves: "gong-last" } },
   { id: "gong-last", booms: { radius: 2, force: 2, leaves: "gong-cracked" } },

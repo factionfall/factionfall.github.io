@@ -378,6 +378,30 @@ export const boards = [
       { terrain: "abyss", count: [0, 1], size: [2, 2], columns: [5, 6] },
     ],
   },
+  // Red sand in the middle: strike from it and be struck, or stay outside and wait for whoever steps in?
+  {
+    id: "red-pit",
+    ...{ columns: 14, rows: 10, ground: "sand" },
+    features: [
+      { terrain: "red-sand", count: [2, 2], size: [5, 7], columns: [4, 6] },
+      { obstacle: "wall", count: [1, 1], size: [1, 2], columns: [3, 5], upright: true },
+      { obstacle: "barrel", count: [1, 1], columns: [4, 6] },
+      { obstacle: "pillar", count: [0, 1], columns: [4, 6] },
+      { terrain: "dunes", count: [1, 1], size: [2, 3], columns: [3, 5] },
+    ],
+  },
+  // Trees that heal whoever rests beside them: hold the place, or burn it down so that nobody has it?
+  {
+    id: "heal-grove",
+    ...{ columns: 14, rows: 10, ground: "moss" },
+    features: [
+      { obstacle: "heal-tree", count: [2, 2], columns: [4, 6] },
+      { obstacle: "barrel", count: [1, 2], columns: [4, 6] },
+      { terrain: "thicket", count: [1, 2], size: [2, 3], columns: [3, 6] },
+      { terrain: "mud", count: [1, 1], size: [2, 4], columns: [4, 6] },
+      { terrain: "abyss", count: [0, 1], size: [1, 2], columns: [5, 6] },
+    ],
+  },
   // Ponds with a way round them: straight through the water is shorter, until somebody has a jar
   {
     id: "thunder-ponds",
@@ -610,6 +634,11 @@ export const ladder = {
         ...{ terrain, count: [1, 1] as const, columns: [4, 6] as const },
       })),
     },
+    // Red sand on every board: nobody has to step on it, but whoever does strikes first and hard
+    { id: "battle-fever", features: [{ terrain: "red-sand", count: [2, 3], size: [3, 5], columns: [3, 7] }] },
+    { id: "orchard", features: [{ obstacle: "heal-tree", count: [1, 1], columns: [4, 6] }] },
+    // Two that each are known by themselves: nobody sees far, and nobody stays where they are
+    { id: "stormy-night", mist: { every: 2, sight: 2 }, wind: { every: 3, force: 1, blows: [1, 4, 2, 5] } },
     // Slow ground, but whoever is in it is harder to hit
     {
       id: "downpour",
@@ -752,6 +781,25 @@ export const ladder = {
         roles: [CHAMPION, SHOOTER, CHAMPION, CASTER, FIGHTER, SHOOTER, CHAMPION],
         features: [{ terrain: "spring", count: [1, 2], size: [1, 2], columns: [5, 6] }],
       },
+      // Three that fight for a place, or against everything that stands
+      {
+        id: "pit-fighters",
+        roles: [FIGHTER, CHAMPION, SKIRMISHER, FIGHTER, CHAMPION, GUARD, SHOOTER],
+        features: [{ terrain: "red-sand", count: [1, 2], size: [4, 6], columns: [4, 6] }],
+      },
+      {
+        id: "tree-wardens",
+        roles: [CHAMPION, SHOOTER, GUARD, CHAMPION, SHOOTER, GUARD, CHAMPION],
+        features: [{ obstacle: "heal-tree", count: [1, 1], columns: [5, 6] }],
+      },
+      {
+        id: "wreckers",
+        roles: [CHAMPION, SPECIALIST, GUARD, CHAMPION, SPECIALIST, SKIRMISHER, FIGHTER],
+        features: [
+          { obstacle: "boulder", count: [1, 1], columns: [4, 6] },
+          { obstacle: "barrel", count: [2, 2], columns: [4, 6] },
+        ],
+      },
       // Whatever somebody has built up, now they have to find its weakness
       { id: "mirror", roles: [FIGHTER, SHOOTER, GUARD, CASTER, CHAMPION], mirror: true },
       // Two that come with more or with fewer than usual
@@ -843,6 +891,8 @@ export const ladder = {
       "quarry",
       "runes",
       "thunder-ponds",
+      "red-pit",
+      "heal-grove",
     ],
   },
   // From battle 3 on: before that every gem is needed for the army. The prizes follow how rarely it happens by itself
@@ -936,6 +986,8 @@ export const ladder = {
           "quarry",
           "runes",
           "thunder-ponds",
+          "red-pit",
+          "heal-grove",
         ],
         joins: [],
         reward: gems(13),
@@ -983,6 +1035,8 @@ export const ladder = {
         "muster",
         "runes",
         "thunder-ponds",
+        "red-pit",
+        "heal-grove",
       ],
       joins: [],
       reward: gems(7),
@@ -1011,6 +1065,8 @@ export const ladder = {
         "quarry",
         "runes",
         "thunder-ponds",
+        "red-pit",
+        "heal-grove",
       ],
       joins: [],
       reward: gems(9),
@@ -1043,6 +1099,8 @@ export const ladder = {
         "garden",
         "runes",
         "thunder-ponds",
+        "red-pit",
+        "heal-grove",
       ],
       joins: [],
       reward: gems(12),
@@ -1074,6 +1132,8 @@ export const ladder = {
         "quarry",
         "runes",
         "thunder-ponds",
+        "red-pit",
+        "heal-grove",
       ],
       joins: [],
       reward: gems(13),

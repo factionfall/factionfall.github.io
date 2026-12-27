@@ -673,6 +673,46 @@ export const models: ModelsLook = {
         }),
       ],
     },
+    // A bent trunk under a round crown of blossoms, with fruits that shine
+    "heal-tree": {
+      ...{ shines: true, turn: 0 },
+      extra: [
+        { shape: "limb", bone: "", paint: "#6b4a33", from: [0, 0, 0], to: [0.1, 0.9, 0], width: [0.2, 0.14] },
+        {
+          shape: "limb",
+          bone: "",
+          paint: "#6b4a33",
+          from: [0.1, 0.85, 0],
+          to: [-0.02, 1.6, 0],
+          width: [0.14, 0.1],
+        },
+        ...(
+          [
+            [0, 1.95, 0, 0.62],
+            [0.42, 1.68, 0.16, 0.42],
+            [-0.44, 1.7, 0.1, 0.42],
+            [0.05, 1.66, -0.42, 0.44],
+            [0, 1.62, 0.42, 0.38],
+          ] as const
+        ).map(([x, y, z, size], index) => ({
+          ...{ shape: "ball" as const, bone: "" },
+          paint: index % 2 === 0 ? ("#f29ac0" as const) : ("#ffc2dc" as const),
+          ...{ at: [x, y, z] as const, size: [size, size * 0.82, size] as const },
+        })),
+        ...(
+          [
+            [0.5, 1.36, 0.42],
+            [-0.52, 1.4, 0.36],
+            [0.1, 1.3, 0.72],
+            [-0.2, 1.34, -0.66],
+            [0.62, 1.42, -0.24],
+          ] as const
+        ).map((at) => ({
+          ...{ shape: "ball" as const, bone: "", paint: "#c8ff8a" as const },
+          ...{ at, size: [0.1, 0.12, 0.1] as const },
+        })),
+      ],
+    },
     // Not quite round, with a band that shows that it rolls
     boulder: {
       turn: 0,

@@ -26,6 +26,7 @@ export const en = {
   "terrain.rune-shield": "Blue rune",
   "terrain.rune-might": "Red rune",
   "terrain.rune-ward": "Golden rune",
+  "terrain.red-sand": "Red sand",
   "terrain.shallows": "Shallow water",
   "terrain.dead-rune": "Spent rune",
   "terrain.moss": "Moss",
@@ -58,6 +59,7 @@ export const en = {
   "obstacle.ballista": "Ballista",
   "obstacle.ballista-last": "Ballista (last bolt)",
   "obstacle.ballista-empty": "Empty ballista",
+  "obstacle.heal-tree": "Healing tree",
   "obstacle.war-banner": "War banner",
   "obstacle.gong": "Gong",
   "obstacle.gong-last": "Gong (last stroke)",
@@ -121,6 +123,8 @@ export const en = {
   "map.muster": "The field of banners",
   "map.temple": "The temple of gongs",
   "map.thunder-ponds": "The thunder ponds",
+  "map.red-pit": "The red pit",
+  "map.heal-grove": "The healing grove",
   "map.runes": "The field of runes",
   "map.quarry": "The quarry",
   "map.witch-kitchen": "The witch’s kitchen",
@@ -195,6 +199,9 @@ export const en = {
   "map.drill-red-runes": "Two red runes",
   "map.drill-gold-runes": "Three golden runes",
   "map.drill-craters": "The field of craters",
+  "map.drill-red-sand": "A strip of red sand",
+  "map.drill-orchard": "The healing tree",
+  "map.drill-pond": "The pond",
   "battle.windblown": "The gust",
   "battle.windblown.lesson":
     "After every second round the wind blows everybody two hexes towards the chasm. Push the dwarves close to the edge before that. Whoever defends or stands in the lee of the pillar stays put.",
@@ -252,6 +259,18 @@ export const en = {
   "battle.dug-in": "Dug in",
   "battle.dug-in.lesson":
     "Shooters against shooters: whoever stands in a crater takes a quarter less damage. Stay in there and leave the others in the open.",
+  "battle.red-ground": "Red ground",
+  "battle.red-ground.lesson":
+    "Whoever stands on red sand does 30 % more damage and takes 30 % more. Stay in front of it and shoot while the orcs stand on it.",
+  "battle.in-the-shade": "In the shade",
+  "battle.in-the-shade.lesson":
+    "Whoever ends a turn beside the healing tree gets 5 health back. Stay there with all three and let the orcs come.",
+  "battle.wet-feet": "Wet feet",
+  "battle.wet-feet.lesson":
+    "Lightning strikes everybody in the same water. Wait until the orcs are in the pond, then kick the storm jar into it. Stay on dry ground yourself.",
+  "battle.take-aim": "Fair warning",
+  "battle.take-aim.lesson":
+    "The warlord announces where the blow will land: the hexes glow, and on the warlord's next turn it hits everybody who still stands there. Leave before that.",
   "battle.masterstroke": "The master stroke",
   "battle.masterstroke.lesson":
     "The dragon slayer gathers force for three turns. Rouse him only once he is ready: both count together.",
@@ -434,6 +453,30 @@ export const en = {
   "battle.riddle-rockslide": "Rockslide",
   "battle.riddle-rockslide.lesson":
     "One boulder, one ballista, one fist. Three enemies, and each needs something else.",
+  "map.riddle-red-edge-place": "On the red edge",
+  "battle.riddle-red-edge": "On the red edge",
+  "battle.riddle-red-edge.lesson":
+    "Three orcs, three undead and a lot of red sand. One of the undead stands too close to the edge.",
+  "map.riddle-splash-place": "Red herring",
+  "battle.riddle-splash": "Red herring",
+  "battle.riddle-splash.lesson":
+    "Two dwarves with wet feet, and a storm jar at the ready. Does it really have to be lightning?",
+  "map.riddle-red-carpet-place": "Red carpet",
+  "battle.riddle-red-carpet": "Red carpet",
+  "battle.riddle-red-carpet.lesson":
+    "Two guests of honour on the red carpet. One gets the boulder. And where do you stand yourself?",
+  "map.riddle-red-hot-place": "Hot sand",
+  "battle.riddle-red-hot": "Hot sand",
+  "battle.riddle-red-hot.lesson":
+    "The keg is not enough for both, and the arrow alone is too weak. It depends on the ground.",
+  "map.riddle-thunderclap-place": "Thunderclap",
+  "battle.riddle-thunderclap": "Thunderclap",
+  "battle.riddle-thunderclap.lesson":
+    "A jar, a boulder and two demons. Who kicks what, and who has to move house first?",
+  "map.riddle-two-ponds-place": "Two ponds",
+  "battle.riddle-two-ponds": "Two ponds",
+  "battle.riddle-two-ponds.lesson":
+    "Three undead, one jar. Lightning gets two of them if it strikes the right pond. The third needs something warm.",
   "doctrine.trappers": "Trappers",
   "doctrine.trappers.info": "They bring spikes and want to push you in. Keep away, or push first.",
   "doctrine.lookout": "Lookout",
@@ -472,6 +515,15 @@ export const en = {
   "doctrine.storm-callers": "Storm callers",
   "doctrine.storm-callers.info":
     "Many shooters, with water and storm jars. Whoever gets wet gets struck: stay on dry ground, or shoot first.",
+  "doctrine.pit-fighters": "Pit fighters",
+  "doctrine.pit-fighters.info":
+    "They all fight from close by, and bring red sand on which every blow counts for more. Lure them in and strike from outside, or be there first.",
+  "doctrine.tree-wardens": "Tree wardens",
+  "doctrine.tree-wardens.info":
+    "They bring a healing tree and get their strength back beside it. Push them away from it, or set it on fire.",
+  "doctrine.wreckers": "Wreckers",
+  "doctrine.wreckers.info":
+    "They kick everything that rolls: boulders and powder kegs. Keep away, or kick first.",
   "doctrine.quarrymen": "Quarrymen",
   "doctrine.quarrymen.info":
     "Guards and champions, and boulders on the field. Do not stand in a line with one, or stand right behind it: without a run-up it hits nobody.",
@@ -577,6 +629,15 @@ export const en = {
   "law.rune-magic": "Rune magic",
   "law.rune-magic.info":
     "Three runes shine on each half: blue gives a shield, red an attack twice as hard, gold wards off the next hit.",
+  "law.battle-fever": "Battle fever",
+  "law.battle-fever.info":
+    "There is red sand everywhere: whoever stands on it does 30 % more damage, and takes as much more.",
+  "law.orchard": "Orchard",
+  "law.orchard.info":
+    "A healing tree stands before each army: whoever ends a turn beside it gets 5 health back. Fire burns it down.",
+  "law.stormy-night": "Stormy night",
+  "law.stormy-night.info":
+    "Mist comes and goes, and after every third round a gust pushes everybody one hex further. Whoever defends stays put.",
   "law.downpour": "Cloudburst",
   "law.downpour.info":
     "There is water everywhere, and storm jars stand ready. Fire does not burn in it, but lightning strikes everybody in the same water.",
