@@ -105,3 +105,20 @@ test("a shove ends at it", () => {
   assert.equal(refusal(run(start, end("a1")).state, push), null);
   assert.equal(refusal(run(start, wall(2, 2)).state, push), "noEffect");
 });
+
+test("whoever asks for the targets gets exactly the hexes that the rule allows", () => {
+  const start = battle([at("mason", 0, 1), at("mason", 0, 2)], [at("foe", 1, 2)]);
+  const { state } = run(start, wall(2, 2));
+  const asked = (one: GameState) =>
+    legalCommands(rules, one, "amber")
+      .flatMap((command) => (command.type === "useAbility" ? [hexKey(command.target)] : []))
+      .sort();
+  for (const one of [start, state]) {
+    const { active = "", board: fields = {} } = one.battle ?? {};
+    const allowed = Object.values(fields).filter(
+      ({ hex }) => refusal(one, { type: "useAbility", squad: active, ability: 0, target: hex }) === null,
+    );
+    assert.ok(allowed.length > 0);
+    assert.deepEqual(asked(one), allowed.map(({ hex }) => hexKey(hex)).sort());
+  }
+});

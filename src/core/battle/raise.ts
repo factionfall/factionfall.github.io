@@ -9,6 +9,24 @@ import { type BattleState, type Crumbling, isStanding, type Squad } from "./stat
 
 type Step = { readonly battle: BattleState; readonly events: readonly BattleEvent[] };
 
+/** Where there is room for a wall. */
+function roomIn(rules: Rules, battle: BattleState): (hex: Hex) => true | RuleError {
+  const taken = new Set(battle.squads.filter(isStanding).map(({ hex }) => hexKey(hex)));
+  return (hex) => {
+    const key = hexKey(hex);
+    if (taken.has(key)) return "occupied";
+    const field = battle.board[key];
+    if (!field || battle.obstacles[key] || battle.traps[key]) return "noEffect";
+    return terrainDef(rules, field.terrain).moveCost !== null || "noEffect";
+  };
+}
+
+/** Those of the hexes where a wall can go, without raising any: whoever plans asks for each hex in each state. */
+export function wallTargets(rules: Rules, battle: BattleState, hexes: readonly Hex[]): Hex[] {
+  const room = roomIn(rules, battle);
+  return hexes.filter((hex) => room(hex) === true);
+}
+
 /** The target has to be free. Beside it, it only goes where there is room. */
 export function raiseWall(
   rules: Rules,
@@ -17,16 +35,10 @@ export function raiseWall(
   { obstacle, spread, rounds }: Extract<AbilityDef, { use: "raise" }>,
   target: Hex,
 ): Step | RuleError {
-  const taken = new Set(battle.squads.filter(isStanding).map(({ hex }) => hexKey(hex)));
-  if (taken.has(hexKey(target))) return "occupied";
-  const isFree = (hex: Hex) => {
-    const key = hexKey(hex);
-    const field = battle.board[key];
-    if (!field || taken.has(key) || battle.obstacles[key] || battle.traps[key]) return false;
-    return terrainDef(rules, field.terrain).moveCost !== null;
-  };
-  if (!isFree(target)) return "noEffect";
-  const hexes = arc(squad.hex, target, spread).filter(isFree);
+  const room = roomIn(rules, battle);
+  const here = room(target);
+  if (here !== true) return here;
+  const hexes = arc(squad.hex, target, spread).filter((hex) => room(hex) === true);
   const event = {
     type: "wallRaised",
     squad: squad.id,

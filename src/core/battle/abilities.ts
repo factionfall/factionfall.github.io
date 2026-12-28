@@ -13,7 +13,7 @@ import { rouse, ward } from "./force.ts";
 import { evenLuck, type Luck } from "./luck.ts";
 import { sightAt } from "./mist.ts";
 import { explode, hexesAround } from "./obstacles.ts";
-import { raiseWall } from "./raise.ts";
+import { raiseWall, wallTargets } from "./raise.ts";
 import { scare } from "./scare.ts";
 import { type BattleState, changeSquad, isStanding, type Squad } from "./state.ts";
 import { stun } from "./stun.ts";
@@ -108,11 +108,17 @@ export function abilityTargets(
   squad: Squad,
 ): { ability: number; target: Hex }[] {
   const { abilities = [] } = unitDef(rules, squad.unit);
-  return abilities.flatMap((def, ability) =>
-    hexesInRange(rules, battle, squad, def)
-      .filter((hex) => typeof applyAbility(rules, battle, squad, ability, hex, evenLuck) !== "string")
-      .map((target) => ({ ability, target })),
-  );
+  return abilities.flatMap((def, ability) => {
+    if (squad.reload[ability]) return [];
+    const near = hexesInRange(rules, battle, squad, def);
+    const hexes =
+      def.use === "raise"
+        ? wallTargets(rules, battle, near)
+        : near.filter(
+            (hex) => typeof applyAbility(rules, battle, squad, ability, hex, evenLuck) !== "string",
+          );
+    return hexes.map((target) => ({ ability, target }));
+  });
 }
 
 const farOf = (rules: Rules, battle: BattleState, { unit, hex }: Squad, { range }: AbilityDef): number =>

@@ -13,6 +13,8 @@ export const startOf = (rules, def) =>
 
 const standing = ({ health }) => health > 0;
 
+const HARMLESS = new Set(["raise", "barrier", "shield", "rouse", "ward", "heal", "ignite", "chill"]);
+
 // `lines`: ways to win, and two that lead to the same state count once from there on. `idle`: a way that leaves somebody without a
 // turn. `first`: of all ends of the first turn those from which it can still be won. Null: not done after `most` states.
 // `busy`: only turns in which something happens. Much faster, and misses what needs somebody just to stand in the way
@@ -35,16 +37,24 @@ export function solve(rules, start, { most = Number.POSITIVE_INFINITY, busy = fa
     ]);
   const own = ({ squads }) => squads.filter((one) => one.side === "attacker" && standing(one) && !one.acted);
 
+  // They hurt and move nobody
+  const harmless = ({ type, squad, ability }, { squads }) =>
+    type === "useAbility" &&
+    HARMLESS.has(unitDef(rules, squads.find(({ id }) => id === squad).unit).abilities[ability].use);
+
   /** Every state that the next command can lead to, with the command. */
-  const nextOf = (battle) =>
-    legalBattleCommands(rules, battle)
-      // Whoever is the last one and does nothing does not win
-      .filter(({ type }) => type !== "retreat" && (type !== "endTurn" || (!busy && own(battle).length > 1)))
+  const nextOf = (battle) => {
+    // Whoever is the last one and does nothing to the enemies does not win
+    const last = own(battle).length <= 1;
+    return legalBattleCommands(rules, battle)
+      .filter(({ type }) => type !== "retreat" && (type !== "endTurn" || (!busy && !last)))
+      .filter((command) => !last || !harmless(command, battle))
       .map((command) => {
         const result = applyBattle(rules, battle, command);
         if (!result.ok) throw new Error(`A legal command was refused: ${result.reason}`);
         return { command, battle: result.battle };
       });
+  };
 
   // How many ways to win there are, and the first of them
   function look(battle) {
