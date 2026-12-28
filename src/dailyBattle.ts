@@ -83,6 +83,7 @@ export function openDailyBattle(
       onDone: on.back,
       models,
       place,
+      prelude: true,
       onError: on.error,
     },
     (battle) => {

@@ -22,6 +22,7 @@ import {
   type WebGLRenderTarget,
 } from "three";
 import type { MoodDef } from "../story/model.ts";
+import type { Theme } from "../story/types.ts";
 import type { Quality } from "./quality.ts";
 
 const [AHEAD, AWAY] = [new Vector3(), new Vector3()];
@@ -211,3 +212,10 @@ function paintedOf(size: number, paint: (brush: CanvasRenderingContext2D) => Can
   texture.colorSpace = SRGBColorSpace;
   return texture;
 }
+
+/** A warm afternoon, where a story says nothing about the light. */
+export const plainMood = ({ colours }: Theme): MoodDef => ({
+  ...{ background: colours.background, haze: "#8fb4ff" },
+  sun: { colour: "#fff0d2", from: [-14, 26, 12] },
+  sky: { above: "#bcd6ff", side: "#f3dfc4", below: "#6b5a48" },
+});

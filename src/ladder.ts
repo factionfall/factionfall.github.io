@@ -277,6 +277,7 @@ export function openFight(
       },
       models,
       place: step.map,
+      prelude: true,
       onError,
     },
     (battle, events) => {

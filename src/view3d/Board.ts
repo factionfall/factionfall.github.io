@@ -18,6 +18,7 @@ import { gustAt } from "../core/battle/wind.ts";
 import { type Hex, type HexKey, hexKey, neighbours, sameHex } from "../core/hex.ts";
 import type { Field, FieldMap } from "../core/map.ts";
 import type { ModelsLook, MoodDef } from "../story/model.ts";
+import type { PreludeDef } from "../story/skit.ts";
 import { labelText } from "../view/after.ts";
 import type { BattlePicture, BattleSceneOptions } from "../view/BattleScene.ts";
 import { type Frame, IMPACT } from "../view/beats.ts";
@@ -29,8 +30,9 @@ import { Glow } from "./glow.ts";
 import { groundOf } from "./ground.ts";
 import type { Kit } from "./kit.ts";
 import { Labels } from "./labels.ts";
-import { Light } from "./light.ts";
+import { Light, plainMood } from "./light.ts";
 import { Marks, markPicture } from "./marks.ts";
+import { LOOKS_ON, laneOf, Prelude } from "./Prelude.ts";
 import { type Detail, pace, qualityOf } from "./quality.ts";
 import { rim, STEP, spaceAt, groundOf as underneath } from "./space.ts";
 import { Squads } from "./squads.ts";
@@ -43,13 +45,6 @@ export type BoardOptions = Omit<BattleSceneOptions, "pixelRatio"> & {
   /** Ids of terrain without a floor. */
   readonly chasms: ReadonlySet<string>;
   readonly flows: Flows;
-};
-
-/** Without one of the story. */
-const AFTERNOON: Omit<MoodDef, "background"> = {
-  haze: "#8fb4ff",
-  sun: { colour: "#fff0d2", from: [-14, 26, 12] },
-  sky: { above: "#bcd6ff", side: "#f3dfc4", below: "#6b5a48" },
 };
 
 /** While nothing is played, every second picture is enough: that spares the battery. */
@@ -81,14 +76,15 @@ export class Board {
   private nearer = false;
   private shook = false;
   private waited = 0;
+  private prelude: { readonly scene: Prelude; readonly onEnd: () => void } | null = null;
 
   constructor(parent: HTMLElement, options: BoardOptions) {
     this.options = options;
     this.picture = options.picture;
     this.map = fieldsOf(options.picture.battle);
     const { theme, kit, models } = options;
-    const { background, highlight } = theme.colours;
-    this.mood = models.moods?.[options.place ?? ""] ?? { background, ...AFTERNOON };
+    const { highlight } = theme.colours;
+    this.mood = models.moods?.[options.place ?? ""] ?? plainMood(theme);
     this.renderer = new WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
     this.renderer.toneMapping = ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.15;
@@ -180,27 +176,58 @@ export class Board {
       this.eye.lookAt(this.middleOf(active), 0.42);
   }
 
+  /** Plays a scene before anything is told of the battle. False: there is no room for it here. */
+  play(skit: PreludeDef, onEnd: () => void): boolean {
+    const { kit, models, theme, chasms } = this.options;
+    const lane = laneOf(this.picture.battle, chasms);
+    if (!lane || this.calm) return false;
+    const screenOf = (place: Vector3) => this.eye.screenOf(place);
+    const scene = new Prelude(skit, lane, { kit, models, theme, chasms, screenOf });
+    this.scene.add(scene.troupe.group, scene.troupe.particles.points);
+    this.labels.element.after(scene.troupe.signs);
+    this.marks.group.visible = false;
+    this.prelude = { scene, onEnd };
+    return true;
+  }
+
+  /** The end of the scene, also before its time. */
+  endPrelude(): void {
+    const { prelude } = this;
+    if (!prelude) return;
+    this.prelude = null;
+    prelude.scene.close();
+    this.marks.group.visible = true;
+    this.eye.approach(null, 0);
+    this.eye.place();
+    prelude.onEnd();
+  }
+
   /** Called for every picture of the screen. */
   update(passed: number): void {
     this.options.onTick(passed);
     this.clock += passed;
     this.waited += passed;
+    if (this.prelude?.scene.step(passed, this.eye.angle)) this.endPrelude();
+    const scene = this.prelude?.scene;
+    const picture = scene?.over(this.picture) ?? this.picture;
     const still = this.options.still();
     const moved = this.eye.update(passed, still);
-    if (!moved && !this.picture.motion && this.waited < CALM_PICTURE) return;
-    const { battle, motion } = this.picture;
+    if (!moved && !picture.motion && this.waited < CALM_PICTURE) return;
+    const { battle, motion } = picture;
     // While nothing moves fewer pictures are drawn, and that says nothing about the device
     if (this.detail === "auto" && (moved || motion) && pace.frame(passed)) this.setDetail("auto");
-    if (this.comeNear(motion)) this.eye.place();
+    if (scene) this.eye.approach(scene.lane.middle, scene.nearness(), LOOKS_ON);
+    if (scene || this.comeNear(motion)) this.eye.place();
     this.labels.fitTo(this.eye.heightOf(2.2));
-    this.squads.draw(this.picture, this.waited, still);
+    this.squads.draw(picture, this.waited, still);
     this.waited = 0;
     this.things.show(battle, motion);
-    const shake = this.effects.show({
+    const blow = this.effects.show({
       ...{ battle, frame: motion, clock: still ? 0 : this.clock },
-      flies: !this.squads.reachesOut(this.picture),
+      flies: !this.squads.reachesOut(picture),
       halos: this.squads.halos(),
     });
+    const shake = blow + (scene?.shake() ?? 0);
     if (shake !== 0 && !this.calm) this.eye.place(shake);
     else if (this.shook) this.eye.place();
     this.shook = shake !== 0;
@@ -287,7 +314,7 @@ export class Board {
 
   hover(field: Field | null): void {
     const hex = field?.hex ?? null;
-    if (hex === this.hovered || (hex && this.hovered && sameHex(hex, this.hovered))) return;
+    if (this.prelude || hex === this.hovered || (hex && this.hovered && sameHex(hex, this.hovered))) return;
     this.hovered = hex;
     this.drawMarks();
     this.options.onPoint(hex);
@@ -299,6 +326,7 @@ export class Board {
   }
 
   close(): void {
+    this.prelude?.scene.close();
     this.squads.close();
     this.effects.close();
     this.light.close();

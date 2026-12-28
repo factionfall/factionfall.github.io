@@ -1,4 +1,4 @@
-// What everybody in a scene of the title screen does at a moment. Everything follows from the time alone, as in battle:
+// What everybody in a scene does at a moment. Everything follows from the time alone, as in battle:
 // a moment can be skipped, repeated or shown as a still picture. Knows no three.js.
 import type { ActorDef, Side, SkitCue, SkitDef } from "../story/skit.ts";
 
@@ -27,14 +27,35 @@ const STRIDES: Readonly<Record<string, number>> = { [WALK]: 2.1, Running_A: 3.4 
 /** Milliseconds for turning round, and for a sign without a time of its own. */
 const TURN = 220;
 const SIGN = 1300;
-const HEADINGS: Readonly<Record<Side, number>> = {
-  front: 0,
-  right: Math.PI / 2,
-  left: -Math.PI / 2,
-  back: Math.PI,
-};
+/** `front`: where whoever watches is. */
+const headingOf = (side: Side, front: number): number =>
+  side === "front"
+    ? front
+    : side === "back"
+      ? front + Math.PI
+      : side === "right"
+        ? Math.PI / 2
+        : -Math.PI / 2;
 
-export function roleAt({ cast, cues }: SkitDef, who: string, now: number, lengthOf: Lengths): Role {
+/** For ground that ends somewhere else than after `room` units: only the outer ways become longer or shorter. */
+export function fitted<Skit extends SkitDef>(skit: Skit, room: number, edge: number): Skit {
+  const inner = (room * 2) / 3;
+  const fit = (x: number) => {
+    const out = Math.max(0, Math.abs(x) - inner);
+    return Math.sign(x) * (Math.abs(x) - out + (out * (edge - inner)) / (room - inner));
+  };
+  const cast = Object.entries(skit.cast).map(([who, actor]) => [who, { ...actor, at: fit(actor.at) }]);
+  const cues = skit.cues.map((cue) => (cue.to === undefined ? cue : { ...cue, to: fit(cue.to) }));
+  return { ...skit, cast: Object.fromEntries(cast), cues };
+}
+
+export function roleAt(
+  { cast, cues }: Pick<SkitDef, "cast" | "cues">,
+  who: string,
+  now: number,
+  lengthOf: Lengths,
+  front = 0,
+): Role {
   const actor = cast[who];
   if (!actor) throw new Error(`Nobody is called "${who}"`);
   const past = cues
@@ -42,14 +63,15 @@ export function roleAt({ cast, cues }: SkitDef, who: string, now: number, length
     // Whatever begins later has the last word
     .sort((a, b) => a.at - b.at);
   const track = (key: "near" | "high" | "size", start: number) => follow(past, key, start, now, soft);
-  const x = follow(past, "to", actor.at, now, (part) => part);
+  const { before = 0 } = actor;
+  const x = follow(past, "to", actor.at, now, (part) => part) + before * Math.sin(front);
   return {
     seen: isSeen(actor, past),
     x,
-    near: track("near", actor.near ?? 0),
+    near: track("near", actor.near ?? 0) + before * Math.cos(front),
     high: Math.max(0, track("high", actor.high ?? 0)) + hopAt(past, now),
     size: track("size", actor.size ?? 1),
-    heading: headingAt(actor, past, now),
+    heading: headingAt(actor, past, now, front),
     roll: turnsAt(past, "rolls", now),
     spin: turnsAt(past, "spins", now),
     pose: poseAt(actor, past, now, lengthOf),
@@ -94,17 +116,17 @@ function turnsAt(past: readonly SkitCue[], key: "spins" | "rolls", now: number):
 }
 
 /** Whoever goes somewhere looks there, unless the cue wants it otherwise. */
-function headingAt(actor: ActorDef, past: readonly SkitCue[], now: number): number {
+function headingAt(actor: ActorDef, past: readonly SkitCue[], now: number, front: number): number {
   let x = actor.at;
-  let goal = HEADINGS[actor.face ?? "front"];
+  let goal = headingOf(actor.face ?? "front", front);
   let [from, since] = [goal, Number.NEGATIVE_INFINITY];
   const between = (at: number) => from + shorter(goal - from) * soft(Math.min(1, (at - since) / TURN));
   for (const cue of past) {
     const way = cue.to === undefined ? 0 : cue.to - x;
     x = cue.to ?? x;
     const side = cue.face ?? (way > 0 ? "right" : way < 0 ? "left" : null);
-    if (side === null || actor.unit === undefined) continue;
-    [from, goal, since] = [between(cue.at), HEADINGS[side], cue.at];
+    if (side === null || (actor.unit === undefined && !actor.turns)) continue;
+    [from, goal, since] = [between(cue.at), headingOf(side, front), cue.at];
   }
   return between(now);
 }

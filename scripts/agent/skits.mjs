@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// skits – the scenes of the title screen as pictures: one row for each scene, one column for each moment.
+// skits – the scenes of the title screen, and those before a battle without the armies, as pictures: one row for each scene, one column for each moment.
 //
 // Usage:   npm run skits -- [chase keg …] [--story arena] [--times 1500,3000] [--many 6] [--size 380x170] [--out tmp/skits.png]
 //          Missing times: spread evenly over the scene
@@ -31,7 +31,7 @@ async function draw({ story, ids, times, many, width, height }) {
   const { path } = index.find(({ id }) => id === story);
   const pack = await (await fetch(`/stories/${path}/story.json`)).json();
   const { models, theme } = pack.look;
-  const known = (models?.skits?.skits ?? []).map(({ id }) => id);
+  const known = [...(models?.skits?.skits ?? []), ...(models?.preludes ?? [])].map(({ id }) => id);
   for (const id of ids) if (!known.includes(id)) throw new Error(`No scene ${id}: ${known.join(" ")}`);
   const code = await import("/src/view3d/open.ts");
   const kit = code.readKit(await (await fetch(`/stories/${path}/look/${models.kit}`)).arrayBuffer());
@@ -40,7 +40,7 @@ async function draw({ story, ids, times, many, width, height }) {
   document.documentElement.style.overflow = "visible";
   document.body.replaceChildren();
   for (const id of ids.length > 0 ? ids : known) {
-    const { lasts } = models.skits.skits.find((skit) => skit.id === id);
+    const { lasts } = [...models.skits.skits, ...(models.preludes ?? [])].find((skit) => skit.id === id);
     const row = document.createElement("div");
     row.style.cssText = "display:flex;gap:4px;margin-bottom:4px;width:max-content";
     document.body.append(row);

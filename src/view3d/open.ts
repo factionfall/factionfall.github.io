@@ -2,6 +2,7 @@
 // story has models.
 import type { Hex } from "../core/hex.ts";
 import { hexKey, sameHex } from "../core/hex.ts";
+import type { PreludeDef } from "../story/skit.ts";
 import type { BattleView } from "../view/game.ts";
 import { Gestures } from "../view/gestures.ts";
 import { hexTowards, isArrow } from "../view/hexKeys.ts";
@@ -19,6 +20,8 @@ export type BattleView3d = BattleView & {
   readonly setDetail: (detail: Detail) => void;
   /** Seen from nearly straight above, or slanted as usual. */
   readonly rise: (above: boolean) => void;
+  /** Plays a scene. `onEnd`: once it is over or somebody does anything. False: it cannot be played here. */
+  readonly play: (skit: PreludeDef, onEnd: () => void) => boolean;
 };
 
 export function showBattle3d({
@@ -31,6 +34,7 @@ export function showBattle3d({
   const observer = new ResizeObserver(() => board.resize(parent.clientWidth, parent.clientHeight));
   observer.observe(parent);
 
+  const closed = new AbortController();
   let last = performance.now();
   let running = requestAnimationFrame(function draw(now) {
     running = requestAnimationFrame(draw);
@@ -46,13 +50,37 @@ export function showBattle3d({
       board.hover(null);
       eye.turn(steps);
     },
+    play: (skit, onEnd) => {
+      const impatient = new AbortController();
+      const plays = board.play(skit, () => {
+        impatient.abort();
+        onEnd();
+      });
+      if (plays) cutShort(parent, board, AbortSignal.any([impatient.signal, closed.signal]));
+      return plays;
+    },
     close() {
+      closed.abort();
       cancelAnimationFrame(running);
       observer.disconnect();
       stop();
       board.close();
     },
   };
+}
+
+/** Any tap and any key ends the scene. On the field it does nothing else, a button does what it is there for. */
+function cutShort(parent: HTMLElement, board: Board, signal: AbortSignal): void {
+  const end = (event: Event) => {
+    const { target } = event;
+    board.endPrelude();
+    if (target === document.body || (target instanceof Node && parent.contains(target))) {
+      event.stopPropagation();
+      if (event.type === "keydown") event.preventDefault();
+    }
+  };
+  for (const name of ["pointerdown", "keydown"])
+    window.addEventListener(name, end, { capture: true, signal });
 }
 
 /** Radians for each pixel that the mouse moves with the right button held: across a window it is about half a turn. */

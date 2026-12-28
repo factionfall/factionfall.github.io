@@ -43,6 +43,7 @@ import {
   tail,
   WINE,
 } from "./peoples.ts";
+import { preludes } from "./preludes.ts";
 import { shaped } from "./roles.ts";
 import { skits } from "./skits.ts";
 import { unlocked } from "./unlocked.ts";
@@ -945,4 +946,5 @@ export const models: ModelsLook = {
   // Steel, bright and dark, and what we have painted golden
   metals: ["#98a4aa", "#737c81", "#d0d8db", GOLD],
   skits,
+  preludes,
 };

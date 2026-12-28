@@ -1668,18 +1668,18 @@ function checkModels(pack, dir) {
   return [...problems, ...checkEffects(pack, kit), ...checkSkits(pack, kit)];
 }
 
-// The scenes of the title screen: whoever plays has to exist, and has to be gone or done in time
+// The scenes of the title screen and before a battle: whoever plays has to exist, and has to be gone or done in time
 function checkSkits(pack, kit) {
-  const { skits: look, figures, obstacles } = pack.look.models;
-  if (!look) return [];
+  const { skits: look, preludes = [], figures, obstacles } = pack.look.models;
   const problems = [];
   const { terrain, map, faction } = contentIds(pack);
-  if (!terrain.includes(look.ground)) problems.push(`skits: "${look.ground}" is no terrain`);
-  if (look.mood !== undefined && !map.includes(look.mood)) problems.push(`skits: "${look.mood}" is no map`);
-  const ids = look.skits.map(({ id }) => id);
-  if (ids.length === 0) problems.push("skits: there is none");
+  if (look && !terrain.includes(look.ground)) problems.push(`skits: "${look.ground}" is no terrain`);
+  if (look?.mood !== undefined && !map.includes(look.mood)) problems.push(`skits: "${look.mood}" is no map`);
+  const scenes = [...(look?.skits ?? []), ...preludes];
+  const ids = scenes.map(({ id }) => id);
+  if (look?.skits.length === 0) problems.push("skits: there is none");
   if (new Set(ids).size < ids.length) problems.push("skits: an id is there twice");
-  for (const { id, lasts, still, cast, cues } of look.skits) {
+  for (const { id, lasts, still, cast, cues } of scenes) {
     const at = `skits.${id}`;
     if (!(still > 0 && still < lasts)) problems.push(`${at}: still ${still} is not within the scene`);
     for (const [who, { unit, thing, faction: side }] of Object.entries(cast)) {
@@ -1702,6 +1702,8 @@ function checkSkits(pack, kit) {
         problems.push(`${cue}: unknown cue "${puff}"`);
     }
   }
+  for (const { id, arrives, lasts } of preludes)
+    if (!(arrives > 0 && arrives < lasts)) problems.push(`skits.${id}: the armies come outside of the scene`);
   return problems;
 }
 

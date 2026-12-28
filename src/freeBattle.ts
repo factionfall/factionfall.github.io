@@ -130,6 +130,7 @@ export function openFreeBattle(
     onDone: compares ? on.back : on.again,
     models,
     place: choice.place,
+    prelude: true,
     onError: on.error,
   };
   const state = freeBattle(story, def, choice, seed);

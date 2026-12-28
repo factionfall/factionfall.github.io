@@ -1,4 +1,4 @@
-// Short comic scenes without words that figures of a story play on the title screen. Only for stories with models.
+// Short comic scenes without words that figures of a story play on the title screen or before a battle. Only for stories with models.
 import type { EffectCue, PuffDef } from "./effect.ts";
 import type { ThingDef } from "./model.ts";
 
@@ -14,11 +14,15 @@ export type ActorDef = {
   readonly at: number;
   // Towards whoever watches, missing = 0
   readonly near?: number;
+  // The same from wherever somebody watches, for what a figure holds up: it always shows its front
+  readonly before?: number;
   readonly high?: number;
   readonly face?: Side;
   readonly size?: number;
   // Comes only with its cue `enters`
   readonly later?: true;
+  // A thing that looks where it goes, such as an animal. Units always do
+  readonly turns?: true;
 };
 
 // Whatever a cue does not mention goes on as it was
@@ -62,6 +66,10 @@ export type SkitDef = {
   // A moment that is a good picture, for whoever wants nothing to move
   readonly still: number;
 };
+
+// The same on the battlefield before a battle, among those who have nothing to do with it. They may be there from the
+// beginning. `arrives`: when the armies come, in milliseconds. It is played only if none of its factions fights
+export type PreludeDef = SkitDef & { readonly arrives: number };
 
 export type SkitsLook = {
   // Id of the terrain they walk on, and of the map whose light it has

@@ -24,6 +24,7 @@ import { knowsHow, movedByHand } from "./handHint.ts";
 import type { Models } from "./models.ts";
 import { musicChannel, playMusic, stopMusic } from "./music.ts";
 import { chosenDetail, chosenSpeed, readSetting, writeSetting } from "./platform/settings.ts";
+import { duePrelude } from "./prelude.ts";
 import { createHistory } from "./session/history.ts";
 import type { Session } from "./session/session.ts";
 import type { WorkerAi } from "./session/workerAi.ts";
@@ -112,6 +113,8 @@ export type BattleFrame = {
   readonly models?: Models | null;
   /** Id of the map. */
   readonly place?: string | undefined;
+  /** A battle of its own that begins now: a scene may be played before it. */
+  readonly prelude?: boolean;
   readonly onError: (error: unknown) => void;
 };
 
@@ -530,12 +533,17 @@ export function openBattle(
       screen.update(shown);
       screen.setAutomatic(automatic.has(shown.viewer));
       choose(NOTHING);
-      session.start();
+      const begin = () => {
+        session.start();
+        // A saved battle goes on where it was left
+        goOn();
+      };
+      const scene = solid && frameOf.prelude && speed > 0 ? duePrelude(story, Object.values(sides)) : null;
+      if (scene && solid?.play(scene.skit, begin)) scene.shown();
+      else begin();
       // The enemy is heard first: that is what changes from battle to battle
       const { viewer } = shown;
       playMusic(story, sides.attacker === viewer ? [sides.defender, viewer] : [sides.attacker, viewer]);
-      // A saved battle goes on where it was left
-      goOn();
       return () => {
         sounds?.hush();
         stopMusic();

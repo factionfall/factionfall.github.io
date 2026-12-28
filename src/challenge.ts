@@ -72,6 +72,7 @@ export function openChallengeBattle(
       onDone: on.back,
       models,
       place,
+      prelude: true,
       onError: on.error,
     },
     (battle) => {

@@ -41,7 +41,7 @@ export class Eye {
   private furthest = 80;
   private size: Size = { width: 1, height: 1 };
   private corners: readonly Vector3[] = [];
-  private near: { readonly place: Vector3; readonly part: number } | null = null;
+  private near: { readonly place: Vector3; readonly part: number; readonly from: number } | null = null;
   private readonly insets: Insets;
 
   constructor(insets: Insets) {
@@ -269,16 +269,16 @@ export class Eye {
     this.target.z = Math.min(Math.max(...zs) + 4, Math.max(Math.min(...zs) - 4, this.target.z));
   }
 
-  /** Goes nearer to a place for as long as it is asked for. `part`: 0 = as before, 1 = all the way. */
-  approach(place: Vector3 | null, part: number): void {
-    this.near = place && part > 0 ? { place, part } : null;
+  /** Goes nearer to a place for as long as it is asked for. `part`: 0 = as before, 1 = all the way, which is `from`. */
+  approach(place: Vector3 | null, part: number, from = CLOSE): void {
+    this.near = place && part > 0 ? { place, part, from } : null;
   }
 
   /** `shake`: how far it trembles. */
   place(shake = 0): void {
     const { near } = this;
     const target = near ? AIM.copy(this.target).lerp(near.place, near.part) : this.target;
-    const close = Math.min(this.distance, CLOSE);
+    const close = Math.min(this.distance, near?.from ?? CLOSE);
     const distance = near ? this.distance + (close - this.distance) * near.part : this.distance;
     const flat = Math.cos(this.pitch) * distance;
     this.camera.position.set(

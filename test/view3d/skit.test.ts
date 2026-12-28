@@ -76,12 +76,15 @@ test("in every scene of the Arena all come from outside, nobody jumps from place
   const file = readFileSync(new URL("../../stories/arena/look/kit.bin", import.meta.url));
   const kit = readKit(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength) as ArrayBuffer);
   const lengthOf = (clip: string) => (kit.clips.get(clip)?.seconds ?? 0) * 1000;
-  for (const skit of arena.look.models.skits?.skits ?? []) {
+  const { skits, preludes = [] } = arena.look.models;
+  for (const skit of [...(skits?.skits ?? []), ...preludes]) {
+    // Before a battle the scene has already begun, and things may lie around until the armies are there
+    const begun = "arrives" in skit;
     let still = false;
     for (const who of Object.keys(skit.cast)) {
       const role = (now: number) => roleAt(skit, who, now, lengthOf);
       const outside = ({ seen, x, high }: ReturnType<typeof role>) => !seen || Math.abs(x) >= 9 || high >= 8;
-      assert.ok(outside(role(0)), `${skit.id}: ${who} is there at the beginning`);
+      assert.ok(begun || outside(role(0)), `${skit.id}: ${who} is there at the beginning`);
       assert.ok(outside(role(skit.lasts)), `${skit.id}: ${who} is still there at the end`);
       still ||= Math.abs(role(skit.still).x) < 4;
       let last = role(0);

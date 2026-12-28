@@ -28,6 +28,7 @@ export const SETTINGS = [
   "above",
   "detail",
   "stage",
+  "prelude",
   "donate",
   "install",
   "player",
