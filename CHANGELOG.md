@@ -2,6 +2,21 @@
 
 What changes for players, newest version first.
 
+## 1.5.0 – 2026-12-28
+
+Every people can now do something that nobody else can.
+
+- **Humans** gather courage: every hit that takes health brings 1, every enemy they beat 2 more. At 14 their next attack strikes twice, before the answer. The bar at the top counts it, for both sides to see. If the first blow is enough, the courage stays.
+- **Archmages** make the weapon of somebody else burn (6 more damage, past armour) and learn on the second rank to make it freeze (whoever is hit strikes nobody back in this round), each for two attacks. This replaces their shield.
+- **Orcs** get into a battle rage: everybody who falls, on either side, makes them 4 % stronger, up to 20 %. Shamans learn fear on the second rank instead of a shield: an enemy runs two hexes away and strikes nobody back in this round.
+- **Dark elves**: storm witches learn on the second rank to darken a place, instead of a poison. Whoever stands in the dark, friend or foe, only reaches those right beside them.
+- **Demons**: fiends walk through fire. It does not hurt them, and from a burning hex they come out of any other. Tormentors learn to call an emberling on the second rank, instead of a poison. It goes when its caller falls.
+- **Necromancers**: callers of the dead make the fallen of either side get up as rattlebones, each of them once, instead of a poison.
+- All six peoples have been evened out again: most fighters have a little more or less health than before.
+- Six new lessons show all this, and six new puzzles make use of fire and fear. What the abilities do is also in the book.
+- The start screen says when the game only runs in the browser, and how to install it. On iPhone and iPad this matters: Safari deletes your army after some weeks without a visit.
+- The bars at the top of a battle no longer cover each other.
+
 ## 1.4.0 – 2026-12-28
 
 Necromancers have a vampire.

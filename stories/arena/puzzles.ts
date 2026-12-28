@@ -548,6 +548,34 @@ export const puzzleMaps = [
   { id: "riddle-tug-of-war-place", ...grounds.lodestones, obstacles: [obstacle("lodestone", 5, 5)] },
   { id: "riddle-drawn-in-place", ...grounds.lodestones, obstacles: [obstacle("lodestone", 2, 3)] },
   { id: "riddle-one-stone-place", ...grounds.lodestones, obstacles: [obstacle("lodestone", 2, 3)] },
+  // What only one faction can do
+  {
+    id: "riddle-back-door-place",
+    ...grounds.powder,
+    obstacles: [
+      obstacle("barrel", 3, 2),
+      obstacle("barrel", 3, 3),
+      obstacle("barrel", 6, 0),
+      obstacle("wall", 3, 4),
+    ],
+  },
+  {
+    id: "riddle-warm-welcome-place",
+    ...grounds.hedges,
+    obstacles: [obstacle("barrel", 5, 5), obstacle("ballista-last", 2, 0)],
+  },
+  {
+    id: "riddle-cold-feet-place",
+    ...grounds.lever,
+    obstacles: [obstacle("spike-lever", 3, 1), obstacle("barrel", 5, 4)],
+  },
+  {
+    id: "riddle-stage-fright-place",
+    ...grounds.lever,
+    obstacles: [obstacle("spike-lever", 2, 5), obstacle("barrel", 2, 2)],
+  },
+  { id: "riddle-wrong-turn-place", ...grounds.lodestones, obstacles: [obstacle("lodestone", 4, 2)] },
+  { id: "riddle-panic-place", ...grounds.lodestones, obstacles: [obstacle("lodestone", 3, 3)] },
 ] satisfies MapDef[];
 
 export const puzzles = [
@@ -1186,6 +1214,83 @@ export const puzzles = [
         hurt("demons.tormentor", 4, 4, 8),
         hurt("demons.imp", 5, 3, 28),
         hurt("demons.fiend", 4, 0, 36),
+      ],
+    },
+  },
+  // Doors of fire, and enemies who run away by themselves
+  {
+    ...{ id: "riddle-back-door", map: "riddle-back-door-place", puzzle: true },
+    attacker: {
+      faction: "demons",
+      squads: [at("demons.fiend", 0, 5), at("demons.lasher", 3, 0), at("demons.fiend", 2, 3)],
+    },
+    defender: {
+      faction: "necromancers",
+      squads: [hurt("necromancers.archer", 7, 0, 20), hurt("necromancers.boneguard", 7, 2, 10)],
+    },
+  },
+  {
+    ...{ id: "riddle-warm-welcome", map: "riddle-warm-welcome-place", puzzle: true },
+    attacker: {
+      faction: "demons",
+      squads: [at("demons.fiend", 0, 0), at("demons.lasher", 0, 5), at("demons.warlock", 1, 5)],
+    },
+    defender: {
+      faction: "darkelves",
+      squads: [
+        hurt("darkelves.witch", 7, 4, 10),
+        hurt("darkelves.weaver", 4, 4, 16),
+        hurt("darkelves.nighthunter", 4, 5, 14),
+      ],
+    },
+  },
+  {
+    ...{ id: "riddle-cold-feet", map: "riddle-cold-feet-place", puzzle: true },
+    attacker: {
+      faction: "orcs",
+      squads: [at("orcs.shaman.2", 0, 2), at("orcs.basher", 3, 3), at("orcs.brewer", 1, 1)],
+    },
+    defender: {
+      faction: "darkelves",
+      squads: [hurt("darkelves.archer", 5, 2, 19), hurt("darkelves.archer", 6, 3, 13)],
+    },
+  },
+  {
+    ...{ id: "riddle-stage-fright", map: "riddle-stage-fright-place", puzzle: true },
+    attacker: { faction: "orcs", squads: [at("orcs.shaman.2", 1, 3), at("orcs.brewer", 2, 1)] },
+    defender: {
+      faction: "necromancers",
+      squads: [
+        hurt("necromancers.boneguard", 4, 4, 8),
+        hurt("necromancers.caller", 3, 1, 13),
+        hurt("necromancers.lich", 3, 0, 13),
+      ],
+    },
+  },
+  {
+    ...{ id: "riddle-wrong-turn", map: "riddle-wrong-turn-place", puzzle: true },
+    attacker: { faction: "orcs", squads: [at("orcs.shaman.2", 1, 5), at("orcs.shaman", 1, 1)] },
+    defender: {
+      faction: "darkelves",
+      squads: [
+        hurt("darkelves.blade", 5, 5, 27),
+        hurt("darkelves.assassin", 5, 3, 34),
+        hurt("darkelves.archer", 5, 2, 8),
+      ],
+    },
+  },
+  {
+    ...{ id: "riddle-panic", map: "riddle-panic-place", puzzle: true },
+    attacker: {
+      faction: "orcs",
+      squads: [at("orcs.shaman.2", 0, 2), at("orcs.brewer", 1, 3), at("orcs.brewer", 2, 5)],
+    },
+    defender: {
+      faction: "necromancers",
+      squads: [
+        hurt("necromancers.lich", 6, 2, 18),
+        hurt("necromancers.skeleton", 4, 4, 30),
+        hurt("necromancers.archer", 4, 0, 7),
       ],
     },
   },
