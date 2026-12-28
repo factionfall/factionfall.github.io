@@ -443,6 +443,18 @@ export const boards = [
       { terrain: "thicket", count: [1, 1], size: [2, 3], columns: [3, 5] },
     ],
   },
+  // Rows of columns to be tipped over, and mushrooms that throw back: what lies behind whom, and who stands in which line?
+  {
+    id: "ruins",
+    ...{ columns: 14, rows: 10, ground: "moss" },
+    features: [
+      { obstacle: "loose-column", count: [1, 1], size: [3, 3], columns: [3, 6], spaced: true },
+      { obstacle: "loose-column", count: [0, 1], size: [2, 2], columns: [3, 6], spaced: true },
+      { obstacle: "spring-cap", count: [2, 2], columns: [4, 6] },
+      { terrain: "abyss", count: [1, 2], size: [1, 2], columns: [4, 6] },
+      { terrain: "thicket", count: [1, 1], size: [2, 3], columns: [3, 6] },
+    ],
+  },
   // Ponds with a way round them: straight through the water is shorter, until somebody has a jar
   {
     id: "thunder-ponds",
@@ -968,6 +980,7 @@ export const ladder = {
       "ice-cellar",
       "lodestones",
       "tideway",
+      "ruins",
     ],
   },
   // From battle 3 on: before that every gem is needed for the army. The prizes follow how rarely it happens by itself
@@ -1066,6 +1079,7 @@ export const ladder = {
           "ice-cellar",
           "lodestones",
           "tideway",
+          "ruins",
         ],
         joins: [],
         reward: gems(13),
@@ -1149,6 +1163,7 @@ export const ladder = {
         "ice-cellar",
         "lodestones",
         "tideway",
+        "ruins",
       ],
       joins: [],
       reward: gems(9),
@@ -1220,6 +1235,7 @@ export const ladder = {
         "ice-cellar",
         "lodestones",
         "tideway",
+        "ruins",
       ],
       joins: [],
       reward: gems(13),

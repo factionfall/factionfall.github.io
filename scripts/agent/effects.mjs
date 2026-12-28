@@ -4,7 +4,7 @@
 //
 // Usage:   npm run effects -- [hit shot barrel …] [--story arena] [--by humans.archmage.3] [--on orcs.brawler]
 //          [--times 0.2,0.36,0.5,0.75] [--terrain grass] [--place powder,yard] [--detail rich|plain] [--zoom 1.4] [--size 380x260] [--out tmp/effects.png]
-// Scenes:  hit block shot blast barrel spill storm frost lodestone boulder heal shield poison rout walk surrender rest fire trap crash engine boom banner raise stun summon scare darken dark ignite chill broken (--by a boss). Missing: hit shot barrel heal shield poison
+// Scenes:  hit block shot blast barrel spill storm frost lodestone boulder heal shield poison rout walk surrender rest fire trap crash engine boom bounce topple banner raise stun summon scare darken dark ignite chill broken (--by a boss). Missing: hit shot barrel heal shield poison
 //          With --place: one row for each scene in the light and on the ground of each of these maps
 // Output:  path of the picture
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -118,6 +118,8 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
     const stone = pack.obstacles?.find(({ booms }) => booms?.pulls);
     const rock = pack.obstacles?.find(({ rams }) => rams);
     const gong = pack.obstacles?.find(({ booms }) => booms);
+    const cap = pack.obstacles?.find(({ bounces }) => bounces);
+    const column = pack.obstacles?.find(({ topples }) => topples);
     const last = pack.obstacles?.find(({ id }) => id === engine?.fires.leaves);
     const raised = unitOf(attacker).abilities?.find(({ use }) => use === "summon")?.unit;
     const wall = pack.units.flatMap(({ abilities = [] }) => abilities).find(({ use }) => use === "raise");
@@ -227,6 +229,18 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
           ...{ radius: gong?.booms.radius, leaves: gong?.booms.leaves },
         },
       ],
+      bounce: [
+        {
+          ...{ type: "squadBounced", squad: "d1", by: null, obstacle: cap?.id, hex: barrel, lost: false },
+          ...{ from: goal, to: fromOffset(1, 2) },
+        },
+      ],
+      topple: [
+        {
+          ...{ type: "obstacleToppled", squad: "a1", obstacle: column?.id, hex: barrel },
+          hexes: [fromOffset(4, 2), fromOffset(5, 2)],
+        },
+      ],
       engine: [
         {
           ...{ type: "engineFired", squad: "a1", obstacle: engine?.id, hex: barrel, leaves: last?.id },
@@ -265,6 +279,9 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
       obstacles[hexKey(fromOffset(4, 1))] = next.id;
       obstacles[hexKey(fromOffset(2, 1))] = next.booms?.leaves ?? next.id;
     }
+    if (name === "bounce" && cap) obstacles[hexKey(barrel)] = cap.id;
+    if (name === "topple" && column)
+      for (const at of [barrel, fromOffset(2, 1), fromOffset(4, 1)]) obstacles[hexKey(at)] = column.id;
     if (name === "boulder" && rock) {
       obstacles[hexKey(barrel)] = rock.id;
       obstacles[hexKey(fromOffset(4, 3))] = rock.id;

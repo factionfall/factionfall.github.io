@@ -865,6 +865,72 @@ export const models: ModelsLook = {
     lodestone: lodestone(2),
     "lodestone-last": lodestone(1),
     "lodestone-spent": lodestone(0),
+    // A stout stem under a cap like a cushion, with spots so that it is seen from far away
+    "spring-cap": {
+      ...{ turn: 0 },
+      extra: [
+        { shape: "limb", bone: "", paint: "#f3e6cc", from: [0, 0, 0], to: [0, 0.8, 0], width: [0.4, 0.3] },
+        {
+          shape: "tube",
+          bone: "",
+          paint: "#dcc6a0",
+          from: [0, 0.72, 0],
+          to: [0, 0.86, 0],
+          width: [0.56, 0.86],
+        },
+        { shape: "ball", bone: "", paint: "#e8488c", at: [0, 0.98, 0], size: [0.98, 0.46, 0.98] },
+        { shape: "ball", bone: "", paint: "#fff2d8", at: [0, 1.36, 0], size: [0.24, 0.11, 0.24] },
+        ...[0, 1, 2, 3, 4].map((index) => {
+          const angle = (index * 2 * Math.PI) / 5;
+          return {
+            ...{
+              shape: "ball" as const,
+              bone: "",
+              paint: "#fff2d8" as const,
+              size: [0.17, 0.12, 0.17] as const,
+            },
+            at: [Math.cos(angle) * 0.62, 1.28, Math.sin(angle) * 0.62] as const,
+          };
+        }),
+        // A small one beside it
+        {
+          shape: "limb",
+          bone: "",
+          paint: "#f3e6cc",
+          from: [0.66, 0, 0.4],
+          to: [0.72, 0.3, 0.44],
+          width: [0.11, 0.09],
+        },
+        { shape: "ball", bone: "", paint: "#f0709c", at: [0.72, 0.36, 0.44], size: [0.27, 0.16, 0.27] },
+      ],
+    },
+    // Slim and tall, of drums that no longer sit straight. As long as it falls
+    "loose-column": {
+      ...{ turn: 20 },
+      extra: [
+        { shape: "box", bone: "", paint: "#a99a80", at: [0, 0.12, 0], size: [0.56, 0.12, 0.56] },
+        ...[0, 1, 2, 3].map((index) => {
+          const lean = [0, 0.07, -0.05, 0.06][index] ?? 0;
+          const foot = 0.24 + index * 0.86;
+          return {
+            ...{
+              shape: "tube" as const,
+              bone: "",
+              paint: index % 2 ? ("#d8c9a8" as const) : ("#e9dcc0" as const),
+            },
+            ...{ from: [lean, foot, 0 - lean] as const, to: [lean, foot + 0.82, 0 - lean] as const },
+            width: [0.42 - index * 0.02, 0.4 - index * 0.02] as const,
+          };
+        }),
+        // Dark joints: here it will break
+        ...[0, 1, 2].map((index) => ({
+          ...{ shape: "tube" as const, bone: "", paint: "#6e6250" as const, width: [0.35, 0.35] as const },
+          ...{ from: [0, 1.04 + index * 0.86, 0] as const, to: [0, 1.12 + index * 0.86, 0] as const },
+        })),
+        { shape: "box", bone: "", paint: "#cbb994", at: [0.06, 3.74, -0.06], size: [0.5, 0.11, 0.5] },
+        { shape: "ball", bone: "", paint: "#7d9a4e", at: [0.3, 0.3, 0.32], size: [0.26, 0.14, 0.24] },
+      ],
+    },
     cauldron: {
       ...{ shines: true, turn: 0 },
       extra: [

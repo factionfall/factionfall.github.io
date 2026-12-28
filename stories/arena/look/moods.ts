@@ -60,6 +60,13 @@ const places = {
     sky: { above: "#8cb0e0", side: "#f4ccb0", below: "#40584e", strength: 110 },
     air: [{ ...mist, thick: 4 }],
   },
+  // Morning between old stones, and spores in the light
+  ruins: {
+    ...{ background: "#1f3a34", haze: "#ffe4b4" },
+    sun: { colour: "#fff0cc", from: [-16, 22, 8], strength: 108 },
+    sky: { above: "#a8d8e8", side: "#f4ecd0", below: "#4c6644", strength: 110 },
+    air: [{ ...pollen, colours: ["#ffc0dc", "#fff0b8"] }],
+  },
   // The sun is going down behind the walls
   ramparts: {
     ...{ background: "#2a2038", haze: "#ff9a78" },
@@ -287,6 +294,7 @@ const lent = {
   ...{ "drill-posts": places.coliseum, "drill-throne": places["throne-court"] },
   ...{ "drill-ridge": places["storm-ridge"], "drill-clock": places.clockwork },
   "drill-tide": places.tideway,
+  ...{ "drill-caps": places.ruins, "drill-columns": places.ruins },
   ...{ "drill-cage": places.dungeon, "drill-fence": places.moor },
   ...{ "drill-range": places.arsenal, "drill-thorns": places.garden },
   ...{ "drill-murk": places.moor, "drill-boards": places.walkways },

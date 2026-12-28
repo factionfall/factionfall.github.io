@@ -56,6 +56,8 @@ export const de = {
   "obstacle.pillar": "Säule",
   "obstacle.rocks": "Felswand",
   "obstacle.thorn-post": "Stachelpfahl",
+  "obstacle.spring-cap": "Sprungpilz",
+  "obstacle.loose-column": "Wackelsäule",
   "obstacle.spike-lever": "Hebel",
   "obstacle.ballista": "Balliste",
   "obstacle.ballista-last": "Balliste (letzter Bolzen)",
@@ -135,6 +137,7 @@ export const de = {
   "map.ice-cellar": "Der Eiskeller",
   "map.lodestones": "Die Magnetfelsen",
   "map.tideway": "Die Gezeitenrinne",
+  "map.ruins": "Die Pilzruinen",
   "map.runes": "Das Runenfeld",
   "map.quarry": "Der Steinbruch",
   "map.witch-kitchen": "Die Hexenküche",
@@ -210,6 +213,8 @@ export const de = {
   "map.drill-ridge": "Der kahle Grat",
   "map.drill-clock": "Der Stachelboden",
   "map.drill-tide": "Der Priel",
+  "map.drill-caps": "Die Pilzlichtung",
+  "map.drill-columns": "Die alte Halle",
   "map.drill-cage": "Der Kerkerhof",
   "map.drill-fence": "Der Holzzaun",
   "map.drill-range": "Der Schießstand",
@@ -243,6 +248,12 @@ export const de = {
   "battle.turn-of-the-tide": "Wenn das Wasser dreht",
   "battle.turn-of-the-tide.lesson":
     "Nach jeder zweiten Runde fließt das Wasser andersherum. Tippe den Bach an: Dort steht, wann es so weit ist. Stoße Gegner hinein, wenn er sie in den Abgrund trägt.",
+  "battle.bounce-back": "Über alle Köpfe",
+  "battle.bounce-back.lesson":
+    "Stoß einen Gegner gegen einen Sprungpilz: Er fliegt in hohem Bogen zurück, über dich hinweg. Hinter dir liegt ein Abgrund. Stell dich so, dass er genau dort landet.",
+  "battle.domino": "Domino",
+  "battle.domino.lesson":
+    "Stell dich neben die erste Säule und tippe sie an: Sie fällt von dir weg und reißt die nächste mit. Warte, bis die Gegner zwischen den Säulen stehen.",
   "battle.in-time": "Im Takt",
   "battle.in-time.lesson":
     "Nach jeder zweiten Runde kommen die Stacheln aus den Rosten, und nach zwei weiteren verschwinden sie wieder. Zähl mit: Geh hinüber, solange sie unten sind, und stoß die Gegner hinein, bevor sie kommen.",

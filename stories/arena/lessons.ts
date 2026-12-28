@@ -203,6 +203,39 @@ export const maps = [
       "m0 m0 m0 x0 x0 m0 m0 m0 m0",
     ],
   },
+  // Four hexes from each mushroom back to the hole: that is where somebody comes down
+  {
+    id: "drill-caps",
+    legend: { m: legend.m, x: legend.x },
+    rows: [
+      "m0 m0 m0 m0 m0 m0 m0 m0 m0",
+      "m0 m0 x0 m0 m0 m0 m0 m0 m0",
+      "m0 m0 x0 m0 m0 m0 m0 m0 m0",
+      "m0 m0 x0 m0 m0 m0 m0 m0 m0",
+      "m0 m0 m0 m0 m0 m0 m0 m0 m0",
+    ],
+    obstacles: [
+      { obstacle: "spring-cap", column: 6, row: 1 },
+      { obstacle: "spring-cap", column: 6, row: 2 },
+      { obstacle: "spring-cap", column: 6, row: 3 },
+    ],
+  },
+  // Two rows, and whoever comes has to walk between them
+  {
+    id: "drill-columns",
+    legend: { m: legend.m },
+    rows: [
+      "m0 m0 m0 m0 m0 m0 m0 m0 m0 m0",
+      "m0 m0 m0 m0 m0 m0 m0 m0 m0 m0",
+      "m0 m0 m0 m0 m0 m0 m0 m0 m0 m0",
+      "m0 m0 m0 m0 m0 m0 m0 m0 m0 m0",
+      "m0 m0 m0 m0 m0 m0 m0 m0 m0 m0",
+    ],
+    obstacles: [3, 5, 7].flatMap((column) => [
+      { obstacle: "loose-column", column, row: 1 },
+      { obstacle: "loose-column", column, row: 3 },
+    ]),
+  },
   {
     id: "drill-cage",
     legend: { f: legend.f },
@@ -1250,6 +1283,33 @@ export const lessons = [
     defender: {
       faction: "humans",
       squads: [at("humans.swordsman", 6, 2), at("humans.swordsman", 6, 4), at("humans.guard", 7, 3)],
+    },
+  },
+  {
+    ...{ id: "bounce-back", map: "drill-caps", practice: true },
+    attacker: {
+      faction: "orcs",
+      squads: [at("orcs.basher", 3, 1), at("orcs.basher", 3, 3), at("orcs.thrower", 1, 2)],
+    },
+    defender: {
+      faction: "humans",
+      squads: [at("humans.swordsman", 7, 1), at("humans.swordsman", 7, 3), at("humans.guard", 7, 2)],
+    },
+  },
+  {
+    ...{ id: "domino", map: "drill-columns", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [at("humans.swordsman", 1, 1), at("humans.swordsman", 1, 3), at("humans.crossbow", 0, 2)],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [
+        at("orcs.brawler", 6, 1),
+        at("orcs.brawler", 6, 3),
+        at("orcs.brawler", 8, 1),
+        at("orcs.brawler", 8, 3),
+      ],
     },
   },
 ] satisfies BattleDef[];

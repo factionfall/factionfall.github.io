@@ -56,6 +56,8 @@ export const en = {
   "obstacle.pillar": "Pillar",
   "obstacle.rocks": "Rock wall",
   "obstacle.thorn-post": "Spiked post",
+  "obstacle.spring-cap": "Bouncy mushroom",
+  "obstacle.loose-column": "Wobbly column",
   "obstacle.spike-lever": "Lever",
   "obstacle.ballista": "Ballista",
   "obstacle.ballista-last": "Ballista (last bolt)",
@@ -134,6 +136,7 @@ export const en = {
   "map.ice-cellar": "The ice cellar",
   "map.lodestones": "The lodestone rocks",
   "map.tideway": "The tideway",
+  "map.ruins": "The mushroom ruins",
   "map.runes": "The field of runes",
   "map.quarry": "The quarry",
   "map.witch-kitchen": "The witch’s kitchen",
@@ -209,6 +212,8 @@ export const en = {
   "map.drill-ridge": "The bare ridge",
   "map.drill-clock": "The spiked floor",
   "map.drill-tide": "The tidal creek",
+  "map.drill-caps": "The mushroom glade",
+  "map.drill-columns": "The old hall",
   "map.drill-cage": "The dungeon yard",
   "map.drill-fence": "The wooden fence",
   "map.drill-range": "The shooting range",
@@ -242,6 +247,12 @@ export const en = {
   "battle.turn-of-the-tide": "Turn of the tide",
   "battle.turn-of-the-tide.lesson":
     "After every second round the water runs the other way. Tap the stream: it says when. Shove enemies into it when it carries them over the edge.",
+  "battle.bounce-back": "Over their heads",
+  "battle.bounce-back.lesson":
+    "Shove an enemy against a bouncy mushroom: they fly back in a high arc, right over you. Behind you is a chasm. Stand so that they land in it.",
+  "battle.domino": "Dominoes",
+  "battle.domino.lesson":
+    "Stand beside the first column and tap it: it falls away from you and takes the next one along. Wait until the enemies stand between the columns.",
   "battle.in-time": "In time",
   "battle.in-time.lesson":
     "After every second round the spikes come up through the grates, and after two more they are gone again. Count along: cross while they are down, and push the enemies in before they rise.",
