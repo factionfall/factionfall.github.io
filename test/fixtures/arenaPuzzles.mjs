@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { test } from "node:test";
-import { judge } from "../../scripts/lib/puzzle.mjs";
+import { solve, startOf } from "../../scripts/lib/puzzle.mjs";
 import { readPack, storiesRoot } from "../../scripts/lib/stories.mjs";
 
 const SHARES = 6;
@@ -14,7 +14,7 @@ export function testPuzzles(share) {
     const puzzles = arena.battles.filter(({ puzzle }) => puzzle).filter((_, at) => at % SHARES === share);
     assert.ok(puzzles.length > 0);
     for (const def of puzzles) {
-      const { lines, idle } = judge(arena, def);
+      const { lines, idle } = solve(arena, startOf(arena, def));
       assert.ok(lines > 0 && !idle, def.id);
     }
   });
