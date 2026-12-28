@@ -576,6 +576,10 @@ export const puzzleMaps = [
   },
   { id: "riddle-wrong-turn-place", ...grounds.lodestones, obstacles: [obstacle("lodestone", 4, 2)] },
   { id: "riddle-panic-place", ...grounds.lodestones, obstacles: [obstacle("lodestone", 3, 3)] },
+  { id: "riddle-undertow-call-place", ...grounds.river, obstacles: [obstacle("lodestone", 4, 2)] },
+  { id: "riddle-house-call-place", ...grounds.cellar, obstacles: [obstacle("gong", 3, 1)] },
+  { id: "riddle-round-trip-place", ...grounds.doors, obstacles: [obstacle("lodestone", 6, 2)] },
+  { id: "riddle-revolving-door-place", ...grounds.doors, obstacles: [obstacle("lodestone", 2, 1)] },
 ] satisfies MapDef[];
 
 export const puzzles = [
@@ -1291,6 +1295,49 @@ export const puzzles = [
         hurt("necromancers.lich", 6, 2, 18),
         hurt("necromancers.skeleton", 4, 4, 30),
         hurt("necromancers.archer", 4, 0, 7),
+      ],
+    },
+  },
+  // The water, the gates and the gong, each with a stone or a friend that helps
+  {
+    ...{ id: "riddle-undertow-call", map: "riddle-undertow-call-place", puzzle: true },
+    attacker: { faction: "demons", squads: [at("demons.warlock", 1, 1), at("demons.tormentor", 2, 0)] },
+    defender: {
+      faction: "humans",
+      squads: [hurt("humans.lancer", 7, 2, 25), hurt("humans.swordsman", 4, 5, 28)],
+    },
+  },
+  {
+    ...{ id: "riddle-house-call", map: "riddle-house-call-place", puzzle: true },
+    attacker: {
+      faction: "humans",
+      squads: [at("humans.guard", 3, 3), at("humans.priest", 3, 0), at("humans.archmage", 3, 5)],
+    },
+    defender: { faction: "orcs", squads: [hurt("orcs.basher", 4, 2, 8), hurt("orcs.shaman", 7, 3, 15)] },
+  },
+  {
+    ...{ id: "riddle-round-trip", map: "riddle-round-trip-place", puzzle: true },
+    attacker: {
+      faction: "necromancers",
+      squads: [at("necromancers.plague", 0, 1), at("necromancers.plague", 1, 4)],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [hurt("orcs.hunter", 3, 3, 28), hurt("orcs.thrower", 6, 5, 7), hurt("orcs.thrower", 7, 4, 7)],
+    },
+  },
+  {
+    ...{ id: "riddle-revolving-door", map: "riddle-revolving-door-place", puzzle: true },
+    attacker: {
+      faction: "orcs",
+      squads: [at("orcs.basher", 3, 2), at("orcs.basher", 2, 3), at("orcs.shaman", 1, 1)],
+    },
+    defender: {
+      faction: "necromancers",
+      squads: [
+        hurt("necromancers.wraith", 5, 2, 25),
+        hurt("necromancers.reaper", 6, 1, 7),
+        hurt("necromancers.caller", 5, 0, 23),
       ],
     },
   },
