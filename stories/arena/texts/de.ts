@@ -134,6 +134,7 @@ export const de = {
   "map.heal-grove": "Der Hain der Heilbäume",
   "map.ice-cellar": "Der Eiskeller",
   "map.lodestones": "Die Magnetfelsen",
+  "map.tideway": "Die Gezeitenrinne",
   "map.runes": "Das Runenfeld",
   "map.quarry": "Der Steinbruch",
   "map.witch-kitchen": "Die Hexenküche",
@@ -208,6 +209,7 @@ export const de = {
     "Die Skelette halten dich nur auf. Fällt ihr Hauptmann, ist der Kampf gewonnen: Lauf an ihnen vorbei. Dein eigener Hauptmann darf auch nicht fallen.",
   "map.drill-ridge": "Der kahle Grat",
   "map.drill-clock": "Der Stachelboden",
+  "map.drill-tide": "Der Priel",
   "map.drill-cage": "Der Kerkerhof",
   "map.drill-fence": "Der Holzzaun",
   "map.drill-range": "Der Schießstand",
@@ -238,6 +240,9 @@ export const de = {
   "battle.windblown": "Der Windstoß",
   "battle.windblown.lesson":
     "Nach jeder zweiten Runde weht der Wind alle zwei Felder zum Abgrund. Stoß die Zwerge vorher nah an die Kante. Wer verteidigt oder im Schutz der Säule steht, bleibt stehen.",
+  "battle.turn-of-the-tide": "Wenn das Wasser dreht",
+  "battle.turn-of-the-tide.lesson":
+    "Nach jeder zweiten Runde fließt das Wasser andersherum. Tippe den Bach an: Dort steht, wann es so weit ist. Stoße Gegner hinein, wenn er sie in den Abgrund trägt.",
   "battle.in-time": "Im Takt",
   "battle.in-time.lesson":
     "Nach jeder zweiten Runde kommen die Stacheln aus den Rosten, und nach zwei weiteren verschwinden sie wieder. Zähl mit: Geh hinüber, solange sie unten sind, und stoß die Gegner hinein, bevor sie kommen.",

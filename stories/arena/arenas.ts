@@ -427,6 +427,22 @@ export const boards = [
       { terrain: "thicket", count: [1, 2], size: [2, 3], columns: [3, 6] },
     ],
   },
+  // Water that turns around: where it carries somebody to depends on when. Whoever counts along rides it to the enemy
+  {
+    id: "tideway",
+    ...{ columns: 14, rows: 10, ground: "moss" },
+    rhythm: { every: 2, swap: ["stream-up", "stream-down"] },
+    features: [
+      {
+        ...{ terrain: "stream-up", turned: "stream-down", upright: true },
+        ...{ count: [2, 2], size: [4, 5], columns: [4, 6] },
+      },
+      { terrain: "abyss", count: [2, 2], size: [1, 2], columns: [4, 6] },
+      { obstacle: "thorn-post", count: [1, 1], columns: [4, 6] },
+      { obstacle: "barrel", count: [0, 1], columns: [4, 6] },
+      { terrain: "thicket", count: [1, 1], size: [2, 3], columns: [3, 5] },
+    ],
+  },
   // Ponds with a way round them: straight through the water is shorter, until somebody has a jar
   {
     id: "thunder-ponds",
@@ -951,6 +967,7 @@ export const ladder = {
       "heal-grove",
       "ice-cellar",
       "lodestones",
+      "tideway",
     ],
   },
   // From battle 3 on: before that every gem is needed for the army. The prizes follow how rarely it happens by itself
@@ -1048,6 +1065,7 @@ export const ladder = {
           "heal-grove",
           "ice-cellar",
           "lodestones",
+          "tideway",
         ],
         joins: [],
         reward: gems(13),
@@ -1130,6 +1148,7 @@ export const ladder = {
         "heal-grove",
         "ice-cellar",
         "lodestones",
+        "tideway",
       ],
       joins: [],
       reward: gems(9),
@@ -1200,6 +1219,7 @@ export const ladder = {
         "heal-grove",
         "ice-cellar",
         "lodestones",
+        "tideway",
       ],
       joins: [],
       reward: gems(13),

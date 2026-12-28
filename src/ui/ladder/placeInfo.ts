@@ -49,7 +49,13 @@ export function placeInfo(
       : []),
     ...(board?.captains ? [t("ladder.captains", { shield: board.captains.shield })] : []),
     ...(board?.strikes ? [t("ladder.strikes", { harm: board.strikes.harm })] : []),
-    ...(board?.rhythm ? [t("ladder.rhythm", { rounds: board.rhythm.every })] : []),
+    ...(board?.rhythm
+      ? [
+          t(board.rhythm.swap.every((one) => flowing.has(one)) ? "ladder.tides" : "ladder.rhythm", {
+            rounds: board.rhythm.every,
+          }),
+        ]
+      : []),
     ...(spreading?.spreads
       ? [
           t("ladder.spreads", {

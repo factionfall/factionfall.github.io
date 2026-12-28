@@ -53,6 +53,13 @@ const places = {
     sky: { above: "#a0d4f0", side: "#e8f0dc", below: "#45624e", strength: 108 },
     air: [{ ...mist, thick: 6 }],
   },
+  // Low water in the last light
+  tideway: {
+    ...{ background: "#16263e", haze: "#f0c0a0" },
+    sun: { colour: "#ffd0a0", from: [20, 14, 6], strength: 104 },
+    sky: { above: "#8cb0e0", side: "#f4ccb0", below: "#40584e", strength: 110 },
+    air: [{ ...mist, thick: 4 }],
+  },
   // The sun is going down behind the walls
   ramparts: {
     ...{ background: "#2a2038", haze: "#ff9a78" },
@@ -279,6 +286,7 @@ const lent = {
   ...{ "drill-gates": places.portals, "drill-river": places.rapids },
   ...{ "drill-posts": places.coliseum, "drill-throne": places["throne-court"] },
   ...{ "drill-ridge": places["storm-ridge"], "drill-clock": places.clockwork },
+  "drill-tide": places.tideway,
   ...{ "drill-cage": places.dungeon, "drill-fence": places.moor },
   ...{ "drill-range": places.arsenal, "drill-thorns": places.garden },
   ...{ "drill-murk": places.moor, "drill-boards": places.walkways },

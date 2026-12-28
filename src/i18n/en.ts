@@ -452,6 +452,7 @@ export const en = {
     "Stones fall from the sky. You see where a round before: whoever is still there loses {harm} health.",
   "ladder.rhythm":
     "The ground moves: after every {rounds} rounds two kinds of ground change places. Whoever stands wrong then gets hurt.",
+  "ladder.tides": "The water turns: after every {rounds} rounds it runs the other way.",
   "ladder.spreads":
     "{terrain}: after every {rounds} rounds they grow one hex further ({onto}) and hurt whoever stands in them. Fire burns down all that hangs together.",
   "ladder.mist":
@@ -813,6 +814,7 @@ export const en = {
   "field.crumbles": "Crumbles at the end of round {round}.",
   "field.closes": "Turns into this in round {round}: {terrain}.",
   "field.strike": "Impact: at the end of this round everybody here loses {harm} health.",
+  "field.tides": "From round {round} on it runs the other way.",
   "field.turns": "Changes from round {round} on to: {terrain}",
   "field.growth": "Overgrown from round {round} on: {terrain}. Fire or an obstacle here stops that.",
   "field.spreads": "Grows onto all hexes beside it after every {rounds} rounds: {terrain}",

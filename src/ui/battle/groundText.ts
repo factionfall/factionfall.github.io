@@ -167,6 +167,9 @@ function turningNote(story: StoryPack, battle: BattleState, terrain: string): st
   if (!battle.rhythm || rounds === null) return [];
   const [one, other] = battle.rhythm.swap;
   if (terrain !== one && terrain !== other) return [];
+  // Both are the same water, and only the way is another one
+  if ([one, other].every((id) => terrainDef(story, id).flows))
+    return [t("field.tides", { round: battle.round + rounds })];
   const next = storyText(story.texts, `terrain.${terrain === one ? other : one}`);
   return [t("field.turns", { round: battle.round + rounds, terrain: next })];
 }

@@ -133,6 +133,7 @@ export const en = {
   "map.heal-grove": "The healing grove",
   "map.ice-cellar": "The ice cellar",
   "map.lodestones": "The lodestone rocks",
+  "map.tideway": "The tideway",
   "map.runes": "The field of runes",
   "map.quarry": "The quarry",
   "map.witch-kitchen": "The witch’s kitchen",
@@ -207,6 +208,7 @@ export const en = {
     "The skeletons only hold you up. If their captain falls, the battle is won: run past them. Your own captain must not fall either.",
   "map.drill-ridge": "The bare ridge",
   "map.drill-clock": "The spiked floor",
+  "map.drill-tide": "The tidal creek",
   "map.drill-cage": "The dungeon yard",
   "map.drill-fence": "The wooden fence",
   "map.drill-range": "The shooting range",
@@ -237,6 +239,9 @@ export const en = {
   "battle.windblown": "The gust",
   "battle.windblown.lesson":
     "After every second round the wind blows everybody two hexes towards the chasm. Push the dwarves close to the edge before that. Whoever defends or stands in the lee of the pillar stays put.",
+  "battle.turn-of-the-tide": "Turn of the tide",
+  "battle.turn-of-the-tide.lesson":
+    "After every second round the water runs the other way. Tap the stream: it says when. Shove enemies into it when it carries them over the edge.",
   "battle.in-time": "In time",
   "battle.in-time.lesson":
     "After every second round the spikes come up through the grates, and after two more they are gone again. Count along: cross while they are down, and push the enemies in before they rise.",

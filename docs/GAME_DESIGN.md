@@ -360,7 +360,7 @@ Each faction is played by a person or by the AI, in any mix. Two ways to play to
 - **Stones from the sky** (`strikes` of a board or a law, `core/battle/strikes.ts`): when a round ends, stones fall on some hexes, hurt whoever stands there and leave other ground. The hexes are marked a round before, so
   that everybody can leave, or shove somebody in. What falls later is drawn when the battle begins, and neither the player nor the AI can see it.
 - **Ground that changes by itself** (`rhythm` of a board, `core/battle/rhythm.ts`): after every so many rounds two kinds of ground change places everywhere, as if somebody had pulled a lever. Whoever stands where it hurts
-  then pays at once. The hexes that get dangerous are marked in the round before, and a tap on such a hex says what it will be next and when.
+  then pays at once. The hexes that get dangerous are marked in the round before, and a tap on such a hex says what it will be next and when. Two currents can change places as well: then the water runs the other way.
 - **Ground that spreads** (`spreads` of a terrain, `core/battle/spreading.ts`): after every so many rounds it grows onto all hexes of one kind of ground beside it, and hurts whoever stands there at once. The hexes glow in the round before. Where something stands or
   burns it does not grow. Undergrowth (`burns`) turns into other ground as soon as fire reaches any part of it, all that hangs together at once, and everything around it burns: so a keg opens a way, or catches whoever stands beside it.
 - **Gusts** (`wind` of a board or a law, `core/battle/wind.ts`): after every so many rounds the wind moves everybody some hexes, over ice, into chasms and against stakes, just like a shove. In the round before, arrows on the ground

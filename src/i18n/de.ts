@@ -465,6 +465,7 @@ export const de = {
     "Vom Himmel fallen Steine. Wo, siehst du eine Runde vorher: Wer dann noch dort steht, verliert {harm} Leben.",
   "ladder.rhythm":
     "Der Boden bewegt sich: Nach jeder {rounds}. Runde tauschen zwei Arten von Boden die Plätze. Wer dann falsch steht, wird verletzt.",
+  "ladder.tides": "Das Wasser dreht: Nach jeder {rounds}. Runde fließt es andersherum.",
   "ladder.spreads":
     "{terrain}: Wuchern nach jeder {rounds}. Runde ein Hex weiter ({onto}) und verletzen, wer darin steht. Feuer brennt alles nieder, was zusammenhängt.",
   "ladder.mist":
@@ -828,6 +829,7 @@ export const de = {
   "field.crumbles": "Zerfällt am Ende von Runde {round}.",
   "field.closes": "Wird in Runde {round} zu: {terrain}.",
   "field.strike": "Einschlag: Am Ende dieser Runde verliert hier jeder {harm} Leben.",
+  "field.tides": "Ab Runde {round} fließt es andersherum.",
   "field.turns": "Wechselt ab Runde {round} zu: {terrain}",
   "field.growth": "Wuchert ab Runde {round} zu: {terrain}. Feuer oder ein Hindernis hier hält das auf.",
   "field.spreads": "Wächst nach jeder {rounds}. Runde auf alle Felder daneben: {terrain}",

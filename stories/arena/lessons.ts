@@ -190,6 +190,19 @@ export const maps = [
       "f0 f0 f0 f0 f0 f0 f0 f0 f0",
     ],
   },
+  // A river across the way with a hole at one end, and it runs away from it for two rounds
+  {
+    id: "drill-tide",
+    legend: { m: legend.m, w: more.w, x: legend.x },
+    rows: [
+      "m0 m0 m0 m0 w0 m0 m0 m0 m0",
+      "m0 m0 m0 m0 w0 m0 m0 m0 m0",
+      "m0 m0 m0 m0 w0 w0 m0 m0 m0",
+      "m0 m0 m0 m0 w0 m0 m0 m0 m0",
+      "m0 m0 m0 x0 w0 m0 m0 m0 m0",
+      "m0 m0 m0 x0 x0 m0 m0 m0 m0",
+    ],
+  },
   {
     id: "drill-cage",
     legend: { f: legend.f },
@@ -1225,6 +1238,18 @@ export const lessons = [
     defender: {
       faction: "humans",
       squads: [at("humans.guard", 4, 2), at("humans.crossbow", 7, 0), at("humans.crossbow", 7, 4)],
+    },
+  },
+  {
+    ...{ id: "turn-of-the-tide", map: "drill-tide", practice: true },
+    rhythm: { every: 2, swap: ["stream-up", "stream-down"] },
+    attacker: {
+      faction: "orcs",
+      squads: [at("orcs.basher", 2, 2), at("orcs.basher", 2, 4), at("orcs.thrower", 1, 3)],
+    },
+    defender: {
+      faction: "humans",
+      squads: [at("humans.swordsman", 6, 2), at("humans.swordsman", 6, 4), at("humans.guard", 7, 3)],
     },
   },
 ] satisfies BattleDef[];
