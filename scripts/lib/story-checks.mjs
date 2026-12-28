@@ -690,6 +690,7 @@ const ABILITIES = {
   heal: ["amount"],
   poison: ["amount", "turns"],
   stun: [],
+  summon: [],
   blast: ["radius", "attack"],
   barrier: ["rounds"],
   trap: ["harm"],
@@ -717,7 +718,7 @@ function checkAbilities(unit, abilities, pack, most = MAX_ABILITIES) {
 }
 
 // One entry of the catalogue, as an ability or as a spell
-function checkEffect(where, ability, { terrain, obstacles = [] }) {
+function checkEffect(where, ability, { terrain, obstacles = [], units = [] }) {
   const at = `${where} (${ability.use})`;
   if (!Object.hasOwn(ABILITIES, ability.use)) return [`${at} is not in the catalogue`];
   const problems = [];
@@ -740,6 +741,8 @@ function checkEffect(where, ability, { terrain, obstacles = [] }) {
     // It would no longer be where it crumbles
     else if (raised.roll) problems.push(`${at}: "${ability.obstacle}" rolls`);
   }
+  if (ability.use === "summon" && !units.some(({ id }) => id === ability.unit))
+    problems.push(`${at} names unknown unit "${ability.unit}"`);
   // Otherwise no hex is far enough away to be a target
   if (ability.use === "blast" && range <= ability.radius)
     problems.push(`${at}: range ${range} is not larger than radius ${ability.radius}`);

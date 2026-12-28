@@ -150,6 +150,10 @@ export type BattleEvent =
   | { readonly type: "squadStunned"; readonly squad: SquadId; readonly target: SquadId }
   /** Right after its `turnStarted`: that was all of its turn. */
   | { readonly type: "turnLost"; readonly squad: SquadId }
+  /** One of the fallen, or somebody who goes with the caller: see `origin`. */
+  | { readonly type: "squadSummoned"; readonly squad: SquadId; readonly summoned: Squad }
+  /** Whoever has called it is gone, and so is it. */
+  | { readonly type: "squadFaded"; readonly squad: SquadId }
   /** Comes before a `squadHit` for each squad in the area. `hexes` are those on the board, `target` included. */
   | {
       readonly type: "areaStruck";
@@ -436,6 +440,8 @@ export type RuleError =
   | "outOfRange"
   | "tooClose"
   | "noRoom"
+  | "noFallen"
+  | "alreadyCalled"
   | "noAbility"
   | "reloading"
   | "noSpell"

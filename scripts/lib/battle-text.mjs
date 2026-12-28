@@ -134,6 +134,12 @@ export function eventText(event) {
       return `${event.squad} wards ${event.target}: ${event.hits} hits`;
     case "squadStunned":
       return `${event.squad} stuns ${event.target}`;
+    case "squadSummoned": {
+      const { id, unit, hex, origin } = event.summoned;
+      return `${event.squad} ${origin.of ? `raises ${origin.of}` : "calls"}: ${unit} (${id}) on ${place(hex)}`;
+    }
+    case "squadFaded":
+      return `${event.squad} fades`;
     case "turnLost":
       return `${event.squad} is stunned and loses the turn`;
     case "squadPassed":

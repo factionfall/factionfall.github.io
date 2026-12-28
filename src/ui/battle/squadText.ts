@@ -87,7 +87,7 @@ function upheavalText(story: Pick<StoryPack, "texts">, { radius, to, burn }: Uph
 
 /** `ownRange`: range of the normal attack, which counts if the ability has none of its own. */
 export function abilityText(
-  story: Pick<StoryPack, "texts">,
+  story: Pick<StoryPack, "texts" | "units">,
   ability: AbilityDef & Pick<UnitAbilityDef, "reload">,
   ownRange: number,
 ): string {
@@ -96,7 +96,7 @@ export function abilityText(
   return `${effectText(story, ability)} ${range}.${pause}`;
 }
 
-function effectText(story: Pick<StoryPack, "texts">, ability: AbilityDef): string {
+function effectText(story: Pick<StoryPack, "texts" | "units">, ability: AbilityDef): string {
   const terrain = (id: string) => storyText(story.texts, `terrain.${id}`);
   switch (ability.use) {
     case "pull":
@@ -116,6 +116,12 @@ function effectText(story: Pick<StoryPack, "texts">, ability: AbilityDef): strin
       return t("abilityInfo.poison", { amount: ability.amount, turns: ability.turns });
     case "stun":
       return t("abilityInfo.stun");
+    case "summon": {
+      const { health = 0, attack = 0 } = story.units.find(({ id }) => id === ability.unit) ?? {};
+      return t(ability.fallen ? "abilityInfo.raiseFallen" : "abilityInfo.summon", {
+        ...{ unit: storyText(story.texts, `unit.${ability.unit}`), health, attack },
+      });
+    }
     case "barrier":
       return t("abilityInfo.barrier", { hexes: 1 + 2 * ability.spread, rounds: ability.rounds });
     case "raise":

@@ -15,6 +15,7 @@ import { explode, hexesAround } from "./obstacles.ts";
 import { raiseWall } from "./raise.ts";
 import { type BattleState, changeSquad, isStanding, type Squad } from "./state.ts";
 import { stun } from "./stun.ts";
+import { summon } from "./summon.ts";
 import { setTrap } from "./trap.ts";
 
 export type Effect = { readonly battle: BattleState; readonly events: readonly BattleEvent[] };
@@ -60,6 +61,7 @@ export function applyEffect(
   if (ability.use === "changeTerrain") return changeTerrain(rules, battle, squad, ability, hex);
   if (ability.use === "barrier") return barrier(battle, squad, ability, hex);
   if (ability.use === "raise") return raiseWall(rules, battle, squad, ability, hex);
+  if (ability.use === "summon") return summon(rules, battle, squad, ability, hex);
   if (ability.use === "trap") return setTrap(rules, battle, squad, ability, hex);
   if (ability.use === "blast") return blast(rules, battle, squad, ability, hex, luck);
   const target = battle.squads.find((other) => isStanding(other) && sameHex(other.hex, hex));

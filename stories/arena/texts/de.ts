@@ -105,7 +105,7 @@ export const de = {
   "faction.demons.intro":
     "Feuer trifft Freund und Feind. Ihre Peiniger ziehen Gegner vor die eigenen Klingen.",
   "faction.dwarves.intro": "Langsam und schwer zu verletzen. Bomben statt Magie.",
-  "faction.necromancers.intro": "Gift, das weiter schmerzt, und Knochen, die sich wieder zusammensetzen.",
+  "faction.necromancers.intro": "Gift, das weiter schmerzt, und Gefallene, die für sie wieder aufstehen.",
   "map.yard": "Übungshof",
   "map.brink": "Am Abgrund",
   "map.lake": "Der gefrorene See",
@@ -885,6 +885,8 @@ export const de = {
   "unit.demons.overlord": "Glutfürst",
   "unit.dwarves.runelord": "Runenfürst",
   "unit.necromancers.deathking": "Totenkönig",
+  "unit.necromancers.risen": "Gerippe",
+  "unit.demons.ember": "Glutling",
   ...unitNames({
     "humans.swordsman": "Schwertkämpfer",
     "humans.crossbow": "Armbrustschütze",

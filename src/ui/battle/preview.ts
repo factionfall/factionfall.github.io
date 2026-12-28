@@ -47,6 +47,12 @@ export function previewMarks(battle: BattleState, foreseen: readonly Foreseen[])
       case "squadHealed":
         after.set(event.target, span?.health ?? [event.health, event.health]);
         break;
+      case "squadSummoned":
+        area.push(event.summoned.hex);
+        break;
+      case "squadFaded":
+        after.set(event.squad, [0, certain ? 0 : healthOf(event.squad)]);
+        break;
       case "squadFell":
       case "poisonHurt":
       case "sideRetreated":

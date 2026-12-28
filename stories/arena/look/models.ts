@@ -481,6 +481,24 @@ const figures: Record<string, ModelDef> = Object.fromEntries([
   ),
 ]);
 
+/** Brought here by others (factions/summoned.ts): smaller than everybody else, so that nobody takes them for a fighter. */
+const summoned: Record<string, ModelDef> = {
+  "unit.necromancers.risen": dead({
+    parts: body("Skeleton_Minion", ...skull("Skeleton_Minion"), "Skeleton_Blade"),
+    paint: [["#af6d51", "#4a4038"]],
+    size: [0.84, 0.82],
+    moves: ONE_HAND,
+  }),
+  "unit.demons.ember": devil(0.08)({
+    parts: body("Barbarian", "Rogue_Head"),
+    paint: cloth(BLUE, "#ff8a3a"),
+    size: [0.68, 0.62],
+    head: 1.15,
+    moves: ONE_HAND,
+    halos: shine("#ff8a3a", [0, 0.2, 0], "hips", 1.6),
+  }),
+};
+
 /** A great crossbow on a post. Its string is drawn as long as there is a bolt on it, and the second one waits beside it. */
 function ballista(bolts: number): ThingDef {
   const limb = (paint: Colour, from: Vec, to: Vec, width: readonly [number, number]) =>
@@ -599,7 +617,7 @@ export const models: ModelsLook = {
     win: { clip: "Cheer" },
     lose: { clip: "Blocking" },
   },
-  figures: { ...figures, ...unlocked, ...fusedLooks({ ...figures, ...unlocked }), ...leaders },
+  figures: { ...figures, ...unlocked, ...fusedLooks({ ...figures, ...unlocked }), ...leaders, ...summoned },
   obstacles: {
     barrel: { thing: "keg", size: 0.8, shines: true, paint: [["#92513d", "#c0392b"]] },
     wall: { thing: "wall_half", size: [0.92, 0.42], turn: 90 },

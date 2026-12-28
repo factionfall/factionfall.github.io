@@ -289,6 +289,8 @@ export const en = {
   "book.ability.stun":
     "An enemy loses the next turn. They still strike back, and poison and the ground go on. Never twice in a row, and not whoever is steady.",
   "book.ability.blast": "Strikes a whole area, friend and foe. Kegs and pots in it go off.",
+  "book.ability.summon":
+    "Brings somebody onto the board who fights from the next round on: one of the fallen, each only once, or a helper who is gone with the caller. That depends on the faction.",
   "book.ability.barrier": "Bars hexes to the other side for some rounds.",
   "book.ability.raise":
     "Raises obstacles on free hexes for some rounds. They stop both sides: a way to part enemies from their friends. Blasts sweep them away.",
@@ -773,6 +775,7 @@ export const en = {
     "Battle rage: {each} % more damage for everybody who has fallen, friend or foe. {most} % at most.",
   "squad.fervourNow": "in battle rage: +{percent} % damage",
   "field.cover": "Cover {percent} % against shots",
+  "field.fallen": "Somebody has fallen here and can be raised once: {unit}.",
   "field.edge": "At the edge: whoever stands here can be pushed into the chasm.",
   "field.crumbles": "Crumbles at the end of round {round}.",
   "field.closes": "Turns into this in round {round}: {terrain}.",
@@ -867,6 +870,7 @@ export const en = {
   "ability.poison": "Poison",
   "ability.stun": "Stun",
   "ability.blast": "Blast",
+  "ability.summon": "Summon",
   "ability.barrier": "Bar the way",
   "ability.raise": "Raise a wall",
   "ability.trap": "Set a trap",
@@ -884,6 +888,10 @@ export const en = {
   "abilityInfo.stun": "An enemy loses the next turn. Never twice in a row.",
   "abilityInfo.burn": "Then the ground burns: {harm} health for each turn in it, further rounds: {rounds}.",
   "abilityInfo.blast": "Hits friend and foe with attack {attack}, radius {radius}.",
+  "abilityInfo.summon":
+    "Calls {unit} to a free hex ({health} health, attack {attack}), who can act from the next round on. One at a time, gone with the caller.",
+  "abilityInfo.raiseFallen":
+    "One of the fallen, friend or foe, gets up as {unit} ({health} health, attack {attack}) and can act from the next round on. Each only once.",
   "abilityInfo.barrier": "Keeps enemies out of up to {hexes} hexes in an arc, for {rounds} more rounds.",
   "abilityInfo.raise":
     "{obstacle}: blocks up to {hexes} free hexes in an arc, for friend and foe, for {rounds} more rounds.",
@@ -912,6 +920,9 @@ export const en = {
   "event.squadWards": "{squad} → {target}: warded off, no damage",
   "event.squadPoisoned": "{target}: poisoned, {damage} per turn, turns: {turns}",
   "event.squadStunned": "{target}: stunned, loses the next turn",
+  "event.squadSummoned": "{squad} calls {unit}, can act from the next round on",
+  "event.squadRaised": "{squad} raises {fallen} as {unit}, can act from the next round on",
+  "event.squadFaded": "{squad} fades away",
   "event.turnLost": "{squad} is stunned and loses the turn",
   "event.areaStruck": "{squad}: blast on {hexes} hexes",
   "event.obstacleRolled": "{obstacle} rolls {steps} hex",
@@ -981,6 +992,8 @@ export const en = {
   "reason.noSpell": "This spell is not available here.",
   "reason.noOrder": "This order has been given already.",
   "reason.noPower": "Not enough spell power for that.",
+  "reason.noFallen": "Nobody lies here who could get up once more.",
+  "reason.alreadyCalled": "The last one it has called still stands.",
   "reason.noEffect": "That would have no effect here.",
   "reason.steady": "This figure is steady: it can be neither moved nor stunned.",
   "reason.occupied": "The hex is occupied.",

@@ -103,7 +103,7 @@ export const en = {
   "faction.darkelves.intro": "Nearly always act first and are hard to catch, but cannot take much.",
   "faction.demons.intro": "Fire hits friend and foe. Their tormentors pull enemies in front of your blades.",
   "faction.dwarves.intro": "Slow and hard to hurt. Bombs instead of magic.",
-  "faction.necromancers.intro": "Poison that goes on hurting, and bones that mend themselves.",
+  "faction.necromancers.intro": "Poison that goes on hurting, and the fallen who get up again for them.",
   "map.yard": "Practice yard",
   "map.brink": "The brink",
   "map.lake": "The frozen lake",
@@ -874,6 +874,8 @@ export const en = {
   "unit.demons.overlord": "Ember Lord",
   "unit.dwarves.runelord": "Rune Lord",
   "unit.necromancers.deathking": "King of the Dead",
+  "unit.necromancers.risen": "Rattlebones",
+  "unit.demons.ember": "Emberling",
   ...unitNames({
     "humans.swordsman": "Swordsman",
     "humans.crossbow": "Crossbowman",

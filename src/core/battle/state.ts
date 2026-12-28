@@ -40,6 +40,11 @@ export type Squad = {
   readonly poison: { readonly damage: number; readonly turns: number } | null;
   /** "coming": it loses its next turn. "over": it has just lost one, and is safe until the next one begins. See stun.ts. */
   readonly stun: "coming" | "over" | null;
+  /**
+   * Who has brought it onto the board during the battle, see summon.ts. `of`: the fallen squad it was, null for somebody who goes
+   * again with the caller. Null for everybody else.
+   */
+  readonly origin: { readonly by: SquadId; readonly of: SquadId | null } | null;
   /** One number for each ability of the unit, 0 = ready. Goes down by 1 when a turn of the squad begins. */
   readonly reload: readonly number[];
   /** Spell power left for this battle, 0 for everyone but heroes. */
@@ -213,7 +218,7 @@ export const squadOf = (rules: Rules, side: Side, { silence = 0, ...squad }: Pla
   countered: false,
   shield: squad.shield ?? 0,
   ...{ ward: 0, boost: 0, charge: 0 },
-  ...{ poison: null, stun: null },
+  ...{ poison: null, stun: null, origin: null },
   reload: (unitDef(rules, squad.unit).abilities ?? []).map(() => (silence > 0 ? silence + 1 : 0)),
   power: (heroDef(rules, squad.unit)?.power ?? 0) + (squad.power ?? 0),
 });

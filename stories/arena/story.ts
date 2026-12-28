@@ -3,6 +3,7 @@ import type { StoryPack } from "../../src/story/types.ts";
 import { boards, boons, items, ladder } from "./arenas.ts";
 import { bosses } from "./factions/bosses.ts";
 import { orders } from "./factions/orders.ts";
+import { summoned } from "./factions/summoned.ts";
 import { units } from "./factions/units.ts";
 import { heirlooms } from "./heirlooms.ts";
 import { lessons, maps } from "./lessons.ts";
@@ -30,7 +31,7 @@ export default {
   terrain,
   obstacles,
   factions: Object.keys(ladder.armies).map((id) => ({ id, orders: orders[id as keyof typeof orders] })),
-  units: [...units, ...Object.values(bosses)],
+  units: [...units, ...Object.values(bosses), ...summoned],
   spells: [],
   heroes: [],
   skills: [],

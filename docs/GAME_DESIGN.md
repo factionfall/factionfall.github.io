@@ -260,6 +260,9 @@ Each faction is played by a person or by the AI, in any mix. Two ways to play to
     A stunned squad has a ✷ above its head, and the turn it loses is pale in the order.
   - **Drain** (`drains`) is no ability but what a unit is like: each of its hits, answers as well, heals it by a part of the health it has taken, rounded up. Shields, hits warded off and damage beyond the last
     health give nothing, and it never gets more than it can have. The preview shows what is left after bite and answer.
+  - **Summon** (`summon`): brings somebody onto the board who can act from the next round on, always the same weak unit, however far its master has risen. Two kinds. **Raise the fallen:** one of
+    the fallen, friend or foe, gets up where it fell and fights for whoever has raised it. Each of them only once, never who was brought here, and it stays even without its master. **Call:** somebody
+    new on a free hex, one at a time, who is gone as soon as the caller falls. Neither works where somebody or something stands, on a trap or behind a barrier. They count for circles and for the end of a battle.
   - **Battle rage** (`fervour`) is what a unit is like, too: it does more damage for everybody who has fallen, on whichever side, up to a limit. Attacks, answers and blasts count. Nothing has to be kept for it: the
     number follows from who still stands. The card of the squad says how much it is by now.
   - **Blast:** hits every squad in an area, friend and foe, with its own attack value. Armour, wounds, high ground and

@@ -288,7 +288,7 @@ Werte mit dem jeweils ersten Talent der Auswahl, ohne Stufen und Ausrüstung.
 | Skelettkrieger | 31 / 38 / 46 | 10 / 12 / 13 | 1 | – |
 | Knochenschütze | 20 / 24 / 30 | 9 / 10 / 12 | 4 | – |
 | Grabwächter | 36 / 44 / 53 | 9 / 10 / 12 | 1 | Wegstoßen |
-| Totenrufer | 23 / 28 / 34 | 9 / 10 / 12 | 3 | Vergiften |
+| Totenrufer | 23 / 28 / 34 | 9 / 10 / 12 | 3 | Beschwören |
 | Schnitter | 38 / 46 / 56 | 15 / 17 / 20 | 1 | – |
 | Vampir | 26 / 32 / 38 | 12 / 14 / 16 | 1 | Blutdurst |
 | Seuchenträger | 26 / 32 / 38 | 8 / 9 / 11 | 2 | Beschuss |

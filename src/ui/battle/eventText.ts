@@ -102,6 +102,15 @@ export function eventText(
       return t("event.squadWarded", { target: name(event.target), hits: event.hits });
     case "squadStunned":
       return t("event.squadStunned", { target: name(event.target) });
+    case "squadSummoned": {
+      const { unit, origin } = event.summoned;
+      return t(origin?.of ? "event.squadRaised" : "event.squadSummoned", {
+        ...{ squad: name(event.squad), unit: unitName(story, unit) },
+        fallen: origin?.of ? name(origin.of) : "",
+      });
+    }
+    case "squadFaded":
+      return t("event.squadFaded", { squad: name(event.squad) });
     case "turnLost":
       return t("event.turnLost", { squad: name(event.squad) });
     case "areaStruck":

@@ -313,7 +313,7 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] `npm run peoples`: every faction against every other one; values of all six brought together, from 14–72 % to 47–57 % (arena.md §3)
 - [x] What only one faction can do, asked for by the maintainer, one package each (arena.md §5): stun (D125) and rock walls (D126) for the dwarves, the vampire of the necromancers (D128)
 - [x] … the bloodlust of the orcs (D129)
-- [ ] … raising the fallen and calling demons, one rule for both
+- [x] … raising the fallen and calling demons, one rule for both (D130)
 - [ ] … darkness, morale without chance, fear, teleport between fires, enchanted weapons
 - [ ] More that only this mode can do (`docs/stories/arena.md` §5), after the maintainer has played it
 - [ ] The Great Ebb in three dimensions as well, if the maintainer likes the look

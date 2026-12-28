@@ -3,6 +3,7 @@
 // with, so it has nothing to explain until its second rank.
 import { fused, rage } from "./fused.ts";
 import { ranks } from "./ranks.ts";
+import { callEmber, raiseFallen } from "./summoned.ts";
 
 // Balanced: a wall in front, somebody who heals behind it
 const humans = [
@@ -166,7 +167,7 @@ const demons = [
   ranks({
     ...{ id: "demons.tormentor", health: 23, attack: 8, armour: 1, speed: 3, initiative: 8, range: 3 },
     ability: { use: "pull", range: 4, distance: 3, reload: 1 },
-    later: { use: "poison", amount: 4, turns: 2, reload: 1 },
+    later: callEmber,
   }),
   ranks({ id: "demons.fiend", health: 38, attack: 14, armour: 2, speed: 4, initiative: 9, range: 1 }),
   ranks({
@@ -244,7 +245,7 @@ const necromancers = [
   }),
   ranks({
     ...{ id: "necromancers.caller", health: 23, attack: 9, armour: 1, speed: 3, initiative: 8, range: 3 },
-    ability: { use: "poison", amount: 5, turns: 2 },
+    ability: raiseFallen,
     later: { use: "heal", range: 3, amount: 9 },
   }),
   ranks({

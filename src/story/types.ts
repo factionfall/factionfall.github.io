@@ -305,6 +305,9 @@ export type AbilityDef = { readonly range?: number } & (
   | { readonly use: "poison"; readonly amount: number; readonly turns: number }
   // An enemy loses the next turn. Never twice in a row, and nobody who is `steady`. A unit needs `reload` for it
   | { readonly use: "stun" }
+  // Somebody new on a free hex, one at a time, who goes again with the caller. fallen: instead one of the fallen of either side gets
+  // up as this unit where it fell, each of them once, and stays
+  | { readonly use: "summon"; readonly unit: string; readonly fallen?: true }
   // Hits friend and foe up to `radius` hexes around the target. `attack` replaces that of the unit.
   // The range has to be given and larger than the radius, because the user must stay outside
   | {

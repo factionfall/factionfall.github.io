@@ -459,6 +459,16 @@ export function frameOf(beat: Beat, time: number): Frame {
         area.push(hexOf(before, event.target));
         if (!ordered) cast(event.squad, hexOf(before, event.target));
         break;
+      case "squadSummoned": {
+        const { id, hex } = event.summoned;
+        area.push(hex);
+        cast(event.squad, hex);
+        if (landed) squads.set(id, { at: placeOf(hex), alpha: since });
+        break;
+      }
+      case "squadFaded":
+        squads.set(event.squad, { at: centreOf(event.squad), alpha: 1 - time });
+        break;
       case "turnLost":
         suffer(event.squad);
         break;

@@ -35,6 +35,7 @@ import {
 } from "./state.ts";
 import { fallStones } from "./strikes.ts";
 import { loseTurn } from "./stun.ts";
+import { fadeCalled } from "./summon.ts";
 import { breakGround } from "./upheaval.ts";
 import { nextWave } from "./waves.ts";
 import { blow } from "./wind.ts";
@@ -69,7 +70,7 @@ export function applyBattle(
         ...caught.events,
       ];
       if (!findSquad(caught.battle, squad.id)?.health) return nextTurn(rules, battle, caught.battle, events);
-      const broken = breakGround(rules, battle, caught.battle);
+      const broken = settle(rules, battle, caught.battle);
       return { ok: true, battle: broken.battle, events: [...events, ...broken.events] };
     }
     case "attack": {
@@ -100,7 +101,7 @@ export function applyBattle(
     case "giveOrder": {
       const given = giveOrder(rules, battle, squad);
       if (typeof given === "string") return illegal(given);
-      const broken = breakGround(rules, battle, given.battle);
+      const broken = settle(rules, battle, given.battle);
       const came = nextWave(rules, broken.battle, false);
       const called = callReserves(rules, came?.battle ?? broken.battle, false);
       const after = called.battle;
@@ -189,7 +190,7 @@ function nextTurn(
   let battle: BattleState = { ...changeSquad(before, before.active, ending), moved: false };
   // Whoever waits is not done yet and may still get away
   const rested = ending.acted ? endOnGround(rules, battle, battle.active) : { battle, events: [] };
-  const broken = breakGround(rules, start, rested.battle);
+  const broken = settle(rules, start, rested.battle);
   const aimed = ending.acted
     ? takeAim(rules, broken.battle, before.active)
     : { battle: broken.battle, events: [] };
@@ -226,7 +227,7 @@ function nextTurn(
       for (const happens of [fallStones, turnGround, growGround, blow, rollIn]) {
         const done = happens(rules, battle);
         if (done.events.length === 0) continue;
-        const cracked = breakGround(rules, battle, done.battle);
+        const cracked = settle(rules, battle, done.battle);
         battle = cracked.battle;
         events.push(...done.events, ...cracked.events);
         const last = winnerOf(battle);
@@ -266,7 +267,7 @@ function nextTurn(
     if (!next) throw new Error("Nobody is left to act");
     const fell = omenFalls(rules, battle, next.id);
     if (fell.events.length > 0) {
-      const cracked = breakGround(rules, battle, fell.battle);
+      const cracked = settle(rules, battle, fell.battle);
       battle = cracked.battle;
       events.push(...fell.events, ...cracked.events);
       // It can decide the battle, or set something off that takes the squad itself along
@@ -274,7 +275,7 @@ function nextTurn(
     }
     const started = startTurn(rules, battle, next.id);
     // Poison can do it as well. It spares the squad whose turn begins, because only that one was poisoned now
-    const erupted = breakGround(rules, battle, started.battle);
+    const erupted = settle(rules, battle, started.battle);
     battle = erupted.battle;
     events.push(...started.events, ...erupted.events);
     if (!findSquad(battle, next.id)?.health) continue;
@@ -282,10 +283,17 @@ function nextTurn(
     if (!idle) return { ok: true, battle, events };
     // As at the end of any other turn
     const rest = endOnGround(rules, idle.battle, next.id);
-    const gone = breakGround(rules, battle, rest.battle);
+    const gone = settle(rules, battle, rest.battle);
     battle = gone.battle;
     events.push(...idle.events, ...rest.events, ...gone.events);
   }
+}
+
+/** What follows from everything that has hurt somebody since `start`. */
+function settle(rules: Rules, start: BattleState, now: BattleState) {
+  const broken = breakGround(rules, start, now);
+  const faded = fadeCalled(broken.battle);
+  return { battle: faded.battle, events: [...broken.events, ...faded.events] };
 }
 
 function winnerOf(battle: BattleState): Side | null {

@@ -288,7 +288,7 @@ Values with the first talent of each choice, without levels and equipment.
 | Skeleton warrior | 31 / 38 / 46 | 10 / 12 / 13 | 1 | – |
 | Bone archer | 20 / 24 / 30 | 9 / 10 / 12 | 4 | – |
 | Tomb guard | 36 / 44 / 53 | 9 / 10 / 12 | 1 | Push |
-| Caller of the dead | 23 / 28 / 34 | 9 / 10 / 12 | 3 | Poison |
+| Caller of the dead | 23 / 28 / 34 | 9 / 10 / 12 | 3 | Summon |
 | Reaper | 38 / 46 / 56 | 15 / 17 / 20 | 1 | – |
 | Vampire | 26 / 32 / 38 | 12 / 14 / 16 | 1 | Drains life |
 | Plague bearer | 26 / 32 / 38 | 8 / 9 / 11 | 2 | Blast |

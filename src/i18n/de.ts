@@ -296,6 +296,8 @@ export const de = {
   "book.ability.stun":
     "Ein Gegner verliert seinen nächsten Zug. Er schlägt aber weiter zurück, Gift und Boden wirken weiter. Nie zweimal nacheinander, und nicht bei Standfesten.",
   "book.ability.blast": "Trifft ein ganzes Gebiet, Freund und Feind. Fässer und Töpfe darin gehen los.",
+  "book.ability.summon":
+    "Holt jemanden aufs Brett, der ab der nächsten Runde mitkämpft: je nach Volk einen der Gefallenen, jeden nur einmal, oder einen Helfer, der mit seinem Rufer vergeht.",
   "book.ability.barrier": "Sperrt Felder für die andere Seite, einige Runden lang.",
   "book.ability.raise":
     "Lässt auf freien Feldern Hindernisse wachsen, einige Runden lang. Sie halten beide Seiten auf: So trennt man Gegner von ihren Freunden. Explosionen räumen sie weg.",
@@ -786,6 +788,7 @@ export const de = {
     "Kampfrausch: {each} % mehr Schaden für jeden Gefallenen, eigene wie Gegner. Höchstens {most} %.",
   "squad.fervourNow": "im Kampfrausch: +{percent} % Schaden",
   "field.cover": "Deckung {percent} % gegen Schüsse",
+  "field.fallen": "Hier ist jemand gefallen und kann noch einmal aufstehen: {unit}.",
   "field.edge": "Am Abgrund: Wer hier steht, kann hineingestoßen werden.",
   "field.crumbles": "Zerfällt am Ende von Runde {round}.",
   "field.closes": "Wird in Runde {round} zu: {terrain}.",
@@ -886,6 +889,7 @@ export const de = {
   "ability.poison": "Vergiften",
   "ability.stun": "Betäuben",
   "ability.blast": "Beschuss",
+  "ability.summon": "Beschwören",
   "ability.barrier": "Sperren",
   "ability.raise": "Wall errichten",
   "ability.trap": "Falle stellen",
@@ -903,6 +907,10 @@ export const de = {
   "abilityInfo.stun": "Ein Gegner verliert seinen nächsten Zug. Nie zweimal nacheinander.",
   "abilityInfo.burn": "Danach brennt der Boden: {harm} Leben je Zug darin, weitere Runden: {rounds}.",
   "abilityInfo.blast": "Trifft Freund und Feind mit Angriff {attack}, Umkreis {radius}.",
+  "abilityInfo.summon":
+    "Ruft {unit} auf ein freies Hex ({health} Leben, Angriff {attack}), am Zug ab der nächsten Runde. Immer nur einen, und er vergeht mit ihm.",
+  "abilityInfo.raiseFallen":
+    "Ein Gefallener, Freund oder Feind, steht auf als {unit} ({health} Leben, Angriff {attack}), am Zug ab der nächsten Runde. Jeder nur einmal.",
   "abilityInfo.barrier": "Hält Gegner von bis zu {hexes} Hex im Bogen fern, noch {rounds} weitere Runden.",
   "abilityInfo.raise":
     "{obstacle}: versperrt bis zu {hexes} freie Hex im Bogen, für Freund und Feind, noch {rounds} weitere Runden.",
@@ -931,6 +939,9 @@ export const de = {
   "event.squadWards": "{squad} → {target}: abgewehrt, kein Schaden",
   "event.squadPoisoned": "{target}: vergiftet, {damage} je Zug, Züge: {turns}",
   "event.squadStunned": "{target}: betäubt, der nächste Zug fällt aus",
+  "event.squadSummoned": "{squad} ruft {unit}, ab der nächsten Runde am Zug",
+  "event.squadRaised": "{squad} erweckt {fallen} als {unit}, ab der nächsten Runde am Zug",
+  "event.squadFaded": "{squad} vergeht",
   "event.turnLost": "{squad} ist betäubt und verliert den Zug",
   "event.areaStruck": "{squad}: Beschuss auf {hexes} Hex",
   "event.obstacleRolled": "{obstacle} rollt {steps} Hex",
@@ -1000,6 +1011,8 @@ export const de = {
   "reason.noSpell": "Diesen Zauber gibt es hier nicht.",
   "reason.noOrder": "Dieser Befehl ist schon gegeben.",
   "reason.noPower": "Dafür reicht die Zauberkraft nicht.",
+  "reason.noFallen": "Hier liegt niemand, der noch einmal aufstehen kann.",
+  "reason.alreadyCalled": "Der Letzte, den er gerufen hat, steht noch.",
   "reason.noEffect": "Das hätte hier keine Wirkung.",
   "reason.steady": "Diese Figur ist standfest: Sie lässt sich weder verschieben noch betäuben.",
   "reason.occupied": "Das Feld ist besetzt.",

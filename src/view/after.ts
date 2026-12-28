@@ -15,6 +15,7 @@ import { afterReserves } from "../core/battle/reserves.ts";
 import type { Changed } from "../core/battle/rhythm.ts";
 import { type BattleState, changeSquad, findSquad, type Side, type SquadId } from "../core/battle/state.ts";
 import { afterLosing } from "../core/battle/stun.ts";
+import { faded, withSummoned } from "../core/battle/summon.ts";
 import { afterWave } from "../core/battle/waves.ts";
 import type { BattleEvent } from "../core/commands.ts";
 import { distance, type Hex, hexKey } from "../core/hex.ts";
@@ -121,6 +122,10 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
     }
     case "wallRaised":
       return withWall(battle, event);
+    case "squadSummoned":
+      return withSummoned(battle, event);
+    case "squadFaded":
+      return faded(battle, event.squad);
     case "wallCrumbled":
       return withoutWall(battle, event.hexes);
     case "barriersFell": {

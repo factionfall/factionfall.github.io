@@ -324,7 +324,7 @@ The same roles everywhere, five from the beginning and four to unlock, so that w
 | Dark elves | First to act, fragile | Blade dancer | Shadow archer | Chain warden (pull) | Storm witch (push from afar) | Assassin |
 | Demons | Fire that hits everyone, pull enemies close | Imp | Fire spitter (blast) | Hornbearer (push 2) | Tormentor (pull 3) | Fiend |
 | Dwarves | Slow, armoured, bombs, the only ones who stun and raise rocks | Axeman (later stuns) | Bolt marksman | Shieldbearer (rock wall) | Runesmith (shield) | Bombardier (blast) |
-| Necromancers | Poison and mending | Skeleton warrior | Bone archer | Tomb guard (push 2) | Caller of the dead (poison) | Reaper |
+| Necromancers | Poison and mending | Skeleton warrior | Bone archer | Tomb guard (push 2) | Caller of the dead (raises the fallen) | Reaper |
 
 **Balance between them** (`npm run peoples`, AI against AI, "normal", same roles on both sides, skirmish and fray in turn). Goal: 45–55 % in all, 35–65 % for each pairing.
 Measured on 2026-12-27, percent won:
@@ -409,10 +409,10 @@ Puzzles and exercises are checked again each time. Built so far: both rows of th
 | Humans | Morale: fills visibly through successes, then a critical hit or a second attack. **Decided: no chance in it** | Everybody sees how full it is |
 | Humans | Enchanted weapons: fire or ice for the weapon of an ally, the player chooses which | A little more against the undead or demons, never so much that the choice of faction decides the battle |
 | Necromancers ✅ | Vampire, in place of the wraith, who poisoned from afar like four others: fast, strikes beside the enemy, and half of the health it takes is its own | 26 health, so a shield, a guard or two at once stop it |
-| Necromancers | Raise the fallen as weak skeletons | Each of the fallen once, fixed values |
+| Necromancers ✅ | Raise the fallen, friend or foe, as rattlebones (`factions/summoned.ts`): the caller of the dead, instead of a poison | Each of the fallen once, 12 health at every rank, up to three hexes away, reloads for two turns |
 | Orcs ✅ | Bloodlust, in the game “battle rage”, because their first order has the other name already: whoever falls, on either side, makes all orcs 4 % stronger (`rage` in `fused.ts`) | 20 % at most, so that whoever leads does not run away with it |
 | Orcs | Fear: an enemy runs two hexes away | |
-| Demons | Call weaker demons | One for each caller, gone with the caller |
+| Demons ✅ | Call an emberling: the tormentor from the second rank on, instead of a poison | One for each caller, gone with the caller, 12 health |
 | Demons | Teleport, from and to burning hexes | The enemy can stand on them |
 | Dark elves | Darken hexes: whoever stands there only reaches close by | A few rounds; nothing is hidden, both sides see everything |
 

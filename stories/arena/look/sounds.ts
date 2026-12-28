@@ -76,6 +76,8 @@ const leaders: Readonly<Record<string, SoundDefs>> = {
   "demons.overlord": { ...heavy, ...chain, ...beast, shoot: takes("fire", 2, 100) },
   "dwarves.runelord": { ...heavy, shoot: takes("throw", 1, 90) },
   "necromancers.deathking": { ...heavy, ...bones },
+  "necromancers.risen": bones,
+  "demons.ember": beast,
 };
 
 export const sounds = {

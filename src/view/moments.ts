@@ -264,6 +264,13 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
     case "squadPoisoned":
       add("poison", IMPACT / 2, event.squad, hexOf(event.target));
       return;
+    case "squadSummoned":
+      add("cast", 0, event.squad, hexOf(event.squad));
+      add("cast", IMPACT, event.summoned.id, event.summoned.hex);
+      return;
+    case "squadFaded":
+      add("cast", 0, null, hexOf(event.squad));
+      return;
     case "squadStunned":
       add("strike", IMPACT, event.squad, hexOf(event.target), hexOf(event.squad) ?? undefined);
       return;

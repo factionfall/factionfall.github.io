@@ -7,11 +7,12 @@ import { omensOf } from "../../core/battle/omen.ts";
 import { rallyAt, soothedAt } from "../../core/battle/rally.ts";
 import { turnsIn } from "../../core/battle/rhythm.ts";
 import { growsHere } from "../../core/battle/spreading.ts";
-import type { BattleState, Side } from "../../core/battle/state.ts";
+import { type BattleState, isStanding, type Side } from "../../core/battle/state.ts";
 import { strikesAt } from "../../core/battle/strikes.ts";
+import { fallenAt } from "../../core/battle/summon.ts";
 import { gustAt, gustHarm, isSheltered } from "../../core/battle/wind.ts";
 import { type Hex, hexKey, neighbours } from "../../core/hex.ts";
-import { kindOf, terrainDef } from "../../core/rules.ts";
+import { kindOf, terrainDef, unitDef } from "../../core/rules.ts";
 import { storyText, t } from "../../i18n/i18n.ts";
 import type { GrantDef, StoryPack, TerrainDef } from "../../story/types.ts";
 import { describeField } from "../fieldPanel.ts";
@@ -112,6 +113,7 @@ export function groundAt(story: StoryPack, battle: BattleState, hex: Hex, going 
           }),
         ]
       : []),
+    ...fallenNote(story, battle, hex),
     ...standingNotes(def),
     ...(field.height > 0 ? [t("field.high", { percent: HIGH_GROUND, hexes: HIGH_RANGE })] : []),
     ...(moveCost !== null && rally > 0 ? [t("field.rally", { percent: rally })] : []),
@@ -147,6 +149,15 @@ const besideChasm = (story: StoryPack, { board }: BattleState, hex: Hex): boolea
     const field = board[hexKey(next)];
     return field !== undefined && terrainDef(story, field.terrain).chasm === true;
   });
+
+/** Only if there is somebody who could raise them. */
+function fallenNote(story: StoryPack, battle: BattleState, hex: Hex): string[] {
+  const fallen = fallenAt(battle, hex);
+  const raises = ({ unit }: { unit: string }) =>
+    unitDef(story, unit).abilities?.some((ability) => ability.use === "summon" && ability.fallen);
+  if (!fallen || !battle.squads.some((squad) => isStanding(squad) && raises(squad))) return [];
+  return [t("field.fallen", { unit: storyText(story.texts, `unit.${kindOf(fallen.unit)}`) })];
+}
 
 /** What this ground will be next, and when. */
 function turningNote(story: StoryPack, battle: BattleState, terrain: string): string[] {
