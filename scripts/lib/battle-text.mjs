@@ -162,6 +162,10 @@ export function eventText(event) {
       return `${event.squad} takes aim at ${event.hexes.map(place).join(" ")}`;
     case "omenFell":
       return `the blow of ${event.squad} comes down`;
+    case "obstacleToppled":
+      return `${event.obstacle} on ${place(event.hex)} falls onto ${event.hexes.map(place).join(" ")}`;
+    case "squadBounced":
+      return `${event.squad} is thrown back by ${event.obstacle}: ${place(event.from)} > ${place(event.to)}`;
     case "obstacleRammed":
       return `${event.obstacle} rams ${place(event.hex)}`;
     case "obstacleBurst":

@@ -193,7 +193,7 @@ function blast(
   const target = { q: center.q, r: center.r };
   const hexes = hexesAround(battle, target, radius);
   const damage = (other: Squad) => blastDamageOf(rules, battle, squad, other, attack);
-  const after = explode(rules, battle, squad, { hexes, damage, ...(burn && { burn }) }, luck);
+  const after = explode(rules, battle, squad, { hexes, damage, middle: target, ...(burn && { burn }) }, luck);
   return {
     ...after,
     events: [{ type: "areaStruck", squad: squad.id, target, hexes }, ...after.events],

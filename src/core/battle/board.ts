@@ -10,6 +10,7 @@ import type {
   WindDef,
 } from "../../story/types.ts";
 import {
+  DIRECTIONS,
   distance,
   fromOffset,
   type Hex,
@@ -146,7 +147,7 @@ function withPair(
 function grown(
   def: BoardDef,
   taken: Features,
-  { columns, upright }: BoardFeatureDef,
+  { columns, upright, spaced }: BoardFeatureDef,
   size: number,
   rng: Rng,
 ): Hex[] | null {
@@ -160,6 +161,20 @@ function grown(
   };
   const hexes: Hex[] = [];
   let options = [fromOffset(between(rng, columns), rng.int(def.rows))].filter(isFree);
+  if (spaced) {
+    const [start] = options;
+    const { q, r } = rng.pick(DIRECTIONS);
+    const line = Array.from({ length: size }, (_, index) => ({
+      q: (start?.q ?? 0) + 2 * index * q,
+      r: (start?.r ?? 0) + 2 * index * r,
+    }));
+    const fits = line.every((hex) => {
+      const free = isFree(hex);
+      own.add(hexKey(hex));
+      return free;
+    });
+    return start && fits ? line : null;
+  }
   while (options.length > 0) {
     const hex = rng.pick(options);
     own.add(hexKey(hex));

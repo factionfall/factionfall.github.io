@@ -127,6 +127,16 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
         for (const hex of spread(event.hexes, FLASHES))
           add("burst", IMPACT + CHAIN, null, hex, undefined, event.obstacle);
       return;
+    case "obstacleToppled":
+      add("push", 0, null, event.hex);
+      for (const hex of event.hexes) add("break", IMPACT, null, hex);
+      return;
+    case "squadBounced":
+      if (event.by) add("push", 0.05, event.by, event.from, hexOf(event.by) ?? undefined);
+      add("block", 0.1, null, event.hex);
+      add("push", 0.1, null, event.from);
+      if (!event.lost) add("step", 0.95, null, event.to);
+      return;
     case "obstacleRammed":
       add("push", 0, null, event.hex);
       add("strike", IMPACT, null, event.hex);

@@ -3,6 +3,7 @@ import type { Foreseen, Span } from "../../core/battle/foresee.ts";
 import { orderOf } from "../../core/battle/orders.ts";
 import type { BattleState } from "../../core/battle/state.ts";
 import type { BattleEvent } from "../../core/commands.ts";
+import { distance } from "../../core/hex.ts";
 import { storyText, t } from "../../i18n/i18n.ts";
 import { amountsText } from "../world/worldEventText.ts";
 import { type Names, squadName, unitName } from "./names.ts";
@@ -134,6 +135,13 @@ export function eventText(
       const values = { obstacle: obstacle(event.obstacle), steps: event.path.length - 1 };
       return t(event.lost ? "event.obstacleLost" : "event.obstacleRolled", values);
     }
+    case "obstacleToppled":
+      return t("event.obstacleToppled", { obstacle: obstacle(event.obstacle) });
+    case "squadBounced":
+      return t("event.squadBounced", {
+        ...{ squad: name(event.squad), obstacle: obstacle(event.obstacle) },
+        steps: distance(event.from, event.to),
+      });
     case "obstacleRammed":
       return t("event.obstacleRammed", { obstacle: obstacle(event.obstacle) });
     case "obstacleBurst":

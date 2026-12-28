@@ -432,6 +432,10 @@ export const en = {
     "Trees heal friend and foe: whoever ends a turn beside one gets {amount} health back, again and again. They are made of wood.",
   "ladder.rallies":
     "Banners: whoever stands right beside one does {percent} % more damage, the enemy as well. Fire burns them down.",
+  "ladder.bounces":
+    "Bouncy mushrooms: whoever is shoved against one flies back in a high arc, over everybody’s head. So what lies behind you counts.",
+  "ladder.topples":
+    "Columns: push one over instead of attacking. It falls away from you, hits everybody there, your own as well, and takes the next one along.",
   "ladder.rams":
     "Boulders: kick them instead of attacking. The longer one rolls, the harder it hits, and it pushes on whoever it hits, your own as well. Afterwards it can be kicked again.",
   "ladder.grants":
@@ -696,6 +700,8 @@ export const en = {
     "The gust at the end of this round will blow you to your ruin from here. Leave, or defend!",
   "battle.openable":
     "Beside you: {obstacle}. Tap it to open it instead of attacking: {loot} for your camp if you win.",
+  "battle.column":
+    "Beside you: {obstacle}. Tap to push it over instead of attacking: it falls {hexes} hexes away from you, on your own as well, and takes the next one along.",
   "battle.boom":
     "Beside you: {obstacle}. Tap to strike it instead of attacking: everybody else up to {radius} hexes around it is thrown {hexes} hexes away, your own as well.",
   "battle.pull":
@@ -859,6 +865,10 @@ export const en = {
   "obstacle.burns":
     "Made of wood: once fire reaches it, it burns down, and so do all hexes around it ({harm} health at the end of a turn)",
   "obstacle.breaks": "A blast destroys it",
+  "obstacle.bounces":
+    "Whoever is pushed or pulled against it flies up to {hexes} hexes back, over everything, even from right beside it. Whoever lands in a chasm is lost",
+  "obstacle.topples":
+    "Push it over from beside it instead of attacking: it falls {hexes} hexes straight away from you, hits friend and foe with attack {attack} and brings down the columns there. A blast beside it does the same",
   "obstacle.crash": "Whoever is pushed or pulled against it loses {harm} health, even from right beside it",
   "obstacle.lever": "Pull it from beside, only once: {one} and {other} swap all over the board",
   "obstacle.covers": "The ground around it turns into: {terrain}. Fire there goes out",
@@ -982,6 +992,8 @@ export const en = {
   "event.obstacleRolled": "{obstacle} rolls {steps} hex",
   "event.obstacleLost": "{obstacle} rolls into the chasm",
   "event.obstacleSpilt": "{obstacle} spills, {hexes} hexes",
+  "event.obstacleToppled": "{obstacle} falls over",
+  "event.squadBounced": "{squad} bounces off ({obstacle}) and flies {steps} hexes back",
   "event.obstacleRammed": "{obstacle} strikes home",
   "event.obstacleBurst": "{obstacle} goes off, {hexes} hexes",
   "event.groundBroke": "{squad}: the ground breaks. {hexes} hexes become: {terrain}",
@@ -1040,7 +1052,7 @@ export const en = {
   "reason.noTarget": "There is no suitable target here.",
   "reason.outOfRange": "Too far away. Move closer first.",
   "reason.tooClose": "Too close. Keep more distance.",
-  "reason.noRoom": "No room for it to roll there.",
+  "reason.noRoom": "There is no room for that.",
   "reason.noAbility": "This squad cannot do that.",
   "reason.reloading": "The squad is still reloading.",
   "reason.noSpell": "This spell is not available here.",

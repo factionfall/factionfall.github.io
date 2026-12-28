@@ -203,6 +203,14 @@ export type BattleEvent =
       readonly obstacle: string;
       readonly hex: Hex;
     }
+  /** It fell over onto `hexes` and is gone. Like `areaStruck`, it comes before the hits. */
+  | {
+      readonly type: "obstacleToppled";
+      readonly squad: SquadId;
+      readonly obstacle: string;
+      readonly hex: Hex;
+      readonly hexes: readonly Hex[];
+    }
   /** It went off and is gone. Like `areaStruck`, it comes before the hits. `shot`: the squad has aimed at it from afar. */
   | {
       readonly type: "obstacleBurst";
@@ -380,6 +388,18 @@ export type BattleEvent =
     }
   /** By a current or the wind. */
   | { readonly type: "squadCarried"; readonly squad: SquadId; readonly path: readonly Hex[] }
+  /** Shoved against something that throws it back through the air. `lost`: into a chasm, a deep `squadFell` follows. */
+  | {
+      readonly type: "squadBounced";
+      readonly squad: SquadId;
+      /** As for `squadCrashed`. */
+      readonly by: SquadId | null;
+      readonly obstacle: string;
+      readonly hex: Hex;
+      readonly from: Hex;
+      readonly to: Hex;
+      readonly lost: boolean;
+    }
   /** Shoved against something that hurts. */
   | {
       readonly type: "squadCrashed";

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { drawBoard, turned } from "../../../src/core/battle/board.ts";
-import { findPath, fromOffset, type Hex, hexKey, toOffset } from "../../../src/core/hex.ts";
+import { DIRECTIONS, findPath, fromOffset, type Hex, hexKey, toOffset } from "../../../src/core/hex.ts";
 import { startLadder } from "../../../src/core/ladder.ts";
 import { ladderBattle } from "../../../src/core/ladderBattle.ts";
 import { ZONE } from "../../../src/core/world/deploy.ts";
@@ -97,4 +97,21 @@ test("in a ladder each battle has its own board, and equal armies stand equally"
   assert.deepEqual(ladderBattle(mini, def, state).battle, battle);
   const again = ladderBattle(mini, def, { ...state, fought: 1 }).battle;
   assert.notDeepEqual([again?.board, again?.obstacles], [battle?.board, battle?.obstacles]);
+});
+
+test("what is spaced stands in a straight line, with a hex between each two", () => {
+  const masts = { obstacle: "mast", count: [1, 1], size: [3, 3], columns: [3, 6], spaced: true } as const;
+  const def: BoardDef = { ...arcade, columns: 14, rows: 10, features: [masts] };
+  for (const seed of seeds) {
+    const { board, obstacles } = drawBoard(mini, def, seed);
+    const hexes = [...board.values()].flatMap(({ hex }) => (obstacles[hexKey(hex)] ? [hex] : []));
+    assert.equal(hexes.length, 6);
+    // Each line has one in the middle, with the other two on opposite sides of it
+    const middles = hexes.filter((hex) =>
+      DIRECTIONS.slice(0, 3).some(({ q, r }) =>
+        [2, -2].every((far) => hexes.some((one) => one.q === hex.q + far * q && one.r === hex.r + far * r)),
+      ),
+    );
+    assert.ok(middles.length >= 2, `seed ${seed}`);
+  }
 });

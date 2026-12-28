@@ -1,7 +1,7 @@
-// Obstacles on the board, and the one that is rolling.
+// Obstacles on the board, and the one that is rolling or falling over.
 import { type BufferGeometry, Group, Mesh, Quaternion, Vector3 } from "three";
 import type { BattleState } from "../core/battle/state.ts";
-import type { Hex } from "../core/hex.ts";
+import { type Hex, hexKey } from "../core/hex.ts";
 import type { ModelsLook, ThingDef } from "../story/model.ts";
 import type { Frame } from "../view/beats.ts";
 import type { Kit } from "./kit.ts";
@@ -27,6 +27,7 @@ export class Things {
   private shown: BattleState["obstacles"] | null = null;
   private readonly standing = new Map<string, Mesh>();
   private rolling: Mesh | null = null;
+  private falling: Mesh | null = null;
 
   constructor(kit: Kit, { obstacles, metals = [] }: ModelsLook, heightOf: (hex: Hex) => number) {
     this.kit = kit;
@@ -57,6 +58,7 @@ export class Things {
       if (this.rolling) this.group.remove(this.rolling);
       this.rolling = null;
       for (const mesh of this.standing.values()) mesh.visible = true;
+      this.fall(frame?.falling ?? null);
       return;
     }
     const { obstacle, from, at, towards, part, steps } = rolling;
@@ -79,6 +81,28 @@ export class Things {
     // It stands on its foot, but turns around its middle
     const { max, min } = this.shapeOf(obstacle).geometry.boundingBox ?? { max: goal, min: goal };
     this.rolling.position.addScaledVector(across, -(max.y - min.y) / 2);
+  }
+
+  /** Around its foot, and it stays on the ground until the next one falls. */
+  private fall(falling: Frame["falling"]): void {
+    if (this.falling) this.group.remove(this.falling);
+    this.falling = null;
+    if (!falling) return;
+    const { obstacle, foot, towards, part } = falling;
+    const start = this.standing.get(hexKey(foot));
+    if (start) start.visible = false;
+    const mesh = this.meshOf(obstacle);
+    const place = spaceAt(foot, this.heightOf(foot));
+    const way = spaceOf(towards).sub(place).setY(0).normalize();
+    const across = new Vector3(way.z, 0, -way.x);
+    const upright = new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), this.turnOf(obstacle, foot));
+    mesh.quaternion.setFromAxisAngle(across, (part * Math.PI) / 2).multiply(upright);
+    // On its side it lies on its edge, not with its middle in the ground
+    const { radius } = this.shapeOf(obstacle);
+    mesh.position.copy(place).addScaledVector(way, part * radius);
+    mesh.position.y += part * radius;
+    this.falling = mesh;
+    this.group.add(mesh);
   }
 
   private turnOf(id: string, { q, r }: Hex): number {

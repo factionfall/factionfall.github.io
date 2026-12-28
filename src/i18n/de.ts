@@ -445,6 +445,10 @@ export const de = {
     "Bäume heilen Freund und Feind: Wer seinen Zug daneben beendet, bekommt {amount} Leben zurück, jedes Mal wieder. Sie sind aus Holz.",
   "ladder.rallies":
     "Banner: Wer direkt neben einem steht, richtet {percent} % mehr Schaden an, auch der Gegner. Feuer verbrennt sie.",
+  "ladder.bounces":
+    "Sprungpilze: Wer dagegen gestoßen wird, fliegt in hohem Bogen zurück, über alle Köpfe hinweg. Also zählt, was hinter dir liegt.",
+  "ladder.topples":
+    "Säulen: Stoß eine um, statt anzugreifen. Sie fällt von dir weg, trifft jeden, der dort steht, auch eigene, und reißt die nächste mit.",
   "ladder.rams":
     "Rollsteine: Tritt sie los, statt anzugreifen. Je länger einer rollt, desto härter trifft er, und er stößt weiter, wen er trifft, auch eigene. Danach kann man ihn wieder treten.",
   "ladder.grants":
@@ -709,6 +713,8 @@ export const de = {
   "battle.gustPeril": "Die Böe am Ende dieser Runde bläst dich hier ins Verderben. Geh weg oder verteidige!",
   "battle.openable":
     "Neben dir: {obstacle}. Antippen, um sie zu öffnen, statt anzugreifen: {loot} für dein Lager, wenn du siegst.",
+  "battle.column":
+    "Neben dir: {obstacle}. Antippen, um sie statt eines Angriffs umzustoßen: Sie fällt {hexes} Hex weit von dir weg, auch auf eigene, und reißt die nächste mit.",
   "battle.boom":
     "Neben dir: {obstacle}. Antippen, um ihn statt eines Angriffs zu schlagen: Alle anderen bis {radius} Hex um ihn herum fliegen {hexes} Hex weit weg, auch eigene.",
   "battle.pull":
@@ -877,6 +883,10 @@ export const de = {
   "obstacle.burns":
     "Aus Holz: Erreicht es Feuer, brennt es nieder, und die Felder ringsum brennen mit ({harm} Leben am Ende eines Zugs)",
   "obstacle.breaks": "Eine Explosion zerstört es",
+  "obstacle.bounces":
+    "Wer dagegen gestoßen oder gezogen wird, fliegt bis zu {hexes} Hex zurück, über alles hinweg, auch wenn er schon daneben steht. Landet er im Abgrund, ist er verloren",
+  "obstacle.topples":
+    "Umstoßen von nebenan, statt anzugreifen: fällt {hexes} Hex weit gerade von dir weg, trifft Freund und Feind mit Angriff {attack} und wirft um, was dort an Säulen steht. Auch eine Explosion daneben wirft sie um",
   "obstacle.crash":
     "Wer dagegen gestoßen oder gezogen wird, verliert {harm} Leben, auch wenn er schon daneben steht",
   "obstacle.lever": "Umlegen von nebenan, nur einmal: {one} und {other} tauschen auf dem ganzen Brett",
@@ -1003,6 +1013,8 @@ export const de = {
   "event.obstacleRolled": "{obstacle} rollt {steps} Hex",
   "event.obstacleLost": "{obstacle} rollt in den Abgrund",
   "event.obstacleSpilt": "{obstacle} läuft aus, {hexes} Hex",
+  "event.obstacleToppled": "{obstacle} stürzt um",
+  "event.squadBounced": "{squad} prallt ab ({obstacle}) und fliegt {steps} Hex zurück",
   "event.obstacleRammed": "{obstacle} schlägt ein",
   "event.obstacleBurst": "{obstacle} explodiert, {hexes} Hex",
   "event.groundBroke": "{squad}: Der Boden bricht auf. {hexes} Hex werden zu: {terrain}",
@@ -1061,7 +1073,7 @@ export const de = {
   "reason.noTarget": "Hier ist kein passendes Ziel.",
   "reason.outOfRange": "Zu weit weg. Geh erst näher heran.",
   "reason.tooClose": "Zu nah. Halte mehr Abstand.",
-  "reason.noRoom": "Dorthin kann es nicht rollen.",
+  "reason.noRoom": "Dort ist kein Platz dafür.",
   "reason.noAbility": "Das kann dieser Trupp nicht.",
   "reason.reloading": "Der Trupp lädt noch nach.",
   "reason.noSpell": "Diesen Zauber gibt es hier nicht.",

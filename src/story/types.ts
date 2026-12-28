@@ -144,6 +144,13 @@ export type ObstacleDef = {
   readonly burns?: BurnDef;
   // Health that it costs whoever is shoved against it, also from right beside it. A shield helps, armour does not
   readonly crash?: number;
+  // Whoever is shoved against it, also from right beside it, flies so many hexes back, over everything that is there, or lands nearer if
+  // nobody can stand there. Over a chasm they are lost
+  readonly bounces?: number;
+  // Whoever stands next to it can push it over: it falls straight away from them and is gone. A blast beside it does the same. Everybody
+  // on the next `reach` hexes is hit with `attack`, friend and foe, and what stands there falls on, breaks or goes off. Higher ground
+  // stops it
+  readonly topples?: { readonly reach: number; readonly attack: number };
   // Two terrains. Whoever stands next to it can pull it, once: everywhere on the board one becomes the other, and the other way
   // round. Both have to be ground that everybody can stand on
   readonly lever?: readonly [string, string];
@@ -466,6 +473,8 @@ export type BoardFeatureDef = {
   readonly columns: readonly [number, number];
   // One hex in each row, across the way to the enemy. Missing = in any direction
   readonly upright?: true;
+  // A straight line in any direction, with a free hex after each one
+  readonly spaced?: true;
 } & (
   | {
       readonly terrain: string;

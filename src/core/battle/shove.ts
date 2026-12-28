@@ -3,6 +3,7 @@ import type { AbilityDef } from "../../story/types.ts";
 import type { BattleEvent, RuleError } from "../commands.ts";
 import { CLIFF } from "../ground.ts";
 import { distance, type Hex, hexKey, line, sameHex } from "../hex.ts";
+import type { Field } from "../map.ts";
 import { moveCostOf, obstacleDef, type Rules, terrainDef } from "../rules.ts";
 import { hurt, hurtByGround, isSlippery, routed } from "./effects.ts";
 import { arrive, farEnd } from "./gate.ts";
@@ -37,7 +38,9 @@ export function shove(
   if (path.length === 1)
     return {
       battle,
-      events: events.map((event) => (event.type === "squadCrashed" ? { ...event, by: squad.id } : event)),
+      events: events.map((event) =>
+        event.type === "squadCrashed" || event.type === "squadBounced" ? { ...event, by: squad.id } : event,
+      ),
     };
   return { battle, events: [{ type: "squadShoved", squad: squad.id, target: target.id, path }, ...events] };
 }
@@ -98,10 +101,21 @@ export function moveAlong(
     if (isTrapped(before, target.side, hexKey(next)) || farEnd(rules, before, next)) break;
   }
   const crashed = struck ? crash(rules, changeSquad(before, target.id, { hex: at }), target, struck) : null;
-  if (path.length === 1) return crashed && { ...crashed, path };
+  const thrown = struck && throwBack(rules, before, target, at, struck);
+  if (path.length === 1 && !thrown) return crashed && { ...crashed, path };
 
-  const battle = crashed?.battle ?? changeSquad(before, target.id, { hex: at });
   const events: BattleEvent[] = [...(crashed?.events ?? [])];
+  if (thrown) {
+    events.push(thrown);
+    if (thrown.lost) {
+      const lost = plunge(before, target, thrown.to);
+      return { battle: lost.battle, events: [...events, ...lost.events], path };
+    }
+    const depth = heightAt(before, at) - heightAt(before, thrown.to);
+    drop = depth >= CLIFF ? depth : 0;
+    at = thrown.to;
+  }
+  const battle = changeSquad(crashed?.battle ?? before, target.id, { hex: at });
   const fall = drop > 0 ? hurt(battle, target.id, drop * FALL_DAMAGE) : null;
   if (fall) {
     events.push(
@@ -127,6 +141,38 @@ function crash(rules: Rules, battle: BattleState, target: Squad, hex: Hex): Step
       ...routed(hit.loss.health, target.id),
     ],
   };
+}
+
+/** Through the air, away from `struck`, as far as it throws or else as near to that as there is room. Null: it does not, or nowhere. */
+function throwBack(
+  rules: Rules,
+  before: BattleState,
+  target: Squad,
+  from: Hex,
+  struck: Hex,
+): Extract<BattleEvent, { type: "squadBounced" }> | null {
+  const obstacle = before.obstacles[hexKey(struck)];
+  const far = obstacle === undefined ? 0 : (obstacleDef(rules, obstacle).bounces ?? 0);
+  const [q, r] = [from.q - struck.q, from.r - struck.r];
+  for (let steps = far; obstacle !== undefined && steps > 0; steps--) {
+    const to = { q: from.q + q * steps, r: from.r + r * steps };
+    const field = before.board[hexKey(to)];
+    if (!field || !canLand(rules, before, target, from, field)) continue;
+    const lost = moveCostOf(rules, target.unit, field.terrain) === null;
+    return { type: "squadBounced", squad: target.id, by: null, obstacle, hex: struck, from, to, lost };
+  }
+  return null;
+}
+
+function canLand(rules: Rules, battle: BattleState, target: Squad, from: Hex, field: Field): boolean {
+  const { hex: to } = field;
+  if (battle.obstacles[hexKey(to)] || isBarred(battle, target.side, hexKey(to))) return false;
+  if (moveCostOf(rules, target.unit, field.terrain) === null && !terrainDef(rules, field.terrain).chasm)
+    return false;
+  if (field.height - heightAt(battle, from) >= CLIFF) return false;
+  return !battle.squads.some(
+    (other) => other.id !== target.id && isStanding(other) && sameHex(other.hex, to),
+  );
 }
 
 /** Over the edge: neither health nor shield help. */

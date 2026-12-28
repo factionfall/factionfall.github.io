@@ -331,6 +331,8 @@ function checkObstacle(
     fires,
     booms,
     rams,
+    bounces,
+    topples,
     rallies = 0,
     soothes,
   },
@@ -352,7 +354,13 @@ function checkObstacle(
     if (burn || shocks) problems.push(`${at}: what covers the ground neither burns nor shocks`);
   }
   problems.push(...checkBurn(at, burn), ...checkBurn(at, burns));
-  for (const [name, value] of Object.entries({ roll: roll ?? 1, crash: crash ?? 1, ...poison, ...values })) {
+  for (const [name, value] of Object.entries({
+    roll: roll ?? 1,
+    crash: crash ?? 1,
+    bounces: bounces ?? 1,
+    ...poison,
+    ...values,
+  })) {
     if (!Number.isSafeInteger(value) || value < 1)
       problems.push(`${at}: ${name} ${value} is not a positive integer`);
   }
@@ -361,6 +369,15 @@ function checkObstacle(
     for (const name of ["attack", "gains", "force"])
       if (!Number.isSafeInteger(rams[name]) || rams[name] < 1)
         problems.push(`${at}: ${name} ${rams[name]} is not a positive integer`);
+  }
+  if (bounces !== undefined && (roll || blast || crash || topples))
+    problems.push(`${at}: what throws back stays where it is and does no harm`);
+  if (topples) {
+    if (roll || blast || breaks || crash || lever || loot || captive || burns || fires || booms)
+      problems.push(`${at}: a column only falls over`);
+    for (const name of ["reach", "attack"])
+      if (!Number.isSafeInteger(topples[name]) || topples[name] < 1)
+        problems.push(`${at}: ${name} ${topples[name]} is not a positive integer`);
   }
   if (lever && (roll || blast)) problems.push(`${at}: a lever neither rolls nor goes off`);
   if (loot) {

@@ -28,6 +28,9 @@ export function previewMarks(battle: BattleState, foreseen: readonly Foreseen[])
       case "squadCarried":
         paths.push({ squad: event.squad, hexes: event.path });
         break;
+      case "squadBounced":
+        paths.push({ squad: event.squad, hexes: [event.from, event.to] });
+        break;
       case "squadShoved":
       case "squadScared":
         paths.push({ squad: event.target, hexes: event.path });
@@ -70,6 +73,7 @@ export function previewMarks(battle: BattleState, foreseen: readonly Foreseen[])
         break;
       case "areaStruck":
       case "obstacleBurst":
+      case "obstacleToppled":
       case "engineFired":
       case "barrierRaised":
       case "wallRaised":

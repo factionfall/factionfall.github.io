@@ -33,6 +33,8 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
     case "squadMoved":
     case "squadCarried":
       return changeSquad(battle, event.squad, { hex: event.path.at(-1) as Hex });
+    case "squadBounced":
+      return changeSquad(battle, event.squad, { hex: event.to });
     case "squadShoved":
       return changeSquad(battle, event.target, { hex: event.path.at(-1) as Hex });
     case "squadScared":
@@ -167,6 +169,7 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
     case "obstacleRammed":
       return battle;
     case "obstacleBurst":
+    case "obstacleToppled":
     case "obstacleBroken": {
       const { [hexKey(event.hex)]: _, ...others } = battle.obstacles;
       return { ...battle, obstacles: others };

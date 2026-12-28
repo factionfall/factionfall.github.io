@@ -58,6 +58,13 @@ export type Frame = {
     readonly steps: number;
     readonly part: number;
   } | null;
+  /** An obstacle that falls over. `part`: from 0 to 1, how far it is down. Afterwards it lies there until the beat ends. */
+  readonly falling: {
+    readonly obstacle: string;
+    readonly foot: Hex;
+    readonly towards: Spot;
+    readonly part: number;
+  } | null;
   /** Middles of blasts, and from 0 to 1 how far they are. */
   readonly bursts: readonly { readonly at: Spot; readonly part: number }[];
   readonly labels: readonly Label[];
@@ -77,6 +84,10 @@ const HOLD = { light: 40, heavy: 110, last: 420 };
 const BLAST = 1000;
 /** So many stones are seen to burst: each costs the device a cloud of its own. */
 const STONES = 4;
+/** One column brings down the next: quick, or it would not look like one movement. */
+const TOPPLE = 760;
+/** How high somebody flies who is thrown back, in levels of the ground. */
+const ARC = 4;
 const PER_STEP = 220;
 const PER_ROLL = 170;
 /** Of the time an obstacle takes to roll into a chasm. */
@@ -140,6 +151,7 @@ export const passedAt = ({ duration, hold }: Beat, time: number): number =>
 export const isBlast = (lead: BattleEvent | undefined): boolean =>
   lead?.type === "areaStruck" ||
   lead?.type === "obstacleBurst" ||
+  lead?.type === "obstacleToppled" ||
   lead?.type === "obstacleRammed" ||
   lead?.type === "omenFell" ||
   lead?.type === "engineFired";
@@ -210,6 +222,10 @@ function durationOf(event: BattleEvent): number {
       return Math.max(DEED, PER_STEP * (event.path.length - 1));
     case "obstacleRolled":
       return PER_ROLL * (event.path.length - 1) + (event.lost ? DEED : 0);
+    case "obstacleToppled":
+      return TOPPLE;
+    case "squadBounced":
+      return Math.max(DEED, PER_STEP * distance(event.from, event.to));
     case "areaStruck":
     case "obstacleBurst":
     case "engineFired":
@@ -254,6 +270,7 @@ export function frameOf(beat: Beat, time: number): Frame {
   const area: Hex[] = [];
   let flag: Frame["flag"] = null;
   let rolling: Frame["rolling"] = null;
+  let falling: Frame["falling"] = null;
   const bursts: { at: Spot; part: number }[] = [];
 
   /** From the blow to the end of the beat. */
@@ -411,6 +428,22 @@ export function frameOf(beat: Beat, time: number): Frame {
       case "obstacleRammed":
         area.push(event.hex);
         break;
+      case "obstacleToppled": {
+        const [next] = event.hexes;
+        area.push(...event.hexes);
+        // Slowly at first, and down with the blow
+        const part = Math.min(1, time / IMPACT) ** 2;
+        if (next) falling = { obstacle: event.obstacle, foot: event.hex, towards: placeOf(next), part };
+        break;
+      }
+      case "squadBounced": {
+        const way = between(placeOf(event.from), placeOf(event.to), time);
+        const at = { ...way, height: way.height + ARC * 4 * time * (1 - time) };
+        squads.set(event.squad, { at, alpha: 1 });
+        acts.set(event.squad, { clip: "hurt", time, towards: null });
+        if (event.by) cast(event.by, event.from);
+        break;
+      }
       case "obstacleBurst":
         if (event.shot) reach(event.squad, event.hex);
         area.push(...event.hexes);
@@ -508,6 +541,7 @@ export function frameOf(beat: Beat, time: number): Frame {
     shot,
     area,
     rolling,
+    falling,
     bursts,
     labels: landed ? labels : [],
     rise: since,

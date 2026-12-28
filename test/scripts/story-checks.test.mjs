@@ -304,6 +304,17 @@ const broken = {
     (p) => (p.obstacles.find(({ booms }) => booms).booms.leaves = "klaxon"),
     /obstacle\.klaxon: a gong that never breaks/,
   ],
+  "column that also rolls": [
+    (p) => {
+      const mast = p.obstacles.find(({ topples }) => topples);
+      Object.assign(mast, { roll: 2, topples: { reach: 0, attack: 8 } });
+    },
+    /obstacle\.mast: a column only falls over[\s\S]*obstacle\.mast: reach 0 is not a positive integer/,
+  ],
+  "cushion that hurts": [
+    (p) => (p.obstacles.find(({ bounces }) => bounces).crash = 3),
+    /obstacle\.cushion: what throws back stays where it is and does no harm/,
+  ],
   "onslaught without an army": [
     (p) =>
       (p.ladders[0].onslaught = {

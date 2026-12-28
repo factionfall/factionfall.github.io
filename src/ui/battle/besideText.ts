@@ -42,6 +42,11 @@ export function besideText(story: StoryPack, battle: BattleState, active: Squad 
         ]
       : [];
   });
+  const columns = neighbours(active.hex).flatMap((hex) => {
+    const id = battle.obstacles[hexKey(hex)];
+    const topples = id ? obstacleDef(story, id).topples : undefined;
+    return id && topples ? [{ id, hexes: topples.reach }] : [];
+  });
   const taken = amountsText(story, battle.spoils[active.side]);
   return [
     ...captives.slice(0, 1).map(({ id, unit, percent }) => {
@@ -55,6 +60,10 @@ export function besideText(story: StoryPack, battle: BattleState, active: Squad 
     ...gongs.slice(0, 1).map(({ id, key, ...values }) => {
       const obstacle = storyText(story.texts, `obstacle.${id}`);
       return el("p", {}, el("strong", {}, t(key, { obstacle, ...values })));
+    }),
+    ...columns.slice(0, 1).map(({ id, hexes }) => {
+      const obstacle = storyText(story.texts, `obstacle.${id}`);
+      return el("p", {}, el("strong", {}, t("battle.column", { obstacle, hexes })));
     }),
     ...beside.slice(0, 1).map(({ id, loot }) => {
       const obstacle = storyText(story.texts, `obstacle.${id}`);

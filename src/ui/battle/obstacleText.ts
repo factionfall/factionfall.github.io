@@ -15,6 +15,8 @@ export function obstacleFacts(story: StoryPack, id: string, freed: string | null
     burns,
     breaks,
     crash,
+    bounces,
+    topples,
     lever,
     loot,
     captive,
@@ -52,6 +54,8 @@ export function obstacleFacts(story: StoryPack, id: string, freed: string | null
       : []),
     ...(burns ? [t("obstacle.burns", { ...burns })] : []),
     ...(breaks ? [t("obstacle.breaks")] : []),
+    ...(bounces ? [t("obstacle.bounces", { hexes: bounces })] : []),
+    ...(topples ? [t("obstacle.topples", { hexes: topples.reach, attack: topples.attack })] : []),
     ...(crash ? [t("obstacle.crash", { harm: crash })] : []),
   ];
   return known.length > 0 ? known : [t("obstacle.blocks")];

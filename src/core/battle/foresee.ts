@@ -98,8 +98,10 @@ function keyOf(event: BattleEvent): string {
     case "squadPassed":
     case "squadFaded":
     case "squadCarried":
+    case "squadBounced":
       return `${event.type} ${event.squad}`;
     case "obstacleBurst":
+    case "obstacleToppled":
     case "obstacleBroken":
     case "groundGave":
       return `${event.type} ${hexKey(event.hex)}`;

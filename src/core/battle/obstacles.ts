@@ -1,7 +1,7 @@
 // What stands on the board besides squads (GAME_DESIGN §6): kicking and shooting at it, and what goes off then.
 import type { BurnDef, ObstacleDef, PoisonDef } from "../../story/types.ts";
 import type { BattleEvent, RuleError } from "../commands.ts";
-import { distance, type Hex, type HexKey, hexKey, neighbours, sameHex } from "../hex.ts";
+import { distance, type Hex, type HexKey, hexKey, line, neighbours, sameHex } from "../hex.ts";
 import { obstacleDef, type Rules, terrainDef } from "../rules.ts";
 import { burstDamageOf, shootsTo } from "./attack.ts";
 import { sound } from "./boom.ts";
@@ -37,7 +37,7 @@ export function hitObstacle(
   if (!id) return "noTarget";
   // Built anew: the hex comes from a command
   const hex = { q: target.q, r: target.r };
-  const { roll, blast, lever, loot, captive, fires, booms } = obstacleDef(rules, id);
+  const { roll, blast, lever, loot, captive, fires, booms, topples } = obstacleDef(rules, id);
   const away = distance(squad.hex, hex);
   if (lever) return away === 1 ? pullLever(rules, battle, squad, { obstacle: id, hex, lever }) : "outOfRange";
   if (loot) return away === 1 ? openChest(battle, squad, { obstacle: id, hex, loot }) : "outOfRange";
@@ -46,6 +46,12 @@ export function hitObstacle(
   if (fires)
     return away === 1 ? fire(rules, battle, squad, { obstacle: id, hex, fires }, luck) : "outOfRange";
   if (booms) return away === 1 ? sound(rules, battle, squad, { obstacle: id, hex, booms }) : "outOfRange";
+  if (topples) {
+    if (away !== 1) return "outOfRange";
+    const way = stepFrom(squad.hex, hex);
+    const fallen = explode(rules, battle, squad, { hexes: [hex], damage: () => 0, way }, luck);
+    return fallen.events.length > 0 ? fallen : "noRoom";
+  }
   if (away === 1 && roll) return kick(rules, battle, squad, id, hex, roll, luck);
   if (away > 1 && !shootsTo(rules, battle, squad, hex)) return "outOfRange";
   if (!blast) return "noEffect";
@@ -127,7 +133,7 @@ function ram(
 ): Step {
   const attack = rams.attack + rams.gains * rolled;
   const damage = (other: Squad) => burstDamageOf(rules, before, other, attack);
-  const after = explode(rules, before, squad, { hexes: [hex], damage }, luck);
+  const after = explode(rules, before, squad, { hexes: [hex], damage, way: stepFrom(from, hex) }, luck);
   // A wall: it only stops
   if (after.events.length === 0) return after;
   const events: BattleEvent[] = [{ type: "obstacleRammed", squad: squad.id, obstacle, hex }, ...after.events];
@@ -150,7 +156,8 @@ function fire(
   const hexes = boltPath(before, squad.hex, hex, fires);
   const damage = (other: Squad) => burstDamageOf(rules, before, other, fires.attack);
   const { leaves } = fires;
-  const struck = explode(rules, afterFiring(before, { hex, leaves }), squad, { hexes, damage }, luck);
+  const way = stepFrom(squad.hex, hex);
+  const struck = explode(rules, afterFiring(before, { hex, leaves }), squad, { hexes, damage, way }, luck);
   // A bolt into the void would only be a mistake
   if (struck.events.length === 0) return "noEffect";
   const fired: BattleEvent = { type: "engineFired", squad: squad.id, obstacle, hex, hexes, leaves };
@@ -161,6 +168,27 @@ export function hexesAround(battle: BattleState, center: Hex, radius: number): H
   return Object.values(battle.board)
     .map(({ hex }) => hex)
     .filter((hex) => distance(hex, center) <= radius);
+}
+
+/** One hex on in this direction, if `to` is right beside `from`. */
+const stepFrom = (from: Hex, to: Hex): Hex => ({ q: to.q - from.q, r: to.r - from.r });
+
+/** Straight away from the middle of a blast. Null: right in it, so it stays upright. */
+function awayFrom(middle: Hex | undefined, hex: Hex): Hex | null {
+  const before = middle && line(hex, middle)[1];
+  return before ? stepFrom(before, hex) : null;
+}
+
+/** What a column on `foot` falls on. Empty: it cannot fall there. */
+function fallOf({ board }: BattleState, foot: Hex, way: Hex, reach: number): Hex[] {
+  const hexes: Hex[] = [];
+  for (let steps = 1; steps <= reach; steps++) {
+    const hex = { q: foot.q + way.q * steps, r: foot.r + way.r * steps };
+    const field = board[hexKey(hex)];
+    if (!field || field.height > (board[hexKey(foot)]?.height ?? 0)) break;
+    hexes.push(hex);
+  }
+  return hexes;
 }
 
 /** With all wet ground that hangs together with one of them: there a shock goes on and on. */
@@ -192,6 +220,9 @@ type Area = {
   readonly poison?: PoisonDef;
   /** What the ground turns into. */
   readonly to?: string;
+  /** Where it throws over what can fall: one step, or away from its middle. */
+  readonly way?: Hex;
+  readonly middle?: Hex;
   /** Rotten ground does not survive it. */
   readonly shakes?: boolean;
 };
@@ -210,11 +241,21 @@ export function explode(rules: Rules, before: BattleState, squad: Squad, first: 
   const events: BattleEvent[] = [];
   const obstacles = { ...before.obstacles };
   // Grows while it is walked through
-  for (const { hexes, shot = false } of areas) {
+  for (const { hexes, shot = false, way, middle } of areas) {
     for (const hex of hexes) {
       const obstacle = obstacles[hexKey(hex)];
       if (!obstacle) continue;
-      const { blast, breaks } = obstacleDef(rules, obstacle);
+      const { blast, breaks, topples } = obstacleDef(rules, obstacle);
+      if (topples) {
+        const on = way ?? awayFrom(middle, hex);
+        const fallen = on ? fallOf(before, hex, on, topples.reach) : [];
+        if (!on || fallen.length === 0) continue;
+        delete obstacles[hexKey(hex)];
+        const damage = (other: Squad) => burstDamageOf(rules, before, other, topples.attack);
+        areas.push({ hexes: fallen, damage, shakes: true, way: on });
+        events.push({ type: "obstacleToppled", squad: squad.id, obstacle, hex, hexes: fallen });
+        continue;
+      }
       if (!blast && !breaks) continue;
       delete obstacles[hexKey(hex)];
       if (!blast) {
@@ -227,7 +268,7 @@ export function explode(rules: Rules, before: BattleState, squad: Squad, first: 
       const damage = (other: Squad) => (attack > 0 ? burstDamageOf(rules, before, other, attack) : 0);
       const shakes = attack > 0 && !shocks;
       const more = { ...(burn && { burn }), ...(poison && { poison }), ...(to && { to }) };
-      areas.push({ hexes: reached, damage, shakes, ...more });
+      areas.push({ hexes: reached, damage, shakes, middle: hex, ...more });
       events.push({
         ...{ type: "obstacleBurst", squad: squad.id, obstacle, hex, hexes: reached, shot },
         ...(attack === 0 && { gentle: true }),
