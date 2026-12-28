@@ -240,6 +240,30 @@ const grounds = {
       "h0 t0 h0 h0 h0 h0 h0 h0",
     ],
   },
+  // Holes behind whoever shoves: that is where a mushroom throws people
+  glade: {
+    legend: { g: "moss", x: "abyss", t: "thicket" },
+    rows: [
+      "g0 g0 g0 g0 g0 g0 g0 g0",
+      "g0 g0 x0 g0 g0 g0 g0 g0",
+      "g0 g0 g0 x0 g0 g0 g0 g0",
+      "g0 g0 x0 g0 g0 t0 g0 g0",
+      "g0 g0 g0 x0 g0 g0 g0 x0",
+      "g0 g0 g0 g0 g0 g0 g0 g0",
+    ],
+  },
+  // Open lines for whatever falls over, and a few holes for whoever steps aside
+  colonnade: {
+    legend: { f: "flagstone", x: "abyss", r: "rubble" },
+    rows: [
+      "f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 x0",
+      "f0 r0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 x0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 r0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0",
+    ],
+  },
 } satisfies Readonly<Record<string, Pick<MapDef, "legend" | "rows">>>;
 
 const obstacle = (id: string, column: number, row: number) => ({ obstacle: id, column, row });
@@ -580,6 +604,48 @@ export const puzzleMaps = [
   { id: "riddle-house-call-place", ...grounds.cellar, obstacles: [obstacle("gong", 3, 1)] },
   { id: "riddle-round-trip-place", ...grounds.doors, obstacles: [obstacle("lodestone", 6, 2)] },
   { id: "riddle-revolving-door-place", ...grounds.doors, obstacles: [obstacle("lodestone", 2, 1)] },
+  {
+    id: "riddle-return-flight-place",
+    ...grounds.glade,
+    obstacles: [obstacle("spring-cap", 5, 5), obstacle("spring-cap", 4, 4), obstacle("spring-cap", 4, 0)],
+  },
+  {
+    id: "riddle-boomerang-place",
+    ...grounds.glade,
+    obstacles: [obstacle("spring-cap", 6, 5), obstacle("spring-cap", 2, 2), obstacle("spring-cap", 5, 4)],
+  },
+  {
+    id: "riddle-special-delivery-place",
+    ...grounds.glade,
+    obstacles: [obstacle("spring-cap", 6, 2), obstacle("spring-cap", 6, 5), obstacle("spring-cap", 4, 5)],
+  },
+  {
+    id: "riddle-chain-reaction-place",
+    ...grounds.colonnade,
+    obstacles: [
+      obstacle("loose-column", 4, 1),
+      obstacle("loose-column", 5, 4),
+      obstacle("loose-column", 2, 1),
+    ],
+  },
+  {
+    id: "riddle-timber-place",
+    ...grounds.colonnade,
+    obstacles: [
+      obstacle("loose-column", 2, 4),
+      obstacle("loose-column", 4, 4),
+      obstacle("loose-column", 5, 5),
+    ],
+  },
+  {
+    id: "riddle-last-support-place",
+    ...grounds.colonnade,
+    obstacles: [
+      obstacle("loose-column", 6, 0),
+      obstacle("loose-column", 3, 4),
+      obstacle("loose-column", 2, 0),
+    ],
+  },
 ] satisfies MapDef[];
 
 export const puzzles = [
@@ -1339,6 +1405,73 @@ export const puzzles = [
         hurt("necromancers.reaper", 6, 1, 7),
         hurt("necromancers.caller", 5, 0, 23),
       ],
+    },
+  },
+  // Mushrooms: what lies behind whoever shoves? None of the three can be solved without a flight
+  {
+    ...{ id: "riddle-return-flight", map: "riddle-return-flight-place", puzzle: true },
+    attacker: {
+      faction: "darkelves",
+      squads: [at("darkelves.nighthunter", 1, 4), at("darkelves.witch", 1, 3)],
+    },
+    defender: {
+      faction: "humans",
+      squads: [hurt("humans.guard", 7, 5, 8), hurt("humans.crossbow", 3, 1, 20)],
+    },
+  },
+  {
+    ...{ id: "riddle-boomerang", map: "riddle-boomerang-place", puzzle: true },
+    attacker: { faction: "demons", squads: [at("demons.tormentor", 0, 2), at("demons.horned", 2, 0)] },
+    defender: {
+      faction: "dwarves",
+      squads: [hurt("dwarves.hammerer", 6, 4, 29), hurt("dwarves.bombardier", 4, 2, 28)],
+    },
+  },
+  {
+    ...{ id: "riddle-special-delivery", map: "riddle-special-delivery-place", puzzle: true },
+    attacker: {
+      faction: "necromancers",
+      squads: [
+        at("necromancers.boneguard", 2, 5),
+        at("necromancers.plague", 1, 1),
+        at("necromancers.boneguard", 1, 5),
+      ],
+    },
+    defender: {
+      faction: "humans",
+      squads: [hurt("humans.lancer", 4, 4, 6), hurt("humans.champion", 3, 5, 12)],
+    },
+  },
+  // Columns: none of the three can be solved without tipping one over
+  {
+    ...{ id: "riddle-chain-reaction", map: "riddle-chain-reaction-place", puzzle: true },
+    attacker: {
+      faction: "demons",
+      squads: [at("demons.tormentor", 1, 3), at("demons.horned", 0, 0), at("demons.warlock", 1, 5)],
+    },
+    defender: { faction: "orcs", squads: [hurt("orcs.brewer", 7, 2, 30), hurt("orcs.basher", 6, 1, 21)] },
+  },
+  {
+    ...{ id: "riddle-timber", map: "riddle-timber-place", puzzle: true },
+    attacker: {
+      faction: "dwarves",
+      squads: [at("dwarves.bombardier", 0, 2), at("dwarves.bombardier", 3, 4)],
+    },
+    defender: {
+      faction: "demons",
+      squads: [
+        hurt("demons.spitter", 6, 1, 9),
+        hurt("demons.warlock", 3, 3, 13),
+        hurt("demons.spitter", 7, 0, 9),
+      ],
+    },
+  },
+  {
+    ...{ id: "riddle-last-support", map: "riddle-last-support-place", puzzle: true },
+    attacker: { faction: "orcs", squads: [at("orcs.basher", 1, 3), at("orcs.shaman", 3, 5)] },
+    defender: {
+      faction: "dwarves",
+      squads: [hurt("dwarves.cannoneer", 5, 4, 12), hurt("dwarves.shieldbearer", 3, 3, 41)],
     },
   },
 ] satisfies BattleDef[];

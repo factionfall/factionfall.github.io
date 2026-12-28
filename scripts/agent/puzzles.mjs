@@ -4,7 +4,8 @@
 // Usage:   npm run puzzles -- [--story arena] [--only last-powder] [--line]
 //          --line            also prints the first solution found
 //          --find riddle-ice looks for new ones on this map instead: other squads, and its obstacles in other places
-//          [--obstacles gong,keg: these instead of its own] [--with squadFell: an event that has to be part of it] [--unit orcs.herald: one of the player, orcs.shaman.2 in a higher rank] [--seconds 40] [--seed 1] [--best 5]
+//          [--obstacles gong,keg: these instead of its own] [--with squadFell: an event that has to be part of it]
+//          [--need squadBounced,obstacleToppled: events without which it cannot be solved, each of them; slower and certain] [--unit orcs.herald: one of the player, orcs.shaman.2 in a higher rank] [--seconds 40] [--seed 1] [--best 5]
 // Example: npm run puzzles -- --find riddle-ice --seconds 30
 // Output:  one line per puzzle: ways to win, first turns after which it can still be won, what the solution makes use of,
 //          whether the AI wins it by chance. Exit code 1 if one cannot be solved, or without all squads. --find: as JSON
@@ -12,7 +13,7 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { isMainThread, workerData } from "node:worker_threads";
 import { fail, helpFrom } from "../lib/cli.mjs";
-import { candidate, judge, judged } from "../lib/puzzle.mjs";
+import { candidate, judge, judged, solve, startOf } from "../lib/puzzle.mjs";
 import { readPack, storiesRoot } from "../lib/stories.mjs";
 import { inThreads, workOn } from "../lib/threads.mjs";
 
@@ -29,12 +30,17 @@ if (isMainThread) {
   const { dir, map, seed, until, values, ids } = workerData;
   const rules = await readPack(dir);
   const kinds = values?.obstacles?.split(",");
+  const needs = values?.need?.split(",") ?? [];
   const known = new Map(rules.battles.map((def) => [def.id, def]));
   workOn((index) => {
     // The check of those that are there already
     if (ids) return judge(rules, known.get(ids[index]));
     if (Date.now() > until) return null;
-    const { def, pack } = candidate(rules, map, seed * MANY + index, FEW, values.unit, kinds);
+    const { def, pack } = candidate(rules, map, seed * MANY + index, FEW, {
+      must: values.unit,
+      kinds,
+      needs,
+    });
     if (!def) return { why: "nothing to gain" };
     // Everybody is needed, few beginnings are right, and the ground or an ability has to help
     const flaw = (found) => {
@@ -47,9 +53,15 @@ if (isMainThread) {
     };
     const quick = flaw(judge(pack, def, { most: MOST, busy: true }));
     if (quick) return { why: quick };
+    const start = startOf(pack, def);
+    for (const without of needs)
+      if (solve(pack, start, { most: MOST, busy: true, without })?.lines !== 0)
+        return { why: `also without ${without}` };
     const found = judge(pack, def, { most: ALL });
     const why = flaw(found);
     if (why) return { why };
+    for (const without of needs)
+      if (solve(pack, start, { most: ALL, without })?.lines !== 0) return { why: `also without ${without}` };
     return { index, found, def, obstacles: pack.maps[0].obstacles };
   });
 }
@@ -63,6 +75,7 @@ async function main() {
       find: { type: "string" },
       obstacles: { type: "string" },
       with: { type: "string" },
+      need: { type: "string" },
       unit: { type: "string" },
       seconds: { type: "string", default: "40" },
       seed: { type: "string", default: "1" },

@@ -322,7 +322,8 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] 1.6.0: shapes of their own for roles and for those who have merged (D138), the saved game goes along to another browser (D137)
 - [x] 1.7.0: scenes on the battlefield before a battle (D139), the tideway with a lesson, four puzzles with lodestones and a gong, the AI uses fear and darkness
 - [x] Things on the battlefield that push further, chosen by the maintainer on 2026-12-28: a mushroom that throws back whoever is shoved against it, columns that fall over like dominoes (D140), the mushroom ruins and two lessons
-- [ ] More of that kind, the maintainer chooses: an oil barrel (slippery and burns), steam from fire on water, a turntable, a dam; puzzles with mushrooms and columns
+- [ ] More of that kind, the maintainer chooses: an oil barrel (slippery and burns), steam from fire on water, a turntable, a dam
+- [x] Six puzzles that need a mushroom or a column (`npm run puzzles -- --need`), and the search through all puzzles three times as fast for the slowest
 - [ ] Figures with more detail, asked on 2026-12-28: finer additions and painted surfaces, first one people as a sample; measure the frame rate
 
 **Exit:** does the maintainer want to play one more battle after each battle?

@@ -23,3 +23,9 @@ test("it says when there is none, and gives up after so many states", () => {
   assert.equal(solve(rules, startOf(rules, puzzle(20, 20))).lines, 0);
   assert.equal(solve(rules, startOf(rules, puzzle(20, 20)), { most: 3 }), null);
 });
+
+test("it can leave out every way in which something certain happens", () => {
+  const start = startOf(rules, puzzle(4, 4));
+  assert.equal(solve(rules, start, { without: "squadRouted" }).lines, 0);
+  assert.equal(solve(rules, start, { without: "wallRaised" }).lines, solve(rules, start).lines);
+});

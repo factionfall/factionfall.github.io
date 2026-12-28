@@ -18,7 +18,8 @@ const HARMLESS = new Set(["raise", "barrier", "shield", "rouse", "ward", "heal",
 // `lines`: ways to win, and two that lead to the same state count once from there on. `idle`: a way that leaves somebody without a
 // turn. `first`: of all ends of the first turn those from which it can still be won. Null: not done after `most` states.
 // `busy`: only turns in which something happens. Much faster, and misses what needs somebody just to stand in the way
-export function solve(rules, start, { most = Number.POSITIVE_INFINITY, busy = false } = {}) {
+// `without`: an event that must not happen, to see whether it can be done without
+export function solve(rules, start, { most = Number.POSITIVE_INFINITY, busy = false, without } = {}) {
   const known = new Map();
   let idle = false;
   // Where somebody has fallen matters only if they can get up again
@@ -49,10 +50,11 @@ export function solve(rules, start, { most = Number.POSITIVE_INFINITY, busy = fa
     return legalBattleCommands(rules, battle)
       .filter(({ type }) => type !== "retreat" && (type !== "endTurn" || (!busy && !last)))
       .filter((command) => !last || !harmless(command, battle))
-      .map((command) => {
+      .flatMap((command) => {
         const result = applyBattle(rules, battle, command);
         if (!result.ok) throw new Error(`A legal command was refused: ${result.reason}`);
-        return { command, battle: result.battle };
+        if (without && result.events.some(({ type }) => type === without)) return [];
+        return [{ command, battle: result.battle }];
       });
   };
 
@@ -152,8 +154,8 @@ function aiWins(rules, start) {
 }
 
 // The most that can be done to the enemies in one round, for every way of sharing it out that no other beats: health lost by each.
-// Null if it is too much
-function harvest(rules, start, most) {
+// Null if it is too much. `without`: as for solve()
+function harvest(rules, start, most, without) {
   const seen = new Set();
   const ends = new Map();
   const foes = start.squads.filter(({ side }) => side === "defender");
@@ -172,7 +174,8 @@ function harvest(rules, start, most) {
       if (command.type === "retreat" || command.type === "wait") continue;
       // Whoever has only walked has done nothing to them
       if (command.type === "endTurn" && battle.moved) continue;
-      look(applyBattle(rules, battle, command).battle);
+      const { battle: after, events } = applyBattle(rules, battle, command);
+      if (!without || !events.some(({ type }) => type === without)) look(after);
     }
   };
   try {
@@ -191,9 +194,10 @@ const doesSomething = ({ moveCost, cover, ...more }) => Object.keys(more).length
 
 /**
  * Other squads on this map, and its obstacles in other places. `pack` has only this map. `must`: a unit of the player.
- * `kinds`: these obstacles instead of its own, so that any ground can be tried with anything on it.
+ * `kinds`: these obstacles instead of its own, so that any ground can be tried with anything on it. `needs`: events without which
+ * the enemies cannot lose as much.
  */
-export function candidate(rules, id, seed, most, must, kinds) {
+export function candidate(rules, id, seed, most, { must, kinds, needs = [] }) {
   const rng = createRng(seedRng(seed, "puzzle"));
   const map = rules.maps.find((one) => one.id === id);
   const fields = [...readMap(map).values()].map(({ hex, terrain }) => ({ ...toOffset(hex), terrain }));
@@ -251,7 +255,15 @@ export function candidate(rules, id, seed, most, must, kinds) {
   const def = { id: "found", map: id, puzzle: true, attacker, defender };
   const pack = { ...rules, maps: [{ ...map, obstacles }] };
   // With just as much health as can be taken there are few ways to do it
-  const lost = harvest(pack, startOf(pack, def), most) ?? [];
+  const start = startOf(pack, def);
+  let lost = harvest(pack, start, most) ?? [];
+  for (const without of needs) {
+    if (lost.length === 0) break;
+    const less = harvest(pack, start, most, without);
+    lost = less
+      ? lost.filter((one) => !less.some((other) => other.every((some, at) => some >= one[at])))
+      : [];
+  }
   if (lost.length === 0) return { def: null, pack };
   const healths = rng.pick(lost);
   const squads = defender.squads.map((squad, index) => ({ ...squad, health: healths[index] }));
