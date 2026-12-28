@@ -149,6 +149,7 @@ const GIFTS: ReadonlySet<BattleEvent["type"]> = new Set([
   "squadHealed",
   "squadShielded",
   "squadRoused",
+  "weaponImbued",
   "squadWarded",
 ]);
 
@@ -204,6 +205,7 @@ function durationOf(event: BattleEvent): number {
     case "squadMoved":
       return PER_STEP * Math.max(1, event.path.length - 1);
     case "squadShoved":
+    case "squadScared":
     case "squadCarried":
       return Math.max(DEED, PER_STEP * (event.path.length - 1));
     case "obstacleRolled":
@@ -227,6 +229,8 @@ function durationOf(event: BattleEvent): number {
     case "fireSpread":
     case "groundBurnt":
     case "firesOut":
+    case "darknessLifted":
+    case "moraleFull":
     case "turnStarted":
     case "battleEnded":
     case "squadRouted":
@@ -299,6 +303,11 @@ export function frameOf(beat: Beat, time: number): Frame {
         squads.set(event.target, { at: along(event.path.map(placeOf), 1 - (1 - time) ** 2), alpha: 1 });
         cast(event.squad, hexOf(before, event.target));
         acts.set(event.target, { clip: "hurt", time, towards: null });
+        break;
+      case "squadScared":
+        squads.set(event.target, { at: along(event.path.map(placeOf), time), alpha: 1 });
+        cast(event.squad, hexOf(before, event.target));
+        acts.set(event.target, { clip: "move", time: time * (event.path.length - 1), towards: null });
         break;
       case "boonTaken":
         acts.set(event.squad, { clip: "win", time, towards: null });
@@ -439,6 +448,11 @@ export function frameOf(beat: Beat, time: number): Frame {
         area.push(event.hex);
         cast(event.squad, event.hex);
         break;
+      case "hexesDarkened": {
+        area.push(...event.hexes);
+        cast(event.squad, event.target);
+        break;
+      }
       case "barrierRaised":
       case "wallRaised":
         area.push(...event.hexes);
@@ -454,6 +468,7 @@ export function frameOf(beat: Beat, time: number): Frame {
       case "squadShielded":
       case "squadPoisoned":
       case "squadRoused":
+      case "weaponImbued":
       case "squadWarded":
       case "squadStunned":
         area.push(hexOf(before, event.target));

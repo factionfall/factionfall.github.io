@@ -305,7 +305,8 @@ function checkValues(pack) {
     if (!pack.heroes.some((hero) => hero.spells.includes(spell.id))) problems.push(`${at}: no hero has it`);
   }
   for (const hero of pack.heroes) problems.push(...checkHero(hero, pack));
-  for (const { id, trade = 0 } of factions) {
+  for (const { id, trade = 0, morale } of factions) {
+    problems.push(...checkCharge(`faction.${id}`, morale, "morale"));
     if (!Number.isSafeInteger(trade) || trade < 0)
       problems.push(`faction.${id}: trade ${trade} is not an integer from 0`);
   }
@@ -626,6 +627,7 @@ function checkUnit(
     moveCosts = {},
     abilities = [],
     steady: ______,
+    firewalks: _______,
     charge,
     fervour,
     upheaval,
@@ -691,12 +693,16 @@ const ABILITIES = {
   poison: ["amount", "turns"],
   stun: [],
   summon: [],
+  scare: ["distance"],
+  darken: ["radius", "rounds"],
   blast: ["radius", "attack"],
   barrier: ["rounds"],
   trap: ["harm"],
   raise: ["rounds"],
   rouse: ["percent"],
   ward: ["hits"],
+  ignite: ["attacks", "harm"],
+  chill: ["attacks"],
 };
 const MAX_ABILITIES = 2;
 // Whoever is a merger of mergers has one more (GAME_DESIGN §6)

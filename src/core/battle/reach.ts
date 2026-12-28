@@ -4,7 +4,7 @@ import { distance, type Hex } from "../hex.ts";
 import { heroDef, type Rules, spellDef, unitDef } from "../rules.ts";
 import { rangeFrom } from "./attack.ts";
 import { farEnd } from "./gate.ts";
-import { sightIn } from "./mist.ts";
+import { sightAt } from "./mist.ts";
 import { moveTargets } from "./move.ts";
 import { type BattleState, heightAt, type Squad } from "./state.ts";
 
@@ -26,13 +26,15 @@ export function reachOf(rules: Rules, battle: BattleState, squad: Squad): Reach 
     .map((id) => spellDef(rules, id))
     .filter(({ cost }) => cost <= squad.power);
   // Whoever has had their turn has the next one in the next round
-  const sight = sightIn(battle, squad.acted ? battle.round + 1 : battle.round);
-  const far = furthest(range, [...ready, ...spells], sight);
-  const stands = [squad.hex, ...moves.map((hex) => farEnd(rules, battle, hex) ?? hex)];
+  const round = squad.acted ? battle.round + 1 : battle.round;
+  const stands = [squad.hex, ...moves.map((hex) => farEnd(rules, battle, hex) ?? hex)].map((stand) => {
+    const sight = sightAt(battle, stand, round);
+    return { stand, sight, far: furthest(range, [...ready, ...spells], sight) };
+  });
   const strikes = Object.values(battle.board)
     .map(({ hex }) => hex)
     .filter((hex) =>
-      stands.some((stand) => {
+      stands.some(({ stand, sight, far }) => {
         const steps = distance(stand, hex);
         const shot = rangeFrom(range, heightAt(battle, stand), heightAt(battle, hex));
         return steps > 0 && steps <= Math.max(far, Math.min(shot, sight));

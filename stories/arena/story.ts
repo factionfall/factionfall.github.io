@@ -30,7 +30,12 @@ export default {
   ],
   terrain,
   obstacles,
-  factions: Object.keys(ladder.armies).map((id) => ({ id, orders: orders[id as keyof typeof orders] })),
+  factions: Object.keys(ladder.armies).map((id) => ({
+    id,
+    orders: orders[id as keyof typeof orders],
+    // With 6 squads a side that is every third round
+    ...(id === "humans" && { morale: { full: 14, rout: 2 } }),
+  })),
   units: [...units, ...Object.values(bosses), ...summoned],
   spells: [],
   heroes: [],

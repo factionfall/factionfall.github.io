@@ -52,7 +52,7 @@ export function abilityEntries(story: StoryPack): Entry[] {
   return [...used].map((use) => ({ name: t(`ability.${use}`), facts: [t(`book.ability.${use}`)] }));
 }
 
-const ruleEntries = (): Entry[] => [
+const ruleEntries = (story: StoryPack): Entry[] => [
   { name: t("book.turn"), facts: [t("book.turnInfo")] },
   { name: t("book.attack"), facts: [t("book.attackInfo", { luck: LUCK, wounded: -WOUNDED })] },
   { name: t("book.flank"), facts: [t("book.flankInfo", { percent: FLANKING })] },
@@ -61,6 +61,10 @@ const ruleEntries = (): Entry[] => [
   { name: t("book.defend"), facts: [t("book.defendInfo", { percent: -DEFENDING })] },
   { name: t("book.wait"), facts: [t("book.waitInfo")] },
   { name: t("book.shove"), facts: [t("book.shoveInfo")] },
+  ...story.factions.flatMap(({ id, morale }) => {
+    const sides = storyText(story.texts, `faction.${id}`);
+    return morale ? [{ name: t("book.morale"), facts: [t("book.moraleInfo", { sides, ...morale })] }] : [];
+  }),
 ];
 
 export const bookLink = (story: StoryPack): HTMLElement =>
@@ -68,7 +72,7 @@ export const bookLink = (story: StoryPack): HTMLElement =>
 
 export function bookScreen(story: StoryPack): HTMLElement {
   const sections = [
-    { id: "rules", title: t("book.rules"), entries: ruleEntries() },
+    { id: "rules", title: t("book.rules"), entries: ruleEntries(story) },
     { id: "ground", title: t("book.ground"), entries: groundEntries(story) },
     { id: "things", title: t("book.things"), entries: obstacleEntries(story) },
     { id: "abilities", title: t("book.abilities"), entries: abilityEntries(story) },

@@ -191,6 +191,10 @@ export class BattleScene extends HexScene {
       const hex = battle.board[key]?.hex;
       if (hex) marks.fillStyle(toNumber(FIRE), 0.55).fillPoints(vectors(this.cornersOf(hex, 0.8)), true);
     }
+    for (const key of Object.keys(battle.shades) as HexKey[]) {
+      const hex = battle.board[key]?.hex;
+      if (hex) marks.fillStyle(toNumber(surface), 0.6).fillPoints(vectors(this.cornersOf(hex, 0.95)), true);
+    }
     for (const key of Object.keys(battle.barriers) as HexKey[]) this.barrier(marks, battle, key);
     for (const [key, { side }] of Object.entries(battle.traps)) {
       const hex = battle.board[key as HexKey]?.hex;

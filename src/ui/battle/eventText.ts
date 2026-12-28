@@ -43,7 +43,8 @@ export function eventText(
         damage: span ? spanText(span.damage) : event.damage,
         health: span ? spanText(span.health) : event.health,
       };
-      const text = t(counter ? "event.squadCountered" : "event.squadHit", values);
+      const kind = counter ? "squadCountered" : event.again ? "squadHitAgain" : "squadHit";
+      const text = t(`event.${kind}`, values);
       return text + shield(absorbed, span?.absorbed);
     }
     case "spellCast":
@@ -54,6 +55,8 @@ export function eventText(
       });
     case "squadShoved":
       return t("event.squadShoved", { target: name(event.target), steps: event.path.length - 1 });
+    case "squadScared":
+      return t("event.squadScared", { target: name(event.target), steps: event.path.length - 1 });
     case "squadFell": {
       if (event.deep) return t("event.squadLost", { squad: name(event.squad) });
       const { damage, absorbed, health } = event;
@@ -96,6 +99,10 @@ export function eventText(
         damage: event.damage,
         turns: event.turns,
       });
+    case "weaponImbued":
+      return t(event.harm > 0 ? "event.weaponIgnited" : "event.weaponChilled", {
+        target: name(event.target),
+      });
     case "squadRoused":
       return t("event.squadRoused", { target: name(event.target), times: timesText(event.percent) });
     case "squadWarded":
@@ -109,6 +116,14 @@ export function eventText(
         fallen: origin?.of ? name(origin.of) : "",
       });
     }
+    case "hexesDarkened":
+      return t("event.hexesDarkened", {
+        ...{ squad: name(event.squad), hexes: event.hexes.length, round: event.until },
+      });
+    case "moraleFull":
+      return t("event.moraleFull", { side: storyText(story.texts, `faction.${battle.sides[event.side]}`) });
+    case "darknessLifted":
+      return t("event.darknessLifted", { hexes: event.hexes.length });
     case "squadFaded":
       return t("event.squadFaded", { squad: name(event.squad) });
     case "turnLost":

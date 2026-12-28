@@ -2,6 +2,7 @@
 import { isCaptain } from "../../core/battle/captain.ts";
 import { fervourOf } from "../../core/battle/fervour.ts";
 import { balanceOf, type Circle, circlesOf, leaderOf } from "../../core/battle/goal.ts";
+import { moraleOf } from "../../core/battle/morale.ts";
 import { omenHarm } from "../../core/battle/omen.ts";
 import { rallyAt } from "../../core/battle/rally.ts";
 import { turningAt } from "../../core/battle/rhythm.ts";
@@ -15,6 +16,7 @@ import {
   type Squad,
 } from "../../core/battle/state.ts";
 import { strikesAt } from "../../core/battle/strikes.ts";
+import { burnsWith } from "../../core/battle/weapon.ts";
 import { gustAt, gustHarm, holdsOut } from "../../core/battle/wind.ts";
 import { distance, type Hex, type HexKey, hexKey } from "../../core/hex.ts";
 import { type Rules, terrainDef } from "../../core/rules.ts";
@@ -31,6 +33,8 @@ const SHIELD_ROUNDS = 3;
 const WARD = 7;
 /** One point of damage that the next attack does on top. Less than damage done, so that somebody uses it at last. */
 const FORCE = 6;
+/** Each attack of a frozen weapon: about what the answers would have cost, less than half because not everybody is answered. */
+const CHILLED = 30;
 /** For a squad that still stands, whatever its health: it can act and it blocks. */
 const PRESENCE = 60;
 /** The same, for each point of its attack. */
@@ -53,6 +57,9 @@ const COVER = 6;
 /** One point of harm of a trap that an enemy is close to. Less than a blow: they can go around it. */
 const TRAP = 3;
 const TRAP_NEAR = 4;
+/** One point of courage: about its share of the blow that it brings. Full, it is worth more, because the next attack has it. */
+const MORALE = 9;
+const INSPIRED = 30;
 /** Each piece out of a chest. Nobody dies for it, but it is worth more than a scratch. */
 const LOOT = 25;
 /** One movement point between a squad and the nearest enemy, for each round so far. */
@@ -81,6 +88,7 @@ export function rate(rules: Rules, distances: Distances, battle: BattleState, si
   const wanted = wantedBy(battle, circles, side);
   let rating = battle.goal ? chances(battle, circles, side) : 0;
   rating += LOOT * (piecesOf(battle.spoils[side]) - piecesOf(battle.spoils[otherSide(side)]));
+  rating += courageOf(rules, battle, side) - courageOf(rules, battle, otherSide(side));
   const harms = new Map(
     strikesAt(battle, battle.round).map((hex) => [hexKey(hex), battle.strikes?.harm ?? 0]),
   );
@@ -126,6 +134,11 @@ function announced({ health, shield, acted, stun }: Squad, coming: number): numb
 
 const piecesOf = (loot: BattleState["spoils"][Side]): number =>
   Object.values(loot).reduce((sum, amount) => sum + amount, 0);
+
+function courageOf(rules: Rules, battle: BattleState, side: Side): number {
+  const morale = moraleOf(rules, battle, side);
+  return morale ? MORALE * morale.points + (morale.points >= morale.full ? INSPIRED : 0) : 0;
+}
 
 /** What the points so far are worth, and that somebody is about to get the next one. */
 function chances(battle: BattleState, circles: readonly Circle[], side: Side): number {
@@ -183,6 +196,7 @@ function worth(rules: Rules, distances: Distances, battle: BattleState, squad: S
     HEALTH * (squad.health - Math.min(squad.health, poison)) +
     Math.max(1, SHIELD - Math.floor(battle.round / SHIELD_ROUNDS)) * (squad.shield + WARD * squad.ward) +
     Math.floor((FORCE * attack * promised(squad, charge)) / 100) +
+    armed(squad) +
     PRESENCE +
     (PRESENCE_ATTACK - (squad.stun === "coming" ? STUNNED : 0)) * attack +
     POWER * squad.power -
@@ -191,6 +205,12 @@ function worth(rules: Rules, distances: Distances, battle: BattleState, squad: S
     Math.floor((attack * rallyAt(rules, battle, squad.hex)) / RALLY) +
     Math.floor(cover / COVER)
   );
+}
+
+/** The attacks with a weapon that burns or freezes. Whoever is far away may not get to all of them. */
+function armed({ weapon }: Squad): number {
+  if (!weapon) return 0;
+  return weapon.attacks * (weapon.harm > 0 ? FORCE * weapon.harm : CHILLED);
 }
 
 /** Percent on top of its next attack. What it has gathered so far counts in part. */
@@ -222,7 +242,7 @@ function outlook(
     way = Math.min(way, cost);
     if (idle || cost > speed || target.ward > 0) continue;
     const left = target.health + target.shield;
-    const damage = Math.max(1, attack - distances.profile(target.unit).armour);
+    const damage = Math.max(1, attack - distances.profile(target.unit).armour) + burnsWith(squad);
     const rout = isCaptain(battle, target) ? THREAT_CAPTAIN : THREAT_ROUT;
     // Whoever drains gets something back as well: worth staying close to somebody
     const back =

@@ -67,13 +67,14 @@ export function isSlippery(rules: Rules, { board }: BattleState, hex: Hex): bool
   return field !== undefined && terrainDef(rules, field.terrain).slippery === true;
 }
 
-/** Health that it costs to come to rest on this hex. */
-export function harmAt(rules: Rules, battle: BattleState, hex: Hex): number {
+/** Health that it costs to come to rest on this hex. `unit`: who does, because fire does not hurt everybody. */
+export function harmAt(rules: Rules, battle: BattleState, hex: Hex, unit?: string): number {
   const field = battle.board[hexKey(hex)];
   const usual = field ? (terrainDef(rules, field.terrain).harm ?? 0) : 0;
   // What closes in gets worse, so that nobody can just stand in it and wait for the other side
   const rage = field?.terrain === battle.closing?.to ? rageOf(battle, battle.round) : 0;
   const ground = Math.floor((usual * (100 + rage)) / 100);
+  if (unit !== undefined && unitDef(rules, unit).firewalks) return ground;
   return Math.max(ground, battle.fires[hexKey(hex)]?.harm ?? 0);
 }
 
@@ -125,7 +126,7 @@ export function giveWayAt(rules: Rules, battle: BattleState, at: Hex, by: SquadI
 function harmedByGround(rules: Rules, battle: BattleState, id: SquadId): Step {
   const squad = findSquad(battle, id);
   const field = squad && squad.health > 0 ? battle.board[hexKey(squad.hex)] : undefined;
-  const harm = squad ? harmAt(rules, battle, squad.hex) : 0;
+  const harm = squad ? harmAt(rules, battle, squad.hex, squad.unit) : 0;
   if (!field || harm === 0) return { battle, events: [] };
   const hit = hurt(battle, id, harm);
   const terrain = battle.fires[hexKey(field.hex)]?.harm === harm ? null : field.terrain;
@@ -149,7 +150,7 @@ function mendsAt(
   { unit, health }: Squad,
 ): readonly [beside: number, below: number] {
   const field = battle.board[hexKey(hex)];
-  if (!field || harmAt(rules, battle, hex) > 0) return [0, 0];
+  if (!field || harmAt(rules, battle, hex, unit) > 0) return [0, 0];
   const missing = unitDef(rules, unit).health - health;
   const beside = Math.min(soothedAt(rules, battle, hex), missing);
   return [beside, Math.min(terrainDef(rules, field.terrain).mends?.amount ?? 0, missing - beside)];
@@ -177,7 +178,8 @@ function mended(battle: BattleState, { id, health: before }: Squad, amount: numb
 /** `amount`: what the ground heals. That uses it up, as a gift does. */
 function restBelow(rules: Rules, battle: BattleState, squad: Squad, amount: number): Step {
   const { id } = squad;
-  const gift = harmAt(rules, battle, squad.hex) > 0 ? null : grantAt(rules, battle, squad.hex, squad);
+  const gift =
+    harmAt(rules, battle, squad.hex, squad.unit) > 0 ? null : grantAt(rules, battle, squad.hex, squad);
   if (amount <= 0 && !gift) return hurtByGround(rules, battle, id);
   const key = hexKey(squad.hex);
   const field = battle.board[key];

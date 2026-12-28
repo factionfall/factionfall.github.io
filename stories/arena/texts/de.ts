@@ -99,7 +99,7 @@ export const de = {
   "faction.dwarves": "Zwerge",
   "faction.necromancers": "Nekromanten",
   "faction.humans.intro":
-    "Ausgewogen: vorn ein fester Schild, dahinter jemand, der heilt. Gut für den Anfang.",
+    "Ausgewogen: vorn ein Schild, dahinter jemand, der heilt. Jeder Treffer macht Mut, bis ein Angriff zweimal trifft.",
   "faction.orcs.intro": "Schlagen am härtesten zu und stoßen Gegner weit weg, haben aber kaum Rüstung.",
   "faction.darkelves.intro": "Handeln fast immer zuerst und sind schwer zu fassen, halten aber wenig aus.",
   "faction.demons.intro":
@@ -233,6 +233,8 @@ export const de = {
   "map.drill-icicles": "Pfähle hinter dem Topf",
   "map.drill-lodestone": "Der Stein am Abgrund",
   "map.drill-heap": "Stein und Fässer",
+  "map.drill-parade": "Paradehof",
+  "map.drill-hellgate": "Höllenschlucht",
   "battle.windblown": "Der Windstoß",
   "battle.windblown.lesson":
     "Nach jeder zweiten Runde weht der Wind alle zwei Felder zum Abgrund. Stoß die Zwerge vorher nah an die Kante. Wer verteidigt oder im Schutz der Säule steht, bleibt stehen.",
@@ -314,6 +316,24 @@ export const de = {
   "battle.one-heap": "Alle auf einen Haufen",
   "battle.one-heap.lesson":
     "Weck den Magnetstein, wenn die Orks in der Nähe sind: Dann stehen sie bei den Pulverfässern. Schieß von weit weg darauf, bevor sie wieder gehen.",
+  "battle.take-heart": "Mut fassen",
+  "battle.take-heart.lesson":
+    "Jeder Treffer macht Menschen Mut, die Leiste oben zählt mit. Ist er voll, trifft der nächste Angriff zweimal: Heb ihn für ein Ziel auf, das ein Schlag nicht schafft.",
+  "battle.fire-and-ice": "Feuer oder Frost",
+  "battle.fire-and-ice.lesson":
+    "Der Erzmagier verzaubert die Waffen der anderen. Feuer geht an dicker Rüstung vorbei. Frost verhindert, dass der Gegner zurückschlägt.",
+  "battle.up-again": "Steh wieder auf",
+  "battle.up-again.lesson":
+    "Der Totenrufer lässt Gefallene für dich aufstehen, Freund wie Feind, solange niemand auf ihnen steht. Mit dem ersten besiegten Ork seid ihr einer mehr.",
+  "battle.lights-out": "Licht aus",
+  "battle.lights-out.lesson":
+    "Wer im Dunkeln steht, trifft nur noch, wer direkt daneben ist. Verdunkle die Schützen, bevor deine Meuchler über den offenen Hof laufen.",
+  "battle.run-away": "Lauf!",
+  "battle.run-away.lesson":
+    "Furcht lässt einen Gegner zwei Felder weit weglaufen, und zurückschlagen kann er in dieser Runde nicht mehr. Halte dir so einen vom Leib, während ihr zu dritt auf einen anderen losgeht.",
+  "battle.through-the-fire": "Durchs Feuer",
+  "battle.through-the-fire.lesson":
+    "Für Höllenfürsten ist Feuer eine Tür: Aus einem brennenden Feld kommen sie aus jedem anderen wieder heraus. Zünde Kisten auf beiden Seiten der Schlucht an.",
   "battle.masterstroke": "Der Meisterschlag",
   "battle.masterstroke.lesson":
     "Der Drachentöter lädt drei Züge lang auf. Feuere ihn erst an, wenn er so weit ist: Beides zählt zusammen.",

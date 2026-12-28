@@ -180,9 +180,8 @@ export function battleScreen(
       el("h1", { class: "visually-hidden" }, frame.title),
       order.element,
     ),
-    circle.element,
-    wave.element,
-    puzzle.element,
+    // One below the other: a side can have courage in a puzzle and between waves too
+    el("div", { class: "battle-bars" }, circle.element, wave.element, puzzle.element),
     boons.element,
     ...(guide ? [guide.element] : []),
     // In sight: figures hide each other, so this is needed all the time

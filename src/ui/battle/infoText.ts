@@ -148,7 +148,7 @@ export function infoOf(story: Told, battle: BattleState, action: Action, shown: 
     ...growingText(story, battle, active),
     ...windText(story, battle, active),
     ...mistText(battle),
-    ...warning(active ? harmAt(story, battle, active.hex) : 0),
+    ...warning(active ? harmAt(story, battle, active.hex, active.unit) : 0),
     ...drop(active !== undefined && dropsAt(story, battle, active.hex)),
     ...current(story, battle, driftOf(story, battle)),
     ...promise(active ? mendAt(story, battle, active.hex, active) : 0),

@@ -276,6 +276,9 @@ export const en = {
     "Instead of attacking: {percent} % less damage until the next turn. Neither wind nor gong nor lodestone moves you.",
   "book.wait": "Wait",
   "book.waitInfo": "Lets everybody else of this round go first. Once per round, and only before you walk.",
+  "book.morale": "Courage",
+  "book.moraleInfo":
+    "{sides}: every hit that takes health brings 1 courage, every enemy who is beaten {rout} more. At {full} the next attack strikes twice, before the answer. If the first blow is enough, the courage stays.",
   "book.shove": "Pushing and pulling",
   "book.shoveInfo":
     "Works with your own people as well. It ends at obstacles, other figures and walls. In a hole neither health nor a shield helps.",
@@ -289,6 +292,13 @@ export const en = {
   "book.ability.stun":
     "An enemy loses the next turn. They still strike back, and poison and the ground go on. Never twice in a row, and not whoever is steady.",
   "book.ability.blast": "Strikes a whole area, friend and foe. Kegs and pots in it go off.",
+  "book.ability.ignite": "The weapon of somebody else burns: their next attacks do more damage, past armour.",
+  "book.ability.chill":
+    "The weapon of somebody else is icy: whoever they hit strikes nobody back in this round.",
+  "book.ability.scare":
+    "An enemy runs as far away as it gets: around obstacles and never into a chasm, but through fire and into traps. It strikes nobody back in this round.",
+  "book.ability.darken":
+    "Darkens a few hexes for a short time. Whoever stands there reaches only their neighbours, with shots and with abilities. That goes for both sides, and nothing is hidden.",
   "book.ability.summon":
     "Brings somebody onto the board who fights from the next round on: one of the fallen, each only once, or a helper who is gone with the caller. That depends on the faction.",
   "book.ability.barrier": "Bars hexes to the other side for some rounds.",
@@ -635,6 +645,8 @@ export const en = {
   "battle.lastWave": "the last one",
   "battle.circle": "Circle, {needed} points:",
   "battle.circles": "Three circles, {needed} points:",
+  "battle.morale": "{side}: courage {points} of {full}",
+  "battle.moraleFull": "{side}: next attack strikes twice",
   "battle.circlePoints": "{side} {points}",
   "battle.round": "Round {round}",
   "battle.active": "acts now",
@@ -754,6 +766,8 @@ export const en = {
   "squad.power": "Spell power {power}",
   "squad.shield": "Shield {shield}",
   "squad.ward": "wards off hits: {hits}",
+  "squad.ignited": "weapon burns: +{harm} damage, attacks left: {attacks}",
+  "squad.chilled": "weapon of frost: no answer, attacks left: {attacks}",
   "squad.force": "next attack: {times} times the damage",
   "squad.pause": "Pause afterwards: {turns} own turns.",
   "squad.charge":
@@ -771,10 +785,13 @@ export const en = {
     "Upheaval: when its health falls below half, all ground up to {radius} hexes around it burns ({harm} health each turn, further rounds: {rounds}).",
   "squad.fury": "Fury: below half health {percent} % more damage.",
   "squad.drains": "Drains life: every hit, answers too, heals it by {percent} % of the health it takes.",
+  "squad.firewalks":
+    "Walks through fire: burning ground does not hurt it. If its move gets it to a burning hex, it can come out of any other one.",
   "squad.fervour":
     "Battle rage: {each} % more damage for everybody who has fallen, friend or foe. {most} % at most.",
   "squad.fervourNow": "in battle rage: +{percent} % damage",
   "field.cover": "Cover {percent} % against shots",
+  "field.dark": "Dark until the end of round {round}: whoever stands here reaches only their neighbours.",
   "field.fallen": "Somebody has fallen here and can be raised once: {unit}.",
   "field.edge": "At the edge: whoever stands here can be pushed into the chasm.",
   "field.crumbles": "Crumbles at the end of round {round}.",
@@ -870,6 +887,10 @@ export const en = {
   "ability.poison": "Poison",
   "ability.stun": "Stun",
   "ability.blast": "Blast",
+  "ability.ignite": "Weapon of flames",
+  "ability.chill": "Weapon of frost",
+  "ability.scare": "Fear",
+  "ability.darken": "Darken",
   "ability.summon": "Summon",
   "ability.barrier": "Bar the way",
   "ability.raise": "Raise a wall",
@@ -888,6 +909,14 @@ export const en = {
   "abilityInfo.stun": "An enemy loses the next turn. Never twice in a row.",
   "abilityInfo.burn": "Then the ground burns: {harm} health for each turn in it, further rounds: {rounds}.",
   "abilityInfo.blast": "Hits friend and foe with attack {attack}, radius {radius}.",
+  "abilityInfo.ignite":
+    "For the next {attacks} attacks of somebody else: each blow does {harm} more damage, past armour. Replaces a weapon of frost.",
+  "abilityInfo.chill":
+    "For the next {attacks} attacks of somebody else: whoever is hit strikes nobody back in this round. Replaces a weapon of flames.",
+  "abilityInfo.scare":
+    "An enemy runs up to {distance} hexes away, as far as it gets, and strikes nobody back in this round.",
+  "abilityInfo.darken":
+    "Wraps everything up to {radius} hexes around the target in darkness, for {rounds} more rounds: whoever stands there, friend or foe, reaches only their neighbours.",
   "abilityInfo.summon":
     "Calls {unit} to a free hex ({health} health, attack {attack}), who can act from the next round on. One at a time, gone with the caller.",
   "abilityInfo.raiseFallen":
@@ -919,7 +948,14 @@ export const en = {
   "event.squadWarded": "{target} wards off the next hits: {hits}",
   "event.squadWards": "{squad} → {target}: warded off, no damage",
   "event.squadPoisoned": "{target}: poisoned, {damage} per turn, turns: {turns}",
+  "event.weaponIgnited": "{target}: the weapon burns",
+  "event.weaponChilled": "{target}: the weapon is icy",
   "event.squadStunned": "{target}: stunned, loses the next turn",
+  "event.squadScared": "{target}: runs {steps} hexes away in fear",
+  "event.hexesDarkened": "{squad} darkens {hexes} hexes until the end of round {round}",
+  "event.squadHitAgain": "{squad} strikes once more → {target}: {damage} damage, {health} left",
+  "event.moraleFull": "{side}: full of courage. The next attack strikes twice",
+  "event.darknessLifted": "It is light again on {hexes} hexes",
   "event.squadSummoned": "{squad} calls {unit}, can act from the next round on",
   "event.squadRaised": "{squad} raises {fallen} as {unit}, can act from the next round on",
   "event.squadFaded": "{squad} fades away",

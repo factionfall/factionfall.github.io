@@ -48,6 +48,8 @@ export type BattleEvent =
       readonly absorbed: number;
       readonly health: number;
       readonly counter: boolean;
+      /** The second blow of the same attack, see morale.ts. */
+      readonly again?: true;
       /** The target has warded it off: neither damage nor shield. */
       readonly warded?: true;
     }
@@ -139,6 +141,14 @@ export type BattleEvent =
       readonly target: SquadId;
       readonly percent: number;
     }
+  /** Its next `attacks` burn, or freeze with `harm` 0. */
+  | {
+      readonly type: "weaponImbued";
+      readonly squad: SquadId;
+      readonly target: SquadId;
+      readonly attacks: number;
+      readonly harm: number;
+    }
   /** So many hits will do nothing to it. */
   | {
       readonly type: "squadWarded";
@@ -150,8 +160,25 @@ export type BattleEvent =
   | { readonly type: "squadStunned"; readonly squad: SquadId; readonly target: SquadId }
   /** Right after its `turnStarted`: that was all of its turn. */
   | { readonly type: "turnLost"; readonly squad: SquadId }
+  /** It runs away by itself. `path` contains start and goal. */
+  | {
+      readonly type: "squadScared";
+      readonly squad: SquadId;
+      readonly target: SquadId;
+      readonly path: readonly Hex[];
+    }
   /** One of the fallen, or somebody who goes with the caller: see `origin`. */
   | { readonly type: "squadSummoned"; readonly squad: SquadId; readonly summoned: Squad }
+  | {
+      readonly type: "hexesDarkened";
+      readonly squad: SquadId;
+      readonly target: Hex;
+      readonly hexes: readonly Hex[];
+      readonly until: number;
+    }
+  | { readonly type: "darknessLifted"; readonly hexes: readonly Hex[] }
+  /** From now on the next attack of the side strikes twice, see morale.ts. */
+  | { readonly type: "moraleFull"; readonly side: Side }
   /** Whoever has called it is gone, and so is it. */
   | { readonly type: "squadFaded"; readonly squad: SquadId }
   /** Comes before a `squadHit` for each squad in the area. `hexes` are those on the board, `target` included. */

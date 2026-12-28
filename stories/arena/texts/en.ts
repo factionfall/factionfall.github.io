@@ -98,7 +98,8 @@ export const en = {
   "faction.demons": "Demons",
   "faction.dwarves": "Dwarves",
   "faction.necromancers": "Necromancers",
-  "faction.humans.intro": "Balanced: a firm shield in front, a healer behind it. Good to begin with.",
+  "faction.humans.intro":
+    "Balanced: a shield in front, a healer behind it. Every hit gives courage, until an attack strikes twice.",
   "faction.orcs.intro": "Hit the hardest and shove enemies far away, but wear hardly any armour.",
   "faction.darkelves.intro": "Nearly always act first and are hard to catch, but cannot take much.",
   "faction.demons.intro": "Fire hits friend and foe. Their tormentors pull enemies in front of your blades.",
@@ -231,6 +232,8 @@ export const en = {
   "map.drill-icicles": "Posts behind the pot",
   "map.drill-lodestone": "The stone at the chasm",
   "map.drill-heap": "Stone and kegs",
+  "map.drill-parade": "Parade ground",
+  "map.drill-hellgate": "Hell gorge",
   "battle.windblown": "The gust",
   "battle.windblown.lesson":
     "After every second round the wind blows everybody two hexes towards the chasm. Push the dwarves close to the edge before that. Whoever defends or stands in the lee of the pillar stays put.",
@@ -312,6 +315,24 @@ export const en = {
   "battle.one-heap": "All in one heap",
   "battle.one-heap.lesson":
     "Wake the lodestone when the orcs are near: then they stand beside the powder kegs. Shoot at those from far away before the orcs leave again.",
+  "battle.take-heart": "Take heart",
+  "battle.take-heart.lesson":
+    "Every hit gives humans courage, the bar at the top counts it. Once it is full, the next attack strikes twice: keep it for a target that one blow does not bring down.",
+  "battle.fire-and-ice": "Fire or frost",
+  "battle.fire-and-ice.lesson":
+    "The archmage enchants the weapons of the others. Fire goes past thick armour. Frost keeps the enemy from striking back.",
+  "battle.up-again": "Up again",
+  "battle.up-again.lesson":
+    "The caller makes the fallen get up for you, friend or foe, as long as nobody stands on them. With the first orc you beat there is one more of you.",
+  "battle.lights-out": "Lights out",
+  "battle.lights-out.lesson":
+    "Whoever stands in the dark only hits those right beside them. Darken the shooters before your assassins cross the open yard.",
+  "battle.run-away": "Run!",
+  "battle.run-away.lesson":
+    "Fear makes an enemy run two hexes away, and they cannot strike back in this round. Keep one of them off like that while the three of you go for another.",
+  "battle.through-the-fire": "Through the fire",
+  "battle.through-the-fire.lesson":
+    "For fiends, fire is a door: from a burning hex they come out of any other. Set fire to crates on both sides of the gorge.",
   "battle.masterstroke": "The master stroke",
   "battle.masterstroke.lesson":
     "The dragon slayer gathers force for three turns. Rouse him only once he is ready: both count together.",

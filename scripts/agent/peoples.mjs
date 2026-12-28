@@ -8,6 +8,7 @@
 //          --tune     other values for this run, more than once if needed: a faction, a kind or a form, in percent or added,
 //                     as in dwarves.axeman.speed=+1 or humans.guard.abilities.0.reload=+1
 //          --seed     other places, boards and luck. The same seed always gives the same result
+//          --count    events, as in squadPassed,squadSummoned: how often each faction causes them in a battle
 //          --seconds  no new battles after this time; the output says how many are missing
 // Example: npm run peoples -- --faction dwarves --tune dwarves.health=+8%
 // Output:  one line per faction: percent won against each other one (goal 35–65), in all (goal 45–55), by how much
@@ -26,9 +27,11 @@ if (isMainThread) {
   helpFrom(import.meta.url);
   await main().catch((error) => fail(error.message));
 } else {
-  const { dir, jobs, level, tune, until } = workerData;
+  const { dir, jobs, level, tune, until, counted } = workerData;
   const rules = tuned(await readPack(dir), tune);
-  workOn((index) => (Date.now() > until ? null : playPeoples(rules, rules.ladders[0], jobs[index], level)));
+  workOn((index) =>
+    Date.now() > until ? null : playPeoples(rules, rules.ladders[0], jobs[index], level, counted),
+  );
 }
 
 async function main() {
@@ -42,6 +45,7 @@ async function main() {
       tune: { type: "string", multiple: true, default: [] },
       seed: { type: "string", default: "1" },
       seconds: { type: "string", default: "120" },
+      count: { type: "string", default: "" },
     },
   });
   for (const name of ["games", "seed", "seconds"])
@@ -58,7 +62,17 @@ async function main() {
     faction: values.faction,
   });
   const until = Date.now() + Number(values.seconds) * 1000;
-  const data = { dir, jobs, level: values.level, tune: values.tune, until };
+  const data = { dir, jobs, level: values.level, tune: values.tune, until, counted: values.count.split(",") };
   const results = await inThreads(import.meta.url, data, jobs.length, availableParallelism() - 1);
   console.log(peoplesText(jobs, results));
+  if (!values.count) return;
+  // Per battle in which the faction takes part
+  const sums = {};
+  for (const played of results.filter(Boolean))
+    for (const [name, count] of Object.entries(played.seen)) sums[name] = (sums[name] ?? 0) + count;
+  for (const [name, count] of Object.entries(sums).sort()) {
+    const faction = name.split(" ")[1];
+    const battles = jobs.filter(({ own, other }, index) => results[index] && [own, other].includes(faction));
+    console.log(`${name}: ${(count / battles.length).toFixed(2)} in a battle`);
+  }
 }

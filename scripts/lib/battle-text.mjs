@@ -100,7 +100,7 @@ export function eventText(event) {
     case "squadMoved":
       return `${event.squad} moves ${event.path.map(place).join(" > ")}`;
     case "squadHit": {
-      const verb = event.counter ? "strikes back at" : "hits";
+      const verb = event.counter ? "strikes back at" : event.again ? "strikes once more at" : "hits";
       return `${event.squad} ${verb} ${event.target}: ${lossText(event)}`;
     }
     case "spellCast":
@@ -130,6 +130,8 @@ export function eventText(event) {
       return `${event.squad} poisons ${event.target}: ${event.damage} for ${event.turns} turns`;
     case "squadRoused":
       return `${event.squad} rouses ${event.target}: +${event.percent} %`;
+    case "weaponImbued":
+      return `${event.squad} makes the weapon of ${event.target} ${event.harm > 0 ? `burn: ${event.harm}` : "freeze"}, ${event.attacks} attacks`;
     case "squadWarded":
       return `${event.squad} wards ${event.target}: ${event.hits} hits`;
     case "squadStunned":
@@ -138,6 +140,14 @@ export function eventText(event) {
       const { id, unit, hex, origin } = event.summoned;
       return `${event.squad} ${origin.of ? `raises ${origin.of}` : "calls"}: ${unit} (${id}) on ${place(hex)}`;
     }
+    case "squadScared":
+      return `${event.squad} scares ${event.target}: ${event.path.map(place).join(" ")}`;
+    case "hexesDarkened":
+      return `${event.squad} darkens ${event.hexes.map(place).join(" ")} until round ${event.until}`;
+    case "moraleFull":
+      return `the ${event.side} strikes twice next time`;
+    case "darknessLifted":
+      return `light again: ${event.hexes.map(place).join(" ")}`;
     case "squadFaded":
       return `${event.squad} fades`;
     case "turnLost":

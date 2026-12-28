@@ -77,15 +77,16 @@ function merged(average: readonly BattleEvent[], runs: readonly (readonly Battle
   return [...events.filter((one) => !ends(one)), ...events.filter(ends)];
 }
 
-/** The same for one event in all its forms. No command has two hits by the same squad on the same target. */
+/** The same for one event in all its forms. A second blow is one of its own. */
 function keyOf(event: BattleEvent): string {
   switch (event.type) {
     case "squadHit":
-      return `${event.type} ${event.squad} ${event.target}`;
+      return `${event.type} ${event.squad} ${event.target} ${event.again ?? ""}`;
     case "squadHealed":
     case "squadShielded":
     case "squadPoisoned":
     case "squadRoused":
+    case "weaponImbued":
     case "squadWarded":
     case "squadStunned":
       return `${event.type} ${event.target}`;

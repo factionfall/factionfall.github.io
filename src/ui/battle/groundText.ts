@@ -96,6 +96,7 @@ export function groundAt(story: StoryPack, battle: BattleState, hex: Hex, going 
   const barrier = battle.barriers[key];
   const fire = battle.fires[key];
   const trap = battle.traps[key];
+  const shade = battle.shades[key];
   const landing = [
     ...(fire ? [t("field.fire", { harm: fire.harm, round: fire.until })] : []),
     ...restingNotes(story, def),
@@ -104,6 +105,7 @@ export function groundAt(story: StoryPack, battle: BattleState, hex: Hex, going 
   const soothed = battle.obstacles[key] ? 0 : soothedAt(story, battle, hex);
   const others = [
     ...(barrier ? [t("field.barrier", { side: nameOf(barrier.side), round: barrier.until })] : []),
+    ...(shade ? [t("field.dark", { round: shade.until })] : []),
     ...(trap ? [t("field.trap", { side: nameOf(trap.side), harm: trap.harm })] : []),
     ...(chasm ? [t("field.chasm")] : []),
     ...(battle.goal?.hexes.includes(key)

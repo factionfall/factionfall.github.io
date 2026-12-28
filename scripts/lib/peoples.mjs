@@ -34,17 +34,26 @@ export function peopleJobs(def, { games, seed, sizes, faction }) {
   );
 }
 
-export function playPeoples(rules, def, { seed, ...choice }, level) {
+/** `counted`: types of events, to see how often each faction makes use of what only it can do. */
+export function playPeoples(rules, def, { seed, ...choice }, level, counted = []) {
+  const seen = {};
   const order = drawnOrder(rules, choice.own, seed);
   let game = freeBattle(rules, def, { ...choice, opponent: level, ...(order && { order }) }, seed);
   while (!game.battle.winner && game.battle.round <= MAX_ROUNDS) {
     const command = chooseBattleCommand(rules, game.battle, SKILLS[level], game.random);
     const result = apply(rules, game, command);
     if (!result.ok) throw new Error(`${command.type}: ${result.reason}`);
+    const { squads, sides } = game.battle;
+    for (const event of result.events) {
+      const by = counted.includes(event.type) && squads.find(({ id }) => id === event.squad);
+      if (!by) continue;
+      const name = `${event.type} ${sides[by.side]}`;
+      seen[name] = (seen[name] ?? 0) + 1;
+    }
     game = result.state;
   }
   const { winner, round } = game.battle;
-  return { winner: winner && (winner === "attacker" ? choice.own : choice.other), round };
+  return { winner: winner && (winner === "attacker" ? choice.own : choice.other), round, seen };
 }
 
 /**

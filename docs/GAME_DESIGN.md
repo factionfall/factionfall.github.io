@@ -263,8 +263,18 @@ Each faction is played by a person or by the AI, in any mix. Two ways to play to
   - **Summon** (`summon`): brings somebody onto the board who can act from the next round on, always the same weak unit, however far its master has risen. Two kinds. **Raise the fallen:** one of
     the fallen, friend or foe, gets up where it fell and fights for whoever has raised it. Each of them only once, never who was brought here, and it stays even without its master. **Call:** somebody
     new on a free hex, one at a time, who is gone as soon as the caller falls. Neither works where somebody or something stands, on a trap or behind a barrier. They count for circles and for the end of a battle.
+  - **Darken** (`darken`): a few hexes are dark until the end of a given round. Whoever stands there, friend or foe, reaches only their neighbours, with attacks and with abilities. Shots into the dark are as
+    always, and nothing is hidden: both sides see where it is dark and who stands in it.
+  - **Fear** (`scare`): an enemy runs up to so many hexes away, to where it is farthest from whoever scares it, and strikes nobody back in this round. Other than a shove it runs by itself: around whatever stands in
+    the way and never over an edge, but through fire and into traps. Not where nothing is farther away, and nobody who is steady.
+  - **Walk through fire** (`firewalks`) is what a unit is like: burning ground does not hurt it. If its move gets it to a burning hex, or it stands on one, it can come out of any other burning hex on the board.
+    Whoever stands on a burning hex keeps that door shut, and traps wait behind it as anywhere else.
   - **Battle rage** (`fervour`) is what a unit is like, too: it does more damage for everybody who has fallen, on whichever side, up to a limit. Attacks, answers and blasts count. Nothing has to be kept for it: the
     number follows from who still stands. The card of the squad says how much it is by now.
+  - **Courage** (`morale` of a faction) belongs to a whole side, and there is no chance in it. Every hit that takes health brings one point, answers and blasts included, every enemy who is routed two more, whatever
+    did it. When it is full, the next attack strikes twice, before the answer, and it begins anew. If the first blow is enough, the courage stays. Both sides see all the time how much there is.
+  - **Weapon of flames** and **weapon of frost** (`ignite`, `chill`): for the next attacks of somebody else. Flames do so much more harm with each blow, past armour. Whoever is hit by frost strikes nobody back in
+    this round. The later one replaces the other. Answers, blasts and blows at obstacles neither use it up nor get anything out of it.
   - **Blast:** hits every squad in an area, friend and foe, with its own attack value. Armour, wounds, high ground and
     cover count, flanking does not. The user must stand outside the area, so whoever gets close to it is safe from it.
     It can aim at an empty hex, but must hit at least one enemy.

@@ -7,13 +7,15 @@ import { endBarriers } from "./barrier.ts";
 import { boonsNow, takeBoon } from "./boons.ts";
 import { closeRing } from "./closing.ts";
 import { endOnGround } from "./current.ts";
+import { endShades } from "./darken.ts";
 import { startTurn } from "./effects.ts";
 import { endFires } from "./fire.ts";
 import { arrive } from "./gate.ts";
 import { countPoint } from "./goal.ts";
 import { evenLuck, type Luck } from "./luck.ts";
 import { rollIn } from "./mist.ts";
-import { movePath, moveTargets } from "./move.ts";
+import { withMorale } from "./morale.ts";
+import { movePath, moveTargets, throughFire } from "./move.ts";
 import { hitObstacle, obstacleTargets } from "./obstacles.ts";
 import { omenFalls, takeAim } from "./omen.ts";
 import { turnQueue } from "./order.ts";
@@ -53,6 +55,11 @@ export function applyBattle(
   command: BattleCommand,
   luck: Luck = evenLuck,
 ): BattleResult {
+  const result = carryOut(rules, battle, command, luck);
+  return result.ok ? { ok: true, ...withMorale(rules, result.battle, result.events) } : result;
+}
+
+function carryOut(rules: Rules, battle: BattleState, command: BattleCommand, luck: Luck): BattleResult {
   if (battle.winner) return illegal("battleOver");
   const squad = findSquad(battle, command.squad);
   if (!squad || squad.id !== battle.active) return illegal("notActive");
@@ -61,12 +68,17 @@ export function applyBattle(
     case "moveSquad": {
       if (battle.moved) return illegal("alreadyMoved");
       const path = movePath(rules, battle, squad, command.to);
-      if (!path) return illegal("unreachable");
+      const leap = path ? null : throughFire(rules, battle, squad, command.to);
+      const walked = path?.hexes ?? leap?.path;
+      if (!walked) return illegal("unreachable");
       // The hex from the path, not from the command: commands may come from another device
-      const hex = path.hexes.at(-1) ?? squad.hex;
+      const hex = leap?.to ?? walked.at(-1) ?? squad.hex;
       const caught = arrive(rules, { ...changeSquad(battle, squad.id, { hex }), moved: true }, squad.id);
       const events: BattleEvent[] = [
-        { type: "squadMoved", squad: squad.id, path: path.hexes },
+        ...(walked.length > 1 ? [{ type: "squadMoved", squad: squad.id, path: walked } as const] : []),
+        ...(leap
+          ? [{ type: "squadPassed", squad: squad.id, from: walked.at(-1) ?? hex, to: hex } as const]
+          : []),
         ...caught.events,
       ];
       if (!findSquad(caught.battle, squad.id)?.health) return nextTurn(rules, battle, caught.battle, events);
@@ -260,8 +272,9 @@ function nextTurn(
       const crumbled = endWalls(battle);
       battle = crumbled.battle;
       const out = endFires(battle);
-      battle = out.battle;
-      events.push(...ended.events, ...crumbled.events, ...out.events);
+      const lifted = endShades(out.battle);
+      battle = lifted.battle;
+      events.push(...ended.events, ...crumbled.events, ...out.events, ...lifted.events);
       [next] = turnQueue(rules, battle).current;
     }
     if (!next) throw new Error("Nobody is left to act");

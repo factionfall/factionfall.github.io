@@ -283,6 +283,9 @@ export const de = {
     "Statt anzugreifen: {percent} % weniger Schaden bis zum nächsten Zug. Weder Wind noch Gong noch Magnetstein bewegen dich.",
   "book.wait": "Warten",
   "book.waitInfo": "Lässt alle anderen dieser Runde vor. Einmal je Runde, und nur, bevor du läufst.",
+  "book.morale": "Mut",
+  "book.moraleInfo":
+    "{sides}: Jeder Treffer, der Leben kostet, bringt 1 Mut, jeder besiegte Gegner {rout} mehr. Bei {full} schlägt der nächste Angriff zweimal zu, noch vor der Gegenwehr. Reicht der erste Schlag, bleibt der Mut.",
   "book.shove": "Stoßen und Ziehen",
   "book.shoveInfo":
     "Geht auch mit eigenen Leuten. Es endet an Hindernissen, anderen Figuren und Wänden. In einem Loch hilft weder Leben noch Schild.",
@@ -296,6 +299,14 @@ export const de = {
   "book.ability.stun":
     "Ein Gegner verliert seinen nächsten Zug. Er schlägt aber weiter zurück, Gift und Boden wirken weiter. Nie zweimal nacheinander, und nicht bei Standfesten.",
   "book.ability.blast": "Trifft ein ganzes Gebiet, Freund und Feind. Fässer und Töpfe darin gehen los.",
+  "book.ability.ignite":
+    "Die Waffe eines anderen brennt: seine nächsten Angriffe machen mehr Schaden, an der Rüstung vorbei.",
+  "book.ability.chill":
+    "Die Waffe eines anderen ist eisig: wen er trifft, der schlägt in dieser Runde nicht zurück.",
+  "book.ability.scare":
+    "Ein Gegner läuft davon, so weit weg wie möglich: um Hindernisse herum und nie in einen Abgrund, aber durch Feuer und in Fallen. In dieser Runde schlägt er nicht mehr zurück.",
+  "book.ability.darken":
+    "Verdunkelt einige Felder für kurze Zeit. Wer dort steht, erreicht nur seine Nachbarn, mit Schüssen wie mit Fähigkeiten. Das gilt für beide Seiten, und verborgen ist dabei nichts.",
   "book.ability.summon":
     "Holt jemanden aufs Brett, der ab der nächsten Runde mitkämpft: je nach Volk einen der Gefallenen, jeden nur einmal, oder einen Helfer, der mit seinem Rufer vergeht.",
   "book.ability.barrier": "Sperrt Felder für die andere Seite, einige Runden lang.",
@@ -647,6 +658,8 @@ export const de = {
   "battle.lastWave": "die letzte",
   "battle.circle": "Kreis, {needed} Punkte:",
   "battle.circles": "Drei Kreise, {needed} Punkte:",
+  "battle.morale": "{side}: Mut {points} von {full}",
+  "battle.moraleFull": "{side}: Nächster Angriff trifft zweimal",
   "battle.circlePoints": "{side} {points}",
   "battle.round": "Runde {round}",
   "battle.active": "am Zug",
@@ -766,6 +779,8 @@ export const de = {
   "squad.power": "Zauberkraft {power}",
   "squad.shield": "Schild {shield}",
   "squad.ward": "wehrt Treffer ab: {hits}",
+  "squad.ignited": "Waffe brennt: +{harm} Schaden, noch {attacks} Angriffe",
+  "squad.chilled": "Waffe aus Frost: keine Gegenwehr, noch {attacks} Angriffe",
   "squad.force": "nächster Angriff: {times}-facher Schaden",
   "squad.pause": "Pause danach: {turns} eigene Züge.",
   "squad.charge":
@@ -784,10 +799,13 @@ export const de = {
   "squad.fury": "Zorn: Unter der Hälfte des Lebens {percent} % mehr Schaden.",
   "squad.drains":
     "Blutdurst: Jeder Treffer, auch beim Zurückschlagen, heilt ihn um {percent} % des Lebens, das er nimmt.",
+  "squad.firewalks":
+    "Feuerläufer: Brennender Boden schadet ihm nicht. Erreicht er mit seinem Zug ein brennendes Hex, kommt er auf Wunsch aus jedem anderen wieder heraus.",
   "squad.fervour":
     "Kampfrausch: {each} % mehr Schaden für jeden Gefallenen, eigene wie Gegner. Höchstens {most} %.",
   "squad.fervourNow": "im Kampfrausch: +{percent} % Schaden",
   "field.cover": "Deckung {percent} % gegen Schüsse",
+  "field.dark": "Dunkel bis Ende von Runde {round}: Wer hier steht, reicht nur bis zum Nachbarhex.",
   "field.fallen": "Hier ist jemand gefallen und kann noch einmal aufstehen: {unit}.",
   "field.edge": "Am Abgrund: Wer hier steht, kann hineingestoßen werden.",
   "field.crumbles": "Zerfällt am Ende von Runde {round}.",
@@ -889,6 +907,10 @@ export const de = {
   "ability.poison": "Vergiften",
   "ability.stun": "Betäuben",
   "ability.blast": "Beschuss",
+  "ability.ignite": "Flammenwaffe",
+  "ability.chill": "Frostwaffe",
+  "ability.scare": "Furcht",
+  "ability.darken": "Verdunkeln",
   "ability.summon": "Beschwören",
   "ability.barrier": "Sperren",
   "ability.raise": "Wall errichten",
@@ -907,6 +929,14 @@ export const de = {
   "abilityInfo.stun": "Ein Gegner verliert seinen nächsten Zug. Nie zweimal nacheinander.",
   "abilityInfo.burn": "Danach brennt der Boden: {harm} Leben je Zug darin, weitere Runden: {rounds}.",
   "abilityInfo.blast": "Trifft Freund und Feind mit Angriff {attack}, Umkreis {radius}.",
+  "abilityInfo.ignite":
+    "Für die nächsten {attacks} Angriffe eines anderen: jeder Schlag macht {harm} Schaden mehr, an der Rüstung vorbei. Ersetzt eine Frostwaffe.",
+  "abilityInfo.chill":
+    "Für die nächsten {attacks} Angriffe eines anderen: wer getroffen wird, schlägt in dieser Runde nicht mehr zurück. Ersetzt eine Flammenwaffe.",
+  "abilityInfo.scare":
+    "Ein Gegner läuft bis zu {distance} Hex davon, so weit weg wie möglich, und schlägt in dieser Runde nicht zurück.",
+  "abilityInfo.darken":
+    "Hüllt alles im Umkreis {radius} in Dunkelheit, noch {rounds} weitere Runden: Wer dort steht, Freund oder Feind, reicht nur bis zum Nachbarhex.",
   "abilityInfo.summon":
     "Ruft {unit} auf ein freies Hex ({health} Leben, Angriff {attack}), am Zug ab der nächsten Runde. Immer nur einen, und er vergeht mit ihm.",
   "abilityInfo.raiseFallen":
@@ -938,7 +968,14 @@ export const de = {
   "event.squadWarded": "{target} wehrt die nächsten Treffer ab: {hits}",
   "event.squadWards": "{squad} → {target}: abgewehrt, kein Schaden",
   "event.squadPoisoned": "{target}: vergiftet, {damage} je Zug, Züge: {turns}",
+  "event.weaponIgnited": "{target}: die Waffe brennt",
+  "event.weaponChilled": "{target}: die Waffe ist eisig",
   "event.squadStunned": "{target}: betäubt, der nächste Zug fällt aus",
+  "event.squadScared": "{target}: läuft vor Furcht {steps} Hex davon",
+  "event.hexesDarkened": "{squad} verdunkelt {hexes} Hex bis Ende von Runde {round}",
+  "event.squadHitAgain": "{squad} schlägt noch einmal zu → {target}: {damage} Schaden, noch {health}",
+  "event.moraleFull": "{side}: Der Mut ist voll. Der nächste Angriff trifft zweimal",
+  "event.darknessLifted": "Auf {hexes} Hex wird es wieder hell",
   "event.squadSummoned": "{squad} ruft {unit}, ab der nächsten Runde am Zug",
   "event.squadRaised": "{squad} erweckt {fallen} als {unit}, ab der nächsten Runde am Zug",
   "event.squadFaded": "{squad} vergeht",

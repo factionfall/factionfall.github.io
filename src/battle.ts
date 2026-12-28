@@ -260,10 +260,12 @@ export function openBattle(
         target: asked ? squad : null,
         to: command.type === "moveSquad" ? command.to : null,
         ends,
-        harm: goes ? harmAt(story, battle, goes.to) : 0,
+        harm: goes ? harmAt(story, battle, goes.to, goes.squad.unit) : 0,
         mends: goes ? mendAt(story, battle, goes.to, goes.squad) : 0,
         grants:
-          goes && harmAt(story, battle, goes.to) === 0 ? grantAt(story, battle, goes.to, goes.squad) : null,
+          goes && harmAt(story, battle, goes.to, goes.squad.unit) === 0
+            ? grantAt(story, battle, goes.to, goes.squad)
+            : null,
         drops: goes !== null && dropsAt(story, battle, goes.to),
         flow,
         by: command.type === "giveOrder" ? "press" : carried ? "drop" : passing ? "click" : "tap",

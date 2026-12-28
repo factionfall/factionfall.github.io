@@ -2,7 +2,7 @@
 // numbers in flat lists, and a memory for each board. Squads in the way are ignored, they will move on.
 
 import { rangeFrom } from "../../core/battle/attack.ts";
-import { sightNow } from "../../core/battle/mist.ts";
+import { DARK, sightAt, sightNow } from "../../core/battle/mist.ts";
 import {
   type BattleState,
   findSquad,
@@ -18,7 +18,7 @@ import { moveCostOf, type Rules, unitDef } from "../../core/rules.ts";
 type Board = BattleState["board"];
 type Obstacles = BattleState["obstacles"];
 type Barriers = BattleState["barriers"];
-type Ground = Pick<BattleState, "board" | "barriers" | "obstacles" | "mist" | "round">;
+type Ground = Pick<BattleState, "board" | "barriers" | "obstacles" | "mist" | "round" | "shades">;
 
 /** What a unit is worth in a fight, its strongest way to deal damage at a distance included. */
 export type Profile = {
@@ -98,17 +98,22 @@ export function createDistances(rules: Rules, start: Board): Distances {
       const bySide: BySide = byObstacles.get(obstacles) ?? new Map();
       byObstacles.set(obstacles, bySide);
       const sight = sightNow(ground);
-      const view = `${side} ${sight}`;
+      const dark = layout.keys.filter((key) => {
+        const hex = ground.shades[key] && board[key]?.hex;
+        return hex && sightAt(ground, hex) === DARK;
+      });
+      const view = `${side} ${sight} ${dark.join(" ")}`;
       const known = bySide.get(view);
       if (known) return known;
       const barred = layout.keys.filter((key) => obstacles[key] || isBarred(ground, side, key));
-      let change = `${sight} ${barred.join(" ")}`;
+      let change = `${sight} ${barred.join(" ")} / ${dark.join(" ")}`;
       for (const key of layout.keys) {
         if (board[key] !== start[key]) change += ` ${key}:${board[key]?.terrain}`;
       }
+      const sights = layout.keys.map((key) => (dark.includes(key) ? DARK : sight));
       const ways =
         byChange.get(change) ??
-        remember((unit) => wayOf(layout, costsOf(rules, layout, board, barred, unit), profile(unit), sight));
+        remember((unit) => wayOf(layout, costsOf(rules, layout, board, barred, unit), profile(unit), sights));
       byChange.set(change, ways);
       bySide.set(view, ways);
       return ways;
@@ -181,13 +186,13 @@ function costsOf(
   return keys.map((key) => (barred.includes(key) ? 0 : terrain(board[key]?.terrain ?? "")));
 }
 
-function wayOf(layout: Layout, costs: readonly number[], profile: Profile, sight: number): Way {
+function wayOf(layout: Layout, costs: readonly number[], profile: Profile, sights: readonly number[]): Way {
   const size = costs.length;
   const tables: Int16Array[] = [];
   return (from, target) => {
     let table = tables[target];
     if (!table) {
-      table = walkBack(layout, costs, profile, target, sight);
+      table = walkBack(layout, costs, profile, target, sights);
       tables[target] = table;
     }
     const cost = table[from] ?? UNKNOWN;
@@ -201,7 +206,8 @@ function walkBack(
   costs: readonly number[],
   { range, thrown, nearest }: Profile,
   target: number,
-  sight: number,
+  /** How far one sees from each hex. */
+  sights: readonly number[],
 ): Int16Array {
   const size = costs.length;
   const best = new Int16Array(size).fill(UNKNOWN);
@@ -209,7 +215,7 @@ function walkBack(
   for (let hex = 0; hex < size; hex++) {
     const far = away[target * size + hex] ?? 0;
     const most = thrown ? range : rangeFrom(range, heights[hex] ?? 0, heights[target] ?? 0);
-    if (far < nearest || far > most || far > sight || !costs[hex]) continue;
+    if (far < nearest || far > most || far > (sights[hex] ?? 0) || !costs[hex]) continue;
     best[hex] = 0;
     open.push(hex);
   }

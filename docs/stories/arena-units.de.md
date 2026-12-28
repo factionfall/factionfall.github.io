@@ -35,7 +35,7 @@ flowchart LR
 
 | Wird zu | Aus | Preis | Ab Kampf | Leben | Angriff | Reichweite | Kann |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Eiserner Riese ★★** | zwei beliebige ab ★ | 3 Gems | 8, nach 14 Siegen | 77 | 17 | 1 | Wegstoßen |
+| **Eiserner Riese ★★** | zwei beliebige ab ★ | 3 Gems | 8, nach 14 Siegen | 75 | 17 | 1 | Wegstoßen |
 | **Bannerherr ✦** | Lichtpriester oder Grenadier, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 56 | 13 | 3 | Anfeuern, Heilen |
 | **Burgwächter ✦** | Schildwache oder Eiserner Riese, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 76 | 13 | 1 | Abwehren, Wegstoßen |
 | **Drachentöter ✦** | Schwertkämpfer, Ritter, Lanzer, Armbrustschütze oder Erzmagier, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 62 | 15 | 2 | Wegstoßen, Kraft sammeln |
@@ -50,15 +50,15 @@ Werte mit dem jeweils ersten Talent der Auswahl, ohne Stufen und Ausrüstung.
 
 | Kämpfer | Leben ☆ / ★ / ★★ | Angriff ☆ / ★ / ★★ | Reichweite | Kann |
 | --- | --- | --- | --- | --- |
-| Schwertkämpfer | 29 / 35 / 43 | 10 / 12 / 13 | 1 | – |
+| Schwertkämpfer | 28 / 34 / 41 | 10 / 12 / 13 | 1 | – |
 | Armbrustschütze | 20 / 24 / 30 | 9 / 10 / 12 | 4 | – |
-| Schildwache | 36 / 44 / 53 | 8 / 9 / 11 | 1 | Wegstoßen |
+| Schildwache | 35 / 43 / 52 | 8 / 9 / 11 | 1 | Wegstoßen |
 | Lichtpriester | 20 / 24 / 30 | 6 / 7 / 8 | 2 | Heilen |
-| Ritter | 36 / 44 / 53 | 12 / 14 / 16 | 1 | – |
-| Lanzer | 26 / 32 / 38 | 9 / 10 / 12 | 2 | – |
+| Ritter | 35 / 43 / 52 | 12 / 14 / 16 | 1 | – |
+| Lanzer | 25 / 31 / 37 | 9 / 10 / 12 | 2 | – |
 | Grenadier | 24 / 29 / 36 | 8 / 9 / 11 | 2 | Beschuss |
-| Erzmagier | 17 / 21 / 25 | 11 / 13 / 15 | 5 | – |
-| Eiserner Riese | 52 / 63 / 77 | 13 / 15 / 17 | 1 | – |
+| Erzmagier | 17 / 21 / 25 | 11 / 13 / 15 | 5 | Flammenwaffe |
+| Eiserner Riese | 51 / 62 / 75 | 13 / 15 / 17 | 1 | – |
 
 ## Orks
 
@@ -82,7 +82,7 @@ flowchart LR
 
 | Wird zu | Aus | Preis | Ab Kampf | Leben | Angriff | Reichweite | Kann |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Troll ★★** | zwei beliebige ab ★ | 3 Gems | 8, nach 14 Siegen | 86 | 20 | 1 | Heilen, Kampfrausch |
+| **Troll ★★** | zwei beliebige ab ★ | 3 Gems | 8, nach 14 Siegen | 89 | 20 | 1 | Heilen, Kampfrausch |
 | **Kriegstrommler ✦** | Schamane oder Braumeister, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 60 | 15 | 3 | Anfeuern, Vergiften, Kampfrausch |
 | **Felshaut ✦** | Rammbock oder Troll, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 82 | 15 | 1 | Abwehren, Wegstoßen, Kampfrausch |
 | **Schädelspalter ✦** | Raufbold, Berserker, Speerjäger, Axtwerfer oder Felswerfer, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 67 | 17 | 2 | Wegstoßen, Kraft sammeln, Kampfrausch |
@@ -97,15 +97,15 @@ Werte mit dem jeweils ersten Talent der Auswahl, ohne Stufen und Ausrüstung.
 
 | Kämpfer | Leben ☆ / ★ / ★★ | Angriff ☆ / ★ / ★★ | Reichweite | Kann |
 | --- | --- | --- | --- | --- |
-| Raufbold | 36 / 44 / 53 | 11 / 13 / 15 | 1 | Kampfrausch |
-| Axtwerfer | 23 / 28 / 34 | 11 / 13 / 15 | 3 | Kampfrausch |
-| Rammbock | 40 / 49 / 59 | 9 / 10 / 12 | 1 | Wegstoßen, Kampfrausch |
-| Schamane | 19 / 23 / 28 | 7 / 8 / 9 | 3 | Vergiften, Kampfrausch |
-| Berserker | 35 / 43 / 52 | 16 / 18 / 21 | 1 | Kampfrausch |
-| Speerjäger | 27 / 33 / 40 | 10 / 12 / 13 | 2 | Kampfrausch |
-| Braumeister | 29 / 35 / 43 | 8 / 9 / 11 | 1 | Heilen, Kampfrausch |
-| Felswerfer | 21 / 26 / 31 | 13 / 15 / 17 | 4 | Kampfrausch |
-| Troll | 58 / 71 / 86 | 15 / 17 / 20 | 1 | Heilen, Kampfrausch |
+| Raufbold | 37 / 45 / 55 | 11 / 13 / 15 | 1 | Kampfrausch |
+| Axtwerfer | 24 / 29 / 36 | 11 / 13 / 15 | 3 | Kampfrausch |
+| Rammbock | 41 / 50 / 61 | 9 / 10 / 12 | 1 | Wegstoßen, Kampfrausch |
+| Schamane | 20 / 24 / 30 | 7 / 8 / 9 | 3 | Vergiften, Kampfrausch |
+| Berserker | 36 / 44 / 53 | 16 / 18 / 21 | 1 | Kampfrausch |
+| Speerjäger | 28 / 34 / 41 | 10 / 12 / 13 | 2 | Kampfrausch |
+| Braumeister | 30 / 37 / 44 | 8 / 9 / 11 | 1 | Heilen, Kampfrausch |
+| Felswerfer | 22 / 27 / 33 | 13 / 15 / 17 | 4 | Kampfrausch |
+| Troll | 60 / 73 / 89 | 15 / 17 / 20 | 1 | Heilen, Kampfrausch |
 
 ## Dunkelelfen
 
@@ -129,7 +129,7 @@ flowchart LR
 
 | Wird zu | Aus | Preis | Ab Kampf | Leben | Angriff | Reichweite | Kann |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Obsidiankoloss ★★** | zwei beliebige ab ★ | 3 Gems | 8, nach 14 Siegen | 68 | 17 | 1 | Heranziehen |
+| **Obsidiankoloss ★★** | zwei beliebige ab ★ | 3 Gems | 8, nach 14 Siegen | 65 | 17 | 1 | Heranziehen |
 | **Mondsänger ✦** | Sturmhexe oder Schleierweberin, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 49 | 14 | 3 | Anfeuern, Wegstoßen |
 | **Schattenpanzer ✦** | Kettenwächter oder Obsidiankoloss, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 67 | 14 | 1 | Abwehren, Heranziehen |
 | **Klingensturm ✦** | Klingentänzer, Meuchler, Messerwerfer, Schattenschütze oder Nachtjägerin, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 55 | 16 | 2 | Heranziehen, Kraft sammeln |
@@ -144,15 +144,15 @@ Werte mit dem jeweils ersten Talent der Auswahl, ohne Stufen und Ausrüstung.
 
 | Kämpfer | Leben ☆ / ★ / ★★ | Angriff ☆ / ★ / ★★ | Reichweite | Kann |
 | --- | --- | --- | --- | --- |
-| Klingentänzer | 28 / 34 / 41 | 11 / 13 / 15 | 1 | – |
-| Schattenschütze | 20 / 24 / 30 | 10 / 12 / 13 | 4 | – |
-| Kettenwächter | 32 / 39 / 47 | 9 / 10 / 12 | 1 | Heranziehen |
-| Sturmhexe | 23 / 28 / 34 | 10 / 12 / 13 | 3 | Wegstoßen |
-| Meuchler | 35 / 43 / 52 | 16 / 18 / 21 | 1 | – |
-| Messerwerfer | 26 / 32 / 38 | 11 / 13 / 15 | 2 | – |
-| Schleierweberin | 22 / 27 / 33 | 8 / 9 / 11 | 3 | Sperren |
-| Nachtjägerin | 16 / 20 / 24 | 12 / 14 / 16 | 5 | – |
-| Obsidiankoloss | 46 / 56 / 68 | 13 / 15 / 17 | 1 | Heranziehen |
+| Klingentänzer | 27 / 33 / 40 | 11 / 13 / 15 | 1 | – |
+| Schattenschütze | 19 / 23 / 28 | 10 / 12 / 13 | 4 | – |
+| Kettenwächter | 31 / 38 / 46 | 9 / 10 / 12 | 1 | Heranziehen |
+| Sturmhexe | 22 / 27 / 33 | 10 / 12 / 13 | 3 | Wegstoßen |
+| Meuchler | 34 / 41 / 50 | 16 / 18 / 21 | 1 | – |
+| Messerwerfer | 25 / 31 / 37 | 11 / 13 / 15 | 2 | – |
+| Schleierweberin | 21 / 26 / 31 | 8 / 9 / 11 | 3 | Sperren |
+| Nachtjägerin | 15 / 18 / 22 | 12 / 14 / 16 | 5 | – |
+| Obsidiankoloss | 44 / 54 / 65 | 13 / 15 / 17 | 1 | Heranziehen |
 
 ## Dämonen
 
@@ -195,7 +195,7 @@ Werte mit dem jeweils ersten Talent der Auswahl, ohne Stufen und Ausrüstung.
 | Feuerspucker | 22 / 27 / 33 | 9 / 10 / 12 | 3 | Beschuss |
 | Hornträger | 42 / 51 / 62 | 9 / 10 / 12 | 1 | Wegstoßen |
 | Peiniger | 23 / 28 / 34 | 8 / 9 / 11 | 3 | Heranziehen |
-| Höllenfürst | 38 / 46 / 56 | 14 / 16 / 18 | 1 | – |
+| Höllenfürst | 35 / 43 / 52 | 14 / 16 / 18 | 1 | Feuerläufer |
 | Geißler | 28 / 34 / 41 | 9 / 10 / 12 | 2 | – |
 | Blutpriester | 26 / 32 / 38 | 8 / 9 / 11 | 2 | Heilen |
 | Hexenmeister | 19 / 23 / 28 | 11 / 13 / 15 | 5 | – |
@@ -223,7 +223,7 @@ flowchart LR
 
 | Wird zu | Aus | Preis | Ab Kampf | Leben | Angriff | Reichweite | Kann |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Steingolem ★★** | zwei beliebige ab ★ | 3 Gems | 8, nach 14 Siegen | 86 | 16 | 1 | Schützen |
+| **Steingolem ★★** | zwei beliebige ab ★ | 3 Gems | 8, nach 14 Siegen | 90 | 16 | 1 | Schützen |
 | **Hornbläser ✦** | Runenschmied oder Hakenwerfer, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 60 | 12 | 3 | Anfeuern, Schützen |
 | **Runenpanzer ✦** | Schildträger oder Steingolem, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 82 | 12 | 1 | Abwehren, Wall errichten |
 | **Dampfhammer ✦** | Axtkämpfer, Bombenwerfer, Hammerwerfer, Bolzenschütze oder Kanonier, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 67 | 14 | 2 | Wall errichten, Kraft sammeln |
@@ -238,15 +238,15 @@ Werte mit dem jeweils ersten Talent der Auswahl, ohne Stufen und Ausrüstung.
 
 | Kämpfer | Leben ☆ / ★ / ★★ | Angriff ☆ / ★ / ★★ | Reichweite | Kann |
 | --- | --- | --- | --- | --- |
-| Axtkämpfer | 35 / 43 / 52 | 11 / 13 / 15 | 1 | – |
-| Bolzenschütze | 23 / 28 / 34 | 9 / 10 / 12 | 4 | – |
-| Schildträger | 39 / 48 / 58 | 9 / 10 / 12 | 1 | Wall errichten |
-| Runenschmied | 26 / 32 / 38 | 7 / 8 / 9 | 2 | Schützen |
-| Bombenwerfer | 27 / 33 / 40 | 9 / 10 / 12 | 1 | Beschuss |
-| Hammerwerfer | 28 / 34 / 41 | 10 / 12 / 13 | 2 | Betäuben |
-| Hakenwerfer | 32 / 39 / 47 | 9 / 10 / 12 | 1 | Heranziehen |
-| Kanonier | 22 / 27 / 33 | 12 / 14 / 16 | 5 | – |
-| Steingolem | 58 / 71 / 86 | 12 / 14 / 16 | 1 | – |
+| Axtkämpfer | 37 / 45 / 55 | 11 / 13 / 15 | 1 | – |
+| Bolzenschütze | 24 / 29 / 36 | 9 / 10 / 12 | 4 | – |
+| Schildträger | 41 / 50 / 61 | 9 / 10 / 12 | 1 | Wall errichten |
+| Runenschmied | 27 / 33 / 40 | 7 / 8 / 9 | 2 | Schützen |
+| Bombenwerfer | 28 / 34 / 41 | 9 / 10 / 12 | 1 | Beschuss |
+| Hammerwerfer | 29 / 35 / 43 | 10 / 12 / 13 | 2 | Betäuben |
+| Hakenwerfer | 34 / 41 / 50 | 9 / 10 / 12 | 1 | Heranziehen |
+| Kanonier | 23 / 28 / 34 | 12 / 14 / 16 | 5 | – |
+| Steingolem | 61 / 74 / 90 | 12 / 14 / 16 | 1 | – |
 
 ## Nekromanten
 
@@ -270,7 +270,7 @@ flowchart LR
 
 | Wird zu | Aus | Preis | Ab Kampf | Leben | Angriff | Reichweite | Kann |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Knochenriese ★★** | zwei beliebige ab ★ | 3 Gems | 8, nach 14 Siegen | 80 | 18 | 1 | Vergiften |
+| **Knochenriese ★★** | zwei beliebige ab ★ | 3 Gems | 8, nach 14 Siegen | 78 | 18 | 1 | Vergiften |
 | **Totenglöckner ✦** | Totenrufer oder Seuchenträger, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 56 | 13 | 3 | Anfeuern, Vergiften |
 | **Wandelndes Grabmal ✦** | Grabwächter oder Knochenriese, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 76 | 13 | 1 | Abwehren, Wegstoßen |
 | **Seelensense ✦** | Skelettkrieger, Schnitter, Vampir, Knochenschütze oder Lich, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 62 | 15 | 2 | Wegstoßen, Kraft sammeln |
@@ -285,12 +285,12 @@ Werte mit dem jeweils ersten Talent der Auswahl, ohne Stufen und Ausrüstung.
 
 | Kämpfer | Leben ☆ / ★ / ★★ | Angriff ☆ / ★ / ★★ | Reichweite | Kann |
 | --- | --- | --- | --- | --- |
-| Skelettkrieger | 31 / 38 / 46 | 10 / 12 / 13 | 1 | – |
+| Skelettkrieger | 30 / 37 / 44 | 10 / 12 / 13 | 1 | – |
 | Knochenschütze | 20 / 24 / 30 | 9 / 10 / 12 | 4 | – |
-| Grabwächter | 36 / 44 / 53 | 9 / 10 / 12 | 1 | Wegstoßen |
+| Grabwächter | 35 / 43 / 52 | 9 / 10 / 12 | 1 | Wegstoßen |
 | Totenrufer | 23 / 28 / 34 | 9 / 10 / 12 | 3 | Beschwören |
-| Schnitter | 38 / 46 / 56 | 15 / 17 / 20 | 1 | – |
-| Vampir | 26 / 32 / 38 | 12 / 14 / 16 | 1 | Blutdurst |
-| Seuchenträger | 26 / 32 / 38 | 8 / 9 / 11 | 2 | Beschuss |
+| Schnitter | 37 / 45 / 55 | 15 / 17 / 20 | 1 | – |
+| Vampir | 25 / 31 / 37 | 12 / 14 / 16 | 1 | Blutdurst |
+| Seuchenträger | 25 / 31 / 37 | 8 / 9 / 11 | 2 | Beschuss |
 | Lich | 18 / 22 / 27 | 11 / 13 / 15 | 5 | – |
-| Knochenriese | 54 / 66 / 80 | 14 / 16 / 18 | 1 | – |
+| Knochenriese | 53 / 65 / 78 | 14 / 16 / 18 | 1 | – |

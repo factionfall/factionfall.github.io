@@ -199,6 +199,8 @@ export type FactionDef = {
   readonly id: string;
   // Only in battles that allow orders, and only one of them in each battle: the first, or the one that was chosen. Text: "order.<id>"
   readonly orders?: readonly OrderDef[];
+  // Every hit that takes health brings 1 point, every enemy who is routed so many. With `full` of them the next attack strikes twice
+  readonly morale?: { readonly full: number; readonly rout: number };
   // Nobody plays it: it only guards places, and is an enemy of everyone
   readonly neutral?: true;
   // Each city brings this every day, whatever is built in it
@@ -235,6 +237,8 @@ export type UnitDef = {
   readonly drains?: number;
   // Percent more damage for everybody who has fallen, on whichever side
   readonly fervour?: FervourDef;
+  // Burning ground does not hurt it, and over any that it gets to with its move it comes out of any other
+  readonly firewalks?: true;
   // Gathers force: once so many of its turns have begun, its next attack does so much more damage, in percent. Then anew
   readonly charge?: ChargeDef;
   // How many times others have merged to become this. Shown as so many stars wherever it stands. Missing = never
@@ -308,6 +312,15 @@ export type AbilityDef = { readonly range?: number } & (
   // Somebody new on a free hex, one at a time, who goes again with the caller. fallen: instead one of the fallen of either side gets
   // up as this unit where it fell, each of them once, and stays
   | { readonly use: "summon"; readonly unit: string; readonly fallen?: true }
+  // For both sides, until `rounds` more rounds are over: whoever stands up to `radius` hexes around the target reaches only neighbours
+  | { readonly use: "darken"; readonly radius: number; readonly rounds: number }
+  // An enemy runs up to so many hexes away, to where it is farthest from the user, and strikes nobody back in this round. Nobody
+  // who is `steady`
+  | { readonly use: "scare"; readonly distance: number }
+  // For the next attacks of somebody else, each blow: so much harm past armour, or whoever is hit strikes nobody back in this round.
+  // The later one replaces the other
+  | { readonly use: "ignite"; readonly attacks: number; readonly harm: number }
+  | { readonly use: "chill"; readonly attacks: number }
   // Hits friend and foe up to `radius` hexes around the target. `attack` replaces that of the unit.
   // The range has to be given and larger than the radius, because the user must stay outside
   | {

@@ -4,6 +4,7 @@ import { afterBoom } from "../core/battle/boom.ts";
 import { afterBoon } from "../core/battle/boons.ts";
 import { afterFreeing } from "../core/battle/captive.ts";
 import { withTerrain } from "../core/battle/closing.ts";
+import { withoutShades, withShades } from "../core/battle/darken.ts";
 import { afterFiring } from "../core/battle/engine.ts";
 import { cleared, withFire } from "../core/battle/fire.ts";
 import { circlesOf, leaderOf } from "../core/battle/goal.ts";
@@ -33,6 +34,8 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
     case "squadCarried":
       return changeSquad(battle, event.squad, { hex: event.path.at(-1) as Hex });
     case "squadShoved":
+      return changeSquad(battle, event.target, { hex: event.path.at(-1) as Hex });
+    case "squadScared":
       return changeSquad(battle, event.target, { hex: event.path.at(-1) as Hex });
     case "squadPassed":
       return changeSquad(battle, event.squad, { hex: event.to });
@@ -64,6 +67,8 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
       return changeSquad(battle, event.target, { poison: { damage: event.damage, turns: event.turns } });
     case "squadRoused":
       return changeSquad(battle, event.target, { boost: event.percent });
+    case "weaponImbued":
+      return changeSquad(battle, event.target, { weapon: { attacks: event.attacks, harm: event.harm } });
     case "squadWarded":
       return changeSquad(battle, event.target, { ward: event.hits });
     case "squadStunned":
@@ -124,6 +129,12 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
       return withWall(battle, event);
     case "squadSummoned":
       return withSummoned(battle, event);
+    case "hexesDarkened":
+      return withShades(battle, event);
+    case "darknessLifted":
+      return withoutShades(battle, event.hexes);
+    case "moraleFull":
+      return battle;
     case "squadFaded":
       return faded(battle, event.squad);
     case "wallCrumbled":

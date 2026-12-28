@@ -7,9 +7,11 @@ import { routed, struck } from "./effects.ts";
 import { fervourOf } from "./fervour.ts";
 import { forceOf, spent } from "./force.ts";
 import { type Luck, withLuck } from "./luck.ts";
-import { sightNow } from "./mist.ts";
+import { sightAt } from "./mist.ts";
+import { calmed, isInspired } from "./morale.ts";
 import { rallyAt } from "./rally.ts";
 import { type BattleState, changeSquad, findSquad, heightAt, isStanding, type Squad } from "./state.ts";
+import { burnsWith, sheathed } from "./weapon.ts";
 
 /** Percent. */
 export const WOUNDED = -25;
@@ -30,7 +32,7 @@ export function shootsTo(rules: Rules, battle: BattleState, squad: Squad, hex: H
     heightAt(battle, squad.hex),
     heightAt(battle, hex),
   );
-  return distance(squad.hex, hex) <= Math.min(range, sightNow(battle));
+  return distance(squad.hex, hex) <= Math.min(range, sightAt(battle, squad.hex));
 }
 
 export const canReach = (rules: Rules, battle: BattleState, squad: Squad, target: Squad): boolean =>
@@ -119,7 +121,7 @@ function shelterOf(rules: Rules, battle: BattleState, squad: Squad, target: Squa
   return obstacle ? (obstacleDef(rules, obstacle).shelter ?? 0) : 0;
 }
 
-/** The strike and, if the target stands next to the attacker and still can, its answer. */
+/** The strike, a second one if the side has the courage for it, and the answer of a target that stands next to the attacker and still can. */
 export function strike(
   rules: Rules,
   battle: BattleState,
@@ -128,9 +130,10 @@ export function strike(
   luck: Luck,
 ): { battle: BattleState; events: BattleEvent[] } {
   const blow = hit(rules, battle, squad, target, luck, false);
-  const first = { ...blow, battle: spent(rules, blow.battle, squad) };
+  const blows = again(rules, { ...blow, battle: spent(rules, blow.battle, squad) }, squad, target, luck);
+  const first = { ...blows, battle: sheathed(blows.battle, squad, target.id) };
   const other = findSquad(first.battle, target.id) ?? target;
-  if (!isStanding(other) || target.countered || distance(squad.hex, target.hex) > 1) return first;
+  if (!isStanding(other) || other.countered || distance(squad.hex, target.hex) > 1) return first;
 
   const answer = hit(rules, first.battle, other, squad, luck, true);
   return {
@@ -139,11 +142,28 @@ export function strike(
   };
 }
 
+type Blow = { battle: BattleState; events: BattleEvent[] };
+
+/** Whoever has routed the target with the first blow keeps the courage for the next one. */
+function again(rules: Rules, first: Blow, { id, side }: Squad, target: Squad, luck: Luck): Blow {
+  const [own, other] = [findSquad(first.battle, id), findSquad(first.battle, target.id)];
+  if (!own || !other || !isStanding(other) || !isInspired(rules, first.battle, side)) return first;
+  const second = hit(rules, calmed(first.battle, side), own, other, luck, false);
+  const events = second.events.map((event) =>
+    event.type === "squadHit" ? { ...event, again: true as const } : event,
+  );
+  return { battle: second.battle, events: [...first.events, ...events] };
+}
+
 function hit(rules: Rules, battle: BattleState, squad: Squad, target: Squad, luck: Luck, counter: boolean) {
   // An answer comes too quickly for that
   const force = (counter ? 0 : forceOf(rules, squad)) + rageOf(battle, battle.round);
   const usual = Math.floor((damageOf(rules, battle, squad, target) * (100 + force)) / 100);
-  const { battle: after, loss } = struck(battle, target.id, withLuck(battle, usual, luck, counter));
+  const { battle: after, loss } = struck(
+    battle,
+    target.id,
+    withLuck(battle, usual, luck, counter) + (counter ? 0 : burnsWith(squad)),
+  );
   const events: BattleEvent[] = [
     { type: "squadHit", squad: squad.id, target: target.id, ...loss, counter },
     ...routed(loss.health, target.id),

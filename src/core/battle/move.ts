@@ -19,7 +19,13 @@ import { isTrapped } from "./trap.ts";
 /** Hexes where the squad can end its move, without the one it stands on. */
 export function moveTargets(rules: Rules, battle: BattleState, squad: Squad): Hex[] {
   const occupied = occupants(battle);
-  return [...reachOf(rules, battle, squad)].filter(([key]) => !occupied.has(key)).map(([, { hex }]) => hex);
+  const reach = reachOf(rules, battle, squad);
+  const walked = [...reach].filter(([key]) => !occupied.has(key)).map(([, { hex }]) => hex);
+  if (!entryOf(rules, battle, squad, reach, occupied)) return walked;
+  return [
+    ...walked,
+    ...exitsOf(battle, squad, occupied).filter((hex) => !reach.has(hexKey(hex)) && !sameHex(hex, squad.hex)),
+  ];
 }
 
 /** The path a move to `to` takes, or null if the squad cannot get there this turn. */
@@ -27,6 +33,49 @@ export function movePath(rules: Rules, battle: BattleState, squad: Squad, to: He
   if (occupants(battle).has(hexKey(to))) return null;
   return pathTo(reachOf(rules, battle, squad), to);
 }
+
+/**
+ * For whoever walks through fire: over burning ground that they get to, or stand on already, to any other. `path` leads to the
+ * first one and is only the start if that is where they stand. Null: there is no such way.
+ */
+export function throughFire(
+  rules: Rules,
+  battle: BattleState,
+  squad: Squad,
+  to: Hex,
+): { readonly path: readonly Hex[]; readonly to: Hex } | null {
+  const occupied = occupants(battle);
+  const reach = reachOf(rules, battle, squad);
+  const entry = entryOf(rules, battle, squad, reach, occupied);
+  const exit = exitsOf(battle, squad, occupied).find((hex) => sameHex(hex, to));
+  if (!entry || !exit || sameHex(entry, exit)) return null;
+  const path = sameHex(entry, squad.hex) ? [squad.hex] : pathTo(reach, entry)?.hexes;
+  return path ? { path, to: exit } : null;
+}
+
+/** The burning hex that is the shortest way for it. */
+function entryOf(
+  rules: Rules,
+  { fires }: BattleState,
+  { unit, hex }: Squad,
+  reach: Reach,
+  occupied: ReadonlyMap<HexKey, Squad>,
+): Hex | null {
+  if (!unitDef(rules, unit).firewalks) return null;
+  if (fires[hexKey(hex)]) return hex;
+  let best: Reached | null = null;
+  for (const [key, reached] of reach)
+    if (fires[key] && !occupied.has(key) && (!best || reached.cost < best.cost)) best = reached;
+  return best?.hex ?? null;
+}
+
+/** Fire is only ever where somebody can stand. */
+const exitsOf = (battle: BattleState, { side }: Squad, occupied: ReadonlyMap<HexKey, Squad>): Hex[] =>
+  (Object.keys(battle.fires) as HexKey[]).flatMap((key) =>
+    occupied.has(key) || battle.obstacles[key] || isBarred(battle, side, key)
+      ? []
+      : (battle.board[key]?.hex ?? []),
+  );
 
 type Reach = ReadonlyMap<HexKey, Reached>;
 

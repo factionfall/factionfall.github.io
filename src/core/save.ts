@@ -283,16 +283,16 @@ function withStuns(state: Json): Json {
   };
 }
 
-/** 20 → 21: squads can bring others onto the board. */
+/** 20 → 21: squads can bring others onto the board, and darken hexes. */
 function withOrigins(state: Json): Json {
   const battle = state.battle as Json | null;
   if (!battle) return state;
-  const own = (list: unknown) => (list as Json[]).map((squad) => ({ ...squad, origin: null }));
+  const own = (list: unknown) => (list as Json[]).map((squad) => ({ ...squad, origin: null, weapon: null }));
   const reserves = battle.reserves as Json | null;
   return {
     ...state,
     battle: {
-      ...{ ...battle, squads: own(battle.squads) },
+      ...{ ...battle, squads: own(battle.squads), shades: {}, morale: { attacker: 0, defender: 0 } },
       reserves: reserves && { ...reserves, squads: own(reserves.squads) },
     },
   };

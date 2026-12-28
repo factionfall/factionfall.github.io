@@ -189,6 +189,10 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
     case "squadShoved":
       add("push", 0.05, event.squad, event.path[0] ?? null, hexOf(event.squad) ?? undefined);
       return;
+    case "squadScared":
+      add("cast", 0, event.squad, hexOf(event.squad));
+      add("push", IMPACT / 2, null, event.path[0] ?? null, hexOf(event.squad) ?? undefined);
+      return;
     case "squadPassed":
       add("cast", 0, null, event.from);
       add("shield", IMPACT, null, event.to);
@@ -255,6 +259,7 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
       add("shield", IMPACT / 2, null, goalHexes(after)[0] ?? null);
       return;
     case "squadRoused":
+    case "weaponImbued":
       add("cast", IMPACT / 2, event.squad, hexOf(event.target));
       return;
     case "squadWarded":
@@ -267,6 +272,10 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
     case "squadSummoned":
       add("cast", 0, event.squad, hexOf(event.squad));
       add("cast", IMPACT, event.summoned.id, event.summoned.hex);
+      return;
+    case "hexesDarkened":
+      add("cast", 0, event.squad, hexOf(event.squad));
+      for (const hex of spread(event.hexes, 3)) add("cast", IMPACT, null, hex);
       return;
     case "squadFaded":
       add("cast", 0, null, hexOf(event.squad));
@@ -290,6 +299,8 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
     case "barriersFell":
     case "fireSpread":
     case "firesOut":
+    case "darknessLifted":
+    case "moraleFull":
     case "squadWaited":
     case "squadDefended":
     case "battleEnded":

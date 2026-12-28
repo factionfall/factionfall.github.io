@@ -6,6 +6,7 @@ import { battleGame } from "../../src/core/battle/fromStory.ts";
 import { fromOffset, hexKey, neighbours, toOffset } from "../../src/core/hex.ts";
 import { readMap } from "../../src/core/map.ts";
 import { createRng, seedRng } from "../../src/core/rng.ts";
+import { unitDef } from "../../src/core/rules.ts";
 
 export const startOf = (rules, def) =>
   battleGame(rules, def, { controllers: {}, difficulty: "normal", seed: 0 }).battle;
@@ -18,12 +19,18 @@ const standing = ({ health }) => health > 0;
 export function solve(rules, start, { most = Number.POSITIVE_INFINITY, busy = false } = {}) {
   const known = new Map();
   let idle = false;
-  const keyOf = ({ squads, active, moved, board, obstacles, fires, traps }) =>
+  // Where somebody has fallen matters only if they can get up again
+  const raises = start.squads.some(({ unit }) =>
+    unitDef(rules, unit).abilities?.some(({ use, fallen }) => use === "summon" && fallen),
+  );
+  const keyOf = ({ squads, active, moved, board, obstacles, fires, traps, shades, morale }) =>
     JSON.stringify([
       ...[active, moved, board === start.board ? 0 : board, obstacles === start.obstacles ? 0 : obstacles],
-      ...[fires, traps],
-      squads.map(({ health, hex, acted, waited, countered, shield, poison, reload }) =>
-        health > 0 ? [hex.q, hex.r, health, acted, waited, countered, shield, poison, reload] : 0,
+      ...[fires, traps, shades, morale],
+      squads.map(({ health, hex, acted, waited, countered, shield, poison, weapon, reload }) =>
+        health > 0
+          ? [hex.q, hex.r, health, acted, waited, countered, shield, poison, weapon, reload]
+          : raises && [hex.q, hex.r],
       ),
     ]);
   const own = ({ squads }) => squads.filter((one) => one.side === "attacker" && standing(one) && !one.acted);
@@ -202,7 +209,9 @@ export function candidate(rules, id, seed, most, must) {
   const inside = ({ column }) => column > 1 && column < columns - 1;
   const obstacles = map.obstacles.map(({ obstacle }) => ({ obstacle, ...take(inside) }));
   const factions = rng.shuffled(Object.keys(rules.ladders[0].armies));
-  const own = factions.find((one) => !must || rules.ladders[0].armies[one].includes(must));
+  // Higher ranks as well: some learn what they can do only then
+  const fits = (unit) => must === unit || must.startsWith(`${unit}.`);
+  const own = factions.find((one) => !must || rules.ladders[0].armies[one].some(fits));
   const other = factions.find((one) => one !== own);
   // Whoever only comes from merging is too strong for a single round, but can be asked for with `must`
   const [{ armies, merges = [] }] = rules.ladders;

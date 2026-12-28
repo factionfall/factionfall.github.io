@@ -538,6 +538,35 @@ export const maps = [
       { obstacle: "barrel", column: 5, row: 3 },
     ],
   },
+  // What only one faction can do. Room to gather courage on
+  {
+    id: "drill-parade",
+    legend: { g: legend.g, h: legend.h },
+    rows: [
+      "g0 g0 g0 g0 g0 g0 g0 g0 g0",
+      "g0 g0 g0 h1 g0 h1 g0 g0 g0",
+      "g0 g0 g0 g0 g0 g0 g0 g0 g0",
+      "g0 g0 g0 h1 g0 h1 g0 g0 g0",
+      "g0 g0 g0 g0 g0 g0 g0 g0 g0",
+    ],
+  },
+  // Shooters behind a gorge, and a guard in front of it: fire here and fire there
+  {
+    id: "drill-hellgate",
+    legend: { f: legend.f, x: legend.x },
+    rows: [
+      "f0 f0 f0 f0 f0 x0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 x0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 x0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 x0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 x0 f0 f0 f0",
+    ],
+    obstacles: [
+      { obstacle: "crates", column: 3, row: 2 },
+      { obstacle: "crates", column: 7, row: 1 },
+      { obstacle: "crates", column: 7, row: 3 },
+    ],
+  },
 ] satisfies MapDef[];
 
 const at = (unit: string, column: number, row: number) => ({ unit, column, row });
@@ -1109,9 +1138,93 @@ export const lessons = [
         at("orcs.brawler", 7, 1),
         at("orcs.brawler", 7, 2),
         at("orcs.brawler", 7, 3),
-        at("orcs.brawler", 8, 2),
-        at("orcs.brawler", 8, 3),
+        { ...at("orcs.brawler", 8, 2), health: 33 },
+        { ...at("orcs.brawler", 8, 3), health: 33 },
       ],
+    },
+  },
+  // What only one faction can do
+  {
+    ...{ id: "take-heart", map: "drill-parade", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [at("humans.guard", 2, 1), at("humans.swordsman", 2, 3), at("humans.crossbow", 1, 2)],
+    },
+    defender: {
+      faction: "necromancers",
+      squads: [
+        at("necromancers.skeleton", 7, 1),
+        at("necromancers.skeleton", 7, 3),
+        at("necromancers.boneguard", 7, 2),
+      ],
+    },
+  },
+  {
+    ...{ id: "fire-and-ice", map: "drill-parade", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [at("humans.archmage.2", 1, 2), at("humans.swordsman", 2, 1), at("humans.swordsman", 2, 3)],
+    },
+    defender: {
+      faction: "dwarves",
+      squads: [
+        at("dwarves.shieldbearer", 7, 1),
+        at("dwarves.shieldbearer", 7, 3),
+        at("dwarves.axeman", 7, 2),
+      ],
+    },
+  },
+  {
+    ...{ id: "up-again", map: "drill-parade", practice: true },
+    attacker: {
+      faction: "necromancers",
+      squads: [
+        at("necromancers.caller", 1, 1),
+        at("necromancers.caller", 1, 3),
+        at("necromancers.boneguard", 2, 2),
+      ],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [at("orcs.brawler", 7, 1), at("orcs.brawler", 7, 2), at("orcs.brawler", 7, 3)],
+    },
+  },
+  {
+    ...{ id: "lights-out", map: "drill-parade", practice: true },
+    attacker: {
+      faction: "darkelves",
+      squads: [at("darkelves.witch.2", 1, 2), at("darkelves.assassin", 1, 1), at("darkelves.assassin", 1, 3)],
+    },
+    defender: {
+      faction: "humans",
+      squads: [
+        at("humans.crossbow", 7, 1),
+        at("humans.crossbow", 7, 2),
+        at("humans.crossbow", 7, 3),
+        at("humans.archmage", 8, 2),
+      ],
+    },
+  },
+  {
+    ...{ id: "run-away", map: "drill-hook", practice: true },
+    attacker: {
+      faction: "orcs",
+      squads: [at("orcs.shaman.2", 2, 1), at("orcs.shaman.2", 2, 3), at("orcs.brawler", 3, 2)],
+    },
+    defender: {
+      faction: "dwarves",
+      squads: [at("dwarves.axeman", 7, 1), at("dwarves.axeman", 7, 2), at("dwarves.axeman", 7, 3)],
+    },
+  },
+  {
+    ...{ id: "through-the-fire", map: "drill-hellgate", practice: true },
+    attacker: {
+      faction: "demons",
+      squads: [at("demons.fiend", 1, 1), at("demons.fiend", 1, 3), at("demons.spitter", 2, 2)],
+    },
+    defender: {
+      faction: "humans",
+      squads: [at("humans.guard", 4, 2), at("humans.crossbow", 7, 0), at("humans.crossbow", 7, 4)],
     },
   },
 ] satisfies BattleDef[];

@@ -333,6 +333,7 @@ Measured on 2026-12-27, percent won:
 |---|---|---|---|---|---|---|
 | Before, 160 battles each | 72 | 53 | 61 | 38 | 14 | 63 |
 | After, 240 battles each | 48 | 50 | 57, then one health less for the blade dancer: 52 | 47 | 48 | 50 |
+| 2026-12-28, each with what only it can do and 1–5 % more or less health, 120 battles each | 53 | 43 | 54 | 47 | 55 | 48 |
 
 What made the difference: dwarves had less armour than humans although they are slow, now they have more. The battles of the tournament are as hard as before (76 of 120 won, both times),
 but dwarves win 14 of 20 there instead of 7. Whoever changes values has to run `npm run puzzles` and `npm run lessons` too: the enemies there have their own health.
@@ -400,21 +401,22 @@ Bosses larger than one hex (D56 says why they are not)
 Asked for by the maintainer on 2026-12-27: the factions share nearly all abilities, so they play too much alike. Each gets something nobody else has. It replaces
 what is there, because two abilities for each fighter stay the limit. One small package for each row, measured with `npm run peoples` before and after, and the AI has to understand it first.
 Puzzles and exercises are checked again each time. Built so far: both rows of the dwarves, the vampire (necromancers 51 % instead of 52 %, 200 battles each, ±7) and the battle rage
-(orcs 51 % instead of 48 %; 55 % before all of them got 4 % less health).
+(orcs 51 % instead of 48 %; 55 % before all of them got 4 % less health). The others came together and were evened out together (table in §3): one after the other, each had
+moved those before it. The AI darkens and scares rarely, in fewer than one battle of ten: what these two are worth in good hands only people can show.
 
 | Faction | Its own | What keeps it fair |
 |---|---|---|
 | Dwarves ✅ | Stun: the enemy loses the next turn. Hammer thrower from the beginning (two hexes), axeman from the second rank on (beside them) | Reloads for three turns, never twice in a row for the same one, never against leaders and others who are steady |
 | Dwarves ✅ | Rock walls, an idea of the maintainer: three hexes in an arc, up to three away, to part enemies from their friends. The shieldbearer, and masters among the dwarves, instead of the barrier that the dark elves have as well | They stop both sides, crumble after the next round, and blasts sweep them away |
-| Humans | Morale: fills visibly through successes, then a critical hit or a second attack. **Decided: no chance in it** | Everybody sees how full it is |
-| Humans | Enchanted weapons: fire or ice for the weapon of an ally, the player chooses which | A little more against the undead or demons, never so much that the choice of faction decides the battle |
+| Humans ✅ | Morale, in the game “courage”: every hit brings 1, every routed enemy 2 more, and with 14 the next attack strikes twice. **Decided: no chance in it** | Everybody sees how full it is |
+| Humans ✅ | Enchanted weapons for two attacks of an ally: fire (6 more damage past armour) or, from the second rank on, ice (no answer). The archmage, instead of a shield | It costs the archmage a turn, reloads for two. No extra against the undead or demons yet: the choice of faction should not decide a battle |
 | Necromancers ✅ | Vampire, in place of the wraith, who poisoned from afar like four others: fast, strikes beside the enemy, and half of the health it takes is its own | 26 health, so a shield, a guard or two at once stop it |
 | Necromancers ✅ | Raise the fallen, friend or foe, as rattlebones (`factions/summoned.ts`): the caller of the dead, instead of a poison | Each of the fallen once, 12 health at every rank, up to three hexes away, reloads for two turns |
 | Orcs ✅ | Bloodlust, in the game “battle rage”, because their first order has the other name already: whoever falls, on either side, makes all orcs 4 % stronger (`rage` in `fused.ts`) | 20 % at most, so that whoever leads does not run away with it |
-| Orcs | Fear: an enemy runs two hexes away | |
+| Orcs ✅ | Fear: an enemy runs two hexes away and strikes nobody back in this round. The shaman from the second rank on, instead of a shield | Never leaders and others who are steady, reloads for two turns |
 | Demons ✅ | Call an emberling: the tormentor from the second rank on, instead of a poison | One for each caller, gone with the caller, 12 health |
-| Demons | Teleport, from and to burning hexes | The enemy can stand on them |
-| Dark elves | Darken hexes: whoever stands there only reaches close by | A few rounds; nothing is hidden, both sides see everything |
+| Demons ✅ | Teleport, from and to burning hexes: the fiend, who had nothing of its own (`firewalks`). Fire does not hurt it either | The enemy can stand on them, and there has to be a fire on both sides |
+| Dark elves ✅ | Darken everything up to two hexes around a place, so that nobody just walks out of it: whoever stands there only reaches close by. The storm witch from the second rank on, instead of a poison | Until the end of the next round; nothing is hidden, and it counts for both sides |
 
 Order: stun, vampire and bloodlust; then raising and calling, which are the same rule; then darkness, morale, fear, teleport and weapons.
 

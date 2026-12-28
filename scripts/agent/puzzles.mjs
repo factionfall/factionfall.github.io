@@ -4,7 +4,7 @@
 // Usage:   npm run puzzles -- [--story arena] [--only last-powder] [--line]
 //          --line            also prints the first solution found
 //          --find riddle-ice looks for new ones on this map instead: other squads, and its obstacles in other places
-//          [--with squadFell: an event that has to be part of it] [--unit orcs.herald: one of the player] [--seconds 40] [--seed 1] [--best 5]
+//          [--with squadFell: an event that has to be part of it] [--unit orcs.herald: one of the player, orcs.shaman.2 in a higher rank] [--seconds 40] [--seed 1] [--best 5]
 // Example: npm run puzzles -- --find riddle-ice --seconds 30
 // Output:  one line per puzzle: ways to win, first turns after which it can still be won, what the solution makes use of,
 //          whether the AI wins it by chance. Exit code 1 if one cannot be solved, or without all squads. --find: as JSON

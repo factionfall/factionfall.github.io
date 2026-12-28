@@ -7,16 +7,19 @@ import { moveCostOf, type Rules, unitDef } from "../rules.ts";
 import { blastDamageOf } from "./attack.ts";
 import { barrier } from "./barrier.ts";
 import { shoveOn } from "./current.ts";
+import { darken } from "./darken.ts";
 import { poisoned } from "./effects.ts";
 import { rouse, ward } from "./force.ts";
 import { evenLuck, type Luck } from "./luck.ts";
-import { sightNow } from "./mist.ts";
+import { sightAt } from "./mist.ts";
 import { explode, hexesAround } from "./obstacles.ts";
 import { raiseWall } from "./raise.ts";
+import { scare } from "./scare.ts";
 import { type BattleState, changeSquad, isStanding, type Squad } from "./state.ts";
 import { stun } from "./stun.ts";
 import { summon } from "./summon.ts";
 import { setTrap } from "./trap.ts";
+import { imbue } from "./weapon.ts";
 
 export type Effect = { readonly battle: BattleState; readonly events: readonly BattleEvent[] };
 type Use<Name extends AbilityDef["use"]> = Extract<AbilityDef, { use: Name }>;
@@ -61,6 +64,7 @@ export function applyEffect(
   if (ability.use === "changeTerrain") return changeTerrain(rules, battle, squad, ability, hex);
   if (ability.use === "barrier") return barrier(battle, squad, ability, hex);
   if (ability.use === "raise") return raiseWall(rules, battle, squad, ability, hex);
+  if (ability.use === "darken") return darken(rules, battle, squad, ability, hex);
   if (ability.use === "summon") return summon(rules, battle, squad, ability, hex);
   if (ability.use === "trap") return setTrap(rules, battle, squad, ability, hex);
   if (ability.use === "blast") return blast(rules, battle, squad, ability, hex, luck);
@@ -77,12 +81,19 @@ export function applyEffect(
       return target.side === squad.side ? shield(battle, squad, target, ability) : "noTarget";
     case "rouse":
       return target.side === squad.side ? rouse(battle, squad, target, ability.percent) : "noTarget";
+    case "ignite":
+    case "chill": {
+      const weapon = { attacks: ability.attacks, harm: ability.use === "ignite" ? ability.harm : 0 };
+      return target.side === squad.side ? imbue(battle, squad, target, weapon) : "noTarget";
+    }
     case "ward":
       return target.side === squad.side ? ward(battle, squad, target, ability.hits) : "noTarget";
     case "heal":
       return target.side === squad.side ? heal(rules, battle, squad, target, ability) : "noTarget";
     case "stun":
       return target.side === squad.side ? "noTarget" : stun(rules, battle, squad, target);
+    case "scare":
+      return target.side === squad.side ? "noTarget" : scare(rules, battle, squad, target, ability);
     case "poison":
       return target.side === squad.side
         ? "noTarget"
@@ -104,8 +115,8 @@ export function abilityTargets(
   );
 }
 
-const farOf = (rules: Rules, battle: BattleState, { unit }: Squad, { range }: AbilityDef): number =>
-  Math.min(range ?? unitDef(rules, unit).range, sightNow(battle));
+const farOf = (rules: Rules, battle: BattleState, { unit, hex }: Squad, { range }: AbilityDef): number =>
+  Math.min(range ?? unitDef(rules, unit).range, sightAt(battle, hex));
 
 /** Where trying an ability or a spell is worth it at all: the AI asks for every state it looks at. */
 export function hexesInRange(rules: Rules, battle: BattleState, squad: Squad, ability: AbilityDef): Hex[] {

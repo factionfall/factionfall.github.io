@@ -1,6 +1,7 @@
-// Mist (GAME_DESIGN §6): it comes and lifts again after every so many rounds. While it lies there nobody reaches further than
+// How far everybody can see. Mist (GAME_DESIGN §6): it comes and lifts again after every so many rounds. While it lies there nobody reaches further than
 // they can see, neither with an attack nor with an ability. Everybody can count along.
 import type { BattleEvent } from "../commands.ts";
+import { type Hex, hexKey } from "../hex.ts";
 import type { Rules } from "../rules.ts";
 import type { BattleState } from "./state.ts";
 
@@ -12,6 +13,19 @@ export function sightIn({ mist }: Pick<BattleState, "mist">, round: number): num
 
 export const sightNow = (battle: Pick<BattleState, "mist" | "round">): number =>
   sightIn(battle, battle.round);
+
+/** Darkness lets one see their neighbours, see darken.ts. */
+export const DARK = 1;
+
+/** How far somebody on this hex reaches at most, with attacks and with abilities. `round`: missing = now. */
+export function sightAt(
+  battle: Pick<BattleState, "mist" | "round" | "shades">,
+  hex: Hex,
+  round = battle.round,
+): number {
+  const shade = battle.shades[hexKey(hex)];
+  return shade && shade.until >= round ? DARK : sightIn(battle, round);
+}
 
 /** Rounds until it comes or lifts, this one included. Null: never. */
 export const mistTurnsIn = ({ mist, round }: Pick<BattleState, "mist" | "round">): number | null =>

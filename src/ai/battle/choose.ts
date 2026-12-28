@@ -3,7 +3,7 @@
 import { applyBattle, legalBattleCommands } from "../../core/battle/apply.ts";
 import { type BattleState, findSquad, isStanding, type Side } from "../../core/battle/state.ts";
 import type { BattleCommand } from "../../core/commands.ts";
-import { distance, hexKey } from "../../core/hex.ts";
+import { distance, hexKey, sameHex } from "../../core/hex.ts";
 import { createRng, type Rng, type RngState } from "../../core/rng.ts";
 import { obstacleDef, type Rules, unitDef } from "../../core/rules.ts";
 import { boonNow } from "./boon.ts";
@@ -61,7 +61,7 @@ export function chooseBattleCommand(
       // Questions of their own, see giveUp.ts and order.ts
       if (first.type === "retreat" || first.type === "giveOrder") continue;
       if (first.type !== "moveSquad") {
-        if (!isIdleWall(rules, before, first)) add(first, before, first);
+        if (!isIdlePlace(rules, before, first)) add(first, before, first);
         continue;
       }
       const moved = applied(rules, before, first);
@@ -72,7 +72,7 @@ export function chooseBattleCommand(
         continue;
       }
       for (const action of legalBattleCommands(rules, moved))
-        if (action.type !== "giveOrder" && !isIdleWall(rules, moved, action)) add(first, moved, action);
+        if (action.type !== "giveOrder" && !isIdlePlace(rules, moved, action)) add(first, moved, action);
     }
     return plans;
   };
@@ -146,11 +146,23 @@ function pullsLever(rules: Rules, { obstacles }: BattleState, command: BattleCom
   return obstacle !== undefined && obstacleDef(rules, obstacle).lever !== undefined;
 }
 
-/** A wall that is not right in front of an enemy. There are too many places for one, and they would use up the whole budget. */
-function isIdleWall(rules: Rules, { active, squads }: BattleState, command: BattleCommand): boolean {
+/**
+ * A wall that is not right in front of an enemy, or darkness that nobody who shoots stands in the middle of. There are too many
+ * places for them, and they would use up the whole budget.
+ */
+function isIdlePlace(rules: Rules, { active, squads }: BattleState, command: BattleCommand): boolean {
   if (command.type !== "useAbility") return false;
   const squad = squads.find(({ id }) => id === active);
-  if (!squad || unitDef(rules, squad.unit).abilities?.[command.ability]?.use !== "raise") return false;
+  const use = squad && unitDef(rules, squad.unit).abilities?.[command.ability]?.use;
+  if (!squad || (use !== "raise" && use !== "darken")) return false;
+  if (use === "darken")
+    return !squads.some(
+      (other) =>
+        other.side !== squad.side &&
+        isStanding(other) &&
+        unitDef(rules, other.unit).range > 1 &&
+        sameHex(other.hex, command.target),
+    );
   return squads.every(
     (other) => other.side === squad.side || !isStanding(other) || distance(other.hex, command.target) > 1,
   );

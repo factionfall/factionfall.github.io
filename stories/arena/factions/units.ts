@@ -8,12 +8,12 @@ import { callEmber, raiseFallen } from "./summoned.ts";
 // Balanced: a wall in front, somebody who heals behind it
 const humans = [
   ranks({
-    ...{ id: "humans.swordsman", health: 29, attack: 10, armour: 2, speed: 3, initiative: 8, range: 1 },
+    ...{ id: "humans.swordsman", health: 28, attack: 10, armour: 2, speed: 3, initiative: 8, range: 1 },
     later: { use: "push", range: 1, distance: 1 },
   }),
   ranks({ id: "humans.crossbow", health: 20, attack: 9, armour: 1, speed: 3, initiative: 9, range: 4 }),
   ranks({
-    ...{ id: "humans.guard", health: 36, attack: 8, armour: 4, speed: 3, initiative: 5, range: 1 },
+    ...{ id: "humans.guard", health: 35, attack: 8, armour: 4, speed: 3, initiative: 5, range: 1 },
     ability: { use: "push", range: 1, distance: 2, reload: 1 },
   }),
   ranks({
@@ -22,12 +22,12 @@ const humans = [
     later: { use: "shield", range: 3, amount: 8, reload: 2 },
   }),
   ranks({
-    ...{ id: "humans.champion", health: 36, attack: 12, armour: 3, speed: 4, initiative: 10, range: 1 },
+    ...{ id: "humans.champion", health: 35, attack: 12, armour: 3, speed: 4, initiative: 10, range: 1 },
     later: { use: "push", range: 1, distance: 1 },
   }),
   // Skirmisher: strikes from two hexes, where nobody strikes back
   ranks({
-    ...{ id: "humans.lancer", health: 26, attack: 9, armour: 2, speed: 4, initiative: 10, range: 2 },
+    ...{ id: "humans.lancer", health: 25, attack: 9, armour: 2, speed: 4, initiative: 10, range: 2 },
     later: { use: "push", range: 2, distance: 1, reload: 1 },
   }),
   // Specialist: what the others of this faction cannot do
@@ -39,11 +39,12 @@ const humans = [
   // Far away, and lost as soon as somebody gets there
   ranks({
     ...{ id: "humans.archmage", health: 17, attack: 11, armour: 1, speed: 2, initiative: 6, range: 5 },
-    later: { use: "shield", range: 3, amount: 8, reload: 2 },
+    ability: { use: "ignite", range: 3, attacks: 2, harm: 6, reload: 2 },
+    later: { use: "chill", range: 3, attacks: 2, reload: 2 },
   }),
   // Colossus: slow, and takes two or three to bring down
   ranks({
-    ...{ id: "humans.goliath", health: 52, attack: 13, armour: 4, speed: 2, initiative: 3, range: 1 },
+    ...{ id: "humans.goliath", health: 51, attack: 13, armour: 4, speed: 2, initiative: 3, range: 1 },
     later: { use: "push", range: 1, distance: 2, reload: 1 },
   }),
 ];
@@ -52,13 +53,13 @@ const humans = [
 const orcs = [
   ranks({
     ...rage,
-    ...{ id: "orcs.brawler", health: 36, attack: 11, armour: 1, speed: 3, initiative: 7, range: 1 },
+    ...{ id: "orcs.brawler", health: 37, attack: 11, armour: 1, speed: 3, initiative: 7, range: 1 },
     later: { use: "push", range: 1, distance: 2, reload: 1 },
   }),
   ranks({
     ...rage,
     id: "orcs.thrower",
-    health: 23,
+    health: 24,
     attack: 11,
     armour: 1,
     speed: 3,
@@ -67,20 +68,20 @@ const orcs = [
   }),
   ranks({
     ...rage,
-    ...{ id: "orcs.basher", health: 40, attack: 9, armour: 2, speed: 3, initiative: 5, range: 1 },
+    ...{ id: "orcs.basher", health: 41, attack: 9, armour: 2, speed: 3, initiative: 5, range: 1 },
     ability: { use: "push", range: 1, distance: 3, reload: 2 },
     later: { use: "trap", range: 1, harm: 10, reload: 2 },
   }),
   ranks({
     ...rage,
-    ...{ id: "orcs.shaman", health: 19, attack: 7, armour: 1, speed: 3, initiative: 8, range: 3 },
+    ...{ id: "orcs.shaman", health: 20, attack: 7, armour: 1, speed: 3, initiative: 8, range: 3 },
     ability: { use: "poison", amount: 4, turns: 3 },
-    later: { use: "shield", range: 3, amount: 7, reload: 2 },
+    later: { use: "scare", range: 3, distance: 2, reload: 2 },
   }),
   ranks({
     ...rage,
     id: "orcs.berserker",
-    health: 35,
+    health: 36,
     attack: 16,
     armour: 1,
     speed: 4,
@@ -89,23 +90,23 @@ const orcs = [
   }),
   ranks({
     ...rage,
-    ...{ id: "orcs.hunter", health: 27, attack: 10, armour: 1, speed: 4, initiative: 9, range: 2 },
+    ...{ id: "orcs.hunter", health: 28, attack: 10, armour: 1, speed: 4, initiative: 9, range: 2 },
     later: { use: "pull", range: 3, distance: 1, reload: 1 },
   }),
   ranks({
     ...rage,
-    ...{ id: "orcs.brewer", health: 29, attack: 8, armour: 1, speed: 3, initiative: 6, range: 1 },
+    ...{ id: "orcs.brewer", health: 30, attack: 8, armour: 1, speed: 3, initiative: 6, range: 1 },
     ability: { use: "heal", range: 2, amount: 9 },
     later: { use: "shield", range: 2, amount: 7, reload: 2 },
   }),
   ranks({
     ...rage,
-    ...{ id: "orcs.hurler", health: 21, attack: 13, armour: 1, speed: 2, initiative: 4, range: 4 },
+    ...{ id: "orcs.hurler", health: 22, attack: 13, armour: 1, speed: 2, initiative: 4, range: 4 },
     later: { use: "push", range: 3, distance: 1, reload: 1 },
   }),
   ranks({
     ...rage,
-    ...{ id: "orcs.troll", health: 58, attack: 15, armour: 1, speed: 2, initiative: 4, range: 1 },
+    ...{ id: "orcs.troll", health: 60, attack: 15, armour: 1, speed: 2, initiative: 4, range: 1 },
     ability: { use: "heal", range: 0, amount: 10, reload: 2 },
   }),
 ];
@@ -113,39 +114,39 @@ const orcs = [
 // First to act and hard to catch, but they fall quickly. Pull single enemies out of the line
 const darkelves = [
   ranks({
-    ...{ id: "darkelves.blade", health: 28, attack: 11, armour: 2, speed: 4, initiative: 11, range: 1 },
+    ...{ id: "darkelves.blade", health: 27, attack: 11, armour: 2, speed: 4, initiative: 11, range: 1 },
     later: { use: "poison", amount: 3, turns: 2, reload: 1 },
   }),
   ranks({
-    ...{ id: "darkelves.archer", health: 20, attack: 10, armour: 1, speed: 3, initiative: 11, range: 4 },
+    ...{ id: "darkelves.archer", health: 19, attack: 10, armour: 1, speed: 3, initiative: 11, range: 4 },
     later: { use: "poison", amount: 3, turns: 3, reload: 2 },
   }),
   ranks({
-    ...{ id: "darkelves.warden", health: 32, attack: 9, armour: 3, speed: 3, initiative: 8, range: 1 },
+    ...{ id: "darkelves.warden", health: 31, attack: 9, armour: 3, speed: 3, initiative: 8, range: 1 },
     ability: { use: "pull", range: 3, distance: 2, reload: 1 },
     later: { use: "trap", range: 1, harm: 10, reload: 2 },
   }),
   ranks({
-    ...{ id: "darkelves.witch", health: 23, attack: 10, armour: 1, speed: 3, initiative: 10, range: 3 },
+    ...{ id: "darkelves.witch", health: 22, attack: 10, armour: 1, speed: 3, initiative: 10, range: 3 },
     ability: { use: "push", range: 3, distance: 2, reload: 1 },
-    later: { use: "poison", amount: 4, turns: 3, reload: 1 },
+    later: { use: "darken", range: 4, radius: 2, rounds: 1, reload: 2 },
   }),
-  ranks({ id: "darkelves.assassin", health: 35, attack: 16, armour: 2, speed: 5, initiative: 13, range: 1 }),
+  ranks({ id: "darkelves.assassin", health: 34, attack: 16, armour: 2, speed: 5, initiative: 13, range: 1 }),
   ranks({
-    ...{ id: "darkelves.knifer", health: 26, attack: 11, armour: 1, speed: 5, initiative: 13, range: 2 },
+    ...{ id: "darkelves.knifer", health: 25, attack: 11, armour: 1, speed: 5, initiative: 13, range: 2 },
     later: { use: "poison", amount: 3, turns: 2, reload: 1 },
   }),
   ranks({
-    ...{ id: "darkelves.weaver", health: 22, attack: 8, armour: 1, speed: 3, initiative: 9, range: 3 },
+    ...{ id: "darkelves.weaver", health: 21, attack: 8, armour: 1, speed: 3, initiative: 9, range: 3 },
     ability: { use: "barrier", range: 2, spread: 1, rounds: 1, reload: 2 },
     later: { use: "shield", range: 3, amount: 7, reload: 2 },
   }),
   ranks({
-    ...{ id: "darkelves.nighthunter", health: 16, attack: 12, armour: 0, speed: 3, initiative: 9, range: 5 },
+    ...{ id: "darkelves.nighthunter", health: 15, attack: 12, armour: 0, speed: 3, initiative: 9, range: 5 },
     later: { use: "poison", amount: 4, turns: 2, reload: 2 },
   }),
   ranks({
-    ...{ id: "darkelves.obsidian", health: 46, attack: 13, armour: 4, speed: 3, initiative: 7, range: 1 },
+    ...{ id: "darkelves.obsidian", health: 44, attack: 13, armour: 4, speed: 3, initiative: 7, range: 1 },
     ability: { use: "pull", range: 3, distance: 2, reload: 2 },
   }),
 ];
@@ -169,7 +170,11 @@ const demons = [
     ability: { use: "pull", range: 4, distance: 3, reload: 1 },
     later: callEmber,
   }),
-  ranks({ id: "demons.fiend", health: 38, attack: 14, armour: 2, speed: 4, initiative: 9, range: 1 }),
+  // Every fire is a door to it: those of its own people, and those that others light
+  ranks({
+    ...{ id: "demons.fiend", health: 35, attack: 14, armour: 2, speed: 4, initiative: 9, range: 1 },
+    firewalks: true,
+  }),
   ranks({
     ...{ id: "demons.lasher", health: 28, attack: 9, armour: 1, speed: 5, initiative: 10, range: 2 },
     later: { use: "pull", range: 3, distance: 1, reload: 1 },
@@ -192,41 +197,41 @@ const demons = [
 // Slow and hard to hurt. Bombs instead of magic. Only they stun and raise walls of rock
 const dwarves = [
   ranks({
-    ...{ id: "dwarves.axeman", health: 35, attack: 11, armour: 3, speed: 3, initiative: 6, range: 1 },
+    ...{ id: "dwarves.axeman", health: 37, attack: 11, armour: 3, speed: 3, initiative: 6, range: 1 },
     later: { use: "stun", range: 1, reload: 3 },
   }),
-  ranks({ id: "dwarves.marksman", health: 23, attack: 9, armour: 2, speed: 3, initiative: 7, range: 4 }),
+  ranks({ id: "dwarves.marksman", health: 24, attack: 9, armour: 2, speed: 3, initiative: 7, range: 4 }),
   ranks({
-    ...{ id: "dwarves.shieldbearer", health: 39, attack: 9, armour: 4, speed: 2, initiative: 4, range: 1 },
+    ...{ id: "dwarves.shieldbearer", health: 41, attack: 9, armour: 4, speed: 2, initiative: 4, range: 1 },
     ability: { use: "raise", obstacle: "rocks", range: 3, spread: 1, rounds: 1, reload: 2 },
     later: { use: "push", range: 1, distance: 1 },
   }),
   ranks({
-    ...{ id: "dwarves.runesmith", health: 26, attack: 7, armour: 2, speed: 3, initiative: 6, range: 2 },
+    ...{ id: "dwarves.runesmith", health: 27, attack: 7, armour: 2, speed: 3, initiative: 6, range: 2 },
     ability: { use: "shield", range: 3, amount: 9, reload: 1 },
     later: { use: "heal", range: 2, amount: 8 },
   }),
   ranks({
-    ...{ id: "dwarves.bombardier", health: 27, attack: 9, armour: 1, speed: 3, initiative: 5, range: 1 },
+    ...{ id: "dwarves.bombardier", health: 28, attack: 9, armour: 1, speed: 3, initiative: 5, range: 1 },
     ability: { use: "blast", range: 4, radius: 1, attack: 10, reload: 2 },
     later: { use: "trap", range: 1, harm: 12, reload: 2 },
   }),
   ranks({
-    ...{ id: "dwarves.hammerer", health: 28, attack: 10, armour: 3, speed: 3, initiative: 8, range: 2 },
+    ...{ id: "dwarves.hammerer", health: 29, attack: 10, armour: 3, speed: 3, initiative: 8, range: 2 },
     ability: { use: "stun", range: 2, reload: 3 },
     later: { use: "push", range: 2, distance: 1, reload: 1 },
   }),
   ranks({
-    ...{ id: "dwarves.hookman", health: 32, attack: 9, armour: 3, speed: 3, initiative: 6, range: 1 },
+    ...{ id: "dwarves.hookman", health: 34, attack: 9, armour: 3, speed: 3, initiative: 6, range: 1 },
     ability: { use: "pull", range: 3, distance: 2, reload: 1 },
     later: { use: "push", range: 1, distance: 2, reload: 1 },
   }),
   ranks({
-    ...{ id: "dwarves.cannoneer", health: 22, attack: 12, armour: 2, speed: 2, initiative: 3, range: 5 },
+    ...{ id: "dwarves.cannoneer", health: 23, attack: 12, armour: 2, speed: 2, initiative: 3, range: 5 },
     later: { use: "blast", range: 4, radius: 1, attack: 10, reload: 2 },
   }),
   ranks({
-    ...{ id: "dwarves.golem", health: 58, attack: 12, armour: 5, speed: 2, initiative: 2, range: 1 },
+    ...{ id: "dwarves.golem", health: 61, attack: 12, armour: 5, speed: 2, initiative: 2, range: 1 },
     later: { use: "shield", range: 0, amount: 10, reload: 2 },
   }),
 ];
@@ -234,12 +239,12 @@ const dwarves = [
 // Many small wounds that go on hurting, and somebody who mends the bones
 const necromancers = [
   ranks({
-    ...{ id: "necromancers.skeleton", health: 31, attack: 10, armour: 2, speed: 3, initiative: 8, range: 1 },
+    ...{ id: "necromancers.skeleton", health: 30, attack: 10, armour: 2, speed: 3, initiative: 8, range: 1 },
     later: { use: "poison", amount: 3, turns: 2, reload: 1 },
   }),
   ranks({ id: "necromancers.archer", health: 20, attack: 9, armour: 1, speed: 3, initiative: 9, range: 4 }),
   ranks({
-    ...{ id: "necromancers.boneguard", health: 36, attack: 9, armour: 4, speed: 3, initiative: 5, range: 1 },
+    ...{ id: "necromancers.boneguard", health: 35, attack: 9, armour: 4, speed: 3, initiative: 5, range: 1 },
     ability: { use: "push", range: 1, distance: 2, reload: 1 },
     later: { use: "trap", range: 1, harm: 8, reload: 2 },
   }),
@@ -249,16 +254,16 @@ const necromancers = [
     later: { use: "heal", range: 3, amount: 9 },
   }),
   ranks({
-    ...{ id: "necromancers.reaper", health: 38, attack: 15, armour: 2, speed: 3, initiative: 9, range: 1 },
+    ...{ id: "necromancers.reaper", health: 37, attack: 15, armour: 2, speed: 3, initiative: 9, range: 1 },
     later: { use: "pull", range: 3, distance: 2, reload: 1 },
   }),
   // The vampire. Its id is from when it was a wraith that poisoned from two hexes away
   ranks({
-    ...{ id: "necromancers.wraith", health: 26, attack: 12, armour: 1, speed: 5, initiative: 11, range: 1 },
+    ...{ id: "necromancers.wraith", health: 25, attack: 12, armour: 1, speed: 5, initiative: 11, range: 1 },
     drains: 50,
   }),
   ranks({
-    ...{ id: "necromancers.plague", health: 26, attack: 8, armour: 1, speed: 3, initiative: 6, range: 2 },
+    ...{ id: "necromancers.plague", health: 25, attack: 8, armour: 1, speed: 3, initiative: 6, range: 2 },
     ability: { use: "blast", range: 3, radius: 1, attack: 8, reload: 2 },
     later: { use: "poison", amount: 4, turns: 3, reload: 1 },
   }),
@@ -267,7 +272,7 @@ const necromancers = [
     later: { use: "shield", range: 3, amount: 8, reload: 2 },
   }),
   ranks({
-    ...{ id: "necromancers.bonegiant", health: 54, attack: 14, armour: 2, speed: 2, initiative: 3, range: 1 },
+    ...{ id: "necromancers.bonegiant", health: 53, attack: 14, armour: 2, speed: 2, initiative: 3, range: 1 },
     later: { use: "poison", amount: 4, turns: 2, reload: 1 },
   }),
 ];

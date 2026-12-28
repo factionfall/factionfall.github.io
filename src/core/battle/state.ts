@@ -34,6 +34,8 @@ export type Squad = {
   readonly ward: number;
   /** Percent more damage with its next attack, see force.ts. */
   readonly boost: number;
+  /** Burns or freezes for so many more attacks, see weapon.ts. `harm` 0: it is ice. */
+  readonly weapon: { readonly attacks: number; readonly harm: number } | null;
   /** Own turns for which it has gathered force. 0 for everybody who does not. */
   readonly charge: number;
   /** Hurts at the start of its next `turns` turns. */
@@ -58,6 +60,9 @@ export type Barriers = Readonly<Record<HexKey, Barrier>>;
 /** `until`: the last round in which it burns. */
 export type Fire = { readonly harm: number; readonly until: number };
 export type Fires = Readonly<Record<HexKey, Fire>>;
+
+/** `until`: the last round in which it is dark there, for both sides. */
+export type Shade = { readonly until: number };
 
 /** Set by one side, for the other. */
 export type Trap = { readonly side: Side; readonly harm: number };
@@ -116,6 +121,8 @@ export type BattleState = {
   /** Hexes that burn: they hurt both sides. */
   readonly fires: Fires;
   readonly traps: Traps;
+  /** Hexes from which nobody reaches further than their neighbours, see darken.ts. */
+  readonly shades: Readonly<Record<HexKey, Shade>>;
   /** Null: only routing everybody wins. */
   readonly goal: Goal | null;
   /** Null: the edge stays as it is. */
@@ -140,6 +147,8 @@ export type BattleState = {
   readonly orders: Readonly<Record<Side, number>>;
   /** Which one that is, by id. Null: the first of the faction. */
   readonly calls: Readonly<Record<Side, string | null>>;
+  /** How much courage each side has gathered, see morale.ts. Stays 0 for a faction that has none. */
+  readonly morale: Readonly<Record<Side, number>>;
   /** Null: everybody is there from the beginning. */
   readonly waves: Waves | null;
   /** The last round in which the attackers can win. Null: they have all the time in the world. */
@@ -202,6 +211,8 @@ export type BattleSetup = {
         readonly squads: readonly Placement[];
         /** Id of the order it can give. Missing = the first of the faction. */
         readonly order?: string | undefined;
+        /** With which it begins, see morale.ts. Missing = none. */
+        readonly morale?: number | undefined;
       }
     >
   >;
@@ -218,7 +229,7 @@ export const squadOf = (rules: Rules, side: Side, { silence = 0, ...squad }: Pla
   countered: false,
   shield: squad.shield ?? 0,
   ...{ ward: 0, boost: 0, charge: 0 },
-  ...{ poison: null, stun: null, origin: null },
+  ...{ poison: null, stun: null, origin: null, weapon: null },
   reload: (unitDef(rules, squad.unit).abilities ?? []).map(() => (silence > 0 ? silence + 1 : 0)),
   power: (heroDef(rules, squad.unit)?.power ?? 0) + (squad.power ?? 0),
 });
@@ -272,6 +283,7 @@ export function startBattle(rules: Rules, setup: BattleSetup): BattleState {
     crumbles: {},
     fires: {},
     traps: {},
+    shades: {},
     goal: setup.goal ? { ...setup.goal, points: { attacker: 0, defender: 0 } } : null,
     closing: setup.closing ?? null,
     captains: captains ?? null,
@@ -284,6 +296,7 @@ export function startBattle(rules: Rules, setup: BattleSetup): BattleState {
     spoils: { attacker: {}, defender: {} },
     orders: { attacker: setup.orders ?? 0, defender: setup.orders ?? 0 },
     calls: { attacker: attacker.order ?? null, defender: defender.order ?? null },
+    morale: { attacker: attacker.morale ?? 0, defender: defender.morale ?? 0 },
     waves: setup.waves ?? null,
     deadline: puzzle ? 1 : null,
     // Its first turn has begun already, so everything it can do is one turn nearer (startTurn() in effects.ts)

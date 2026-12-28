@@ -30,6 +30,7 @@ export function squadFacts(story: StoryPack, squad: Squad, battle: Pick<BattleSt
   if (squad.ward > 0) facts.push(t("squad.ward", { hits: squad.ward }));
   const force = forceOf(story, squad);
   if (force > 0) facts.push(t("squad.force", { times: timesText(force) }));
+  if (squad.weapon) facts.push(t(squad.weapon.harm > 0 ? "squad.ignited" : "squad.chilled", squad.weapon));
   const fervour = fervourOf(story, battle, squad);
   if (fervour > 0) facts.push(t("squad.fervourNow", { percent: fervour }));
   if (squad.poison) facts.push(t("squad.poison", squad.poison));
@@ -62,6 +63,7 @@ export function skillTexts(story: StoryPack, unit: string): string[] {
     fury,
     drains,
     fervour,
+    firewalks,
     upheaval,
     omen,
   } = unitDef(story, unit);
@@ -72,6 +74,7 @@ export function skillTexts(story: StoryPack, unit: string): string[] {
     ...(fury ? [t("squad.fury", { percent: fury })] : []),
     ...(drains ? [t("squad.drains", { percent: drains })] : []),
     ...(fervour ? [t("squad.fervour", { ...fervour })] : []),
+    ...(firewalks ? [t("squad.firewalks")] : []),
     ...(upheaval ? [upheavalText(story, upheaval)] : []),
     ...(omen ? [t("squad.omen", { ...omen })] : []),
     ...(heroDef(story, unit)?.spells ?? []).map(
@@ -116,6 +119,10 @@ function effectText(story: Pick<StoryPack, "texts" | "units">, ability: AbilityD
       return t("abilityInfo.poison", { amount: ability.amount, turns: ability.turns });
     case "stun":
       return t("abilityInfo.stun");
+    case "scare":
+      return t("abilityInfo.scare", { distance: ability.distance });
+    case "darken":
+      return t("abilityInfo.darken", { radius: ability.radius, rounds: ability.rounds });
     case "summon": {
       const { health = 0, attack = 0 } = story.units.find(({ id }) => id === ability.unit) ?? {};
       return t(ability.fallen ? "abilityInfo.raiseFallen" : "abilityInfo.summon", {
@@ -131,6 +138,10 @@ function effectText(story: Pick<StoryPack, "texts" | "units">, ability: AbilityD
       });
     case "rouse":
       return t("abilityInfo.rouse", { times: timesText(ability.percent) });
+    case "ignite":
+      return t("abilityInfo.ignite", { attacks: ability.attacks, harm: ability.harm });
+    case "chill":
+      return t("abilityInfo.chill", { attacks: ability.attacks });
     case "ward":
       return t("abilityInfo.ward", { hits: ability.hits });
     case "trap":

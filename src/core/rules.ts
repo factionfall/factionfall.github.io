@@ -1,6 +1,7 @@
 // The loaded story as the rules see it: without texts and look, so that neither can influence a game.
 import type {
   BuildingDef,
+  FactionDef,
   FindDef,
   HeirloomDef,
   HeroDef,
@@ -36,6 +37,7 @@ export const kindOf = (unit: string): string => unit.split(/[+~]/)[0] ?? unit;
 /** Null: it carries nothing. */
 export const itemOf = (unit: string): string | null => unit.split(CARRIES)[1] ?? null;
 
+export const factionDef = (rules: Rules, id: string): FactionDef => find("faction", rules.factions, id);
 export const itemDef = (rules: Rules, id: string): ItemDef => find("item", rules.items ?? [], id);
 export const perkDef = (rules: Rules, id: string): PerkDef => find("perk", rules.perks ?? [], id);
 
