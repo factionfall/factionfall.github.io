@@ -26,9 +26,12 @@ if (isMainThread) {
   helpFrom(import.meta.url);
   await main().catch((error) => fail(error.message));
 } else {
-  const { dir, map, seed, until, values } = workerData;
+  const { dir, map, seed, until, values, ids } = workerData;
   const rules = await readPack(dir);
+  const known = new Map(rules.battles.map((def) => [def.id, def]));
   workOn((index) => {
+    // The check of those that are there already
+    if (ids) return judge(rules, known.get(ids[index]));
     if (Date.now() > until) return null;
     const { def, pack } = candidate(rules, map, seed * MANY + index, FEW, values.unit);
     if (!def) return { why: "nothing to gain" };
@@ -87,10 +90,12 @@ async function main() {
   const puzzles = rules.battles.filter(({ id, puzzle }) => puzzle && (!values.only || id === values.only));
   if (puzzles.length === 0) throw new Error("No such puzzle");
   let bad = 0;
-  for (const def of puzzles) {
-    const found = judge(rules, def);
+  const ids = puzzles.map(({ id }) => id);
+  const all = await inThreads(import.meta.url, { dir, ids }, ids.length);
+  for (const [index, found] of all.entries()) {
+    if (!found) throw new Error(`No answer for ${ids[index]}`);
     if (found.lines === 0 || found.idle) bad++;
-    console.log(`${def.id.padEnd(16)} ${judged(found)}`);
+    console.log(`${ids[index].padEnd(16)} ${judged(found)}`);
     if (values.line) console.log(found.steps.map((step) => `  ${step}`).join("\n"));
   }
   if (bad > 0) throw new Error(`${bad} cannot be solved, or without all squads`);
