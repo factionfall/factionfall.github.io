@@ -4,6 +4,7 @@ import type { Save } from "../core/save.ts";
 import { pack, unpack } from "./packing.ts";
 import { type SaveInfo, surplus } from "./saveList.ts";
 
+// The first name of the game. It stays, because a database cannot be renamed
 const NAME = "herotactics-saves";
 const [INFO, DATA] = ["info", "data"];
 

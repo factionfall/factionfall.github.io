@@ -1,7 +1,7 @@
 import type { en } from "./en.ts";
 
 export const de = {
-  "title.page": "Herotactics – kostenlose rundenbasierte Hex-Kämpfe im Browser",
+  "title.page": "Factionfall – kostenlose rundenbasierte Hex-Kämpfe im Browser",
   "title.tagline": "Rundenstrategie: eine Engine, viele Welten",
   "title.stories": "Wähle eine Story",
   "title.play": "Spielen",
@@ -17,6 +17,11 @@ export const de = {
   "title.stageOff": "Figuren anhalten",
   "title.stageOn": "Figuren spielen lassen",
   "title.meter": "Messwerte anzeigen (Bildrate, Speicher)",
+  "moved.title": "Welcher Spielstand gilt?",
+  "moved.text":
+    "Du bringst einen Spielstand aus Herotactics mit, aber hier gibt es schon einen. Nur einer davon kann weitergehen.",
+  "moved.take": "Den aus Herotactics nehmen",
+  "moved.keep": "Den hier behalten",
   "recommend.button": "Spiel empfehlen",
   "recommend.text":
     "Kostenlose rundenbasierte Hex-Kämpfe im Browser. Ohne Werbung, ohne Konto, auch offline.",
@@ -24,7 +29,7 @@ export const de = {
   "recommend.byHand": "Dein Browser erlaubt das Kopieren nicht. Hier ist der Link:",
   "donate.title": "Das Spiel unterstützen",
   "donate.text":
-    "Herotactics ist kostenlos, ohne Werbung und ohne Tracking. Wenn es dir Spaß macht, kannst du die Entwicklung unterstützen.",
+    "Factionfall ist kostenlos, ohne Werbung und ohne Tracking. Wenn es dir Spaß macht, kannst du die Entwicklung unterstützen.",
   "donate.paypal": "Per PayPal spenden",
   "donate.note": "Spenden schaltet nichts frei. Alles bleibt für alle kostenlos.",
   "donate.hint": "Turnier gewonnen! Wenn dir das Spiel Spaß macht, kannst du die Entwicklung unterstützen.",
@@ -55,7 +60,7 @@ export const de = {
   "online.play": "Weiterspielen",
   "online.look": "Ansehen",
   "online.invite": "Einladen",
-  "online.inviteText": "Spiel Herotactics gegen mich! Ort: {place}. Lass dir so viel Zeit, wie du magst.",
+  "online.inviteText": "Spiel Factionfall gegen mich! Ort: {place}. Lass dir so viel Zeit, wie du magst.",
   "online.invited": "{name} lädt dich ein",
   "online.host": "{name} spielt {faction}",
   "online.name": "Dein Name",
@@ -83,7 +88,7 @@ export const de = {
   "online.elsewhereInfo":
     "Dieser Browser ist deine Eintrittskarte zu deinen Partien. Schick dir diesen Link selbst und öffne ihn auf dem anderen Gerät. Wer ihn hat, spielt als du: Behalte ihn für dich.",
   "online.elsewhereSend": "Link für mich",
-  "online.elsewhereText": "Meine Partien in Herotactics. Nur für mich!",
+  "online.elsewhereText": "Meine Partien in Factionfall. Nur für mich!",
   "online.personTitle": "Hier weiterspielen?",
   "online.personAsk":
     "Dieser Browser hat dann die Partien der Person, zu der der Link gehört. Partien, die hier vorher begonnen wurden, verschwinden aus der Liste.",
@@ -324,7 +329,7 @@ export const de = {
   "daily.other": "Dein Gegner: {other}",
   "daily.share": "Freunde herausfordern",
   "daily.challenge":
-    "Herotactics, Kampf des Tages ({date}): {own} gegen {other}, {place}. {result}. Schaffst du mehr?",
+    "Factionfall, Kampf des Tages ({date}): {own} gegen {other}, {place}. {result}. Schaffst du mehr?",
   "free.title": "Freier Kampf",
   "free.info":
     "Ein einzelner Kampf, beide Seiten mit denselben Rollen. Alles ist freigeschaltet, zu gewinnen gibt es nichts als die Ehre. Dein Turnier bleibt, wie es ist.",
@@ -365,7 +370,7 @@ export const de = {
   "onslaught.won": "Alle {all} Wellen geschlagen, {routed} Gegner besiegt",
   "onslaught.lost": "Bis Welle {wave} von {all}, {routed} Gegner besiegt",
   "onslaught.record": "So weit warst du mit dieser Fraktion noch nie!",
-  "onslaught.challenge": "Herotactics, Ansturm mit {own}: {result}. Schaffst du mehr?",
+  "onslaught.challenge": "Factionfall, Ansturm mit {own}: {result}. Schaffst du mehr?",
   "free.last": "Letzter Kampf:",
   "free.sameAgain": "Noch einmal genau so",
   "challenge.title": "Herausforderung",
@@ -383,7 +388,7 @@ export const de = {
   "challenge.broken":
     "Diese Herausforderung passt nicht zu deiner Version des Spiels, oder der Link ist unvollständig.",
   "challenge.text":
-    "Herotactics: {own} gegen {other}, {place}. {result}. Derselbe Kampf wartet auf dich. Schaffst du mehr?",
+    "Factionfall: {own} gegen {other}, {place}. {result}. Derselbe Kampf wartet auf dich. Schaffst du mehr?",
   "ladder.faction": "Wen führst du?",
   "ladder.level": "Wie stark ist der Gegner?",
   "ladder.health": "Leben {health}",

@@ -1,6 +1,6 @@
 ---
 name: session-end
-description: Close a Herotactics work session so that a fresh one can continue cheaply – run checks, replace docs/STATUS.md, tick docs/ROADMAP.md, commit. Use when a task is finished, before committing, or for "fertig", "abschließen", "Session beenden".
+description: Close a Factionfall work session so that a fresh one can continue cheaply – run checks, replace docs/STATUS.md, tick docs/ROADMAP.md, commit. Use when a task is finished, before committing, or for "fertig", "abschließen", "Session beenden".
 ---
 
 # Session end

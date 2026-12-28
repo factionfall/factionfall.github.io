@@ -82,7 +82,7 @@ async function showSaves(story: StoryPack, stage: Stage, notice: SavesNotice = n
   };
   const screen = savesScreen(story, entries ?? [], entries ? notice : "forbidden", forgetsSaves(), {
     onExport({ id, day }) {
-      const name = `herotactics-${story.id}-${t("world.day", { day }).replace(/\W+/g, "-")}.json`;
+      const name = `factionfall-${story.id}-${t("world.day", { day }).replace(/\W+/g, "-")}.json`;
       saves
         .load(id)
         .then((save) => (save ? offerFile(name, JSON.stringify(save)) : again("gone")))

@@ -1,4 +1,4 @@
-# Herotactics – Architecture
+# Factionfall – Architecture
 
 Status: draft 0.1 (2026-12-22), nothing implemented yet. What the game is: [GAME_DESIGN.md](GAME_DESIGN.md);
 order of work: [ROADMAP.md](ROADMAP.md).
@@ -195,7 +195,7 @@ what one side must not know kept from the other.
   take the free seat.
 - **News:** one question to the server stays open for all games of a player (`platform/gameNews.ts`) and is answered with the next change. That passes every proxy, and the key stays
   in a header.
-- **The program also delivers the game** and marks the page (`<meta name="herotactics-server">`), so that the game on GitHub Pages never asks for a server. That page cannot use one anyway:
+- **The program also delivers the game** and marks the page (`<meta name="factionfall-server">`), so that the game on GitHub Pages never asks for a server. That page cannot use one anyway:
   browsers block access from `https` to an unencrypted address in the LAN. No service worker there: the game needs the server, and an update must reach everybody at once.
 - **Storage:** one file per game, written anew and renamed with each change; a change counts only once it is on the disk.
 - **Checks:** `npm run test:server` (Go), `npm run online` (real server, two browsers, a restart in the middle).
@@ -356,7 +356,7 @@ counted separately, and their counter restarts with every use [3]. Therefore:
 **Offline:** `sw.js` stores all files of the program; each story is stored separately with its own hash, so an update loads only changed ones. The build writes the list and a hash over the content into it (approach from
 free-language-learning-app). The game shows "ready for offline play" per story, only once everything of it is there. The title screen asks `version.json`
 for the number of the newest version and loads it **only after "Update now"**, never in the background and never in the middle of a game: the install of a new worker fails until the page has left a
-note in the cache `herotactics-update` (D107). Without that cache the page is from before 0.40 and cannot ask, so its update loads as it used to. `npm run offline` plays through all of this.
+note in the cache `factionfall-update` (D107). Without that cache the page is from before 0.40 and cannot ask, so its update loads as it used to. `npm run offline` plays through all of this.
 
 ## 9. Publishing on GitHub Pages
 
@@ -366,10 +366,10 @@ Same approach as free-language-learning-app, one size smaller:
 - **`pages.yml`** only on tags `v*` and by hand: check, build, deploy `dist/`. An ordinary push never changes the live game.
 - The same tag builds the server for all systems (`npm run server -- --all`) and attaches it to a GitHub release. The title screen links to the files of the latest one.
 - Actions pinned to commit hashes, minimal permissions. Only the jobs that deploy and release may write, and they run no code of ours.
-- Address: `https://herotactics.github.io/`. Pages serves the root only from a repository named `herotactics.github.io` (D20). Vite uses **relative paths** (`base: "./"`), so the same build
+- Address: `https://factionfall.github.io/`. Pages serves the root only from a repository named `factionfall.github.io` (D20). Vite uses **relative paths** (`base: "./"`), so the same build
   also runs in a native shell or on itch.io.
-- **Shared origin:** all projects under `herotactics.github.io` share browser storage. All names therefore start with
-  `herotactics-`. The service worker sits at the root, so its scope also covers any later project page of the organization.
+- **Shared origin:** all projects under `factionfall.github.io` share browser storage. All names therefore start with
+  `factionfall-`. The service worker sits at the root, so its scope also covers any later project page of the organization.
 
 **Being found:** `index.html` holds description, link preview, facts as JSON-LD and a text for readers without JavaScript; `public/` holds `robots.txt`, `sitemap.xml`,
 `llms.txt` (summary for agents) and `pictures/` (`npm run pictures`). The service worker does not store them (`FOR_OTHERS` in `scripts/lib/sw.mjs`). When something
@@ -472,15 +472,15 @@ New decision = new line. Reversed ones stay and point to their replacement.
 | D9 | Agent log is `docs/STATUS.md` + git, no session folders | Less to read and write per session |
 | D10 | Public repository | Open source, and free GitHub Pages needs it (§9) |
 | D11 | Apache-2.0 for code, CC BY 4.0 for our own images, sounds, story and game texts | Free to reuse with credit; same code license as free-language-learning-app |
-| D12 | The name is "Herotactics" | Web address and save names depend on it (§9) |
+| D12 | The name is "Factionfall" | Web address and save names depend on it (§9) |
 | D13 | Program = engine, every story = data pack with its own factions, units, rules in detail and look | Different stories with the same program (§7) |
 | D14 | AI is ordinary code, no language model | Offline, free, no API key, repeatable (§6) |
 | D15 | Each faction is controlled by a human or the AI; hot seat on one device | Needs no server; the AI can fill in for anyone (§5.1) |
 | D16 | LAN play through a host program that also delivers the game. In Node with the rules inside: replaced by D17 | Browsers cannot accept connections. WebRTC without a server would need codes exchanged by hand for every player (§5.1) |
 | D17 | The LAN host is a relay in Go; rules and AI stay in the hosting player's browser | One small file per system, nothing to install, and the rules exist only once, in TypeScript (§5.1) |
 | D18 | Difficulty is set separately for world map and battles; battles get no bonuses on values | Players differ in what they find hard; the exact preview stays true (§6, GAME_DESIGN §7) |
-| D19 | Repository and game live in the GitHub organization `herotactics` | Own web address, so storage is no longer shared with the maintainer's other projects (§9) |
-| D20 | The repository is named `herotactics.github.io` | Only then is the game at the root of the address, without a subfolder (§9) |
+| D19 | Repository and game live in the GitHub organization `factionfall` | Own web address, so storage is no longer shared with the maintainer's other projects (§9) |
+| D20 | The repository is named `factionfall.github.io` | Only then is the game at the root of the address, without a subfolder (§9) |
 | D21 | Map and board are seen at an angle and can be turned, with height as raised columns; hexes, rules and the text board stay as they are. Squads and marks are never hidden by high ground | Height can be seen at a glance; what matters for a decision stays visible |
 | D22 | Figures are solids on joints, computed and drawn on a canvas in the browser; no sprite sheets, no 3D library | Correct from every side, also while the map turns; a few KB per unit; without a graphic artist (§7.3) |
 | D23 | 15 % luck on damage in combat, on trial; the preview names both ends | Battles should stay exciting after many games; small enough that a plan still decides (GAME_DESIGN §6, §10) |
@@ -587,6 +587,7 @@ New decision = new line. Reversed ones stay and point to their replacement.
 | D124 | The reference in the game (`src/ui/bookScreen.ts`) is made from the pack, with the same functions that describe a hex in battle | A second set of texts would soon say something else than the game does. Only abilities and the basic rules have texts of their own, with the numbers from `core` |
 | D125 | Being stunned is a value of the squad (`stun`: "coming", "over", null). The lost turn runs through `startTurn()` and the end of a turn inside `nextTurn()`, with an event of its own (`turnLost`). `steady` covers it as well. Save version 20 | Whoever takes the squad out of the order instead would have to repeat poison, reloading and ground. "over" is all that is needed so that two fighters cannot keep somebody out for a whole battle |
 | D126 | A wall that somebody raises is an ordinary obstacle of the story. The battle only remembers where and until when (`BattleState.crumbles`), in save version 20 as well. The AI considers only walls right in front of an enemy | Moving, shoving, shelter, blasts, the AI and the display know obstacles already. An entry whose obstacle has been swept away is simply forgotten. With every place on the board the AI used up its budget on walls and played worse |
+| D127 | From 1.3.0 the game is called Factionfall and lives at `factionfall.github.io`; before that it was Herotactics at `herotactics.github.io`. The old address only points here and sends what the browser stored there along in the link (`#moved=`, `src/platform/moved.ts`). Names of settings and caches begin with `factionfall-`, the server goes on in its old folder. The format of saves (`herotactics-save`) and the database (`herotactics-saves`) keep the first name | Browsers keep storage for each address on its own, and frames of another site do not see it, so only a link carries an army over. Files that somebody has kept must open for good |
 
 ## 16. Open questions for the maintainer
 

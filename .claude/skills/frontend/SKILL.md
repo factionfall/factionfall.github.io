@@ -1,6 +1,6 @@
 ---
 name: frontend
-description: Display and controls of Herotactics – Phaser scenes, animation, HTML menus, HUD, texts, touch and keyboard, accessibility, SVG artwork. Use for any change under src/view/, src/ui/ or src/i18n/, for "Oberfläche", "Menü", "Animation", "Grafik", "Icon".
+description: Display and controls of Factionfall – Phaser scenes, animation, HTML menus, HUD, texts, touch and keyboard, accessibility, SVG artwork. Use for any change under src/view/, src/ui/ or src/i18n/, for "Oberfläche", "Menü", "Animation", "Grafik", "Icon".
 ---
 
 # Display and controls

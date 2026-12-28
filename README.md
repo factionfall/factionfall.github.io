@@ -1,8 +1,8 @@
 <div align="center">
 
-<a href="https://herotactics.github.io/"><img src="docs/pictures/start.jpg" width="960" alt="Herotactics: the name in coloured letters, below it an orc, a skeleton and a king on a strip of grass" /></a>
+<a href="https://factionfall.github.io/"><img src="docs/pictures/start.jpg" width="960" alt="Factionfall: the name in coloured letters, below it an orc, a skeleton and a king on a strip of grass" /></a>
 
-### [▶ Play now](https://herotactics.github.io/)
+### [▶ Play now](https://factionfall.github.io/)
 
 Free, in the browser, on phone and computer. No account, no ads, no tracking. In English and German.
 
@@ -40,7 +40,7 @@ the spikes and pull the lever, or let lightning run through the pond they stand 
 ## Alone or together
 
 Play against the AI on four levels, take turns on one device, or play against friends over the network. For the network you need a small server of your own:
-[download one program](https://github.com/herotactics/herotactics.github.io/releases/latest) for macOS, Windows or Linux, start it, and invite your friends. They
+[download one program](https://github.com/factionfall/factionfall.github.io/releases/latest) for macOS, Windows or Linux, start it, and invite your friends. They
 need only a browser, and everybody can take as long as they like. [How it works](docs/SERVER.md)
 
 ## Good to know
@@ -54,7 +54,7 @@ need only a browser, and everybody can take as long as they like. [How it works]
 
 The program is an engine, and every story is a data pack with its own world, factions, units and look. The Arena is the one you can play. A second one,
 [The Great Ebb](docs/stories/great-ebb.md), rests for now: its last version with single battles is
-[0.32.0](https://github.com/herotactics/herotactics.github.io/tree/v0.32.0), the last one with its world map [0.31.0](https://github.com/herotactics/herotactics.github.io/tree/v0.31.0).
+[0.32.0](https://github.com/factionfall/factionfall.github.io/tree/v0.32.0), the last one with its world map [0.31.0](https://github.com/factionfall/factionfall.github.io/tree/v0.31.0).
 
 | Read | About |
 |---|---|

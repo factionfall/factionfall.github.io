@@ -33,7 +33,7 @@ var (
 )
 
 // Tells the page that there is a server to ask (src/platform/server.ts).
-const mark = `<meta name="herotactics-server" content="1" />`
+const mark = `<meta name="factionfall-server" content="1" />`
 
 type file struct {
 	content []byte

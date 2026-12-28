@@ -4,9 +4,9 @@ Thank you for wanting to help. German is welcome too: write in the language you 
 
 ## Without writing code
 
-- **Something is broken?** [Report it](https://github.com/herotactics/herotactics.github.io/issues/new?template=bug.yml). For a battle that went wrong, attach its file: it replays the battle move by move. You find it at the end of the battle.
-- **An idea, or something that is no fun?** [Tell us](https://github.com/herotactics/herotactics.github.io/issues/new?template=idea.yml). "Too hard from battle 7 on" helps as much as a new rule.
-- **A puzzle?** Build it in the game, solve it once yourself, and [send the link](https://github.com/herotactics/herotactics.github.io/issues/new?template=puzzle.yml).
+- **Something is broken?** [Report it](https://github.com/factionfall/factionfall.github.io/issues/new?template=bug.yml). For a battle that went wrong, attach its file: it replays the battle move by move. You find it at the end of the battle.
+- **An idea, or something that is no fun?** [Tell us](https://github.com/factionfall/factionfall.github.io/issues/new?template=idea.yml). "Too hard from battle 7 on" helps as much as a new rule.
+- **A puzzle?** Build it in the game, solve it once yourself, and [send the link](https://github.com/factionfall/factionfall.github.io/issues/new?template=puzzle.yml).
 - **A text that sounds odd**, in German or English: the same form as for something broken.
 
 ## Set up
@@ -14,8 +14,8 @@ Thank you for wanting to help. German is welcome too: write in the language you 
 You need [Node.js](https://nodejs.org/) 24 or newer. [Go](https://go.dev/) only for the server of games over the network.
 
 ```sh
-git clone https://github.com/herotactics/herotactics.github.io.git
-cd herotactics.github.io
+git clone https://github.com/factionfall/factionfall.github.io.git
+cd factionfall.github.io
 npm ci --ignore-scripts
 npm run dev      # the game, renewed with every change
 npm run check    # types, lint, stories, tests, build, size: the same as on GitHub

@@ -1,8 +1,9 @@
-// The Herotactics server: delivers the game and keeps the games that people play together over the network
+// The Factionfall server: delivers the game and keeps the games that people play together over the network
 // (docs/SERVER.md, ARCHITECTURE §5.1). It knows no rules: what the players send is a log that it stores and passes on.
 package main
 
 import (
+	"cmp"
 	"embed"
 	"errors"
 	"flag"
@@ -40,7 +41,7 @@ func run() error {
 	port := flag.Int("port", 4180, "port to listen on. Keep it: browsers remember players by address and port")
 	data := flag.String("data", "", "folder for the games (default: "+defaultData()+")")
 	hosts := flag.String("host", "", "name or address under which the server is reached from the internet, such as https://games.example.org; several with commas")
-	password := flag.String("password", os.Getenv("HEROTACTICS_PASSWORD"), "needed to begin games and to see open ones; also as HEROTACTICS_PASSWORD")
+	password := flag.String("password", cmp.Or(os.Getenv("FACTIONFALL_PASSWORD"), os.Getenv("HEROTACTICS_PASSWORD")), "needed to begin games and to see open ones; also as FACTIONFALL_PASSWORD")
 	cert := flag.String("cert", "", "certificate file for https")
 	key := flag.String("key", "", "key file for https")
 	games := flag.Int("games", usual.Games, "how many games the server keeps at most")
@@ -133,7 +134,7 @@ func run() error {
 	}
 
 	home := fmt.Sprintf("%s://localhost:%d/", scheme, *port)
-	fmt.Printf("Herotactics server %s\n\n", pages.Release)
+	fmt.Printf("Factionfall server %s\n\n", pages.Release)
 	fmt.Printf("  On this computer:  %s\n", home)
 	for _, address := range api.addresses() {
 		fmt.Printf("  For the others:    %s\n", address)
@@ -182,7 +183,19 @@ func defaultData() string {
 	if err != nil {
 		dir = "."
 	}
-	return filepath.Join(dir, "herotactics-server")
+	return dataIn(dir)
+}
+
+// dataIn goes on in the folder from before 1.3.0, when the game was called Herotactics: open games are in it.
+func dataIn(dir string) string {
+	now, before := filepath.Join(dir, "factionfall-server"), filepath.Join(dir, "herotactics-server")
+	if _, err := os.Stat(now); err == nil {
+		return now
+	}
+	if _, err := os.Stat(before); err == nil {
+		return before
+	}
+	return now
 }
 
 // splitNames reads -host: the bare names for the guard, and whole addresses for invitations. A name alone is reached

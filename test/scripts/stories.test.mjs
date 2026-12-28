@@ -48,7 +48,7 @@ test("same content gives the same path, a changed image a new one", async () => 
   assert.equal(pathOf(await buildStories([mini])), pathOf(before));
   assert.ok(before.has(`${pathOf(before)}/look/amber.svg`));
 
-  const dir = mkdtempSync(join(tmpdir(), "herotactics-story-"));
+  const dir = mkdtempSync(join(tmpdir(), "factionfall-story-"));
   try {
     cpSync(join(mini, "look"), join(dir, "look"), { recursive: true });
     writeFileSync(join(dir, "look/amber.svg"), "<svg/>");

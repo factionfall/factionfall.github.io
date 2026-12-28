@@ -1,6 +1,6 @@
 ---
 name: release
-description: Publish a new version of Herotactics on GitHub Pages – version, changelog, tag, deploy, check of the live site. Use when the user says "Release", "veröffentlichen", "Version taggen", "live stellen".
+description: Publish a new version of Factionfall on GitHub Pages – version, changelog, tag, deploy, check of the live site. Use when the user says "Release", "veröffentlichen", "Version taggen", "live stellen".
 ---
 
 # Release

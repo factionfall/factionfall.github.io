@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // server – builds the server for games over the network (server/, docs/SERVER.md) with the built game inside. Needs Go.
 //
-// Usage:   npm run build && npm run server            only for this computer: tmp/server/herotactics-server
+// Usage:   npm run build && npm run server            only for this computer: tmp/server/factionfall-server
 //          npm run build && npm run server -- --all   for all systems, as files for a release: tmp/server/release/
 // Without building it anew after each change of the game: cd server && go run . -site ../dist
 import { execFile } from "node:child_process";
@@ -49,14 +49,14 @@ async function build(file, system, processor) {
 }
 
 if (!values.all) {
-  const file = await build(process.platform === "win32" ? "herotactics-server.exe" : "herotactics-server");
+  const file = await build(process.platform === "win32" ? "factionfall-server.exe" : "factionfall-server");
   console.log(`✓ ${file}`);
   process.exit(0);
 }
 
 const release = join(out, "release");
 mkdirSync(release);
-const NAME = "herotactics-server";
+const NAME = "factionfall-server";
 /** Packed, because a browser forgets that a file is a program. */
 async function pack(content, name) {
   const folder = join(out, name);
@@ -90,5 +90,5 @@ if (!news) fail(`CHANGELOG.md has no section "## ${version}"`);
 const guide = `${repository.url.replace(/^git\+|\.git$/g, "")}/blob/main/docs/SERVER.md`;
 writeFileSync(
   join(release, "NOTES.md"),
-  `Play in the browser: https://herotactics.github.io/\n\nThe files below are the server for games with friends: [how it works](${guide}).\n${news.slice(news.indexOf("\n"))}`,
+  `Play in the browser: https://factionfall.github.io/\n\nThe files below are the server for games with friends: [how it works](${guide}).\n${news.slice(news.indexOf("\n"))}`,
 );

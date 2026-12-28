@@ -2,6 +2,15 @@
 
 What changes for players, newest version first.
 
+## 1.3.0 – 2026-12-28
+
+The game has a new name: Herotactics is now Factionfall, at https://factionfall.github.io/.
+
+- Your army comes along: open the game once at the old address and choose “Go on with my army”. Whoever has put the game on the home screen adds it there again from the new address.
+- If there is already an army at the new address, you are asked which one to keep.
+- Battles that you have saved as a file still open, and old links lead to the new address.
+- The server for games with friends is now called `factionfall-server`. It finds the games of the old one by itself.
+
 ## 1.2.0 – 2026-12-28
 
 Dwarves can do what nobody else can.
@@ -197,7 +206,7 @@ The land looks alive, the wind blows, and help comes from the flank. More to pra
 
 ## 0.33.0 – 2026-12-26
 
-Two new places, three new plans of your enemies and three new laws. Herotactics is all about the Arena now.
+Two new places, three new plans of your enemies and three new laws. Factionfall is all about the Arena now.
 
 - The clockwork, a new place: spikes rise and sink by themselves every two rounds. The ground glows a round before it gets dangerous, so count along and shove somebody there.
 - The icy river, a new place: the water carries you onto the ice, and the ice carries you on.

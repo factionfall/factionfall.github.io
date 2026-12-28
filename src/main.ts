@@ -11,13 +11,15 @@ import { openFree, openFreeBattle } from "./freeBattle.ts";
 import { chooseLanguage, type language, setLanguage, storyText, t } from "./i18n/i18n.ts";
 import { campMusic, openCamp, openFight } from "./ladder.ts";
 import { loadModels, type Models } from "./models.ts";
+import { moveIn } from "./moveIn.ts";
 import { stopMusic } from "./music.ts";
 import { networkCard } from "./network.ts";
 import { openOnslaught, openOnslaughtBattle } from "./onslaught.ts";
 import { startMeter } from "./platform/meter.ts";
+import { broughtFrom } from "./platform/moved.ts";
 import { type Offline, startOffline } from "./platform/offline.ts";
 import { hasServer } from "./platform/server.ts";
-import { readSetting, writeSetting } from "./platform/settings.ts";
+import { adoptOldNames, readSetting, writeSetting } from "./platform/settings.ts";
 import { openPuzzle, openPuzzles } from "./puzzles.ts";
 import { recommend } from "./recommend.ts";
 import { openSingle } from "./singleBattle.ts";
@@ -81,7 +83,7 @@ let title: { readonly screen: TitleScreen; readonly entries: readonly StoryIndex
 let leaveScreen = () => {};
 let visit = 0;
 
-function show(screen: HTMLElement, heading = "Herotactics"): void {
+function show(screen: HTMLElement, heading = "Factionfall"): void {
   leaveScreen();
   leaveScreen = () => {};
   title = null;
@@ -139,7 +141,7 @@ function showStory(story: StoryPack, running: SaveEntry | null): void {
   const { theme } = story.look;
   let turn = (_steps: number) => {};
   const screen = mapScreen(story, map, running, (by) => turn(by));
-  show(screen.element, `${storyText(story.texts, "story.name")} – Herotactics`);
+  show(screen.element, `${storyText(story.texts, "story.name")} – Factionfall`);
   setVars(app, themeVars(theme));
   const view = flat().showMap({ parent: screen.mapArea, map, theme, onPick: screen.showField });
   turn = view.turn;
@@ -147,17 +149,17 @@ function showStory(story: StoryPack, running: SaveEntry | null): void {
 }
 
 function showPractice(story: StoryPack): void {
-  show(practiceScreen(story), `${t("practice.title")} – Herotactics`);
+  show(practiceScreen(story), `${t("practice.title")} – Factionfall`);
   setVars(app, themeVars(story.look.theme));
 }
 
 function showBook(story: StoryPack): void {
-  show(bookScreen(story), `${t("book.title")} – Herotactics`);
+  show(bookScreen(story), `${t("book.title")} – Factionfall`);
   setVars(app, themeVars(story.look.theme));
 }
 
 function showPuzzles(story: StoryPack): void {
-  show(openPuzzles(story), `${t("puzzles.title")} – Herotactics`);
+  show(openPuzzles(story), `${t("puzzles.title")} – Factionfall`);
   setVars(app, themeVars(story.look.theme));
 }
 
@@ -195,7 +197,7 @@ function showBench(story: StoryPack, def: LadderDef, models: Models | null): voi
         onLeave: () => showBench(story, def, models),
       }),
     );
-  show(openBench(story, def, models, { redraw, onPlay }), `${t("bench.title")} – Herotactics`);
+  show(openBench(story, def, models, { redraw, onPlay }), `${t("bench.title")} – Factionfall`);
   setVars(app, themeVars(story.look.theme));
 }
 
@@ -210,22 +212,22 @@ function showRiddle(story: StoryPack, def: LadderDef, models: Models | null, cod
   const change = () => {
     location.hash = benchHash(story.id);
   };
-  show(openRiddle(story, def, code, { start, change }), `${t("riddle.title")} – Herotactics`);
+  show(openRiddle(story, def, code, { start, change }), `${t("riddle.title")} – Factionfall`);
   setVars(app, themeVars(story.look.theme));
 }
 
 function showBuilt(story: StoryPack, heading: string, open: () => OpenBattle): void {
   const battle = open();
-  show(battle.element, `${heading} – Herotactics`);
+  show(battle.element, `${heading} – Factionfall`);
   setVars(app, themeVars(story.look.theme));
   leaveScreen = battle.start();
 }
 
 const battleTitle = (story: StoryPack, def: BattleDef) =>
-  `${storyText(story.texts, `battle.${def.id}`)} – Herotactics`;
+  `${storyText(story.texts, `battle.${def.id}`)} – Factionfall`;
 
 const ladderTitle = (story: StoryPack, { id }: LadderDef) =>
-  `${storyText(story.texts, `ladder.${id}`)} – Herotactics`;
+  `${storyText(story.texts, `ladder.${id}`)} – Factionfall`;
 
 function showLadder(story: StoryPack, def: LadderDef, models: Models | null): void {
   const redraw = () => keepPlace(app, () => showLadder(story, def, models));
@@ -258,12 +260,12 @@ function showAround(
   }) => OpenBattle,
 ): void {
   const back = () => {
-    show(before({ redraw: () => keepPlace(app, back), onStart: fight }), `${heading} – Herotactics`);
+    show(before({ redraw: () => keepPlace(app, back), onStart: fight }), `${heading} – Factionfall`);
     setVars(app, themeVars(story.look.theme));
   };
   const fight = () => {
     const open = battle({ again: fight, back, error: failed });
-    show(open.element, `${heading} – Herotactics`);
+    show(open.element, `${heading} – Factionfall`);
     setVars(app, themeVars(story.look.theme));
     leaveScreen = open.start();
   };
@@ -337,7 +339,7 @@ async function showWorlds(story: StoryPack, mine: number): Promise<void> {
   const { openWorlds } = await import("./worldScreens.ts");
   await openWorlds(story, {
     show(screen, heading) {
-      show(screen, `${heading} – Herotactics`);
+      show(screen, `${heading} – Factionfall`);
       setVars(app, themeVars(story.look.theme));
     },
     onLeave(leave) {
@@ -362,7 +364,7 @@ async function showOnline(
     ...{ story, def, models },
     stage: {
       show(screen, heading) {
-        show(screen, `${heading} – Herotactics`);
+        show(screen, `${heading} – Factionfall`);
         setVars(app, themeVars(story.look.theme));
         markTab();
       },
@@ -380,7 +382,7 @@ async function showOnline(
 async function showServer(owner: string, mine: number): Promise<void> {
   const { openServer } = await import("./onlineServer.ts");
   await openServer(owner, stories?.[0]?.id ?? "", (screen, heading) => {
-    if (mine === visit) show(screen, `${heading} – Herotactics`);
+    if (mine === visit) show(screen, `${heading} – Factionfall`);
     return mine === visit;
   });
 }
@@ -394,6 +396,12 @@ function failed(error: unknown): void {
 async function openAddress(): Promise<void> {
   // Whoever goes on while something still loads must not be thrown back by it
   const mine = ++visit;
+  const brought = broughtFrom(location.hash);
+  if (brought) {
+    const choice = moveIn(brought);
+    if (choice) show(choice);
+    return;
+  }
   app.setAttribute("aria-busy", "true");
   try {
     if (!stories) show(loadingScreen(import.meta.env.RELEASE));
@@ -488,6 +496,7 @@ const offline: Offline | null = import.meta.env.PROD
   ? startOffline(import.meta.env.RELEASE, () => void showOfflineState())
   : null;
 
+adoptOldNames();
 useLanguage(chooseLanguage([readSetting("language"), ...navigator.languages]));
 useMeter(readSetting("meter") === "1");
 window.addEventListener("hashchange", () => void openAddress());

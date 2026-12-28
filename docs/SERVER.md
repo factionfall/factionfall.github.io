@@ -1,4 +1,4 @@
-# Herotactics server
+# Factionfall server
 
 [Deutsch](#deutsch)
 
@@ -11,13 +11,13 @@ No account, nothing to install, no data leaves your computer.
 
 ## Start
 
-Download the program from the [latest release](https://github.com/herotactics/herotactics.github.io/releases/latest):
+Download the program from the [latest release](https://github.com/factionfall/factionfall.github.io/releases/latest):
 
 | System | File | First start |
 |---|---|---|
-| macOS 12 or later | `herotactics-server-macos.tar.gz` | Double-click the archive, then the program. macOS stops it, because it is not signed by Apple. Go to System Settings → Privacy & Security and choose “Open Anyway” |
-| Windows 10 or later | `herotactics-server-windows.exe` | Double-click. If SmartScreen appears: “More info” → “Run anyway” |
-| Linux | `herotactics-server-linux.tar.gz`, Raspberry Pi with a 64-bit system: `-linux-arm64` | `tar -xzf herotactics-server-linux.tar.gz && ./herotactics-server` |
+| macOS 12 or later | `factionfall-server-macos.tar.gz` | Double-click the archive, then the program. macOS stops it, because it is not signed by Apple. Go to System Settings → Privacy & Security and choose “Open Anyway” |
+| Windows 10 or later | `factionfall-server-windows.exe` | Double-click. If SmartScreen appears: “More info” → “Run anyway” |
+| Linux | `factionfall-server-linux.tar.gz`, Raspberry Pi with a 64-bit system: `-linux-arm64` | `tar -xzf factionfall-server-linux.tar.gz && ./factionfall-server` |
 
 `SHA256SUMS.txt` in the release holds the checksums. Your browser opens the page **Your server** with a QR code: whoever scans it is in. The window of the
 program shows the address as well, such as `http://192.168.0.2:4180/`.
@@ -61,10 +61,10 @@ For a computer without a screen, or to start it always in the same way. What is 
 | Option | Meaning |
 |---|---|
 | `-port 4180` | Port. Keep it, because browsers remember players by address and port |
-| `-data <folder>` | Where the games are. Default: `herotactics-server` in the folder for settings of your system; the program shows it at the start |
+| `-data <folder>` | Where the games are. Default: `factionfall-server` in the folder for settings of your system; the program shows it at the start |
 | `-reach home` or `internet` | Who gets an answer. For the internet without a password the program makes one up and shows it |
 | `-host <name>` | Name or whole address on the internet, several with commas. Includes `-reach internet` |
-| `-password <text>` | See above. Also as the environment variable `HEROTACTICS_PASSWORD`, so that others on the computer do not see it |
+| `-password <text>` | See above. Also as the environment variable `FACTIONFALL_PASSWORD`, so that others on the computer do not see it |
 | `-cert`, `-key` | Files for https |
 | `-games 1000`, `-per-player 100` | How many games it keeps at most, and how many of them for one person |
 | `-open=false` | Do not open a browser, for a computer without a screen |
@@ -90,13 +90,13 @@ Kein Konto, keine Installation, keine Daten verlassen deinen Computer.
 
 ### Starten
 
-Lade das Programm aus der [neuesten Version](https://github.com/herotactics/herotactics.github.io/releases/latest):
+Lade das Programm aus der [neuesten Version](https://github.com/factionfall/factionfall.github.io/releases/latest):
 
 | System | Datei | Erster Start |
 |---|---|---|
-| macOS 12 oder neuer | `herotactics-server-macos.tar.gz` | Doppelklick auf das Archiv, dann auf das Programm. macOS hält es an, weil es nicht von Apple signiert ist. Wähle in Systemeinstellungen → Datenschutz & Sicherheit „Dennoch öffnen“ |
-| Windows 10 oder neuer | `herotactics-server-windows.exe` | Doppelklick. Falls SmartScreen erscheint: „Weitere Informationen“ → „Trotzdem ausführen“ |
-| Linux | `herotactics-server-linux.tar.gz`, Raspberry Pi mit 64-Bit-System: `-linux-arm64` | `tar -xzf herotactics-server-linux.tar.gz && ./herotactics-server` |
+| macOS 12 oder neuer | `factionfall-server-macos.tar.gz` | Doppelklick auf das Archiv, dann auf das Programm. macOS hält es an, weil es nicht von Apple signiert ist. Wähle in Systemeinstellungen → Datenschutz & Sicherheit „Dennoch öffnen“ |
+| Windows 10 oder neuer | `factionfall-server-windows.exe` | Doppelklick. Falls SmartScreen erscheint: „Weitere Informationen“ → „Trotzdem ausführen“ |
+| Linux | `factionfall-server-linux.tar.gz`, Raspberry Pi mit 64-Bit-System: `-linux-arm64` | `tar -xzf factionfall-server-linux.tar.gz && ./factionfall-server` |
 
 Dein Browser öffnet die Seite **Dein Server** mit einem QR-Code: Wer ihn scannt, ist drin. Im Fenster des Programms steht auch die Adresse, etwa `http://192.168.0.2:4180/`.
 Fragt die Firewall, erlaube Verbindungen in privaten Netzen.

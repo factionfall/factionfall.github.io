@@ -1,37 +1,41 @@
 // Small settings in localStorage. Losing them is harmless; saves will not be kept here (ARCHITECTURE §8).
-const PREFIX = "herotactics-";
+const PREFIX = "factionfall-";
+// The name of the game until 1.3.0
+const OLD_PREFIX = "herotactics-";
 
-export type Setting =
-  | "language"
-  | "speed"
-  | "opponent"
-  | "rivals"
-  | "clock"
-  | "meter"
-  | "moved"
-  | "ladder"
-  | "chronicle"
-  | "free"
-  | "daily"
-  | "onslaught"
-  | "victories"
-  | "badges"
-  | "puzzles"
-  | "tutorial"
-  | "bench"
-  | "sound"
-  | "music"
-  | "soundVolume"
-  | "musicVolume"
-  | "above"
-  | "detail"
-  | "stage"
-  | "donate"
-  | "player"
-  | "versus"
-  | "playerName"
-  | "password"
-  | "serverKey";
+export const SETTINGS = [
+  "language",
+  "speed",
+  "opponent",
+  "rivals",
+  "clock",
+  "meter",
+  "moved",
+  "ladder",
+  "chronicle",
+  "free",
+  "daily",
+  "onslaught",
+  "victories",
+  "badges",
+  "puzzles",
+  "tutorial",
+  "bench",
+  "sound",
+  "music",
+  "soundVolume",
+  "musicVolume",
+  "above",
+  "detail",
+  "stage",
+  "donate",
+  "player",
+  "versus",
+  "playerName",
+  "password",
+  "serverKey",
+] as const;
+export type Setting = (typeof SETTINGS)[number];
 
 // Browsers can forbid storage, and then the mere access throws
 export function readSetting(name: Setting): string | null {
@@ -47,6 +51,20 @@ export function writeSetting(name: Setting, value: string): void {
     localStorage.setItem(PREFIX + name, value);
   } catch {
     // Applies until the page is closed
+  }
+}
+
+/** A server of somebody's own keeps its address, so there everything is still stored under the old name. */
+export function adoptOldNames(): void {
+  try {
+    for (const name of SETTINGS) {
+      const old = localStorage.getItem(OLD_PREFIX + name);
+      if (old === null) continue;
+      if (localStorage.getItem(PREFIX + name) === null) localStorage.setItem(PREFIX + name, old);
+      localStorage.removeItem(OLD_PREFIX + name);
+    }
+  } catch {
+    // No storage, nothing to adopt
   }
 }
 

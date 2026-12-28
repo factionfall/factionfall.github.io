@@ -6,7 +6,7 @@ import { onlineHash } from "./ui/route.ts";
 
 const repository: string = import.meta.env.REPOSITORY;
 /** Of the latest release, as scripts/build/server.mjs names them. */
-const file = (name: string) => `${repository}/releases/latest/download/herotactics-server-${name}`;
+const file = (name: string) => `${repository}/releases/latest/download/factionfall-server-${name}`;
 
 export function networkCard([first]: readonly StoryIndexEntry[]): HTMLElement {
   if (!hasServer() || !first)

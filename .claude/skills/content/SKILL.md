@@ -1,6 +1,6 @@
 ---
 name: content
-description: Story packs and balance of Herotactics – new stories, factions, units, buildings, spells, events, maps, texts, theme values. Use for any change under stories/, for "neue Story", "neue Einheit", "neue Fraktion", "Balance", "zu stark", "zu schwach", "Event", "Karte", "Kampagne".
+description: Story packs and balance of Factionfall – new stories, factions, units, buildings, spells, events, maps, texts, theme values. Use for any change under stories/, for "neue Story", "neue Einheit", "neue Fraktion", "Balance", "zu stark", "zu schwach", "Event", "Karte", "Kampagne".
 ---
 
 # Story packs and balance

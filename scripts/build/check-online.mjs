@@ -19,7 +19,7 @@ const { values } = parseArgs({ options: { shots: { type: "boolean", default: fal
 const PORT = 4197;
 const HOME = `http://localhost:${PORT}/`;
 const LIST = "#story=arena&online=tournament";
-const work = mkdtempSync(join(tmpdir(), "herotactics-online-"));
+const work = mkdtempSync(join(tmpdir(), "factionfall-online-"));
 const program = join(work, process.platform === "win32" ? "server.exe" : "server");
 const data = join(work, "games");
 const shots = join(repoRoot, "tmp", "online");
@@ -107,7 +107,7 @@ function person(name, { send, evaluate }) {
       await until("document.querySelector('#app')?.childElementCount > 0");
       const settings = { language: "de", speed: "0", detail: "plain", stage: "0" };
       await evaluate(
-        `for (const [key, value] of Object.entries(${JSON.stringify(settings)})) localStorage.setItem("herotactics-" + key, value)`,
+        `for (const [key, value] of Object.entries(${JSON.stringify(settings)})) localStorage.setItem("factionfall-" + key, value)`,
       );
     },
   };

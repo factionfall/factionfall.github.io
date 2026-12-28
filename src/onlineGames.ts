@@ -113,7 +113,7 @@ export async function rematch({ story, def, stage }: Around, id: string): Promis
   }
 }
 
-/** "(2) Herotactics": seen while another tab is open. */
+/** "(2) Factionfall": seen while another tab is open. */
 export function markTab(): void {
   const count = (news.latest().games ?? []).filter((game) => isTurn(game) || isReady(game)).length;
   const plain = document.title.replace(/^\(\d+\) /, "");

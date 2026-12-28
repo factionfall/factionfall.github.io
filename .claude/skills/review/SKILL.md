@@ -1,6 +1,6 @@
 ---
 name: review
-description: Review Herotactics changes against this project's own rules – layers, determinism, saves, fairness, offline, texts, licenses. Use for "Review", "Prüfung", before a release or a larger commit. Argument – "diff" (default, since the last tag), "full" or a path.
+description: Review Factionfall changes against this project's own rules – layers, determinism, saves, fairness, offline, texts, licenses. Use for "Review", "Prüfung", before a release or a larger commit. Argument – "diff" (default, since the last tag), "full" or a path.
 ---
 
 # Review

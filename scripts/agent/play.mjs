@@ -72,7 +72,7 @@ async function walk({ send, evaluate }, url) {
     mobile: !values.mouse,
   });
   await send("Page.addScriptToEvaluateOnNewDocument", {
-    source: `localStorage.setItem("herotactics-language", ${JSON.stringify(values.lang)})`,
+    source: `localStorage.setItem("factionfall-language", ${JSON.stringify(values.lang)})`,
   });
   await send("Page.navigate", { url });
   const within = async (expression, step) => {
@@ -114,7 +114,7 @@ async function walk({ send, evaluate }, url) {
     } else if (step.startsWith("+")) {
       const [, name, value] = step.match(/^\+(\w+)=(.*)$/s);
       await evaluate(
-        `localStorage.setItem("herotactics-${name}", ${JSON.stringify(value)}), location.reload()`,
+        `localStorage.setItem("factionfall-${name}", ${JSON.stringify(value)}), location.reload()`,
       );
       await sleep(300);
     } else if (step.startsWith("^")) {

@@ -64,7 +64,7 @@ export function slimEntry() {
 
 // Phaser asks for these with `typeof`, which its own build replaces. The debugger is a package we do not have
 const switches = {
-  name: "herotactics-phaser-switches",
+  name: "factionfall-phaser-switches",
   transform: (code, id) =>
     id.startsWith(source)
       ? code
@@ -85,7 +85,7 @@ async function bundle() {
     plugins: [
       switches,
       {
-        name: "herotactics-phaser-entry",
+        name: "factionfall-phaser-entry",
         resolveId: (id) => (id === ENTRY ? id : null),
         load: (id) => (id === ENTRY ? slimEntry() : null),
       },
@@ -104,7 +104,7 @@ export function phaserPlugin() {
   const id = "\0phaser";
   let bundled = null;
   return {
-    name: "herotactics-phaser",
+    name: "factionfall-phaser",
     enforce: "pre",
     // Dev would otherwise prepare the whole package
     config: () => ({ optimizeDeps: { exclude: ["phaser"] } }),

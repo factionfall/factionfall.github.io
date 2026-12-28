@@ -22,7 +22,7 @@ const BROWSERS = [
 export async function withPage(run, { timeout = 30_000 } = {}) {
   const browser = BROWSERS.find((path) => path && existsSync(path));
   if (!browser) throw new Error("No Chrome, Chromium or Edge found: set CHROME_PATH");
-  const profile = mkdtempSync(join(tmpdir(), "herotactics-browser-"));
+  const profile = mkdtempSync(join(tmpdir(), "factionfall-browser-"));
   const problems = [];
   const chrome = spawn(
     browser,

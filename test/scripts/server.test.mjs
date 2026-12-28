@@ -13,11 +13,11 @@ test("the title screen and the guide name the files that a release has", () => {
   assert.equal(linked.length, 3);
   for (const name of linked) {
     assert.ok([...files, "windows.exe"].includes(name), name);
-    assert.ok(read("docs/SERVER.md").includes(`herotactics-server-${name}`), name);
+    assert.ok(read("docs/SERVER.md").includes(`factionfall-server-${name}`), name);
   }
 });
 
 test("the server marks the page as the game expects it", () => {
-  assert.ok(read("server/site.go").includes('<meta name="herotactics-server"'));
-  assert.ok(read("src/platform/server.ts").includes('meta[name="herotactics-server"]'));
+  assert.ok(read("server/site.go").includes('<meta name="factionfall-server"'));
+  assert.ok(read("src/platform/server.ts").includes('meta[name="factionfall-server"]'));
 });

@@ -88,7 +88,7 @@ export type ServerState = {
 };
 
 /** The server marks the page (server/site.go), so that nobody has to ask a website that is none. */
-export const hasServer = (): boolean => document.querySelector('meta[name="herotactics-server"]') !== null;
+export const hasServer = (): boolean => document.querySelector('meta[name="factionfall-server"]') !== null;
 
 const KEY = /^[0-9a-f]{32}$/;
 /** Also here, because a browser may forbid storage. */

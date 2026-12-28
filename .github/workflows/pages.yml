@@ -77,7 +77,7 @@ jobs:
       # Running it again replaces the files and nothing else
       - run: |
           mv server/NOTES.md .
-          gh release view "$TAG" || gh release create "$TAG" --verify-tag --title "Herotactics ${TAG#v}" --notes-file NOTES.md
+          gh release view "$TAG" || gh release create "$TAG" --verify-tag --title "Factionfall ${TAG#v}" --notes-file NOTES.md
           gh release upload "$TAG" server/* --clobber
         env:
           GH_TOKEN: ${{ github.token }}

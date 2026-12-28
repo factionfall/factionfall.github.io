@@ -1,13 +1,13 @@
-# Herotactics
+# Factionfall
 
 > A free, open-source, turn-based strategy game that runs in the browser on phones and computers: tactical hex battles
 > in 3D with an army that grows from battle to battle. Works offline after the first visit. No account, no ads, no tracking.
 
-- Play: https://herotactics.github.io/ (nothing to install; can be added to the home screen)
+- Play: https://factionfall.github.io/ (nothing to install; can be added to the home screen)
 - Languages: English, German
 - Needs: a current browser with JavaScript and WebGL
 - Players: one against the AI on four levels, several taking turns on one device, or two over the network with a server of their own
-- Server: a free program for macOS, Windows and Linux, https://github.com/herotactics/herotactics.github.io/releases/latest
+- Server: a free program for macOS, Windows and Linux, https://github.com/factionfall/factionfall.github.io/releases/latest
 - State: version 1.0 is out; the game keeps growing
 - Price: free. Code under Apache-2.0, own pictures and texts under CC BY 4.0
 
@@ -19,7 +19,7 @@
 
 ## Direct addresses
 
-- https://herotactics.github.io/#story=arena
+- https://factionfall.github.io/#story=arena
 
 ## For agents that use a browser
 
@@ -30,13 +30,13 @@
 
 ## Documentation
 
-- [README](https://raw.githubusercontent.com/herotactics/herotactics.github.io/main/README.md): overview
-- [Rules](https://raw.githubusercontent.com/herotactics/herotactics.github.io/main/docs/GAME_DESIGN.md): how everything works
-- [The Arena](https://raw.githubusercontent.com/herotactics/herotactics.github.io/main/docs/stories/arena.md): factions, roles, boards
-- [Changelog](https://raw.githubusercontent.com/herotactics/herotactics.github.io/main/CHANGELOG.md): what is new
-- [Server](https://raw.githubusercontent.com/herotactics/herotactics.github.io/main/docs/SERVER.md): games over the network
+- [README](https://raw.githubusercontent.com/factionfall/factionfall.github.io/main/README.md): overview
+- [Rules](https://raw.githubusercontent.com/factionfall/factionfall.github.io/main/docs/GAME_DESIGN.md): how everything works
+- [The Arena](https://raw.githubusercontent.com/factionfall/factionfall.github.io/main/docs/stories/arena.md): factions, roles, boards
+- [Changelog](https://raw.githubusercontent.com/factionfall/factionfall.github.io/main/CHANGELOG.md): what is new
+- [Server](https://raw.githubusercontent.com/factionfall/factionfall.github.io/main/docs/SERVER.md): games over the network
 
 ## Optional
 
-- [Architecture](https://raw.githubusercontent.com/herotactics/herotactics.github.io/main/docs/ARCHITECTURE.md): technology and decisions
-- [AGENTS.md](https://raw.githubusercontent.com/herotactics/herotactics.github.io/main/AGENTS.md): rules for coding agents that work on the game
+- [Architecture](https://raw.githubusercontent.com/factionfall/factionfall.github.io/main/docs/ARCHITECTURE.md): technology and decisions
+- [AGENTS.md](https://raw.githubusercontent.com/factionfall/factionfall.github.io/main/AGENTS.md): rules for coding agents that work on the game

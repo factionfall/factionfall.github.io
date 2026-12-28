@@ -101,7 +101,7 @@ export function slim(code) {
 }
 
 export const threePlugin = {
-  name: "herotactics-three",
+  name: "factionfall-three",
   apply: "build",
   enforce: "pre",
   transform: (code, id) =>

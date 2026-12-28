@@ -64,7 +64,7 @@ async function takeShot({ send: page, evaluate, until }, url) {
   await page("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: true });
   await page("Emulation.setTouchEmulationEnabled", { enabled: true });
   await page("Page.addScriptToEvaluateOnNewDocument", {
-    source: `localStorage.setItem("herotactics-language", ${JSON.stringify(values.lang)})`,
+    source: `localStorage.setItem("factionfall-language", ${JSON.stringify(values.lang)})`,
   });
   await page("Page.navigate", { url });
   await until(`Boolean(document.querySelector("#app > *") && !document.querySelector("#app[aria-busy]"))`);

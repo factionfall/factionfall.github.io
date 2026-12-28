@@ -1,6 +1,6 @@
 // Menu texts. English is the model: de.ts must have the same keys. Story texts are in the packs.
 export const en = {
-  "title.page": "Herotactics – free turn-based hex battles in the browser",
+  "title.page": "Factionfall – free turn-based hex battles in the browser",
   "title.tagline": "Turn-based strategy, one engine, many worlds",
   "title.stories": "Choose a story",
   "title.play": "Play",
@@ -16,13 +16,18 @@ export const en = {
   "title.stageOff": "Pause the figures",
   "title.stageOn": "Let the figures play",
   "title.meter": "Show readings (frame rate, storage)",
+  "moved.title": "Which game goes on?",
+  "moved.text":
+    "You bring a saved game from Herotactics, but here is one already. Only one of them can go on.",
+  "moved.take": "Take the one from Herotactics",
+  "moved.keep": "Keep the one that is here",
   "recommend.button": "Recommend the game",
   "recommend.text": "Free turn-based hex battles in the browser. No ads, no account, works offline too.",
   "recommend.copied": "Link copied. Paste it wherever you like.",
   "recommend.byHand": "Your browser does not allow copying. Here is the link:",
   "donate.title": "Support the game",
   "donate.text":
-    "Herotactics is free, without ads and without tracking. If you enjoy it, you can support its development.",
+    "Factionfall is free, without ads and without tracking. If you enjoy it, you can support its development.",
   "donate.paypal": "Donate via PayPal",
   "donate.note": "Donating unlocks nothing. Everything stays free for everyone.",
   "donate.hint": "You won the tournament! If you enjoy the game, you can support its development.",
@@ -52,7 +57,7 @@ export const en = {
   "online.play": "Play",
   "online.look": "Look",
   "online.invite": "Invite",
-  "online.inviteText": "Play Herotactics against me! Place: {place}. You can take as long as you like.",
+  "online.inviteText": "Play Factionfall against me! Place: {place}. You can take as long as you like.",
   "online.invited": "{name} invites you",
   "online.host": "{name} plays {faction}",
   "online.name": "Your name",
@@ -80,7 +85,7 @@ export const en = {
   "online.elsewhereInfo":
     "This browser is your ticket to your games. Send yourself this link and open it on the other device. Whoever has it plays as you, so keep it to yourself.",
   "online.elsewhereSend": "Link for me",
-  "online.elsewhereText": "My Herotactics games. Only for me!",
+  "online.elsewhereText": "My Factionfall games. Only for me!",
   "online.personTitle": "Go on here?",
   "online.personAsk":
     "This browser then has the games of the person the link belongs to. Games begun here before disappear from the list.",
@@ -317,7 +322,7 @@ export const en = {
   "daily.other": "Your opponent: {other}",
   "daily.share": "Challenge friends",
   "daily.challenge":
-    "Herotactics, battle of the day ({date}): {own} against {other}, {place}. {result}. Can you do better?",
+    "Factionfall, battle of the day ({date}): {own} against {other}, {place}. {result}. Can you do better?",
   "free.title": "Free battle",
   "free.info":
     "A single battle, both sides with the same roles. Everything is unlocked, and there is nothing to win but honour. Your tournament stays as it is.",
@@ -358,7 +363,7 @@ export const en = {
   "onslaught.won": "All {all} waves beaten, {routed} enemies routed",
   "onslaught.lost": "Up to wave {wave} of {all}, {routed} enemies routed",
   "onslaught.record": "You have never got this far with this faction!",
-  "onslaught.challenge": "Herotactics, onslaught with {own}: {result}. Can you do better?",
+  "onslaught.challenge": "Factionfall, onslaught with {own}: {result}. Can you do better?",
   "free.last": "Last battle:",
   "free.sameAgain": "The same once more",
   "challenge.title": "Challenge",
@@ -373,7 +378,7 @@ export const en = {
     "You have different versions of the game, or the link is incomplete. The battle may differ a little for you.",
   "challenge.broken": "This challenge does not fit your version of the game, or the link is incomplete.",
   "challenge.text":
-    "Herotactics: {own} against {other}, {place}. {result}. The same battle is waiting for you. Can you do better?",
+    "Factionfall: {own} against {other}, {place}. {result}. The same battle is waiting for you. Can you do better?",
   "ladder.faction": "Whom do you lead?",
   "ladder.level": "How strong is the enemy?",
   "ladder.health": "Health {health}",

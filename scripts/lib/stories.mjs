@@ -91,7 +91,7 @@ const TYPES = {
 
 export function storiesPlugin() {
   return {
-    name: "herotactics-stories",
+    name: "factionfall-stories",
     async generateBundle() {
       for (const [path, source] of await buildStories(shippedDirs())) {
         this.emitFile({ type: "asset", fileName: `stories/${path}`, source });

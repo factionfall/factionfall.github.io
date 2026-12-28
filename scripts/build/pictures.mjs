@@ -96,7 +96,7 @@ async function take({ send, evaluate, until }, url, picture) {
   };
   await send("Page.addScriptToEvaluateOnNewDocument", {
     source: `for (const [name, value] of Object.entries(${JSON.stringify(settings)}))
-      localStorage.setItem("herotactics-" + name, value);`,
+      localStorage.setItem("factionfall-" + name, value);`,
   });
   await send("Page.navigate", { url: url + address });
   if (free) await until(`(${press})("Start battle")`);
@@ -148,6 +148,6 @@ function overlay(logoData, claim) {
   });
   add(card, "img", { width: "112px", height: "112px" }).src = `data:image/svg+xml;base64,${logoData}`;
   const words = add(card, "div", {});
-  add(words, "div", { fontSize: "68px", fontWeight: "800", lineHeight: "1.05" }).textContent = "Herotactics";
+  add(words, "div", { fontSize: "68px", fontWeight: "800", lineHeight: "1.05" }).textContent = "Factionfall";
   add(words, "div", { fontSize: "32px", marginTop: "8px" }).textContent = claim;
 }

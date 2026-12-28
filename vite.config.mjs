@@ -17,7 +17,7 @@ const POLICY = [
 ].join("; ");
 
 const policyPlugin = {
-  name: "herotactics-policy",
+  name: "factionfall-policy",
   apply: "build",
   transformIndexHtml: () => [
     {

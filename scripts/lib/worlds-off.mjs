@@ -58,7 +58,7 @@ export const askedFor = (code) => [
 ];
 
 export const worldsOffPlugin = {
-  name: "herotactics-worlds-off",
+  name: "factionfall-worlds-off",
   apply: "build",
   enforce: "pre",
   transform(code, id) {

@@ -1,4 +1,4 @@
-# Herotactics – Game Design
+# Factionfall – Game Design
 
 Status: draft 0.1 (2026-12-22). What the game is; how it is built: [ARCHITECTURE.md](ARCHITECTURE.md); when:
 [ROADMAP.md](ROADMAP.md). All numbers are starting values for balancing, not promises.

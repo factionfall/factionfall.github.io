@@ -372,7 +372,7 @@ func TestTheSite(t *testing.T) {
 	server := httptest.NewServer(site)
 	defer server.Close()
 	for path, want := range map[string]string{
-		"/": `<html><head><meta name="herotactics-server" content="1" /></head></html>`, "/assets/a-1.js": "run()",
+		"/": `<html><head><meta name="factionfall-server" content="1" /></head></html>`, "/assets/a-1.js": "run()",
 		"/sw.js": "404 page not found\n", "/.gitkeep": "404 page not found\n", "/robots.txt": "User-agent: *\nDisallow: /\n",
 	} {
 		// The client unpacks by itself
@@ -396,5 +396,21 @@ func TestNamesFromTheInternet(t *testing.T) {
 	if strings.Join(names, " ") != "games.example.org b.example.org" ||
 		strings.Join(public, " ") != "http://games.example.org:4180/ https://b.example.org/" {
 		t.Fatal(names, public)
+	}
+}
+
+func TestAServerFromBeforeTheNewNameKeepsItsGames(t *testing.T) {
+	dir := t.TempDir()
+	now, before := filepath.Join(dir, "factionfall-server"), filepath.Join(dir, "herotactics-server")
+	if got := dataIn(dir); got != now {
+		t.Errorf("new server: %s", got)
+	}
+	for _, folder := range []string{before, now} {
+		if err := os.Mkdir(folder, 0o700); err != nil {
+			t.Fatal(err)
+		}
+		if got := dataIn(dir); got != folder {
+			t.Errorf("with %s: %s", folder, got)
+		}
 	}
 }

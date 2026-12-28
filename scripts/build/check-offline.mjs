@@ -180,10 +180,10 @@ try {
     await until(`!window.old && ${CARDS} && ${STORED}`);
     const after = await evaluate("caches.keys()");
     const renamed = {
-      [`herotactics-story-${changed.path}`]: `herotactics-story-${next}`,
+      [`factionfall-story-${changed.path}`]: `factionfall-story-${next}`,
     };
     const expected = before.map((name) =>
-      name.startsWith("herotactics-shell-") ? `herotactics-shell-${version}` : (renamed[name] ?? name),
+      name.startsWith("factionfall-shell-") ? `factionfall-shell-${version}` : (renamed[name] ?? name),
     );
     if (after.sort().join() !== expected.sort().join()) throw new Error(`Caches after the update: ${after}`);
     done("update on request with its number, old files removed, stories kept");
@@ -192,7 +192,7 @@ try {
     done("files of a story that did not change are not loaded again");
 
     // Pages from before 0.40 cannot ask: they leave no such cache, and for them everything is loaded and waits
-    await evaluate(`caches.delete("herotactics-update")`);
+    await evaluate(`caches.delete("factionfall-update")`);
     appendFileSync(join(site, "index.html"), "<!-- one more -->\n");
     const last = deploy("99.1.0");
     await send("Page.navigate", { url: "about:blank" });
@@ -200,7 +200,7 @@ try {
     await until(`navigator.serviceWorker.getRegistration().then((found) => Boolean(found.waiting))`);
     await evaluate(`window.old = true; document.querySelector(".update button").click()`);
     await until(`!window.old && ${CARDS} && ${STORED}`);
-    await until(`caches.has("herotactics-shell-${last}")`);
+    await until(`caches.has("factionfall-shell-${last}")`);
     done("whoever comes from a version that cannot ask gets the new one as before");
   });
 } catch (error) {

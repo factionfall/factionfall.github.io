@@ -55,7 +55,7 @@ export function titleScreen({
     { class: "button", attrs: { type: "button" }, on: { click: onUpdate } },
     t("title.updateNow"),
   );
-  const name = hoppingName("Herotactics");
+  const name = hoppingName("Factionfall");
   const cards = new Map(stories.map((story) => [story.id, storyCard(story)]));
   const element = el(
     "div",

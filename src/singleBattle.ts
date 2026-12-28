@@ -44,7 +44,7 @@ export function playBattle(
   const save = button(t("watch.save"), () => {
     const file = toRecording(story, now, { from: state, commands }, frame.place);
     const day = new Date().toISOString().slice(0, 10);
-    offerFile(`herotactics-${story.id}-${day}.json`, JSON.stringify(file)).catch(frame.onError);
+    offerFile(`factionfall-${story.id}-${day}.json`, JSON.stringify(file)).catch(frame.onError);
   });
   let decided = false;
   /** One entry for each update that was not taken back. */

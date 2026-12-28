@@ -22,7 +22,7 @@ export type Offline = {
 };
 
 // The worker looks for the same names (sw.js)
-const UPDATE_CACHE = "herotactics-update";
+const UPDATE_CACHE = "factionfall-update";
 const ASKED = "asked";
 
 /** `release`: the number of this page. */
@@ -89,7 +89,7 @@ export function startOffline(release: string, onChange: () => void): Offline {
     async hasStory(path) {
       if (!registration?.active) return false;
       try {
-        const cacheName = `herotactics-story-${path}`;
+        const cacheName = `factionfall-story-${path}`;
         const url = new URL(`stories/${path}/story.json`, registration.scope).href;
         return Boolean(await caches.match(url, { cacheName, ignoreVary: true }));
       } catch {

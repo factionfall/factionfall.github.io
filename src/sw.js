@@ -12,7 +12,7 @@ const SHELL = []; // @build:shell
 // [{ path: "<id>/<hash>", files: [{ url, integrity }] }], story.json last in each
 const STORIES = []; // @build:stories
 
-const PREFIX = "herotactics-";
+const PREFIX = "factionfall-";
 const SHELL_CACHE = `${PREFIX}shell-${VERSION}`;
 // platform/offline.ts looks for the same names
 const storyCache = (path) => `${PREFIX}story-${path}`;

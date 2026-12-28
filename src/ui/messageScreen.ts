@@ -1,4 +1,4 @@
-// Full screen messages: loading, and what to do when that fails.
+// Full screen messages: loading, what to do when that fails, and which army to keep after the move.
 import { t } from "../i18n/i18n.ts";
 import { el } from "./el.ts";
 
@@ -21,5 +21,20 @@ export const errorScreen = (onRetry: () => void): HTMLElement =>
       "button",
       { class: "button primary", attrs: { type: "button" }, on: { click: onRetry } },
       t("error.retry"),
+    ),
+  );
+
+/** An army from the old address of the game, and there is one here as well. */
+export const moveInScreen = (onTake: () => void, onKeep: () => void): HTMLElement =>
+  el(
+    "div",
+    { class: "message-screen" },
+    el("h1", {}, t("moved.title")),
+    el("p", {}, t("moved.text")),
+    el("button", { class: "button", attrs: { type: "button" }, on: { click: onTake } }, t("moved.take")),
+    el(
+      "button",
+      { class: "button primary", attrs: { type: "button" }, on: { click: onKeep } },
+      t("moved.keep"),
     ),
   );

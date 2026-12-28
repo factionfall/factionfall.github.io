@@ -1,6 +1,6 @@
 ---
 name: builder
-description: Carries out a fully specified, mechanical task in Herotactics – content entries after an existing pattern, texts in de and en, test variants, renames across files. Not for rules, AI, types, save format, balance or anything with an open decision.
+description: Carries out a fully specified, mechanical task in Factionfall – content entries after an existing pattern, texts in de and en, test variants, renames across files. Not for rules, AI, types, save format, balance or anything with an open decision.
 # Full id on purpose: the alias "sonnet" still means 5.5 in Claude Code 2.1.340.
 model: claude-sonnet-5-6
 effort: medium

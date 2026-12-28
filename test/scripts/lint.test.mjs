@@ -63,7 +63,7 @@ let dir;
 let hits;
 
 before(() => {
-  dir = mkdtempSync(join(tmpdir(), "herotactics-lint-"));
+  dir = mkdtempSync(join(tmpdir(), "factionfall-lint-"));
   for (const plugin of plugins) {
     mkdirSync(dirname(join(dir, plugin)), { recursive: true });
     cpSync(join(repoRoot, plugin), join(dir, plugin));

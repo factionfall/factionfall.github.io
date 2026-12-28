@@ -1,6 +1,6 @@
 ---
 name: session-start
-description: Start or resume work on Herotactics with minimal reading. Use at the start of a session, for a new task, or when the user says "weiter", "mach weiter", "continue", "nächste Aufgabe".
+description: Start or resume work on Factionfall with minimal reading. Use at the start of a session, for a new task, or when the user says "weiter", "mach weiter", "continue", "nächste Aufgabe".
 ---
 
 # Session start

@@ -21,6 +21,7 @@ export type Save = {
   /** Null after a migration: old commands need not lead to the same state under new rules. */
   readonly replay: Replay | null;
 };
+// The first name of the game. It stays, or nobody could open an older file any more
 const FORMAT = "herotactics-save";
 
 type Json = { readonly [key: string]: unknown };

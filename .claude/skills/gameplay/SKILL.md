@@ -1,6 +1,6 @@
 ---
 name: gameplay
-description: Rules and AI of Herotactics – commands, battle, world map, cities, tide, visibility, saves, battle and strategy AI. Use for any change under src/core/ or src/ai/, for a new ability, rule or rule module, a rule bug, or a replay that no longer matches.
+description: Rules and AI of Factionfall – commands, battle, world map, cities, tide, visibility, saves, battle and strategy AI. Use for any change under src/core/ or src/ai/, for a new ability, rule or rule module, a rule bug, or a replay that no longer matches.
 ---
 
 # Rules and AI

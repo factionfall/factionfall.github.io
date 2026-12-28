@@ -1,5 +1,5 @@
-# Everyone is welcome, search engines and AI agents alike. Summary for agents: https://herotactics.github.io/llms.txt
+# Everyone is welcome, search engines and AI agents alike. Summary for agents: https://factionfall.github.io/llms.txt
 User-agent: *
 Allow: /
 
-Sitemap: https://herotactics.github.io/sitemap.xml
+Sitemap: https://factionfall.github.io/sitemap.xml

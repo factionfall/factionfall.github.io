@@ -29,7 +29,7 @@ test("a volume is as loud as the story asks for, until somebody has chosen anoth
     loud: 100,
     "-5": 100,
   })) {
-    stored.set("herotactics-musicVolume", text);
+    stored.set("factionfall-musicVolume", text);
     assert.equal(chosenVolume("musicVolume"), volume);
   }
   assert.equal(chosenVolume("soundVolume"), 100);
