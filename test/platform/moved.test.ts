@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
-import { broughtFrom, clashes, take } from "../../src/platform/moved.ts";
+import { broughtFrom, broughtIn, clashes, hasPlayed, linkWith, take } from "../../src/platform/moved.ts";
 import { adoptOldNames } from "../../src/platform/settings.ts";
 
 let stored = new Map<string, string>();
@@ -61,4 +61,22 @@ test("what was stored under the old name of the game goes on under the new one, 
     "factionfall-speed": "2",
     "other-ladder": "not ours",
   });
+});
+
+test("what is stored here goes as a link into another browser, without what belongs only here", () => {
+  assert.equal(hasPlayed(), false);
+  const army = '{"story":"arena","name":"ä & #=+%"}';
+  for (const [name, value] of Object.entries({ ladder: army, language: "de", password: "x", install: "9" }))
+    stored.set(`factionfall-${name}`, value);
+  assert.equal(hasPlayed(), true);
+  const link = linkWith("https://example.org/game/");
+  assert.match(link, /^https:\/\/example\.org\/game\/#moved=\S+$/);
+  // As a messenger passes it on
+  const brought = broughtIn(`My army:\n${link}\nSee you`);
+  assert.deepEqual(brought?.settings, [
+    ["language", "de"],
+    ["ladder", army],
+  ]);
+  for (const text of ["", "hello", "https://example.org/", "#moved=", "#moved=%7B%7D"])
+    assert.equal(broughtIn(text), null, text);
 });

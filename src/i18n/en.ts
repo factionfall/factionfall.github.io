@@ -15,7 +15,7 @@ export const en = {
     "You are playing in the browser. Installed, the game starts like an app, fills the screen and works without a network.",
   "title.installNow": "Install",
   "title.installShare":
-    "You are playing in the browser, where Safari deletes your army after some weeks without a visit. Tap Share, then “Add to Home Screen”, best before you begin: an army from Safari does not come along.",
+    "You are playing in the browser, where Safari deletes your army after some weeks without a visit. Tap Share, then “Add to Home Screen”. If you have an army already, copy your saved game further down on this page first: it does not come along by itself.",
   "title.installLater": "Not now",
   "title.version": "Version {version}",
   "title.updateNow": "Update now",
@@ -23,10 +23,20 @@ export const en = {
   "title.stageOn": "Let the figures play",
   "title.meter": "Show readings (frame rate, storage)",
   "moved.title": "Which game goes on?",
-  "moved.text":
-    "You bring a saved game from Herotactics, but here is one already. Only one of them can go on.",
-  "moved.take": "Take the one from Herotactics",
+  "moved.text": "You bring a saved game along, but here is one already. Only one of them can go on.",
+  "moved.take": "Take the one you bring",
   "moved.keep": "Keep the one that is here",
+  "carry.title": "Take your saved game along",
+  "carry.text":
+    "To another browser, another device or the installed game: copy it here, paste it there on this page.",
+  "carry.fromSafari":
+    "Have you played in Safari before? Open the game there, copy your saved game further down on the start page and paste it here.",
+  "carry.copy": "Copy saved game",
+  "carry.copied": "Copied. Now open the game where you want to go on, and paste it there.",
+  "carry.byHand": "Copy this text by hand:",
+  "carry.paste": "Paste saved game",
+  "carry.pasteHere": "Paste the copied text here:",
+  "carry.wrong": "There is no saved game in it. Copy it once more over there.",
   "recommend.button": "Recommend the game",
   "recommend.text": "Free turn-based hex battles in the browser. No ads, no account, works offline too.",
   "recommend.copied": "Link copied. Paste it wherever you like.",

@@ -1,4 +1,4 @@
-// Somebody comes from the old address of the game and brings an army along (platform/moved.ts).
+// Somebody brings an army along: from the old address of the game, or from another browser (platform/moved.ts).
 import { type Brought, clashes, take } from "./platform/moved.ts";
 import { moveInScreen } from "./ui/messageScreen.ts";
 

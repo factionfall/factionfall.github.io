@@ -19,6 +19,8 @@ export type TitleOptions = {
   readonly recommend: HTMLElement;
   /** Games with others who are somewhere else. */
   readonly network: HTMLElement;
+  /** Takes a saved game to another browser. */
+  readonly carry: HTMLElement;
   /** Null: nobody asks for donations. */
   readonly donate: HTMLElement | null;
   /** Where figures of a story play. */
@@ -50,6 +52,7 @@ export function titleScreen({
   onMeter,
   recommend,
   network,
+  carry,
   donate,
   stage,
 }: TitleOptions): TitleScreen {
@@ -79,6 +82,7 @@ export function titleScreen({
     ...(stories.length > 1 ? [el("h2", {}, t("title.stories"))] : []),
     el("ul", { class: "stories" }, ...[...cards.values()].map((card) => el("li", {}, card.element))),
     network,
+    carry,
     recommend,
     ...(donate ? [donate] : []),
     meterChoice(meter, onMeter),

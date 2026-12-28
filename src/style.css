@@ -269,6 +269,25 @@ select {
   gap: var(--gap);
 }
 
+.carry > * + * {
+  margin-top: 0.5rem;
+}
+
+.carry summary {
+  cursor: pointer;
+}
+
+.carry textarea {
+  display: block;
+  width: min(100%, 30rem);
+  margin-top: 0.5rem;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
 .link-text {
   -webkit-user-select: all;
   user-select: all;

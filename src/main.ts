@@ -3,6 +3,7 @@ import "./style.css";
 import "./hud.css";
 import type { OpenBattle } from "./battle.ts";
 import { openBench, openRiddle, playBench, playRiddle } from "./bench.ts";
+import { carryCard } from "./carry.ts";
 import { openChallenge, openChallengeBattle } from "./challenge.ts";
 import { openDaily, openDailyBattle } from "./dailyBattle.ts";
 import { donate } from "./donate.ts";
@@ -121,6 +122,10 @@ function showTitle(entries: readonly StoryIndexEntry[]): void {
     recommend: recommend(),
     donate: donate(),
     network: networkCard(entries),
+    carry: carryCard((brought) => {
+      const choice = moveIn(brought);
+      if (choice) show(choice);
+    }),
     stage: stage.element,
   });
   // Search engines read this one

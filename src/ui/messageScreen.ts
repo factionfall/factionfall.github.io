@@ -24,7 +24,7 @@ export const errorScreen = (onRetry: () => void): HTMLElement =>
     ),
   );
 
-/** An army from the old address of the game, and there is one here as well. */
+/** An army from the old address of the game or another browser, and there is one here as well. */
 export const moveInScreen = (onTake: () => void, onKeep: () => void): HTMLElement =>
   el(
     "div",

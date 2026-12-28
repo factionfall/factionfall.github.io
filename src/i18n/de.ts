@@ -16,7 +16,7 @@ export const de = {
     "Du spielst im Browser. Installiert startet das Spiel wie eine App, im Vollbild und auch ohne Netz.",
   "title.installNow": "Installieren",
   "title.installShare":
-    "Du spielst im Browser. Dort löscht Safari deine Armee nach einigen Wochen ohne Besuch. Tippe auf Teilen und dann auf „Zum Home-Bildschirm“, am besten bevor du anfängst: Eine Armee aus Safari kommt nicht mit.",
+    "Du spielst im Browser. Dort löscht Safari deine Armee nach einigen Wochen ohne Besuch. Tippe auf Teilen und dann auf „Zum Home-Bildschirm“. Hast du schon eine Armee, kopiere vorher unten auf dieser Seite deinen Spielstand: Von selbst kommt er nicht mit.",
   "title.installLater": "Nicht jetzt",
   "title.version": "Version {version}",
   "title.updateNow": "Jetzt aktualisieren",
@@ -25,9 +25,20 @@ export const de = {
   "title.meter": "Messwerte anzeigen (Bildrate, Speicher)",
   "moved.title": "Welcher Spielstand gilt?",
   "moved.text":
-    "Du bringst einen Spielstand aus Herotactics mit, aber hier gibt es schon einen. Nur einer davon kann weitergehen.",
-  "moved.take": "Den aus Herotactics nehmen",
+    "Du bringst einen Spielstand mit, aber hier gibt es schon einen. Nur einer davon kann weitergehen.",
+  "moved.take": "Den mitgebrachten nehmen",
   "moved.keep": "Den hier behalten",
+  "carry.title": "Spielstand mitnehmen",
+  "carry.text":
+    "In einen anderen Browser, auf ein anderes Gerät oder ins installierte Spiel: hier kopieren, dort auf dieser Seite einfügen.",
+  "carry.fromSafari":
+    "Hast du schon in Safari gespielt? Öffne das Spiel dort, kopiere unten auf der Startseite deinen Spielstand und füge ihn hier ein.",
+  "carry.copy": "Spielstand kopieren",
+  "carry.copied": "Kopiert. Öffne jetzt das Spiel dort, wo es weitergehen soll, und füge ihn ein.",
+  "carry.byHand": "Kopiere diesen Text von Hand:",
+  "carry.paste": "Spielstand einfügen",
+  "carry.pasteHere": "Füge den kopierten Text hier ein:",
+  "carry.wrong": "Darin steckt kein Spielstand. Kopiere ihn dort noch einmal.",
   "recommend.button": "Spiel empfehlen",
   "recommend.text":
     "Kostenlose rundenbasierte Hex-Kämpfe im Browser. Ohne Werbung, ohne Konto, auch offline.",

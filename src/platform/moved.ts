@@ -1,5 +1,7 @@
 // The game was called Herotactics and had another address until 1.3.0. A browser keeps what it stores for each address
 // on its own, so the page that is left there sends everything along in the link: `#moved=<settings>&to=<address>`.
+// The same link goes through the clipboard to another browser or device, and on an iPhone from Safari into the installed
+// game, which keeps its storage apart (D137).
 import { readSetting, SETTINGS, type Setting, writeSetting } from "./settings.ts";
 
 export type Brought = {
@@ -15,6 +17,27 @@ const PLAYED: readonly Setting[] = [
   ...(["ladder", "chronicle", "victories", "badges", "puzzles"] as const),
   ...(["onslaught", "daily", "bench", "versus"] as const),
 ];
+
+/** Nor do they say anything on another device. */
+const LEFT_HERE: readonly Setting[] = [...NOT_TAKEN, "install", "meter"];
+
+export const hasPlayed = (): boolean => PLAYED.some((name) => readSetting(name) !== null);
+
+/** A link to `page` with everything that is stored here. */
+export function linkWith(page: string): string {
+  const settings = SETTINGS.flatMap((name) => {
+    const value = LEFT_HERE.includes(name) ? null : readSetting(name);
+    return value === null ? [] : [[name, value] as const];
+  });
+  return `${page}#${new URLSearchParams({ moved: JSON.stringify(Object.fromEntries(settings)) })}`;
+}
+
+/** Out of a text that somebody has pasted, whatever a messenger has put around the link. Null: there is none in it. */
+export function broughtIn(text: string): Brought | null {
+  const [found] = /#moved=\S+/.exec(text) ?? [];
+  const brought = found === undefined ? null : broughtFrom(found);
+  return brought && brought.settings.length > 0 ? brought : null;
+}
 
 /** Null: this link brings nothing. Anybody can write one, so nothing about it is certain. */
 export function broughtFrom(hash: string): Brought | null {
