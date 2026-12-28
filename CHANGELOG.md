@@ -2,6 +2,15 @@
 
 What changes for players, newest version first.
 
+## 1.8.0 – 2026-12-28
+
+Mind what stands behind you.
+
+- **Bouncy mushrooms:** shove an enemy against one, and they fly back in a high arc, right over your head. If there is a chasm behind you, that was their last flight.
+- **Wobbly columns:** push one over instead of attacking. It falls away from you, hits everybody there, your own as well, and takes the next column along. A keg beside it does the same.
+- **The mushroom ruins**, a new place with both of them, in free battles and in some battles of the league.
+- **Two new lessons:** “Over their heads” and “Dominoes”.
+
 ## 1.7.0 – 2026-12-28
 
 Somebody was here first.
