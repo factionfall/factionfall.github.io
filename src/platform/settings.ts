@@ -29,6 +29,7 @@ export const SETTINGS = [
   "detail",
   "stage",
   "donate",
+  "install",
   "player",
   "versus",
   "playerName",

@@ -596,6 +596,7 @@ New decision = new line. Reversed ones stay and point to their replacement.
 | D133 | Walking through fire is part of the move: `throughFire()` gives a way to one fire and out of another, told with the events `squadMoved` and `squadPassed` of the gates. No ability, no new state | As an ability it would cost the action, and whoever arrives somewhere wants to strike there |
 | D134 | Courage is counted from the events of a command (`withMorale()` around `applyBattle()`), one number for each side in the state. The second blow is a `squadHit` with `again` | Every way to hurt somebody already ends in these events, so no rule has to know of it, and later ones count by themselves |
 | D135 | Weapons of flames and frost are two abilities with one state (`Squad.weapon`, `harm` 0 = frost). Frost uses up the answer of its target (`countered`) instead of slowing it down | A choice between more harm and less risk is a real one, and needs no new rule for moving. Slower squads would have to reach into ways, the zone and the AI |
+| D136 | The start screen says that the game runs in a tab only where there is a way to change it: the browser has offered to install it (`beforeinstallprompt`), or it is an iPhone or iPad. “Not now” counts for 90 days | A page cannot find out whether it is installed besides the tab. Where the browser stays silent, a hint would be wrong for everybody who has it already |
 
 ## 16. Open questions for the maintainer
 

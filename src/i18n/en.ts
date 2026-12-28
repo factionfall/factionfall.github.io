@@ -11,6 +11,12 @@ export const en = {
   "title.loadingUpdate": "Loading a new version …",
   "title.loadingVersion": "Loading version {version} …",
   "title.updateFailed": "The new version could not be loaded. Are you online?",
+  "title.install":
+    "You are playing in the browser. Installed, the game starts like an app, fills the screen and works without a network.",
+  "title.installNow": "Install",
+  "title.installShare":
+    "You are playing in the browser, where Safari deletes your army after some weeks without a visit. Tap Share, then “Add to Home Screen”, best before you begin: an army from Safari does not come along.",
+  "title.installLater": "Not now",
   "title.version": "Version {version}",
   "title.updateNow": "Update now",
   "title.stageOff": "Pause the figures",

@@ -12,6 +12,12 @@ export const de = {
   "title.loadingUpdate": "Eine neue Version wird geladen …",
   "title.loadingVersion": "Version {version} wird geladen …",
   "title.updateFailed": "Die neue Version ließ sich nicht laden. Bist du online?",
+  "title.install":
+    "Du spielst im Browser. Installiert startet das Spiel wie eine App, im Vollbild und auch ohne Netz.",
+  "title.installNow": "Installieren",
+  "title.installShare":
+    "Du spielst im Browser. Dort löscht Safari deine Armee nach einigen Wochen ohne Besuch. Tippe auf Teilen und dann auf „Zum Home-Bildschirm“, am besten bevor du anfängst: Eine Armee aus Safari kommt nicht mit.",
+  "title.installLater": "Nicht jetzt",
   "title.version": "Version {version}",
   "title.updateNow": "Jetzt aktualisieren",
   "title.stageOff": "Figuren anhalten",

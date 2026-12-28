@@ -317,6 +317,11 @@ select {
   border-radius: var(--radius);
 }
 
+.install p {
+  flex: 1 1 14rem;
+  margin: 0;
+}
+
 .update:empty {
   display: none;
 }

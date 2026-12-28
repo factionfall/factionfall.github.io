@@ -15,11 +15,13 @@ import { moveIn } from "./moveIn.ts";
 import { stopMusic } from "./music.ts";
 import { networkCard } from "./network.ts";
 import { openOnslaught, openOnslaughtBattle } from "./onslaught.ts";
+import { installWay, isApplePhone, runsAsApp, startInstaller } from "./platform/install.ts";
 import { startMeter } from "./platform/meter.ts";
 import { broughtFrom } from "./platform/moved.ts";
 import { type Offline, startOffline } from "./platform/offline.ts";
 import { hasServer } from "./platform/server.ts";
 import { adoptOldNames, readSetting, writeSetting } from "./platform/settings.ts";
+import { today } from "./platform/today.ts";
 import { openPuzzle, openPuzzles } from "./puzzles.ts";
 import { recommend } from "./recommend.ts";
 import { openSingle } from "./singleBattle.ts";
@@ -105,6 +107,11 @@ function showTitle(entries: readonly StoryIndexEntry[]): void {
     stories: entries,
     onLanguage,
     onUpdate: () => offline?.update(),
+    onInstall: () => installer.install(),
+    onRefuseInstall() {
+      writeSetting("install", String(today()));
+      showInstall();
+    },
     release: import.meta.env.RELEASE,
     meter: readSetting("meter") === "1",
     onMeter(shown) {
@@ -120,7 +127,17 @@ function showTitle(entries: readonly StoryIndexEntry[]): void {
   show(screen.element, t("title.page"));
   title = { screen, entries };
   leaveScreen = stage.start();
+  showInstall();
   void showOfflineState();
+}
+
+function showInstall(): void {
+  title?.screen.showInstall(
+    installWay({
+      ...{ app: runsAsApp(), offered: installer.offered(), apple: isApplePhone() },
+      ...{ refused: readSetting("install"), today: today() },
+    }),
+  );
 }
 
 // Versions change only here on the title screen, never in the middle of a game (ARCHITECTURE §8)
@@ -490,6 +507,8 @@ function useMeter(shown: boolean): void {
     panel.element.remove();
   };
 }
+
+const installer = startInstaller(showInstall);
 
 // Not in dev: stored files would hide every edit
 const offline: Offline | null = import.meta.env.PROD

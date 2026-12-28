@@ -9,6 +9,8 @@ export type TitleOptions = {
   readonly stories: readonly StoryIndexEntry[];
   readonly onLanguage: (language: Language) => void;
   readonly onUpdate: () => void;
+  readonly onInstall: () => void;
+  readonly onRefuseInstall: () => void;
   /** The version that is running. */
   readonly release: string;
   /** Whether readings lie over the screen. */
@@ -28,6 +30,8 @@ export type TitleScreen = {
   readonly showOffline: (storyId: string) => void;
   /** Null: there is none. */
   readonly showUpdate: (next: NextVersion | null) => void;
+  /** Null: nothing is said about it. */
+  readonly showInstall: (way: "button" | "share" | null) => void;
   /** The letters of the name hop, 0 to 1. */
   readonly shake: (strength: number) => void;
 };
@@ -39,6 +43,8 @@ export function titleScreen({
   stories,
   onLanguage,
   onUpdate,
+  onInstall,
+  onRefuseInstall,
   release,
   meter,
   onMeter,
@@ -55,6 +61,7 @@ export function titleScreen({
     { class: "button", attrs: { type: "button" }, on: { click: onUpdate } },
     t("title.updateNow"),
   );
+  const install = el("div", { class: "update install", attrs: { role: "status" } });
   const name = hoppingName("Factionfall");
   const cards = new Map(stories.map((story) => [story.id, storyCard(story)]));
   const element = el(
@@ -68,6 +75,7 @@ export function titleScreen({
     ),
     stage,
     update,
+    install,
     ...(stories.length > 1 ? [el("h2", {}, t("title.stories"))] : []),
     el("ul", { class: "stories" }, ...[...cards.values()].map((card) => el("li", {}, card.element))),
     network,
@@ -80,6 +88,16 @@ export function titleScreen({
     element,
     shake: name.hop,
     showOffline: (storyId) => cards.get(storyId)?.showOffline(),
+    showInstall(way) {
+      if (!way) return install.replaceChildren();
+      const plain = (text: string, click: () => void) =>
+        el("button", { class: "button", attrs: { type: "button" }, on: { click } }, text);
+      install.replaceChildren(
+        el("p", {}, t(way === "button" ? "title.install" : "title.installShare")),
+        ...(way === "button" ? [plain(t("title.installNow"), onInstall)] : []),
+        plain(t("title.installLater"), onRefuseInstall),
+      );
+    },
     showUpdate(next) {
       if (!next) return update.replaceChildren();
       const version = next.release;

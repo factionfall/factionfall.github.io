@@ -1,4 +1,5 @@
 // Files that the player takes along or brings back.
+import { isApplePhone, runsAsApp } from "./install.ts";
 
 /** Where a phone offers it, the file goes to the app of the player's choice, otherwise into the downloads. */
 export async function offerFile(name: string, text: string): Promise<void> {
@@ -21,8 +22,5 @@ export async function offerFile(name: string, text: string): Promise<void> {
 
 /** iPhone and iPad delete the storage of pages that are not on the home screen after a while without a visit. */
 export function forgetsSaves(): boolean {
-  const apple =
-    /iPhone|iPad/.test(navigator.userAgent) ||
-    (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
-  return apple && !matchMedia("(display-mode: standalone)").matches;
+  return isApplePhone() && !runsAsApp();
 }
