@@ -2,6 +2,14 @@
 
 What changes for players, newest version first.
 
+## 1.4.0 – 2026-12-28
+
+Necromancers have a vampire.
+
+- The vampire takes the place of the wraith, also in your army. It is as fast as before, has a little more health and hits harder, but now has to stand right beside the enemy.
+- It lives on what it takes: half of the health that its hits cost the enemy is its own, also when it strikes back. Shields give it nothing. The preview shows how much it will have left.
+- It no longer poisons. Whoever had learned that keeps rank and values.
+
 ## 1.3.0 – 2026-12-28
 
 The game has a new name: Herotactics is now Factionfall, at https://factionfall.github.io/.

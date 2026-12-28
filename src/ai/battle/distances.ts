@@ -32,6 +32,9 @@ export type Profile = {
   readonly nearest: number;
   /** Undefined: it gathers no force. */
   readonly charge: ReturnType<typeof unitDef>["charge"];
+  readonly drains: number;
+  /** Unhurt. */
+  readonly full: number;
 };
 
 /** Movement points until the unit could hit `target`, 0 = from where it stands. Both are numbers of hexes. */
@@ -143,8 +146,17 @@ function layoutOf(board: Board): Layout {
 }
 
 function profileOf(rules: Rules, unit: string): Profile {
-  const { armour, speed, attack, range, charge, abilities = [] } = unitDef(rules, unit);
-  const normal = { attack, armour, speed, range, thrown: false, nearest: 1, charge };
+  const {
+    armour,
+    speed,
+    attack,
+    range,
+    charge,
+    drains = 0,
+    health: full,
+    abilities = [],
+  } = unitDef(rules, unit);
+  const normal = { attack, armour, speed, range, thrown: false, nearest: 1, charge, drains, full };
   for (const ability of abilities) {
     if (ability.use === "blast" && ability.attack > attack) {
       const { attack: harder, range: far, radius } = ability;

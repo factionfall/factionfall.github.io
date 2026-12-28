@@ -16,7 +16,7 @@ export type Foreseen = {
   readonly event: BattleEvent;
   /** False if it depends on luck whether this happens at all. */
   readonly certain: boolean;
-  /** For hits. */
+  /** For hits, and for healing, where only `health` counts. */
   readonly span: { readonly damage: Span; readonly absorbed: Span; readonly health: Span } | null;
 };
 
@@ -112,9 +112,13 @@ function keyOf(event: BattleEvent): string {
 }
 
 function spanOf(forms: readonly BattleEvent[]): Foreseen["span"] {
+  const span = (values: readonly number[]): Span => [Math.min(...values), Math.max(...values)];
+  // Whoever drains gets more from a stronger hit
+  const heals = forms.filter((event) => event.type === "squadHealed");
+  if (heals.length > 0)
+    return { damage: [0, 0], absorbed: [0, 0], health: span(heals.map(({ health }) => health)) };
   const hits = forms.filter((event) => event.type === "squadHit" || event.type === "squadHarmed");
   if (hits.length === 0) return null;
-  const span = (values: readonly number[]): Span => [Math.min(...values), Math.max(...values)];
   return {
     damage: span(hits.map(({ damage }) => damage)),
     absorbed: span(hits.map(({ absorbed }) => absorbed)),

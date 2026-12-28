@@ -6,7 +6,7 @@ import { distance, type Hex, hexKey } from "../core/hex.ts";
 import { kindOf } from "../core/rules.ts";
 import type { EffectCue } from "../story/effect.ts";
 import { goalHexes, spread } from "./after.ts";
-import { along, type Beat, FALLS_FROM, IMPACT, isBlast } from "./beats.ts";
+import { along, type Beat, FALLS_FROM, IMPACT, isBite, isBlast } from "./beats.ts";
 import { type Spot, spotOf } from "./hexLayout.ts";
 
 export type Moment = {
@@ -67,6 +67,16 @@ export function momentsOf({ events, before, after }: Beat): Moment[] {
       continue;
     }
     if (event.type === "squadRouted" && gone.has(event.squad)) continue;
+    if (isBite(lead, event)) {
+      // Not before the blow has landed
+      add(
+        "heal",
+        IMPACT,
+        null,
+        lead?.type === "squadHit" ? (findSquad(before, lead.squad)?.hex ?? null) : null,
+      );
+      continue;
+    }
     if (event.type === "wallRaised") {
       add("cast", 0, event.squad, findSquad(before, event.squad)?.hex ?? null);
       for (const hex of event.hexes) add("break", IMPACT, null, hex);

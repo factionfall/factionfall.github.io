@@ -463,14 +463,30 @@ export const unlocked: Record<string, ModelDef> = Object.fromEntries([
   ...kind(
     "necromancers.wraith",
     dead({
-      parts: body("Skeleton_Mage", ...skull("Skeleton_Rogue"), "Skeleton_Rogue_Hood", "Skeleton_Rogue_Cape"),
-      paint: [...cloth(WINE, "#bfe9e2"), ...cloth(BONE, "#eafffb"), ["#837c76", "faction"]],
-      size: [0.9, 1.08],
-      moves: { ...STAFF, shoot: { clip: "1H_Melee_Attack_Stab", hit: 0.4 } },
-      reach: true,
+      // The vampire: the only one here with flesh on the bones. Pale, in black, and a collar as red as what it lives on
+      parts: body("Rogue", "Rogue_Head", "Skeleton_Rogue_Cape"),
+      paint: [
+        ...skin("#e2dbe8"),
+        ...cloth(GREEN, "#26222e"),
+        ...cloth(WINE, "#a3122a"),
+        [HAIR.brown, "#1b1720"],
+        ["#889398", "faction"],
+      ],
+      extra: [
+        ...both({
+          ...{ shape: "limb", bone: "chest", paint: "#c0182f" },
+          ...{ from: [0.2, 0.16, -0.2], to: [0.56, 0.78, -0.16], width: [0.3, 0.12] },
+        }),
+        ...both({
+          ...{ shape: "limb", bone: "head", paint: "#ffffff" },
+          ...{ from: [0.09, 0.2, 0.47], to: [0.09, 0.06, 0.5], width: [0.045, 0.008] },
+        }),
+      ],
+      size: [0.96, 1.14],
+      moves: { strike: { clip: "Dualwield_Melee_Attack_Slice", hit: 0.42 } },
     }),
-    { paint: [["#7b243e", "faction"]] },
-    { paint: cloth(WINE, "faction") },
+    { paint: [["#697175", "faction"]] },
+    { paint: cloth(GREEN, "faction") },
   ),
   ...kind(
     "necromancers.plague",

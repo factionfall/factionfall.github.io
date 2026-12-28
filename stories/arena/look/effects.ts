@@ -134,7 +134,7 @@ const kinds: Readonly<Record<string, EffectDefs>> = {
   "dwarves.cannoneer": powder,
   "dwarves.golem": heavy,
   "necromancers.caller": grave,
-  "necromancers.wraith": grave,
+  "necromancers.wraith": blood,
   "necromancers.plague": { burst: venom },
   "necromancers.lich": grave,
   "necromancers.bonegiant": heavy,
@@ -165,7 +165,6 @@ const shots: Readonly<Record<string, ShotDef>> = {
   "dwarves.cannoneer": lump("#26262c", 0.42),
   "necromancers.archer": arrow,
   "necromancers.caller": orb("#8af0d8"),
-  "necromancers.wraith": orb("#8af0d8", 0.3),
   "necromancers.plague": lump("#9ad14a"),
   "necromancers.lich": orb("#9affea", 0.46),
 };

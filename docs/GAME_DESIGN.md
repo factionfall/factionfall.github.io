@@ -258,6 +258,8 @@ Each faction is played by a person or by the AI, in any mix. Two ways to play to
   - **Stun** (`stun`): an enemy loses the next turn: that of this round, or of the next one for whoever has acted already. The turn still begins and ends, so poison, reloading and the ground go on, and they strike
     back as always. Never twice in a row: whoever has lost a turn cannot be stunned before their next one has begun. It always reloads, and nobody who is steady can be stunned, so leaders keep their turns.
     A stunned squad has a ✷ above its head, and the turn it loses is pale in the order.
+  - **Drain** (`drains`) is no ability but what a unit is like: each of its hits, answers as well, heals it by a part of the health it has taken, rounded up. Shields, hits warded off and damage beyond the last
+    health give nothing, and it never gets more than it can have. The preview shows what is left after bite and answer.
   - **Blast:** hits every squad in an area, friend and foe, with its own attack value. Armour, wounds, high ground and
     cover count, flanking does not. The user must stand outside the area, so whoever gets close to it is safe from it.
     It can aim at an empty hex, but must hit at least one enemy.

@@ -254,7 +254,7 @@ Werte mit dem jeweils ersten Talent der Auswahl, ohne Stufen und Ausrüstung.
 flowchart LR
   g1["Totenrufer<br>Seuchenträger"] -->|"mit jemand anderem, beide ab ★"| r9["Totenglöckner ✦"]
   g2["Grabwächter<br>Knochenriese"] -->|"mit jemand anderem, beide ab ★"| r10["Wandelndes Grabmal ✦"]
-  g3["Skelettkrieger<br>Schnitter<br>Geist<br>Knochenschütze<br>Lich"] -->|"mit jemand anderem, beide ab ★"| r11["Seelensense ✦"]
+  g3["Skelettkrieger<br>Schnitter<br>Vampir<br>Knochenschütze<br>Lich"] -->|"mit jemand anderem, beide ab ★"| r11["Seelensense ✦"]
   r9["Totenglöckner ✦"] --> r12["Gruftkönig ✦✦"]
   r10["Wandelndes Grabmal ✦"] --> r12["Gruftkönig ✦✦"]
   r9["Totenglöckner ✦"] --> r13["Geisterherzog ✦✦"]
@@ -273,7 +273,7 @@ flowchart LR
 | **Knochenriese ★★** | zwei beliebige ab ★ | 3 Gems | 8, nach 14 Siegen | 80 | 18 | 1 | Vergiften |
 | **Totenglöckner ✦** | Totenrufer oder Seuchenträger, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 56 | 13 | 3 | Anfeuern, Vergiften |
 | **Wandelndes Grabmal ✦** | Grabwächter oder Knochenriese, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 76 | 13 | 1 | Abwehren, Wegstoßen |
-| **Seelensense ✦** | Skelettkrieger, Schnitter, Geist, Knochenschütze oder Lich, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 62 | 15 | 2 | Wegstoßen, Kraft sammeln |
+| **Seelensense ✦** | Skelettkrieger, Schnitter, Vampir, Knochenschütze oder Lich, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 62 | 15 | 2 | Wegstoßen, Kraft sammeln |
 | **Gruftkönig ✦✦** | Totenglöckner ✦ und Wandelndes Grabmal ✦ | 14 Gems | 8 | 112 | 18 | 2 | Anfeuern, Abwehren, Vergiften |
 | **Geisterherzog ✦✦** | Totenglöckner ✦ und Seelensense ✦ | 14 Gems | 8 | 98 | 21 | 2 | Anfeuern, Vergiften, Kraft sammeln |
 | **Knochenmühle ✦✦** | Wandelndes Grabmal ✦ und Seelensense ✦ | 14 Gems | 8 | 118 | 21 | 1 | Abwehren, Wegstoßen, Kraft sammeln |
@@ -290,7 +290,7 @@ Werte mit dem jeweils ersten Talent der Auswahl, ohne Stufen und Ausrüstung.
 | Grabwächter | 36 / 44 / 53 | 9 / 10 / 12 | 1 | Wegstoßen |
 | Totenrufer | 23 / 28 / 34 | 9 / 10 / 12 | 3 | Vergiften |
 | Schnitter | 38 / 46 / 56 | 15 / 17 / 20 | 1 | – |
-| Geist | 24 / 29 / 36 | 9 / 10 / 12 | 2 | – |
+| Vampir | 26 / 32 / 38 | 12 / 14 / 16 | 1 | Blutdurst |
 | Seuchenträger | 26 / 32 / 38 | 8 / 9 / 11 | 2 | Beschuss |
 | Lich | 18 / 22 / 27 | 11 / 13 / 15 | 5 | – |
 | Knochenriese | 54 / 66 / 80 | 14 / 16 / 18 | 1 | – |

@@ -231,6 +231,8 @@ export type UnitDef = {
   readonly steady?: true;
   // Percent more damage when it has less than half of its health, instead of the usual less
   readonly fury?: number;
+  // Percent of the health that its attacks and answers take, which it gets itself
+  readonly drains?: number;
   // Gathers force: once so many of its turns have begun, its next attack does so much more damage, in percent. Then anew
   readonly charge?: ChargeDef;
   // How many times others have merged to become this. Shown as so many stars wherever it stands. Missing = never

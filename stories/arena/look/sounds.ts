@@ -65,7 +65,6 @@ const kinds: Readonly<Record<string, SoundDefs>> = {
   "dwarves.hookman": chain,
   "dwarves.cannoneer": { shoot: takes("gun", 2, 110) },
   "dwarves.golem": heavy,
-  "necromancers.wraith": magic,
   "necromancers.plague": { shoot: takes("throw", 1, 90), ...bones },
   "necromancers.lich": magic,
   "necromancers.bonegiant": { ...heavy, ...bones },

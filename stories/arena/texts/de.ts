@@ -936,7 +936,7 @@ export const de = {
     "necromancers.boneguard": "Grabwächter",
     "necromancers.caller": "Totenrufer",
     "necromancers.reaper": "Schnitter",
-    "necromancers.wraith": "Geist",
+    "necromancers.wraith": "Vampir",
     "necromancers.plague": "Seuchenträger",
     "necromancers.lich": "Lich",
     "necromancers.bonegiant": "Knochenriese",

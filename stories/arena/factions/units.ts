@@ -226,9 +226,10 @@ const necromancers = [
     ...{ id: "necromancers.reaper", health: 38, attack: 15, armour: 2, speed: 3, initiative: 9, range: 1 },
     later: { use: "pull", range: 3, distance: 2, reload: 1 },
   }),
+  // The vampire. Its id is from when it was a wraith that poisoned from two hexes away
   ranks({
-    ...{ id: "necromancers.wraith", health: 24, attack: 9, armour: 1, speed: 5, initiative: 11, range: 2 },
-    later: { use: "poison", amount: 3, turns: 2, reload: 1 },
+    ...{ id: "necromancers.wraith", health: 26, attack: 12, armour: 1, speed: 5, initiative: 11, range: 1 },
+    drains: 50,
   }),
   ranks({
     ...{ id: "necromancers.plague", health: 26, attack: 8, armour: 1, speed: 3, initiative: 6, range: 2 },

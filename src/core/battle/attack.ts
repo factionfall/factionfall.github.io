@@ -147,5 +147,20 @@ function hit(rules: Rules, battle: BattleState, squad: Squad, target: Squad, luc
     { type: "squadHit", squad: squad.id, target: target.id, ...loss, counter },
     ...routed(loss.health, target.id),
   ];
-  return { battle: after, events };
+  // The target may have been hurt since it was looked up
+  const taken = (findSquad(battle, target.id)?.health ?? 0) - loss.health;
+  const drunk = drink(rules, after, squad.id, taken);
+  return drunk ? { battle: drunk.battle, events: [...events, ...drunk.events] } : { battle: after, events };
+}
+
+/** Whoever drains gets a part of what the hit has taken. Rounded up: no hit is for nothing. */
+function drink(rules: Rules, battle: BattleState, id: string, taken: number) {
+  const squad = findSquad(battle, id);
+  if (!squad || taken <= 0) return null;
+  const { drains = 0, health: full } = unitDef(rules, squad.unit);
+  const amount = Math.min(Math.ceil((taken * drains) / 100), full - squad.health);
+  if (amount <= 0) return null;
+  const health = squad.health + amount;
+  const event: BattleEvent = { type: "squadHealed", squad: id, target: id, amount, health };
+  return { battle: changeSquad(battle, id, { health }), events: [event] };
 }

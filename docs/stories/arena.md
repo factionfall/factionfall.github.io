@@ -346,7 +346,7 @@ To unlock (`look/unlocked.ts`):
 | Dark elves | Knife thrower | Veil weaver (barrier) | Night hunter | Obsidian colossus (pull) |
 | Demons | Lasher (later pulls) | Blood priest (heal) | Warlock | Behemoth (breathes fire) |
 | Dwarves | Hammer thrower (stuns) | Hook thrower (pull) | Cannoneer | Stone golem |
-| Necromancers | Wraith | Plague bearer (blast) | Lich | Bone giant |
+| Necromancers | Vampire (drains life; its id is `wraith`) | Plague bearer (blast) | Lich | Bone giant |
 
 **Traps:** from the second rank on (talent "Craft"), five kinds who shove, pull or throw bombs learn to set one beside themselves, ready again after two turns: grenadier and tomb
 guard 8 harm, battering ram and chain warden 10, bombardier 12. The demons have none, fire is their way. What to try: pull or push somebody into it, or bar a bridge.
@@ -399,7 +399,7 @@ Bosses larger than one hex (D56 says why they are not)
 
 Asked for by the maintainer on 2026-12-27: the factions share nearly all abilities, so they play too much alike. Each gets something nobody else has. It replaces
 what is there, because two abilities for each fighter stay the limit. One small package for each row, measured with `npm run peoples` before and after, and the AI has to understand it first.
-Puzzles and exercises are checked again each time. Built so far: both rows of the dwarves.
+Puzzles and exercises are checked again each time. Built so far: both rows of the dwarves and the vampire (necromancers 51 % instead of 52 %, 200 battles each, ±7).
 
 | Faction | Its own | What keeps it fair |
 |---|---|---|
@@ -407,7 +407,8 @@ Puzzles and exercises are checked again each time. Built so far: both rows of th
 | Dwarves ✅ | Rock walls, an idea of the maintainer: three hexes in an arc, up to three away, to part enemies from their friends. The shieldbearer, and masters among the dwarves, instead of the barrier that the dark elves have as well | They stop both sides, crumble after the next round, and blasts sweep them away |
 | Humans | Morale: fills visibly through successes, then a critical hit or a second attack. **Decided: no chance in it** | Everybody sees how full it is |
 | Humans | Enchanted weapons: fire or ice for the weapon of an ally, the player chooses which | A little more against the undead or demons, never so much that the choice of faction decides the battle |
-| Necromancers | Raise the fallen as weak skeletons; a vampire heals by a part of the damage it does | Each of the fallen once, fixed values |
+| Necromancers ✅ | Vampire, in place of the wraith, who poisoned from afar like four others: fast, strikes beside the enemy, and half of the health it takes is its own | 26 health, so a shield, a guard or two at once stop it |
+| Necromancers | Raise the fallen as weak skeletons | Each of the fallen once, fixed values |
 | Orcs | Bloodlust: whoever falls, on either side, makes all orcs stronger; fear: an enemy runs two hexes away | An upper limit, so that whoever leads does not run away with it |
 | Demons | Call weaker demons | One for each caller, gone with the caller |
 | Demons | Teleport, from and to burning hexes | The enemy can stand on them |

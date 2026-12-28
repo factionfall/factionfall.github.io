@@ -285,3 +285,21 @@ test("only what is really played is heard", () => {
   quiet.director.add(update);
   assert.deepEqual(quiet.heard, []);
 });
+
+test("whoever drains strikes and gets the health back in one and the same moment", () => {
+  const start = battleOf([at("welder", 0, 2)], [at("welder", 1, 2)], { a1: { health: 10 } });
+  const events: BattleEvent[] = [
+    { type: "squadHit", squad: "a1", target: "d1", damage: 6, absorbed: 0, health: 0, counter: false },
+    { type: "squadRouted", squad: "d1" },
+    { type: "squadHealed", squad: "a1", target: "a1", amount: 3, health: 13 },
+  ];
+  const [beat, ...others] = beatsOf(battleIn(start), events);
+  assert.ok(beat);
+  assert.equal(others.length, 0);
+  assert.deepEqual(
+    beat.labels.map(({ text }) => text),
+    ["−6", "+3"],
+  );
+  assert.equal(frameOf(beat, 0.2).acts.get("a1")?.clip, "strike");
+  assert.equal(beat.after.squads.find(({ id }) => id === "a1")?.health, 13);
+});

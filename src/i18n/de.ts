@@ -780,6 +780,8 @@ export const de = {
   "squad.upheavalBurns":
     "Aufruhr: Fällt sein Leben unter die Hälfte, brennt aller Boden bis {radius} Hex um ihn ({harm} Leben je Zug, weitere Runden: {rounds}).",
   "squad.fury": "Zorn: Unter der Hälfte des Lebens {percent} % mehr Schaden.",
+  "squad.drains":
+    "Blutdurst: Jeder Treffer, auch beim Zurückschlagen, heilt ihn um {percent} % des Lebens, das er nimmt.",
   "field.cover": "Deckung {percent} % gegen Schüsse",
   "field.edge": "Am Abgrund: Wer hier steht, kann hineingestoßen werden.",
   "field.crumbles": "Zerfällt am Ende von Runde {round}.",

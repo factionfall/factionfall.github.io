@@ -164,8 +164,12 @@ const OF_ORDERS: ReadonlySet<BattleEvent["type"]> = new Set([
   "obstacleBroken",
 ]);
 
+/** Whoever drains gets it back with the same blow. */
+export const isBite = (lead: BattleEvent | undefined, next: BattleEvent | undefined): boolean =>
+  lead?.type === "squadHit" && next?.type === "squadHealed" && next.target === lead.squad;
+
 function belongsTo(lead: BattleEvent, next: BattleEvent | undefined): boolean {
-  if (next?.type === "squadRouted") return true;
+  if (next?.type === "squadRouted" || isBite(lead, next)) return true;
   // A spring that has healed somebody dries up, and a rune goes out
   if (GIFTS.has(lead.type)) return next?.type === "terrainChanged";
   if (lead.type === "waveCame") return next?.type === "squadHealed";
@@ -442,6 +446,11 @@ export function frameOf(beat: Beat, time: number): Frame {
         cast(event.squad, event.hexes[0] ?? hexOf(before, event.squad));
         break;
       case "squadHealed":
+        // It is striking already
+        if (isBite(events[0], event)) break;
+        area.push(hexOf(before, event.target));
+        if (!ordered) cast(event.squad, hexOf(before, event.target));
+        break;
       case "squadShielded":
       case "squadPoisoned":
       case "squadRoused":

@@ -254,7 +254,7 @@ Values with the first talent of each choice, without levels and equipment.
 flowchart LR
   g1["Caller of the dead<br>Plague bearer"] -->|"with anybody else, both from ★ on"| r9["Bell ringer ✦"]
   g2["Tomb guard<br>Bone giant"] -->|"with anybody else, both from ★ on"| r10["Walking tomb ✦"]
-  g3["Skeleton warrior<br>Reaper<br>Wraith<br>Bone archer<br>Lich"] -->|"with anybody else, both from ★ on"| r11["Soul scythe ✦"]
+  g3["Skeleton warrior<br>Reaper<br>Vampire<br>Bone archer<br>Lich"] -->|"with anybody else, both from ★ on"| r11["Soul scythe ✦"]
   r9["Bell ringer ✦"] --> r12["Crypt king ✦✦"]
   r10["Walking tomb ✦"] --> r12["Crypt king ✦✦"]
   r9["Bell ringer ✦"] --> r13["Ghost duke ✦✦"]
@@ -273,7 +273,7 @@ flowchart LR
 | **Bone giant ★★** | any two from ★ on | 3 Gems | 8, after 14 wins | 80 | 18 | 1 | Poison |
 | **Bell ringer ✦** | Caller of the dead or Plague bearer, with anybody else, both from ★ on | 6 Gems | 5 | 56 | 13 | 3 | Rouse, Poison |
 | **Walking tomb ✦** | Tomb guard or Bone giant, with anybody else, both from ★ on | 6 Gems | 5 | 76 | 13 | 1 | Ward off, Push |
-| **Soul scythe ✦** | Skeleton warrior, Reaper, Wraith, Bone archer, or Lich, with anybody else, both from ★ on | 6 Gems | 5 | 62 | 15 | 2 | Push, Gather force |
+| **Soul scythe ✦** | Skeleton warrior, Reaper, Vampire, Bone archer, or Lich, with anybody else, both from ★ on | 6 Gems | 5 | 62 | 15 | 2 | Push, Gather force |
 | **Crypt king ✦✦** | Bell ringer ✦ and Walking tomb ✦ | 14 Gems | 8 | 112 | 18 | 2 | Rouse, Ward off, Poison |
 | **Ghost duke ✦✦** | Bell ringer ✦ and Soul scythe ✦ | 14 Gems | 8 | 98 | 21 | 2 | Rouse, Poison, Gather force |
 | **Bone mill ✦✦** | Walking tomb ✦ and Soul scythe ✦ | 14 Gems | 8 | 118 | 21 | 1 | Ward off, Push, Gather force |
@@ -290,7 +290,7 @@ Values with the first talent of each choice, without levels and equipment.
 | Tomb guard | 36 / 44 / 53 | 9 / 10 / 12 | 1 | Push |
 | Caller of the dead | 23 / 28 / 34 | 9 / 10 / 12 | 3 | Poison |
 | Reaper | 38 / 46 / 56 | 15 / 17 / 20 | 1 | – |
-| Wraith | 24 / 29 / 36 | 9 / 10 / 12 | 2 | – |
+| Vampire | 26 / 32 / 38 | 12 / 14 / 16 | 1 | Drains life |
 | Plague bearer | 26 / 32 / 38 | 8 / 9 / 11 | 2 | Blast |
 | Lich | 18 / 22 / 27 | 11 / 13 / 15 | 5 | – |
 | Bone giant | 54 / 66 / 80 | 14 / 16 / 18 | 1 | – |

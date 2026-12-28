@@ -204,7 +204,8 @@ function outlook(
   standing: readonly Squad[],
   squad: Squad,
 ): { threat: number; way: number } {
-  const { attack: usual, speed, charge } = distances.profile(squad.unit);
+  const { attack: usual, speed, charge, drains, full } = distances.profile(squad.unit);
+  const missing = full - squad.health;
   const force = squad.boost + (charge && squad.charge >= charge.turns ? charge.percent : 0);
   const attack = force > 0 ? Math.floor((usual * (100 + force)) / 100) : usual;
   const wayTo = distances.on(battle, squad.side)(squad.unit);
@@ -220,7 +221,10 @@ function outlook(
     const left = target.health + target.shield;
     const damage = Math.max(1, attack - distances.profile(target.unit).armour);
     const rout = isCaptain(battle, target) ? THREAT_CAPTAIN : THREAT_ROUT;
-    threat = Math.max(threat, THREAT * Math.min(damage, left) + (damage >= left ? rout : 0));
+    // Whoever drains gets something back as well: worth staying close to somebody
+    const back =
+      drains > 0 ? Math.min(missing, Math.ceil((Math.min(damage, target.health) * drains) / 100)) : 0;
+    threat = Math.max(threat, THREAT * (Math.min(damage, left) + back) + (damage >= left ? rout : 0));
   }
   return { threat, way };
 }
