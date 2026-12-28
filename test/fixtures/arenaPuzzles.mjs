@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { judge } from "../../scripts/lib/puzzle.mjs";
 import { readPack, storiesRoot } from "../../scripts/lib/stories.mjs";
 
-const SHARES = 3;
+const SHARES = 6;
 
 /** `share`: from 0. Together the files test every puzzle there is, also new ones. */
 export function testPuzzles(share) {
