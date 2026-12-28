@@ -4,7 +4,7 @@
 //
 // Usage:   npm run effects -- [hit shot barrel …] [--story arena] [--by humans.archmage.3] [--on orcs.brawler]
 //          [--times 0.2,0.36,0.5,0.75] [--terrain grass] [--place powder,yard] [--detail rich|plain] [--zoom 1.4] [--size 380x260] [--out tmp/effects.png]
-// Scenes:  hit block shot blast barrel spill storm frost lodestone boulder heal shield poison rout walk surrender rest fire trap crash engine boom banner raise stun summon broken (--by a boss). Missing: hit shot barrel heal shield poison
+// Scenes:  hit block shot blast barrel spill storm frost lodestone boulder heal shield poison rout walk surrender rest fire trap crash engine boom banner raise stun summon scare darken dark ignite chill broken (--by a boss). Missing: hit shot barrel heal shield poison
 //          With --place: one row for each scene in the light and on the ground of each of these maps
 // Output:  path of the picture
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -175,6 +175,17 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
       shield: [{ type: "squadShielded", ...own, shield: 6 }],
       rouse: [{ type: "squadRoused", ...own, percent: 100 }],
       ward: [{ type: "squadWarded", ...own, hits: 3 }],
+      ignite: [{ type: "weaponImbued", ...own, attacks: 2, harm: 6 }],
+      chill: [{ type: "weaponImbued", ...own, attacks: 2, harm: 0 }],
+      scare: [
+        { type: "squadScared", ...own, target: "d1", path: [goal, fromOffset(6, 2), fromOffset(7, 2)] },
+      ],
+      darken: [
+        {
+          ...{ type: "hexesDarkened", squad: "a1", target: goal, until: 2 },
+          hexes: [...board.values()].map(({ hex }) => hex).filter((hex) => distance(hex, goal) <= 1),
+        },
+      ],
       stun: [{ type: "squadStunned", ...own, target: "d1" }],
       summon: [
         {
@@ -235,6 +246,7 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
       ],
       rest: null,
       fire: null,
+      dark: null,
     };
     if (!(name in events)) throw new Error(`No scene ${name}: ${Object.keys(events).join(" ")}`);
     const obstacle = pack.obstacles?.[0]?.id;
@@ -285,7 +297,16 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
         ? [goal, fromOffset(3, 1)].map((hex) => [hexKey(hex), { side: "attacker", harm: 1 }])
         : [],
     );
-    return { battle: { ...battle, squads, obstacles, fires, traps }, events: events[name] };
+    const shades = Object.fromEntries(
+      name === "dark" ? around.map((hex) => [hexKey(hex), { until: 9 }]) : [],
+    );
+    // What the signs above the figures look like
+    const armed = squads.map((squad) =>
+      name === "dark" && squad.side === "attacker"
+        ? { ...squad, weapon: { attacks: 2, harm: squad.id === "a1" ? 6 : 0 } }
+        : squad,
+    );
+    return { battle: { ...battle, squads: armed, obstacles, fires, traps, shades }, events: events[name] };
   };
 
   const parent = document.body.appendChild(document.createElement("div"));

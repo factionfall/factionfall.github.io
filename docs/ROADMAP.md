@@ -335,7 +335,8 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 Released on 2026-12-27 as 1.0.0 by decision of the maintainer: the Arena as it was in 0.45.0. Phase 6 and what is open here come after it.
 
 - [ ] Phone polish: touch, small screens, battery
-- [ ] Tests in Firefox and Safari
+- [x] Tests in Firefox and in WebKit, what Safari is made of (`scripts/build/check-browsers.mjs`). Sound, touch and the home screen on a real iPhone only the maintainer can try
+- [x] The start screen says when the game only runs in a tab, and how to install it, reported by the maintainer (D136)
 - [ ] Decide on native packages (§10); macOS first if so
 - [x] Contribution guide, templates for issues and pull requests (the README has its pictures)
 - [x] Release v1.0.0 (without the two weeks of bugs only that were planned before it)

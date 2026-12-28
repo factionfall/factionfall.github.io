@@ -14,11 +14,10 @@ import type { Colour, Theme } from "../story/types.ts";
 import { circlePlaces } from "../view/after.ts";
 import type { BattlePicture } from "../view/BattleScene.ts";
 import { FIRE } from "../view/fire.ts";
-
-const DARKNESS = "#140c26";
-
 import { rimOf } from "../view/hexLayout.ts";
 import { rim, spaceAt } from "./space.ts";
+
+const DARKNESS = "#140c26";
 
 /** Seen on every ground. Whose trap it is says the ring around it. */
 const STEEL: Colour = "#e6e0d2";

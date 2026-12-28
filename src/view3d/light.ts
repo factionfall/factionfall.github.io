@@ -11,7 +11,7 @@ import {
   HemisphereLight,
   Mesh,
   MeshBasicMaterial,
-  PCFSoftShadowMap,
+  PCFShadowMap,
   PlaneGeometry,
   PMREMGenerator,
   Scene,
@@ -50,7 +50,7 @@ export class Light {
     this.scene = scene;
     this.corners = corners;
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = PCFSoftShadowMap;
+    renderer.shadowMap.type = PCFShadowMap;
     const middle = corners
       .reduce((sum, corner) => sum.add(corner), new Vector3())
       .divideScalar(Math.max(1, corners.length));
