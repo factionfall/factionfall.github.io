@@ -205,7 +205,7 @@ test("the values of a squad begin with whether it strikes from a distance, abili
     battleOf([at("slinger", 0, 2), at("launcher", 0, 3)], [at("welder", 4, 2)]),
     "amber",
   );
-  const kinds = battle.squads.map((squad) => squadFacts(rules, squad)[0]);
+  const kinds = battle.squads.map((squad) => squadFacts(rules, squad, battle)[0]);
   assert.deepEqual(kinds, ["Ranged", "Ranged", "Melee"]);
 });
 

@@ -782,6 +782,9 @@ export const de = {
   "squad.fury": "Zorn: Unter der Hälfte des Lebens {percent} % mehr Schaden.",
   "squad.drains":
     "Blutdurst: Jeder Treffer, auch beim Zurückschlagen, heilt ihn um {percent} % des Lebens, das er nimmt.",
+  "squad.fervour":
+    "Kampfrausch: {each} % mehr Schaden für jeden Gefallenen, eigene wie Gegner. Höchstens {most} %.",
+  "squad.fervourNow": "im Kampfrausch: +{percent} % Schaden",
   "field.cover": "Deckung {percent} % gegen Schüsse",
   "field.edge": "Am Abgrund: Wer hier steht, kann hineingestoßen werden.",
   "field.crumbles": "Zerfällt am Ende von Runde {round}.",

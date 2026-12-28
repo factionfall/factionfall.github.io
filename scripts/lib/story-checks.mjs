@@ -627,6 +627,7 @@ function checkUnit(
     abilities = [],
     steady: ______,
     charge,
+    fervour,
     upheaval,
     omen,
     ...values
@@ -637,6 +638,7 @@ function checkUnit(
   const problems = [
     ...checkAbilities(at, abilities, pack, abilitiesFor(values.tier)),
     ...checkCharge(at, charge),
+    ...checkCharge(at, fervour, "fervour"),
     ...checkUpheaval(at, upheaval, terrain),
   ];
   for (const [name, value] of Object.entries(omen ?? {}))
@@ -655,11 +657,11 @@ function checkUnit(
   return problems;
 }
 
-function checkCharge(at, charge) {
+function checkCharge(at, charge, called = "charge") {
   return Object.entries(charge ?? {}).flatMap(([name, value]) =>
     Number.isSafeInteger(value) && value >= 1
       ? []
-      : [`${at}: charge.${name} ${value} is not a positive integer`],
+      : [`${at}: ${called}.${name} ${value} is not a positive integer`],
   );
 }
 

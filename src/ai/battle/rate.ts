@@ -1,5 +1,6 @@
 // How good a battle looks for one side: health, threat, position (ARCHITECTURE §6). Integers only.
 import { isCaptain } from "../../core/battle/captain.ts";
+import { fervourOf } from "../../core/battle/fervour.ts";
 import { balanceOf, type Circle, circlesOf, leaderOf } from "../../core/battle/goal.ts";
 import { omenHarm } from "../../core/battle/omen.ts";
 import { rallyAt } from "../../core/battle/rally.ts";
@@ -87,7 +88,7 @@ export function rate(rules: Rules, distances: Distances, battle: BattleState, si
   for (const { hex, harm } of changing) harms.set(hexKey(hex), harm + (harms.get(hexKey(hex)) ?? 0));
   const gust = gustAt(battle, battle.round);
   for (const squad of standing) {
-    const { threat, way: toEnemy } = outlook(distances, battle, standing, squad);
+    const { threat, way: toEnemy } = outlook(rules, distances, battle, standing, squad);
     const way = battle.goal && squad.side === side ? toCircle(wanted, squad) : toEnemy;
     const value =
       worth(rules, distances, battle, squad) +
@@ -199,14 +200,16 @@ function promised(squad: Squad, charge: Profile["charge"]): number {
 
 /** What the squad could do with its next turn, and how far it is from the nearest enemy it could hit. */
 function outlook(
+  rules: Rules,
   distances: Distances,
   battle: BattleState,
   standing: readonly Squad[],
   squad: Squad,
 ): { threat: number; way: number } {
-  const { attack: usual, speed, charge, drains, full } = distances.profile(squad.unit);
+  const { attack: usual, speed, charge, drains, fervour, full } = distances.profile(squad.unit);
   const missing = full - squad.health;
-  const force = squad.boost + (charge && squad.charge >= charge.turns ? charge.percent : 0);
+  const gathered = charge && squad.charge >= charge.turns ? charge.percent : 0;
+  const force = squad.boost + gathered + (fervour ? fervourOf(rules, battle, squad) : 0);
   const attack = force > 0 ? Math.floor((usual * (100 + force)) / 100) : usual;
   const wayTo = distances.on(battle, squad.side)(squad.unit);
   const from = distances.numberOf(squad.hex);

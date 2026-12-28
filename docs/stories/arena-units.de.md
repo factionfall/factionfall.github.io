@@ -82,14 +82,14 @@ flowchart LR
 
 | Wird zu | Aus | Preis | Ab Kampf | Leben | Angriff | Reichweite | Kann |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Troll ★★** | zwei beliebige ab ★ | 3 Gems | 8, nach 14 Siegen | 89 | 20 | 1 | Heilen |
-| **Kriegstrommler ✦** | Schamane oder Braumeister, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 63 | 15 | 3 | Anfeuern, Vergiften |
-| **Felshaut ✦** | Rammbock oder Troll, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 85 | 15 | 1 | Abwehren, Wegstoßen |
-| **Schädelspalter ✦** | Raufbold, Berserker, Speerjäger, Axtwerfer oder Felswerfer, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 69 | 17 | 2 | Wegstoßen, Kraft sammeln |
-| **Stammesvater ✦✦** | Kriegstrommler ✦ und Felshaut ✦ | 14 Gems | 8 | 125 | 20 | 2 | Anfeuern, Abwehren, Vergiften |
-| **Blutrufer ✦✦** | Kriegstrommler ✦ und Schädelspalter ✦ | 14 Gems | 8 | 110 | 24 | 2 | Anfeuern, Vergiften, Kraft sammeln |
-| **Bergbrecher ✦✦** | Felshaut ✦ und Schädelspalter ✦ | 14 Gems | 8 | 132 | 24 | 1 | Abwehren, Wegstoßen, Kraft sammeln |
-| **Weltenfresser ✦✦✦** | zwei von Stammesvater ✦✦, Blutrufer ✦✦, Bergbrecher ✦✦ | 30 Gems | 12 | 213 | 34 | 2 | Anfeuern, Abwehren, Kraft sammeln |
+| **Troll ★★** | zwei beliebige ab ★ | 3 Gems | 8, nach 14 Siegen | 86 | 20 | 1 | Heilen, Kampfrausch |
+| **Kriegstrommler ✦** | Schamane oder Braumeister, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 60 | 15 | 3 | Anfeuern, Vergiften, Kampfrausch |
+| **Felshaut ✦** | Rammbock oder Troll, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 82 | 15 | 1 | Abwehren, Wegstoßen, Kampfrausch |
+| **Schädelspalter ✦** | Raufbold, Berserker, Speerjäger, Axtwerfer oder Felswerfer, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 67 | 17 | 2 | Wegstoßen, Kraft sammeln, Kampfrausch |
+| **Stammesvater ✦✦** | Kriegstrommler ✦ und Felshaut ✦ | 14 Gems | 8 | 121 | 20 | 2 | Anfeuern, Abwehren, Vergiften, Kampfrausch |
+| **Blutrufer ✦✦** | Kriegstrommler ✦ und Schädelspalter ✦ | 14 Gems | 8 | 106 | 24 | 2 | Anfeuern, Vergiften, Kraft sammeln, Kampfrausch |
+| **Bergbrecher ✦✦** | Felshaut ✦ und Schädelspalter ✦ | 14 Gems | 8 | 127 | 24 | 1 | Abwehren, Wegstoßen, Kraft sammeln, Kampfrausch |
+| **Weltenfresser ✦✦✦** | zwei von Stammesvater ✦✦, Blutrufer ✦✦, Bergbrecher ✦✦ | 30 Gems | 12 | 205 | 34 | 2 | Anfeuern, Abwehren, Kraft sammeln, Kampfrausch |
 
 ### Kämpfer zum Anwerben
 
@@ -97,15 +97,15 @@ Werte mit dem jeweils ersten Talent der Auswahl, ohne Stufen und Ausrüstung.
 
 | Kämpfer | Leben ☆ / ★ / ★★ | Angriff ☆ / ★ / ★★ | Reichweite | Kann |
 | --- | --- | --- | --- | --- |
-| Raufbold | 37 / 45 / 55 | 11 / 13 / 15 | 1 | – |
-| Axtwerfer | 24 / 29 / 36 | 11 / 13 / 15 | 3 | – |
-| Rammbock | 42 / 51 / 62 | 9 / 10 / 12 | 1 | Wegstoßen |
-| Schamane | 20 / 24 / 30 | 7 / 8 / 9 | 3 | Vergiften |
-| Berserker | 36 / 44 / 53 | 16 / 18 / 21 | 1 | – |
-| Speerjäger | 28 / 34 / 41 | 10 / 12 / 13 | 2 | – |
-| Braumeister | 30 / 37 / 44 | 8 / 9 / 11 | 1 | Heilen |
-| Felswerfer | 22 / 27 / 33 | 13 / 15 / 17 | 4 | – |
-| Troll | 60 / 73 / 89 | 15 / 17 / 20 | 1 | Heilen |
+| Raufbold | 36 / 44 / 53 | 11 / 13 / 15 | 1 | Kampfrausch |
+| Axtwerfer | 23 / 28 / 34 | 11 / 13 / 15 | 3 | Kampfrausch |
+| Rammbock | 40 / 49 / 59 | 9 / 10 / 12 | 1 | Wegstoßen, Kampfrausch |
+| Schamane | 19 / 23 / 28 | 7 / 8 / 9 | 3 | Vergiften, Kampfrausch |
+| Berserker | 35 / 43 / 52 | 16 / 18 / 21 | 1 | Kampfrausch |
+| Speerjäger | 27 / 33 / 40 | 10 / 12 / 13 | 2 | Kampfrausch |
+| Braumeister | 29 / 35 / 43 | 8 / 9 / 11 | 1 | Heilen, Kampfrausch |
+| Felswerfer | 21 / 26 / 31 | 13 / 15 / 17 | 4 | Kampfrausch |
+| Troll | 58 / 71 / 86 | 15 / 17 / 20 | 1 | Heilen, Kampfrausch |
 
 ## Dunkelelfen
 

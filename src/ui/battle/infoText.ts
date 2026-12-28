@@ -299,7 +299,7 @@ function squadInfo(story: Told, battle: BattleState, squad: Squad): Node[] {
   return [
     el("p", {}, el("strong", {}, fullName(story, squad))),
     ...(isCaptain(battle, squad) ? [el("p", {}, t("squad.captainInfo"))] : []),
-    facts(squadFacts(story, squad)),
+    facts(squadFacts(story, squad, battle)),
     lines(skillTexts(story, squad.unit)),
     el("p", { class: `muted ${MORE}` }, t("squad.reach")),
   ];

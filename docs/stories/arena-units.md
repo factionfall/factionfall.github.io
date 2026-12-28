@@ -82,14 +82,14 @@ flowchart LR
 
 | Becomes | From | Price | From battle | Health | Attack | Reach | Can |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Troll ★★** | any two from ★ on | 3 Gems | 8, after 14 wins | 89 | 20 | 1 | Heal |
-| **War drummer ✦** | Shaman or Brewmaster, with anybody else, both from ★ on | 6 Gems | 5 | 63 | 15 | 3 | Rouse, Poison |
-| **Stonehide ✦** | Battering ram or Troll, with anybody else, both from ★ on | 6 Gems | 5 | 85 | 15 | 1 | Ward off, Push |
-| **Skull splitter ✦** | Brawler, Berserker, Spear hunter, Axe thrower, or Rock hurler, with anybody else, both from ★ on | 6 Gems | 5 | 69 | 17 | 2 | Push, Gather force |
-| **Father of the clan ✦✦** | War drummer ✦ and Stonehide ✦ | 14 Gems | 8 | 125 | 20 | 2 | Rouse, Ward off, Poison |
-| **Blood caller ✦✦** | War drummer ✦ and Skull splitter ✦ | 14 Gems | 8 | 110 | 24 | 2 | Rouse, Poison, Gather force |
-| **Mountain breaker ✦✦** | Stonehide ✦ and Skull splitter ✦ | 14 Gems | 8 | 132 | 24 | 1 | Ward off, Push, Gather force |
-| **World eater ✦✦✦** | two of Father of the clan ✦✦, Blood caller ✦✦, Mountain breaker ✦✦ | 30 Gems | 12 | 213 | 34 | 2 | Rouse, Ward off, Gather force |
+| **Troll ★★** | any two from ★ on | 3 Gems | 8, after 14 wins | 86 | 20 | 1 | Heal, Battle rage |
+| **War drummer ✦** | Shaman or Brewmaster, with anybody else, both from ★ on | 6 Gems | 5 | 60 | 15 | 3 | Rouse, Poison, Battle rage |
+| **Stonehide ✦** | Battering ram or Troll, with anybody else, both from ★ on | 6 Gems | 5 | 82 | 15 | 1 | Ward off, Push, Battle rage |
+| **Skull splitter ✦** | Brawler, Berserker, Spear hunter, Axe thrower, or Rock hurler, with anybody else, both from ★ on | 6 Gems | 5 | 67 | 17 | 2 | Push, Gather force, Battle rage |
+| **Father of the clan ✦✦** | War drummer ✦ and Stonehide ✦ | 14 Gems | 8 | 121 | 20 | 2 | Rouse, Ward off, Poison, Battle rage |
+| **Blood caller ✦✦** | War drummer ✦ and Skull splitter ✦ | 14 Gems | 8 | 106 | 24 | 2 | Rouse, Poison, Gather force, Battle rage |
+| **Mountain breaker ✦✦** | Stonehide ✦ and Skull splitter ✦ | 14 Gems | 8 | 127 | 24 | 1 | Ward off, Push, Gather force, Battle rage |
+| **World eater ✦✦✦** | two of Father of the clan ✦✦, Blood caller ✦✦, Mountain breaker ✦✦ | 30 Gems | 12 | 205 | 34 | 2 | Rouse, Ward off, Gather force, Battle rage |
 
 ### Fighters you can recruit
 
@@ -97,15 +97,15 @@ Values with the first talent of each choice, without levels and equipment.
 
 | Fighter | Health ☆ / ★ / ★★ | Attack ☆ / ★ / ★★ | Reach | Can |
 | --- | --- | --- | --- | --- |
-| Brawler | 37 / 45 / 55 | 11 / 13 / 15 | 1 | – |
-| Axe thrower | 24 / 29 / 36 | 11 / 13 / 15 | 3 | – |
-| Battering ram | 42 / 51 / 62 | 9 / 10 / 12 | 1 | Push |
-| Shaman | 20 / 24 / 30 | 7 / 8 / 9 | 3 | Poison |
-| Berserker | 36 / 44 / 53 | 16 / 18 / 21 | 1 | – |
-| Spear hunter | 28 / 34 / 41 | 10 / 12 / 13 | 2 | – |
-| Brewmaster | 30 / 37 / 44 | 8 / 9 / 11 | 1 | Heal |
-| Rock hurler | 22 / 27 / 33 | 13 / 15 / 17 | 4 | – |
-| Troll | 60 / 73 / 89 | 15 / 17 / 20 | 1 | Heal |
+| Brawler | 36 / 44 / 53 | 11 / 13 / 15 | 1 | Battle rage |
+| Axe thrower | 23 / 28 / 34 | 11 / 13 / 15 | 3 | Battle rage |
+| Battering ram | 40 / 49 / 59 | 9 / 10 / 12 | 1 | Push, Battle rage |
+| Shaman | 19 / 23 / 28 | 7 / 8 / 9 | 3 | Poison, Battle rage |
+| Berserker | 35 / 43 / 52 | 16 / 18 / 21 | 1 | Battle rage |
+| Spear hunter | 27 / 33 / 40 | 10 / 12 / 13 | 2 | Battle rage |
+| Brewmaster | 29 / 35 / 43 | 8 / 9 / 11 | 1 | Heal, Battle rage |
+| Rock hurler | 21 / 26 / 31 | 13 / 15 / 17 | 4 | Battle rage |
+| Troll | 58 / 71 / 86 | 15 / 17 / 20 | 1 | Heal, Battle rage |
 
 ## Dark elves
 

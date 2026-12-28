@@ -1,8 +1,9 @@
 // Values of a squad and what its abilities and spells do, as short texts.
 
+import { fervourOf } from "../../core/battle/fervour.ts";
 import { forceOf } from "../../core/battle/force.ts";
 import { strikeRange } from "../../core/battle/reach.ts";
-import type { Squad } from "../../core/battle/state.ts";
+import type { BattleState, Squad } from "../../core/battle/state.ts";
 import { heroDef, itemOf, type Rules, spellDef, unitDef } from "../../core/rules.ts";
 import { language, storyText, t } from "../../i18n/i18n.ts";
 import type { AbilityDef, OrderDef, StoryPack, UnitAbilityDef, UpheavalDef } from "../../story/types.ts";
@@ -11,7 +12,7 @@ import type { AbilityDef, OrderDef, StoryPack, UnitAbilityDef, UpheavalDef } fro
 export const timesText = (percent: number): string =>
   new Intl.NumberFormat(language(), { maximumFractionDigits: 2 }).format((100 + percent) / 100);
 
-export function squadFacts(story: StoryPack, squad: Squad): string[] {
+export function squadFacts(story: StoryPack, squad: Squad, battle: Pick<BattleState, "squads">): string[] {
   const { health, attack, armour, speed, range, initiative } = unitDef(story, squad.unit);
   const facts = [
     t(strikeRange(story, squad.unit) > 1 ? "squad.ranged" : "squad.melee"),
@@ -29,6 +30,8 @@ export function squadFacts(story: StoryPack, squad: Squad): string[] {
   if (squad.ward > 0) facts.push(t("squad.ward", { hits: squad.ward }));
   const force = forceOf(story, squad);
   if (force > 0) facts.push(t("squad.force", { times: timesText(force) }));
+  const fervour = fervourOf(story, battle, squad);
+  if (fervour > 0) facts.push(t("squad.fervourNow", { percent: fervour }));
   if (squad.poison) facts.push(t("squad.poison", squad.poison));
   if (squad.stun) facts.push(t(squad.stun === "coming" ? "squad.stunned" : "squad.awake"));
   if (squad.defending) facts.push(t("squad.defending"));
@@ -51,13 +54,24 @@ export function unitFacts(rules: Rules, unit: string): string[] {
 
 /** Everything a unit can do besides its normal attack, by name. */
 export function skillTexts(story: StoryPack, unit: string): string[] {
-  const { abilities = [], range, charge, steady, fury, drains, upheaval, omen } = unitDef(story, unit);
+  const {
+    abilities = [],
+    range,
+    charge,
+    steady,
+    fury,
+    drains,
+    fervour,
+    upheaval,
+    omen,
+  } = unitDef(story, unit);
   return [
     ...abilities.map((ability) => `${t(`ability.${ability.use}`)}: ${abilityText(story, ability, range)}`),
     ...(charge ? [t("squad.charge", { turns: charge.turns, times: timesText(charge.percent) })] : []),
     ...(steady ? [t("squad.steady")] : []),
     ...(fury ? [t("squad.fury", { percent: fury })] : []),
     ...(drains ? [t("squad.drains", { percent: drains })] : []),
+    ...(fervour ? [t("squad.fervour", { ...fervour })] : []),
     ...(upheaval ? [upheavalText(story, upheaval)] : []),
     ...(omen ? [t("squad.omen", { ...omen })] : []),
     ...(heroDef(story, unit)?.spells ?? []).map(

@@ -399,7 +399,8 @@ Bosses larger than one hex (D56 says why they are not)
 
 Asked for by the maintainer on 2026-12-27: the factions share nearly all abilities, so they play too much alike. Each gets something nobody else has. It replaces
 what is there, because two abilities for each fighter stay the limit. One small package for each row, measured with `npm run peoples` before and after, and the AI has to understand it first.
-Puzzles and exercises are checked again each time. Built so far: both rows of the dwarves and the vampire (necromancers 51 % instead of 52 %, 200 battles each, ±7).
+Puzzles and exercises are checked again each time. Built so far: both rows of the dwarves, the vampire (necromancers 51 % instead of 52 %, 200 battles each, ±7) and the battle rage
+(orcs 51 % instead of 48 %; 55 % before all of them got 4 % less health).
 
 | Faction | Its own | What keeps it fair |
 |---|---|---|
@@ -409,7 +410,8 @@ Puzzles and exercises are checked again each time. Built so far: both rows of th
 | Humans | Enchanted weapons: fire or ice for the weapon of an ally, the player chooses which | A little more against the undead or demons, never so much that the choice of faction decides the battle |
 | Necromancers ✅ | Vampire, in place of the wraith, who poisoned from afar like four others: fast, strikes beside the enemy, and half of the health it takes is its own | 26 health, so a shield, a guard or two at once stop it |
 | Necromancers | Raise the fallen as weak skeletons | Each of the fallen once, fixed values |
-| Orcs | Bloodlust: whoever falls, on either side, makes all orcs stronger; fear: an enemy runs two hexes away | An upper limit, so that whoever leads does not run away with it |
+| Orcs ✅ | Bloodlust, in the game “battle rage”, because their first order has the other name already: whoever falls, on either side, makes all orcs 4 % stronger (`rage` in `fused.ts`) | 20 % at most, so that whoever leads does not run away with it |
+| Orcs | Fear: an enemy runs two hexes away | |
 | Demons | Call weaker demons | One for each caller, gone with the caller |
 | Demons | Teleport, from and to burning hexes | The enemy can stand on them |
 | Dark elves | Darken hexes: whoever stands there only reaches close by | A few rounds; nothing is hidden, both sides see everything |

@@ -3,6 +3,7 @@
 // Then the ground around them breaks as well: whoever sees it coming stands elsewhere, or strikes from afar. And every other round
 // they announce a blow, about as hard as one of their own: time to leave, or to shove one of theirs into it.
 import type { UnitDef } from "../../../src/story/types.ts";
+import { rage } from "./fused.ts";
 
 export const bosses: Record<string, UnitDef> = {
   humans: {
@@ -15,8 +16,8 @@ export const bosses: Record<string, UnitDef> = {
     ],
   },
   orcs: {
-    ...{ id: "orcs.warlord", health: 125, attack: 16, armour: 2, speed: 3, initiative: 6, range: 1 },
-    ...{ steady: true, fury: 40, upheaval: { radius: 2, to: "mud" } },
+    ...{ id: "orcs.warlord", health: 120, attack: 16, armour: 2, speed: 3, initiative: 6, range: 1 },
+    ...{ ...rage, steady: true, fury: 40, upheaval: { radius: 2, to: "mud" } },
     omen: { reach: 4, radius: 1, attack: 17, every: 2 },
     abilities: [
       { use: "push", range: 1, distance: 4, reload: 2 },

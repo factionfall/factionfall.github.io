@@ -33,6 +33,8 @@ export type Profile = {
   /** Undefined: it gathers no force. */
   readonly charge: ReturnType<typeof unitDef>["charge"];
   readonly drains: number;
+  /** Undefined: it does not matter to it who falls. */
+  readonly fervour: ReturnType<typeof unitDef>["fervour"];
   /** Unhurt. */
   readonly full: number;
 };
@@ -153,10 +155,11 @@ function profileOf(rules: Rules, unit: string): Profile {
     range,
     charge,
     drains = 0,
+    fervour,
     health: full,
     abilities = [],
   } = unitDef(rules, unit);
-  const normal = { attack, armour, speed, range, thrown: false, nearest: 1, charge, drains, full };
+  const normal = { attack, armour, speed, range, thrown: false, nearest: 1, charge, drains, fervour, full };
   for (const ability of abilities) {
     if (ability.use === "blast" && ability.attack > attack) {
       const { attack: harder, range: far, radius } = ability;

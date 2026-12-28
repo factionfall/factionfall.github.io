@@ -1,7 +1,7 @@
 // Nine kinds for each faction, always in the same order of roles: fighter, shooter, guard, caster, champion, then those
 // that victories unlock (arenas.ts): skirmisher, specialist, far shooter, colossus. The fighter is what everybody begins
 // with, so it has nothing to explain until its second rank.
-import { fused } from "./fused.ts";
+import { fused, rage } from "./fused.ts";
 import { ranks } from "./ranks.ts";
 
 // Balanced: a wall in front, somebody who heals behind it
@@ -47,39 +47,64 @@ const humans = [
   }),
 ];
 
-// Hit hard, take a lot of damage, throw everybody around
+// Hit hard, take a lot of damage, throw everybody around. Only they get stronger with everybody who falls
 const orcs = [
   ranks({
-    ...{ id: "orcs.brawler", health: 37, attack: 11, armour: 1, speed: 3, initiative: 7, range: 1 },
+    ...rage,
+    ...{ id: "orcs.brawler", health: 36, attack: 11, armour: 1, speed: 3, initiative: 7, range: 1 },
     later: { use: "push", range: 1, distance: 2, reload: 1 },
   }),
-  ranks({ id: "orcs.thrower", health: 24, attack: 11, armour: 1, speed: 3, initiative: 8, range: 3 }),
   ranks({
-    ...{ id: "orcs.basher", health: 42, attack: 9, armour: 2, speed: 3, initiative: 5, range: 1 },
+    ...rage,
+    id: "orcs.thrower",
+    health: 23,
+    attack: 11,
+    armour: 1,
+    speed: 3,
+    initiative: 8,
+    range: 3,
+  }),
+  ranks({
+    ...rage,
+    ...{ id: "orcs.basher", health: 40, attack: 9, armour: 2, speed: 3, initiative: 5, range: 1 },
     ability: { use: "push", range: 1, distance: 3, reload: 2 },
     later: { use: "trap", range: 1, harm: 10, reload: 2 },
   }),
   ranks({
-    ...{ id: "orcs.shaman", health: 20, attack: 7, armour: 1, speed: 3, initiative: 8, range: 3 },
+    ...rage,
+    ...{ id: "orcs.shaman", health: 19, attack: 7, armour: 1, speed: 3, initiative: 8, range: 3 },
     ability: { use: "poison", amount: 4, turns: 3 },
     later: { use: "shield", range: 3, amount: 7, reload: 2 },
   }),
-  ranks({ id: "orcs.berserker", health: 36, attack: 16, armour: 1, speed: 4, initiative: 9, range: 1 }),
   ranks({
-    ...{ id: "orcs.hunter", health: 28, attack: 10, armour: 1, speed: 4, initiative: 9, range: 2 },
+    ...rage,
+    id: "orcs.berserker",
+    health: 35,
+    attack: 16,
+    armour: 1,
+    speed: 4,
+    initiative: 9,
+    range: 1,
+  }),
+  ranks({
+    ...rage,
+    ...{ id: "orcs.hunter", health: 27, attack: 10, armour: 1, speed: 4, initiative: 9, range: 2 },
     later: { use: "pull", range: 3, distance: 1, reload: 1 },
   }),
   ranks({
-    ...{ id: "orcs.brewer", health: 30, attack: 8, armour: 1, speed: 3, initiative: 6, range: 1 },
+    ...rage,
+    ...{ id: "orcs.brewer", health: 29, attack: 8, armour: 1, speed: 3, initiative: 6, range: 1 },
     ability: { use: "heal", range: 2, amount: 9 },
     later: { use: "shield", range: 2, amount: 7, reload: 2 },
   }),
   ranks({
-    ...{ id: "orcs.hurler", health: 22, attack: 13, armour: 1, speed: 2, initiative: 4, range: 4 },
+    ...rage,
+    ...{ id: "orcs.hurler", health: 21, attack: 13, armour: 1, speed: 2, initiative: 4, range: 4 },
     later: { use: "push", range: 3, distance: 1, reload: 1 },
   }),
   ranks({
-    ...{ id: "orcs.troll", health: 60, attack: 15, armour: 1, speed: 2, initiative: 4, range: 1 },
+    ...rage,
+    ...{ id: "orcs.troll", health: 58, attack: 15, armour: 1, speed: 2, initiative: 4, range: 1 },
     ability: { use: "heal", range: 0, amount: 10, reload: 2 },
   }),
 ];

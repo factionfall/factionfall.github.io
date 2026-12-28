@@ -4,6 +4,7 @@ import { distance, type Hex, hexKey, line } from "../hex.ts";
 import { obstacleDef, type Rules, terrainDef, unitDef } from "../rules.ts";
 import { rageOf } from "./closing.ts";
 import { routed, struck } from "./effects.ts";
+import { fervourOf } from "./fervour.ts";
 import { forceOf, spent } from "./force.ts";
 import { type Luck, withLuck } from "./luck.ts";
 import { sightNow } from "./mist.ts";
@@ -79,7 +80,7 @@ function damageWith(
   position: number,
 ): number {
   const base = Math.max(1, attack - unitDef(rules, target.unit).armour);
-  let modifiers = position + rallyAt(rules, battle, squad.hex);
+  let modifiers = position + rallyAt(rules, battle, squad.hex) + fervourOf(rules, battle, squad);
   modifiers += fierceAt(rules, battle, squad.hex) + fierceAt(rules, battle, target.hex);
   const { health, fury } = unitDef(rules, squad.unit);
   if (squad.health * 2 < health) modifiers += fury ?? WOUNDED;

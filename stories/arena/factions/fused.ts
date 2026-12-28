@@ -11,7 +11,7 @@ export const FACTIONS = ["humans", "orcs", "darkelves", "demons", "dwarves", "ne
 type Faction = (typeof FACTIONS)[number];
 
 /** What sets the factions apart: percent of health and attack, and on top of the other values. */
-type People = {
+type People = Pick<UnitDef, "fervour"> & {
   readonly health: number;
   readonly attack: number;
   readonly armour?: number;
@@ -21,6 +21,9 @@ type People = {
   readonly magic: UnitAbilityDef;
   readonly force: UnitAbilityDef;
 };
+/** Of all orcs, their leader included. */
+export const rage = { fervour: { each: 4, most: 20 } } satisfies Partial<UnitDef>;
+
 const PEOPLES: Record<Faction, People> = {
   humans: {
     ...{ health: 100, attack: 100 },
@@ -28,7 +31,7 @@ const PEOPLES: Record<Faction, People> = {
     force: { use: "push", range: 1, distance: 2, reload: 1 },
   },
   orcs: {
-    ...{ health: 112, attack: 112, armour: -1 },
+    ...{ health: 108, attack: 112, armour: -1, ...rage },
     magic: { use: "poison", range: 3, amount: 5, turns: 3 },
     force: { use: "push", range: 1, distance: 3, reload: 2 },
   },
@@ -185,6 +188,7 @@ function unitsOf(faction: Faction): readonly UnitDef[] {
       speed: values.speed + speed,
       initiative: values.initiative + initiative,
       cost: { gems: worth },
+      ...(people.fervour && { fervour: people.fervour }),
       ...(abilities.length > 0 && { abilities }),
     };
   });

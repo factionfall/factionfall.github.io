@@ -233,6 +233,8 @@ export type UnitDef = {
   readonly fury?: number;
   // Percent of the health that its attacks and answers take, which it gets itself
   readonly drains?: number;
+  // Percent more damage for everybody who has fallen, on whichever side
+  readonly fervour?: FervourDef;
   // Gathers force: once so many of its turns have begun, its next attack does so much more damage, in percent. Then anew
   readonly charge?: ChargeDef;
   // How many times others have merged to become this. Shown as so many stars wherever it stands. Missing = never
@@ -246,6 +248,8 @@ export type UnitDef = {
   // One or two, more for those who have merged (GAME_DESIGN §6). Commands name them by position
   readonly abilities?: readonly UnitAbilityDef[];
 };
+
+export type FervourDef = { readonly each: number; readonly most: number };
 
 export type ChargeDef = { readonly turns: number; readonly percent: number };
 
