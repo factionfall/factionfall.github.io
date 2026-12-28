@@ -2,6 +2,14 @@
 
 What changes for players, newest version first.
 
+## 1.6.0 – 2026-12-28
+
+Nobody looks like somebody else any more.
+
+- **Merged fighters have new shapes**, and each people has its own. Human banner lords carry wings of feathers, castle guards are a castle, dragon slayers ride. Orcs beat drums, wear half a mountain or ride a boar. Dark elves stand before the moon, grow crystals or walk on eight legs. Demons spread wings, bring the gate of hell along or crawl like a snake. Dwarves play the organ, wear a vault or drive a steam wagon. Necromancers ring bells, carry their gravestone or ride a horse of bones. Legends join two of these shapes, titans all three.
+- **Every role can be told by its outline:** casters wear long robes, guards are broad, skirmishers slim with a pennant, shooters carry a quiver, specialists a pack, colossi have arms like tree trunks. It grows with the rank.
+- **Take your saved game along:** the start screen copies it, and you paste it in another browser, on another device or in the installed game. On an iPhone this brings an army from Safari into the game on the home screen.
+
 ## 1.5.0 – 2026-12-28
 
 Every people can now do something that nobody else can.
