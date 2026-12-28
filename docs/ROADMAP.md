@@ -319,6 +319,10 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] Six lessons and six puzzles for what only one faction can do (arena.md §2)
 - [ ] More that only this mode can do (`docs/stories/arena.md` §5), after the maintainer has played it
 - [ ] The Great Ebb in three dimensions as well, if the maintainer likes the look
+- [x] 1.6.0: shapes of their own for roles and for those who have merged (D138), the saved game goes along to another browser (D137)
+- [x] 1.7.0: scenes on the battlefield before a battle (D139), the tideway with a lesson, four puzzles with lodestones and a gong, the AI uses fear and darkness
+- [ ] Things on the battlefield that push further, proposed on 2026-12-28, the maintainer chooses: a mushroom that throws back whoever is shoved against it, columns that fall over like dominoes, an oil barrel (slippery and burns), steam from fire on water, a turntable, a dam
+- [ ] Figures with more detail, asked on 2026-12-28: finer additions and painted surfaces, first one people as a sample; measure the frame rate
 
 **Exit:** does the maintainer want to play one more battle after each battle?
 

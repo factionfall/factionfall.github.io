@@ -2,6 +2,15 @@
 
 What changes for players, newest version first.
 
+## 1.7.0 – 2026-12-28
+
+Somebody was here first.
+
+- **Now and then something happens on the battlefield before the armies come:** deer graze, a skeleton takes a sunbath, a dwarf counts sheep. Eight scenes, about once in ten battles, and nobody knows in which. A tap ends them.
+- **The tideway**, a new place: the water turns around every other round and takes everybody along who stands in it. A new lesson shows how to use it.
+- **Four new puzzles** with lodestones and a gong, between currents and gates.
+- The AI makes more use of fear and darkness.
+
 ## 1.6.0 – 2026-12-28
 
 Nobody looks like somebody else any more.
