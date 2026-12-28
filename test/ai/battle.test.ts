@@ -14,7 +14,7 @@ import { seedRng } from "../../src/core/rng.ts";
 import { DIFFICULTIES, type GameState } from "../../src/core/state.ts";
 import { shoals } from "../../stories/great-ebb/maps/shoals.ts";
 import ebb from "../../stories/great-ebb/story.ts";
-import { at, battleOf, rules } from "../fixtures/battle.ts";
+import { at, battleOf, board, rules } from "../fixtures/battle.ts";
 import { battles } from "../fixtures/battles.ts";
 
 const sure = { budget: 3000, mistakes: 0 };
@@ -236,6 +236,30 @@ test("draws no barrier where it keeps nobody away", () => {
     assert.ok(result.ok);
     battle = result.battle;
   }
+});
+
+test("the AI scares somebody away where that is about as good as a blow", () => {
+  const plain = { armour: 0, speed: 3, range: 1 };
+  const units = [
+    ...rules.units,
+    {
+      ...{ ...plain, id: "howler", health: 30, attack: 15, initiative: 9 },
+      abilities: [{ use: "scare", range: 2, distance: 2, reload: 2 } as const],
+    },
+    { ...plain, id: "brute", health: 40, attack: 14, initiative: 5 },
+  ];
+  const wild = { ...rules, units };
+  const ground = { rules: wild, board, attacker: "amber", defender: "violet" };
+  const start = battleIn(battleOf([at("howler", 1, 2)], [at("brute", 2, 2)], {}, ground));
+  const used: string[] = [];
+  for (let battle = start; battle.active === "a1"; ) {
+    const command = chooseBattleCommand(wild, battle, sure, random);
+    used.push(command.type);
+    const result = applyBattle(wild, battle, command);
+    assert.ok(result.ok);
+    battle = result.battle;
+  }
+  assert.equal(used.at(-1), "useAbility");
 });
 
 test("the AI goes for the circle when it is empty, and an enemy who is not in it can wait", () => {

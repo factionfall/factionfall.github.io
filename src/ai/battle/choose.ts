@@ -17,7 +17,7 @@ type Plan = {
   readonly first: BattleCommand;
   readonly battle: BattleState;
   readonly rating: number;
-  /** For what is gone afterwards for both sides, and so is seen in no rating. */
+  /** For what is gone afterwards for both sides, and so is seen in no rating. Below 0: what comes only after that. */
   readonly price: number;
 };
 
@@ -26,6 +26,11 @@ const LEVER = 40;
 /** Until this round an attack has to pay off. Afterwards it is worth this much more in itself, from round to round. */
 const PATIENT_ROUNDS = 6;
 const IMPATIENCE = 12;
+/**
+ * Fear and darkness: whoever has run away or stands in the dark loses more of the turns after the next one than any rating here
+ * sees. Without it the AI hardly ever used them. With it, it does every other battle, and wins as often as before.
+ */
+const BEYOND = 60;
 /**
  * How much worse than now a defeat may look at most, divided by the rounds since then. As much better looks a victory
  * that is supposed to come from waiting.
@@ -54,7 +59,8 @@ export function chooseBattleCommand(
     const add = (first: BattleCommand, from: BattleState, action: BattleCommand) => {
       const after = applied(rules, from, action);
       rated++;
-      const price = pullsLever(rules, from, action) ? LEVER : 0;
+      const price =
+        (pullsLever(rules, from, action) ? LEVER : 0) - (scaresOrDarkens(rules, from, action) ? BEYOND : 0);
       plans.push({ first, battle: after, rating: rate(rules, distances, after, side) - price, price });
     };
     for (const first of legalBattleCommands(rules, before)) {
@@ -144,6 +150,13 @@ function toughness({ squads }: BattleState, side: Side): number {
 function pullsLever(rules: Rules, { obstacles }: BattleState, command: BattleCommand): boolean {
   const obstacle = command.type === "hitObstacle" ? obstacles[hexKey(command.target)] : undefined;
   return obstacle !== undefined && obstacleDef(rules, obstacle).lever !== undefined;
+}
+
+function scaresOrDarkens(rules: Rules, { active, squads }: BattleState, command: BattleCommand): boolean {
+  if (command.type !== "useAbility") return false;
+  const squad = squads.find(({ id }) => id === active);
+  const use = squad && unitDef(rules, squad.unit).abilities?.[command.ability]?.use;
+  return use === "scare" || use === "darken";
 }
 
 /**
