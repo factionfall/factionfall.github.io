@@ -179,8 +179,11 @@ function harvest(rules, start, most) {
 
 const doesSomething = ({ moveCost, cover, ...more }) => Object.keys(more).length > 1;
 
-/** Other squads on this map, and its obstacles in other places. `pack` has only this map. `must`: a unit of the player. */
-export function candidate(rules, id, seed, most, must) {
+/**
+ * Other squads on this map, and its obstacles in other places. `pack` has only this map. `must`: a unit of the player.
+ * `kinds`: these obstacles instead of its own, so that any ground can be tried with anything on it.
+ */
+export function candidate(rules, id, seed, most, must, kinds) {
   const rng = createRng(seedRng(seed, "puzzle"));
   const map = rules.maps.find((one) => one.id === id);
   const fields = [...readMap(map).values()].map(({ hex, terrain }) => ({ ...toOffset(hex), terrain }));
@@ -207,7 +210,8 @@ export function candidate(rules, id, seed, most, must) {
     column > 2 &&
     [fromOffset(column, row), ...neighbours(fromOffset(column, row))].some((hex) => special.has(hexKey(hex)));
   const inside = ({ column }) => column > 1 && column < columns - 1;
-  const obstacles = map.obstacles.map(({ obstacle }) => ({ obstacle, ...take(inside) }));
+  const wanted = kinds ?? map.obstacles.map(({ obstacle }) => obstacle);
+  const obstacles = wanted.map((obstacle) => ({ obstacle, ...take(inside) }));
   const factions = rng.shuffled(Object.keys(rules.ladders[0].armies));
   // Higher ranks as well: some learn what they can do only then
   const fits = (unit) => must === unit || must.startsWith(`${unit}.`);

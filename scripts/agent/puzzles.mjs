@@ -4,7 +4,7 @@
 // Usage:   npm run puzzles -- [--story arena] [--only last-powder] [--line]
 //          --line            also prints the first solution found
 //          --find riddle-ice looks for new ones on this map instead: other squads, and its obstacles in other places
-//          [--with squadFell: an event that has to be part of it] [--unit orcs.herald: one of the player, orcs.shaman.2 in a higher rank] [--seconds 40] [--seed 1] [--best 5]
+//          [--obstacles gong,keg: these instead of its own] [--with squadFell: an event that has to be part of it] [--unit orcs.herald: one of the player, orcs.shaman.2 in a higher rank] [--seconds 40] [--seed 1] [--best 5]
 // Example: npm run puzzles -- --find riddle-ice --seconds 30
 // Output:  one line per puzzle: ways to win, first turns after which it can still be won, what the solution makes use of,
 //          whether the AI wins it by chance. Exit code 1 if one cannot be solved, or without all squads. --find: as JSON
@@ -28,12 +28,13 @@ if (isMainThread) {
 } else {
   const { dir, map, seed, until, values, ids } = workerData;
   const rules = await readPack(dir);
+  const kinds = values?.obstacles?.split(",");
   const known = new Map(rules.battles.map((def) => [def.id, def]));
   workOn((index) => {
     // The check of those that are there already
     if (ids) return judge(rules, known.get(ids[index]));
     if (Date.now() > until) return null;
-    const { def, pack } = candidate(rules, map, seed * MANY + index, FEW, values.unit);
+    const { def, pack } = candidate(rules, map, seed * MANY + index, FEW, values.unit, kinds);
     if (!def) return { why: "nothing to gain" };
     // Everybody is needed, few beginnings are right, and the ground or an ability has to help
     const flaw = (found) => {
@@ -60,6 +61,7 @@ async function main() {
       only: { type: "string" },
       line: { type: "boolean", default: false },
       find: { type: "string" },
+      obstacles: { type: "string" },
       with: { type: "string" },
       unit: { type: "string" },
       seconds: { type: "string", default: "40" },
@@ -78,6 +80,8 @@ async function main() {
       values,
     };
     if (!rules.maps.some(({ id }) => id === values.find)) throw new Error(`Unknown map "${values.find}"`);
+    for (const kind of values.obstacles?.split(",") ?? [])
+      if (!rules.obstacles.some(({ id }) => id === kind)) throw new Error(`Unknown obstacle "${kind}"`);
     const tried = (await inThreads(import.meta.url, data, MANY)).filter(Boolean);
     const all = tried.filter(({ found }) => found);
     all.sort((a, b) => b.found.uses.length - a.found.uses.length || a.found.share - b.found.share);
