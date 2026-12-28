@@ -43,6 +43,7 @@ import {
   tail,
   WINE,
 } from "./peoples.ts";
+import { shaped } from "./roles.ts";
 import { skits } from "./skits.ts";
 import { unlocked } from "./unlocked.ts";
 
@@ -617,7 +618,12 @@ export const models: ModelsLook = {
     win: { clip: "Cheer" },
     lose: { clip: "Blocking" },
   },
-  figures: { ...figures, ...unlocked, ...fusedLooks({ ...figures, ...unlocked }), ...leaders, ...summoned },
+  figures: {
+    ...shaped({ ...figures, ...unlocked }),
+    ...fusedLooks({ ...figures, ...unlocked }),
+    ...leaders,
+    ...summoned,
+  },
   obstacles: {
     barrel: { thing: "keg", size: 0.8, shines: true, paint: [["#92513d", "#c0392b"]] },
     wall: { thing: "wall_half", size: [0.92, 0.42], turn: 90 },

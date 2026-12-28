@@ -14,6 +14,7 @@ import type { UnitLooks } from "../view/tokens.ts";
 import { Figure } from "./figure.ts";
 import { Flags } from "./flag.ts";
 import { Geometries } from "./geometries.ts";
+import { highOf } from "./joints.ts";
 import type { Kit, KitClip } from "./kit.ts";
 import type { Labels } from "./labels.ts";
 import { contactOf } from "./light.ts";
@@ -115,8 +116,8 @@ export class Squads {
 
   /** Above the ground, where the numbers of a unit are: a colossus is taller than others. */
   private topOver(unit: string): number {
-    const [, high] = this.options.look.figures[`unit.${kindOf(unit)}`]?.size ?? [1, 1];
-    return TAG * Math.max(1, high * 0.94);
+    const def = this.options.look.figures[`unit.${kindOf(unit)}`];
+    return TAG * Math.max(1, (def ? highOf(def) : 1) * 0.94);
   }
 
   topOf({ battle }: Pick<BattlePicture, "battle">): number {

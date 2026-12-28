@@ -1641,11 +1641,20 @@ function checkModels(pack, dir) {
   for (const name of ["idle", "move", "strike", "hurt", "fall"]) {
     if (!models.moves[name]) problems.push(`models.moves: "${name}" is missing`);
   }
-  for (const [key, { parts, paint = [], extra = [], moves = {} }] of Object.entries(models.figures)) {
+  for (const [key, { parts, paint = [], extra = [], joints = [], moves = {} }] of Object.entries(
+    models.figures,
+  )) {
     const at = `models.${key}`;
     for (const part of parts) if (!kit.parts.has(part)) problems.push(`${at}: unknown part "${part}"`);
+    const bones = kit.bones.map(({ name }) => name);
+    for (const { name, parent, like } of joints) {
+      if (bones.includes(name)) problems.push(`${at}: the kit has a bone "${name}" already`);
+      for (const bone of [parent, like])
+        if (!bones.includes(bone)) problems.push(`${at}.${name}: unknown bone "${bone}"`);
+    }
+    const all = [...bones, ...joints.map(({ name }) => name)];
     for (const { bone } of extra) {
-      if (!kit.bones.some(({ name }) => name === bone)) problems.push(`${at}: unknown bone "${bone}"`);
+      if (!all.includes(bone)) problems.push(`${at}: unknown bone "${bone}"`);
     }
     checkPaint(at, paint);
     checkMoves(at, moves);

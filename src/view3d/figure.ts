@@ -14,6 +14,7 @@ import {
 import type { Paint } from "../story/figure.ts";
 import type { ModelDef } from "../story/model.ts";
 import type { Colour } from "../story/types.ts";
+import { type Joint, restOf, skeletonOf } from "./joints.ts";
 import type { Kit, KitClip, KitMesh } from "./kit.ts";
 import { metalTest, mixedMaterial, setMetal } from "./material.ts";
 import { linear, type Repaint, type Rgb, repainting, rgbOf } from "./paint.ts";
@@ -52,12 +53,12 @@ export function figureGeometry(
     if (!part) throw new Error(`The kit has no part "${name}"`);
     addMesh(lists, part, repaint, isMetal);
   }
+  const joints = skeletonOf(kit.bones, model);
   for (const part of model.extra ?? []) {
-    const bone = kit.bones.findIndex(({ name }) => name === part.bone);
-    const inverse = kit.bones[bone]?.inverse;
-    if (!inverse) throw new Error(`The kit has no bone "${part.bone}"`);
-    const rest = new Matrix4().fromArray([...inverse]).invert();
-    addSolid(lists, solid(part).applyMatrix4(rest), bone, colourOf(part.paint, faction), isMetal);
+    const bone = joints.findIndex(({ name }) => name === part.bone);
+    const joint = joints[bone];
+    if (!joint) throw new Error(`The kit has no bone "${part.bone}"`);
+    addSolid(lists, solid(part).applyMatrix4(restOf(joint)), bone, colourOf(part.paint, faction), isMetal);
   }
   const geometry = new BufferGeometry();
   geometry.setAttribute("position", new Float32BufferAttribute(lists.places, 3));
@@ -120,6 +121,10 @@ export class Figure {
   readonly body = new Group();
   readonly material = mixedMaterial();
   private readonly bones: readonly Bone[];
+  /** Of the kit: only these have places in a clip. */
+  private readonly moved: readonly Bone[];
+  private readonly joints: readonly Joint[];
+  private readonly lift: number;
   private readonly halos: readonly { readonly bone: Bone; readonly at: Vector3; readonly halo: Particle }[];
   private readonly head: Bone | undefined;
   private readonly hand: Bone | undefined;
@@ -131,8 +136,10 @@ export class Figure {
   private readonly before: Quaternion[];
 
   constructor(kit: Kit, geometry: BufferGeometry, def: ModelDef) {
-    const { size: [wide, high] = [1, 1], head = 1, halos = [] } = def;
-    this.bones = kit.bones.map(({ name, at, turn }) => {
+    const { size: [wide, high] = [1, 1], head = 1, lift = 0, halos = [] } = def;
+    this.lift = lift;
+    this.joints = skeletonOf(kit.bones, def);
+    this.bones = this.joints.map(({ name, at, turn }) => {
       const bone = new Bone();
       bone.position.set(...at);
       bone.quaternion.set(...turn);
@@ -140,10 +147,11 @@ export class Figure {
       return bone;
     });
     const mesh = new SkinnedMesh(geometry, this.material);
-    kit.bones.forEach(({ parent }, index) => {
+    this.moved = this.bones.slice(0, kit.bones.length);
+    this.joints.forEach(({ parent }, index) => {
       (this.bones[parent] ?? mesh).add(this.bones[index] as Bone);
     });
-    const inverses = kit.bones.map(({ inverse }) => new Matrix4().fromArray([...inverse]));
+    const inverses = this.joints.map(({ inverse }) => new Matrix4().fromArray([...inverse]));
     mesh.bind(new Skeleton([...this.bones], inverses), new Matrix4());
     mesh.castShadow = true;
     mesh.receiveShadow = true;
@@ -178,8 +186,8 @@ export class Figure {
     const way = Math.min(1, Math.max(0, time)) * (clip.frames - 1);
     const frame = Math.min(clip.frames - 2, Math.floor(way));
     const part = way - frame;
-    const size = this.bones.length * 4;
-    this.bones.forEach((bone, index) => {
+    const size = this.moved.length * 4;
+    this.moved.forEach((bone, index) => {
       const at = frame * size + index * 4;
       NOW.fromArray(clip.turns, at).slerp(NEXT.fromArray(clip.turns, at + size), part);
       const old = this.before[index];
@@ -190,7 +198,12 @@ export class Figure {
         const here = clip.shifts[frame * 6 + index * 3 + axis] ?? 0;
         return here + ((clip.shifts[frame * 6 + 6 + index * 3 + axis] ?? here) - here) * part;
       };
-      bone.position.set(spot(0), spot(1), spot(2));
+      // The hips carry all the rest
+      bone.position.set(spot(0), spot(1) + (index === 1 ? this.lift : 0), spot(2));
+    });
+    this.joints.forEach(({ like }, index) => {
+      const model = like === undefined ? undefined : this.bones[like];
+      if (model) this.bones[index]?.quaternion.copy(model.quaternion);
     });
   }
 

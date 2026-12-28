@@ -15,6 +15,11 @@ export type ModelDef = {
   readonly paint?: readonly (readonly [Colour, Paint])[];
   // Own additions such as horns. Places in units of the kit, seen from the joint of a bone of the kit: [right, up, forward]
   readonly extra?: readonly PartDef[];
+  // Joints besides those of the kit, for the legs of a beast. Each hangs on a bone of the kit, `at` as for `extra`, and turns
+  // `like` another one. What `extra` puts on them is seen upright
+  readonly joints?: readonly JointDef[];
+  // So much higher than on its own legs, for whoever rides or stands on longer ones
+  readonly lift?: number;
   // 1 = as in the kit: how wide, how high
   readonly size?: readonly [number, number];
   readonly head?: number;
@@ -24,6 +29,12 @@ export type ModelDef = {
   readonly reach?: boolean;
   // Soft light around something, such as the end of a staff. Places as for `extra`
   readonly halos?: readonly HaloDef[];
+};
+export type JointDef = {
+  readonly name: string;
+  readonly parent: string;
+  readonly at: Vec;
+  readonly like: string;
 };
 export type HaloDef = {
   readonly bone: string;

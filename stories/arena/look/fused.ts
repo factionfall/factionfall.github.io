@@ -1,12 +1,12 @@
-// Those who two others have become (factions/fused.ts): they look like one of the two at its best, larger, and everybody of a
-// role wears the same sign, whatever the faction. So a herald is known by the banner on its back, a bulwark by the plates
-// around its shoulders, a striker by what glows in its fists. A legend wears two of these signs and a crown, a titan all of them.
-import type { PartDef, Vec } from "../../../src/story/figure.ts";
-import type { HaloDef, ModelDef } from "../../../src/story/model.ts";
+// Those who two others have become (factions/fused.ts): face and colours of one of the two at its best, and a new shape
+// (forms.ts). A herald is known by what towers on its back, a bulwark by its breadth, a striker by what it rides or crawls
+// on. A legend has two of these shapes and a crown, a titan all of them.
+import type { ModelDef } from "../../../src/story/model.ts";
 import type { Colour } from "../../../src/story/types.ts";
 import { FACTIONS } from "../factions/fused.ts";
 import { armies } from "../factions/units.ts";
-import { both, GOLD, shine } from "./peoples.ts";
+import { FORMS, type FormName } from "./forms.ts";
+import { GOLD } from "./peoples.ts";
 import { crown } from "./unlocked.ts";
 
 const [GUARD, CASTER, CHAMPION, COLOSSUS] = [2, 3, 4, 8];
@@ -21,101 +21,59 @@ const GLOW: Record<(typeof FACTIONS)[number], Colour> = {
   necromancers: "#5affd6",
 };
 
-/** High above the head, in the colour of the faction. */
-const banner = (high: number): PartDef[] => [
-  {
-    ...{ shape: "limb", bone: "chest", paint: "#6b4a33", width: [0.05, 0.05] },
-    ...{ from: [0, -0.35, -0.42], to: [0, high, -0.5] },
-  },
-  { shape: "ball", bone: "chest", paint: GOLD, at: [0, high + 0.06, -0.5], size: [0.11, 0.14, 0.11] },
-  {
-    ...{ shape: "limb", bone: "chest", paint: GOLD, width: [0.045, 0.045] },
-    ...{ from: [-0.5, high - 0.12, -0.5], to: [0.5, high - 0.12, -0.5] },
-  },
-  {
-    ...{ shape: "plate", bone: "chest", paint: "faction" },
-    points: [
-      ...([
-        [-0.46, high - 0.14, -0.52],
-        [0.46, high - 0.14, -0.52],
-        [0.46, high - 1.0, -0.62],
-        [0, high - 0.78, -0.6],
-        [-0.46, high - 1.0, -0.62],
-      ] satisfies Vec[]),
-    ],
-  },
-];
-/** Two on each side, one over the other. */
-const plates = (paint: Colour): PartDef[] =>
-  [-1, 1].flatMap((side): PartDef[] => [
-    { shape: "ball", bone: "chest", paint, at: [side * 0.52, 0.3, 0], size: [0.32, 0.16, 0.36] },
-    { shape: "ball", bone: "chest", paint, at: [side * 0.64, 0.12, 0], size: [0.24, 0.14, 0.3] },
-    { shape: "ball", bone: "chest", paint: "faction", at: [side * 0.56, 0.44, 0], size: [0.12, 0.1, 0.12] },
-  ]);
-const fists = (paint: Colour): PartDef[] => [
-  ...["handslot.l", "handslot.r"].map((bone): PartDef => {
-    return { shape: "ball", bone, paint, at: [0, 0, 0], size: [0.2, 0.2, 0.2] };
-  }),
-  ...both({
-    ...{ shape: "limb", bone: "chest", paint, width: [0.1, 0.01] },
-    ...{ from: [0.4, 0.25, -0.1], to: [0.72, 0.75, -0.25] },
-  }),
-];
-const burning = (colour: Colour): HaloDef[] => [
-  ...shine(colour, [0, 0, 0], "handslot.r", 1.1),
-  ...shine(colour, [0, 0, 0], "handslot.l", 1.1),
-];
-
 type Sign = {
   /** Hits from two hexes away with what it holds: nothing flies. */
   readonly reach?: true;
   /** Whose figure it is. */
   readonly from: number;
+  /** What it has become. */
+  readonly forms: readonly FormName[];
   readonly size: number;
-  readonly extra: (glow: Colour) => readonly PartDef[];
-  readonly halos?: (glow: Colour) => readonly HaloDef[];
+  readonly crown?: "gold" | "glow";
 };
 /** In the order of factions/fused.ts. */
 const SIGNS: readonly Sign[] = [
-  { from: CASTER, size: 1.14, extra: () => banner(1.75) },
-  { from: GUARD, size: 1.2, extra: () => plates(GOLD) },
-  { from: CHAMPION, size: 1.16, extra: fists, halos: burning, reach: true },
-  { from: CASTER, size: 1.34, extra: () => [...banner(1.75), ...plates(GOLD), ...crown(GOLD)] },
-  {
-    ...{ from: CHAMPION, size: 1.32, halos: burning, reach: true },
-    extra: (glow) => [...banner(1.75), ...fists(glow), ...crown(glow)],
-  },
-  {
-    from: GUARD,
-    size: 1.38,
-    extra: (glow) => [...plates(glow), ...fists(glow), ...crown(GOLD)],
-    halos: burning,
-  },
-  {
-    ...{ from: COLOSSUS, size: 1.12, reach: true },
-    extra: (glow) => [...banner(1.9), ...plates(GOLD), ...fists(glow), ...crown(glow)],
-    halos: (glow) => [...burning(glow), ...shine(glow, [0, 0.1, 0.5], "chest", 1.6)],
-  },
+  { from: CASTER, forms: ["herald"], size: 1.12 },
+  { from: GUARD, forms: ["bulwark"], size: 1.14 },
+  { from: CHAMPION, forms: ["striker"], size: 1.02, reach: true },
+  { from: CASTER, forms: ["herald", "bulwark"], size: 1.3, crown: "gold" },
+  { from: CHAMPION, forms: ["herald", "striker"], size: 1.1, crown: "glow", reach: true },
+  { from: GUARD, forms: ["bulwark", "striker"], size: 1.12, crown: "gold" },
+  { from: COLOSSUS, forms: ["herald", "bulwark", "striker"], size: 0.86, crown: "glow", reach: true },
 ];
+/** In the way of what is on the back now. */
+const CLOAK = /_(Cape|Cloak)$/;
+const LEG = /_Leg(Left|Right)$/;
 const BASIC = 9;
 
 /** `figures`: everybody else, by key. */
 export const fusedLooks = (figures: Readonly<Record<string, ModelDef>>): Record<string, ModelDef> =>
   Object.fromEntries(
     FACTIONS.flatMap((faction) =>
-      SIGNS.map(({ from, size, extra, halos, reach }, index): [string, ModelDef] => {
+      SIGNS.map(({ from, forms, size, crown: worn, reach }, index): [string, ModelDef] => {
         const army = armies[faction] ?? [];
         const parent = figures[`unit.${army[from]}.3`];
         if (!parent) throw new Error(`Nobody looks like role ${from} of ${faction}`);
-        const [wide, high] = parent.size ?? [1, 1];
         const glow = GLOW[faction];
+        const grown = forms.map((form) => FORMS[faction][form](glow));
+        const legless = grown.some((form) => form.legless);
+        const percent = (of: "wide" | "high") =>
+          grown.reduce((by, form) => (by * (form[of] ?? 100)) / 100, size);
+        const [wide, high] = parent.size ?? [1, 1];
+        const joints = grown.flatMap((form) => form.joints ?? []);
         return [
           `unit.${army[BASIC + index]}`,
           {
-            ...{ ...parent, ...(reach && { reach }) },
-            size: [wide * size, high * size],
-            extra: [...(parent.extra ?? []), ...extra(glow)],
-            halos: [...(parent.halos ?? []), ...(halos?.(glow) ?? [])],
+            ...{ ...parent, ...(reach && { reach }), ...(joints.length > 0 && { joints }) },
+            lift: Math.max(...grown.map(({ lift = 0 }) => lift)),
+            parts: parent.parts.filter((part) => !CLOAK.test(part) && !(legless && LEG.test(part))),
+            size: [wide * percent("wide"), high * percent("high")],
+            extra: [
+              ...(parent.extra ?? []).filter(({ bone }) => !(legless && bone === "hips")),
+              ...grown.flatMap((form) => form.extra ?? []),
+              ...(worn ? crown(worn === "gold" ? GOLD : glow) : []),
+            ],
+            halos: [...(parent.halos ?? []), ...grown.flatMap((form) => form.halos ?? [])],
           },
         ];
       }),

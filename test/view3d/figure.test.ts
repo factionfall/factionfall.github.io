@@ -26,7 +26,9 @@ test("every figure can be built and stands on the ground", () => {
     const geometry = figureGeometry(kit, def, "#ff0000");
     geometry.computeBoundingBox();
     const box = geometry.boundingBox;
-    assert.ok(box && Math.abs(box.min.y) < 0.35 && box.max.y > 1.5, `${id}: ${box?.min.y} to ${box?.max.y}`);
+    // At rest the hips are where those of the kit are, and what is below hangs into the ground
+    const foot = (box?.min.y ?? 9) + (def.lift ?? 0);
+    assert.ok(box && Math.abs(foot) < 0.35 && box.max.y > 1.5, `${id}: ${box?.min.y} to ${box?.max.y}`);
     geometry.dispose();
   }
 });

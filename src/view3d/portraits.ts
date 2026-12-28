@@ -11,6 +11,7 @@ import type { ModelsLook } from "../story/model.ts";
 import type { Colour } from "../story/types.ts";
 import { Figure } from "./figure.ts";
 import { Geometries } from "./geometries.ts";
+import { highOf, wideOf } from "./joints.ts";
 import type { Kit } from "./kit.ts";
 
 const SIZE = 144;
@@ -33,8 +34,7 @@ export function painter(kit: Kit, look: ModelsLook): Painter {
     const clip = idle && kit.clips.get(idle.clip);
     if (idle && clip) figure.pose(idle.clip, clip, 0, 0);
     figure.body.rotation.y = 0.45;
-    const [, high] = def.size ?? [1, 1];
-    const picture = studio(figure, high, whole);
+    const picture = studio(figure, highOf(def), wideOf(def), whole);
     figure.close();
     return picture;
   };
@@ -63,9 +63,9 @@ function createStudio() {
   const scene = new Scene();
   scene.add(sun, back, new HemisphereLight("#cfe2ff", "#6b5a48", 1.4));
   const camera = new PerspectiveCamera(24, 1, 0.1, 50);
-  return (figure: Figure, high: number, whole: boolean): HTMLCanvasElement => {
-    // From further away if it would not fit
-    const far = Math.max(1, high / 1.2);
+  return (figure: Figure, high: number, wide: number, whole: boolean): HTMLCanvasElement => {
+    // From further away if it would not fit. Of wings a face needs only the beginning
+    const far = Math.max(1, high / 1.2, whole ? wide / 1.5 : 0);
     camera.position.set(0, (whole ? 1.6 : 1.75) * high, (whole ? 8.4 : 4.2) * far);
     camera.lookAt(0, (whole ? 1.22 : 1.62) * high, 0);
     scene.add(figure.body);

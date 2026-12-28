@@ -376,6 +376,21 @@ Forms of the same rank look the same.
 Toy figures on a floating island in the evening. Faction colours: humans blue, orcs green, dark elves violet, demons red, dwarves gold, necromancers
 teal. Put together from free parts (`docs/ASSETS.md`) in `look/models.ts`; higher ranks are larger and carry helmets, capes and better shields.
 
+**Outlines.** Whoever is seen from afar is known by the shape, not by the colour. Each of the nine roles has its own (`look/roles.ts`), each faction makes it in
+its style, and it grows with the rank: a crest for fighters, a quiver for shooters, broad shoulders and a small head for guards, a robe down to the ground for
+casters, a tabard for champions, a pennant for skirmishers, a pack for specialists, floating lights or a heavy load for far shooters, arms like trunks for colossi.
+Those who have merged have a shape by what they are called (`look/forms.ts`): heralds carry something that towers on their back, bulwarks are built like a
+building or a rock, strikers ride or crawl. Legends have two of these and a crown, titans all three. See them: `npm run figures -- --story arena --rank 3`.
+
+| | Herald | Bulwark | Striker |
+|---|---|---|---|
+| Humans | wings of feathers | castle | horse |
+| Orcs | drums | rock with grass on it | boar |
+| Dark elves | crescent moon | crystals | spider |
+| Demons | wings of a bat | gate of hell | snake |
+| Dwarves | organ and horns | vault with runes | steam wagon |
+| Necromancers | bells | gravestone | horse of bones |
+
 **Light** (`look/moods.ts`): each board has its time of day. Yard: before noon. Brink: cold morning with mist. Ramparts: sunset. Bridges: full moon. Powder: embers.
 Columns: high noon. Coliseum: gold of the evening.
 

@@ -2,7 +2,7 @@
 // figures – one picture of the figures of a story, large, without starting a battle: from several sides, or in the
 // moments of a clip.
 //
-// Usage:   npm run figures -- [--story great-ebb] [--only league.dockhand,league.pikeman] [--clip strike] [--scale 2]
+// Usage:   npm run figures -- [--story great-ebb] [--only league.dockhand,league.pikeman] [--clip strike] [--scale 2] [--rank 1: only these of a ladder]
 //          [--out tmp/figures.png]
 // Output:  path of the picture. Without --clip: one figure per column, turned by 60° from row to row.
 //          With --clip: one figure per row, the clip from start to end. A story with models: all ranks next to each other
@@ -20,15 +20,22 @@ const { values } = parseArgs({
     only: { type: "string", default: "" },
     clip: { type: "string" },
     scale: { type: "string", default: "2" },
+    rank: { type: "string", default: "0" },
     out: { type: "string", default: "tmp/figures.png" },
   },
 });
 const scale = Number(values.scale);
 if (!(scale > 0)) fail("--scale is a number above 0");
-const wish = { story: values.story, only: values.only.split(",").filter(Boolean), clip: values.clip, scale };
+const wish = {
+  story: values.story,
+  only: values.only.split(",").filter(Boolean),
+  clip: values.clip,
+  scale,
+  rank: Number(values.rank),
+};
 
 // Runs in the page
-async function sheet({ story, only, clip, scale }) {
+async function sheet({ story, only, clip, scale, rank }) {
   const { drawFigure, FRAME } = await import("/src/view/figures/draw.ts");
   const { buildOf } = await import("/src/view/figures/size.ts");
   const index = await (await fetch("/stories/index.json")).json();
@@ -78,13 +85,15 @@ async function sheet({ story, only, clip, scale }) {
     const paint = painter(kit, models);
     // Forms of the same rank look the same
     const seen = new Set();
-    const fresh = ({ id }) =>
-      !seen.has(models.figures[`unit.${id}`]) && seen.add(models.figures[`unit.${id}`]);
+    const look = ({ id }) => JSON.stringify(models.figures[`unit.${id}`]);
+    const fresh = (unit) => !seen.has(look(unit)) && seen.add(look(unit));
+    const ranked = ({ id }) => !rank || (Number.parseInt(id.split(".")[2] ?? "1", 10) || 1) === rank;
     const wanted = units
       .filter(({ id }) => !only.length || only.some((part) => id.startsWith(part)))
+      .filter(ranked)
       .filter(fresh);
     if (!wanted.length) throw new Error("No such figure");
-    const [size, columns] = [72 * scale, 9];
+    const [size, columns] = [72 * scale, only.length % 7 === 0 ? 7 : 9];
     const sheet = Object.assign(document.createElement("canvas"), {
       width: size * columns,
       height: size * Math.ceil(wanted.length / columns),
