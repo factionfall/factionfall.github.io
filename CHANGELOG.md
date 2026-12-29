@@ -2,6 +2,18 @@
 
 What changes for players, newest version first.
 
+## 1.11.0 – 2026-12-29
+
+Every people in its Sunday best.
+
+- **All six peoples have more detail now**, not only the humans, with edges and folds as on painted miniatures:
+  - **Orcs** wear hides and skulls on a rope, teeth around the neck and war paint.
+  - **Dwarves** have rings in their beards, and braids from the second rank on.
+  - **Dark elves** pin their collars with a silver spider, and carry one more dagger from the second rank on.
+  - **Undead** come with loose wrappings and rusty chains, and from the second rank on with a light where the heart was.
+  - **Demons** wear brass and chains, and their skin breaks open over the fire.
+- **Faster to load:** the program is a little smaller, with everything still in it.
+
 ## 1.10.0 – 2026-12-29
 
 Mind your step, mind the fire, and mind the water.
