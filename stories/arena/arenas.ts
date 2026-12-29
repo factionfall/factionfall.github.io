@@ -470,6 +470,19 @@ export const boards = [
       { obstacle: "barrel", count: [0, 1], columns: [4, 6] },
     ],
   },
+  // Seesaws: whoever stands on one waits for somebody to come to the other end. Who comes first, and what lies behind them?
+  {
+    id: "fun-fair",
+    ...{ columns: 14, rows: 10, ground: "grass" },
+    features: [
+      { terrain: "swing-board", count: [2, 2], size: [2, 2], columns: [4, 6], apart: true },
+      { terrain: "abyss", count: [2, 2], size: [1, 2], columns: [4, 6] },
+      { obstacle: "gong", count: [1, 1], columns: [4, 6] },
+      { obstacle: "thorn-post", count: [0, 1], columns: [4, 6] },
+      { obstacle: "spring-cap", count: [0, 1], columns: [4, 6] },
+      { terrain: "mud", count: [0, 1], size: [2, 3], columns: [3, 5] },
+    ],
+  },
   // What lies between the stone and whoever it draws? And who wakes it first?
   {
     id: "lodestones",
@@ -1087,6 +1100,7 @@ export const ladder = {
       "turning-works",
       "dry-valley",
       "old-mine",
+      "fun-fair",
     ],
   },
   // From battle 3 on: before that every gem is needed for the army. The prizes follow how rarely it happens by itself
@@ -1190,6 +1204,7 @@ export const ladder = {
           "turning-works",
           "dry-valley",
           "old-mine",
+          "fun-fair",
         ],
         joins: [],
         reward: gems(13),
@@ -1278,6 +1293,7 @@ export const ladder = {
         "turning-works",
         "dry-valley",
         "old-mine",
+        "fun-fair",
       ],
       joins: [],
       reward: gems(9),
@@ -1354,6 +1370,7 @@ export const ladder = {
         "turning-works",
         "dry-valley",
         "old-mine",
+        "fun-fair",
       ],
       joins: [],
       reward: gems(13),

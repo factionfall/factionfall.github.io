@@ -135,7 +135,7 @@ function withPair(
   const size = between(rng, feature.size ?? [1, 1]);
   for (let attempt = 0; attempt < TRIES; attempt++) {
     const hexes = grown(def, before, feature, size, rng);
-    if (!hexes) continue;
+    if (!hexes || (feature.apart && touchesItself(def, before, feature, hexes))) continue;
     const after = new Map(before);
     const { terrain, height, obstacle, carries, turned: mirrored = terrain } = feature;
     hexes.forEach((hex, index) => {
@@ -148,6 +148,15 @@ function withPair(
       return after;
   }
   return before;
+}
+
+/** Whether there is the same ground beside it, also the half of the other side. */
+function touchesItself(def: BoardDef, before: Features, { terrain }: BoardFeatureDef, own: readonly Hex[]) {
+  const others = new Set(own.map((hex) => hexKey(turned(def, hex))));
+  return own.flatMap(neighbours).some((hex) => {
+    const key = hexKey(hex);
+    return others.has(key) || before.get(key)?.terrain === terrain;
+  });
 }
 
 /** Hexes that hang together, null if there is no room. */

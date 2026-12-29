@@ -60,6 +60,8 @@ export const terrain = [
   { id: "bed-down", moveCost: 1, fills: "stream-down" },
   // They show where a cart will go. Whoever stands on them is in its way
   { id: "cart-rails", moveCost: 1, guides: true },
+  // Two hexes with one plank over them. Three hexes are over anybody's head, and into any hole behind them
+  { id: "swing-board", moveCost: 1, tosses: 3 },
   // Where a stone has come down: slow, but whoever crouches in it is harder to hit
   { id: "crater", moveCost: 2, cover: 25 },
   // Where the arena closes in (`closing` in arenas.ts)

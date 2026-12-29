@@ -4,7 +4,7 @@
 //
 // Usage:   npm run effects -- [hit shot barrel …] [--story arena] [--by humans.archmage.3] [--on orcs.brawler]
 //          [--times 0.2,0.36,0.5,0.75] [--terrain grass] [--place powder,yard] [--detail rich|plain] [--zoom 1.4] [--size 380x260] [--out tmp/effects.png]
-// Scenes:  hit block shot blast barrel spill storm frost oil lodestone boulder cart heal shield poison rout walk surrender rest fire trap crash engine boom spin flood bounce topple banner raise stun summon scare darken dark ignite chill broken (--by a boss). Missing: hit shot barrel heal shield poison
+// Scenes:  hit block shot blast barrel spill storm frost oil lodestone boulder cart heal shield poison rout walk surrender rest fire trap crash engine boom spin flood bounce toss topple banner raise stun summon scare darken dark ignite chill broken (--by a boss). Missing: hit shot barrel heal shield poison
 //          With --place: one row for each scene in the light and on the ground of each of these maps
 // Output:  path of the picture
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -78,7 +78,9 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
         const map = pack.boards?.find(({ id }) => id === place);
         const usual = terrain ?? map?.ground ?? pack.terrain[0].id;
         const onTrack = name === "cart" && track.some((one) => hexKey(one) === hexKey(hex));
-        const ground = onTrack ? pack.terrain.find(({ guides }) => guides).id : usual;
+        const onSeesaw = name === "toss" && row === 2 && (column === 2 || column === 3);
+        const seesaw = onSeesaw && pack.terrain.find(({ tosses }) => tosses).id;
+        const ground = seesaw || (onTrack ? pack.terrain.find(({ guides }) => guides).id : usual);
         board.set(hexKey(hex), { hex, terrain: ground, height: column === 6 ? 1 : 0 });
       }
     }
@@ -280,6 +282,12 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
           ...{ from: goal, to: fromOffset(1, 2) },
         },
       ],
+      toss: [
+        {
+          ...{ type: "squadTossed", squad: "d1", by: "a1", lost: false },
+          ...{ from: goal, to: fromOffset(5, 2) },
+        },
+      ],
       topple: [
         {
           ...{ type: "obstacleToppled", squad: "a1", obstacle: column?.id, hex: barrel },
@@ -407,6 +415,7 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
         steams,
         flows,
         rails: new Set(pack.terrain.filter(({ guides }) => guides).map(({ id }) => id)),
+        seesaws: new Set(pack.terrain.filter(({ tosses }) => tosses).map(({ id }) => id)),
         theme,
         units: new Map(pack.units.map((unit) => [unit.id, unit])),
       },

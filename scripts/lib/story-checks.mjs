@@ -196,6 +196,12 @@ function checkValues(pack) {
     if (!(Number.isSafeInteger(to) && to >= 0 && to < 6 && Number.isSafeInteger(distance) && distance > 0))
       problems.push(`terrain.${id}: flows ${distance} hexes to ${to}`);
   }
+  for (const { id, moveCost, tosses, cover: _, ...more } of terrain) {
+    if (tosses === undefined) continue;
+    if (!Number.isSafeInteger(tosses) || tosses < 1) problems.push(`terrain.${id}: tosses ${tosses} hexes`);
+    if (moveCost === null || Object.keys(more).length > 0)
+      problems.push(`terrain.${id}: a seesaw does nothing else, and everybody can enter it`);
+  }
   for (const { id, moveCost, guides, cover: _, ...more } of terrain) {
     if (guides && (moveCost === null || Object.keys(more).length > 0))
       problems.push(`terrain.${id}: rails do nothing else, and everybody can enter them`);
@@ -936,16 +942,8 @@ function checkBoard(board, pack) {
   // A dry bed is as good as the current that it will be
   const groundOf = (id) => pack.terrain.find((terrain) => terrain.id === id);
   const flowsOf = (id) => groundOf(groundOf(id)?.fills ?? id)?.flows;
-  for (const {
-    terrain,
-    obstacle,
-    height,
-    turned,
-    carries,
-    count,
-    size = [1, 1],
-    columns: where,
-  } of features) {
+  for (const feature of features) {
+    const { terrain, obstacle, height, turned, carries, count, size = [1, 1], columns: where } = feature;
     const name = `${at}: ${terrain ?? obstacle}`;
     const known = terrain ? cost(terrain) !== undefined : pack.obstacles?.some(({ id }) => id === obstacle);
     if (!known) problems.push(`${name} is unknown`);
@@ -958,6 +956,8 @@ function checkBoard(board, pack) {
       if (all.length > 1 || count[1] > 1 || size[1] > 1)
         problems.push(`${name}: more than two gates of a kind`);
     }
+    if (groundOf(terrain)?.tosses && !(size[0] === 2 && size[1] === 2 && feature.apart))
+      problems.push(`${name}: a seesaw has two ends, and no other one beside it (apart)`);
     // The other side sees the board turned half around: what flows forward for one has to do so for the other
     const [one, other] = [flowsOf(terrain), flowsOf(turned)];
     if ((one || turned) && !(one && other?.to === (one.to + 3) % 6 && other.distance === one.distance))

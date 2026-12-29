@@ -128,14 +128,14 @@ export function moveAlong(
   return { path, battle: settled.battle, events: [...events, ...settled.events] };
 }
 
-/** What waits where somebody has been moved to: the fall over `drop` levels, a trap or a gate, and the ground. */
-export function landed(rules: Rules, battle: BattleState, id: SquadId, drop: number): Step {
+/** What waits where somebody has been moved to: the fall over `drop` levels, a trap, a gate or a seesaw (`tosses`), and the ground. */
+export function landed(rules: Rules, battle: BattleState, id: SquadId, drop: number, tosses = true): Step {
   const events: BattleEvent[] = [];
   const fall = drop > 0 ? hurt(battle, id, drop * FALL_DAMAGE) : null;
   if (fall) {
     events.push({ type: "squadFell", squad: id, deep: false, ...fall.loss }, ...routed(fall.loss.health, id));
   }
-  const caught = arrive(rules, fall?.battle ?? battle, id);
+  const caught = arrive(rules, fall?.battle ?? battle, id, tosses);
   const after = hurtByGround(rules, caught.battle, id);
   return { battle: after.battle, events: [...events, ...caught.events, ...after.events] };
 }
@@ -176,7 +176,7 @@ function throwBack(
   return null;
 }
 
-function canLand(rules: Rules, battle: BattleState, target: Squad, from: Hex, field: Field): boolean {
+export function canLand(rules: Rules, battle: BattleState, target: Squad, from: Hex, field: Field): boolean {
   const { hex: to } = field;
   if (battle.obstacles[hexKey(to)] || isBarred(battle, target.side, hexKey(to))) return false;
   if (moveCostOf(rules, target.unit, field.terrain) === null && !terrainDef(rules, field.terrain).chasm)

@@ -438,6 +438,8 @@ export const en = {
     "Banners: whoever stands right beside one does {percent} % more damage, the enemy as well. Fire burns them down.",
   "ladder.bounces":
     "Bouncy mushrooms: whoever is shoved against one flies back in a high arc, over everybody’s head. So what lies behind you counts.",
+  "ladder.tosses":
+    "Seesaws: whoever steps or is shoved onto one end throws off whoever stands on the other in a high arc, your own as well. Whoever defends stays.",
   "ladder.topples":
     "Columns: push one over instead of attacking. It falls away from you, hits everybody there, your own as well, and takes the next one along.",
   "ladder.rams":
@@ -867,6 +869,8 @@ export const en = {
     "Current: whoever ends a turn here or is pushed here drifts {hexes} hexes the way the arrows point. Before that one can still attack.",
   "field.leads":
     "Gate: whoever stops here or is pushed here comes out of the other one at once, if it is free. After that one can still attack.",
+  "field.tosses":
+    "Seesaw: whoever comes to the other end throws you up to {hexes} hexes through the air. It works the other way round too. Whoever defends stays.",
   "field.guides": "Rails: a cart that somebody pushes hits you here and shoves you before it",
   "field.slippery":
     "Slippery: whoever is pushed here slides on until the ground changes or something is in the way.",
@@ -1021,6 +1025,7 @@ export const en = {
   "event.obstacleLost": "{obstacle} rolls into the chasm",
   "event.obstacleSpilt": "{obstacle} spills, {hexes} hexes",
   "event.obstacleToppled": "{obstacle} falls over",
+  "event.squadTossed": "{squad} flies off the seesaw, {steps} hexes far",
   "event.squadBounced": "{squad} bounces off ({obstacle}) and flies {steps} hexes back",
   "event.obstacleRammed": "{obstacle} strikes home",
   "event.obstacleBurst": "{obstacle} goes off, {hexes} hexes",

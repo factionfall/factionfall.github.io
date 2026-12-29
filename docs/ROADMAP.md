@@ -336,7 +336,7 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] The same for the dwarves (braids and rings in their beards) and the dark elves (silver spiders), pieces in `look/fineryPieces.ts`
 - [x] The same for orcs (hides, teeth, war paint), undead (wrappings, rust, a light in the chest) and demons (chains, brass, embers), in `look/fineryWild.ts`. The maintainer liked the humans on the phone, where everything runs smoothly (2026-12-29)
 - [x] Mine carts that follow their rails (D147), and the old mine. Chosen by the maintainer on 2026-12-29, like the next two
-- [ ] Seesaws and the fair
+- [x] Seesaws (D148) and the fun fair
 - [ ] Beehives and the bee garden
 - [ ] Lessons, puzzles, plans and laws with all three
 

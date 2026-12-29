@@ -32,6 +32,7 @@ export function previewMarks(battle: BattleState, foreseen: readonly Foreseen[])
         paths.push(...event.moves.map(({ id, from, to }) => ({ squad: id, hexes: [from, to] })));
         break;
       case "squadBounced":
+      case "squadTossed":
         paths.push({ squad: event.squad, hexes: [event.from, event.to] });
         break;
       case "squadShoved":

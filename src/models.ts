@@ -1,5 +1,5 @@
 // The models of a story, if it has any: loaded together with the code that draws them. Belongs to the entry point.
-import type { StoryPack } from "./story/types.ts";
+import type { StoryPack, TerrainDef } from "./story/types.ts";
 import type { BattleViewOptions } from "./view/game.ts";
 import type { BattleView3d, Theatre, TheatreOptions } from "./view3d/open.ts";
 
@@ -33,8 +33,11 @@ export function loadModels(story: StoryPack, path: string): Promise<Models | nul
     const { theme } = story.look;
     const kit = code.readKit(bytes);
     const picture = code.painter(kit, models);
-    const chasms = new Set(story.terrain.filter(({ chasm }) => chasm).map(({ id }) => id));
-    const steams = new Set(story.terrain.filter(({ steams }) => steams).map(({ id }) => id));
+    const idsOf = (is: (def: TerrainDef) => unknown) => new Set(story.terrain.filter(is).map(({ id }) => id));
+    const chasms = idsOf(({ chasm }) => chasm);
+    const steams = idsOf(({ steams }) => steams);
+    const rails = idsOf(({ guides }) => guides);
+    const seesaws = idsOf(({ tosses }) => tosses);
     // Also those that are still dry: everybody has to see beforehand which way the water will go
     const wayOf = new Map(story.terrain.map(({ id, flows }) => [id, flows?.to]));
     const flows = new Map(
@@ -43,9 +46,9 @@ export function loadModels(story: StoryPack, path: string): Promise<Models | nul
         return to === undefined ? [] : [[id, to]];
       }),
     );
-    const rails = new Set(story.terrain.filter(({ guides }) => guides).map(({ id }) => id));
     return {
-      show: (options) => code.showBattle3d({ ...options, kit, models, chasms, steams, flows, rails }),
+      show: (options) =>
+        code.showBattle3d({ ...options, kit, models, chasms, steams, flows, rails, seesaws }),
       picture: (unit, faction, whole = false) =>
         picture(unit, theme.factions[faction]?.colour ?? theme.colours.muted, whole),
       theatre: (parent, options) =>

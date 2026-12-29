@@ -92,6 +92,7 @@ export const theme = {
       surface: "drifted",
       other: "#6a6056",
     },
+    "swing-board": { fill: "#b89a68", line: "#e04848", surface: "drifted", other: "#a08656" },
     "bed-up": {
       fill: "#a08a68",
       line: "#e8f4ff",

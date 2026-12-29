@@ -36,6 +36,7 @@ export default {
     { id: "frost", moveCost: 1, slippery: true, melts: "coolant" },
     { id: "slick", moveCost: 1, slippery: true, burns: { to: "rubble", harm: 4, rounds: 1 } },
     { id: "track", moveCost: 1, guides: true },
+    { id: "rocker", moveCost: 1, tosses: 3 },
   ],
   // One for each value of the catalogue
   obstacles: [
@@ -505,6 +506,7 @@ export default {
       "terrain.frost": "Frost",
       "terrain.slick": "Slick",
       "terrain.track": "Track",
+      "terrain.rocker": "Rocker",
       "terrain.charger": "Charger",
       "terrain.dynamo": "Coil",
       "terrain.pad": "Repair pad",
@@ -626,6 +628,7 @@ export default {
       "terrain.frost": "Reif",
       "terrain.slick": "Ölfilm",
       "terrain.track": "Gleis",
+      "terrain.rocker": "Wippbrett",
       "terrain.charger": "Ladestation",
       "terrain.dynamo": "Spule",
       "terrain.pad": "Werkstattmatte",

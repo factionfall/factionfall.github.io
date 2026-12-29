@@ -235,6 +235,13 @@ const places = {
     sky: { above: "#8c88a0", side: "#e4bc88", below: "#544638", strength: 116 },
     air: [{ ...sand, many: 6 }],
   },
+  // An evening in summer: lanterns between the tents, and confetti in the air
+  "fun-fair": {
+    ...{ background: "#2a2040", haze: "#f0a0b8" },
+    sun: { colour: "#ffe0b0", from: [-14, 22, 12], strength: 106 },
+    sky: { above: "#a090d8", side: "#ffd0c0", below: "#5a5040", strength: 116 },
+    air: [{ ...pollen, colours: ["#ff6a7a", "#ffd23d", "#5ad0ff", "#8ff07a"] }],
+  },
   // Evening on a bare hill, and the rocks hum with light
   lodestones: {
     ...{ background: "#1e2038", haze: "#8ab4f0" },

@@ -27,6 +27,7 @@ export const theme = {
     frost: { fill: "#3a4c5c", line: "#d0f0ff" },
     gutter: { fill: "#4a4438", line: "#8a7c60" },
     slick: { fill: "#241c28", line: "#b088d0" },
+    rocker: { fill: "#7a6a58", line: "#e0c090" },
     track: { fill: "#5a5650", line: "#c0b8a8" },
     charger: { fill: "#1f3a4c", line: "#7dd0ff" },
     dynamo: { fill: "#4c2a1f", line: "#ffb07d" },

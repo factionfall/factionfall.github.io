@@ -34,7 +34,7 @@ import { Light, plainMood } from "./light.ts";
 import { Marks, markPicture } from "./marks.ts";
 import { LOOKS_ON, laneOf, Prelude } from "./Prelude.ts";
 import { type Detail, pace, pauseOf, qualityOf } from "./quality.ts";
-import { railsOf } from "./rails.ts";
+import { railsOf, seesawsOf } from "./rails.ts";
 import { rim, STEP, spaceAt, groundOf as underneath } from "./space.ts";
 import { Squads } from "./squads.ts";
 import { forceIn } from "./tags.ts";
@@ -48,7 +48,9 @@ export type BoardOptions = Omit<BattleSceneOptions, "pixelRatio"> & {
   /** Terrains on which nobody sees far because of steam and not of darkness. */
   readonly steams: ReadonlySet<string>;
   readonly flows: Flows;
+  /** Terrains that a cart follows, and those of which two belong together. */
   readonly rails: ReadonlySet<string>;
+  readonly seesaws: ReadonlySet<string>;
 };
 
 /** Milliseconds: after a rest everything goes on from where it was, instead of leaping ahead. */
@@ -139,6 +141,8 @@ export class Board {
     if (arrows) this.ground.add(arrows);
     const rails = railsOf(this.map, this.options.rails);
     if (rails) this.ground.add(rails);
+    const seesaws = seesawsOf(this.map, theme, this.options.seesaws);
+    if (seesaws) this.ground.add(seesaws);
     const gust = gustOf(this.picture.battle);
     const wind = gust === null ? null : gustArrows(this.map, gust, chasms);
     if (wind) this.ground.add(wind);

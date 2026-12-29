@@ -194,6 +194,7 @@ Look at some: `npm run ladder -- --boards --faction orcs --steps 5 --games 3`.
 | The turning works | 14 × 10 | What lies one hex on, clockwise, around each wheel? |
 | The dry valley | 14 × 10 | Who breaks the dam, and who is in the river beds by then? |
 | The old mine | 14 × 10 | Who has to cross the rails while somebody stands behind the cart? |
+| The fun fair | 14 × 10 | Who comes to the other end of the seesaw, and what lies behind whoever stands on it? |
 | Coliseum | 17 × 10 | Everything at once |
 
 **Spikes** on the ramparts, in the field of pillars and in the coliseum: 8 health for whoever is pushed in or ends a turn there, as much as a blow. Slow to cross.
@@ -301,6 +302,8 @@ are thrown back in each battle. Battle 9 (2 of 6) is too hard there and does not
 **The dry valley** (wherever the turning works are): two dry rivers for each side and one dam each. Measured on 2026-12-29, battles 5, 7 and 9, everything unlocked: 15 of 18 won after about 7 rounds, a dam breaks in every battle, 2.6 fall.
 
 **The old mine** (wherever the dry valley is): two lines of rails for each side with a cart at the end of each. Measured on 2026-12-29, battles 5, 7 and 9, everything unlocked: 13 of 18 won after about 7 rounds, 2.2 are hit by a cart in each battle and 1.4 fall.
+
+**The fun fair** (wherever the old mine is): two seesaws, holes and a gong for each side. Measured on 2026-12-29, battles 5, 7 and 9, everything unlocked: 15 of 18 won after about 8 rounds, 1.6 are thrown off a seesaw in each battle and 2.6 fall.
 
 **The edge** turns into lava from round 10 on (7 health), ring by ring. Until 0.29.0 it was round 8, which was too early for the maintainer; the law "closing in" went from round 5 to 7 with it.
 With round 10, battles 7 and 11, 24 battles: the longest took 15 rounds, 10 won. Before, with round 8, measured on 2026-12-26, battles 7 and 11, both sides "normal", 24 battles with the same seeds: the longest took 12 rounds

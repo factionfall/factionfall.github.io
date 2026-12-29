@@ -230,6 +230,7 @@ function durationOf(event: BattleEvent): number {
     case "ringSpun":
       return TOPPLE;
     case "squadBounced":
+    case "squadTossed":
       return Math.max(DEED, PER_STEP * distance(event.from, event.to));
     case "areaStruck":
     case "obstacleBurst":
@@ -459,6 +460,14 @@ export function frameOf(beat: Beat, time: number): Frame {
         squads.set(event.squad, { at, alpha: 1 });
         acts.set(event.squad, { clip: "hurt", time, towards: null });
         if (event.by) cast(event.by, event.from);
+        break;
+      }
+      case "squadTossed": {
+        const way = between(placeOf(event.from), placeOf(event.to), time);
+        // Higher than whoever only bounces off something: this is what it is there for
+        const at = { ...way, height: way.height + 1.5 * ARC * 4 * time * (1 - time) };
+        squads.set(event.squad, { at, alpha: 1 });
+        acts.set(event.squad, { clip: "hurt", time, towards: null });
         break;
       }
       case "obstacleBurst":

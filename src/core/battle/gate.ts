@@ -3,6 +3,7 @@
 import type { BattleEvent } from "../commands.ts";
 import { type Hex, hexKey, sameHex } from "../hex.ts";
 import { type Rules, terrainDef } from "../rules.ts";
+import { toss } from "./seesaw.ts";
 import { type BattleState, changeSquad, findSquad, isStanding, type SquadId } from "./state.ts";
 import { springTrap } from "./trap.ts";
 
@@ -17,17 +18,18 @@ export function farEnd(rules: Rules, battle: BattleState, hex: Hex): Hex | null 
   return battle.squads.some((squad) => isStanding(squad) && sameHex(squad.hex, other)) ? null : other;
 }
 
-/** A squad has come to where it stands now: a trap catches it, or a gate takes it on, where a trap may wait again. */
+/** A squad has come to where it stands now: a trap catches it, or a gate takes it on, where a trap may wait again, or it throws somebody off a seesaw. */
 export function arrive(
   rules: Rules,
   battle: BattleState,
   id: SquadId,
+  tosses = true,
 ): { readonly battle: BattleState; readonly events: readonly BattleEvent[] } {
   const caught = springTrap(battle, id);
   const squad = findSquad(caught.battle, id);
   if (caught.events.length > 0 || !squad || !isStanding(squad)) return caught;
   const to = farEnd(rules, battle, squad.hex);
-  if (!to) return caught;
+  if (!to) return tosses ? toss(rules, battle, id, squad.hex) : caught;
   const passed: BattleEvent = { type: "squadPassed", squad: id, from: squad.hex, to };
   const there = springTrap(changeSquad(battle, id, { hex: to }), id);
   return { battle: there.battle, events: [passed, ...there.events] };

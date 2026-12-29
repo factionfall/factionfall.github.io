@@ -47,10 +47,11 @@ const restingNotes = (story: StoryPack, { harm, mends, grants, gives, flows }: T
   ...(flows ? [t("field.flows", { hexes: flows.distance })] : []),
 ];
 
-const standingNotes = ({ leads, fierce, slippery, guides }: TerrainDef): string[] => [
+const standingNotes = ({ leads, fierce, slippery, guides, tosses }: TerrainDef): string[] => [
   ...(leads ? [t("field.leads")] : []),
   ...(fierce ? [t("field.fierce", { percent: fierce })] : []),
   ...(slippery ? [t("field.slippery")] : []),
+  ...(tosses ? [t("field.tosses", { hexes: tosses })] : []),
   ...(guides ? [t("field.guides")] : []),
 ];
 

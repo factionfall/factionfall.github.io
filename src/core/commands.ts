@@ -413,6 +413,15 @@ export type BattleEvent =
       readonly to: Hex;
       readonly lost: boolean;
     }
+  /** Somebody has come to rest on the other end of a seesaw. */
+  | {
+      readonly type: "squadTossed";
+      readonly squad: SquadId;
+      readonly by: SquadId;
+      readonly from: Hex;
+      readonly to: Hex;
+      readonly lost: boolean;
+    }
   /** Shoved against something that hurts. */
   | {
       readonly type: "squadCrashed";

@@ -142,6 +142,8 @@ export function eventText(
         ...{ squad: name(event.squad), obstacle: obstacle(event.obstacle) },
         steps: distance(event.from, event.to),
       });
+    case "squadTossed":
+      return t("event.squadTossed", { squad: name(event.squad), steps: distance(event.from, event.to) });
     case "obstacleRammed":
       return t("event.obstacleRammed", { obstacle: obstacle(event.obstacle) });
     case "obstacleBurst":

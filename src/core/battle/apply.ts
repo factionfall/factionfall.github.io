@@ -82,6 +82,8 @@ function carryOut(rules: Rules, battle: BattleState, command: BattleCommand, luc
         ...caught.events,
       ];
       if (!findSquad(caught.battle, squad.id)?.health) return nextTurn(rules, battle, caught.battle, events);
+      // Somebody may have been thrown off a seesaw and over an edge, and was the last one
+      if (winnerOf(caught.battle)) return nextTurn(rules, battle, caught.battle, events);
       const broken = settle(rules, battle, caught.battle);
       return { ok: true, battle: broken.battle, events: [...events, ...broken.events] };
     }

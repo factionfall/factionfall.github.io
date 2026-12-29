@@ -99,6 +99,7 @@ function keyOf(event: BattleEvent): string {
     case "squadFaded":
     case "squadCarried":
     case "squadBounced":
+    case "squadTossed":
       return `${event.type} ${event.squad}`;
     case "obstacleBurst":
     case "obstacleToppled":

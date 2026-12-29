@@ -451,6 +451,8 @@ export const de = {
     "Banner: Wer direkt neben einem steht, richtet {percent} % mehr Schaden an, auch der Gegner. Feuer verbrennt sie.",
   "ladder.bounces":
     "Sprungpilze: Wer dagegen gestoßen wird, fliegt in hohem Bogen zurück, über alle Köpfe hinweg. Also zählt, was hinter dir liegt.",
+  "ladder.tosses":
+    "Wippen: Wer auf das eine Ende tritt oder gestoßen wird, wirft den vom anderen Ende in hohem Bogen davon, auch eigene. Wer verteidigt, bleibt stehen.",
   "ladder.topples":
     "Säulen: Stoß eine um, statt anzugreifen. Sie fällt von dir weg, trifft jeden, der dort steht, auch eigene, und reißt die nächste mit.",
   "ladder.rams":
@@ -885,6 +887,8 @@ export const de = {
     "Strömung: Wer hier seinen Zug beendet oder hierher gestoßen wird, treibt {hexes} Hex in Richtung der Pfeile. Vorher kann man noch angreifen.",
   "field.leads":
     "Tor: Wer hier stehen bleibt oder hierher gestoßen wird, kommt sofort aus dem anderen heraus, wenn es frei ist. Danach kann man noch angreifen.",
+  "field.tosses":
+    "Wippe: Kommt jemand auf das andere Ende, wirft er dich bis zu {hexes} Hex weit durch die Luft. Umgekehrt genauso. Wer verteidigt, bleibt stehen.",
   "field.guides": "Schienen: Wird hier eine Lore angeschoben, trifft sie dich und schiebt dich vor sich her",
   "field.slippery":
     "Glatt: Wer hierher gestoßen wird, rutscht weiter, bis der Boden wechselt oder etwas im Weg ist.",
@@ -1042,6 +1046,7 @@ export const de = {
   "event.obstacleLost": "{obstacle} rollt in den Abgrund",
   "event.obstacleSpilt": "{obstacle} läuft aus, {hexes} Hex",
   "event.obstacleToppled": "{obstacle} stürzt um",
+  "event.squadTossed": "{squad} fliegt von der Wippe, {steps} Hex weit",
   "event.squadBounced": "{squad} prallt ab ({obstacle}) und fliegt {steps} Hex zurück",
   "event.obstacleRammed": "{obstacle} schlägt ein",
   "event.obstacleBurst": "{obstacle} explodiert, {hexes} Hex",

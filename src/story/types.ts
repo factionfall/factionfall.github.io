@@ -78,6 +78,10 @@ export type TerrainDef = {
   // A gate: there are two hexes of it on the board, and whoever comes to rest on one comes out of the other, if that is free. It
   // does nothing else, and not with moveCost null
   readonly leads?: true;
+  // One end of a seesaw: the other one is the hex of the same ground beside it. As soon as somebody comes to rest on one end, by themselves
+  // or not, whoever stands on the other flies away from them, up to so many hexes and over everything that is there, or lands nearer if
+  // nobody can stand there. Over a chasm they are lost. Whoever defends or is `steady` stays. It does nothing else, and not with moveCost null
+  readonly tosses?: number;
   // A current: whoever ends a turn here or is shoved here is taken along, so many hexes. `to`: 0 = east, then counter-clockwise
   // in steps of 60 degrees. It does nothing else, and not with moveCost null. To be seen only in three dimensions so far
   readonly flows?: { readonly to: number; readonly distance: number };
@@ -494,6 +498,8 @@ export type BoardFeatureDef = {
   readonly upright?: true;
   // A straight line in any direction, with a free hex after each one
   readonly spaced?: true;
+  // None of the same ground beside it, besides its own hexes. For seesaws, so that everybody sees which ends belong together
+  readonly apart?: true;
 } & (
   | {
       readonly terrain: string;
