@@ -360,6 +360,9 @@ Measured on 2026-12-27, percent won:
 | Before, 160 battles each | 72 | 53 | 61 | 38 | 14 | 63 |
 | After, 240 battles each | 48 | 50 | 57, then one health less for the blade dancer: 52 | 47 | 48 | 50 |
 | 2026-12-28, each with what only it can do and 1–5 % more or less health, 120 battles each | 53 | 43 | 54 | 47 | 55 | 48 |
+| 2026-12-29, two seeds, about 250 battles each (±6) | 51 | 52 | 53 | 54 | 42 | 46 |
+
+The dwarves once more with a third seed, 160 battles: 50 %, so 45 % in 410 (±5), and with 5 % more health 51 %. No value was changed: a single run of 80 battles is off by up to 11.
 
 What made the difference: dwarves had less armour than humans although they are slow, now they have more. The battles of the tournament are as hard as before (76 of 120 won, both times),
 but dwarves win 14 of 20 there instead of 7. Whoever changes values has to run `npm run puzzles` and `npm run lessons` too: the enemies there have their own health.

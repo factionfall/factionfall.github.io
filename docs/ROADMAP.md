@@ -329,6 +329,7 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] Four lessons with oil, steam, turntables and dams, each measured with and without the thing
 - [x] Nine puzzles that need a turntable, oil or a dam. None with steam: it only hampers the enemy's turn, which a puzzle does not have
 - [x] Three plans and three laws with oil, turntables and dams, each measured
+- [x] All six factions against each other once more, 749 battles: nothing to change (arena.md, "Balance between them")
 - [x] Six puzzles that need a mushroom or a column (`npm run puzzles -- --need`), and the search through all puzzles three times as fast for the slowest
 - [ ] Figures with more detail, asked on 2026-12-28: finer additions and painted surfaces, first one people as a sample; measure the frame rate
 
