@@ -469,6 +469,15 @@ const lent = {
   "riddle-counterweight-place": places["fun-fair"],
   "riddle-launch-place": places["fun-fair"],
   "riddle-ups-and-downs-place": places["fun-fair"],
+  "riddle-last-crossing-place": places.gorge,
+  "riddle-burnt-bridges-place": places.gorge,
+  "riddle-loose-ends-place": places.gorge,
+  "riddle-quiet-please-place": places["snow-slope"],
+  "riddle-black-run-place": places["snow-slope"],
+  "riddle-snowball-place": places["snow-slope"],
+  "riddle-bright-idea-place": places["mirror-hall"],
+  "riddle-spotlight-place": places["mirror-hall"],
+  "riddle-hall-of-lights-place": places["mirror-hall"],
 };
 
 export const moods: Readonly<Record<string, MoodDef>> = { ...places, ...lent };

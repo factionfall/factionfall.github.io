@@ -264,6 +264,41 @@ const grounds = {
       "g0 g0 g0 g0 x0 p0 g0 g0",
     ],
   },
+  // Two bridges side by side, and one post can hold both
+  canyon: {
+    legend: { h: "heath", b: "rope-bridge", x: "abyss" },
+    rows: [
+      "h0 h0 h0 x0 x0 h0 h0 h0",
+      "h0 h0 h0 x0 x0 h0 h0 h0",
+      "h0 h0 h0 b0 b0 h0 h0 h0",
+      "h0 h0 h0 x0 x0 h0 h0 h0",
+      "h0 h0 h0 b0 b0 h0 h0 h0",
+      "h0 h0 h0 h0 x0 h0 h0 h0",
+    ],
+  },
+  // A slope, and crevasses where the snow would take somebody
+  piste: {
+    legend: { s: "snow", d: "snowfield-down", x: "abyss" },
+    rows: [
+      "s0 s0 d0 d0 d0 s0 s0 s0",
+      "s0 s0 d0 d0 d0 s0 s0 s0",
+      "s0 s0 s0 s0 s0 s0 s0 s0",
+      "s0 s0 s0 s0 s0 x0 s0 s0",
+      "s0 s0 s0 x0 s0 s0 x0 s0",
+      "s0 s0 s0 s0 s0 x0 s0 s0",
+    ],
+  },
+  gallery: {
+    legend: { f: "flagstone", x: "abyss", p: "spikes" },
+    rows: [
+      "f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 x0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 p0",
+      "f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 x0 f0 f0 f0 f0 f0",
+    ],
+  },
   // Dry stone between holes: ice makes a way into them
   icehouse: {
     legend: { f: "flagstone", x: "abyss", i: "ice", p: "spikes" },
@@ -745,6 +780,44 @@ export const puzzleMaps = [
   { id: "riddle-counterweight-place", ...grounds.fairground, obstacles: [obstacle("boulder", 6, 3)] },
   { id: "riddle-launch-place", ...grounds.fairground, obstacles: [obstacle("boulder", 2, 1)] },
   { id: "riddle-ups-and-downs-place", ...grounds.fairground, obstacles: [obstacle("boulder", 6, 5)] },
+  { id: "riddle-last-crossing-place", ...grounds.canyon, obstacles: [obstacle("bridge-post", 2, 3)] },
+  {
+    id: "riddle-burnt-bridges-place",
+    ...grounds.canyon,
+    obstacles: [obstacle("bridge-post", 2, 1), obstacle("barrel", 2, 2)],
+  },
+  {
+    id: "riddle-loose-ends-place",
+    ...grounds.canyon,
+    obstacles: [obstacle("bridge-post", 2, 3), obstacle("boulder", 2, 4)],
+  },
+  { id: "riddle-quiet-please-place", ...grounds.piste, obstacles: [obstacle("gong", 3, 2)] },
+  { id: "riddle-black-run-place", ...grounds.piste, obstacles: [obstacle("barrel", 2, 1)] },
+  {
+    id: "riddle-snowball-place",
+    ...grounds.piste,
+    obstacles: [obstacle("gong", 6, 5), obstacle("boulder", 3, 0)],
+  },
+  {
+    id: "riddle-bright-idea-place",
+    ...grounds.gallery,
+    obstacles: [obstacle("sun-lamp-east", 0, 1), obstacle("mirror-up", 3, 1), obstacle("mirror-down", 4, 3)],
+  },
+  {
+    id: "riddle-spotlight-place",
+    ...grounds.gallery,
+    obstacles: [obstacle("sun-lamp-east", 0, 3), obstacle("mirror-down", 3, 3), obstacle("mirror-up", 4, 1)],
+  },
+  {
+    id: "riddle-hall-of-lights-place",
+    ...grounds.gallery,
+    obstacles: [
+      obstacle("sun-lamp-east", 0, 1),
+      obstacle("sun-lamp-west", 7, 4),
+      obstacle("mirror-up", 3, 1),
+      obstacle("mirror-up", 4, 4),
+    ],
+  },
 ] satisfies MapDef[];
 
 export const puzzles = [
@@ -1745,6 +1818,112 @@ export const puzzles = [
         hurt("necromancers.reaper", 7, 1, 10),
         hurt("necromancers.boneguard", 3, 0, 4),
         hurt("necromancers.lich", 3, 1, 18),
+      ],
+    },
+  },
+  // Bridges, avalanches and light, three each. None with rafts: they only drift once a round is over, which a puzzle never sees
+  {
+    ...{ id: "riddle-last-crossing", map: "riddle-last-crossing-place", puzzle: true },
+    attacker: { faction: "demons", squads: [at("demons.tormentor", 0, 4), at("demons.horned", 0, 0)] },
+    defender: {
+      faction: "dwarves",
+      squads: [hurt("dwarves.runesmith", 3, 2, 27), hurt("dwarves.bombardier", 3, 5, 28)],
+    },
+  },
+  {
+    ...{ id: "riddle-burnt-bridges", map: "riddle-burnt-bridges-place", puzzle: true },
+    attacker: { faction: "darkelves", squads: [at("darkelves.weaver", 1, 5), at("darkelves.witch", 0, 1)] },
+    defender: {
+      faction: "necromancers",
+      squads: [
+        hurt("necromancers.lich", 4, 4, 18),
+        hurt("necromancers.boneguard", 3, 2, 35),
+        hurt("necromancers.reaper", 4, 2, 37),
+      ],
+    },
+  },
+  {
+    ...{ id: "riddle-loose-ends", map: "riddle-loose-ends-place", puzzle: true },
+    attacker: { faction: "demons", squads: [at("demons.tormentor", 0, 1), at("demons.horned", 0, 5)] },
+    defender: {
+      faction: "dwarves",
+      squads: [
+        hurt("dwarves.bombardier", 3, 2, 28),
+        hurt("dwarves.bombardier", 5, 3, 28),
+        hurt("dwarves.runesmith", 4, 2, 27),
+      ],
+    },
+  },
+  {
+    ...{ id: "riddle-quiet-please", map: "riddle-quiet-please-place", puzzle: true },
+    attacker: { faction: "humans", squads: [at("humans.grenadier", 1, 1), at("humans.guard", 0, 1)] },
+    defender: {
+      faction: "darkelves",
+      squads: [
+        hurt("darkelves.nighthunter", 6, 5, 9),
+        hurt("darkelves.assassin", 6, 3, 7),
+        hurt("darkelves.warden", 3, 1, 31),
+      ],
+    },
+  },
+  {
+    ...{ id: "riddle-black-run", map: "riddle-black-run-place", puzzle: true },
+    attacker: { faction: "demons", squads: [at("demons.bloodpriest", 2, 2), at("demons.horned", 1, 1)] },
+    defender: {
+      faction: "necromancers",
+      squads: [hurt("necromancers.lich", 5, 0, 13), hurt("necromancers.wraith", 4, 1, 25)],
+    },
+  },
+  {
+    ...{ id: "riddle-snowball", map: "riddle-snowball-place", puzzle: true },
+    attacker: { faction: "dwarves", squads: [at("dwarves.hammerer", 2, 5), at("dwarves.bombardier", 1, 4)] },
+    defender: {
+      faction: "necromancers",
+      squads: [hurt("necromancers.boneguard", 7, 4, 6), hurt("necromancers.plague", 4, 3, 25)],
+    },
+  },
+  {
+    ...{ id: "riddle-bright-idea", map: "riddle-bright-idea-place", puzzle: true },
+    attacker: {
+      faction: "demons",
+      squads: [at("demons.bloodpriest", 3, 5), at("demons.horned", 1, 1), at("demons.spitter", 0, 5)],
+    },
+    defender: {
+      faction: "humans",
+      squads: [
+        hurt("humans.champion", 5, 3, 11),
+        hurt("humans.archmage", 7, 2, 7),
+        hurt("humans.swordsman", 7, 4, 7),
+      ],
+    },
+  },
+  {
+    ...{ id: "riddle-spotlight", map: "riddle-spotlight-place", puzzle: true },
+    attacker: {
+      faction: "dwarves",
+      squads: [at("dwarves.shieldbearer", 3, 5), at("dwarves.hammerer", 3, 4)],
+    },
+    defender: {
+      faction: "necromancers",
+      squads: [
+        hurt("necromancers.reaper", 6, 1, 5),
+        hurt("necromancers.archer", 7, 3, 9),
+        hurt("necromancers.skeleton", 4, 2, 5),
+      ],
+    },
+  },
+  {
+    ...{ id: "riddle-hall-of-lights", map: "riddle-hall-of-lights-place", puzzle: true },
+    attacker: {
+      faction: "orcs",
+      squads: [at("orcs.basher", 1, 4), at("orcs.brewer", 3, 2), at("orcs.brewer", 2, 1)],
+    },
+    defender: {
+      faction: "darkelves",
+      squads: [
+        hurt("darkelves.witch", 6, 0, 7),
+        hurt("darkelves.warden", 7, 2, 5),
+        hurt("darkelves.weaver", 5, 5, 5),
       ],
     },
   },

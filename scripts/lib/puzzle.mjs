@@ -243,10 +243,22 @@ export function candidate(rules, id, seed, most, { must, kinds, needs = [] }) {
   const wanted = kinds ?? map.obstacles.map(({ obstacle }) => obstacle);
   // What follows rails stands on them
   const guided = ({ terrain }) => rules.terrain.find((one) => one.id === terrain).guides === true;
-  const obstacles = wanted.map((obstacle) => {
-    const rides = rules.obstacles.find((one) => one.id === obstacle).rides !== undefined;
-    return { obstacle, ...take(rides && free.some(guided) ? guided : inside) };
-  });
+  // What works only in its place stays there
+  const isFixed = ({ tethers, shines, mirrors }) => tethers || shines || mirrors;
+  const defOf = (obstacle) => rules.obstacles.find((one) => one.id === obstacle);
+  const placeOf = (obstacle, index) => {
+    const { column, row } = map.obstacles[index] ?? {};
+    if (!kinds && isFixed(defOf(obstacle))) return take((one) => one.column === column && one.row === row);
+    return take(defOf(obstacle).rides && free.some(guided) ? guided : inside);
+  };
+  // Those first, before somebody else gets their hex
+  const order = [...wanted.keys()].sort(
+    (a, b) => Number(!isFixed(defOf(wanted[a]))) - Number(!isFixed(defOf(wanted[b]))),
+  );
+  const obstacles = order.map((index) => ({
+    obstacle: wanted[index],
+    ...placeOf(wanted[index], index),
+  }));
   const factions = rng.shuffled(Object.keys(rules.ladders[0].armies));
   // Higher ranks as well: some learn what they can do only then
   const fits = (unit) => must === unit || must.startsWith(`${unit}.`);

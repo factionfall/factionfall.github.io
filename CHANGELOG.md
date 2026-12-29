@@ -12,6 +12,7 @@ What changes for players, newest version first.
 - **Light and mirrors:** in a hall lamps send beams across the field that burn everybody in them at the end of a round. Whoever turns a mirror sends the beam somewhere else, and it burns everybody there at once.
 - **The hall of mirrors**, the fourth new place.
 - **Four new lessons:** the rope bridge, the avalanche, the raft and the light.
+- **Nine new puzzles**, three each with bridges, avalanches and mirrors.
 
 ## 1.12.0 – 2026-12-29
 

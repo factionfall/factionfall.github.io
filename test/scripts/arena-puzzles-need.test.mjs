@@ -13,10 +13,13 @@ const needs = {
   floodCame: ["riddle-high-water", "riddle-washed-away", "riddle-sluice"],
   // Only what rolls into somebody, a keg does not
   obstacleRammed: ["riddle-boarding", "riddle-timetable", "riddle-express"],
+  bridgeFell: ["riddle-last-crossing", "riddle-burnt-bridges", "riddle-loose-ends"],
+  snowSlid: ["riddle-quiet-please", "riddle-black-run", "riddle-snowball"],
+  mirrorTurned: ["riddle-bright-idea", "riddle-spotlight", "riddle-hall-of-lights"],
   squadTossed: ["riddle-counterweight", "riddle-launch", "riddle-ups-and-downs"],
 };
 
-test("puzzles about mushrooms, columns, turntables, oil, dams, carts and seesaws cannot be solved without them", async () => {
+test("puzzles about mushrooms, columns, turntables, oil, dams, carts, seesaws, bridges, snow and mirrors cannot be solved without them", async () => {
   const arena = await readPack(join(storiesRoot, "arena"));
   for (const [without, ids] of Object.entries(needs))
     for (const id of ids) {
