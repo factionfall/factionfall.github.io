@@ -225,6 +225,8 @@ export function eventText(
           terrain: terrain(event.to),
         },
       );
+    case "bridgeFell":
+      return t("event.bridgeFell", { hexes: event.hexes.length });
     case "floodCame":
       return t("event.floodCame", { hexes: event.changed.length });
     case "groundTurned":

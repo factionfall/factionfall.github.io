@@ -284,6 +284,8 @@ export type BattleEvent =
       readonly leaves: string;
     }
   /** A dam has broken: comes after its `obstacleBroken`, and before a `squadCarried` for everybody whom the water takes along. */
+  /** Bridges that hang no longer. Whoever was on them has fallen, which is told after it. */
+  | { readonly type: "bridgeFell"; readonly hexes: readonly Hex[]; readonly to: string }
   | { readonly type: "floodCame"; readonly changed: readonly { readonly hex: Hex; readonly to: string }[] }
   /** Everybody in `moves` has moved at once. Comes before what waits for them there. */
   | {

@@ -1000,6 +1000,32 @@ export const models: ModelsLook = {
       ],
     },
     // Rings of straw, narrower to the top, on a stool and with a dark hole in front
+    // A stake in the ground, and the rope is wound around it: one cut is enough
+    "bridge-post": {
+      ...{ shines: true, turn: 25 },
+      extra: [
+        {
+          ...{ shape: "limb", bone: "", paint: "#6b4a30", width: [0.2, 0.17] },
+          ...{ from: [0, 0, 0], to: [0.08, 1.35, 0] },
+        },
+        {
+          ...{ shape: "limb", bone: "", paint: "#5a3c26", width: [0.13, 0.11] },
+          ...{ from: [-0.62, 0, 0.1], to: [0.02, 0.86, 0] },
+        },
+        ...[0.7, 0.8, 0.9, 1.0].map((height, index) => ({
+          ...{ shape: "tube" as const, bone: "", width: [0.27, 0.27] as const },
+          paint: index % 2 ? ("#c9a866" as const) : ("#e6cc92" as const),
+          ...{ from: [0.05, height, 0] as const, to: [0.05, height + 0.09, 0] as const },
+        })),
+        // The end of the rope, and a flag, so that it is found
+        {
+          ...{ shape: "limb", bone: "", paint: "#e6cc92", width: [0.06, 0.05] },
+          ...{ from: [0.24, 0.72, 0.1], to: [0.46, 0.06, 0.3] },
+        },
+        { shape: "ball", bone: "", paint: "#8a6238", at: [0.08, 1.4, 0], size: [0.23, 0.12, 0.23] },
+        { shape: "box", bone: "", paint: "#e04848", at: [0.34, 1.22, 0], size: [0.26, 0.13, 0.03] },
+      ],
+    },
     beehive: {
       ...{ shines: true, turn: 20 },
       extra: [

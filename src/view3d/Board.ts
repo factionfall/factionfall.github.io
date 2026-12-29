@@ -24,35 +24,26 @@ import { labelText } from "../view/after.ts";
 import type { BattlePicture, BattleSceneOptions } from "../view/BattleScene.ts";
 import { type Frame, IMPACT } from "../view/beats.ts";
 import { hexOn, type Point } from "../view/hexLayout.ts";
-import { arrowsOf, type Flows, gustArrows } from "./currents.ts";
 import { Effects } from "./effects.ts";
 import { Eye } from "./eye.ts";
+import { floorOf, type Kinds } from "./floor.ts";
 import { Glow } from "./glow.ts";
-import { groundOf } from "./ground.ts";
 import type { Kit } from "./kit.ts";
 import { Labels } from "./labels.ts";
 import { Light, plainMood } from "./light.ts";
 import { Marks, markPicture } from "./marks.ts";
 import { LOOKS_ON, laneOf, Prelude } from "./Prelude.ts";
 import { type Detail, pace, pauseOf, qualityOf } from "./quality.ts";
-import { railsOf, seesawsOf } from "./rails.ts";
 import { rim, STEP, spaceAt, groundOf as underneath } from "./space.ts";
 import { Squads } from "./squads.ts";
 import { forceIn } from "./tags.ts";
 import { Things } from "./things.ts";
 
-export type BoardOptions = Omit<BattleSceneOptions, "pixelRatio"> & {
-  readonly kit: Kit;
-  readonly models: ModelsLook;
-  /** Ids of terrain without a floor. */
-  readonly chasms: ReadonlySet<string>;
-  /** Terrains on which nobody sees far because of steam and not of darkness. */
-  readonly steams: ReadonlySet<string>;
-  readonly flows: Flows;
-  /** Terrains that a cart follows, and those of which two belong together. */
-  readonly rails: ReadonlySet<string>;
-  readonly seesaws: ReadonlySet<string>;
-};
+export type BoardOptions = Omit<BattleSceneOptions, "pixelRatio"> &
+  Kinds & {
+    readonly kit: Kit;
+    readonly models: ModelsLook;
+  };
 
 /** Milliseconds: after a rest everything goes on from where it was, instead of leaping ahead. */
 const LONGEST = 100;
@@ -142,18 +133,9 @@ export class Board {
         if (one instanceof InstancedMesh) one.dispose();
       });
     }
-    const { theme, chasms, flows } = this.options;
+    const { theme } = this.options;
     const colours = { ...theme.colours, background: this.mood.background };
-    this.ground = groundOf(this.map, { ...theme, colours }, (terrain) => chasms.has(terrain));
-    const arrows = arrowsOf(this.map, theme, flows);
-    if (arrows) this.ground.add(arrows);
-    const rails = railsOf(this.map, this.options.rails);
-    if (rails) this.ground.add(rails);
-    const seesaws = seesawsOf(this.map, theme, this.options.seesaws);
-    if (seesaws) this.ground.add(seesaws);
-    const gust = gustOf(this.picture.battle);
-    const wind = gust === null ? null : gustArrows(this.map, gust, chasms);
-    if (wind) this.ground.add(wind);
+    this.ground = floorOf(this.map, { ...theme, colours }, this.options, gustOf(this.picture.battle));
     this.scene.add(this.ground);
   }
 

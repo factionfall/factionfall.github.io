@@ -182,6 +182,8 @@ export function eventText(event) {
       return `${event.squad} opens ${event.obstacle} on ${place(event.hex)}: ${JSON.stringify(event.loot)}`;
     case "captiveFreed":
       return `${event.squad} frees ${event.freed.unit} from ${event.obstacle} on ${place(event.hex)}`;
+    case "bridgeFell":
+      return `the bridge falls: ${event.hexes.map(place).join(" ")}`;
     case "floodCame":
       return `the water comes: ${event.changed.map(({ hex, to }) => `${place(hex)} > ${to}`).join(", ")}`;
     case "ringSpun":

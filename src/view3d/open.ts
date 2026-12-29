@@ -10,6 +10,7 @@ import { hexCentre, type Point, TURN_STEP } from "../view/hexLayout.ts";
 import { Board, type BoardOptions } from "./Board.ts";
 import type { Detail } from "./quality.ts";
 
+export { kindsOf } from "./floor.ts";
 export { readKit } from "./kit.ts";
 export { painter } from "./portraits.ts";
 export type { Detail } from "./quality.ts";

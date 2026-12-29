@@ -25,10 +25,10 @@ export function turnTowards(from: Vector3, to: Vector3): number {
   return Math.atan2(from.z - to.z, to.x - from.x);
 }
 
-type Block = { readonly at: Matrix4; readonly colour: Colour };
+export type Block = { readonly at: Matrix4; readonly colour: Colour };
 
 /** Puts blocks beside a line that begins at `start`: so far ahead, to the side and up. */
-function along(blocks: Block[], start: Vector3, end: Vector3) {
+export function along(blocks: Block[], start: Vector3, end: Vector3) {
   const turn = new Quaternion().setFromAxisAngle(UP, turnTowards(start, end));
   return (ahead: number, aside: number, up: number, size: Vector3, colour: Colour) => {
     const at = new Vector3(ahead, up, aside).applyQuaternion(turn).add(start);
@@ -87,7 +87,7 @@ export function seesawsOf(fields: FieldMap, look: Look, seesaws: ReadonlySet<str
   return meshOf(blocks);
 }
 
-function meshOf(blocks: readonly Block[]): InstancedMesh | null {
+export function meshOf(blocks: readonly Block[]): InstancedMesh | null {
   if (blocks.length === 0) return null;
   const material = new MeshStandardMaterial({ roughness: 0.7 });
   const mesh = new InstancedMesh(new BoxGeometry(1, 1, 1), material, blocks.length);

@@ -62,6 +62,8 @@ export const terrain = [
   { id: "cart-rails", moveCost: 1, guides: true },
   // Two hexes with one plank over them. Three hexes are over anybody's head, and into any hole behind them
   { id: "swing-board", moveCost: 1, tosses: 3 },
+  // Over a chasm, and only two ropes hold it: a short cut for whoever trusts everybody near its posts
+  { id: "rope-bridge", moveCost: 1, hangs: "abyss" },
   // Where a stone has come down: slow, but whoever crouches in it is harder to hit
   { id: "crater", moveCost: 2, cover: 25 },
   // Where the arena closes in (`closing` in arenas.ts)
@@ -103,6 +105,8 @@ export const obstacles = [
   { id: "turntable-stuck" },
   // Once in a battle, for all beds at once. A keg does it from afar
   { id: "river-dam", holds: true },
+  // Once, and the way across is gone with it. Whoever cuts has to stand beside it, where the enemy comes from as well
+  { id: "bridge-post", tethers: true },
   // Less than a blow from close by, but for everybody on the rails, and off them again. It stays, and goes back the same way
   { id: "mine-cart", rides: { attack: 6, gains: 2 } },
   // Less than poison in one turn, but it does not end by itself: a way through water does it, or somebody else who is nearer when one falls

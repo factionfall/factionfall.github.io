@@ -132,6 +132,7 @@ function withPair(
   feature: BoardFeatureDef,
   rng: Rng,
 ): Features {
+  if (feature.stamp) return withStamp(rules, def, before, feature, rng);
   const size = between(rng, feature.size ?? [1, 1]);
   for (let attempt = 0; attempt < TRIES; attempt++) {
     const hexes = grown(def, before, feature, size, rng);
@@ -146,6 +147,35 @@ function withPair(
     });
     if (!blocks(rules, { ...feature, obstacle: carries ?? obstacle }) || isOpen(rules, def, after))
       return after;
+  }
+  return before;
+}
+
+/** `columns` says where it begins: from there it may reach to both sides, up to where the armies stand, and over the middle as well. */
+function withStamp(
+  rules: Rules,
+  def: BoardDef,
+  before: Features,
+  { stamp = [], columns }: BoardFeatureDef,
+  rng: Rng,
+): Features {
+  const circle = new Set(def.circle ? circleOf(def).map(hexKey) : []);
+  for (let attempt = 0; attempt < TRIES; attempt++) {
+    const start = fromOffset(between(rng, columns), rng.int(def.rows));
+    const after = new Map(before);
+    const fits = stamp.every(({ at: [q, r], terrain, height, turned: other, ...own }) => {
+      const hex = { q: start.q + q, r: start.r + r };
+      const { column, row } = toOffset(hex);
+      const inside = column >= ZONE && column < def.columns - ZONE && row >= 0 && row < def.rows;
+      const across = turned(def, hex);
+      if (!inside || circle.has(hexKey(hex)) || after.has(hexKey(hex)) || after.has(hexKey(across)))
+        return false;
+      const put = { ...own, ...(terrain && { terrain }), ...(height && { height }) };
+      after.set(hexKey(hex), put);
+      after.set(hexKey(across), { ...put, ...other });
+      return true;
+    });
+    if (fits && isOpen(rules, def, after)) return after;
   }
   return before;
 }
@@ -203,11 +233,14 @@ function grown(
   return null;
 }
 
-const blocks = (
+/** A bridge may be gone when somebody needs it, so there have to be ways without it. */
+function blocks(
   rules: Rules,
   { terrain, obstacle }: { terrain?: string | undefined; obstacle?: string | undefined },
-): boolean =>
-  obstacle !== undefined || (terrain !== undefined && terrainDef(rules, terrain).moveCost === null);
+): boolean {
+  const { moveCost = 1, hangs } = terrain === undefined ? {} : terrainDef(rules, terrain);
+  return obstacle !== undefined || moveCost === null || hangs !== undefined;
+}
 
 /** Nobody is walled in, and no single squad can hold the only way across. */
 function isOpen(rules: Rules, def: BoardDef, features: Features): boolean {

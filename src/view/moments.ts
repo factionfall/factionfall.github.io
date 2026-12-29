@@ -246,6 +246,9 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
     case "squadHealed":
       add("heal", IMPACT / 2, event.squad, hexOf(event.target));
       return;
+    case "bridgeFell":
+      for (const hex of event.hexes) add("break", IMPACT / 2, null, hex);
+      return;
     case "groundGave":
       add("break", IMPACT, null, event.hex);
       return;

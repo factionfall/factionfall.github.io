@@ -3,6 +3,7 @@ import type { BurnDef } from "../../story/types.ts";
 import type { BattleEvent } from "../commands.ts";
 import { type Hex, type HexKey, hexKey, neighbours } from "../hex.ts";
 import { obstacleDef, type Rules, terrainDef } from "../rules.ts";
+import { dropBridges } from "./bridge.ts";
 import { withTerrain } from "./closing.ts";
 import { withShades } from "./mist.ts";
 import type { BattleState, Fire, Fires } from "./state.ts";
@@ -52,6 +53,9 @@ export function ignite(rules: Rules, before: BattleState, area: readonly Hex[], 
       const around = new Map([...hexes, ...hexes.flatMap(neighbours)].map((hex) => [hexKey(hex), hex]));
       areas.push({ hexes: [...around.values()], burn: burns });
     }
+    const fallen = dropBridges(rules, battle, reached);
+    battle = fallen.battle;
+    events.push(...fallen.events);
     const thawed = thaw(rules, battle, reached);
     battle = thawed.battle;
     events.push(...thawed.events);

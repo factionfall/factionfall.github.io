@@ -9,15 +9,15 @@ import type { BattleState } from "./state.ts";
 type Step = { readonly battle: BattleState; readonly events: readonly BattleEvent[] };
 
 /**
- * Only where somebody can stand and nothing stands in the way. Not a gate: the other one would lead nowhere. Fire below it goes
+ * Only where somebody can stand and nothing stands in the way. Not a gate: the other one would lead nowhere. Not a bridge: nothing would be below it. Fire below it goes
  * out, and so the ground is there for as long as nothing else changes it. Only what burns itself does not put it out: it catches fire.
  */
 export function coverGround(rules: Rules, before: BattleState, reached: readonly Hex[], to: string): Step {
   const hexes = reached.filter((hex) => {
     const field = before.board[hexKey(hex)];
     if (!field || field.terrain === to || before.obstacles[hexKey(hex)]) return false;
-    const { moveCost, leads } = terrainDef(rules, field.terrain);
-    return moveCost !== null && !leads;
+    const { moveCost, leads, hangs } = terrainDef(rules, field.terrain);
+    return moveCost !== null && !leads && !hangs;
   });
   if (hexes.length === 0) return { battle: before, events: [] };
   const lit = hexes.filter((hex) => before.fires[hexKey(hex)]);

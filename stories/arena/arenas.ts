@@ -1,9 +1,21 @@
 // The boards and the tournament. A board is drawn anew for each battle, the same for both sides; here stands what makes
 // each place what it is. Nothing lies in the three columns where the armies stand, and kegs keep one more away.
-import type { BoardDef, BoonDef, ItemDef, LadderDef } from "../../src/story/types.ts";
+import type { BoardDef, BoonDef, ItemDef, LadderDef, StampDef } from "../../src/story/types.ts";
 import { bosses } from "./factions/bosses.ts";
 import { names } from "./factions/names.ts";
 import { armies } from "./factions/units.ts";
+
+/** A hole four rows high, and a bridge of three hexes across it with a post at either end. */
+const gorge: readonly StampDef[] = [
+  ...[0, 1, 2].map((q) => ({ at: [q, 0] as const, terrain: "rope-bridge" })),
+  ...[0, 1, 2].flatMap((q) => [
+    { at: [q, -1] as const, terrain: "abyss" },
+    { at: [q, 1] as const, terrain: "abyss" },
+  ]),
+  ...[1, 2].map((q) => ({ at: [q, -2] as const, terrain: "abyss" })),
+  { at: [-1, 1], obstacle: "bridge-post" },
+  { at: [3, -1], obstacle: "bridge-post" },
+];
 
 export const boards = [
   // One against one: a keg within reach of both
@@ -493,6 +505,17 @@ export const boards = [
       { terrain: "thicket", count: [1, 1], size: [2, 3], columns: [3, 5] },
       { terrain: "abyss", count: [0, 1], size: [1, 2], columns: [5, 6] },
       { obstacle: "barrel", count: [0, 1], columns: [4, 6] },
+    ],
+  },
+  // Two gorges with a bridge each, and firm ground around them: is the short way worth it while somebody stands at the post?
+  {
+    id: "gorge",
+    ...{ columns: 14, rows: 10, ground: "heath" },
+    features: [
+      { stamp: gorge, count: [1, 1], columns: [4, 5] },
+      { obstacle: "barrel", count: [1, 1], columns: [3, 5] },
+      { obstacle: "gong", count: [0, 1], columns: [4, 6] },
+      { terrain: "thicket", count: [1, 1], size: [1, 2], columns: [3, 5] },
     ],
   },
   // What lies between the stone and whoever it draws? And who wakes it first?
@@ -1163,6 +1186,7 @@ export const ladder = {
       "old-mine",
       "fun-fair",
       "bee-garden",
+      "gorge",
     ],
   },
   // From battle 3 on: before that every gem is needed for the army. The prizes follow how rarely it happens by itself
@@ -1268,6 +1292,7 @@ export const ladder = {
           "old-mine",
           "fun-fair",
           "bee-garden",
+          "gorge",
         ],
         joins: [],
         reward: gems(13),
@@ -1358,6 +1383,7 @@ export const ladder = {
         "old-mine",
         "fun-fair",
         "bee-garden",
+        "gorge",
       ],
       joins: [],
       reward: gems(9),
@@ -1436,6 +1462,7 @@ export const ladder = {
         "old-mine",
         "fun-fair",
         "bee-garden",
+        "gorge",
       ],
       joins: [],
       reward: gems(13),

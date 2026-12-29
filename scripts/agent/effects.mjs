@@ -41,12 +41,18 @@ const wish = { ...values, rows, times, width, height };
 
 // Runs in the page
 async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width, height }) {
-  const [{ Board }, { readKit }, { beatsOf, frameOf }, { startBattle }, { distance, fromOffset, hexKey }] =
-    await Promise.all(
-      ["view3d/Board", "view3d/kit", "view/beats", "core/battle/state", "core/hex"].map(
-        (name) => import(`/src/${name}.ts`),
-      ),
-    );
+  const [
+    { Board },
+    { kindsOf },
+    { readKit },
+    { beatsOf, frameOf },
+    { startBattle },
+    { distance, fromOffset, hexKey },
+  ] = await Promise.all(
+    ["view3d/Board", "view3d/floor", "view3d/kit", "view/beats", "core/battle/state", "core/hex"].map(
+      (name) => import(`/src/${name}.ts`),
+    ),
+  );
   const index = await (await fetch("/stories/index.json")).json();
   const entry = index.find(({ id }) => id === story);
   if (!entry) throw new Error(`No story ${story}`);
@@ -80,7 +86,10 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
         const onTrack = name === "cart" && track.some((one) => hexKey(one) === hexKey(hex));
         const onSeesaw = name === "toss" && row === 2 && (column === 2 || column === 3);
         const seesaw = onSeesaw && pack.terrain.find(({ tosses }) => tosses).id;
-        const ground = seesaw || (onTrack ? pack.terrain.find(({ guides }) => guides).id : usual);
+        const over =
+          name === "bridge" && column > 2 && column < 6 && (row === 2 ? "hangs" : row > 0 && "chasm");
+        const special = seesaw || (over && pack.terrain.find((one) => one[over]).id);
+        const ground = special || (onTrack ? pack.terrain.find(({ guides }) => guides).id : usual);
         board.set(hexKey(hex), { hex, terrain: ground, height: column === 6 ? 1 : 0 });
       }
     }
@@ -283,6 +292,15 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
           ...{ from: goal, to: fromOffset(1, 2) },
         },
       ],
+      bridge: [
+        {
+          type: "bridgeFell",
+          hexes: [3, 4, 5].map((column) => fromOffset(column, 2)),
+          to: pack.terrain.find(({ chasm }) => chasm)?.id,
+        },
+        { type: "squadFell", squad: "d1", deep: true, damage: 9, absorbed: 0, health: 0 },
+        { type: "squadRouted", squad: "d1" },
+      ],
       toss: [
         {
           ...{ type: "squadTossed", squad: "d1", by: "a1", lost: false },
@@ -345,6 +363,8 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
     if (name === "spin" && table) obstacles[hexKey(barrel)] = table.id;
     if (name === "cart" && cart) obstacles[hexKey(barrel)] = cart.id;
     if (name === "flood" && dam) obstacles[hexKey(barrel)] = dam.id;
+    const post = pack.obstacles?.find(({ tethers }) => tethers);
+    if (name === "bridge" && post) obstacles[hexKey(fromOffset(2, 3))] = post.id;
     if (name === "bounce" && cap) obstacles[hexKey(barrel)] = cap.id;
     if (name === "topple" && column)
       for (const at of [barrel, fromOffset(2, 1), fromOffset(4, 1)]) obstacles[hexKey(at)] = column.id;
@@ -406,26 +426,12 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
     const { battle, events } = sceneOf(scene, place);
     const beat = events && beatsOf(battle, events)[0];
     const none = { targets: [], healed: [], chosen: null, reach: null, preview: null };
-    const chasms = new Set(pack.terrain.filter(({ chasm }) => chasm).map(({ id }) => id));
-    const steams = new Set(pack.terrain.filter(({ steams }) => steams).map(({ id }) => id));
-    // Also those that are still dry: everybody has to see beforehand which way the water will go
-    const wayOf = new Map(pack.terrain.map(({ id, flows }) => [id, flows?.to]));
-    const flows = new Map(
-      pack.terrain.flatMap(({ id, fills = id }) => {
-        const to = wayOf.get(fills);
-        return to === undefined ? [] : [[id, to]];
-      }),
-    );
     const nothing = () => {};
     const board = new Board(parent, {
       ...{
         kit,
         models,
-        chasms,
-        steams,
-        flows,
-        rails: new Set(pack.terrain.filter(({ guides }) => guides).map(({ id }) => id)),
-        seesaws: new Set(pack.terrain.filter(({ tosses }) => tosses).map(({ id }) => id)),
+        ...kindsOf(pack.terrain),
         theme,
         units: new Map(pack.units.map((unit) => [unit.id, unit])),
       },

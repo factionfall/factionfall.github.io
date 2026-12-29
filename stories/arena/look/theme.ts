@@ -93,6 +93,7 @@ export const theme = {
       other: "#6a6056",
     },
     "swing-board": { fill: "#b89a68", line: "#e04848", surface: "drifted", other: "#a08656" },
+    "rope-bridge": { fill: "#9a6c3c", line: "#5a3a1e", other: "#83582e" },
     "bed-up": {
       fill: "#a08a68",
       line: "#e8f4ff",

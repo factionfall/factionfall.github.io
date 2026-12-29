@@ -461,6 +461,8 @@ export const de = {
     "Runen: Wer auf einer den Zug beendet, bekommt ihre Kraft, einmal. Blau gibt einen Schild, Rot einen doppelt starken Angriff, Gold wehrt den nächsten Treffer ab.",
   "ladder.holds":
     "Dämme: Wer daneben steht, kann einen einreißen, statt anzugreifen. Alle trockenen Flussbetten laufen voll, und die Strömung reißt jeden mit, der darin steht.",
+  "ladder.hangs":
+    "Hängebrücken: Wer neben einem Pfosten steht, kann die Seile kappen, statt anzugreifen. Dann stürzen alle ab, die auf der Brücke sind, auch eigene. Feuer und Explosionen am Pfosten tun dasselbe.",
   "ladder.rides":
     "Loren: Wer daneben steht, kann eine von sich weg anschieben, statt anzugreifen. Sie folgt den Schienen, trifft alle darauf und schiebt sie vor sich her, auch eigene. Wer verteidigt, hält sie auf.",
   "ladder.swarms":
@@ -731,6 +733,8 @@ export const de = {
     "Neben dir: {obstacle}. Antippen, um sie statt eines Angriffs umzustoßen: Sie fällt {hexes} Hex weit von dir weg, auch auf eigene, und reißt die nächste mit.",
   "battle.holds":
     "Neben dir: {obstacle}. Antippen, um ihn statt eines Angriffs einzureißen: Alle trockenen Flussbetten laufen voll und reißen jeden mit, auch eigene.",
+  "battle.tether":
+    "Neben dir: {obstacle}. Antippen, um statt eines Angriffs die Seile zu kappen: Die Brücke stürzt ab, mit allen darauf. Nicht, solange du selbst auf ihr stehst.",
   "battle.ride":
     "Neben dir: {obstacle}. Antippen, um sie statt eines Angriffs von dir weg anzuschieben: Sie folgt den Schienen und schiebt vor sich her, wer im Weg steht.",
   "battle.hive":
@@ -864,6 +868,8 @@ export const de = {
   "field.growth": "Wuchert ab Runde {round} zu: {terrain}. Feuer oder ein Hindernis hier hält das auf.",
   "field.spreads": "Wächst nach jeder {rounds}. Runde auf alle Felder daneben: {terrain}",
   "field.fills": "Trocken, bis ein Damm bricht: dann {terrain}, und wer hier steht, wird mitgerissen.",
+  "field.hangs":
+    "Hängebrücke: Werden an einem Pfosten die Seile gekappt oder erreicht sie Feuer, stürzt sie ganz ab, mit allen darauf",
   "field.burns": "Brennt: Feuer vernichtet alles, was zusammenhängt, und ringsum brennt es mit.",
   "field.omen": "Ziel von {squad}: Mit dessen nächstem Zug schlägt es hier ein (Angriff {attack}).",
   "field.wet": "Wasser: Hier brennt nichts, und ein Blitz läuft durch die ganze Wasserfläche.",
@@ -928,6 +934,8 @@ export const de = {
   "obstacle.rallies": "Wer daneben steht, richtet {percent} % mehr Schaden an, Freund und Feind",
   "obstacle.holds":
     "Einreißen von nebenan, statt anzugreifen, oder durch eine Explosion, nur einmal: Alle trockenen Flussbetten laufen voll, und die Strömung reißt jeden mit, der darin steht",
+  "obstacle.tethers":
+    "Hält eine Hängebrücke. Von nebenan die Seile kappen, statt anzugreifen, aber nicht von der Brücke aus: Sie stürzt ab, mit allen darauf, Freund und Feind. Eine Explosion tut dasselbe",
   "obstacle.rides":
     "Anschieben von nebenan, statt anzugreifen: Folgt den Schienen bis zum Ende. Trifft nach einem Hex mit Angriff {attack}, je weiterem Hex {gains} mehr, und schiebt alle vor sich her, Freund und Feind. Wer verteidigt, hält es auf",
   "obstacle.swarms":
@@ -1063,6 +1071,7 @@ export const de = {
   "event.obstacleBroken": "{obstacle} zerbricht",
   "event.leverPulled": "{squad}: legt um: {obstacle}, {hexes} Hex ändern sich",
   "event.floodCame": "Das Wasser kommt: {hexes} Hex laufen voll",
+  "event.bridgeFell": "Die Brücke stürzt ab, {hexes} Hex",
   "event.ringSpun": "{squad} dreht: {obstacle}",
   "event.boomSounded": "{squad} schlägt: {obstacle}",
   "event.boomPulled": "{squad} weckt: {obstacle}",

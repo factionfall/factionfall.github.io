@@ -75,6 +75,9 @@ export type TerrainDef = {
   // Gives way under whoever ends a turn here or is shoved here: it turns into this terrain, and if that is a chasm, whoever
   // stands here is lost. Not with moveCost null
   readonly gives?: string;
+  // A rope bridge over this terrain, a chasm: as soon as something that `tethers` it goes, or fire reaches it, all of it that hangs
+  // together falls, with everybody on it. It does nothing else, and not with moveCost null
+  readonly hangs?: string;
   // A gate: there are two hexes of it on the board, and whoever comes to rest on one comes out of the other, if that is free. It
   // does nothing else, and not with moveCost null
   readonly leads?: true;
@@ -198,6 +201,9 @@ export type ObstacleDef = {
   // A dam: whoever stands next to it can break it, and so does a blast. All that is dry fills up (`fills` of a terrain), and every other
   // one on the board goes with it
   readonly holds?: true;
+  // Holds the bridges beside it (`hangs` of a terrain): whoever stands next to it, but not on the bridge, can cut them loose, and a blast
+  // does the same. Then it is gone, as they are
+  readonly tethers?: true;
   // Whoever stands next to it can turn it: everybody on the six hexes around it moves on to the next one, clockwise and all at once, friend
   // and foe, and whoever turns it as well. Whoever defends or is `steady` stays and is in the way. `leaves`: as for `fires`
   readonly spins?: { readonly leaves: string };
@@ -496,7 +502,7 @@ export type BoardFeatureDef = {
   // Hexes that hang together, from … to. Missing = one
   readonly size?: readonly [number, number];
   // Where it begins, counted from the edge of the side it belongs to: from 3, where nobody is deployed, to the middle.
-  // No part of it is closer to an edge than the first number
+  // No part of it is closer to an edge than the first number, but for a `stamp`, of which only the beginning counts
   readonly columns: readonly [number, number];
   // One hex in each row, across the way to the enemy. Missing = in any direction
   readonly upright?: true;
@@ -513,6 +519,7 @@ export type BoardFeatureDef = {
       readonly turned?: string;
       // An obstacle that stands where it begins, and in the other half where that one begins
       readonly carries?: string;
+      readonly stamp?: undefined;
     }
   | {
       readonly obstacle: string;
@@ -520,8 +527,28 @@ export type BoardFeatureDef = {
       readonly height?: undefined;
       readonly turned?: undefined;
       readonly carries?: undefined;
+      readonly stamp?: undefined;
+    }
+  | {
+      // Hexes that always lie like this to each other, where chance would make nothing of them. `size` and what else says how they lie
+      // does not matter then
+      readonly stamp: readonly StampDef[];
+      readonly terrain?: undefined;
+      readonly obstacle?: undefined;
+      readonly height?: undefined;
+      readonly turned?: undefined;
+      readonly carries?: undefined;
     }
 );
+// `at`: so many steps along q (to the right) and r (down to the right) from where the stamp begins. turned: what stands or lies there
+// in the other half instead, for whatever has a direction
+export type StampDef = {
+  readonly at: readonly [number, number];
+  readonly terrain?: string;
+  readonly obstacle?: string;
+  readonly height?: 1;
+  readonly turned?: { readonly terrain?: string; readonly obstacle?: string };
+};
 
 // A kind of place on the world map that can be taken by entering it
 export type OutpostDef = {

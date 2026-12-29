@@ -107,6 +107,7 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
     case "ringClosed":
       if (event.to === null) return battle;
       return { ...battle, board: withTerrain(battle.board, event.hexes, event.to) };
+    case "bridgeFell":
     case "groundBurnt":
       return { ...battle, board: withTerrain(battle.board, event.hexes, event.to) };
     case "stonesFell":

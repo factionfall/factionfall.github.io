@@ -84,6 +84,7 @@ export function previewMarks(battle: BattleState, foreseen: readonly Foreseen[])
       case "wallRaised":
       case "hexesDarkened":
       case "groundBroke":
+      case "bridgeFell":
         area.push(...event.hexes);
         break;
       case "boomSounded":

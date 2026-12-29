@@ -249,6 +249,13 @@ const places = {
     sky: { above: "#a8d4ec", side: "#fff0c0", below: "#56683c", strength: 114 },
     air: [{ ...pollen, colours: ["#ffe27a", "#fff6d0"] }],
   },
+  // High up in the wind, and clouds below the bridges
+  gorge: {
+    ...{ background: "#22304a", haze: "#c8d8f0" },
+    sun: { colour: "#fff0d8", from: [-16, 24, 10], strength: 108 },
+    sky: { above: "#9cc0ec", side: "#e8dccc", below: "#5a5448", strength: 114 },
+    air: [{ ...pollen, colours: ["#ffffff", "#dfe8f4"] }],
+  },
   // Evening on a bare hill, and the rocks hum with light
   lodestones: {
     ...{ background: "#1e2038", haze: "#8ab4f0" },

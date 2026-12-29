@@ -6,6 +6,7 @@ import { obstacleDef, type Rules, terrainDef } from "../rules.ts";
 import { burstDamageOf, shootsTo } from "./attack.ts";
 import { bedsOf, release } from "./beds.ts";
 import { sound } from "./boom.ts";
+import { dropBridges, heldBy } from "./bridge.ts";
 import { freeCaptive } from "./captive.ts";
 import { giveWayAt, isSlippery, poisoned, routed, struck } from "./effects.ts";
 import { afterFiring, boltPath, type EngineDef } from "./engine.ts";
@@ -42,7 +43,8 @@ export function hitObstacle(
   // Built anew: the hex comes from a command
   const hex = { q: target.q, r: target.r };
   const def = obstacleDef(rules, id);
-  const { roll, blast, lever, loot, captive, fires, booms, topples, spins, holds, rides, swarms } = def;
+  const { roll, blast, lever, loot, captive, fires, booms, topples, spins, holds, rides, swarms, tethers } =
+    def;
   const away = distance(squad.hex, hex);
   if (lever) return away === 1 ? pullLever(rules, battle, squad, { obstacle: id, hex, lever }) : "outOfRange";
   if (loot) return away === 1 ? openChest(battle, squad, { obstacle: id, hex, loot }) : "outOfRange";
@@ -62,6 +64,14 @@ export function hitObstacle(
   if (holds) {
     if (away !== 1) return "outOfRange";
     return bedsOf(rules, battle).length > 0 ? burst(rules, battle, squad, hex, false, luck) : "noEffect";
+  }
+  if (tethers) {
+    if (away !== 1) return "outOfRange";
+    const held = heldBy(rules, battle, hex);
+    if (held.length === 0) return "noEffect";
+    // Nobody saws off the branch they are sitting on
+    if (held.some((one) => sameHex(one, squad.hex))) return "tooClose";
+    return burst(rules, battle, squad, hex, false, luck);
   }
   if (topples) {
     if (away !== 1) return "outOfRange";
@@ -260,13 +270,14 @@ export function explode(rules: Rules, before: BattleState, squad: Squad, first: 
   const events: BattleEvent[] = [];
   const obstacles = { ...before.obstacles };
   let broken = false;
+  const cut: Hex[] = [];
   const hives: { readonly hex: Hex; readonly swarms: number }[] = [];
   // Grows while it is walked through
   for (const { hexes, shot = false, way, middle } of areas) {
     for (const hex of hexes) {
       const obstacle = obstacles[hexKey(hex)];
       if (!obstacle) continue;
-      const { blast, breaks, topples, holds, swarms } = obstacleDef(rules, obstacle);
+      const { blast, breaks, topples, holds, swarms, tethers } = obstacleDef(rules, obstacle);
       if (topples) {
         const on = way ?? awayFrom(middle, hex);
         const fallen = on ? fallOf(before, hex, on, topples.reach) : [];
@@ -277,7 +288,8 @@ export function explode(rules: Rules, before: BattleState, squad: Squad, first: 
         events.push({ type: "obstacleToppled", squad: squad.id, obstacle, hex, hexes: fallen });
         continue;
       }
-      if (!blast && !breaks && !holds && !swarms) continue;
+      if (!blast && !breaks && !holds && !swarms && !tethers) continue;
+      if (tethers) cut.push(...heldBy(rules, before, hex));
       if (swarms) hives.push({ hex, swarms });
       if (holds) broken = true;
       delete obstacles[hexKey(hex)];
@@ -337,6 +349,9 @@ export function explode(rules: Rules, before: BattleState, squad: Squad, first: 
     battle = given.battle;
     events.push(...given.events);
   }
+  const fallen = dropBridges(rules, battle, cut);
+  battle = fallen.battle;
+  events.push(...fallen.events);
   for (const { hex, swarms } of hives) {
     // Whoever the blast has taken needs no bees any more
     const after = loose(battle, hex, swarms);

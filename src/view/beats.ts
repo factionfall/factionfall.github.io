@@ -197,6 +197,7 @@ function belongsTo(lead: BattleEvent, next: BattleEvent | undefined): boolean {
     lead.type === "groundGrew"
   )
     return next?.type === "squadHarmed";
+  if (lead.type === "bridgeFell") return next?.type === "squadFell" || next?.type === "obstacleBroken";
   if (lead.type === "groundBroke")
     return (
       next !== undefined &&
@@ -237,6 +238,7 @@ function durationOf(event: BattleEvent): number {
     case "engineFired":
     case "boomSounded":
     case "groundBroke":
+    case "bridgeFell":
     case "stonesFell":
     case "omenFell":
     case "orderGiven":
@@ -375,6 +377,10 @@ export function frameOf(beat: Beat, time: number): Frame {
         acts.set(event.squad, { clip: "kick", time: Math.min(1, IMPACT + time), towards: placeOf(goal) });
         break;
       }
+      case "bridgeFell":
+        // Afterwards there is nothing left that could be marked
+        if (!landed) area.push(...event.hexes);
+        break;
       case "ringClosed":
         area.push(...event.hexes);
         break;

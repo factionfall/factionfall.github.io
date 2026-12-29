@@ -250,6 +250,13 @@ function checkValues(pack) {
     if (!to || to.moveCost === null || to.fills || moveCost === null)
       problems.push(`terrain.${id}: fills up to "${fills}", where nobody can stand or which fills up again`);
   }
+  for (const { id, moveCost, hangs, cover: _, ...more } of terrain) {
+    if (hangs === undefined) continue;
+    if (!terrain.find((other) => other.id === hangs)?.chasm)
+      problems.push(`terrain.${id}: hangs over "${hangs}", which is no chasm`);
+    if (moveCost === null || Object.keys(more).length > 0)
+      problems.push(`terrain.${id}: a bridge does nothing else, and everybody can enter it`);
+  }
   for (const { id, moveCost, chasm } of terrain) {
     if (chasm && moveCost !== null) problems.push(`terrain.${id}: a chasm needs the moveCost null`);
   }
@@ -365,6 +372,7 @@ function checkObstacle(
     topples,
     spins,
     holds,
+    tethers,
     rides,
     swarms,
     rallies = 0,
@@ -449,6 +457,11 @@ function checkObstacle(
     if (roll || blast || breaks || lever || loot || captive || burns || fires || booms || topples || spins)
       problems.push(`${at}: a dam only holds the water back`);
     if (!terrain.some(({ fills }) => fills)) problems.push(`${at}: no ground that the water could fill`);
+  }
+  if (tethers) {
+    if (roll || blast || breaks || crash || lever || loot || captive || burns || fires || booms || topples)
+      problems.push(`${at}: a post only holds its bridge`);
+    if (!terrain.some(({ hangs }) => hangs)) problems.push(`${at}: no bridge that it could hold`);
   }
   if (swarms !== undefined) {
     if (roll || blast || breaks || crash || lever || loot || captive || burns || fires || booms || topples)
@@ -965,6 +978,12 @@ function checkBoard(board, pack) {
   const flowsOf = (id) => groundOf(groundOf(id)?.fills ?? id)?.flows;
   for (const feature of features) {
     const { terrain, obstacle, height, turned, carries, count, size = [1, 1], columns: where } = feature;
+    if (feature.stamp) {
+      problems.push(...checkStamp(feature, pack).map((problem) => `${at}: ${problem}`));
+      if (!isRange(count, 0, MAX_BOARD)) problems.push(`${at}: count ${count}`);
+      if (!isRange(where, ZONE, Math.floor((columns - 1) / 2))) problems.push(`${at}: columns ${where}`);
+      continue;
+    }
     const name = `${at}: ${terrain ?? obstacle}`;
     const known = terrain ? cost(terrain) !== undefined : pack.obstacles?.some(({ id }) => id === obstacle);
     if (!known) problems.push(`${name} is unknown`);
@@ -989,7 +1008,13 @@ function checkBoard(board, pack) {
     if (!isRange(where, ZONE, Math.floor((columns - 1) / 2))) problems.push(`${name}: columns ${where}`);
   }
   if (problems.length > 0) return problems;
-  const kinds = new Set(features.map(({ terrain, obstacle }) => terrain ?? obstacle));
+  // What a stamp puts there counts for all kinds in it
+  const single = features.flatMap(({ stamp, count, ...one }) =>
+    stamp
+      ? stamp.map(({ terrain, obstacle }) => ({ terrain: terrain, obstacle, count }))
+      : [{ ...one, count }],
+  );
+  const kinds = new Set(single.map(({ terrain, obstacle }) => terrain ?? obstacle));
   const turnedOf = new Map(features.map(({ terrain, turned }) => [terrain, turned]));
   for (let seed = 0; seed < BOARD_SEEDS; seed++) {
     const drawn = drawBoard(pack, board, seed);
@@ -998,12 +1023,28 @@ function checkBoard(board, pack) {
       ...Object.values(drawn.obstacles),
     ];
     for (const kind of kinds) {
-      const least = features
+      const least = single
         .filter(({ terrain, obstacle }) => (terrain ?? obstacle) === kind)
         .reduce((sum, { count, size = [1, 1] }) => sum + 2 * count[0] * size[0], 0);
       if (there.filter((id) => id === kind || id === turnedOf.get(kind)).length < least)
         problems.push(`${at}: too little room for ${kind} (seed ${seed})`);
     }
+  }
+  return problems;
+}
+
+// Everything in it has to lie on a hex of its own, and what has a direction needs its counterpart for the other side
+function checkStamp({ stamp }, { terrain, obstacles = [] }) {
+  const problems = [];
+  const has = (list, id) => id === undefined || list.some((one) => one.id === id);
+  if (new Set(stamp.map(({ at }) => at.join())).size < stamp.length)
+    problems.push("a stamp uses a hex twice");
+  for (const { at, turned, ...put } of stamp) {
+    if (!at.every(Number.isSafeInteger)) problems.push(`a stamp with a part at ${at}`);
+    for (const one of [put, turned ?? {}])
+      if (!has(terrain, one.terrain) || !has(obstacles, one.obstacle))
+        problems.push(`a stamp with the unknown ${one.terrain ?? one.obstacle}`);
+    if (put.terrain === undefined && put.obstacle === undefined) problems.push("a stamp with an empty part");
   }
   return problems;
 }
