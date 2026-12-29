@@ -485,6 +485,7 @@ export function frameOf(beat: Beat, time: number): Frame {
       case "squadCrashed":
       case "trapSprung":
       case "poisonHurt":
+      case "swarmStung":
       case "sideRetreated":
         if (event.type === "squadFell" && event.deep) {
           squads.set(event.squad, { at: sunk(centreOf(event.squad), time), alpha: 1 });

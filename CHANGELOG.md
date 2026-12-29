@@ -10,6 +10,8 @@ All aboard, and hold on tight.
 - **The old mine**, a new place in free battles and in some battles of the league.
 - **Seesaws:** whoever steps or is shoved onto one end throws whoever stands on the other through the air, up to three hexes far and over everybody's head, friend and foe. Whoever defends stays.
 - **The fun fair**, another new place: seesaws, holes and a gong.
+- **Beehives:** hit one, shoot at it or shove somebody against it, and the bees go for whoever is nearest, your own as well. They sting every turn until one walks through water or fire.
+- **The bee garden**, the third new place: hives in the grass, and ponds between them.
 - **Easier on the battery:** the battlefield is drawn less often while you think, and not at all once you have put the phone down.
 - **Better on small phones:** the fighter whose turn it is no longer hides under the buttons.
 

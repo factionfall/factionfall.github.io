@@ -242,6 +242,13 @@ const places = {
     sky: { above: "#a090d8", side: "#ffd0c0", below: "#5a5040", strength: 116 },
     air: [{ ...pollen, colours: ["#ff6a7a", "#ffd23d", "#5ad0ff", "#8ff07a"] }],
   },
+  // A warm morning, and everything is in bloom
+  "bee-garden": {
+    ...{ background: "#24341e", haze: "#ffe08a" },
+    sun: { colour: "#fff2c0", from: [14, 24, 12], strength: 108 },
+    sky: { above: "#a8d4ec", side: "#fff0c0", below: "#56683c", strength: 114 },
+    air: [{ ...pollen, colours: ["#ffe27a", "#fff6d0"] }],
+  },
   // Evening on a bare hill, and the rocks hum with light
   lodestones: {
     ...{ background: "#1e2038", haze: "#8ab4f0" },

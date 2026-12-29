@@ -52,6 +52,8 @@ export type EffectsLook = {
   readonly shots?: Readonly<Record<string, ShotDef>>;
   // All the time, around squads that are poisoned, have a shield, ward off hits, are stunned, or whose next attack has more force
   readonly poisoned?: readonly PuffDef[];
+  // With bees after them
+  readonly chased?: readonly PuffDef[];
   readonly shielded?: readonly PuffDef[];
   readonly warded?: readonly PuffDef[];
   readonly stunned?: readonly PuffDef[];

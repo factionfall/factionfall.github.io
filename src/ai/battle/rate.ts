@@ -45,6 +45,8 @@ const POWER = 12;
 const THREAT = 4;
 /** Could rout its target. */
 const THREAT_ROUT = 30;
+/** So many turns pass, more or less, until somebody has got rid of bees. */
+const SWARM_TURNS = 3;
 /** One turn of reloading. Only decides between equals: nobody uses up an ability for nothing. */
 const RELOAD = 1;
 /** For each point of its attack, of a squad that loses its next turn: about what a blow would have cost, besides the threat. */
@@ -191,7 +193,7 @@ function worth(rules: Rules, distances: Distances, battle: BattleState, squad: S
   const { attack, charge } = distances.profile(squad.unit);
   const field = battle.board[hexKey(squad.hex)];
   const cover = field ? (terrainDef(rules, field.terrain).cover ?? 0) : 0;
-  const poison = squad.poison ? squad.poison.damage * squad.poison.turns : 0;
+  const poison = (squad.poison ? squad.poison.damage * squad.poison.turns : 0) + SWARM_TURNS * squad.swarm;
   return (
     HEALTH * (squad.health - Math.min(squad.health, poison)) +
     Math.max(1, SHIELD - Math.floor(battle.round / SHIELD_ROUNDS)) * (squad.shield + WARD * squad.ward) +

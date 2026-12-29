@@ -158,6 +158,7 @@ export class Effects {
       const at = frame?.squads.get(squad.id)?.at;
       const place = at ? spaceOf(at) : spaceAt(squad.hex, heightOf(squad.hex));
       if (squad.poison) drift(look.poisoned, place, index);
+      if (squad.swarm > 0) drift(look.chased, place, index);
       if (squad.shield > 0) drift(look.shielded, place, index);
       if (squad.ward > 0) drift(look.warded, place, index);
       if (squad.stun === "coming") drift(look.stunned, place, index);

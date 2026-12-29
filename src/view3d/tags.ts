@@ -21,6 +21,7 @@ export function tagText(
     squad.ward > 0 ? `❖${squad.ward}` : "",
     forceText(squad, units.get(squad.unit)),
     squad.poison ? "☠" : "",
+    squad.swarm > 0 ? "🐝" : "",
     squad.weapon ? `${squad.weapon.harm > 0 ? "♨" : "❄"}${squad.weapon.attacks}` : "",
     squad.stun === "coming" ? "✷" : "",
     squad.defending ? "⛊" : "",

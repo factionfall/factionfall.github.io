@@ -226,6 +226,12 @@ export function eventText(event) {
       return `${event.squad} sets a trap on ${place(event.hex)}: ${event.harm}`;
     case "trapSprung":
       return `${event.squad} is caught in a trap on ${place(event.hex)}: ${lossText(event)}`;
+    case "swarmCame":
+      return `bees from ${place(event.from)} go for ${event.squad}`;
+    case "swarmLeft":
+      return `the bees leave ${event.squad}`;
+    case "swarmStung":
+      return `${event.squad} is stung: ${lossText(event)}`;
     case "poisonHurt":
       return `${event.squad} suffers from poison: ${lossText(event)}`;
     case "squadRouted":
@@ -309,6 +315,7 @@ function squadText(rules, battle, squad) {
         squad.boost > 0 && `boost ${squad.boost}`,
         squad.charge > 0 && `charge ${squad.charge}`,
         squad.reload.some(Boolean) && `reload ${squad.reload.join("/")}`,
+        squad.swarm > 0 && `bees ${squad.swarm}`,
         squad.poison && `poison ${squad.poison.damage} for ${squad.poison.turns}`,
       ]
     : ["routed"];

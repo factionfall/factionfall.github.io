@@ -34,6 +34,7 @@ export function squadFacts(story: StoryPack, squad: Squad, battle: Pick<BattleSt
   const fervour = fervourOf(story, battle, squad);
   if (fervour > 0) facts.push(t("squad.fervourNow", { percent: fervour }));
   if (squad.poison) facts.push(t("squad.poison", squad.poison));
+  if (squad.swarm > 0) facts.push(t("squad.chased", { damage: squad.swarm }));
   if (squad.stun) facts.push(t(squad.stun === "coming" ? "squad.stunned" : "squad.awake"));
   if (squad.defending) facts.push(t("squad.defending"));
   return facts;

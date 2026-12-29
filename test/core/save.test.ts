@@ -198,6 +198,18 @@ test("nobody is stunned in a battle of an older save", () => {
   assert.deepEqual(read.save.state.battle?.squads, save.state.battle.squads);
 });
 
+test("no bees are after anybody in a battle of an older save", () => {
+  const save = stored(act(yard(), go(yard(), 0, 5)).state) as { state: { battle: { squads: object[] } } };
+  const squads = save.state.battle.squads.map((squad) => {
+    const { swarm: _, ...before } = squad as Record<string, unknown>;
+    return before;
+  });
+  const battle = { ...save.state.battle, squads };
+  const read = readSave(mini, { ...save, saveVersion: 21, state: { ...save.state, battle } });
+  assert.ok(read.ok);
+  assert.deepEqual(read.save.state.battle?.squads, save.state.battle.squads);
+});
+
 test("the newest stored save has the shape of today: a change of it needs a new version", () => {
   const today = shapeOf(old(`v${SAVE_VERSION}`));
   const { state } = old(`v${SAVE_VERSION}`) as Save;

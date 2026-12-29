@@ -138,6 +138,10 @@ export type ObstacleDef = {
   // Too heavy to go off: whoever is in its way is hit, friend or foe, and pushed `force` hexes on, unless they defend or are `steady`.
   // `attack`, and `gains` more for each hex that it has rolled. It sets off or breaks obstacles as a blast does, and stays
   readonly rams?: { readonly attack: number; readonly gains: number; readonly force: number };
+  // A beehive: a blow from beside it, a shot, a blast or somebody who is shoved against it breaks it. Its bees go for whoever is nearest,
+  // on either side, and cost them so much health at the start of each turn, past armour but not past a shield, until they walk through
+  // or stand in water (`wet`) or fire. If the one they are after falls, they go for whoever is nearest then
+  readonly swarms?: number;
   // A cart on `guides`: whoever stands next to it can push it, and it follows the rails away from them, up to their end. Whoever is in
   // its way is hit once, friend and foe, with `attack` and `gains` more for each hex it has come, and pushed on before it for as long as
   // there is room. Whoever defends or is `steady` stops it, and so does whatever stands there: that breaks or goes off as by a blast

@@ -999,6 +999,35 @@ export const models: ModelsLook = {
         { shape: "ball", bone: "", paint: "#8fd0f0", at: [0.1, 0.02, 0.46], size: [0.5, 0.04, 0.24] },
       ],
     },
+    // Rings of straw, narrower to the top, on a stool and with a dark hole in front
+    beehive: {
+      ...{ shines: true, turn: 20 },
+      extra: [
+        ...[
+          [-0.4, -0.3],
+          [0.4, -0.3],
+          [0, 0.45],
+        ].map(([x = 0, z = 0]) => ({
+          ...{ shape: "limb" as const, bone: "", paint: "#6b4a30" as const, width: [0.07, 0.07] as const },
+          ...{ from: [x, 0, z] as const, to: [x * 0.8, 0.36, z * 0.8] as const },
+        })),
+        {
+          shape: "tube",
+          bone: "",
+          paint: "#8a6238",
+          from: [0, 0.34, 0],
+          to: [0, 0.44, 0],
+          width: [0.68, 0.68],
+        },
+        ...[0.6, 0.62, 0.56, 0.45, 0.28].map((wide, index) => ({
+          ...{ shape: "ball" as const, bone: "" },
+          paint: index % 2 === 0 ? ("#e8b04a" as const) : ("#d0963a" as const),
+          ...{ at: [0, 0.56 + index * 0.21, 0] as const, size: [wide, 0.16, wide] as const },
+        })),
+        { shape: "ball", bone: "", paint: "#2a1a0c", at: [0, 0.7, 0.57], size: [0.16, 0.13, 0.08] },
+        { shape: "ball", bone: "", paint: "#e8b04a", at: [0, 1.56, 0], size: [0.1, 0.1, 0.1] },
+      ],
+    },
     "mine-cart": mineCart(),
     turntable: turntable(2),
     "turntable-last": turntable(1),

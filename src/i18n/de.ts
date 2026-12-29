@@ -463,6 +463,8 @@ export const de = {
     "Dämme: Wer daneben steht, kann einen einreißen, statt anzugreifen. Alle trockenen Flussbetten laufen voll, und die Strömung reißt jeden mit, der darin steht.",
   "ladder.rides":
     "Loren: Wer daneben steht, kann eine von sich weg anschieben, statt anzugreifen. Sie folgt den Schienen, trifft alle darauf und schiebt sie vor sich her, auch eigene. Wer verteidigt, hält sie auf.",
+  "ladder.swarms":
+    "Bienenstöcke: Ein Schlag, ein Schuss oder ein Stoß dagegen, und die Bienen verfolgen den Nächsten, auch eigene. Sie stechen in jedem Zug, bis man durch Wasser oder Feuer geht.",
   "ladder.spins":
     "Drehscheiben: Wer daneben steht, kann eine drehen, statt anzugreifen. Alle ringsum rücken im Uhrzeigersinn ein Hex weiter, auch eigene. Wer verteidigt, bleibt stehen.",
   "ladder.booms":
@@ -731,6 +733,8 @@ export const de = {
     "Neben dir: {obstacle}. Antippen, um ihn statt eines Angriffs einzureißen: Alle trockenen Flussbetten laufen voll und reißen jeden mit, auch eigene.",
   "battle.ride":
     "Neben dir: {obstacle}. Antippen, um sie statt eines Angriffs von dir weg anzuschieben: Sie folgt den Schienen und schiebt vor sich her, wer im Weg steht.",
+  "battle.hive":
+    "Neben dir: {obstacle}. Antippen, um ihn statt eines Angriffs aufzuschlagen: Die Bienen verfolgen, wer ihm am nächsten steht. Sind mehrere gleich nah, trifft es einen Gegner.",
   "battle.spin":
     "Neben dir: {obstacle}. Antippen, um sie statt eines Angriffs zu drehen: Alle ringsum rücken im Uhrzeigersinn ein Hex weiter, auch du.",
   "battle.boom":
@@ -828,6 +832,7 @@ export const de = {
   "squad.charge":
     "Aufladen: Ab dem {turns}. eigenen Zug macht der nächste Angriff {times}-fachen Schaden. Danach lädt er neu auf. Gegenschläge verbrauchen nichts.",
   "squad.poison": "Gift {damage}, Züge: {turns}",
+  "squad.chased": "Bienen {damage} je Zug, bis er durch Wasser oder Feuer geht",
   "squad.stunned": "betäubt: Der nächste Zug fällt aus",
   "squad.awake": "war eben betäubt: bis zum nächsten Zug nicht wieder",
   "squad.defending": "verteidigt sich: −25 % Schaden",
@@ -925,6 +930,8 @@ export const de = {
     "Einreißen von nebenan, statt anzugreifen, oder durch eine Explosion, nur einmal: Alle trockenen Flussbetten laufen voll, und die Strömung reißt jeden mit, der darin steht",
   "obstacle.rides":
     "Anschieben von nebenan, statt anzugreifen: Folgt den Schienen bis zum Ende. Trifft nach einem Hex mit Angriff {attack}, je weiterem Hex {gains} mehr, und schiebt alle vor sich her, Freund und Feind. Wer verteidigt, hält es auf",
+  "obstacle.swarms":
+    "Bricht bei jedem Schlag, Schuss oder Stoß: Die Bienen verfolgen den Nächsten, Freund oder Feind (bei gleichem Abstand einen Gegner). Er verliert zu Beginn jedes Zuges {harm} Leben, bis er durch Wasser oder Feuer geht. Fällt er, nehmen sie den Nächsten",
   "obstacle.spins":
     "Drehen von nebenan, statt anzugreifen: Alle auf den sechs Hex ringsum rücken zugleich im Uhrzeigersinn ein Hex weiter, Freund und Feind. Wer verteidigt, bleibt stehen und versperrt den Weg",
   "obstacle.booms":
@@ -1089,6 +1096,9 @@ export const de = {
   "event.pointWon": "{side}: ein Punkt, {points} von {needed}",
   "event.squadCrashed": "{squad}: prallt gegen {obstacle}, {damage} Schaden, noch {health}",
   "event.squadHarmed": "{squad}: {damage} Schaden ({terrain}), noch {health}",
+  "event.swarmCame": "{squad}: Die Bienen sind hinter dir her",
+  "event.swarmLeft": "{squad} ist die Bienen los",
+  "event.swarmStung": "{squad}: {damage} durch Bienen, noch {health}",
   "event.poisonHurt": "{squad}: {damage} Giftschaden, noch {health}",
   "event.squadRouted": "{squad}: aufgerieben",
   "event.squadWaited": "{squad}: wartet",

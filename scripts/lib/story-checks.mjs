@@ -28,7 +28,20 @@ const ROLES = ["money", "build", "upkeep", "rare"];
 const ASSET_TYPES = [".svg", ".png", ".webp"];
 // The catalogue in src/story/sound.ts
 const SOUND_CUES = [
-  ...["step", "swing", "strike", "shoot", "impact", "block", "cast", "push", "heal", "shield", "poison"],
+  ...[
+    "step",
+    "swing",
+    "strike",
+    "shoot",
+    "impact",
+    "block",
+    "cast",
+    "push",
+    "heal",
+    "shield",
+    "poison",
+    "sting",
+  ],
   ...["barrier", "kick", "roll", "burst", "break", "drop", "rout", "retreat", "win", "lose"],
 ];
 const MAX_SOUND_BYTES = 32 * 1024;
@@ -353,6 +366,7 @@ function checkObstacle(
     spins,
     holds,
     rides,
+    swarms,
     rallies = 0,
     soothes,
   },
@@ -378,6 +392,7 @@ function checkObstacle(
     roll: roll ?? 1,
     crash: crash ?? 1,
     bounces: bounces ?? 1,
+    swarms: swarms ?? 1,
     ...poison,
     ...values,
   })) {
@@ -434,6 +449,12 @@ function checkObstacle(
     if (roll || blast || breaks || lever || loot || captive || burns || fires || booms || topples || spins)
       problems.push(`${at}: a dam only holds the water back`);
     if (!terrain.some(({ fills }) => fills)) problems.push(`${at}: no ground that the water could fill`);
+  }
+  if (swarms !== undefined) {
+    if (roll || blast || breaks || crash || lever || loot || captive || burns || fires || booms || topples)
+      problems.push(`${at}: a beehive does nothing else`);
+    // Otherwise nobody would ever get rid of them
+    if (!terrain.some(({ wet }) => wet)) problems.push(`${at}: no water that drives bees off`);
   }
   if (rides) {
     if (roll || blast || breaks || crash || lever || loot || captive || burns || fires || booms || topples)
@@ -1811,6 +1832,7 @@ function checkEffects(pack, kit) {
     warded = [],
     stunned = [],
     roused = [],
+    chased = [],
     obstacles = {},
     grounds = {},
     steaming = [],
@@ -1838,7 +1860,7 @@ function checkEffects(pack, kit) {
   for (const id of Object.keys(grounds)) {
     if (!contentIds(pack).terrain.includes(id)) problems.push(`effects.grounds: "${id}" is no terrain`);
   }
-  const always = { steaming, poisoned, shielded, warded, stunned, roused, ...obstacles, ...grounds };
+  const always = { steaming, poisoned, shielded, warded, stunned, roused, chased, ...obstacles, ...grounds };
   for (const [group, puffs] of Object.entries(always)) checkPuffs(`effects.${group}`, puffs);
   return problems;
 }

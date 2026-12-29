@@ -264,6 +264,14 @@ export function eventText(
       const { damage, absorbed, health } = event;
       return t("event.trapSprung", { squad: name(event.squad), damage, health }) + shield(absorbed);
     }
+    case "swarmCame":
+      return t("event.swarmCame", { squad: name(event.squad) });
+    case "swarmLeft":
+      return t("event.swarmLeft", { squad: name(event.squad) });
+    case "swarmStung": {
+      const { damage, absorbed, health } = event;
+      return t("event.swarmStung", { squad: name(event.squad), damage, health }) + shield(absorbed);
+    }
     case "poisonHurt":
       return t("event.poisonHurt", {
         squad: name(event.squad),

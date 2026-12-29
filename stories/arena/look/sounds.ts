@@ -93,6 +93,8 @@ export const sounds = {
     heal: takes("heal", 1, 60),
     shield: takes("shield", 1, 60),
     poison: takes("poison", 2, 60),
+    // As close to a buzz as there is
+    sting: takes("poison", 2, 45),
     barrier: takes("barrier", 1, 80),
     kick: takes("kick", 1, 90),
     roll: takes("roll", 1, 55),

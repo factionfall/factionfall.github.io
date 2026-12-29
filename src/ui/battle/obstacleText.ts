@@ -20,6 +20,7 @@ export function obstacleFacts(story: StoryPack, id: string, freed: string | null
     spins,
     holds,
     rides,
+    swarms,
     lever,
     loot,
     captive,
@@ -67,6 +68,7 @@ export function obstacleFacts(story: StoryPack, id: string, freed: string | null
     ...(topples ? [t("obstacle.topples", { hexes: topples.reach, attack: topples.attack })] : []),
     ...(spins ? [t("obstacle.spins")] : []),
     ...(rides ? [t("obstacle.rides", { attack: rides.attack + rides.gains, gains: rides.gains })] : []),
+    ...(swarms ? [t("obstacle.swarms", { harm: swarms })] : []),
     ...(holds ? [t("obstacle.holds")] : []),
     ...(crash ? [t("obstacle.crash", { harm: crash })] : []),
   ];

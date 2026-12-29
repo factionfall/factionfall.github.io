@@ -7,6 +7,7 @@ import type { Field } from "../map.ts";
 import { moveCostOf, obstacleDef, type Rules, terrainDef } from "../rules.ts";
 import { hurt, hurtByGround, isSlippery, routed } from "./effects.ts";
 import { arrive, farEnd } from "./gate.ts";
+import { loose } from "./hive.ts";
 import {
   type BattleState,
   changeSquad,
@@ -140,10 +141,15 @@ export function landed(rules: Rules, battle: BattleState, id: SquadId, drop: num
   return { battle: after.battle, events: [...events, ...caught.events, ...after.events] };
 }
 
-/** Against something that hurts. Null: it only stops. */
+/** Against something that hurts, or that breaks. Null: it only stops. */
 function crash(rules: Rules, battle: BattleState, target: Squad, hex: Hex): Step | null {
   const obstacle = battle.obstacles[hexKey(hex)];
-  const harm = obstacle === undefined ? undefined : obstacleDef(rules, obstacle).crash;
+  const { crash: harm, swarms } = obstacle === undefined ? {} : obstacleDef(rules, obstacle);
+  if (obstacle !== undefined && swarms) {
+    const { [hexKey(hex)]: _, ...obstacles } = battle.obstacles;
+    const after = loose({ ...battle, obstacles }, hex, swarms);
+    return { battle: after.battle, events: [{ type: "obstacleBroken", obstacle, hex }, ...after.events] };
+  }
   if (obstacle === undefined || !harm) return null;
   const hit = hurt(battle, target.id, harm);
   return {

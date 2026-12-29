@@ -450,6 +450,8 @@ export const en = {
     "Dams: whoever stands beside one can break it instead of attacking. All dry river beds fill up, and the water takes along everybody who stands in them.",
   "ladder.rides":
     "Carts: whoever stands beside one can push it away instead of attacking. It follows the rails, hits everybody on them and shoves them before it, your own as well. Whoever defends stops it.",
+  "ladder.swarms":
+    "Beehives: a blow, a shot or a shove against one, and the bees go for whoever is nearest, your own as well. They sting every turn until one walks through water or fire.",
   "ladder.spins":
     "Turntables: whoever stands beside one can turn it instead of attacking. Everybody around it moves on by one hex, clockwise, your own as well. Whoever defends stays.",
   "ladder.booms":
@@ -718,6 +720,8 @@ export const en = {
     "Beside you: {obstacle}. Tap to break it instead of attacking: all dry river beds fill up and take along whoever stands there, your own as well.",
   "battle.ride":
     "Beside you: {obstacle}. Tap to push it away from you instead of attacking: it follows the rails and shoves before it whoever is in its way.",
+  "battle.hive":
+    "Beside you: {obstacle}. Tap to break it instead of attacking: the bees go for whoever is nearest to it. Of several who are equally near it is an enemy.",
   "battle.spin":
     "Beside you: {obstacle}. Tap to turn it instead of attacking: everybody around it moves on by one hex, clockwise, and so do you.",
   "battle.boom":
@@ -814,6 +818,7 @@ export const en = {
   "squad.charge":
     "Gathers force: from its own turn {turns} on the next attack does {times} times the damage. Then it begins anew. Striking back uses nothing up.",
   "squad.poison": "Poison {damage}, turns: {turns}",
+  "squad.chased": "Bees {damage} each turn, until they walk through water or fire",
   "squad.stunned": "stunned: loses the next turn",
   "squad.awake": "was stunned just now: not again before the next turn",
   "squad.defending": "defends: −25 % damage",
@@ -906,6 +911,8 @@ export const en = {
     "Break it from beside it instead of attacking, or with a blast, only once: all dry river beds fill up, and the water takes along everybody who stands in them",
   "obstacle.rides":
     "Push it from beside it instead of attacking: it follows the rails to their end. After one hex it hits with attack {attack}, {gains} more for each further hex, and shoves everybody before it, friend and foe. Whoever defends stops it",
+  "obstacle.swarms":
+    "Breaks from any blow, shot or shove: the bees go for whoever is nearest, friend or foe (an enemy, if several are equally near). That one loses {harm} health at the start of each turn until they walk through water or fire. If they fall, the bees go for the next one",
   "obstacle.spins":
     "Turn it from beside it instead of attacking: everybody on the six hexes around it moves on by one, clockwise and at once, friend and foe. Whoever defends stays and is in the way",
   "obstacle.booms":
@@ -1068,6 +1075,9 @@ export const en = {
   "event.pointWon": "{side}: a point, {points} of {needed}",
   "event.squadCrashed": "{squad}: crashes into {obstacle}, {damage} damage, {health} left",
   "event.squadHarmed": "{squad}: {damage} damage ({terrain}), {health} left",
+  "event.swarmCame": "{squad}: the bees are after you",
+  "event.swarmLeft": "{squad} has got rid of the bees",
+  "event.swarmStung": "{squad}: {damage} from bees, {health} left",
   "event.poisonHurt": "{squad}: {damage} poison damage, {health} left",
   "event.squadRouted": "{squad}: routed",
   "event.squadWaited": "{squad}: waits",

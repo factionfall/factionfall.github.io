@@ -338,6 +338,24 @@ export type BattleEvent =
       readonly damage: number;
       readonly health: number;
     }
+  /** Bees go for somebody, from their hive or from `left`, who has fallen on this hex. */
+  | {
+      readonly type: "swarmCame";
+      readonly squad: SquadId;
+      readonly from: Hex;
+      readonly left: SquadId | null;
+      readonly harm: number;
+    }
+  /** At the start of a turn. */
+  | {
+      readonly type: "swarmStung";
+      readonly squad: SquadId;
+      readonly damage: number;
+      readonly absorbed: number;
+      readonly health: number;
+    }
+  /** Water or fire has driven them off. */
+  | { readonly type: "swarmLeft"; readonly squad: SquadId }
   /** A blast leaves the ground on fire until the round `until` is over. Comes after the hits. */
   | {
       readonly type: "fireSpread";

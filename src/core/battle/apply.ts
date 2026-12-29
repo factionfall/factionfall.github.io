@@ -12,6 +12,7 @@ import { startTurn } from "./effects.ts";
 import { endFires } from "./fire.ts";
 import { arrive } from "./gate.ts";
 import { countPoint } from "./goal.ts";
+import { drivesOff, sting, swarmOn } from "./hive.ts";
 import { evenLuck, type Luck } from "./luck.ts";
 import { rollIn } from "./mist.ts";
 import { withMorale } from "./morale.ts";
@@ -73,12 +74,15 @@ function carryOut(rules: Rules, battle: BattleState, command: BattleCommand, luc
       if (!walked) return illegal("unreachable");
       // The hex from the path, not from the command: commands may come from another device
       const hex = leap?.to ?? walked.at(-1) ?? squad.hex;
-      const caught = arrive(rules, { ...changeSquad(battle, squad.id, { hex }), moved: true }, squad.id);
+      const shaken = squad.swarm > 0 && walked.some((one) => drivesOff(rules, battle, one));
+      const there = changeSquad(battle, squad.id, { hex, ...(shaken && { swarm: 0 }) });
+      const caught = arrive(rules, { ...there, moved: true }, squad.id);
       const events: BattleEvent[] = [
         ...(walked.length > 1 ? [{ type: "squadMoved", squad: squad.id, path: walked } as const] : []),
         ...(leap
           ? [{ type: "squadPassed", squad: squad.id, from: walked.at(-1) ?? hex, to: hex } as const]
           : []),
+        ...(shaken ? [{ type: "swarmLeft", squad: squad.id } as const] : []),
         ...caught.events,
       ];
       if (!findSquad(caught.battle, squad.id)?.health) return nextTurn(rules, battle, caught.battle, events);
@@ -288,7 +292,9 @@ function nextTurn(
       // It can decide the battle, or set something off that takes the squad itself along
       continue;
     }
-    const started = startTurn(rules, battle, next.id);
+    const begun = startTurn(rules, battle, next.id);
+    const stung = next.waited ? { battle: begun.battle, events: [] } : sting(begun.battle, next.id);
+    const started = { battle: stung.battle, events: [...begun.events, ...stung.events] };
     // Poison can do it as well. It spares the squad whose turn begins, because only that one was poisoned now
     const erupted = settle(rules, battle, started.battle);
     battle = erupted.battle;
@@ -308,7 +314,8 @@ function nextTurn(
 function settle(rules: Rules, start: BattleState, now: BattleState) {
   const broken = breakGround(rules, start, now);
   const faded = fadeCalled(broken.battle);
-  return { battle: faded.battle, events: [...broken.events, ...faded.events] };
+  const chased = swarmOn(rules, faded.battle);
+  return { battle: chased.battle, events: [...broken.events, ...faded.events, ...chased.events] };
 }
 
 function winnerOf(battle: BattleState): Side | null {

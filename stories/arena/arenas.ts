@@ -483,6 +483,18 @@ export const boards = [
       { terrain: "mud", count: [0, 1], size: [2, 3], columns: [3, 5] },
     ],
   },
+  // Hives in the grass and ponds between them: who is nearest when one breaks, and how far is it to the water?
+  {
+    id: "bee-garden",
+    ...{ columns: 14, rows: 10, ground: "grass" },
+    features: [
+      { obstacle: "beehive", count: [2, 3], columns: [4, 6] },
+      { terrain: "shallows", count: [1, 1], size: [2, 3], columns: [3, 6] },
+      { terrain: "thicket", count: [1, 1], size: [2, 3], columns: [3, 5] },
+      { terrain: "abyss", count: [0, 1], size: [1, 2], columns: [5, 6] },
+      { obstacle: "barrel", count: [0, 1], columns: [4, 6] },
+    ],
+  },
   // What lies between the stone and whoever it draws? And who wakes it first?
   {
     id: "lodestones",
@@ -1101,6 +1113,7 @@ export const ladder = {
       "dry-valley",
       "old-mine",
       "fun-fair",
+      "bee-garden",
     ],
   },
   // From battle 3 on: before that every gem is needed for the army. The prizes follow how rarely it happens by itself
@@ -1205,6 +1218,7 @@ export const ladder = {
           "dry-valley",
           "old-mine",
           "fun-fair",
+          "bee-garden",
         ],
         joins: [],
         reward: gems(13),
@@ -1294,6 +1308,7 @@ export const ladder = {
         "dry-valley",
         "old-mine",
         "fun-fair",
+        "bee-garden",
       ],
       joins: [],
       reward: gems(9),
@@ -1371,6 +1386,7 @@ export const ladder = {
         "dry-valley",
         "old-mine",
         "fun-fair",
+        "bee-garden",
       ],
       joins: [],
       reward: gems(13),

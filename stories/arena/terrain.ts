@@ -105,6 +105,8 @@ export const obstacles = [
   { id: "river-dam", holds: true },
   // Less than a blow from close by, but for everybody on the rails, and off them again. It stays, and goes back the same way
   { id: "mine-cart", rides: { attack: 6, gains: 2 } },
+  // Less than poison in one turn, but it does not end by itself: a way through water does it, or somebody else who is nearer when one falls
+  { id: "beehive", swarms: 3 },
   { id: "spike-lever", lever: ["grate", "spikes"] },
   // Two bolts each, a little more than a blow for everybody in the line. Made of wood: a burning keg takes it from both
   { id: "ballista", fires: { reach: 5, attack: 13, leaves: "ballista-last" }, burns: { harm: 5, rounds: 1 } },

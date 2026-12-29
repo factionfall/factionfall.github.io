@@ -36,9 +36,9 @@ export function solve(
     JSON.stringify([
       ...[active, moved, board === start.board ? 0 : board, obstacles === start.obstacles ? 0 : obstacles],
       ...[fires, traps, shades, morale],
-      squads.map(({ health, hex, acted, waited, countered, shield, poison, weapon, reload }) =>
+      squads.map(({ health, hex, acted, waited, countered, shield, poison, swarm, weapon, reload }) =>
         health > 0
-          ? [hex.q, hex.r, health, acted, waited, countered, shield, poison, weapon, reload]
+          ? [hex.q, hex.r, health, acted, waited, countered, shield, poison, swarm, weapon, reload]
           : raises && [hex.q, hex.r],
       ),
     ]);

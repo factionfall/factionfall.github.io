@@ -243,6 +243,16 @@ export const effects: EffectsLook = {
         ...{ from: [0.5, 0.4], up: 1.5 },
       },
     ],
+    sting: [
+      {
+        ...{ many: 16, colours: ["#ffe60a"], size: [0.34, 0.3], lasts: 640 },
+        ...{ from: [1.3, 1.1], up: 0.5, out: -0.8, turns: 0.9 },
+      },
+      {
+        ...{ many: 16, colours: ["#1c1206"], size: [0.3, 0.27], lasts: 640 },
+        ...{ from: [1.2, 1.3], up: 0.5, out: -0.7, turns: -0.9 },
+      },
+    ],
     barrier: [
       {
         ...{ many: 16, colours: ["#fff6d0", "#ffb54a", "#7a4a10"], size: [0.6, 0.3], lasts: 440 },
@@ -272,6 +282,17 @@ export const effects: EffectsLook = {
         thick: 80,
       },
       ...{ from: [0.45, 0.5], up: 1.5 },
+    },
+  ],
+  // Bees that go round and round
+  chased: [
+    {
+      ...{ many: 11, colours: ["#ffe60a"], size: [0.3, 0.3], lasts: 1500 },
+      ...{ from: [0.85, 1.1], ring: true, up: 0.6, turns: 1.4 },
+    },
+    {
+      ...{ many: 11, colours: ["#1c1206"], size: [0.27, 0.27], lasts: 1300 },
+      ...{ from: [0.75, 1.5], ring: true, up: 0.4, turns: -1.6 },
     },
   ],
   shielded: [
@@ -375,6 +396,13 @@ export const effects: EffectsLook = {
       {
         ...{ many: 8, colours: ["#ffffff", "#a8dcf4"], size: [0.16, 0.1], lasts: 900, thick: 80 },
         ...{ from: [0.4, 0.7], out: 0.35, up: 0.1, falls: 0.7 },
+      },
+    ],
+    // Some are always on their way
+    beehive: [
+      {
+        ...{ many: 6, colours: ["#ffe60a", "#7a5a10"], size: [0.26, 0.26], lasts: 1900 },
+        ...{ from: [0.6, 1.1], ring: true, up: 0.4, turns: 0.9 },
       },
     ],
     // Over the six hexes around it, and the way they will go

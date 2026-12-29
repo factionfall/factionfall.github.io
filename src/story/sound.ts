@@ -14,6 +14,8 @@ export type SoundCue =
   | "heal"
   | "shield"
   | "poison"
+  // Bees go for somebody, or sting
+  | "sting"
   | "barrier"
   | "kick"
   | "roll"

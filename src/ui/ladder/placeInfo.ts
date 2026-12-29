@@ -27,6 +27,7 @@ export function placeInfo(
   const damming = new Set(obstacles.filter(({ holds }) => holds).map(({ id }) => id));
   const turning = new Set(obstacles.filter(({ spins }) => spins).map(({ id }) => id));
   const tossing = new Set(terrain.filter(({ tosses }) => tosses).map(({ id }) => id));
+  const humming = new Set(obstacles.filter(({ swarms }) => swarms).map(({ id }) => id));
   const riding = new Set(obstacles.filter(({ rides }) => rides).map(({ id }) => id));
   const rallying = obstacles.find(
     ({ id, rallies }) => rallies && board?.features.some((one) => one.obstacle === id),
@@ -94,6 +95,7 @@ export function placeInfo(
       : []),
     ...(board?.features.some((one) => one.obstacle && damming.has(one.obstacle)) ? [t("ladder.holds")] : []),
     ...(board?.features.some((one) => one.obstacle && turning.has(one.obstacle)) ? [t("ladder.spins")] : []),
+    ...(board?.features.some((one) => one.obstacle && humming.has(one.obstacle)) ? [t("ladder.swarms")] : []),
     ...(board?.features.some((one) => one.terrain && tossing.has(one.terrain)) ? [t("ladder.tosses")] : []),
     ...(board?.features.some((one) => one.carries && riding.has(one.carries)) ? [t("ladder.rides")] : []),
     ...(board?.features.some((one) => one.terrain && giving.has(one.terrain)) ? [t("ladder.grants")] : []),

@@ -6,7 +6,7 @@ import type { GameState } from "./state.ts";
 import { viewFor } from "./visibility.ts";
 
 /** Goes up with every change of `GameState` that old saves do not have, together with a step in `MIGRATIONS`. */
-export const SAVE_VERSION = 21;
+export const SAVE_VERSION = 22;
 
 /** The way to a state, for `npm run replay`: `commands` lead from `from` to it. */
 export type Replay = { readonly from: GameState; readonly commands: readonly Command[] };
@@ -47,6 +47,7 @@ const MIGRATIONS: readonly ((state: Json) => Json)[] = [
   withOmens,
   withStuns,
   withOrigins,
+  withSwarms,
 ];
 
 export function toSave(rules: Rules, state: GameState, replay: Replay | null): Save {
@@ -294,6 +295,21 @@ function withOrigins(state: Json): Json {
     battle: {
       ...{ ...battle, squads: own(battle.squads), shades: {}, morale: { attacker: 0, defender: 0 } },
       reserves: reserves && { ...reserves, squads: own(reserves.squads) },
+    },
+  };
+}
+
+/** 21 → 22: bees can be after a squad. */
+function withSwarms(state: Json): Json {
+  const battle = state.battle as Json | null;
+  if (!battle) return state;
+  const calm = (list: unknown) => (list as Json[]).map((squad) => ({ ...squad, swarm: 0 }));
+  const reserves = battle.reserves as Json | null;
+  return {
+    ...state,
+    battle: {
+      ...{ ...battle, squads: calm(battle.squads) },
+      reserves: reserves && { ...reserves, squads: calm(reserves.squads) },
     },
   };
 }

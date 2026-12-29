@@ -88,6 +88,8 @@ export function tally(
   const feats = new Map<SquadId, Feat>();
   const leaders = new Set(Object.values(bosses));
   const poisoners = new Map<SquadId, SquadId>();
+  /** Who has set off the bees that are after a squad. */
+  const stirrers = new Map<SquadId, SquadId>();
   /** Behind the last loss of a squad. */
   const last = new Map<SquadId, SquadId>();
   let acting = start.active;
@@ -122,6 +124,12 @@ export function tally(
       }
       case "squadPoisoned":
         poisoners.set(event.target, event.squad);
+        break;
+      case "swarmCame":
+        stirrers.set(event.squad, (event.left && stirrers.get(event.left)) || acting);
+        break;
+      case "swarmStung":
+        against(stirrers.get(event.squad) ?? event.squad, event.squad, event.damage);
         break;
       case "poisonHurt":
         against(poisoners.get(event.squad) ?? event.squad, event.squad, event.damage);

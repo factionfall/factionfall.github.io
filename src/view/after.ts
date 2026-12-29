@@ -8,6 +8,7 @@ import { withTerrain } from "../core/battle/closing.ts";
 import { afterFiring } from "../core/battle/engine.ts";
 import { cleared, withFire } from "../core/battle/fire.ts";
 import { circlesOf, leaderOf } from "../core/battle/goal.ts";
+import { driven } from "../core/battle/hive.ts";
 import { afterLoot } from "../core/battle/loot.ts";
 import { withoutShades, withShades } from "../core/battle/mist.ts";
 import { announced, without } from "../core/battle/omen.ts";
@@ -56,6 +57,14 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
     }
     case "squadHarmed":
     case "squadCrashed":
+      return lose(battle, event.squad, event);
+    case "swarmCame": {
+      const left = event.left === null ? battle : driven(battle, event.left);
+      return changeSquad(left, event.squad, { swarm: event.harm });
+    }
+    case "swarmLeft":
+      return driven(battle, event.squad);
+    case "swarmStung":
       return lose(battle, event.squad, event);
     case "poisonHurt": {
       const poison = findSquad(battle, event.squad)?.poison;
@@ -265,6 +274,7 @@ export function labelsOf(battle: BattleState, events: readonly BattleEvent[]): L
       event.type === "squadCrashed" ||
       event.type === "trapSprung" ||
       event.type === "poisonHurt" ||
+      event.type === "swarmStung" ||
       event.type === "sideRetreated"
     ) {
       return label(event.squad, `−${event.damage}`);

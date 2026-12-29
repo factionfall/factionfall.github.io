@@ -40,6 +40,8 @@ export type Squad = {
   readonly charge: number;
   /** Hurts at the start of its next `turns` turns. */
   readonly poison: { readonly damage: number; readonly turns: number } | null;
+  /** Bees are after it: so much health at the start of each of its turns, see hive.ts. 0 = none. */
+  readonly swarm: number;
   /** "coming": it loses its next turn. "over": it has just lost one, and is safe until the next one begins. See stun.ts. */
   readonly stun: "coming" | "over" | null;
   /**
@@ -228,7 +230,7 @@ export const squadOf = (rules: Rules, side: Side, { silence = 0, ...squad }: Pla
   defending: false,
   countered: false,
   shield: squad.shield ?? 0,
-  ...{ ward: 0, boost: 0, charge: 0 },
+  ...{ ward: 0, boost: 0, charge: 0, swarm: 0 },
   ...{ poison: null, stun: null, origin: null, weapon: null },
   reload: (unitDef(rules, squad.unit).abilities ?? []).map(() => (silence > 0 ? silence + 1 : 0)),
   power: (heroDef(rules, squad.unit)?.power ?? 0) + (squad.power ?? 0),
