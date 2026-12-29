@@ -19,9 +19,15 @@ const HARMLESS = new Set(["raise", "barrier", "shield", "rouse", "ward", "heal",
 // turn. `first`: of all ends of the first turn those from which it can still be won. Null: not done after `most` states.
 // `busy`: only turns in which something happens. Much faster, and misses what needs somebody just to stand in the way
 // `without`: an event that must not happen, to see whether it can be done without
-export function solve(rules, start, { most = Number.POSITIVE_INFINITY, busy = false, without } = {}) {
+// `brief`: only whether there is a way (`lines` is 1 or 0) and `idle`, both as certain as without it, several times as fast
+export function solve(
+  rules,
+  start,
+  { most = Number.POSITIVE_INFINITY, busy = false, without, brief = false } = {},
+) {
   const known = new Map();
   let idle = false;
+  let won = false;
   // Where somebody has fallen matters only if they can get up again
   const raises = start.squads.some(({ unit }) =>
     unitDef(rules, unit).abilities?.some(({ use, fallen }) => use === "summon" && fallen),
@@ -58,12 +64,21 @@ export function solve(rules, start, { most = Number.POSITIVE_INFINITY, busy = fa
       });
   };
 
+  // Somebody who is called to the board would get a turn as well
+  const calls = start.squads.some(({ unit }) =>
+    unitDef(rules, unit).abilities?.some(({ use }) => use === "summon"),
+  );
+  // One way is known, and whoever is the last one leaves nobody without a turn: nothing new can come of it
+  const settled = (battle) => brief && won && !calls && own(battle).length <= 1;
+
   // How many ways to win there are, and the first of them
   function look(battle) {
     if (battle.winner) {
+      if (battle.winner === "attacker") won = true;
       if (battle.winner === "attacker" && own(battle).some(({ id }) => id !== battle.active)) idle = true;
       return battle.winner === "attacker" ? { lines: 1, line: [] } : { lines: 0, line: null };
     }
+    if (settled(battle)) return { lines: 0, line: null };
     const key = keyOf(battle);
     const before = known.get(key);
     if (before) return before;
@@ -79,6 +94,7 @@ export function solve(rules, start, { most = Number.POSITIVE_INFINITY, busy = fa
 
   try {
     const { lines, line } = look(start);
+    if (brief) return { lines: won ? 1 : 0, idle, states: known.size };
     const ends = new Map();
     const collect = (battle) => {
       for (const { battle: after } of nextOf(battle))

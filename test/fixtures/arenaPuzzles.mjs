@@ -14,7 +14,7 @@ export function testPuzzles(share) {
     const puzzles = arena.battles.filter(({ puzzle }) => puzzle).filter((_, at) => at % SHARES === share);
     assert.ok(puzzles.length > 0);
     for (const def of puzzles) {
-      const { lines, idle } = solve(arena, startOf(arena, def));
+      const { lines, idle } = solve(arena, startOf(arena, def), { brief: true });
       assert.ok(lines > 0 && !idle, def.id);
     }
   });
