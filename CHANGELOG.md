@@ -2,6 +2,12 @@
 
 What changes for players, newest version first.
 
+## 1.9.0 – 2026-12-29
+
+One round, one mushroom, no way around it.
+
+- **Six new puzzles:** three with bouncy mushrooms and three with wobbly columns. None of them can be solved without a flight or a fall.
+
 ## 1.8.0 – 2026-12-28
 
 Mind what stands behind you.
