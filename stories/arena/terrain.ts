@@ -83,6 +83,9 @@ export const terrain = [
   { id: "webs", moveCost: 3 },
   { id: "graves", moveCost: 1, harm: 5 },
   { id: "abyss", moveCost: null, chasm: true },
+  { id: "deep-water", moveCost: null, chasm: true },
+  { id: "raft-east", moveCost: 1, floats: { to: 0, distance: 2, over: "deep-water", back: "raft-west" } },
+  { id: "raft-west", moveCost: 1, floats: { to: 3, distance: 2, over: "deep-water", back: "raft-east" } },
 ] satisfies TerrainDef[];
 
 export const obstacles = [

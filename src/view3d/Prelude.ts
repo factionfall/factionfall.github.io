@@ -77,7 +77,17 @@ export function marchAt(battle: BattleState, chasms: ReadonlySet<string>, part: 
       ...{ events: [], before: battle, after: battle, duration: MARCH, hold: 0 },
       ...{ decides: false, labels: [] },
     },
-    ...{ shot: null, area: [], rolling: null, falling: null, bursts: [], labels: [], rise: 0, flag: null },
+    ...{
+      shot: null,
+      area: [],
+      rolling: null,
+      falling: null,
+      afloat: null,
+      bursts: [],
+      labels: [],
+      rise: 0,
+      flag: null,
+    },
   };
 }
 

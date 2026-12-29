@@ -256,6 +256,13 @@ const places = {
     sky: { above: "#a4c4f4", side: "#f0dce4", below: "#6a7690", strength: 108 },
     air: [{ ...pollen, colours: ["#ffffff", "#e4f0ff"] }],
   },
+  // A still morning at the water
+  "raft-lake": {
+    ...{ background: "#1e3a4a", haze: "#cfe8ec" },
+    sun: { colour: "#ffeccc", from: [14, 22, -10], strength: 106 },
+    sky: { above: "#9ccbe4", side: "#f0e4d0", below: "#4a5c4c", strength: 114 },
+    air: [{ ...pollen, colours: ["#ffffff", "#e8f6d8"] }],
+  },
   // High up in the wind, and clouds below the bridges
   gorge: {
     ...{ background: "#22304a", haze: "#c8d8f0" },

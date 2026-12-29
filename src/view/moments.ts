@@ -270,6 +270,9 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
       ))
         add("block", IMPACT, null, hex);
       return;
+    case "raftsDrifted":
+      for (const { from } of event.moves.slice(0, 2)) add("roll", 0, null, from);
+      return;
     case "mistMoved":
     case "windBlew":
       for (const { hex } of before.squads.filter(({ health }) => health > 0).slice(0, 4))

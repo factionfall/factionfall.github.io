@@ -270,6 +270,19 @@ function checkValues(pack) {
     if (moveCost === null || Object.keys(more).length > 0)
       problems.push(`terrain.${id}: a slope does nothing else, and everybody can enter it`);
   }
+  for (const { id, moveCost, floats, cover: _, ...more } of terrain) {
+    if (!floats) continue;
+    const { to, distance, over, back } = floats;
+    if (!(to >= 0 && to < 6) || ![to, distance].every(Number.isSafeInteger) || distance < 1)
+      problems.push(`terrain.${id}: drifts ${distance} hexes to ${to}`);
+    if (!terrain.find((other) => other.id === over)?.chasm)
+      problems.push(`terrain.${id}: floats over "${over}", which is no chasm`);
+    const other = terrain.find((one) => one.id === back)?.floats;
+    if (other?.back !== id || other.over !== over || other.to !== (to + 3) % 6 || other.distance !== distance)
+      problems.push(`terrain.${id}: "${back}" is not the same raft on its way back`);
+    if (moveCost === null || Object.keys(more).length > 0)
+      problems.push(`terrain.${id}: a raft does nothing else, and everybody can enter it`);
+  }
   for (const { id, moveCost, chasm } of terrain) {
     if (chasm && moveCost !== null) problems.push(`terrain.${id}: a chasm needs the moveCost null`);
   }
@@ -1028,7 +1041,11 @@ function checkBoard(board, pack) {
       : [{ ...one, count }],
   );
   const kinds = new Set(single.map(({ terrain, obstacle }) => terrain ?? obstacle));
-  const turnedOf = new Map(features.map(({ terrain, turned }) => [terrain, turned]));
+  const turnedOf = new Map(
+    features.flatMap(({ terrain, turned, stamp }) =>
+      stamp ? stamp.map((part) => [part.terrain, part.turned?.terrain]) : [[terrain, turned]],
+    ),
+  );
   for (let seed = 0; seed < BOARD_SEEDS; seed++) {
     const drawn = drawBoard(pack, board, seed);
     const there = [

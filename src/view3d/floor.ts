@@ -1,10 +1,11 @@
 // Everything that lies still on a battlefield: the ground, and what is laid over it. Built anew whenever the ground changes.
-import type { Group, InstancedMesh } from "three";
+import type { Group, Object3D } from "three";
 import type { FieldMap } from "../core/map.ts";
 import type { TerrainDef } from "../story/types.ts";
 import { arrowsOf, type Flows, gustArrows } from "./currents.ts";
 import { groundOf, type Look } from "./ground.ts";
 import { bridgesOf } from "./hanging.ts";
+import { type Rafts, raftsOf } from "./rafts.ts";
 import { railsOf, seesawsOf } from "./rails.ts";
 
 /** Ids of the terrain that looks like more than its colour. */
@@ -23,6 +24,8 @@ export type Kinds = {
   readonly slopes: Flows;
   /** Planks and ropes over a chasm. */
   readonly hanging: ReadonlySet<string>;
+  /** Logs on deep water. */
+  readonly rafts: Rafts;
 };
 
 export function kindsOf(terrain: readonly TerrainDef[]): Kinds {
@@ -43,18 +46,39 @@ export function kindsOf(terrain: readonly TerrainDef[]): Kinds {
     seesaws: idsOf(({ tosses }) => tosses),
     slopes: new Map(terrain.flatMap(({ id, slips }) => (slips ? [[id, slips.to]] : []))),
     hanging: idsOf(({ hangs }) => hangs),
+    rafts: new Map(terrain.flatMap(({ id, floats }) => (floats ? [[id, floats]] : []))),
   };
 }
 
+/** How far deep water lies below its shores, in levels. */
+const BANK = 0.35;
+/** The name of what moves on it. */
+export const AFLOAT = "afloat";
+
 /** `gust`: where the wind blows to at the end of the round. Null: it is calm. */
 export function floorOf(fields: FieldMap, look: Look, kinds: Kinds, gust: number | null): Group {
-  const { chasms, flows, rails, seesaws, slopes, hanging } = kinds;
-  const ground = groundOf(fields, look, (terrain) => chasms.has(terrain) || hanging.has(terrain));
-  const above: readonly (InstancedMesh | null)[] = [
+  const { chasms, flows, rails, seesaws, slopes, hanging, rafts } = kinds;
+  // Whoever falls in is lost there too, but water can be seen
+  const isWater = (terrain: string) => chasms.has(terrain) && look.terrain[terrain]?.shiny === true;
+  const below: FieldMap = new Map(
+    [...fields].map(([key, field]) => {
+      const terrain = rafts.get(field.terrain)?.over ?? field.terrain;
+      return [key, isWater(terrain) ? { ...field, terrain, height: field.height - BANK } : field];
+    }),
+  );
+  const ground = groundOf(
+    below,
+    look,
+    (terrain) => hanging.has(terrain) || (chasms.has(terrain) && !isWater(terrain)),
+  );
+  const afloat = raftsOf(fields, look, rafts);
+  if (afloat) afloat.name = AFLOAT;
+  const above: readonly (Object3D | null)[] = [
     arrowsOf(fields, look, new Map([...flows, ...slopes])),
     railsOf(fields, rails),
     seesawsOf(fields, look, seesaws),
     bridgesOf(fields, look, hanging),
+    afloat,
     gust === null ? null : gustArrows(fields, gust, chasms),
   ];
   for (const one of above) if (one) ground.add(one);

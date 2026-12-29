@@ -89,7 +89,11 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
         const over =
           name === "bridge" && column > 2 && column < 6 && (row === 2 ? "hangs" : row > 0 && "chasm");
         const snowy = name === "avalanche" && row === 1 && column > 1 && column < 5 && "slips";
+        const wet = name === "raft" && column > 1 && column < 7 && row > 0;
+        const raft = wet && pack.terrain.find(({ floats }) => floats?.to === 0);
+        const afloat = wet && (column < 4 && row < 3 ? raft.id : raft.floats.over);
         const special =
+          afloat ||
           seesaw ||
           (snowy && pack.terrain.find((one) => one[snowy]).id) ||
           (over && pack.terrain.find((one) => one[over]).id);
@@ -295,6 +299,23 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
         {
           ...{ type: "squadBounced", squad: "d1", by: null, obstacle: cap?.id, hex: barrel, lost: false },
           ...{ from: goal, to: fromOffset(1, 2) },
+        },
+      ],
+      raft: [
+        {
+          type: "raftsDrifted",
+          moves: [2, 3].flatMap((column) =>
+            [1, 2].map((row) => ({
+              ...{ from: fromOffset(column, row), to: fromOffset(column + 2, row) },
+              terrain: pack.terrain.find(({ floats }) => floats?.to === 0)?.id,
+            })),
+          ),
+          left: [2, 3].flatMap((column) =>
+            [1, 2].map((row) => ({
+              hex: fromOffset(column, row),
+              to: pack.terrain.find(({ floats }) => floats)?.floats.over,
+            })),
+          ),
         },
       ],
       avalanche: [

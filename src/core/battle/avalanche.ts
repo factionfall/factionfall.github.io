@@ -4,7 +4,7 @@ import type { TerrainDef } from "../../story/types.ts";
 import type { BattleEvent } from "../commands.ts";
 import { DIRECTIONS, type Hex, hexKey, neighbours } from "../hex.ts";
 import type { Field } from "../map.ts";
-import { type Rules, terrainDef } from "../rules.ts";
+import { isAfloat, type Rules, terrainDef } from "../rules.ts";
 import { afterFlood } from "./beds.ts";
 import { hurt, routed } from "./effects.ts";
 import type { Changed } from "./rhythm.ts";
@@ -84,8 +84,8 @@ function slide(rules: Rules, before: BattleState, slope: readonly Hex[], slips: 
   const { to, harm, leaves, buries } = slips;
   const run = runOf(rules, before, slope);
   const covered = run.filter((hex) => {
-    const { leads, hangs } = terrainDef(rules, before.board[hexKey(hex)]?.terrain ?? "");
-    return !leads && !hangs && before.obstacles[hexKey(hex)] === undefined;
+    const def = terrainDef(rules, before.board[hexKey(hex)]?.terrain ?? "");
+    return !def.leads && !isAfloat(def) && before.obstacles[hexKey(hex)] === undefined;
   });
   const changed: Changed = [
     ...slope.map((hex) => ({ hex, to: leaves })),

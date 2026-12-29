@@ -452,6 +452,8 @@ export const en = {
     "Rope bridges: whoever stands beside a post can cut the ropes instead of attacking. Then everybody on the bridge falls, your own as well. Fire does the same, and so does a blast at the post.",
   "ladder.slips":
     "Avalanches: if something blows up beside a snowy slope, or a gong is struck there, it comes down. The snow hurts everybody in the direction of the arrows and takes them along, your own as well. Whoever defends stays.",
+  "ladder.floats":
+    "Rafts: after each round they drift a little over the deep water in the direction of the arrows, with everybody and everything on them, and turn around at the shore. Whoever is shoved into the water is lost.",
   "ladder.rides":
     "Carts: whoever stands beside one can push it away instead of attacking. It follows the rails, hits everybody on them and shoves them before it, your own as well. Whoever defends stops it.",
   "ladder.swarms":
@@ -859,6 +861,8 @@ export const en = {
     "Rope bridge: if somebody cuts the ropes at a post, or fire reaches it, all of it falls, with everybody on it",
   "field.slips":
     "Snowy slope: a blast or a gong nearby, and it comes down, up to {hexes} hexes far in the direction of the arrows. Everybody on it and below it loses {harm} health and is taken along, unless they defend. It leaves: {terrain}.",
+  "field.floats":
+    "Raft: after each round it drifts up to {hexes} hexes in the direction of the arrow and takes along whoever stands on it. At the shore it turns around.",
   "field.burns": "It burns: fire destroys all of it that hangs together, and all around it burns too.",
   "field.omen": "Target of {squad}: a blow comes down here when their next turn begins (attack {attack}).",
   "field.wet": "Water: nothing burns here, and lightning runs through all of it.",
@@ -1056,6 +1060,7 @@ export const en = {
   "event.floodCame": "The water comes: {hexes} hexes fill up",
   "event.bridgeFell": "The bridge falls, {hexes} hexes",
   "event.snowSlid": "An avalanche comes down, {hexes} hexes",
+  "event.raftsDrifted": "The rafts drift on",
   "event.ringSpun": "{squad} turns: {obstacle}",
   "event.boomSounded": "{squad} strikes: {obstacle}",
   "event.boomPulled": "{squad} wakes: {obstacle}",

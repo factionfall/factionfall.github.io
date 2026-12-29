@@ -342,7 +342,7 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] The AI knows what a seesaw can cost, and all six factions once more: nothing to change (arena.md, "Balance between them")
 - [x] Rope bridges (D150) and the gorge. Chosen by the maintainer on 2026-12-29, like the next three
 - [x] Avalanches (D151) and the snowy slope
-- [ ] Rafts and a lake
+- [x] Rafts and a lake
 - [ ] A beam of light with mirrors, and its place
 - [ ] Lessons, puzzles, plans and laws with all four, the AI knows them, all six factions once more
 - [ ] Dark elves in the misty moor: they win 20 % there. Ask first: does a place have to be fair for everybody?

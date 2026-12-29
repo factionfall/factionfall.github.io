@@ -284,6 +284,12 @@ export type BattleEvent =
       readonly leaves: string;
     }
   /** A dam has broken: comes after its `obstacleBroken`, and before a `squadCarried` for everybody whom the water takes along. */
+  /** Rafts, hex by hex, with everything on them. `left`: what is there now where none of them is any more. */
+  | {
+      readonly type: "raftsDrifted";
+      readonly moves: readonly { readonly from: Hex; readonly to: Hex; readonly terrain: string }[];
+      readonly left: readonly { readonly hex: Hex; readonly to: string }[];
+    }
   /** Snow has come down: what the slope and the hexes below it are now. */
   | { readonly type: "snowSlid"; readonly changed: readonly { readonly hex: Hex; readonly to: string }[] }
   /** Bridges that hang no longer. Whoever was on them has fallen, which is told after it. */

@@ -182,6 +182,8 @@ export function eventText(event) {
       return `${event.squad} opens ${event.obstacle} on ${place(event.hex)}: ${JSON.stringify(event.loot)}`;
     case "captiveFreed":
       return `${event.squad} frees ${event.freed.unit} from ${event.obstacle} on ${place(event.hex)}`;
+    case "raftsDrifted":
+      return `rafts drift: ${event.moves.map(({ from, to }) => `${place(from)} > ${place(to)}`).join(", ")}`;
     case "snowSlid":
       return `an avalanche over ${event.changed.map(({ hex }) => place(hex)).join(" ")}`;
     case "bridgeFell":
@@ -333,7 +335,7 @@ function terrainLetters(ids) {
   const used = new Set();
   for (const id of ids) {
     const letter =
-      [...id, ...id.toUpperCase(), ..."?!$%&+=~"].find((c) => /\S/.test(c) && !used.has(c)) ?? "?";
+      [...id, ...id.toUpperCase(), ..."?!$%&+=~"].find((c) => /[^\s-]/.test(c) && !used.has(c)) ?? "?";
     used.add(letter);
     letters.set(id, letter);
   }

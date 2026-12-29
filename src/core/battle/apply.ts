@@ -21,6 +21,7 @@ import { hitObstacle, obstacleTargets } from "./obstacles.ts";
 import { omenFalls, takeAim } from "./omen.ts";
 import { turnQueue } from "./order.ts";
 import { giveOrder, orderRefusal } from "./orders.ts";
+import { driftRafts } from "./raft.ts";
 import { endWalls } from "./raise.ts";
 import { awaits, callReserves } from "./reserves.ts";
 import { retreat, retreatRefusal } from "./retreat.ts";
@@ -242,7 +243,7 @@ function nextTurn(
         return { ok: true, battle: { ...battle, winner: "defender" }, events };
       }
       // Before points are counted: whoever is gone holds nothing
-      for (const happens of [fallStones, turnGround, growGround, blow, rollIn]) {
+      for (const happens of [fallStones, turnGround, growGround, driftRafts, blow, rollIn]) {
         const done = happens(rules, battle);
         if (done.events.length === 0) continue;
         const cracked = settle(rules, battle, done.battle);

@@ -120,6 +120,9 @@ export const theme = {
     webs: { fill: "#6d6480", line: "#e4dcf2", texture: "branches" },
     graves: { fill: "#4f6b5c", line: "#a9d8c4", texture: "stones", surface: "clumps" },
     abyss: { fill: "#0c111c", line: "#05070c" },
+    "deep-water": { fill: "#16466e", line: "#5aa6d0", texture: "ripples", shiny: true },
+    "raft-east": { fill: "#b07c44", line: "#fff4c8", other: "#96683a" },
+    "raft-west": { fill: "#b07c44", line: "#fff4c8", other: "#96683a" },
   },
   factions: {
     humans: { colour: "#5c9bf0" },

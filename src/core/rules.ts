@@ -155,6 +155,9 @@ export function obstacleDef(rules: Rules, id: string): ObstacleDef {
 }
 
 /** Points this unit pays to enter the terrain, null = it cannot. */
+/** Ground that only is what it is where it is: bridges and rafts. Whatever covers the ground leaves them out. */
+export const isAfloat = ({ hangs, floats }: TerrainDef): boolean => (hangs ?? floats) !== undefined;
+
 export function moveCostOf(rules: Rules, unit: string, terrain: string): number | null {
   return unitDef(rules, unit).moveCosts?.[terrain] ?? terrainDef(rules, terrain).moveCost;
 }

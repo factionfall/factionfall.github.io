@@ -17,6 +17,18 @@ const gorge: readonly StampDef[] = [
   { at: [3, -1], obstacle: "bridge-post" },
 ];
 
+/** The raft starts at the shore of its own side and needs two rounds to the other one. What stands on it comes along. */
+const pond: readonly StampDef[] = [
+  ...[0, 1, 2, 3].map((q) => ({ at: [q + 1, -1] as const, terrain: "deep-water" })),
+  ...[0, 1].flatMap((r) => [
+    ...[0, 1].map((q) => ({
+      ...{ at: [q, r] as const, terrain: "raft-east", turned: { terrain: "raft-west" } },
+      ...(q === 1 && r === 0 && { obstacle: "barrel" }),
+    })),
+    ...[2, 3, 4, 5].map((q) => ({ at: [q, r] as const, terrain: "deep-water" })),
+  ]),
+];
+
 export const boards = [
   // One against one: a keg within reach of both
   {
@@ -520,6 +532,16 @@ export const boards = [
       { obstacle: "barrel", count: [1, 2], columns: [4, 6] },
       { terrain: "abyss", count: [1, 1], size: [1, 2], columns: [4, 6] },
       { terrain: "ice", count: [0, 1], size: [2, 3], columns: [4, 6] },
+    ],
+  },
+  // Two ponds with a raft each, and a keg on it: who rides along, and who shoots first?
+  {
+    id: "raft-lake",
+    ...{ columns: 14, rows: 10, ground: "grass" },
+    features: [
+      { stamp: pond, count: [1, 1], columns: [3, 5] },
+      { terrain: "thicket", count: [1, 2], size: [1, 2], columns: [3, 6] },
+      { terrain: "mud", count: [0, 1], size: [1, 2], columns: [4, 6] },
     ],
   },
   // Two gorges with a bridge each, and firm ground around them: is the short way worth it while somebody stands at the post?
@@ -1203,6 +1225,7 @@ export const ladder = {
       "bee-garden",
       "gorge",
       "snow-slope",
+      "raft-lake",
     ],
   },
   // From battle 3 on: before that every gem is needed for the army. The prizes follow how rarely it happens by itself
@@ -1310,6 +1333,7 @@ export const ladder = {
           "bee-garden",
           "gorge",
           "snow-slope",
+          "raft-lake",
         ],
         joins: [],
         reward: gems(13),
@@ -1402,6 +1426,7 @@ export const ladder = {
         "bee-garden",
         "gorge",
         "snow-slope",
+        "raft-lake",
       ],
       joins: [],
       reward: gems(9),
@@ -1482,6 +1507,7 @@ export const ladder = {
         "bee-garden",
         "gorge",
         "snow-slope",
+        "raft-lake",
       ],
       joins: [],
       reward: gems(13),

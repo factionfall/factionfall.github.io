@@ -26,7 +26,7 @@ import { type Frame, IMPACT } from "../view/beats.ts";
 import { hexOn, type Point } from "../view/hexLayout.ts";
 import { Effects } from "./effects.ts";
 import { Eye } from "./eye.ts";
-import { floorOf, type Kinds } from "./floor.ts";
+import { AFLOAT, floorOf, type Kinds } from "./floor.ts";
 import { Glow } from "./glow.ts";
 import type { Kit } from "./kit.ts";
 import { Labels } from "./labels.ts";
@@ -34,6 +34,7 @@ import { Light, plainMood } from "./light.ts";
 import { Marks, markPicture } from "./marks.ts";
 import { LOOKS_ON, laneOf, Prelude } from "./Prelude.ts";
 import { type Detail, pace, pauseOf, qualityOf } from "./quality.ts";
+import { shiftsOf } from "./rafts.ts";
 import { rim, STEP, spaceAt, groundOf as underneath } from "./space.ts";
 import { Squads } from "./squads.ts";
 import { forceIn } from "./tags.ts";
@@ -47,6 +48,7 @@ export type BoardOptions = Omit<BattleSceneOptions, "pixelRatio"> &
 
 /** Milliseconds: after a rest everything goes on from where it was, instead of leaping ahead. */
 const LONGEST = 100;
+const REST = new Vector3();
 
 export class Board {
   readonly eye: Eye;
@@ -239,7 +241,10 @@ export class Board {
     this.labels.fitTo(this.eye.heightOf(2.2));
     this.squads.draw(picture, waited, still);
     this.waited = 0;
-    this.things.show(battle, motion);
+    const shifts = shiftsOf(motion, this.heightOf);
+    this.things.show(battle, motion, shifts);
+    for (const piece of this.ground?.getObjectByName(AFLOAT)?.children ?? [])
+      piece.position.copy(shifts.get(piece.name as HexKey) ?? REST);
     const blow = this.effects.show({
       ...{ battle, frame: motion, clock: still ? 0 : this.clock },
       flies: !this.squads.reachesOut(picture),

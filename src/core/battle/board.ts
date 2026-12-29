@@ -22,7 +22,7 @@ import {
 } from "../hex.ts";
 import type { Field, FieldMap } from "../map.ts";
 import { createRng, type Rng, seedRng } from "../rng.ts";
-import { type Rules, terrainDef } from "../rules.ts";
+import { isAfloat, type Rules, terrainDef } from "../rules.ts";
 import { ZONE } from "../world/deploy.ts";
 import type { Strikes } from "./state.ts";
 import { drawStrikes } from "./strikes.ts";
@@ -233,13 +233,13 @@ function grown(
   return null;
 }
 
-/** A bridge may be gone when somebody needs it, so there have to be ways without it. */
+/** A bridge may be gone, and a raft elsewhere, when somebody needs it, so there have to be ways without it. */
 function blocks(
   rules: Rules,
   { terrain, obstacle }: { terrain?: string | undefined; obstacle?: string | undefined },
 ): boolean {
-  const { moveCost = 1, hangs } = terrain === undefined ? {} : terrainDef(rules, terrain);
-  return obstacle !== undefined || moveCost === null || hangs !== undefined;
+  const def = terrain === undefined ? undefined : terrainDef(rules, terrain);
+  return obstacle !== undefined || (def !== undefined && (def.moveCost === null || isAfloat(def)));
 }
 
 /** Nobody is walled in, and no single squad can hold the only way across. */

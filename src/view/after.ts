@@ -13,6 +13,7 @@ import { afterLoot } from "../core/battle/loot.ts";
 import { withoutShades, withShades } from "../core/battle/mist.ts";
 import { announced, without } from "../core/battle/omen.ts";
 import { afterOrder } from "../core/battle/orders.ts";
+import { afterDrift } from "../core/battle/raft.ts";
 import { withoutWall, withWall } from "../core/battle/raise.ts";
 import { afterReserves } from "../core/battle/reserves.ts";
 import type { Changed } from "../core/battle/rhythm.ts";
@@ -128,6 +129,8 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
     case "floodCame":
     case "snowSlid":
       return afterFlood(battle, event);
+    case "raftsDrifted":
+      return afterDrift(battle, event);
     case "ringSpun":
       return afterSpin(battle, event);
     case "boomSounded":

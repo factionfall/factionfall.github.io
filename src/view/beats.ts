@@ -1,6 +1,7 @@
 // Turns the events of a battle into beats: short scenes one after another, each with a picture for every moment.
 // Works out no rules: events carry the results, and the next state of the game has the last word (see director.ts).
 import { hexesAround } from "../core/battle/obstacles.ts";
+import type { Drift } from "../core/battle/raft.ts";
 import {
   type BattleState,
   findSquad,
@@ -66,6 +67,8 @@ export type Frame = {
     readonly towards: Spot;
     readonly part: number;
   } | null;
+  /** Rafts on their way. `landed`: the ground of the battle already is the one after it. */
+  readonly afloat: { readonly moves: Drift["moves"]; readonly landed: boolean } | null;
   /** Middles of blasts, and from 0 to 1 how far they are. */
   readonly bursts: readonly { readonly at: Spot; readonly part: number }[];
   readonly labels: readonly Label[];
@@ -241,6 +244,7 @@ function durationOf(event: BattleEvent): number {
     case "groundBroke":
     case "bridgeFell":
     case "stonesFell":
+    case "raftsDrifted":
     case "snowSlid":
     case "omenFell":
     case "orderGiven":
@@ -282,6 +286,7 @@ export function frameOf(beat: Beat, time: number): Frame {
   let flag: Frame["flag"] = null;
   let rolling: Frame["rolling"] = null;
   let falling: Frame["falling"] = null;
+  let afloat: Frame["afloat"] = null;
   const bursts: { at: Spot; part: number }[] = [];
 
   /** From the blow to the end of the beat. */
@@ -436,11 +441,17 @@ export function frameOf(beat: Beat, time: number): Frame {
         if (!landed) shot = between(from, goal, time / IMPACT);
         break;
       }
+      case "raftsDrifted":
+        afloat = { moves: event.moves, landed };
+        for (const { id, hex } of before.squads.filter(isStanding)) {
+          const move = event.moves.find(({ from }) => sameHex(from, hex));
+          if (move) squads.set(id, { at: between(placeOf(hex), placeOf(move.to), eased(time)), alpha: 1 });
+        }
+        break;
       case "ringSpun":
         // The heavy thing begins to move first, and stops with a jolt
         for (const { id, from, to } of event.moves) {
-          const part = time * time * (3 - 2 * time);
-          squads.set(id, { at: between(placeOf(from), placeOf(to), part), alpha: 1 });
+          squads.set(id, { at: between(placeOf(from), placeOf(to), eased(time)), alpha: 1 });
           acts.set(id, { clip: id === event.squad ? "kick" : "hurt", time, towards: null });
         }
         if (!event.moves.some(({ id }) => id === event.squad))
@@ -578,6 +589,7 @@ export function frameOf(beat: Beat, time: number): Frame {
     area,
     rolling,
     falling,
+    afloat,
     bursts,
     labels: landed ? labels : [],
     rise: since,
@@ -598,6 +610,9 @@ function between(from: Spot, to: Spot, part: number): Spot {
   const mix = (start: number, end: number) => start + (end - start) * part;
   return { x: mix(from.x, to.x), y: mix(from.y, to.y), height: mix(from.height, to.height) };
 }
+
+/** Slow at the beginning and at the end. */
+export const eased = (time: number): number => time * time * (3 - 2 * time);
 
 /** Falling out of sight. */
 function sunk(spot: Spot, time: number): Spot {

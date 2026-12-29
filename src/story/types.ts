@@ -101,6 +101,15 @@ export type TerrainDef = {
     readonly leaves: string;
     readonly buries: string;
   };
+  // A raft: after each round all of it that hangs together floats up to `distance` hexes over the terrain `over`, a chasm, to one side (as for
+  // `flows`), with everybody and everything on it. Where it can go no further it becomes `back`, which drifts the other way. It does
+  // nothing else, and not with moveCost null
+  readonly floats?: {
+    readonly to: number;
+    readonly distance: number;
+    readonly over: string;
+    readonly back: string;
+  };
   // Rails: whatever `rides` follows them, as long as the next hex of them lies ahead, straight on or half a turn of 60 degrees
   // to either side. Everybody can stand on them, and they do nothing else
   readonly guides?: true;

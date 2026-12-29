@@ -15,6 +15,7 @@ import { thingGeometry } from "./thing.ts";
 
 /** How far the dark spot under an obstacle looks out from under it. */
 const SPREAD = 0.45;
+const NOWHERE = new Vector3();
 
 type Shape = { readonly geometry: BufferGeometry; readonly radius: number };
 
@@ -28,6 +29,7 @@ export class Things {
   private readonly shapes = new Map<string, Shape>();
   private shown: BattleState["obstacles"] | null = null;
   private readonly standing = new Map<string, Mesh>();
+  private readonly homes = new Map<string, Vector3>();
   private rolling: Mesh | null = null;
   private falling: Mesh | null = null;
   private readonly rails: ReadonlySet<string>;
@@ -45,11 +47,17 @@ export class Things {
     this.heightOf = heightOf;
   }
 
-  show({ obstacles, board }: BattleState, frame: Frame | null): void {
+  /** `shifts`: how far those are from their hex that drift just now. */
+  show(
+    { obstacles, board }: BattleState,
+    frame: Frame | null,
+    shifts: ReadonlyMap<string, Vector3> = new Map(),
+  ): void {
     if (obstacles !== this.shown) {
       this.shown = obstacles;
       this.group.remove(...this.standing.values());
       this.standing.clear();
+      this.homes.clear();
       for (const [key, id] of Object.entries(obstacles)) {
         const hex = board[key as keyof typeof board]?.hex;
         if (!hex) continue;
@@ -59,8 +67,13 @@ export class Things {
         const { max } = this.shapeOf(id).geometry.boundingBox ?? { max: new Vector3(1, 1, 1) };
         mesh.add(contactOf(max.x + SPREAD, max.z + SPREAD));
         this.standing.set(key, mesh);
+        this.homes.set(key, mesh.position.clone());
         this.group.add(mesh);
       }
+    }
+    for (const [key, mesh] of this.standing) {
+      const home = this.homes.get(key);
+      if (home) mesh.position.copy(home).add(shifts.get(key) ?? NOWHERE);
     }
     const { rolling } = frame ?? {};
     if (!rolling) {

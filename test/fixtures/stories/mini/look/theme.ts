@@ -27,6 +27,8 @@ export const theme = {
     frost: { fill: "#3a4c5c", line: "#d0f0ff" },
     gutter: { fill: "#4a4438", line: "#8a7c60" },
     slick: { fill: "#241c28", line: "#b088d0" },
+    barge: { fill: "#5a6478", line: "#c8d4e8" },
+    "barge-back": { fill: "#5a6478", line: "#c8d4e8" },
     heap: { fill: "#8a8478", line: "#d0c8b8" },
     gangway: { fill: "#6a5a48", line: "#c8b088" },
     rocker: { fill: "#7a6a58", line: "#e0c090" },
