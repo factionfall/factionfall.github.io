@@ -415,6 +415,18 @@ export const boards = [
       { terrain: "ice", count: [0, 1], size: [2, 3], columns: [4, 6] },
     ],
   },
+  // Oil on stone: a slide for as long as nobody has fire, and the kegs and the wood here have enough of it
+  {
+    id: "oil-mill",
+    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    features: [
+      { obstacle: "oil-keg", count: [2, 2], columns: [4, 6] },
+      { obstacle: "barrel", count: [1, 2], columns: [4, 6] },
+      { obstacle: "palisade", count: [1, 1], size: [2, 2], columns: [3, 5], upright: true },
+      { terrain: "abyss", count: [1, 1], size: [1, 2], columns: [5, 6] },
+      { terrain: "rubble", count: [0, 1], size: [2, 3], columns: [3, 5] },
+    ],
+  },
   // What lies between the stone and whoever it draws? And who wakes it first?
   {
     id: "lodestones",
@@ -981,6 +993,7 @@ export const ladder = {
       "lodestones",
       "tideway",
       "ruins",
+      "oil-mill",
     ],
   },
   // From battle 3 on: before that every gem is needed for the army. The prizes follow how rarely it happens by itself
@@ -1080,6 +1093,7 @@ export const ladder = {
           "lodestones",
           "tideway",
           "ruins",
+          "oil-mill",
         ],
         joins: [],
         reward: gems(13),
@@ -1164,6 +1178,7 @@ export const ladder = {
         "lodestones",
         "tideway",
         "ruins",
+        "oil-mill",
       ],
       joins: [],
       reward: gems(9),
@@ -1236,6 +1251,7 @@ export const ladder = {
         "lodestones",
         "tideway",
         "ruins",
+        "oil-mill",
       ],
       joins: [],
       reward: gems(13),

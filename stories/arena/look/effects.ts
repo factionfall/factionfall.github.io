@@ -101,6 +101,14 @@ const frost: readonly PuffDef[] = [
     out: 0.7,
   },
 ];
+/** Thick and black, in heavy drops that do not fly far. */
+const oil: readonly PuffDef[] = [
+  {
+    ...{ many: 22, colours: ["#4a3c58", "#241c2c", "#120e18"], size: [0.55, 0.3], lasts: 620, thick: 90 },
+    ...{ from: [0.4, 0.5], out: 1.9, up: 1.5, falls: 3 },
+  },
+  { many: 8, colours: ["#6a5478", "#2c2234"], size: [0.8, 1.6], lasts: 520, thick: 45, out: 1.5, up: 0.3 },
+];
 /** Heavy feet. */
 const heavy: EffectDefs = {
   step: [{ ...dust, many: 5 }],
@@ -250,6 +258,7 @@ export const effects: EffectsLook = {
     cauldron: { burst: venom },
     "storm-jar": { burst: lightning },
     "frost-pot": { burst: frost },
+    "oil-keg": { burst: oil },
   },
   shots: { ...forAll(shots), ...asBefore(shots) },
   poisoned: [

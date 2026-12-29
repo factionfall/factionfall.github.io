@@ -2,6 +2,13 @@
 
 What changes for players, newest version first.
 
+## 1.10.0 – 2026-12-29
+
+Mind your step, and mind the fire.
+
+- **Oil kegs:** kick one or shoot at it, and everything around it is covered with oil. It hurts nobody, but whoever is shoved onto it slides on, and the smallest fire sets all of it alight at once.
+- **The oil mill**, a new place in free battles and in some battles of the league: oil, powder and wood side by side.
+
 ## 1.9.0 – 2026-12-29
 
 One round, one mushroom, no way around it.

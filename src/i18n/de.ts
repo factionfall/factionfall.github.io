@@ -437,6 +437,8 @@ export const de = {
     "Giftkessel: Tritt sie weg oder schieß darauf. Alle ringsum verlieren {turns} Züge lang je {amount} Leben, Rüstung und Schild helfen nicht.",
   "ladder.shocks":
     "Blitzkrüge: Tritt sie weg oder schieß darauf. Im Wasser trifft der Blitz alle, die in derselben Wasserfläche stehen, auch eigene.",
+  "ladder.oils":
+    "{obstacle}: Tritt oder schieß darauf, dann wird der Boden ringsum zu: {terrain}. Es ist rutschig, und das kleinste Feuer setzt alles in Brand.",
   "ladder.covers":
     "{obstacle}: Tritt oder schieß darauf, dann wird der Boden ringsum zu: {terrain}. Feuer geht dort aus.",
   "ladder.fierce":
@@ -890,6 +892,8 @@ export const de = {
   "obstacle.crash":
     "Wer dagegen gestoßen oder gezogen wird, verliert {harm} Leben, auch wenn er schon daneben steht",
   "obstacle.lever": "Umlegen von nebenan, nur einmal: {one} und {other} tauschen auf dem ganzen Brett",
+  "obstacle.oils":
+    "Der Boden ringsum wird zu: {terrain}. Es ist rutschig und brennt, sobald Feuer es erreicht. Brennt es dort schon, dann sofort",
   "obstacle.covers": "Der Boden ringsum wird zu: {terrain}. Feuer geht dort aus",
   "obstacle.shocks": "Blitz: Steht dort Wasser, trifft er die ganze Wasserfläche",
   "obstacle.poison": "Vergiftet alle im Umkreis {radius}: {amount} Schaden je Zug, Züge: {turns}",

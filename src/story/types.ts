@@ -135,7 +135,8 @@ export type ObstacleDef = {
     readonly poison?: PoisonDef;
     // It also reaches all `wet` ground that hangs together with a hex it reaches. It leaves the ground as it is
     readonly shocks?: true;
-    // All ground it reaches turns into this terrain, on which everybody can stand, and fire there goes out. Not below obstacles
+    // All ground it reaches turns into this terrain, on which everybody can stand, and fire there goes out, or sets it alight if it
+    // `burns`. Not below obstacles. With it `attack` can be 0
     readonly to?: string;
   };
   // A blast sweeps it away

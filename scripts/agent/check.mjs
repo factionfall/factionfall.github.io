@@ -28,7 +28,8 @@ const run = ([name, command]) =>
     child.on("close", (code) => {
       const seconds = ((performance.now() - start) / 1000).toFixed(1);
       console.log(`${code === 0 ? "✓" : "✗"} ${name} (${seconds} s)`);
-      if (code !== 0) console.log(said);
+      // Of a thousand tests only those that failed
+      if (code !== 0) console.log(said.slice(Math.max(0, said.indexOf("✖ failing tests"))));
       // Tight, so somebody has to see it
       else if (name.startsWith("build")) console.log(said.match(/✓ code.*/)?.[0] ?? "");
       done(code === 0);

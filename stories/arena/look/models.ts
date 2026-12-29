@@ -862,6 +862,53 @@ export const models: ModelsLook = {
         }),
       ],
     },
+    // Squat and black, held by brass, and what has run over shines on its lid and beside it
+    "oil-keg": {
+      ...{ shines: true, turn: 0 },
+      extra: [
+        {
+          shape: "tube",
+          bone: "",
+          paint: "#3a3040",
+          from: [0, 0.04, 0],
+          to: [0, 0.56, 0],
+          width: [0.46, 0.58],
+        },
+        {
+          shape: "tube",
+          bone: "",
+          paint: "#3a3040",
+          from: [0, 0.56, 0],
+          to: [0, 1.08, 0],
+          width: [0.58, 0.46],
+        },
+        ...[0.24, 0.8].map((height) => ({
+          ...{ shape: "tube" as const, bone: "", paint: "#d8a03c" as const },
+          ...{ from: [0, height, 0] as const, to: [0, height + 0.1, 0] as const },
+          width: [0.57, 0.57] as const,
+        })),
+        { shape: "ball", bone: "", paint: "#7a5c98", at: [0, 1.08, 0], size: [0.38, 0.07, 0.38] },
+        {
+          shape: "limb",
+          bone: "",
+          paint: "#5c4674",
+          from: [0.42, 1.08, 0.2],
+          to: [0.56, 0.4, 0.28],
+          width: [0.09, 0.05],
+        },
+        { shape: "ball", bone: "", paint: "#4a3860", at: [0.6, 0.03, 0.34], size: [0.32, 0.04, 0.26] },
+        // A drop as large as a fist, so that nobody takes it for powder
+        { shape: "ball", bone: "", paint: "#f0c050", at: [0, 0.56, 0.54], size: [0.17, 0.17, 0.09] },
+        {
+          shape: "limb",
+          bone: "",
+          paint: "#f0c050",
+          from: [0, 0.62, 0.56],
+          to: [0, 0.88, 0.5],
+          width: [0.12, 0.01],
+        },
+      ],
+    },
     lodestone: lodestone(2),
     "lodestone-last": lodestone(1),
     "lodestone-spent": lodestone(0),

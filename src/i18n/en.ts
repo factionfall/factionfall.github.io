@@ -425,6 +425,8 @@ export const en = {
     "Poison cauldrons: kick them away or shoot at them. Everybody around loses {amount} health in each of {turns} turns, armour and shield do not help.",
   "ladder.shocks":
     "Storm jars: kick them away or shoot at them. In water the lightning strikes everybody who stands in the same water, your own as well.",
+  "ladder.oils":
+    "{obstacle}: kick it or shoot at it, and the ground around it turns into: {terrain}. It is slippery, and the smallest fire sets all of it alight.",
   "ladder.covers":
     "{obstacle}: kick it or shoot at it, and the ground around it turns into: {terrain}. Fire there goes out.",
   "ladder.fierce": "{terrain}: whoever stands on it does {percent} % more damage, and takes as much more.",
@@ -871,6 +873,8 @@ export const en = {
     "Push it over from beside it instead of attacking: it falls {hexes} hexes straight away from you, hits friend and foe with attack {attack} and brings down the columns there. A blast beside it does the same",
   "obstacle.crash": "Whoever is pushed or pulled against it loses {harm} health, even from right beside it",
   "obstacle.lever": "Pull it from beside, only once: {one} and {other} swap all over the board",
+  "obstacle.oils":
+    "The ground around it turns into: {terrain}. It is slippery and burns as soon as fire reaches it, at once if there is fire already",
   "obstacle.covers": "The ground around it turns into: {terrain}. Fire there goes out",
   "obstacle.shocks": "Lightning: where there is water, it strikes all of that water",
   "obstacle.poison": "Poisons everybody within {radius}: {amount} damage per turn, turns: {turns}",

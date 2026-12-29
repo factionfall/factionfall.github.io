@@ -188,6 +188,7 @@ Look at some: `npm run ladder -- --boards --faction orcs --steps 5 --games 3`.
 | The lodestone rocks | 14 × 10 | What lies between the stone and whoever it draws? |
 | The tideway | 14 × 10 | Where does the water carry somebody now, and where after the next round? |
 | The mushroom ruins | 14 × 10 | Who stands in one line with the columns, and what lies behind whoever shoves? |
+| The oil mill | 14 × 10 | Who brings the fire, and who stands in the oil by then? |
 | Coliseum | 17 × 10 | Everything at once |
 
 **Spikes** on the ramparts, in the field of pillars and in the coliseum: 8 health for whoever is pushed in or ends a turn there, as much as a blow. Slow to cross.
@@ -286,6 +287,8 @@ both sides "normal", everything unlocked: 18 of 23 won after about 7 rounds, the
 **The mushroom ruins** (wherever the tideway is): one or two rows of columns for each side, a hex between each two (`spaced` in the recipe), and two mushrooms each, with holes near them. Measured on 2026-12-28 the same way: 19 of 30 won after about 9 rounds, 5.8 columns fall and 1.1 squads
 are thrown back in each battle. Battle 9 (2 of 6) is too hard there and does not have it.
 
+**The oil mill** (wherever the mushroom ruins are): two oil kegs for each side, powder and wood beside them, and a hole at the end of the slide. Measured on 2026-12-29, battles 5, 7 and 9, both sides "normal", everything unlocked: 11 of 18 won after about 8 rounds, ground burns down 4.8 times in each battle.
+
 **The edge** turns into lava from round 10 on (7 health), ring by ring. Until 0.29.0 it was round 8, which was too early for the maintainer; the law "closing in" went from round 5 to 7 with it.
 With round 10, battles 7 and 11, 24 battles: the longest took 15 rounds, 10 won. Before, with round 8, measured on 2026-12-26, battles 7 and 11, both sides "normal", 24 battles with the same seeds: the longest took 12 rounds
 instead of 15 and 17, and as many were won (12). With a middle that stays safe battles took as long as before, also when it began in round 6.
@@ -308,6 +311,7 @@ Measured on 2026-12-25, strong AI against normal: battles 2 to 12 78 % won (188 
 | Powder keg | Rolls 4 hexes when kicked. Blows up when it hits something, is shot at, or another blast reaches it: 14 attack on it and around it, friend and foe |
 | Poison cauldron | Rolls 3 hexes when kicked. Boils over when it hits something, is shot at, or a blast reaches it: poisons everybody on it and around it, 4 in each of three turns, friend and foe |
 | Frost pot | Rolls 4 hexes when kicked. Bursts like a keg, but with 7 attack: the ground on it and around it turns into ice, and fire there goes out |
+| Oil keg | Rolls 4 hexes when kicked. Bursts like a keg and hurts nobody: the ground on it and around it turns into oil, which is slippery and burns down at once wherever fire reaches it (7 health, one more round) |
 | Bouncy mushroom | Whoever is shoved, pulled or blown against it, also from right beside it, flies 3 hexes back over everything. It hurts nobody by itself |
 | Wobbly column | Whoever stands next to it can push it over: it falls 2 hexes away from them, attack 14 for friend and foe there, and takes the next column along. A blast beside it does the same. 25 % less damage from shots while it stands |
 | Lodestone | Whoever stands next to it can wake it: everybody else up to 3 hexes around is drawn 2 hexes towards it, friend and foe, unless they defend. Two calls |

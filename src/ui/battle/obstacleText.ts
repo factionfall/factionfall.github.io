@@ -1,5 +1,5 @@
 // What an obstacle is good for, in words: beside the board and in the book of rules.
-import { obstacleDef } from "../../core/rules.ts";
+import { obstacleDef, terrainDef } from "../../core/rules.ts";
 import { storyText, t } from "../../i18n/i18n.ts";
 import type { StoryPack } from "../../story/types.ts";
 import { amountsText } from "../world/worldEventText.ts";
@@ -34,7 +34,13 @@ export function obstacleFacts(story: StoryPack, id: string, freed: string | null
       : []),
     ...(blast?.attack ? [t("obstacle.blast", { attack: blast.attack, radius: blast.radius })] : []),
     ...(blast?.shocks ? [t("obstacle.shocks")] : []),
-    ...(blast?.to ? [t("obstacle.covers", { terrain: nameOf(blast.to) })] : []),
+    ...(blast?.to
+      ? [
+          t(terrainDef(story, blast.to).burns ? "obstacle.oils" : "obstacle.covers", {
+            terrain: nameOf(blast.to),
+          }),
+        ]
+      : []),
     ...(blast?.poison ? [t("obstacle.poison", { ...blast.poison, radius: blast.radius })] : []),
     ...(blast?.burn ? [t("abilityInfo.burn", { ...blast.burn })] : []),
     ...(lever ? [t("obstacle.lever", { one: nameOf(lever[0]), other: nameOf(lever[1]) })] : []),

@@ -207,6 +207,13 @@ const places = {
     sky: { above: "#88b0dc", side: "#c4dcec", below: "#3c5064", strength: 114 },
     air: [flakes],
   },
+  // Late in the day between sooty walls: the lamps are lit already
+  "oil-mill": {
+    ...{ background: "#2a1e22", haze: "#e8a860" },
+    sun: { colour: "#ffd89c", from: [-18, 18, 8], strength: 106 },
+    sky: { above: "#a898b8", side: "#f0c890", below: "#5c4c44", strength: 114 },
+    air: [{ ...embers, many: 14 }],
+  },
   // Evening on a bare hill, and the rocks hum with light
   lodestones: {
     ...{ background: "#1e2038", haze: "#8ab4f0" },

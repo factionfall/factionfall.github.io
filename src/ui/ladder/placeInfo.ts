@@ -39,6 +39,7 @@ export function placeInfo(
   const covering = obstacles.find(
     ({ id, blast }) => blast?.to && board?.features.some((one) => one.obstacle === id),
   );
+  const oils = terrain.some(({ id, burns }) => burns && id === covering?.blast?.to);
   const fierce = terrain.find(
     (one) => one.fierce && board?.features.some(({ terrain: id }) => id === one.id),
   );
@@ -95,7 +96,7 @@ export function placeInfo(
     ...(shocking ? [t("ladder.shocks")] : []),
     ...(covering?.blast?.to
       ? [
-          t("ladder.covers", {
+          t(oils ? "ladder.oils" : "ladder.covers", {
             obstacle: storyText(texts, `obstacle.${covering.id}`),
             terrain: storyText(texts, `terrain.${covering.blast.to}`),
           }),

@@ -22,6 +22,8 @@ export const terrain = [
   { id: "drifts", moveCost: 2, cover: 25 },
   // Whoever is shoved onto it slides on, over the edge if there is one
   { id: "ice", moveCost: 1, slippery: true, melts: "shallows" },
+  // Only from a keg of it. As slippery as ice, until the smallest fire turns all of it into one
+  { id: "oil", moveCost: 1, slippery: true, burns: { to: "ash", harm: 7, rounds: 1 } },
   // Nothing burns in it, and lightning strikes everybody who stands in the same water
   { id: "shallows", moveCost: 1, wet: true },
   // Dries up as soon as it has helped somebody: whoever comes first, or needs it most?
@@ -71,6 +73,8 @@ export const obstacles = [
   { id: "storm-jar", roll: 4, blast: { radius: 1, attack: 12, shocks: true } },
   // It hardly hurts. What counts is the ice it leaves: a slide towards whatever lies behind it, and it puts out every fire
   { id: "frost-pot", roll: 4, blast: { radius: 1, attack: 7, to: "ice" } },
+  // It hurts nobody until somebody brings fire: then it is worse than any keg, and nobody has to be hit for it
+  { id: "oil-keg", roll: 4, blast: { radius: 1, attack: 0, to: "oil" } },
   // Less than a blow from close by, half as much again as one from five hexes away. It stays, so both sides want it on their side
   { id: "boulder", roll: 5, rams: { attack: 5, gains: 3, force: 1 } },
   { id: "wall", shelter: 50 },

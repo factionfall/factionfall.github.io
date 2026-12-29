@@ -343,8 +343,8 @@ function checkObstacle(
   if (!Number.isSafeInteger(shelter) || shelter < 0 || shelter > 100)
     problems.push(`${at}: shelter ${shelter} is not a percentage from 0 to 100`);
   const { burn, poison, attack, shocks, to, ...values } = blast ?? {};
-  // What only poisons hurts nobody at once
-  if (blast && !(Number.isSafeInteger(attack) && attack >= (poison ? 0 : 1)))
+  // What only poisons or covers the ground hurts nobody at once
+  if (blast && !(Number.isSafeInteger(attack) && attack >= (poison || to ? 0 : 1)))
     problems.push(`${at}: attack ${attack} is not a positive integer`);
   if (shocks && (burn || poison)) problems.push(`${at}: a shock neither burns nor poisons`);
   if (to !== undefined) {

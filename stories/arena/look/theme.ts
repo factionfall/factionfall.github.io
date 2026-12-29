@@ -50,6 +50,7 @@ export const theme = {
     snow: { fill: "#dfe8f2", line: "#8fa4bd", surface: "soft", other: "#c6d6ea" },
     drifts: { fill: "#c3d2e4", line: "#7d93b0", texture: "stones", surface: "soft", grows: ["mounds"] },
     ice: { fill: "#7fc4ea", line: "#3f7fb0", shiny: true, surface: "floes", other: "#a4dcf4" },
+    oil: { fill: "#2c2434", line: "#a98ad0", shiny: true, other: "#40324e" },
     shallows: { fill: "#3a8fb8", line: "#dff6ff", texture: "ripples", shiny: true, other: "#4fa8cc" },
     spring: { fill: "#3fc7b4", line: "#d8fff2", texture: "ripples", shiny: true },
     moss: {
