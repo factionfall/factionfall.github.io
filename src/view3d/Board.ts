@@ -33,7 +33,7 @@ import { Labels } from "./labels.ts";
 import { Light, plainMood } from "./light.ts";
 import { Marks, markPicture } from "./marks.ts";
 import { LOOKS_ON, laneOf, Prelude } from "./Prelude.ts";
-import { type Detail, pace, qualityOf } from "./quality.ts";
+import { type Detail, pace, pauseOf, qualityOf } from "./quality.ts";
 import { rim, STEP, spaceAt, groundOf as underneath } from "./space.ts";
 import { Squads } from "./squads.ts";
 import { forceIn } from "./tags.ts";
@@ -49,8 +49,8 @@ export type BoardOptions = Omit<BattleSceneOptions, "pixelRatio"> & {
   readonly flows: Flows;
 };
 
-/** While nothing is played, every second picture is enough: that spares the battery. */
-const CALM_PICTURE = 30;
+/** Milliseconds: after a rest everything goes on from where it was, instead of leaping ahead. */
+const LONGEST = 100;
 
 export class Board {
   readonly eye: Eye;
@@ -77,7 +77,12 @@ export class Board {
   private readonly calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   private nearer = false;
   private shook = false;
+  /** Whoever acts now has to be in sight. Only with the next picture: by then the page knows what lies over the field. */
+  private seeks = true;
   private waited = 0;
+  private idle = 0;
+  /** Shadows of those who only breathe are drawn for every second picture. */
+  private shaded = false;
   private prelude: { readonly scene: Prelude; readonly onEnd: () => void } | null = null;
 
   constructor(parent: HTMLElement, options: BoardOptions) {
@@ -90,6 +95,7 @@ export class Board {
     this.renderer = new WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
     this.renderer.toneMapping = ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.15;
+    this.renderer.shadowMap.autoUpdate = false;
     parent.append(this.renderer.domElement, this.labels.element);
 
     this.eye = new Eye(options.insets ?? { top: 0, bottom: 0 });
@@ -148,8 +154,10 @@ export class Board {
 
   resize(width: number, height: number): void {
     if (width < 1 || height < 1) return;
+    this.wake();
     this.renderer.setSize(width, height);
     this.eye.resize({ width, height });
+    this.seeks = true;
     this.showAll();
   }
 
@@ -166,7 +174,13 @@ export class Board {
     this.glow = quality.glow ? (this.glow ?? new Glow(this.renderer)) : null;
   }
 
+  /** Somebody is there. */
+  wake(): void {
+    this.idle = 0;
+  }
+
   present(picture: BattlePicture): void {
+    this.wake();
     const before = this.picture;
     this.picture = picture;
     if (picture.battle.board !== before.battle.board || gustOf(picture.battle) !== gustOf(before.battle)) {
@@ -174,9 +188,7 @@ export class Board {
       this.lay();
     }
     this.drawMarks();
-    const active = this.active();
-    if (active && picture.battle.active !== before.battle.active)
-      this.eye.lookAt(this.middleOf(active), 0.42);
+    if (picture.battle.active !== before.battle.active) this.seeks = true;
   }
 
   /** Plays a scene before anything is told of the battle. False: there is no room for it here. */
@@ -208,21 +220,26 @@ export class Board {
   /** Called for every picture of the screen. */
   update(passed: number): void {
     this.options.onTick(passed);
-    this.clock += passed;
+    this.idle += passed;
     this.waited += passed;
     if (this.prelude?.scene.step(passed, this.eye.angle)) this.endPrelude();
     const scene = this.prelude?.scene;
     const picture = scene?.over(this.picture) ?? this.picture;
     const still = this.options.still();
+    if (this.seeks && !this.prelude) this.seek();
     const moved = this.eye.update(passed, still);
-    if (!moved && !picture.motion && this.waited < CALM_PICTURE) return;
     const { battle, motion } = picture;
+    const moves = moved || motion !== null;
+    if (moves) this.wake();
+    if (this.waited < pauseOf(moves, this.idle)) return;
+    const waited = Math.min(this.waited, LONGEST);
+    this.clock += waited;
     // While nothing moves fewer pictures are drawn, and that says nothing about the device
-    if (this.detail === "auto" && (moved || motion) && pace.frame(passed)) this.setDetail("auto");
+    if (this.detail === "auto" && moves && pace.frame(this.waited)) this.setDetail("auto");
     if (scene) this.eye.approach(scene.lane.middle, scene.nearness(), LOOKS_ON);
     if (scene || this.comeNear(motion)) this.eye.place();
     this.labels.fitTo(this.eye.heightOf(2.2));
-    this.squads.draw(picture, this.waited, still);
+    this.squads.draw(picture, waited, still);
     this.waited = 0;
     this.things.show(battle, motion);
     const blow = this.effects.show({
@@ -244,8 +261,16 @@ export class Board {
     this.pointAt(motion ? null : this.active(), still);
     this.light.setMist(Number.isFinite(sightNow(battle)));
     this.light.follow(this.eye.camera);
+    this.shaded = moves || !this.shaded;
+    this.renderer.shadowMap.needsUpdate = this.shaded;
     this.renderer.render(this.scene, this.eye.camera);
     this.glow?.render();
+  }
+
+  private seek(): void {
+    this.seeks = false;
+    const active = this.active();
+    if (active) this.eye.lookAt(this.middleOf(active), 0.42, this.options.clear?.());
   }
 
   /** The blow that decides the battle is seen from nearby. Returns whether that moves the view. */

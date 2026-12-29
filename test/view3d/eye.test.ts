@@ -105,3 +105,18 @@ test("with the whole field in sight the view hardly moves for somebody at the ed
   const moved = before - eye.screenOf(edge).x;
   assert.ok(moved > 0 && moved < 150, `${moved} pixels`);
 });
+
+test("whoever acts is not left under what lies over the field", () => {
+  const eye = eyeAt(667, 375);
+  const [back, front] = [new Vector3(4, 0, 0.5), new Vector3(4, 0, 13.5)];
+  const clear = { top: 86, bottom: 96 };
+  const lookLong = (place: Vector3) => {
+    eye.lookAt(place, 0.42, clear);
+    for (let step = 0; step < 100; step++) eye.update(16, false);
+    return eye.screenOf(place).y;
+  };
+  assert.ok(lookLong(back) - eye.heightOf(2.4) >= clear.top - 2);
+  assert.ok(lookLong(front) <= 375 - clear.bottom);
+  const before = eye.screenOf(front).y;
+  assert.ok(Math.abs(lookLong(front) - before) < 0.5, "and then it stays");
+});

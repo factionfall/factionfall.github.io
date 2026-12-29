@@ -36,6 +36,7 @@
     "effects": "node scripts/agent/effects.mjs",
     "skits": "node scripts/agent/skits.mjs",
     "shot": "node scripts/build/shot.mjs",
+    "touch": "node scripts/agent/touch.mjs",
     "play": "node scripts/agent/play.mjs",
     "battle": "node scripts/agent/battle-text.mjs",
     "replay": "node scripts/agent/replay.mjs",

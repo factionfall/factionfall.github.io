@@ -318,3 +318,13 @@ function retreatQuestion(onRetreat: () => void) {
   offer(false);
   return { element, offer };
 }
+
+/** What lies on the field at the top and at the bottom right now, in pixels. */
+export function overField(screen: HTMLElement): { top: number; bottom: number } {
+  const boxOf = (name: string) => screen.querySelector(`.${name}`)?.getBoundingClientRect();
+  const { top, bottom } = screen.getBoundingClientRect();
+  return {
+    top: Math.max(0, (boxOf("battle-bars")?.bottom ?? top) - top),
+    bottom: Math.max(0, bottom - (boxOf("hud-bottom")?.top ?? bottom)),
+  };
+}

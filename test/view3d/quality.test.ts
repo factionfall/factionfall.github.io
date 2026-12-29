@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createPace, qualityOf } from "../../src/view3d/quality.ts";
+import { createPace, pauseOf, qualityOf } from "../../src/view3d/quality.ts";
 
 /** Plays `seconds` at the rate that `rateOf` gives for the step of now. Returns all steps on the way. */
 function play(seconds: number, rateOf: (step: number) => number) {
@@ -58,4 +58,12 @@ test("glow is only for whoever asks for the rich picture", () => {
   assert.equal(qualityOf("rich", 0).glow, true);
   assert.equal(qualityOf("auto", 0).glow, false);
   assert.equal(qualityOf("plain", 0).glow, false);
+});
+
+test("fewer and fewer pictures while nobody touches anything, and none in the end", () => {
+  const minute = 60_000;
+  assert.ok(pauseOf(true, 5 * minute) < 1000 / 90);
+  const pauses = [0, 30_000, 2 * minute].map((idle) => pauseOf(false, idle));
+  assert.ok(pauses.every((pause, index) => index === 0 || pause > (pauses[index - 1] ?? 0)));
+  assert.equal(pauses.at(-1), Number.POSITIVE_INFINITY);
 });

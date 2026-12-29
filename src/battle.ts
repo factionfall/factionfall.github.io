@@ -30,7 +30,7 @@ import type { Session } from "./session/session.ts";
 import type { WorkerAi } from "./session/workerAi.ts";
 import { openSounds } from "./sounds.ts";
 import type { StoryPack } from "./story/types.ts";
-import { battleScreen, type Detail } from "./ui/battle/battleScreen.ts";
+import { battleScreen, type Detail, overField } from "./ui/battle/battleScreen.ts";
 import {
   type Action,
   actionOf,
@@ -517,6 +517,7 @@ export function openBattle(
         },
         // What lies over the field grows with the letters (style.css)
         insets: { top: (frameOf.guide ? guideSpace() : 50) * letterSize(), bottom: 24 * letterSize() },
+        clear: () => overField(screen.element),
         onTick: director.tick,
         still: () => speed === 0,
       };

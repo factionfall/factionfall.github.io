@@ -17,6 +17,7 @@ import { rimOf, type Spot, spotOf } from "./hexLayout.ts";
 import { toNumber, vectors } from "./paint.ts";
 import { BAR, barAt, lifted, RADIUS, Token, TokenPainter, type UnitLooks } from "./tokens.ts";
 import { TurnMarker } from "./turnMarker.ts";
+import type { Insets } from "./viewport.ts";
 
 export type BattlePicture = {
   readonly battle: BattleState;
@@ -62,6 +63,8 @@ export type BattleSceneOptions = Omit<HexSceneOptions, "fields"> &
     readonly onAim: (hex: Hex | null) => void;
     /** Mouse only. */
     readonly onPoint: (hex: Hex | null) => void;
+    /** What lies over the field right now, more than the insets: whoever acts is not left under it. */
+    readonly clear?: () => Insets;
     /** Before each picture, with the milliseconds since the last one. */
     readonly onTick: (passed: number) => void;
   };

@@ -35,6 +35,11 @@ export function showBattle3d({
   observer.observe(parent);
 
   const closed = new AbortController();
+  for (const name of ["pointerdown", "pointermove", "wheel", "keydown", "focus"])
+    window.addEventListener(name, () => board.wake(), {
+      ...{ capture: true, passive: true },
+      signal: closed.signal,
+    });
   let last = performance.now();
   let running = requestAnimationFrame(function draw(now) {
     running = requestAnimationFrame(draw);
@@ -185,7 +190,7 @@ function listen(parent: HTMLElement, board: Board, options: BoardOptions): () =>
       const next = hexTowards(board.fields(), from, key, angle, column ?? x);
       if (next) {
         options.onAim(next);
-        eye.lookAt(board.middleOf(next), 0.36);
+        eye.lookAt(board.middleOf(next), 0.36, options.clear?.());
       }
       return true;
     }

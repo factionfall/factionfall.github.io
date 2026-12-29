@@ -80,3 +80,19 @@ export function qualityOf(detail: Detail, step: number): Quality {
   if (detail === "plain") return STEPS[3];
   return STEPS[step] ?? STEPS[3];
 }
+
+/** Milliseconds between two pictures while something moves. Screens with 120 pictures a second get 60, those with 90 all. */
+const LIVELY = 10;
+/** While nothing is played, every second picture is enough: that spares the battery. */
+const CALM = 30;
+/** Nobody has touched anything for a while: breathing looks no worse with 15 pictures a second. */
+const DROWSY = { after: 20_000, pause: 60 };
+/** Somebody has put the device down. */
+const ASLEEP = 90_000;
+
+/** Milliseconds from one picture to the next. `idle`: since somebody has done something or something has happened. */
+export function pauseOf(moves: boolean, idle: number): number {
+  if (moves) return LIVELY;
+  if (idle < DROWSY.after) return CALM;
+  return idle < ASLEEP ? DROWSY.pause : Number.POSITIVE_INFINITY;
+}

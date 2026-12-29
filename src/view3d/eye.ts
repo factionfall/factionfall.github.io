@@ -19,6 +19,8 @@ const UPRIGHT = -Math.PI / 2;
 const CARD = 0.23;
 /** So far from straight still counts as straight, about 11 degrees. */
 const ALMOST = 0.2;
+/** Of a figure and the number above it. */
+const HEAD = 2.4;
 /** After so many milliseconds about a third of the way is left. */
 const TURN_PACE = 90;
 const LOOK_PACE = 160;
@@ -225,18 +227,22 @@ export class Eye {
   }
 
   /** Goes there, unless it is well in sight. */
-  lookAt(place: Vector3, part: number): void {
+  lookAt(place: Vector3, part: number, clear: Insets = { top: 0, bottom: 0 }): void {
     const { width, height } = this.size;
     const { x, y } = this.screenOf(place);
     const [right, down] = [x - width / 2, y - height / 2];
-    if (Math.abs(right) < width * part && Math.abs(down) < height * part) return;
+    // From head to feet. Where there is no room for that between what covers the field, the head counts
+    const high = this.heightOf(HEAD);
+    const top = Math.max(height * (0.5 - part), clear.top + high);
+    const bottom = Math.max(top, Math.min(height * (0.5 + part), height - clear.bottom - high / 4));
+    if (Math.abs(right) < width * part && y > top && y < bottom) return;
     this.wish = place.clone().setY(this.target.y);
     if (this.chosen) return;
     // The whole field is in sight: only away from the edge, or the view would run to and fro with every turn
     const within = (off: number, most: number) => Math.min(most, Math.max(-most, off));
     const goal = {
       x: width / 2 + within(right, width * part),
-      y: height / 2 + within(down, height * part),
+      y: Math.min(bottom, Math.max(top, y)),
     };
     const [from, to] = [this.groundAt({ x, y }, this.target.y), this.groundAt(goal, this.target.y)];
     if (from && to) this.wish = this.target.clone().add(from.sub(to));

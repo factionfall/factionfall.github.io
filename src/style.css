@@ -274,6 +274,7 @@ select {
 }
 
 .carry summary {
+  padding: 0.625rem 0;
   cursor: pointer;
 }
 
@@ -347,6 +348,7 @@ select {
 
 .language {
   display: flex;
+  min-height: var(--touch);
   align-items: center;
   gap: var(--gap);
 }
