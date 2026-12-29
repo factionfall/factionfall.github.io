@@ -747,6 +747,15 @@ export const en = {
   "doctrine.wellkeepers": "Wellkeepers",
   "doctrine.wellkeepers.info":
     "Champions, shooters and springs in the middle. Take the springs away from them, and finish one after the other instead of only hurting them all.",
+  "doctrine.oil-burners": "Oil burners",
+  "doctrine.oil-burners.info":
+    "They bring oil kegs and powder. Get out of the oil before a spark falls, or light it while they stand in it.",
+  "doctrine.wheelwrights": "Wheelwrights",
+  "doctrine.wheelwrights.info":
+    "They bring turntables and spikes. Look at what lies one hex on, clockwise, before you stay beside one.",
+  "doctrine.lock-keepers": "Lock keepers",
+  "doctrine.lock-keepers.info":
+    "They bring a dry river bed and dams. Do not stay in it, or break the dam while they do.",
   "doctrine.mirror": "Mirror image",
   "doctrine.mirror.info": "They come with the same roles as you. What would work best against your own army?",
   "doctrine.swarm": "Swarm",
@@ -858,6 +867,15 @@ export const en = {
   "law.magnetism": "Magnetism",
   "law.magnetism.info":
     "A lodestone stands before each army. Whoever wakes it draws everybody around closer, their own people as well.",
+  "law.grease": "Grease",
+  "law.grease.info":
+    "Oil kegs and a powder keg stand before each army. Oil alone does no harm, but the smallest spark sets it alight.",
+  "law.whirligig": "Whirligig",
+  "law.whirligig.info":
+    "Turntables stand before each army. Whoever turns one moves everybody around it on by one hex, themselves included.",
+  "law.spring-tide": "Spring tide",
+  "law.spring-tide.info":
+    "A dry river bed runs through every place. When a dam breaks, the water carries off everybody who stands in it.",
   "law.field-hospital": "Field hospital",
   "law.field-hospital.info":
     "Everybody begins each battle with a quarter less health, but there are healing trees and springs everywhere.",

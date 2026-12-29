@@ -751,6 +751,15 @@ export const de = {
   "doctrine.wellkeepers": "Brunnenwächter",
   "doctrine.wellkeepers.info":
     "Recken und Schützen, dazu Quellen in der Mitte. Nimm ihnen die Quellen weg, und erledige einen nach dem anderen, statt alle nur zu verletzen.",
+  "doctrine.oil-burners": "Ölbrenner",
+  "doctrine.oil-burners.info":
+    "Sie bringen Ölfässer und Pulver mit. Geh aus dem Öl, bevor ein Funke fällt, oder zünde es an, wenn sie darin stehen.",
+  "doctrine.wheelwrights": "Radmacher",
+  "doctrine.wheelwrights.info":
+    "Sie bringen Drehscheiben und Stacheln mit. Sieh nach, was ein Hex weiter im Uhrzeigersinn liegt, bevor du neben einer stehen bleibst.",
+  "doctrine.lock-keepers": "Schleusenwärter",
+  "doctrine.lock-keepers.info":
+    "Sie bringen ein trockenes Flussbett und Dämme mit. Bleib nicht darin stehen, oder brich den Damm, solange sie es tun.",
   "doctrine.mirror": "Spiegelbild",
   "doctrine.mirror.info":
     "Sie kommen mit denselben Rollen wie du. Was wäre gegen deine eigene Armee das beste Mittel?",
@@ -867,6 +876,15 @@ export const de = {
   "law.magnetism": "Magnetismus",
   "law.magnetism.info":
     "Vor jeder Armee steht ein Magnetstein. Wer ihn weckt, zieht alle ringsum heran, auch die eigenen Leute.",
+  "law.grease": "Schmierfett",
+  "law.grease.info":
+    "Vor jeder Armee stehen Ölfässer und ein Pulverfass. Öl allein schadet nicht, aber es brennt beim kleinsten Funken.",
+  "law.whirligig": "Drehwurm",
+  "law.whirligig.info":
+    "Vor jeder Armee stehen Drehscheiben. Wer eine antippt, dreht alle ringsum ein Hex weiter, auch sich selbst.",
+  "law.spring-tide": "Springflut",
+  "law.spring-tide.info":
+    "Durch jeden Kampfplatz zieht sich ein trockenes Flussbett. Bricht ein Damm, trägt das Wasser alle fort, die darin stehen.",
   "law.field-hospital": "Feldlazarett",
   "law.field-hospital.info":
     "Alle beginnen jeden Kampf mit einem Viertel weniger Leben, aber überall gibt es Heilbäume und Quellen.",

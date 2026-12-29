@@ -734,6 +734,25 @@ export const ladder = {
     { id: "stormy-night", mist: { every: 2, sight: 2 }, wind: { every: 3, force: 1, blows: [1, 4, 2, 5] } },
     { id: "deep-freeze", features: [{ obstacle: "frost-pot", count: [1, 2], columns: [4, 6] }] },
     { id: "magnetism", features: [{ obstacle: "lodestone", count: [1, 1], columns: [4, 6] }] },
+    // The oil mill, the turning works and the dry valley everywhere, but less of each
+    {
+      id: "grease",
+      features: [
+        { obstacle: "oil-keg", count: [1, 2], columns: [4, 6] },
+        { obstacle: "barrel", count: [1, 1], columns: [4, 6] },
+      ],
+    },
+    { id: "whirligig", features: [{ obstacle: "turntable", count: [1, 2], columns: [4, 6] }] },
+    {
+      id: "spring-tide",
+      features: [
+        {
+          ...{ terrain: "bed-up", turned: "bed-down", upright: true },
+          ...{ count: [1, 2], size: [4, 5], columns: [4, 6] },
+        },
+        { obstacle: "river-dam", count: [1, 1], columns: [3, 5] },
+      ],
+    },
     // Everybody comes hurt, and there is something to be done about it everywhere
     {
       ...{ id: "field-hospital", wounds: 25 },
@@ -922,6 +941,34 @@ export const ladder = {
         roles: [CHAMPION, SHOOTER, SKIRMISHER, CHAMPION, SHOOTER, FIGHTER, SKIRMISHER],
         features: [
           { terrain: "stream-east", turned: "stream-west", count: [1, 2], size: [2, 4], columns: [3, 6] },
+        ],
+      },
+      // Three with something that waits for the right moment: a spark, a turn, a flood
+      {
+        id: "oil-burners",
+        roles: [SHOOTER, SPECIALIST, GUARD, SHOOTER, CHAMPION, SPECIALIST, FAR_SHOOTER],
+        features: [
+          { obstacle: "oil-keg", count: [1, 2], columns: [4, 6] },
+          { obstacle: "barrel", count: [1, 1], columns: [4, 6] },
+        ],
+      },
+      {
+        id: "wheelwrights",
+        roles: [CHAMPION, GUARD, FIGHTER, CHAMPION, GUARD, SHOOTER, SKIRMISHER],
+        features: [
+          { obstacle: "turntable", count: [1, 1], columns: [4, 6] },
+          { terrain: "spikes", count: [1, 2], size: [1, 2], columns: [4, 6] },
+        ],
+      },
+      {
+        id: "lock-keepers",
+        roles: [SHOOTER, CHAMPION, GUARD, SKIRMISHER, SHOOTER, CHAMPION, GUARD],
+        features: [
+          {
+            ...{ terrain: "bed-up", turned: "bed-down", upright: true },
+            ...{ count: [1, 1], size: [4, 5], columns: [4, 6] },
+          },
+          { obstacle: "river-dam", count: [1, 1], columns: [3, 5] },
         ],
       },
       // Whatever somebody has built up, now they have to find its weakness
