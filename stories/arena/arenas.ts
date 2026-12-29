@@ -793,6 +793,27 @@ export const ladder = {
         { obstacle: "river-dam", count: [1, 1], columns: [3, 5] },
       ],
     },
+    // The same with carts, seesaws and bees
+    {
+      id: "branch-line",
+      features: [
+        {
+          ...{ terrain: "cart-rails", carries: "mine-cart", upright: true },
+          ...{ count: [1, 1], size: [5, 6], columns: [4, 6] },
+        },
+      ],
+    },
+    {
+      id: "playground",
+      features: [{ terrain: "swing-board", count: [1, 2], size: [2, 2], columns: [4, 6], apart: true }],
+    },
+    {
+      id: "bee-season",
+      features: [
+        { obstacle: "beehive", count: [1, 2], columns: [4, 6] },
+        { terrain: "shallows", count: [1, 1], size: [1, 2], columns: [3, 5] },
+      ],
+    },
     // Everybody comes hurt, and there is something to be done about it everywhere
     {
       ...{ id: "field-hospital", wounds: 25 },
@@ -1009,6 +1030,34 @@ export const ladder = {
             ...{ count: [1, 1], size: [4, 5], columns: [4, 6] },
           },
           { obstacle: "river-dam", count: [1, 1], columns: [3, 5] },
+        ],
+      },
+      // Three that let something loose: a cart, a plank, bees
+      {
+        id: "miners",
+        roles: [CHAMPION, GUARD, FIGHTER, SPECIALIST, CHAMPION, GUARD, SHOOTER],
+        features: [
+          {
+            ...{ terrain: "cart-rails", carries: "mine-cart", upright: true },
+            ...{ count: [1, 1], size: [5, 6], columns: [4, 6] },
+          },
+          { obstacle: "barrel", count: [1, 1], columns: [4, 6] },
+        ],
+      },
+      {
+        id: "acrobats",
+        roles: [CHAMPION, SKIRMISHER, GUARD, CHAMPION, SKIRMISHER, SHOOTER, FIGHTER],
+        features: [
+          { terrain: "swing-board", count: [1, 2], size: [2, 2], columns: [4, 6], apart: true },
+          { terrain: "spikes", count: [1, 2], size: [1, 2], columns: [4, 6] },
+        ],
+      },
+      {
+        id: "beekeepers",
+        roles: [SHOOTER, GUARD, FAR_SHOOTER, SKIRMISHER, SHOOTER, GUARD, CASTER],
+        features: [
+          { obstacle: "beehive", count: [1, 2], columns: [4, 6] },
+          { terrain: "shallows", count: [1, 1], size: [1, 2], columns: [3, 5] },
         ],
       },
       // Whatever somebody has built up, now they have to find its weakness

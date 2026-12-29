@@ -84,6 +84,8 @@ Since 0.45.0 deep freeze (one or two frost pots for each army), magnetism (a lod
   frost bringers 8 of 18 won, stone wakers 13 of 18, river folk 11 of 18.
 - **Oil, turntables and dams as plans and laws** (2026-12-29): the plans oil burners, wheelwrights and lock keepers, battles 7, 9 and 10, 18 battles each, both sides as `npm run ladder` has them: 10, 12 and 14 won; 4.3 hexes catch
   fire as oil, 4.1 turns, 0.9 floods per battle. The laws grease, whirligig and spring tide, battles 3 and 5 in the first division: 11 of 12, 13 of 14 and 13 of 13 won; 4.4 burnt, 1.4 turns, 1.0 floods that carry 23 along.
+- **Carts, seesaws and bees as plans and laws** (2026-12-29): the plans miners, acrobats and beekeepers, battles 7, 9 and 10, both sides as `npm run ladder` has them: 13 of 15, 15 of 17 and 11 of 15 won; 1.7 are rammed, 2.9 thrown off a seesaw, 4.4 stings per battle.
+  The laws branch line, playground and bee season, battles 3 and 5 in the first division: 8, 9 and 8 of 11 won; 0.6 rammed, 3.3 thrown, 2.0 stings.
 - **A law for one battle** (`twists`): from battle 4 on in 35 of 100 battles, one of the laws of the leagues. Plans and laws together, battles 5, 7, 9, 10 and 11, both sides "normal": 17 of 30 won.
 - **Another way to win**: circles, altars, and captains (§2).
 

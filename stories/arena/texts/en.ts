@@ -793,6 +793,15 @@ export const en = {
   "doctrine.lock-keepers": "Lock keepers",
   "doctrine.lock-keepers.info":
     "They bring a dry river bed and dams. Do not stay in it, or break the dam while they do.",
+  "doctrine.miners": "Miners",
+  "doctrine.miners.info":
+    "They bring rails, a cart and powder. Keep off the track while one of them stands behind the cart, or be there first yourself.",
+  "doctrine.acrobats": "Acrobats",
+  "doctrine.acrobats.info":
+    "They bring seesaws and spikes. Don't end a turn on a seesaw when one of them can reach the other end, or defend there.",
+  "doctrine.beekeepers": "Beekeepers",
+  "doctrine.beekeepers.info":
+    "They bring beehives and shoot at them when you are the nearest. Keep your distance, or remember the way to the pond.",
   "doctrine.mirror": "Mirror image",
   "doctrine.mirror.info": "They come with the same roles as you. What would work best against your own army?",
   "doctrine.swarm": "Swarm",
@@ -913,6 +922,15 @@ export const en = {
   "law.spring-tide": "Spring tide",
   "law.spring-tide.info":
     "A dry river bed runs through every place. When a dam breaks, the water carries off everybody who stands in it.",
+  "law.branch-line": "Branch line",
+  "law.branch-line.info":
+    "Rails with a cart on them run through every place. Don't stay on the track while somebody stands behind it.",
+  "law.playground": "Playground",
+  "law.playground.info":
+    "There are seesaws in every place. Whoever steps onto one end throws whoever stands on the other through the air.",
+  "law.bee-season": "Bee season",
+  "law.bee-season.info":
+    "There are beehives in every place, and a pond is never far. When a hive breaks, the bees go for whoever is nearest.",
   "law.field-hospital": "Field hospital",
   "law.field-hospital.info":
     "Everybody begins each battle with a quarter less health, but there are healing trees and springs everywhere.",

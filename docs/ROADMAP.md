@@ -338,7 +338,7 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] Mine carts that follow their rails (D147), and the old mine. Chosen by the maintainer on 2026-12-29, like the next two
 - [x] Seesaws (D148) and the fun fair
 - [x] Beehives (D149) and the bee garden
-- [ ] Lessons, puzzles, plans and laws with all three
+- [x] Three lessons, three plans and three laws with them, and six puzzles with carts and seesaws. None with bees: they sting in the enemy's turn, which a puzzle does not have
 
 **Exit:** does the maintainer want to play one more battle after each battle?
 

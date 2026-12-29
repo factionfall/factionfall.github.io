@@ -797,6 +797,15 @@ export const de = {
   "doctrine.lock-keepers": "Schleusenwärter",
   "doctrine.lock-keepers.info":
     "Sie bringen ein trockenes Flussbett und Dämme mit. Bleib nicht darin stehen, oder brich den Damm, solange sie es tun.",
+  "doctrine.miners": "Bergleute",
+  "doctrine.miners.info":
+    "Sie bringen Schienen, eine Lore und Pulver mit. Geh nicht auf das Gleis, solange einer von ihnen hinter der Lore steht, oder sei selbst zuerst dort.",
+  "doctrine.acrobats": "Akrobaten",
+  "doctrine.acrobats.info":
+    "Sie bringen Wippen und Stacheln mit. Beende deinen Zug nicht auf einer Wippe, wenn einer von ihnen das andere Ende erreicht, oder verteidige dich dort.",
+  "doctrine.beekeepers": "Imker",
+  "doctrine.beekeepers.info":
+    "Sie bringen Bienenstöcke mit und schießen darauf, wenn du am nächsten stehst. Halte Abstand, oder merk dir den Weg zum Teich.",
   "doctrine.mirror": "Spiegelbild",
   "doctrine.mirror.info":
     "Sie kommen mit denselben Rollen wie du. Was wäre gegen deine eigene Armee das beste Mittel?",
@@ -922,6 +931,15 @@ export const de = {
   "law.spring-tide": "Springflut",
   "law.spring-tide.info":
     "Durch jeden Kampfplatz zieht sich ein trockenes Flussbett. Bricht ein Damm, trägt das Wasser alle fort, die darin stehen.",
+  "law.branch-line": "Nebenstrecke",
+  "law.branch-line.info":
+    "Über jeden Kampfplatz führen Schienen mit einer Lore darauf. Bleib nicht auf dem Gleis stehen, wenn jemand hinter ihr steht.",
+  "law.playground": "Spielplatz",
+  "law.playground.info":
+    "Auf jedem Kampfplatz stehen Wippen. Wer auf das eine Ende tritt, wirft den, der auf dem anderen steht, durch die Luft.",
+  "law.bee-season": "Bienenzeit",
+  "law.bee-season.info":
+    "Auf jedem Kampfplatz stehen Bienenstöcke, und ein Teich ist nie weit. Bricht ein Stock, verfolgen die Bienen den Nächsten.",
   "law.field-hospital": "Feldlazarett",
   "law.field-hospital.info":
     "Alle beginnen jeden Kampf mit einem Viertel weniger Leben, aber überall gibt es Heilbäume und Quellen.",
