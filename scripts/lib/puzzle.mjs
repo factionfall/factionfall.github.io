@@ -241,7 +241,12 @@ export function candidate(rules, id, seed, most, { must, kinds, needs = [] }) {
     [fromOffset(column, row), ...neighbours(fromOffset(column, row))].some((hex) => special.has(hexKey(hex)));
   const inside = ({ column }) => column > 1 && column < columns - 1;
   const wanted = kinds ?? map.obstacles.map(({ obstacle }) => obstacle);
-  const obstacles = wanted.map((obstacle) => ({ obstacle, ...take(inside) }));
+  // What follows rails stands on them
+  const guided = ({ terrain }) => rules.terrain.find((one) => one.id === terrain).guides === true;
+  const obstacles = wanted.map((obstacle) => {
+    const rides = rules.obstacles.find((one) => one.id === obstacle).rides !== undefined;
+    return { obstacle, ...take(rides && free.some(guided) ? guided : inside) };
+  });
   const factions = rng.shuffled(Object.keys(rules.ladders[0].armies));
   // Higher ranks as well: some learn what they can do only then
   const fits = (unit) => must === unit || must.startsWith(`${unit}.`);

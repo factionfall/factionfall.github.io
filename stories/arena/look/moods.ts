@@ -433,6 +433,12 @@ const lent = {
   "riddle-high-water-place": places["dry-valley"],
   "riddle-washed-away-place": places["dry-valley"],
   "riddle-sluice-place": places["dry-valley"],
+  "riddle-boarding-place": places["old-mine"],
+  "riddle-timetable-place": places["old-mine"],
+  "riddle-express-place": places["old-mine"],
+  "riddle-counterweight-place": places["fun-fair"],
+  "riddle-launch-place": places["fun-fair"],
+  "riddle-ups-and-downs-place": places["fun-fair"],
 };
 
 export const moods: Readonly<Record<string, MoodDef>> = { ...places, ...lent };

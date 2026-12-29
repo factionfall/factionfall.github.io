@@ -240,6 +240,30 @@ const grounds = {
       "g0 g0 g0 g0 g0 g0 g0 g0",
     ],
   },
+  // One track with a bend at each end of the straight, and a hole ahead of both
+  mineyard: {
+    legend: { m: "moss", r: "cart-rails", x: "abyss" },
+    rows: [
+      "m0 m0 m0 m0 m0 m0 r0 m0",
+      "m0 m0 m0 m0 m0 m0 r0 m0",
+      "m0 x0 r0 r0 r0 r0 r0 x0",
+      "m0 r0 m0 m0 m0 m0 m0 m0",
+      "m0 r0 m0 m0 x0 m0 m0 m0",
+      "m0 m0 m0 m0 m0 m0 m0 m0",
+    ],
+  },
+  // Three seesaws that point in different directions
+  fairground: {
+    legend: { g: "grass", w: "swing-board", x: "abyss", p: "spikes" },
+    rows: [
+      "g0 g0 g0 g0 g0 x0 g0 g0",
+      "g0 g0 w0 w0 g0 g0 x0 g0",
+      "g0 g0 g0 g0 g0 w0 g0 g0",
+      "g0 g0 g0 g0 g0 w0 g0 g0",
+      "g0 w0 w0 g0 g0 g0 g0 g0",
+      "g0 g0 g0 g0 x0 p0 g0 g0",
+    ],
+  },
   // Dry stone between holes: ice makes a way into them
   icehouse: {
     legend: { f: "flagstone", x: "abyss", i: "ice", p: "spikes" },
@@ -711,6 +735,16 @@ export const puzzleMaps = [
     obstacles: [obstacle("river-dam", 4, 3), obstacle("barrel", 6, 2)],
   },
   { id: "riddle-sluice-place", ...grounds.valley, obstacles: [obstacle("river-dam", 5, 2)] },
+  { id: "riddle-boarding-place", ...grounds.mineyard, obstacles: [obstacle("mine-cart", 2, 2)] },
+  { id: "riddle-timetable-place", ...grounds.mineyard, obstacles: [obstacle("mine-cart", 1, 3)] },
+  {
+    id: "riddle-express-place",
+    ...grounds.mineyard,
+    obstacles: [obstacle("mine-cart", 1, 4), obstacle("barrel", 3, 1)],
+  },
+  { id: "riddle-counterweight-place", ...grounds.fairground, obstacles: [obstacle("boulder", 6, 3)] },
+  { id: "riddle-launch-place", ...grounds.fairground, obstacles: [obstacle("boulder", 2, 1)] },
+  { id: "riddle-ups-and-downs-place", ...grounds.fairground, obstacles: [obstacle("boulder", 6, 5)] },
 ] satisfies MapDef[];
 
 export const puzzles = [
@@ -1635,6 +1669,83 @@ export const puzzles = [
     defender: {
       faction: "dwarves",
       squads: [hurt("dwarves.cannoneer", 4, 2, 23), hurt("dwarves.bombardier", 4, 3, 28)],
+    },
+  },
+  // Carts and seesaws, three each. None with bees: they only sting in the enemy's turn, which a puzzle does not have
+  {
+    ...{ id: "riddle-boarding", map: "riddle-boarding-place", puzzle: true },
+    attacker: {
+      faction: "orcs",
+      squads: [at("orcs.basher", 3, 4), at("orcs.basher", 0, 4), at("orcs.shaman", 1, 5)],
+    },
+    defender: {
+      faction: "dwarves",
+      squads: [hurt("dwarves.bombardier", 6, 3, 6), hurt("dwarves.axeman", 5, 4, 11)],
+    },
+  },
+  {
+    ...{ id: "riddle-timetable", map: "riddle-timetable-place", puzzle: true },
+    attacker: {
+      faction: "humans",
+      squads: [at("humans.guard", 1, 1), at("humans.grenadier", 0, 1), at("humans.guard", 0, 2)],
+    },
+    defender: {
+      faction: "necromancers",
+      squads: [
+        hurt("necromancers.reaper", 5, 1, 21),
+        hurt("necromancers.reaper", 7, 1, 7),
+        hurt("necromancers.archer", 7, 0, 8),
+      ],
+    },
+  },
+  {
+    ...{ id: "riddle-express", map: "riddle-express-place", puzzle: true },
+    attacker: { faction: "orcs", squads: [at("orcs.hunter", 2, 0), at("orcs.basher", 0, 4)] },
+    defender: {
+      faction: "dwarves",
+      squads: [
+        hurt("dwarves.runesmith", 5, 2, 27),
+        hurt("dwarves.cannoneer", 7, 1, 12),
+        hurt("dwarves.marksman", 6, 0, 24),
+      ],
+    },
+  },
+  {
+    ...{ id: "riddle-counterweight", map: "riddle-counterweight-place", puzzle: true },
+    attacker: { faction: "dwarves", squads: [at("dwarves.runesmith", 2, 4), at("dwarves.bombardier", 3, 3)] },
+    defender: {
+      faction: "darkelves",
+      squads: [
+        hurt("darkelves.archer", 7, 3, 9),
+        hurt("darkelves.blade", 6, 4, 8),
+        hurt("darkelves.weaver", 3, 1, 21),
+      ],
+    },
+  },
+  {
+    ...{ id: "riddle-launch", map: "riddle-launch-place", puzzle: true },
+    attacker: {
+      faction: "necromancers",
+      squads: [at("necromancers.boneguard", 1, 1), at("necromancers.plague", 3, 5)],
+    },
+    defender: {
+      faction: "darkelves",
+      squads: [hurt("darkelves.witch", 5, 2, 22), hurt("darkelves.witch", 6, 3, 7)],
+    },
+  },
+  {
+    ...{ id: "riddle-ups-and-downs", map: "riddle-ups-and-downs-place", puzzle: true },
+    attacker: {
+      faction: "darkelves",
+      squads: [at("darkelves.nighthunter", 1, 1), at("darkelves.weaver", 0, 2)],
+    },
+    defender: {
+      faction: "necromancers",
+      squads: [
+        hurt("necromancers.reaper", 7, 1, 10),
+        hurt("necromancers.boneguard", 3, 0, 4),
+        hurt("necromancers.lich", 3, 1, 18),
+      ],
     },
   },
 ] satisfies BattleDef[];

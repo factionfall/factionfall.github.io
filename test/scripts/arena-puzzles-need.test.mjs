@@ -11,9 +11,12 @@ const needs = {
   ringSpun: ["riddle-carousel", "riddle-musical-chairs", "riddle-two-wheels"],
   groundBurnt: ["riddle-wildfire", "riddle-oil-trail", "riddle-oil-change"],
   floodCame: ["riddle-high-water", "riddle-washed-away", "riddle-sluice"],
+  // Only what rolls into somebody, a keg does not
+  obstacleRammed: ["riddle-boarding", "riddle-timetable", "riddle-express"],
+  squadTossed: ["riddle-counterweight", "riddle-launch", "riddle-ups-and-downs"],
 };
 
-test("puzzles about mushrooms, columns, turntables, oil and dams cannot be solved without them", async () => {
+test("puzzles about mushrooms, columns, turntables, oil, dams, carts and seesaws cannot be solved without them", async () => {
   const arena = await readPack(join(storiesRoot, "arena"));
   for (const [without, ids] of Object.entries(needs))
     for (const id of ids) {
