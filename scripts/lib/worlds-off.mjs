@@ -18,7 +18,7 @@ export const DOORS = [
   "ai/strategy/play.ts",
 ];
 
-/** Menu texts, by the first part of their key. */
+/** Menu texts, by the first part of their key. texts.mjs leaves them out. */
 export const TOPICS = [
   "world",
   "worldEvent",
@@ -46,12 +46,6 @@ export function closed(code) {
   ].join("\n");
 }
 
-/** A table of texts without these topics. An entry begins with its key, two spaces in, and ends before the next one. */
-export function withoutTopics(code) {
-  const entry = new RegExp(`^ {2}"(?:${TOPICS.join("|")})\\.[^"]+":[^]*?(?=^ {2}["/]|^\\})`, "gm");
-  return code.replace(entry, "");
-}
-
 /** Keys of these topics that code still asks for. */
 export const askedFor = (code) => [
   ...new Set(code.match(new RegExp(`["'\`](?:${TOPICS.join("|")})\\.[\\w$]+`, "g")) ?? []),
@@ -64,7 +58,6 @@ export const worldsOffPlugin = {
   transform(code, id) {
     const file = id.startsWith(source) ? id.slice(source.length + 1) : "";
     if (DOORS.includes(file)) return { code: closed(code), map: null };
-    if (/^i18n\/(?:de|en)\.ts$/.test(file)) return { code: withoutTopics(code), map: null };
     return null;
   },
   generateBundle(_, bundle) {

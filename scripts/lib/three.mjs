@@ -1,5 +1,5 @@
 // three.js without the parts no story can reach, as a Vite plugin for the built game: virtual reality, the shaders of materials that
-// src/view3d/ does not use, and branches of the others that are never switched on. The package is one file with all of it as texts,
+// src/view3d/ does not use, branches of the others that are never switched on, and saving things as JSON. The package is one file with all of it as texts,
 // which no bundler can leave out by itself. What remains is what the graphics card would have been given anyway.
 // Whoever needs one of these takes it off the lists here (test/scripts/three.test.mjs notices).
 
@@ -95,15 +95,37 @@ export function slim(code) {
       const text = new RegExp(`^const ${variable?.replace("$", "\\$")} = ".*";$`, "m");
       left = replaced(left, text, `const ${variable} = "";`, `${name}_${kind}`);
     }
-  return left.replace(/^((?:var|const) [\w$]+ = )(".*");$/gm, (whole, start, text) =>
-    text.includes("#if") ? `${start}${JSON.stringify(withoutDead(JSON.parse(text)))};` : whole,
-  );
+  return left.replace(/^((?:var|const) [\w$]+ = )(".*");$/gm, (_, start, text) => {
+    const shader = JSON.parse(text);
+    return `${start}${JSON.stringify(tight(shader.includes("#if") ? withoutDead(shader) : shader))};`;
+  });
 }
+
+/** `three.core.js` without writing things as JSON and reading them back: the largest methods of some classes, and nobody calls them. */
+export function withoutJson(code) {
+  const method = /^\t(?:static )?(?:to|from)JSON\([^)]*\) \{\n[\s\S]*?^\t\}\n/gm;
+  if (!method.test(code)) throw new Error("three.js looks different, scripts/lib/three.mjs finds no toJSON");
+  return code.replace(method, "");
+}
+
+/** Shaders without comments, indentation and spaces around signs. Not around + and -: `a - -b` would become `a--b`.
+ * Lines stay: `#define` and `#if` need theirs. */
+export const tight = (shader) =>
+  shader
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .split("\n")
+    .map((line) => line.replace(/\/\/.*$/, "").trim())
+    .filter(Boolean)
+    .map((line) => (line.startsWith("#") ? line : line.replace(/\s*([=*/,;(){}<>?:&|])\s*/g, "$1")))
+    .join("\n");
 
 export const threePlugin = {
   name: "factionfall-three",
   apply: "build",
   enforce: "pre",
-  transform: (code, id) =>
-    id.endsWith("/three/build/three.module.js") ? { code: slim(code), map: null } : null,
+  transform(code, id) {
+    if (id.endsWith("/three/build/three.module.js")) return { code: slim(code), map: null };
+    if (id.endsWith("/three/build/three.core.js")) return { code: withoutJson(code), map: null };
+    return null;
+  },
 };
