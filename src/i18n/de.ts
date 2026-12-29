@@ -1096,7 +1096,7 @@ export const de = {
   "event.pointWon": "{side}: ein Punkt, {points} von {needed}",
   "event.squadCrashed": "{squad}: prallt gegen {obstacle}, {damage} Schaden, noch {health}",
   "event.squadHarmed": "{squad}: {damage} Schaden ({terrain}), noch {health}",
-  "event.swarmCame": "{squad}: Die Bienen sind hinter dir her",
+  "event.swarmCame": "Die Bienen verfolgen {squad}",
   "event.swarmLeft": "{squad} ist die Bienen los",
   "event.swarmStung": "{squad}: {damage} durch Bienen, noch {health}",
   "event.poisonHurt": "{squad}: {damage} Giftschaden, noch {health}",

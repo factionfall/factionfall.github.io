@@ -15,6 +15,7 @@ All aboard, and hold on tight.
 - **Three new lessons:** the cart, the seesaw and the bees.
 - **Six new puzzles**, three with a cart and three with a seesaw.
 - **Three new plans of the enemies:** miners, acrobats and beekeepers. **Three new laws:** branch line, playground and bee season.
+- **Smarter enemies:** nobody stays on a seesaw over an edge while you can reach the other end.
 - **Easier on the battery:** the battlefield is drawn less often while you think, and not at all once you have put the phone down.
 - **Better on small phones:** the fighter whose turn it is no longer hides under the buttons.
 

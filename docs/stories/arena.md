@@ -374,6 +374,10 @@ Measured on 2026-12-27, percent won:
 | After, 240 battles each | 48 | 50 | 57, then one health less for the blade dancer: 52 | 47 | 48 | 50 |
 | 2026-12-28, each with what only it can do and 1–5 % more or less health, 120 battles each | 53 | 43 | 54 | 47 | 55 | 48 |
 | 2026-12-29, two seeds, about 250 battles each (±6) | 51 | 52 | 53 | 54 | 42 | 46 |
+| 2026-12-29, with 1.12.0, one seed, 80 battles each (±11) | 48 | 55 | 28 | 60 | 55 | 55 |
+
+The 28 % of the dark elves were mostly the seed: 53 % in 160 battles with another one, 48 % in 450 in the same eight places with other boards, 45 % in 287 in the three new places, so 46 % in 977. No value was changed. But the place matters much for them:
+73 % at the brink and 66 % on the heights, 32 % in the quarry and 20 % in the misty moor (50 to 60 battles each), where their archers see nobody.
 
 The dwarves once more with a third seed, 160 battles: 50 %, so 45 % in 410 (±5), and with 5 % more health 51 %. No value was changed: a single run of 80 battles is off by up to 11.
 

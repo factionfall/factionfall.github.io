@@ -5,6 +5,7 @@ import {
   Box3,
   ConeGeometry,
   type Group,
+  InstancedMesh,
   Mesh,
   MeshBasicMaterial,
   Scene,
@@ -133,7 +134,14 @@ export class Board {
   }
 
   private lay(): void {
-    if (this.ground) this.scene.remove(this.ground);
+    if (this.ground) {
+      this.scene.remove(this.ground);
+      // Water, thorns and craters change it many times in a battle
+      this.ground.traverse((one) => {
+        if (one instanceof Mesh) one.geometry.dispose();
+        if (one instanceof InstancedMesh) one.dispose();
+      });
+    }
     const { theme, chasms, flows } = this.options;
     const colours = { ...theme.colours, background: this.mood.background };
     this.ground = groundOf(this.map, { ...theme, colours }, (terrain) => chasms.has(terrain));
