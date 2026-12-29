@@ -507,6 +507,21 @@ export const boards = [
       { obstacle: "barrel", count: [0, 1], columns: [4, 6] },
     ],
   },
+  // Snow above the way, and enough things that make a noise: who is below it when somebody strikes the gong?
+  {
+    id: "snow-slope",
+    ...{ columns: 14, rows: 10, ground: "snow" },
+    features: [
+      {
+        ...{ terrain: "snowfield-down", turned: "snowfield-up" },
+        ...{ count: [2, 2], size: [2, 4], columns: [4, 6] },
+      },
+      { obstacle: "gong", count: [1, 1], columns: [4, 6] },
+      { obstacle: "barrel", count: [1, 2], columns: [4, 6] },
+      { terrain: "abyss", count: [1, 1], size: [1, 2], columns: [4, 6] },
+      { terrain: "ice", count: [0, 1], size: [2, 3], columns: [4, 6] },
+    ],
+  },
   // Two gorges with a bridge each, and firm ground around them: is the short way worth it while somebody stands at the post?
   {
     id: "gorge",
@@ -1187,6 +1202,7 @@ export const ladder = {
       "fun-fair",
       "bee-garden",
       "gorge",
+      "snow-slope",
     ],
   },
   // From battle 3 on: before that every gem is needed for the army. The prizes follow how rarely it happens by itself
@@ -1293,6 +1309,7 @@ export const ladder = {
           "fun-fair",
           "bee-garden",
           "gorge",
+          "snow-slope",
         ],
         joins: [],
         reward: gems(13),
@@ -1384,6 +1401,7 @@ export const ladder = {
         "fun-fair",
         "bee-garden",
         "gorge",
+        "snow-slope",
       ],
       joins: [],
       reward: gems(9),
@@ -1463,6 +1481,7 @@ export const ladder = {
         "fun-fair",
         "bee-garden",
         "gorge",
+        "snow-slope",
       ],
       joins: [],
       reward: gems(13),

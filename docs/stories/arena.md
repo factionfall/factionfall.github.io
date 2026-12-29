@@ -199,6 +199,7 @@ Look at some: `npm run ladder -- --boards --faction orcs --steps 5 --games 3`.
 | The fun fair | 14 × 10 | Who comes to the other end of the seesaw, and what lies behind whoever stands on it? |
 | The bee garden | 14 × 10 | Who is nearest when a hive breaks, and how far is it to the pond? |
 | The gorge | 14 × 10 | Is the short way worth it while somebody can get to the post? |
+| The snowy slope | 14 × 10 | Who is below it when somebody strikes the gong? |
 | Coliseum | 17 × 10 | Everything at once |
 
 **Spikes** on the ramparts, in the field of pillars and in the coliseum: 8 health for whoever is pushed in or ends a turn there, as much as a blow. Slow to cross.
@@ -312,6 +313,8 @@ are thrown back in each battle. Battle 9 (2 of 6) is too hard there and does not
 **The bee garden** (wherever the fun fair is): two or three hives, a pond and a thicket for each side. Measured on 2026-12-29, battles 5, 7 and 9, everything unlocked: 15 of 18 won after about 7 rounds, bees go for somebody 6.2 times in each battle and sting 5.7 times. With two ponds for each side they stung only 2.6 times.
 
 **The gorge** (wherever the bee garden is): a hole with a rope bridge for each side. Measured on 2026-12-29, battles 5, 7 and 9, everything unlocked: 10 of 14 won after about 8 rounds, 1.9 bridges fall in each battle.
+
+**The snowy slope** (wherever the gorge is): two slopes, a gong and kegs for each side. Measured on 2026-12-29, battles 5, 7 and 9, everything unlocked: 10 of 13 won, 3.2 avalanches in each battle.
 
 **The edge** turns into lava from round 10 on (7 health), ring by ring. Until 0.29.0 it was round 8, which was too early for the maintainer; the law "closing in" went from round 5 to 7 with it.
 With round 10, battles 7 and 11, 24 battles: the longest took 15 rounds, 10 won. Before, with round 8, measured on 2026-12-26, battles 7 and 11, both sides "normal", 24 battles with the same seeds: the longest took 12 rounds

@@ -88,7 +88,11 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
         const seesaw = onSeesaw && pack.terrain.find(({ tosses }) => tosses).id;
         const over =
           name === "bridge" && column > 2 && column < 6 && (row === 2 ? "hangs" : row > 0 && "chasm");
-        const special = seesaw || (over && pack.terrain.find((one) => one[over]).id);
+        const snowy = name === "avalanche" && row === 1 && column > 1 && column < 5 && "slips";
+        const special =
+          seesaw ||
+          (snowy && pack.terrain.find((one) => one[snowy]).id) ||
+          (over && pack.terrain.find((one) => one[over]).id);
         const ground = special || (onTrack ? pack.terrain.find(({ guides }) => guides).id : usual);
         board.set(hexKey(hex), { hex, terrain: ground, height: column === 6 ? 1 : 0 });
       }
@@ -126,6 +130,7 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
     const blow = { type: "squadHit", squad: "a1", target: "d1", counter: false, absorbed: 0 };
     const own = { squad: "a1", target: "a2", ability: 0 };
     const barrel = fromOffset(3, 2);
+    const slope = pack.terrain.find(({ slips }) => slips)?.slips;
     const spiked = pack.obstacles?.find(({ crash }) => crash);
     const engine = pack.obstacles?.find(({ fires }) => fires);
     const vat = pack.obstacles?.find(({ blast }) => blast?.poison);
@@ -291,6 +296,21 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
           ...{ type: "squadBounced", squad: "d1", by: null, obstacle: cap?.id, hex: barrel, lost: false },
           ...{ from: goal, to: fromOffset(1, 2) },
         },
+      ],
+      avalanche: [
+        {
+          type: "snowSlid",
+          changed: [
+            ...[2, 3, 4].map((column) => ({ hex: fromOffset(column, 1), to: slope?.leaves })),
+            ...[2, 3, 4, 5].flatMap((column) =>
+              [2, 3].map((row) => ({ hex: fromOffset(column, row), to: slope?.buries })),
+            ),
+          ],
+        },
+        ...["a1", "d1"].map((squad) => ({
+          ...{ type: "squadHarmed", squad, terrain: slope?.buries },
+          ...{ damage: 6, absorbed: 0, health: 9 },
+        })),
       ],
       bridge: [
         {

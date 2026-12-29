@@ -108,6 +108,7 @@ export function previewMarks(battle: BattleState, foreseen: readonly Foreseen[])
         break;
       case "leverPulled":
       case "floodCame":
+      case "snowSlid":
         area.push(...event.changed.map(({ hex }) => hex));
         break;
       case "obstacleBroken":

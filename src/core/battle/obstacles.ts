@@ -4,6 +4,7 @@ import type { BattleEvent, RuleError } from "../commands.ts";
 import { distance, type Hex, type HexKey, hexKey, line, neighbours, sameHex } from "../hex.ts";
 import { obstacleDef, type Rules, terrainDef } from "../rules.ts";
 import { burstDamageOf, shootsTo } from "./attack.ts";
+import { letGo } from "./avalanche.ts";
 import { bedsOf, release } from "./beds.ts";
 import { sound } from "./boom.ts";
 import { dropBridges, heldBy } from "./bridge.ts";
@@ -254,6 +255,8 @@ type Area = {
   readonly middle?: Hex;
   /** Rotten ground does not survive it. */
   readonly shakes?: boolean;
+  /** Snow on a slope does not stay where it is. */
+  readonly loud?: boolean;
 };
 
 /** The obstacle on this hex goes off. */
@@ -303,7 +306,7 @@ export function explode(rules: Rules, before: BattleState, squad: Squad, first: 
       const damage = (other: Squad) => (attack > 0 ? burstDamageOf(rules, before, other, attack) : 0);
       const shakes = attack > 0 && !shocks;
       const more = { ...(burn && { burn }), ...(poison && { poison }), ...(to && { to }) };
-      areas.push({ hexes: reached, damage, shakes, middle: hex, ...more });
+      areas.push({ hexes: reached, damage, shakes, loud: attack > 0, middle: hex, ...more });
       events.push({
         ...{ type: "obstacleBurst", squad: squad.id, obstacle, hex, hexes: reached, shot },
         ...(attack === 0 && { gentle: true }),
@@ -358,6 +361,13 @@ export function explode(rules: Rules, before: BattleState, squad: Squad, first: 
     battle = after.battle;
     events.push(...after.events);
   }
+  const slid = letGo(
+    rules,
+    battle,
+    areas.flatMap(({ hexes, loud }) => (loud ? hexes : [])),
+  );
+  battle = slid.battle;
+  events.push(...slid.events);
   if (!broken) return { battle, events };
   // The water needs longer than the blast
   const flooded = release(rules, battle, squad.id);

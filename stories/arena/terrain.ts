@@ -62,6 +62,17 @@ export const terrain = [
   { id: "cart-rails", moveCost: 1, guides: true },
   // Two hexes with one plank over them. Three hexes are over anybody's head, and into any hole behind them
   { id: "swing-board", moveCost: 1, tosses: 3 },
+  // Quiet, or it comes down. Less than a blow, but for everybody in its way at once, and out of the snow it is a long walk
+  {
+    id: "snowfield-down",
+    moveCost: 1,
+    slips: { to: 5, distance: 3, harm: 6, leaves: "snow", buries: "drifts" },
+  },
+  {
+    id: "snowfield-up",
+    moveCost: 1,
+    slips: { to: 2, distance: 3, harm: 6, leaves: "snow", buries: "drifts" },
+  },
   // Over a chasm, and only two ropes hold it: a short cut for whoever trusts everybody near its posts
   { id: "rope-bridge", moveCost: 1, hangs: "abyss" },
   // Where a stone has come down: slow, but whoever crouches in it is harder to hit

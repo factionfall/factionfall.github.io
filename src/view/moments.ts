@@ -258,6 +258,7 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
         add("break", IMPACT, null, event.hexes[Math.floor((event.hexes.length * part) / 3)] ?? null);
       return;
     case "floodCame":
+    case "snowSlid":
       add("roll", 0, null, event.changed[0]?.hex ?? null);
       for (const { hex } of event.changed) add("push", IMPACT / 2, null, hex);
       return;

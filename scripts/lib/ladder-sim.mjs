@@ -283,7 +283,7 @@ export function playStep(rules, def, { player, ...options }) {
   return { faction, step, won: winner === "attacker", round, left, slowest, events, wagers };
 }
 
-/** One sign for each hex: `.` ground, `a` and `d` squads, `~` slow, `=` slippery, `w` wet, `!` fierce, `+` heals, `*` has a gift, `%` gives way, `@` gate, `>` current, `/` rails, `_` seesaw or bridge, `o` circle, `x` closed, capitals obstacles. */
+/** One sign for each hex: `.` ground, `a` and `d` squads, `~` slow, `=` slippery, `w` wet, `!` fierce, `+` heals, `*` has a gift, `%` gives way, `@` gate, `>` current or slope, `/` rails, `_` seesaw or bridge, `o` circle, `x` closed, capitals obstacles. */
 export function boardText(rules, { board, obstacles, squads, goal }) {
   const fields = Object.entries(board);
   const ground = ({
@@ -299,10 +299,11 @@ export function boardText(rules, { board, obstacles, squads, goal }) {
     guides,
     tosses,
     hangs,
+    slips,
   }) =>
     moveCost === null
       ? "x"
-      : flows
+      : flows || slips
         ? ">"
         : tosses || hangs
           ? "_"

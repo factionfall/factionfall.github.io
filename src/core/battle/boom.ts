@@ -5,6 +5,7 @@ import type { ObstacleDef } from "../../story/types.ts";
 import type { BattleEvent, RuleError } from "../commands.ts";
 import { distance, type Hex, hexKey, line } from "../hex.ts";
 import type { Rules } from "../rules.ts";
+import { letGo } from "./avalanche.ts";
 import { moveAlong, wayFrom } from "./shove.ts";
 import { type BattleState, findSquad, isStanding, type Squad } from "./state.ts";
 import { holdsOut } from "./wind.ts";
@@ -35,6 +36,15 @@ export function sound(
     battle = moved.battle;
     if (moved.path.length > 1) events.push({ type: "squadCarried", squad: id, path: moved.path });
     events.push(...moved.events);
+  }
+  // A lodestone only hums
+  if (!pulls) {
+    const heard = Object.values(before.board).flatMap((field) =>
+      distance(field.hex, hex) <= radius ? [field.hex] : [],
+    );
+    const slid = letGo(rules, battle, heard);
+    battle = slid.battle;
+    events.push(...slid.events);
   }
   if (events.length === 0) return "noEffect";
   return { battle, events: [{ type: "boomSounded", ...sounded }, ...events] };

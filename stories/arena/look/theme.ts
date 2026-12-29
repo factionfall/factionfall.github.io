@@ -93,6 +93,9 @@ export const theme = {
       other: "#6a6056",
     },
     "swing-board": { fill: "#b89a68", line: "#e04848", surface: "drifted", other: "#a08656" },
+    // Bluer than the snow around it, and nothing on it: the arrows have to be seen, which say where it will go
+    "snowfield-down": { fill: "#b8d0f4", line: "#d8383a", surface: "soft", other: "#98b8ec" },
+    "snowfield-up": { fill: "#b8d0f4", line: "#d8383a", surface: "soft", other: "#98b8ec" },
     "rope-bridge": { fill: "#9a6c3c", line: "#5a3a1e", other: "#83582e" },
     "bed-up": {
       fill: "#a08a68",

@@ -126,6 +126,7 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
     case "engineFired":
       return afterFiring(battle, event);
     case "floodCame":
+    case "snowSlid":
       return afterFlood(battle, event);
     case "ringSpun":
       return afterSpin(battle, event);

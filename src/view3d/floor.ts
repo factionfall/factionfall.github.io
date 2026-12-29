@@ -19,6 +19,8 @@ export type Kinds = {
   readonly rails: ReadonlySet<string>;
   /** Two of them belong together. */
   readonly seesaws: ReadonlySet<string>;
+  /** Snow that can come down, and which way. */
+  readonly slopes: Flows;
   /** Planks and ropes over a chasm. */
   readonly hanging: ReadonlySet<string>;
 };
@@ -39,16 +41,17 @@ export function kindsOf(terrain: readonly TerrainDef[]): Kinds {
     flows,
     rails: idsOf(({ guides }) => guides),
     seesaws: idsOf(({ tosses }) => tosses),
+    slopes: new Map(terrain.flatMap(({ id, slips }) => (slips ? [[id, slips.to]] : []))),
     hanging: idsOf(({ hangs }) => hangs),
   };
 }
 
 /** `gust`: where the wind blows to at the end of the round. Null: it is calm. */
 export function floorOf(fields: FieldMap, look: Look, kinds: Kinds, gust: number | null): Group {
-  const { chasms, flows, rails, seesaws, hanging } = kinds;
+  const { chasms, flows, rails, seesaws, slopes, hanging } = kinds;
   const ground = groundOf(fields, look, (terrain) => chasms.has(terrain) || hanging.has(terrain));
   const above: readonly (InstancedMesh | null)[] = [
-    arrowsOf(fields, look, flows),
+    arrowsOf(fields, look, new Map([...flows, ...slopes])),
     railsOf(fields, rails),
     seesawsOf(fields, look, seesaws),
     bridgesOf(fields, look, hanging),

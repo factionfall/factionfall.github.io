@@ -249,6 +249,13 @@ const places = {
     sky: { above: "#a8d4ec", side: "#fff0c0", below: "#56683c", strength: 114 },
     air: [{ ...pollen, colours: ["#ffe27a", "#fff6d0"] }],
   },
+  // Early sun on fresh snow, and everything glitters
+  "snow-slope": {
+    ...{ background: "#2c3e60", haze: "#d8e6ff" },
+    sun: { colour: "#ffe6cc", from: [16, 20, 12], strength: 102 },
+    sky: { above: "#a4c4f4", side: "#f0dce4", below: "#6a7690", strength: 108 },
+    air: [{ ...pollen, colours: ["#ffffff", "#e4f0ff"] }],
+  },
   // High up in the wind, and clouds below the bridges
   gorge: {
     ...{ background: "#22304a", haze: "#c8d8f0" },

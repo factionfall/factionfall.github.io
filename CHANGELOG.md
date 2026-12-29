@@ -6,6 +6,8 @@ What changes for players, newest version first.
 
 - **Rope bridges:** a short cut over a gorge. Whoever stands beside a post can cut the ropes instead of attacking, and everybody on the bridge falls, friend and foe. Fire and blasts do the same.
 - **The gorge**, a new place in free battles and in some battles of the league.
+- **Avalanches:** if something blows up beside a snowy slope, or somebody strikes a gong there, the snow comes down in the direction of the arrows. It hurts everybody in its way and takes them along, over the edge if there is one. Whoever defends stays.
+- **The snowy slope**, the second new place.
 
 ## 1.12.0 – 2026-12-29
 

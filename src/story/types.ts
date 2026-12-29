@@ -91,6 +91,16 @@ export type TerrainDef = {
   // The dry bed of a river: as soon as something that `holds` the water back breaks, all of it on the board turns into this terrain, and
   // whoever stands there is taken along if it `flows`. Everybody can stand on either
   readonly fills?: string;
+  // Snow on a slope: a blast or a gong on it or beside it brings down all of it that hangs together, `distance` hexes far to one side (as for
+  // `flows`), or until higher ground, an edge or a hex that nobody can enter. Everybody in its way loses `harm` health and is taken along,
+  // unless they defend or are `steady`. The slope is `leaves` afterwards, and the hexes below it `buries`: everybody can stand on both
+  readonly slips?: {
+    readonly to: number;
+    readonly distance: number;
+    readonly harm: number;
+    readonly leaves: string;
+    readonly buries: string;
+  };
   // Rails: whatever `rides` follows them, as long as the next hex of them lies ahead, straight on or half a turn of 60 degrees
   // to either side. Everybody can stand on them, and they do nothing else
   readonly guides?: true;

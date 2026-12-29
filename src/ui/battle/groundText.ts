@@ -58,7 +58,7 @@ const standingNotes = ({ leads, fierce, slippery, guides, tosses, hangs }: Terra
 
 const changingNotes = (
   { texts }: StoryPack,
-  { spreads, burns, wet, melts, steams, fills }: TerrainDef,
+  { spreads, burns, wet, melts, steams, fills, slips }: TerrainDef,
 ): string[] => [
   ...(spreads
     ? [
@@ -70,6 +70,15 @@ const changingNotes = (
     : []),
   ...(burns ? [t("field.burns")] : []),
   ...(fills ? [t("field.fills", { terrain: storyText(texts, `terrain.${fills}`) })] : []),
+  ...(slips
+    ? [
+        t("field.slips", {
+          hexes: slips.distance,
+          harm: slips.harm,
+          terrain: storyText(texts, `terrain.${slips.buries}`),
+        }),
+      ]
+    : []),
   ...(wet ? [t("field.wet")] : []),
   ...(steams ? [t("field.steams")] : []),
   ...(melts ? [t("field.melts")] : []),

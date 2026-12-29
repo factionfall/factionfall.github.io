@@ -257,6 +257,19 @@ function checkValues(pack) {
     if (moveCost === null || Object.keys(more).length > 0)
       problems.push(`terrain.${id}: a bridge does nothing else, and everybody can enter it`);
   }
+  for (const { id, moveCost, slips, cover: _, ...more } of terrain) {
+    if (!slips) continue;
+    const { to, distance, harm, leaves, buries } = slips;
+    if (!(to >= 0 && to < 6) || ![to, distance, harm].every(Number.isSafeInteger) || distance < 1 || harm < 1)
+      problems.push(`terrain.${id}: slips ${distance} hexes to ${to} with harm ${harm}`);
+    for (const next of [leaves, buries]) {
+      const found = terrain.find((other) => other.id === next);
+      if (!found || found.moveCost === null || found.slips)
+        problems.push(`terrain.${id}: becomes "${next}", where nobody can stand or which slips again`);
+    }
+    if (moveCost === null || Object.keys(more).length > 0)
+      problems.push(`terrain.${id}: a slope does nothing else, and everybody can enter it`);
+  }
   for (const { id, moveCost, chasm } of terrain) {
     if (chasm && moveCost !== null) problems.push(`terrain.${id}: a chasm needs the moveCost null`);
   }
@@ -975,7 +988,7 @@ function checkBoard(board, pack) {
   if (!cost(ground)) problems.push(`${at}: nobody can stand on "${ground}"`);
   // A dry bed is as good as the current that it will be
   const groundOf = (id) => pack.terrain.find((terrain) => terrain.id === id);
-  const flowsOf = (id) => groundOf(groundOf(id)?.fills ?? id)?.flows;
+  const flowsOf = (id) => groundOf(id)?.slips ?? groundOf(groundOf(id)?.fills ?? id)?.flows;
   for (const feature of features) {
     const { terrain, obstacle, height, turned, carries, count, size = [1, 1], columns: where } = feature;
     if (feature.stamp) {

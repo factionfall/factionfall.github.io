@@ -38,6 +38,7 @@ export default {
     { id: "track", moveCost: 1, guides: true },
     { id: "rocker", moveCost: 1, tosses: 3 },
     { id: "gangway", moveCost: 1, hangs: "shaft" },
+    { id: "heap", moveCost: 1, slips: { to: 0, distance: 3, harm: 4, leaves: "deck", buries: "rubble" } },
   ],
   // One for each value of the catalogue
   obstacles: [
@@ -511,6 +512,7 @@ export default {
       "terrain.track": "Track",
       "terrain.rocker": "Rocker",
       "terrain.gangway": "Gangway",
+      "terrain.heap": "Heap of scrap",
       "terrain.charger": "Charger",
       "terrain.dynamo": "Coil",
       "terrain.pad": "Repair pad",
@@ -636,6 +638,7 @@ export default {
       "terrain.track": "Gleis",
       "terrain.rocker": "Wippbrett",
       "terrain.gangway": "Hängesteg",
+      "terrain.heap": "Schrotthaufen",
       "terrain.charger": "Ladestation",
       "terrain.dynamo": "Spule",
       "terrain.pad": "Werkstattmatte",

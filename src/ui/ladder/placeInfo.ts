@@ -74,6 +74,7 @@ export function placeInfo(
     ...(board?.wind ? [t("ladder.wind", { rounds: board.wind.every, hexes: board.wind.force })] : []),
     ...THINGS.flatMap(([key, is]) => (thing(is) ? [t(key)] : [])),
     ...(ground(({ tosses }) => tosses) ? [t("ladder.tosses")] : []),
+    ...(ground(({ slips }) => slips) ? [t("ladder.slips")] : []),
     ...(ground(({ grants }) => grants) ? [t("ladder.grants")] : []),
     ...(fierce?.fierce
       ? [

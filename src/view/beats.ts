@@ -193,6 +193,7 @@ function belongsTo(lead: BattleEvent, next: BattleEvent | undefined): boolean {
   if (
     lead.type === "leverPulled" ||
     lead.type === "stonesFell" ||
+    lead.type === "snowSlid" ||
     lead.type === "groundTurned" ||
     lead.type === "groundGrew"
   )
@@ -240,6 +241,7 @@ function durationOf(event: BattleEvent): number {
     case "groundBroke":
     case "bridgeFell":
     case "stonesFell":
+    case "snowSlid":
     case "omenFell":
     case "orderGiven":
     case "waveCame":
@@ -407,6 +409,7 @@ export function frameOf(beat: Beat, time: number): Frame {
         break;
       case "groundTurned":
       case "floodCame":
+      case "snowSlid":
       case "groundGrew":
         area.push(...event.changed.map(({ hex }) => hex));
         break;
