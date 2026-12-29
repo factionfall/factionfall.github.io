@@ -36,6 +36,24 @@ const lamps: readonly StampDef[] = [
   { at: [3, 3], obstacle: "mirror-down" },
 ];
 
+/** The same, small enough for any place: for plans and laws. */
+const footbridge: readonly StampDef[] = [
+  ...[0, 1].flatMap((q) => [
+    { at: [q, 0] as const, terrain: "rope-bridge" },
+    { at: [q, -1] as const, terrain: "abyss" },
+    { at: [q, 1] as const, terrain: "abyss" },
+  ]),
+  { at: [-1, 1], obstacle: "bridge-post" },
+];
+const pool: readonly StampDef[] = [0, 1].flatMap((r) => [
+  { at: [0, r] as const, terrain: "raft-east", turned: { terrain: "raft-west" } },
+  ...[1, 2].map((q) => ({ at: [q, r] as const, terrain: "deep-water" })),
+]);
+const lamp: readonly StampDef[] = [
+  { at: [0, 0], obstacle: "sun-lamp-east", turned: { obstacle: "sun-lamp-west" } },
+  { at: [2, 0], obstacle: "mirror-up" },
+];
+
 export const boards = [
   // One against one: a keg within reach of both
   {
@@ -891,6 +909,20 @@ export const ladder = {
         { terrain: "shallows", count: [1, 1], size: [1, 2], columns: [3, 5] },
       ],
     },
+    // And with bridges, snow, rafts and light
+    { id: "narrow-ways", features: [{ stamp: footbridge, count: [1, 1], columns: [3, 6] }] },
+    {
+      id: "heavy-snow",
+      features: [
+        {
+          ...{ terrain: "snowfield-down", turned: "snowfield-up" },
+          ...{ count: [1, 2], size: [2, 3], columns: [4, 6] },
+        },
+        { obstacle: "gong", count: [1, 1], columns: [4, 6] },
+      ],
+    },
+    { id: "ferry-service", features: [{ stamp: pool, count: [1, 1], columns: [3, 6] }] },
+    { id: "limelight", features: [{ stamp: lamp, count: [1, 1], columns: [3, 6] }] },
     // Everybody comes hurt, and there is something to be done about it everywhere
     {
       ...{ id: "field-hospital", wounds: 25 },
@@ -1135,6 +1167,40 @@ export const ladder = {
         features: [
           { obstacle: "beehive", count: [1, 2], columns: [4, 6] },
           { terrain: "shallows", count: [1, 1], size: [1, 2], columns: [3, 5] },
+        ],
+      },
+      // Four with ways and ground that do not stay as they are
+      {
+        id: "rope-cutters",
+        roles: [SHOOTER, GUARD, FAR_SHOOTER, GUARD, SHOOTER, SKIRMISHER, CHAMPION],
+        features: [
+          { stamp: footbridge, count: [1, 1], columns: [3, 6] },
+          { obstacle: "barrel", count: [1, 1], columns: [4, 6] },
+        ],
+      },
+      {
+        id: "mountaineers",
+        roles: [CHAMPION, GUARD, SHOOTER, FIGHTER, SPECIALIST, GUARD, CHAMPION],
+        features: [
+          {
+            ...{ terrain: "snowfield-down", turned: "snowfield-up" },
+            ...{ count: [1, 2], size: [2, 3], columns: [4, 6] },
+          },
+          { obstacle: "gong", count: [1, 1], columns: [4, 6] },
+          { obstacle: "barrel", count: [0, 1], columns: [4, 6] },
+        ],
+      },
+      {
+        id: "raftsmen",
+        roles: [CHAMPION, SHOOTER, SKIRMISHER, CHAMPION, SHOOTER, FIGHTER, CASTER],
+        features: [{ stamp: pool, count: [1, 1], columns: [3, 6] }],
+      },
+      {
+        id: "lamplighters",
+        roles: [GUARD, SPECIALIST, FAR_SHOOTER, GUARD, SKIRMISHER, CASTER, FIGHTER],
+        features: [
+          { stamp: lamp, count: [1, 1], columns: [3, 6] },
+          { obstacle: "crates", count: [0, 1], columns: [4, 6] },
         ],
       },
       // Whatever somebody has built up, now they have to find its weakness

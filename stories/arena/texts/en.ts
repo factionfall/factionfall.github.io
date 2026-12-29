@@ -861,6 +861,18 @@ export const en = {
   "doctrine.beekeepers": "Beekeepers",
   "doctrine.beekeepers.info":
     "They bring beehives and shoot at them when you are the nearest. Keep your distance, or remember the way to the pond.",
+  "doctrine.rope-cutters": "Rope cutters",
+  "doctrine.rope-cutters.info":
+    "They bring a gorge with a rope bridge, and shooters. Do not end your turn on the bridge while one of them can get to a post.",
+  "doctrine.mountaineers": "Mountaineers",
+  "doctrine.mountaineers.info":
+    "They bring snowy slopes and a gong. Do not stay below the slope: the arrows show where the snow will slide.",
+  "doctrine.raftsmen": "Raftsmen",
+  "doctrine.raftsmen.info":
+    "They bring a pond with a raft. Count along when it will land on your side, and keep away from the shore if they can push.",
+  "doctrine.lamplighters": "Lamplighters",
+  "doctrine.lamplighters.info":
+    "They bring a lamp and mirrors, and turn them as soon as you stand where the beam would go. Be at the mirror first.",
   "doctrine.mirror": "Mirror image",
   "doctrine.mirror.info": "They come with the same roles as you. What would work best against your own army?",
   "doctrine.swarm": "Swarm",
@@ -990,6 +1002,18 @@ export const en = {
   "law.bee-season": "Bee season",
   "law.bee-season.info":
     "There are beehives in every place, and a pond is never far. When a hive breaks, the bees go for whoever is nearest.",
+  "law.narrow-ways": "Narrow ways",
+  "law.narrow-ways.info":
+    "A gorge runs across every battlefield, with a rope bridge over it. Whoever stands at the post can cut it loose.",
+  "law.heavy-snow": "Heavy snow",
+  "law.heavy-snow.info":
+    "Loose snow lies on a slope on every battlefield, and a gong is never far. Any bang sets off an avalanche.",
+  "law.ferry-service": "Ferry service",
+  "law.ferry-service.info":
+    "On every battlefield a raft drifts over deep water. Whoever is shoved in is lost.",
+  "law.limelight": "Limelight",
+  "law.limelight.info":
+    "There are lamps and mirrors on every battlefield. Whoever stands in the beam at the end of a round gets burnt.",
   "law.field-hospital": "Field hospital",
   "law.field-hospital.info":
     "Everybody begins each battle with a quarter less health, but there are healing trees and springs everywhere.",

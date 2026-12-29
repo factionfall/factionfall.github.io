@@ -864,6 +864,18 @@ export const de = {
   "doctrine.beekeepers": "Imker",
   "doctrine.beekeepers.info":
     "Sie bringen Bienenstöcke mit und schießen darauf, wenn du am nächsten stehst. Halte Abstand, oder merk dir den Weg zum Teich.",
+  "doctrine.rope-cutters": "Seilkapper",
+  "doctrine.rope-cutters.info":
+    "Sie bringen eine Schlucht mit Hängebrücke und Schützen mit. Beende deinen Zug nicht auf der Brücke, solange einer von ihnen an einen Pfosten kommt.",
+  "doctrine.mountaineers": "Bergsteiger",
+  "doctrine.mountaineers.info":
+    "Sie bringen Schneehänge und einen Gong mit. Bleib nicht unter dem Hang stehen: Die Pfeile zeigen, wohin der Schnee rutscht.",
+  "doctrine.raftsmen": "Flößer",
+  "doctrine.raftsmen.info":
+    "Sie bringen einen Teich mit einem Floß mit. Zähl mit, wann es bei dir anlegt, und halte dich vom Ufer fern, wenn sie stoßen können.",
+  "doctrine.lamplighters": "Lampenträger",
+  "doctrine.lamplighters.info":
+    "Sie bringen eine Lampe und Spiegel mit und drehen sie, sobald du auf dem Weg des Strahls stehst. Sei zuerst am Spiegel.",
   "doctrine.mirror": "Spiegelbild",
   "doctrine.mirror.info":
     "Sie kommen mit denselben Rollen wie du. Was wäre gegen deine eigene Armee das beste Mittel?",
@@ -998,6 +1010,18 @@ export const de = {
   "law.bee-season": "Bienenzeit",
   "law.bee-season.info":
     "Auf jedem Kampfplatz stehen Bienenstöcke, und ein Teich ist nie weit. Bricht ein Stock, verfolgen die Bienen den Nächsten.",
+  "law.narrow-ways": "Schmale Wege",
+  "law.narrow-ways.info":
+    "Über jeden Kampfplatz zieht sich eine Schlucht, und darüber führt eine Hängebrücke. Wer am Pfosten steht, kann sie kappen.",
+  "law.heavy-snow": "Starker Schneefall",
+  "law.heavy-snow.info":
+    "Auf jedem Kampfplatz liegt loser Schnee am Hang, und ein Gong ist nie weit. Jeder Knall löst eine Lawine aus.",
+  "law.ferry-service": "Fährbetrieb",
+  "law.ferry-service.info":
+    "Auf jedem Kampfplatz treibt ein Floß über tiefes Wasser. Wer hineingestoßen wird, ist verloren.",
+  "law.limelight": "Rampenlicht",
+  "law.limelight.info":
+    "Auf jedem Kampfplatz stehen Lampen und Spiegel. Wer am Ende einer Runde im Strahl steht, verbrennt sich.",
   "law.field-hospital": "Feldlazarett",
   "law.field-hospital.info":
     "Alle beginnen jeden Kampf mit einem Viertel weniger Leben, aber überall gibt es Heilbäume und Quellen.",

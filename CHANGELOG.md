@@ -13,6 +13,8 @@ What changes for players, newest version first.
 - **The hall of mirrors**, the fourth new place.
 - **Four new lessons:** the rope bridge, the avalanche, the raft and the light.
 - **Nine new puzzles**, three each with bridges, avalanches and mirrors.
+- **Four new plans of the enemies:** rope cutters, mountaineers, raftsmen and lamplighters. **Four new laws:** narrow ways, heavy snow, ferry service and limelight.
+- The computer does not stay on a bridge while an enemy can get to its post, keeps away from slopes beside a gong, and uses rafts to get to you.
 
 ## 1.12.0 – 2026-12-29
 

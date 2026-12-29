@@ -86,6 +86,8 @@ Since 0.45.0 deep freeze (one or two frost pots for each army), magnetism (a lod
   fire as oil, 4.1 turns, 0.9 floods per battle. The laws grease, whirligig and spring tide, battles 3 and 5 in the first division: 11 of 12, 13 of 14 and 13 of 13 won; 4.4 burnt, 1.4 turns, 1.0 floods that carry 23 along.
 - **Carts, seesaws and bees as plans and laws** (2026-12-29): the plans miners, acrobats and beekeepers, battles 7, 9 and 10, both sides as `npm run ladder` has them: 13 of 15, 15 of 17 and 11 of 15 won; 1.7 are rammed, 2.9 thrown off a seesaw, 4.4 stings per battle.
   The laws branch line, playground and bee season, battles 3 and 5 in the first division: 8, 9 and 8 of 11 won; 0.6 rammed, 3.3 thrown, 2.0 stings.
+- **Bridges, snow, rafts and light as plans and laws** (2026-12-29): the plans rope cutters, mountaineers, raftsmen and lamplighters, battles 7 and 9: 11 of 19, 6 of 6, 5 of 6 and 5 of 6 won; 1.4 to 1.9 bridges fall, 2 avalanches come down, rafts drift 8 times, 3.5 mirrors are turned per battle.
+  The laws narrow ways, heavy snow, ferry service and limelight, battles 3 and 5 in the first division: 9 of 13, 5 of 6, 5 of 6 and 6 of 6 won. They bring small versions that fit on five of six places; the smallest boards go without.
 - **A law for one battle** (`twists`): from battle 4 on in 35 of 100 battles, one of the laws of the leagues. Plans and laws together, battles 5, 7, 9, 10 and 11, both sides "normal": 17 of 30 won.
 - **Another way to win**: circles, altars, and captains (§2).
 
