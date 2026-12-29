@@ -10,6 +10,7 @@ const runes = { m: "rune-might", v: "rune-ward", c: "crater" };
 const red = { d: "sand", e: "red-sand" };
 const pond = { g: "moss", a: "shallows" };
 const river = { b: "bed-down" };
+const works = { r: "cart-rails", w: "swing-board" };
 
 export const maps = [
   // The tutorial. A barrel in the middle of whoever comes, and two holes that leave a way between them
@@ -289,6 +290,48 @@ export const maps = [
       "m0 m0 m0 m0 x0 x0 m0 m0 m0 m0",
     ],
     obstacles: [{ obstacle: "river-dam", column: 2, row: 2 }],
+  },
+  // Between the holes there is only the track, and where it bends another one lies straight ahead
+  {
+    id: "drill-track",
+    legend: { m: legend.m, x: legend.x, r: works.r },
+    rows: [
+      "m0 m0 m0 m0 x0 x0 m0 m0 m0 m0 m0",
+      "m0 m0 m0 m0 x0 x0 m0 m0 m0 m0 m0",
+      "m0 m0 m0 r0 r0 r0 r0 x0 m0 m0 m0",
+      "m0 m0 m0 m0 x0 x0 r0 m0 m0 m0 m0",
+      "m0 m0 m0 m0 x0 x0 m0 m0 m0 m0 m0",
+    ],
+    obstacles: [{ obstacle: "mine-cart", column: 3, row: 2 }],
+  },
+  // Two seesaws are the only bridges, and three hexes behind each is a hole
+  {
+    id: "drill-planks",
+    legend: { g: legend.g, x: legend.x, w: works.w },
+    rows: [
+      "g0 g0 g0 g0 x0 x0 g0 g0 g0 g0 g0",
+      "g0 g0 g0 g0 w0 w0 g0 g0 x0 g0 g0",
+      "g0 g0 g0 g0 x0 x0 g0 g0 g0 g0 g0",
+      "g0 g0 g0 g0 w0 w0 g0 g0 x0 g0 g0",
+      "g0 g0 g0 g0 x0 x0 g0 g0 g0 g0 g0",
+    ],
+  },
+  // They come past the hives, and the pond is on this side
+  {
+    id: "drill-hives",
+    legend: { g: legend.g, a: pond.a },
+    rows: [
+      "g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0",
+      "g0 g0 a0 g0 g0 g0 g0 g0 g0 g0 g0",
+      "g0 g0 a0 g0 g0 g0 g0 g0 g0 g0 g0",
+      "g0 g0 a0 g0 g0 g0 g0 g0 g0 g0 g0",
+      "g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0",
+    ],
+    obstacles: [
+      { obstacle: "beehive", column: 7, row: 1 },
+      { obstacle: "beehive", column: 6, row: 2 },
+      { obstacle: "beehive", column: 7, row: 3 },
+    ],
   },
   {
     id: "drill-cage",
@@ -1421,6 +1464,65 @@ export const lessons = [
         at("orcs.brawler", 8, 1),
         at("orcs.brawler", 8, 2),
         at("orcs.brawler", 8, 3),
+      ],
+    },
+  },
+  {
+    ...{ id: "all-aboard", map: "drill-track", practice: true },
+    attacker: {
+      faction: "dwarves",
+      squads: [
+        at("dwarves.shieldbearer", 2, 2),
+        at("dwarves.axeman", 1, 1),
+        at("dwarves.shieldbearer", 1, 3),
+      ],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [
+        at("orcs.brawler", 9, 1),
+        at("orcs.brawler", 9, 2),
+        at("orcs.brawler", 9, 3),
+        at("orcs.brawler", 10, 1),
+        at("orcs.brawler", 10, 3),
+      ],
+    },
+  },
+  {
+    ...{ id: "up-you-go", map: "drill-planks", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [
+        at("humans.swordsman", 2, 1),
+        at("humans.swordsman", 2, 3),
+        at("humans.crossbow", 1, 1),
+        at("humans.crossbow", 1, 3),
+      ],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [
+        at("orcs.brawler", 9, 1),
+        at("orcs.brawler", 9, 3),
+        at("orcs.brawler", 10, 1),
+        at("orcs.brawler", 10, 3),
+        at("orcs.brawler", 9, 2),
+      ],
+    },
+  },
+  {
+    ...{ id: "busy-bees", map: "drill-hives", practice: true },
+    attacker: {
+      faction: "darkelves",
+      squads: [at("darkelves.archer", 1, 1), at("darkelves.archer", 1, 2), at("darkelves.archer", 1, 3)],
+    },
+    defender: {
+      faction: "dwarves",
+      squads: [
+        at("dwarves.shieldbearer", 9, 1),
+        at("dwarves.shieldbearer", 9, 2),
+        at("dwarves.shieldbearer", 9, 3),
+        at("dwarves.shieldbearer", 10, 2),
       ],
     },
   },

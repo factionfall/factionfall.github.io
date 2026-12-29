@@ -236,6 +236,9 @@ export const en = {
   "map.drill-steam": "The cannon pond",
   "map.drill-wheels": "The mill yard",
   "map.drill-valley": "The river bed",
+  "map.drill-track": "The mine shaft",
+  "map.drill-planks": "Two seesaws",
+  "map.drill-hives": "The bee meadow",
   "map.drill-cage": "The dungeon yard",
   "map.drill-fence": "The wooden fence",
   "map.drill-range": "The shooting range",
@@ -287,6 +290,15 @@ export const en = {
   "battle.when-the-dam-breaks": "When the dam breaks",
   "battle.when-the-dam-breaks.lesson":
     "The orcs have to cross the dry river bed. Wait beside the dam until they stand in it, then tap it. The arrows show where the water will take them.",
+  "battle.all-aboard": "All aboard",
+  "battle.all-aboard.lesson":
+    "Only the track leads to the orcs. Stand behind the cart and tap it as soon as some of them are on it: it shoves all of them before it, and where it bends there is a hole straight ahead.",
+  "battle.up-you-go": "Up you go",
+  "battle.up-you-go.lesson":
+    "The seesaws are the only bridges. When an orc stands on the other end, step onto yours: the orc flies three hexes far, and right there is a hole.",
+  "battle.busy-bees": "Busy bees",
+  "battle.busy-bees.lesson":
+    "Arrows are weak against their shields, but no armour helps against bees. Shoot at a hive when a dwarf is nearest to it. If they come for you, run through the pond.",
   "battle.in-time": "In time",
   "battle.in-time.lesson":
     "After every second round the spikes come up through the grates, and after two more they are gone again. Count along: cross while they are down, and push the enemies in before they rise.",

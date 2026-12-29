@@ -12,6 +12,7 @@ All aboard, and hold on tight.
 - **The fun fair**, another new place: seesaws, holes and a gong.
 - **Beehives:** hit one, shoot at it or shove somebody against it, and the bees go for whoever is nearest, your own as well. They sting every turn until one walks through water or fire.
 - **The bee garden**, the third new place: hives in the grass, and ponds between them.
+- **Three new lessons:** the cart, the seesaw and the bees.
 - **Easier on the battery:** the battlefield is drawn less often while you think, and not at all once you have put the phone down.
 - **Better on small phones:** the fighter whose turn it is no longer hides under the buttons.
 

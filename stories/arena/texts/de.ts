@@ -237,6 +237,9 @@ export const de = {
   "map.drill-steam": "Der Kanonenteich",
   "map.drill-wheels": "Der Mühlhof",
   "map.drill-valley": "Das Flussbett",
+  "map.drill-track": "Der Stollen",
+  "map.drill-planks": "Zwei Wippen",
+  "map.drill-hives": "Die Bienenwiese",
   "map.drill-cage": "Der Kerkerhof",
   "map.drill-fence": "Der Holzzaun",
   "map.drill-range": "Der Schießstand",
@@ -288,6 +291,15 @@ export const de = {
   "battle.when-the-dam-breaks": "Dammbruch",
   "battle.when-the-dam-breaks.lesson":
     "Die Orks müssen durch das trockene Flussbett. Warte neben dem Damm, bis sie darin stehen, und tippe ihn dann an. Die Pfeile zeigen, wohin das Wasser sie trägt.",
+  "battle.all-aboard": "Alles einsteigen",
+  "battle.all-aboard.lesson":
+    "Zu den Orks führt nur das Gleis. Stell dich hinter die Lore und tippe sie an, sobald welche darauf stehen: Sie schiebt alle vor sich her, und in der Kurve liegt geradeaus ein Loch.",
+  "battle.up-you-go": "Hoch mit dir",
+  "battle.up-you-go.lesson":
+    "Die Wippen sind die einzigen Brücken. Steht ein Ork auf dem anderen Ende, tritt auf deines: Er fliegt drei Hex weit, und genau dort ist ein Loch.",
+  "battle.busy-bees": "Fleißige Bienen",
+  "battle.busy-bees.lesson":
+    "Gegen ihre Schilde sind Pfeile schwach, gegen Bienen hilft keine Rüstung. Schieß auf einen Bienenstock, wenn ein Zwerg am nächsten dran ist. Kommen sie zu dir, lauf durch den Teich.",
   "battle.in-time": "Im Takt",
   "battle.in-time.lesson":
     "Nach jeder zweiten Runde kommen die Stacheln aus den Rosten, und nach zwei weiteren verschwinden sie wieder. Zähl mit: Geh hinüber, solange sie unten sind, und stoß die Gegner hinein, bevor sie kommen.",
