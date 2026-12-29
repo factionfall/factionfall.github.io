@@ -21,6 +21,7 @@ import { gustAt, gustHarm, holdsOut } from "../../core/battle/wind.ts";
 import { distance, type Hex, type HexKey, hexKey } from "../../core/hex.ts";
 import { type Rules, terrainDef } from "../../core/rules.ts";
 import type { Distances, Profile } from "./distances.ts";
+import { tossHarm } from "./seesaws.ts";
 
 /** More than everything else together. */
 const VICTORY = 1_000_000;
@@ -103,11 +104,15 @@ export function rate(rules: Rules, distances: Distances, battle: BattleState, si
     const value =
       worth(rules, distances, battle, squad) +
       threat -
+      announced(squad, tossHarm(rules, battle, squad, speedOf)) -
       announced(squad, (harms.get(hexKey(squad.hex)) ?? 0) + blownBy(gust, squad) + aimedAt(squad)) +
       (isCaptain(battle, squad) ? CAPTAIN * (squad.health + squad.shield) : 0);
     // Patience ends: otherwise two careful sides could wait for each other forever
     if (squad.side === side) rating += value - way * APPROACH * battle.round;
     else rating -= value;
+  }
+  function speedOf(unit: string): number {
+    return distances.profile(unit).speed;
   }
   function aimedAt(squad: Squad): number {
     return battle.omens.length > 0 ? omenHarm(rules, battle, squad) : 0;
