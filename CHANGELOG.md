@@ -10,6 +10,8 @@ What changes for players, newest version first.
 - **The snowy slope**, the second new place.
 - **The lake with the rafts**, a new place: rafts drift over deep water after each round and take along whoever and whatever is on them.
 - **Light and mirrors:** in a hall lamps send beams across the field that burn everybody in them at the end of a round. Whoever turns a mirror sends the beam somewhere else, and it burns everybody there at once.
+- **The hall of mirrors**, the fourth new place.
+- **Four new lessons:** the rope bridge, the avalanche, the raft and the light.
 
 ## 1.12.0 – 2026-12-29
 

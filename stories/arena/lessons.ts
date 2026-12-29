@@ -10,6 +10,8 @@ const runes = { m: "rune-might", v: "rune-ward", c: "crater" };
 const red = { d: "sand", e: "red-sand" };
 const pond = { g: "moss", a: "shallows" };
 const river = { b: "bed-down" };
+const heights = { b: "rope-bridge", d: "snowfield-down" };
+const lake = { y: "deep-water", j: "raft-east" };
 const works = { r: "cart-rails", w: "swing-board" };
 
 export const maps = [
@@ -331,6 +333,61 @@ export const maps = [
       { obstacle: "beehive", column: 7, row: 1 },
       { obstacle: "beehive", column: 6, row: 2 },
       { obstacle: "beehive", column: 7, row: 3 },
+    ],
+  },
+  // The only way leads over the bridge, and the post is on this side
+  {
+    id: "drill-ropes",
+    legend: { h: legend.h, x: legend.x, b: heights.b },
+    rows: [
+      "h0 h0 h0 h0 x0 x0 h0 h0",
+      "h0 h0 h0 h0 x0 x0 h0 h0",
+      "h0 h0 h0 h0 b0 b0 h0 h0",
+      "h0 h0 h0 h0 x0 x0 h0 h0",
+      "h0 h0 h0 h0 x0 x0 h0 h0",
+    ],
+    obstacles: [{ obstacle: "bridge-post", column: 3, row: 3 }],
+  },
+  // They come along below the slope, and behind them it goes down
+  {
+    id: "drill-slope",
+    legend: { s: legend.s, x: legend.x, d: heights.d },
+    rows: [
+      "s0 s0 s0 d0 d0 d0 d0 x0 x0 x0 x0",
+      "s0 s0 s0 d0 d0 d0 d0 s0 s0 s0 s0",
+      "s0 s0 s0 s0 s0 s0 s0 s0 s0 s0 s0",
+      "s0 s0 s0 s0 s0 s0 s0 s0 s0 s0 s0",
+      "x0 x0 x0 x0 x0 x0 x0 x0 x0 x0 x0",
+    ],
+    obstacles: [{ obstacle: "gong", column: 2, row: 1 }],
+  },
+  // Nobody gets to the other shore on foot
+  {
+    id: "drill-ferry",
+    legend: { g: legend.g, y: lake.y, j: lake.j },
+    rows: [
+      "g0 g0 g0 y0 y0 y0 y0 g0 g0 g0",
+      "g0 g0 g0 j0 j0 y0 y0 g0 g0 g0",
+      "g0 g0 g0 j0 j0 y0 y0 g0 g0 g0",
+      "g0 g0 g0 j0 j0 y0 y0 g0 g0 g0",
+      "g0 g0 g0 y0 y0 y0 y0 g0 g0 g0",
+    ],
+  },
+  // The light goes up and away, until somebody turns the mirror
+  {
+    id: "drill-lamp",
+    legend: { f: legend.f, x: legend.x },
+    rows: [
+      "x0 x0 x0 x0 x0 x0 x0 x0 x0 x0",
+      "f0 f0 f0 f0 f0 x0 x0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 x0 x0 f0 f0 f0",
+      "x0 x0 x0 x0 x0 x0 x0 x0 x0 x0",
+    ],
+    obstacles: [
+      { obstacle: "sun-lamp-east", column: 0, row: 1 },
+      { obstacle: "mirror-up", column: 2, row: 1 },
+      { obstacle: "mirror-down", column: 3, row: 2 },
     ],
   },
   {
@@ -1523,6 +1580,75 @@ export const lessons = [
         at("dwarves.shieldbearer", 9, 2),
         at("dwarves.shieldbearer", 9, 3),
         at("dwarves.shieldbearer", 10, 2),
+      ],
+    },
+  },
+  {
+    ...{ id: "cut-loose", map: "drill-ropes", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [at("humans.swordsman", 2, 3), at("humans.crossbow", 1, 1), at("humans.crossbow", 1, 3)],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [
+        at("orcs.brawler", 6, 1),
+        at("orcs.brawler", 6, 2),
+        at("orcs.brawler", 6, 3),
+        at("orcs.brawler", 7, 1),
+        at("orcs.brawler", 7, 3),
+      ],
+    },
+  },
+  {
+    ...{ id: "snowed-under", map: "drill-slope", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [
+        at("humans.swordsman", 1, 1),
+        at("humans.swordsman", 1, 2),
+        at("humans.swordsman", 1, 3),
+        at("humans.crossbow", 0, 2),
+      ],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [
+        at("orcs.brawler", 8, 1),
+        at("orcs.brawler", 8, 2),
+        at("orcs.brawler", 8, 3),
+        at("orcs.brawler", 9, 2),
+      ],
+    },
+  },
+  {
+    ...{ id: "all-ashore", map: "drill-ferry", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [
+        at("humans.swordsman", 2, 1),
+        at("humans.swordsman", 2, 2),
+        at("humans.swordsman", 2, 3),
+        at("humans.crossbow", 1, 2),
+      ],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [at("orcs.brawler", 8, 1), at("orcs.brawler", 8, 2), at("orcs.brawler", 8, 3)],
+    },
+  },
+  {
+    ...{ id: "shed-some-light", map: "drill-lamp", practice: true },
+    attacker: {
+      faction: "darkelves",
+      squads: [at("darkelves.archer", 2, 2), at("darkelves.archer", 2, 3), at("darkelves.archer", 1, 3)],
+    },
+    defender: {
+      faction: "dwarves",
+      squads: [
+        at("dwarves.shieldbearer", 8, 1),
+        at("dwarves.axeman", 8, 2),
+        at("dwarves.shieldbearer", 8, 3),
       ],
     },
   },

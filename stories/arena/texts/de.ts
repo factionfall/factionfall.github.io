@@ -255,6 +255,10 @@ export const de = {
   "map.drill-track": "Der Stollen",
   "map.drill-planks": "Zwei Wippen",
   "map.drill-hives": "Die Bienenwiese",
+  "map.drill-ropes": "Der Steg",
+  "map.drill-slope": "Unter dem Hang",
+  "map.drill-ferry": "Das Floß",
+  "map.drill-lamp": "Die Lampe",
   "map.drill-cage": "Der Kerkerhof",
   "map.drill-fence": "Der Holzzaun",
   "map.drill-range": "Der Schießstand",
@@ -315,6 +319,18 @@ export const de = {
   "battle.busy-bees": "Fleißige Bienen",
   "battle.busy-bees.lesson":
     "Gegen ihre Schilde sind Pfeile schwach, gegen Bienen hilft keine Rüstung. Schieß auf einen Bienenstock, wenn ein Zwerg am nächsten dran ist. Kommen sie zu dir, lauf durch den Teich.",
+  "battle.cut-loose": "Seil ab",
+  "battle.cut-loose.lesson":
+    "Über die Schlucht führt nur die Hängebrücke. Stell dich neben den Pfosten und tippe ihn an, sobald Orks darauf stehen: Die Brücke stürzt ab, mit allen darauf. Wer drüben bleibt, ist ein Ziel für deine Armbrüste.",
+  "battle.snowed-under": "Unter Schnee",
+  "battle.snowed-under.lesson":
+    "Über dem Weg liegt loser Schnee, die Pfeile zeigen, wohin er rutscht. Schlag den Gong, wenn die Orks darunter sind: Die Lawine reißt sie mit, bis über die Kante.",
+  "battle.all-ashore": "Alle an Land",
+  "battle.all-ashore.lesson":
+    "Auf die andere Seite kommt nur das Floß. Stell dich darauf und beende den Zug: Nach jeder Runde treibt es zwei Hex weiter, mit allen darauf. Wer ins Wasser gestoßen wird, ist verloren.",
+  "battle.shed-some-light": "Ein Licht geht auf",
+  "battle.shed-some-light.lesson":
+    "Gegen ihre Schilde sind Pfeile schwach, gegen Licht hilft keine Rüstung. Stell dich neben den Spiegel und tippe ihn an, wenn Zwerge dort stehen, wohin er den Strahl dann wirft.",
   "battle.in-time": "Im Takt",
   "battle.in-time.lesson":
     "Nach jeder zweiten Runde kommen die Stacheln aus den Rosten, und nach zwei weiteren verschwinden sie wieder. Zähl mit: Geh hinüber, solange sie unten sind, und stoß die Gegner hinein, bevor sie kommen.",

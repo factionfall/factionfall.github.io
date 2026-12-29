@@ -254,6 +254,10 @@ export const en = {
   "map.drill-track": "The mine shaft",
   "map.drill-planks": "Two seesaws",
   "map.drill-hives": "The bee meadow",
+  "map.drill-ropes": "The footbridge",
+  "map.drill-slope": "Below the slope",
+  "map.drill-ferry": "The raft",
+  "map.drill-lamp": "The lamp",
   "map.drill-cage": "The dungeon yard",
   "map.drill-fence": "The wooden fence",
   "map.drill-range": "The shooting range",
@@ -314,6 +318,18 @@ export const en = {
   "battle.busy-bees": "Busy bees",
   "battle.busy-bees.lesson":
     "Arrows are weak against their shields, but no armour helps against bees. Shoot at a hive when a dwarf is nearest to it. If they come for you, run through the pond.",
+  "battle.cut-loose": "Cut loose",
+  "battle.cut-loose.lesson":
+    "Only the rope bridge leads over the gorge. Stand beside the post and tap it as soon as there are orcs on the bridge: it falls, with everybody on it. Whoever stays on the other side is a target for your crossbows.",
+  "battle.snowed-under": "Snowed under",
+  "battle.snowed-under.lesson":
+    "Above the way lies loose snow, and the arrows show where it will slide. Strike the gong when the orcs are below it: the avalanche takes them along, over the edge.",
+  "battle.all-ashore": "All ashore",
+  "battle.all-ashore.lesson":
+    "Only the raft gets to the other side. Stand on it and end the turn: after each round it drifts two hexes further, with everybody on it. Whoever is shoved into the water is lost.",
+  "battle.shed-some-light": "Shed some light",
+  "battle.shed-some-light.lesson":
+    "Arrows are weak against their shields, but no armour helps against light. Stand beside the mirror and tap it when there are dwarves where it will throw the beam then.",
   "battle.in-time": "In time",
   "battle.in-time.lesson":
     "After every second round the spikes come up through the grates, and after two more they are gone again. Count along: cross while they are down, and push the enemies in before they rise.",
