@@ -342,9 +342,11 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] The AI knows what a seesaw can cost, and all six factions once more: nothing to change (arena.md, "Balance between them")
 - [x] Rope bridges (D150) and the gorge. Chosen by the maintainer on 2026-12-29, like the next three
 - [x] Avalanches (D151) and the snowy slope
-- [x] Rafts and a lake
-- [x] A beam of light with mirrors, and its place
-- [ ] Lessons, puzzles, plans and laws with all four, the AI knows them, all six factions once more
+- [x] Rafts (D152) and the lake
+- [x] A beam of light with mirrors (D153), and the hall of mirrors
+- [x] Four lessons, four plans and four laws with them, and nine puzzles. None with rafts: they drift once a round is over, which a puzzle does not have
+- [x] The AI knows what bridges and slopes can cost and where rafts go, and all six factions once more: nothing to change
+- [ ] Room in the code: 345 of 350 KB (D116). Needed before the next rule
 - [ ] Dark elves in the misty moor: they win 20 % there. Ask first: does a place have to be fair for everybody?
 
 **Exit:** does the maintainer want to play one more battle after each battle?
