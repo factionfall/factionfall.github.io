@@ -333,7 +333,8 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] Six puzzles that need a mushroom or a column (`npm run puzzles -- --need`), and the search through all puzzles three times as fast for the slowest
 - [x] Figures with more detail, asked on 2026-12-28: the humans as a sample, with finer additions (`look/finery.ts`) and painted edges and hollows (`painted`, LOOK.md L7)
 - [x] Room in the code: 332 KB instead of 347, menu texts packed and more of three.js left out (D145)
-- [ ] The same for the other five peoples (the maintainer likes the sample on the phone, and it runs smoothly, 2026-12-29)
+- [x] The same for the dwarves (braids and rings in their beards) and the dark elves (silver spiders), pieces in `look/fineryPieces.ts`
+- [ ] The same for orcs, undead and demons (the maintainer likes the sample on the phone, and it runs smoothly, 2026-12-29)
 
 **Exit:** does the maintainer want to play one more battle after each battle?
 
