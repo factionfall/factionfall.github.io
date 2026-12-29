@@ -60,7 +60,11 @@ async function serve() {
 async function tour(name, type, options) {
   const lines = [];
   const host = await serve();
-  const browser = await type.launch();
+  const browser = await type.launch().catch((error) => {
+    // Or it would wait for visitors forever
+    host.close();
+    throw error;
+  });
   try {
     const page = await (await browser.newContext({ locale: "en-GB", ...options })).newPage();
     const complain = (text) => HARMLESS.test(text) || lines.push(`✗ ${text.slice(0, 300)}`);
