@@ -398,6 +398,15 @@ const lent = {
   "riddle-tug-of-war-place": places.lodestones,
   "riddle-drawn-in-place": places.lodestones,
   "riddle-one-stone-place": places.lodestones,
+  "riddle-carousel-place": places["turning-works"],
+  "riddle-musical-chairs-place": places["turning-works"],
+  "riddle-two-wheels-place": places["turning-works"],
+  "riddle-wildfire-place": places["oil-mill"],
+  "riddle-oil-trail-place": places["oil-mill"],
+  "riddle-oil-change-place": places["oil-mill"],
+  "riddle-high-water-place": places["dry-valley"],
+  "riddle-washed-away-place": places["dry-valley"],
+  "riddle-sluice-place": places["dry-valley"],
 };
 
 export const moods: Readonly<Record<string, MoodDef>> = { ...places, ...lent };

@@ -327,7 +327,7 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] Turntables (D143) and the turning works
 - [x] Dams and dry river beds (D144), and the dry valley
 - [x] Four lessons with oil, steam, turntables and dams, each measured with and without the thing
-- [ ] Puzzles with oil, steam, turntables and dams
+- [x] Nine puzzles that need a turntable, oil or a dam. None with steam: it only hampers the enemy's turn, which a puzzle does not have
 - [x] Six puzzles that need a mushroom or a column (`npm run puzzles -- --need`), and the search through all puzzles three times as fast for the slowest
 - [ ] Figures with more detail, asked on 2026-12-28: finer additions and painted surfaces, first one people as a sample; measure the frame rate
 

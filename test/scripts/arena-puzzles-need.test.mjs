@@ -8,9 +8,12 @@ import { readPack, storiesRoot } from "../../scripts/lib/stories.mjs";
 const needs = {
   squadBounced: ["riddle-return-flight", "riddle-boomerang", "riddle-special-delivery"],
   obstacleToppled: ["riddle-chain-reaction", "riddle-timber", "riddle-last-support"],
+  ringSpun: ["riddle-carousel", "riddle-musical-chairs", "riddle-two-wheels"],
+  groundBurnt: ["riddle-wildfire", "riddle-oil-trail", "riddle-oil-change"],
+  floodCame: ["riddle-high-water", "riddle-washed-away", "riddle-sluice"],
 };
 
-test("puzzles with mushrooms and columns cannot be solved without them", async () => {
+test("puzzles about mushrooms, columns, turntables, oil and dams cannot be solved without them", async () => {
   const arena = await readPack(join(storiesRoot, "arena"));
   for (const [without, ids] of Object.entries(needs))
     for (const id of ids) {

@@ -33,8 +33,8 @@ the spikes and pull the lever, or let lightning run through the pond they stand 
 | **Battle of the day** | The same for everybody. Challenge your friends to beat your result |
 | **Free battle** | Any faction, any place, an army of your own, or two armies chosen in turn |
 | **Onslaught** | Eight waves, one army. How far do you get? |
-| **Puzzles** | 62 positions to win with one turn for each fighter. Or build your own and send the link |
-| **Practice** | 41 short battles, each about one trick, and a tutorial for whoever wants one |
+| **Puzzles** | 87 positions to win with one turn for each fighter. Or build your own and send the link |
+| **Practice** | 48 short battles, each about one trick, and a tutorial for whoever wants one |
 | **Watch** | Keep a battle as a file, watch it again, and take over in the middle |
 
 ## Alone or together

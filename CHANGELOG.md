@@ -13,6 +13,7 @@ Mind your step, mind the fire, and mind the water.
 - **Dams:** break one, and all dry river beds on the field fill up at once. Whoever stands in them is swept along, over the edge if there is one. The arrows show beforehand where the water will go.
 - **The dry valley**, a new place between two dams.
 - **Four new lessons:** “Oil on the fire”, “Full steam”, “Round we go” and “When the dam breaks”.
+- **Nine new puzzles** with turntables, oil and dams.
 - **Steam:** fire that reaches water does not burn there any more without a trace. It rises as steam, and whoever stands in it reaches only their neighbours for a while. Bad for archers in a pond.
 
 ## 1.9.0 – 2026-12-29

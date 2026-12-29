@@ -216,6 +216,30 @@ const grounds = {
       "g0 g0 a0 a0 g0 g0 g0 g0",
     ],
   },
+  // Holes and spikes one hex away from wherever a wheel can stand
+  wheelyard: {
+    legend: { f: "flagstone", x: "abyss", p: "spikes" },
+    rows: [
+      "f0 f0 f0 f0 x0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 p0 f0",
+      "f0 f0 f0 x0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 x0 f0 f0",
+      "f0 f0 p0 f0 f0 f0 f0 x0",
+      "f0 f0 f0 f0 x0 f0 f0 f0",
+    ],
+  },
+  // Dry beds: they end where nobody wants to be carried to
+  valley: {
+    legend: { g: "moss", d: "bed-down", u: "bed-up", x: "abyss" },
+    rows: [
+      "g0 g0 g0 g0 d0 g0 x0 g0",
+      "g0 g0 g0 d0 d0 g0 u0 g0",
+      "g0 g0 g0 d0 d0 g0 u0 g0",
+      "g0 g0 g0 d0 d0 g0 u0 g0",
+      "g0 g0 g0 x0 x0 g0 u0 g0",
+      "g0 g0 g0 g0 g0 g0 g0 g0",
+    ],
+  },
   // Dry stone between holes: ice makes a way into them
   icehouse: {
     legend: { f: "flagstone", x: "abyss", i: "ice", p: "spikes" },
@@ -646,6 +670,47 @@ export const puzzleMaps = [
       obstacle("loose-column", 2, 0),
     ],
   },
+  {
+    id: "riddle-carousel-place",
+    ...grounds.wheelyard,
+    obstacles: [obstacle("turntable", 3, 1), obstacle("barrel", 6, 4)],
+  },
+  {
+    id: "riddle-musical-chairs-place",
+    ...grounds.wheelyard,
+    obstacles: [obstacle("turntable", 5, 0), obstacle("turntable", 5, 1)],
+  },
+  {
+    id: "riddle-two-wheels-place",
+    ...grounds.wheelyard,
+    obstacles: [obstacle("turntable", 3, 5), obstacle("turntable", 5, 2)],
+  },
+  {
+    id: "riddle-wildfire-place",
+    ...grounds.edge,
+    obstacles: [obstacle("oil-keg", 5, 2), obstacle("barrel", 4, 2)],
+  },
+  {
+    id: "riddle-oil-trail-place",
+    ...grounds.wheelyard,
+    obstacles: [obstacle("oil-keg", 2, 2), obstacle("oil-keg", 6, 2), obstacle("barrel", 6, 5)],
+  },
+  {
+    id: "riddle-oil-change-place",
+    ...grounds.wheelyard,
+    obstacles: [obstacle("oil-keg", 5, 2), obstacle("oil-keg", 5, 5), obstacle("barrel", 3, 1)],
+  },
+  {
+    id: "riddle-high-water-place",
+    ...grounds.valley,
+    obstacles: [obstacle("river-dam", 6, 4), obstacle("barrel", 6, 2)],
+  },
+  {
+    id: "riddle-washed-away-place",
+    ...grounds.valley,
+    obstacles: [obstacle("river-dam", 4, 3), obstacle("barrel", 6, 2)],
+  },
+  { id: "riddle-sluice-place", ...grounds.valley, obstacles: [obstacle("river-dam", 5, 2)] },
 ] satisfies MapDef[];
 
 export const puzzles = [
@@ -1472,6 +1537,104 @@ export const puzzles = [
     defender: {
       faction: "dwarves",
       squads: [hurt("dwarves.cannoneer", 5, 4, 12), hurt("dwarves.shieldbearer", 3, 3, 41)],
+    },
+  },
+  // Turntables, oil and dams, three each: none of them can be solved without
+  {
+    ...{ id: "riddle-carousel", map: "riddle-carousel-place", puzzle: true },
+    attacker: { faction: "demons", squads: [at("demons.spitter", 2, 2), at("demons.tormentor", 1, 3)] },
+    defender: { faction: "orcs", squads: [hurt("orcs.hurler", 5, 0, 22), hurt("orcs.berserker", 3, 0, 36)] },
+  },
+  {
+    ...{ id: "riddle-musical-chairs", map: "riddle-musical-chairs-place", puzzle: true },
+    attacker: {
+      faction: "orcs",
+      squads: [at("orcs.basher", 3, 3), at("orcs.brewer", 2, 5), at("orcs.shaman", 3, 4)],
+    },
+    defender: {
+      faction: "darkelves",
+      squads: [
+        hurt("darkelves.archer", 6, 2, 10),
+        hurt("darkelves.witch", 6, 0, 8),
+        hurt("darkelves.archer", 6, 4, 7),
+      ],
+    },
+  },
+  {
+    ...{ id: "riddle-two-wheels", map: "riddle-two-wheels-place", puzzle: true },
+    attacker: {
+      faction: "necromancers",
+      squads: [
+        at("necromancers.boneguard", 0, 2),
+        at("necromancers.plague", 2, 2),
+        at("necromancers.boneguard", 3, 1),
+      ],
+    },
+    defender: {
+      faction: "dwarves",
+      squads: [hurt("dwarves.shieldbearer", 5, 0, 41), hurt("dwarves.hammerer", 4, 4, 29)],
+    },
+  },
+  {
+    ...{ id: "riddle-wildfire", map: "riddle-wildfire-place", puzzle: true },
+    attacker: { faction: "darkelves", squads: [at("darkelves.witch", 1, 5), at("darkelves.weaver", 1, 1)] },
+    defender: {
+      faction: "dwarves",
+      squads: [hurt("dwarves.cannoneer", 6, 4, 6), hurt("dwarves.runesmith", 3, 2, 12)],
+    },
+  },
+  {
+    ...{ id: "riddle-oil-trail", map: "riddle-oil-trail-place", puzzle: true },
+    attacker: {
+      faction: "necromancers",
+      squads: [
+        at("necromancers.caller", 2, 0),
+        at("necromancers.plague", 1, 0),
+        at("necromancers.plague", 1, 3),
+      ],
+    },
+    defender: {
+      faction: "darkelves",
+      squads: [hurt("darkelves.archer", 7, 5, 13), hurt("darkelves.warden", 7, 1, 11)],
+    },
+  },
+  {
+    ...{ id: "riddle-oil-change", map: "riddle-oil-change-place", puzzle: true },
+    attacker: { faction: "orcs", squads: [at("orcs.hurler", 3, 0), at("orcs.shaman", 2, 2)] },
+    defender: {
+      faction: "darkelves",
+      squads: [
+        hurt("darkelves.archer", 4, 1, 13),
+        hurt("darkelves.archer", 4, 3, 13),
+        hurt("darkelves.archer", 5, 0, 6),
+      ],
+    },
+  },
+  {
+    ...{ id: "riddle-high-water", map: "riddle-high-water-place", puzzle: true },
+    attacker: {
+      faction: "orcs",
+      squads: [at("orcs.brewer", 2, 1), at("orcs.shaman", 3, 2), at("orcs.basher", 1, 4)],
+    },
+    defender: {
+      faction: "dwarves",
+      squads: [hurt("dwarves.hammerer", 4, 1, 29), hurt("dwarves.axeman", 7, 4, 11)],
+    },
+  },
+  {
+    ...{ id: "riddle-washed-away", map: "riddle-washed-away-place", puzzle: true },
+    attacker: { faction: "humans", squads: [at("humans.guard", 3, 1), at("humans.grenadier", 2, 2)] },
+    defender: {
+      faction: "orcs",
+      squads: [hurt("orcs.brewer", 7, 2, 7), hurt("orcs.shaman", 5, 5, 8), hurt("orcs.thrower", 3, 3, 24)],
+    },
+  },
+  {
+    ...{ id: "riddle-sluice", map: "riddle-sluice-place", puzzle: true },
+    attacker: { faction: "darkelves", squads: [at("darkelves.weaver", 1, 2), at("darkelves.witch", 2, 2)] },
+    defender: {
+      faction: "dwarves",
+      squads: [hurt("dwarves.cannoneer", 4, 2, 23), hurt("dwarves.bombardier", 4, 3, 28)],
     },
   },
 ] satisfies BattleDef[];
