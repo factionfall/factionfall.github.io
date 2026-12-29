@@ -226,6 +226,13 @@ export type ObstacleDef = {
   // Whoever stands next to it can turn it: everybody on the six hexes around it moves on to the next one, clockwise and all at once, friend
   // and foe, and whoever turns it as well. Whoever defends or is `steady` stays and is in the way. `leaves`: as for `fires`
   readonly spins?: { readonly leaves: string };
+  // A lamp: its beam goes straight on in this direction (as for `flows`) until an obstacle, higher ground or the edge stops it, over
+  // everybody who stands there. At the end of each round it takes `harm` from all of them, friend and foe, past the armour
+  readonly shines?: { readonly to: number; readonly harm: number };
+  // A mirror: a beam that comes in direction `d` goes on in direction `axis - d`. `axis` is odd: 1 sends a beam from the west up and one
+  // from the east down, 5 the other way round, 3 sends both back. Whoever stands next to it can turn it if there is light on it: it becomes
+  // `next`, and the beam burns everybody on its new way behind it at once
+  readonly mirrors?: { readonly axis: number; readonly next: string };
 };
 
 // By resource id, integers

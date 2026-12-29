@@ -201,6 +201,7 @@ Look at some: `npm run ladder -- --boards --faction orcs --steps 5 --games 3`.
 | The gorge | 14 × 10 | Is the short way worth it while somebody can get to the post? |
 | The snowy slope | 14 × 10 | Who is below it when somebody strikes the gong? |
 | The lake with the rafts | 14 × 10 | Who rides along to the other shore, and who shoots the keg first? |
+| The hall of mirrors | 14 × 10 | Who gets to the mirror first, and who is in the light then? |
 | Coliseum | 17 × 10 | Everything at once |
 
 **Spikes** on the ramparts, in the field of pillars and in the coliseum: 8 health for whoever is pushed in or ends a turn there, as much as a blow. Slow to cross.
@@ -318,6 +319,8 @@ are thrown back in each battle. Battle 9 (2 of 6) is too hard there and does not
 **The snowy slope** (wherever the gorge is): two slopes, a gong and kegs for each side. Measured on 2026-12-29, battles 5, 7 and 9, everything unlocked: 10 of 13 won, 3.2 avalanches in each battle.
 
 **The lake with the rafts** (wherever the snowy slope is): a pond with a raft and a keg on it for each side. Measured on 2026-12-29, battles 1 and 12: 10 of 24 won (the gorge in the same battles: 7 of 12), the rafts drift 9 times in each battle, and about two squads are lost.
+
+**The hall of mirrors** (wherever the lake is): a lamp and two mirrors for each side. Measured on 2026-12-29, battles 1 and 12: 8 of 12 won, 3.3 mirrors are turned in each battle.
 
 **The edge** turns into lava from round 10 on (7 health), ring by ring. Until 0.29.0 it was round 8, which was too early for the maintainer; the law "closing in" went from round 5 to 7 with it.
 With round 10, battles 7 and 11, 24 battles: the longest took 15 rounds, 10 won. Before, with round 8, measured on 2026-12-26, battles 7 and 11, both sides "normal", 24 battles with the same seeds: the longest took 12 rounds

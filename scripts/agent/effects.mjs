@@ -44,14 +44,21 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
   const [
     { Board },
     { kindsOf },
+    { raysOf },
     { readKit },
     { beatsOf, frameOf },
     { startBattle },
     { distance, fromOffset, hexKey },
   ] = await Promise.all(
-    ["view3d/Board", "view3d/floor", "view3d/kit", "view/beats", "core/battle/state", "core/hex"].map(
-      (name) => import(`/src/${name}.ts`),
-    ),
+    [
+      "view3d/Board",
+      "view3d/floor",
+      "core/battle/light",
+      "view3d/kit",
+      "view/beats",
+      "core/battle/state",
+      "core/hex",
+    ].map((name) => import(`/src/${name}.ts`)),
   );
   const index = await (await fetch("/stories/index.json")).json();
   const entry = index.find(({ id }) => id === story);
@@ -147,6 +154,7 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
     const gong = pack.obstacles?.find(({ booms }) => booms);
     const dam = pack.obstacles?.find(({ holds }) => holds);
     const table = pack.obstacles?.find(({ spins }) => spins);
+    const glass = pack.obstacles?.find(({ mirrors }) => mirrors);
     const cart = pack.obstacles?.find(({ rides }) => rides);
     const hive = pack.obstacles?.find(({ swarms }) => swarms);
     const cap = pack.obstacles?.find(({ bounces }) => bounces);
@@ -301,6 +309,18 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
           ...{ from: goal, to: fromOffset(1, 2) },
         },
       ],
+      mirror: [
+        {
+          ...{
+            type: "mirrorTurned",
+            squad: "a1",
+            obstacle: glass?.id,
+            hex: barrel,
+            leaves: glass?.mirrors.next,
+          },
+          hexes: [fromOffset(3, 3)],
+        },
+      ],
       raft: [
         {
           type: "raftsDrifted",
@@ -406,6 +426,10 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
     if (name === "flood" && dam) obstacles[hexKey(barrel)] = dam.id;
     const post = pack.obstacles?.find(({ tethers }) => tethers);
     if (name === "bridge" && post) obstacles[hexKey(fromOffset(2, 3))] = post.id;
+    if (name === "mirror" && glass) {
+      obstacles[hexKey(barrel)] = glass.id;
+      obstacles[hexKey(fromOffset(0, 2))] = pack.obstacles.find(({ shines }) => shines?.to === 0).id;
+    }
     if (name === "bounce" && cap) obstacles[hexKey(barrel)] = cap.id;
     if (name === "topple" && column)
       for (const at of [barrel, fromOffset(2, 1), fromOffset(4, 1)]) obstacles[hexKey(at)] = column.id;
@@ -473,6 +497,7 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
         kit,
         models,
         ...kindsOf(pack.terrain),
+        raysOf: (now) => raysOf(pack, now),
         theme,
         units: new Map(pack.units.map((unit) => [unit.id, unit])),
       },

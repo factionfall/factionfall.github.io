@@ -131,6 +131,8 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
       return afterFlood(battle, event);
     case "raftsDrifted":
       return afterDrift(battle, event);
+    case "mirrorTurned":
+      return { ...battle, obstacles: { ...battle.obstacles, [hexKey(event.hex)]: event.leaves } };
     case "ringSpun":
       return afterSpin(battle, event);
     case "boomSounded":
@@ -158,6 +160,7 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
     case "darknessLifted":
       return withoutShades(battle, event.hexes);
     case "moraleFull":
+    case "lightShone":
       return battle;
     case "squadFaded":
       return faded(battle, event.squad);

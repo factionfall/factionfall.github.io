@@ -256,6 +256,13 @@ const places = {
     sky: { above: "#a4c4f4", side: "#f0dce4", below: "#6a7690", strength: 108 },
     air: [{ ...pollen, colours: ["#ffffff", "#e4f0ff"] }],
   },
+  // Dusk under a glass roof, and all the light comes from the lamps
+  "mirror-hall": {
+    ...{ background: "#1c1a30", haze: "#c8a8e0" },
+    sun: { colour: "#ffd0a8", from: [-14, 20, 12], strength: 84 },
+    sky: { above: "#7c78c4", side: "#d8a8c0", below: "#4c4458", strength: 98 },
+    air: [{ ...pollen, colours: ["#ffe9a0", "#f0d8ff"] }],
+  },
   // A still morning at the water
   "raft-lake": {
     ...{ background: "#1e3a4a", haze: "#cfe8ec" },

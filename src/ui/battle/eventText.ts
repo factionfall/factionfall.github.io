@@ -243,6 +243,10 @@ export function eventText(
       return t("event.omenSet", { squad: name(event.squad), hexes: event.hexes.length });
     case "omenFell":
       return t("event.omenFell", { squad: name(event.squad) });
+    case "lightShone":
+      return t("event.lightShone");
+    case "mirrorTurned":
+      return t("event.ringSpun", { squad: name(event.squad), obstacle: obstacle(event.obstacle) });
     case "stonesFell":
       return t("event.stonesFell", { terrain: terrain(event.to) });
     case "pointWon":
@@ -253,6 +257,7 @@ export function eventText(
       });
     case "squadHarmed": {
       const values = { squad: name(event.squad), damage: event.damage, health: event.health };
+      if (event.by) return t("event.squadHarmed", { ...values, terrain: obstacle(event.by) });
       if (event.terrain === null) return t("event.squadBurned", values);
       const terrain = storyText(story.texts, `terrain.${event.terrain}`);
       return t("event.squadHarmed", { ...values, terrain });

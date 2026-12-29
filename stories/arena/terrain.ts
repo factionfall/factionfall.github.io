@@ -121,6 +121,10 @@ export const obstacles = [
   { id: "river-dam", holds: true },
   // Once, and the way across is gone with it. Whoever cuts has to stand beside it, where the enemy comes from as well
   { id: "bridge-post", tethers: true },
+  { id: "sun-lamp-east", shines: { to: 0, harm: 5 } },
+  { id: "sun-lamp-west", shines: { to: 3, harm: 5 } },
+  { id: "mirror-up", mirrors: { axis: 1, next: "mirror-down" } },
+  { id: "mirror-down", mirrors: { axis: 5, next: "mirror-up" } },
   // Less than a blow from close by, but for everybody on the rails, and off them again. It stays, and goes back the same way
   { id: "mine-cart", rides: { attack: 6, gains: 2 } },
   // Less than poison in one turn, but it does not end by itself: a way through water does it, or somebody else who is nearer when one falls

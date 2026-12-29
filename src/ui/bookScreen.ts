@@ -38,12 +38,14 @@ export function obstacleEntries(story: StoryPack): Entry[] {
   const later = new Set(
     obstacles.flatMap(({ fires, booms, spins }) => [fires?.leaves, booms?.leaves, spins?.leaves]),
   );
-  return obstacles
-    .filter(({ id }) => !later.has(id))
-    .map(({ id }) => ({
-      name: storyText(story.texts, `obstacle.${id}`),
-      facts: obstacleFacts(story, id, null),
-    }));
+  return together(
+    obstacles
+      .filter(({ id }) => !later.has(id))
+      .map(({ id }) => ({
+        name: storyText(story.texts, `obstacle.${id}`),
+        facts: obstacleFacts(story, id, null),
+      })),
+  );
 }
 
 /** Only those that somebody in this story has. How strong they are differs from fighter to fighter. */

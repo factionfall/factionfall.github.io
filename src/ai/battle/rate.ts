@@ -2,6 +2,7 @@
 import { isCaptain } from "../../core/battle/captain.ts";
 import { fervourOf } from "../../core/battle/fervour.ts";
 import { balanceOf, type Circle, circlesOf, leaderOf } from "../../core/battle/goal.ts";
+import { raysOf } from "../../core/battle/light.ts";
 import { moraleOf } from "../../core/battle/morale.ts";
 import { omenHarm } from "../../core/battle/omen.ts";
 import { rallyAt } from "../../core/battle/rally.ts";
@@ -97,6 +98,8 @@ export function rate(rules: Rules, distances: Distances, battle: BattleState, si
   );
   const changing = [...turningAt(rules, battle, battle.round), ...growingAt(rules, battle, battle.round)];
   for (const { hex, harm } of changing) harms.set(hexKey(hex), harm + (harms.get(hexKey(hex)) ?? 0));
+  for (const { way, harm } of raysOf(rules, battle))
+    for (const hex of way) harms.set(hexKey(hex), harm + (harms.get(hexKey(hex)) ?? 0));
   const gust = gustAt(battle, battle.round);
   for (const squad of standing) {
     const { threat, way: toEnemy } = outlook(rules, distances, battle, standing, squad);

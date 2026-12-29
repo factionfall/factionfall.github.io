@@ -284,6 +284,17 @@ export type BattleEvent =
       readonly leaves: string;
     }
   /** A dam has broken: comes after its `obstacleBroken`, and before a `squadCarried` for everybody whom the water takes along. */
+  /** At the end of a round somebody stands in a beam. `hexes`: all that are in the light. Before a `squadHarmed` for each squad there. */
+  | { readonly type: "lightShone"; readonly hexes: readonly Hex[] }
+  /** `leaves`: the obstacle that it is now. `hexes`: where the light goes from there. Before a `squadHarmed` for each squad there. */
+  | {
+      readonly type: "mirrorTurned";
+      readonly squad: SquadId;
+      readonly obstacle: string;
+      readonly hex: Hex;
+      readonly leaves: string;
+      readonly hexes: readonly Hex[];
+    }
   /** Rafts, hex by hex, with everything on them. `left`: what is there now where none of them is any more. */
   | {
       readonly type: "raftsDrifted";
@@ -409,8 +420,9 @@ export type BattleEvent =
   | {
       readonly type: "squadHarmed";
       readonly squad: SquadId;
-      /** Null: by the fire on it. */
+      /** Null: by the fire on it, or by a beam from the obstacle `by`. */
       readonly terrain: string | null;
+      readonly by?: string;
       readonly damage: number;
       readonly absorbed: number;
       readonly health: number;

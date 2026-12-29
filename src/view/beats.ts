@@ -196,6 +196,8 @@ function belongsTo(lead: BattleEvent, next: BattleEvent | undefined): boolean {
   if (
     lead.type === "leverPulled" ||
     lead.type === "stonesFell" ||
+    lead.type === "lightShone" ||
+    lead.type === "mirrorTurned" ||
     lead.type === "snowSlid" ||
     lead.type === "groundTurned" ||
     lead.type === "groundGrew"
@@ -244,6 +246,8 @@ function durationOf(event: BattleEvent): number {
     case "groundBroke":
     case "bridgeFell":
     case "stonesFell":
+    case "lightShone":
+    case "mirrorTurned":
     case "raftsDrifted":
     case "snowSlid":
     case "omenFell":
@@ -417,6 +421,13 @@ export function frameOf(beat: Beat, time: number): Frame {
       case "snowSlid":
       case "groundGrew":
         area.push(...event.changed.map(({ hex }) => hex));
+        break;
+      case "lightShone":
+        area.push(...event.hexes);
+        break;
+      case "mirrorTurned":
+        area.push(...event.hexes);
+        acts.set(event.squad, { clip: "kick", time, towards: placeOf(event.hex) });
         break;
       case "leverPulled":
         area.push(...event.changed.map(({ hex }) => hex));

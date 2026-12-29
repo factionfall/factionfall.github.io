@@ -13,6 +13,7 @@ import {
   Vector3,
   WebGLRenderer,
 } from "three";
+import type { Ray } from "../core/battle/light.ts";
 import { sightNow } from "../core/battle/mist.ts";
 import type { BattleState } from "../core/battle/state.ts";
 import { gustAt } from "../core/battle/wind.ts";
@@ -24,6 +25,7 @@ import { labelText } from "../view/after.ts";
 import type { BattlePicture, BattleSceneOptions } from "../view/BattleScene.ts";
 import { type Frame, IMPACT } from "../view/beats.ts";
 import { hexOn, type Point } from "../view/hexLayout.ts";
+import { beamsOf } from "./beams.ts";
 import { Effects } from "./effects.ts";
 import { Eye } from "./eye.ts";
 import { AFLOAT, floorOf, type Kinds } from "./floor.ts";
@@ -44,6 +46,7 @@ export type BoardOptions = Omit<BattleSceneOptions, "pixelRatio"> &
   Kinds & {
     readonly kit: Kit;
     readonly models: ModelsLook;
+    readonly raysOf: (battle: BattleState) => readonly Ray[];
   };
 
 /** Milliseconds: after a rest everything goes on from where it was, instead of leaping ahead. */
@@ -67,6 +70,9 @@ export class Board {
   private glow: Glow | null = null;
   private detail: Detail = "auto";
   private ground: Group | null = null;
+  private beams: readonly InstancedMesh[] = [];
+  /** What stood on the field when they were drawn. */
+  private lit: BattleState["obstacles"] | null = null;
   private map: FieldMap;
   private picture: BattlePicture;
   private hovered: Hex | null = null;
@@ -139,6 +145,18 @@ export class Board {
     const colours = { ...theme.colours, background: this.mood.background };
     this.ground = floorOf(this.map, { ...theme, colours }, this.options, gustOf(this.picture.battle));
     this.scene.add(this.ground);
+  }
+
+  private shine(battle: BattleState): void {
+    if (battle.obstacles === this.lit) return;
+    this.lit = battle.obstacles;
+    for (const beam of this.beams) {
+      this.scene.remove(beam);
+      beam.geometry.dispose();
+      beam.dispose();
+    }
+    this.beams = beamsOf(this.options.raysOf(battle), this.heightOf);
+    if (this.beams.length > 0) this.scene.add(...this.beams);
   }
 
   /** Corners of the hexes at the edge and of high ones, and where heads of figures there are: the rest lies between. */
@@ -243,6 +261,7 @@ export class Board {
     this.waited = 0;
     const shifts = shiftsOf(motion, this.heightOf);
     this.things.show(battle, motion, shifts);
+    this.shine(battle);
     for (const piece of this.ground?.getObjectByName(AFLOAT)?.children ?? [])
       piece.position.copy(shifts.get(piece.name as HexKey) ?? REST);
     const blow = this.effects.show({

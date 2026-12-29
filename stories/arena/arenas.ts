@@ -29,6 +29,13 @@ const pond: readonly StampDef[] = [
   ]),
 ];
 
+/** The lamp shines over the first mirror to the edge. Turned, that one sends the light to the second, and that one over to the other side. */
+const lamps: readonly StampDef[] = [
+  { at: [0, 0], obstacle: "sun-lamp-east", turned: { obstacle: "sun-lamp-west" } },
+  { at: [3, 0], obstacle: "mirror-up" },
+  { at: [3, 3], obstacle: "mirror-down" },
+];
+
 export const boards = [
   // One against one: a keg within reach of both
   {
@@ -532,6 +539,16 @@ export const boards = [
       { obstacle: "barrel", count: [1, 2], columns: [4, 6] },
       { terrain: "abyss", count: [1, 1], size: [1, 2], columns: [4, 6] },
       { terrain: "ice", count: [0, 1], size: [2, 3], columns: [4, 6] },
+    ],
+  },
+  // A lamp and two mirrors for each side: who gets to the mirror first, and who is in the light then?
+  {
+    id: "mirror-hall",
+    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    features: [
+      { stamp: lamps, count: [1, 1], columns: [3, 5] },
+      { obstacle: "crates", count: [1, 1], columns: [4, 6] },
+      { terrain: "flagstone", height: 1, count: [0, 1], size: [1, 2], columns: [3, 6] },
     ],
   },
   // Two ponds with a raft each, and a keg on it: who rides along, and who shoots first?
@@ -1226,6 +1243,7 @@ export const ladder = {
       "gorge",
       "snow-slope",
       "raft-lake",
+      "mirror-hall",
     ],
   },
   // From battle 3 on: before that every gem is needed for the army. The prizes follow how rarely it happens by itself
@@ -1334,6 +1352,7 @@ export const ladder = {
           "gorge",
           "snow-slope",
           "raft-lake",
+          "mirror-hall",
         ],
         joins: [],
         reward: gems(13),
@@ -1427,6 +1446,7 @@ export const ladder = {
         "gorge",
         "snow-slope",
         "raft-lake",
+        "mirror-hall",
       ],
       joins: [],
       reward: gems(9),
@@ -1508,6 +1528,7 @@ export const ladder = {
         "gorge",
         "snow-slope",
         "raft-lake",
+        "mirror-hall",
       ],
       joins: [],
       reward: gems(13),

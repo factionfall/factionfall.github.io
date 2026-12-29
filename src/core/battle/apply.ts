@@ -13,6 +13,7 @@ import { endFires } from "./fire.ts";
 import { arrive } from "./gate.ts";
 import { countPoint } from "./goal.ts";
 import { drivesOff, sting, swarmOn } from "./hive.ts";
+import { shine } from "./light.ts";
 import { evenLuck, type Luck } from "./luck.ts";
 import { rollIn } from "./mist.ts";
 import { withMorale } from "./morale.ts";
@@ -243,7 +244,7 @@ function nextTurn(
         return { ok: true, battle: { ...battle, winner: "defender" }, events };
       }
       // Before points are counted: whoever is gone holds nothing
-      for (const happens of [fallStones, turnGround, growGround, driftRafts, blow, rollIn]) {
+      for (const happens of [fallStones, shine, turnGround, growGround, driftRafts, blow, rollIn]) {
         const done = happens(rules, battle);
         if (done.events.length === 0) continue;
         const cracked = settle(rules, battle, done.battle);

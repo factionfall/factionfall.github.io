@@ -190,6 +190,10 @@ export function eventText(event) {
       return `the bridge falls: ${event.hexes.map(place).join(" ")}`;
     case "floodCame":
       return `the water comes: ${event.changed.map(({ hex, to }) => `${place(hex)} > ${to}`).join(", ")}`;
+    case "lightShone":
+      return "the light burns";
+    case "mirrorTurned":
+      return `${event.squad} turns ${event.obstacle} on ${place(event.hex)}: light on ${event.hexes.map(place).join(" ")}`;
     case "ringSpun":
       return `${event.squad} turns ${event.obstacle} on ${place(event.hex)}: ${event.moves.map(({ id, to }) => `${id} > ${place(to)}`).join(", ")}`;
     case "boomSounded":
@@ -221,7 +225,7 @@ export function eventText(event) {
     case "pointWon":
       return `${event.side} holds the circle: ${event.points} of ${event.needed}`;
     case "squadHarmed":
-      return `${event.squad} is hurt by ${event.terrain ?? "fire"}: ${lossText(event)}`;
+      return `${event.squad} is hurt by ${event.by ?? event.terrain ?? "fire"}: ${lossText(event)}`;
     case "boonTaken":
       return `${event.squad} takes ${event.boon}`;
     case "squadCarried":

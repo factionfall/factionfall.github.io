@@ -107,6 +107,7 @@ function keyOf(event: BattleEvent): string {
     case "obstacleToppled":
     case "obstacleBroken":
     case "groundGave":
+    case "mirrorTurned":
       return `${event.type} ${hexKey(event.hex)}`;
     case "snowSlid":
       return `${event.type} ${event.changed[0] ? hexKey(event.changed[0].hex) : ""}`;

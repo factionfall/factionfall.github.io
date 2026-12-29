@@ -463,6 +463,8 @@ export const de = {
     "Dämme: Wer daneben steht, kann einen einreißen, statt anzugreifen. Alle trockenen Flussbetten laufen voll, und die Strömung reißt jeden mit, der darin steht.",
   "ladder.hangs":
     "Hängebrücken: Wer neben einem Pfosten steht, kann die Seile kappen, statt anzugreifen. Dann stürzen alle ab, die auf der Brücke sind, auch eigene. Feuer und Explosionen am Pfosten tun dasselbe.",
+  "ladder.mirrors":
+    "Lichtstrahlen: Wer am Ende einer Runde in einem steht, nimmt Schaden, Freund und Feind. Wer neben einem Spiegel steht, kann ihn drehen, statt anzugreifen: Dann trifft der Strahl sofort alle auf seinem neuen Weg.",
   "ladder.slips":
     "Lawinen: Explodiert neben einem Schneehang etwas oder schlägt dort ein Gong, geht er ab. Der Schnee verletzt alle in Pfeilrichtung und reißt sie mit, auch eigene. Wer verteidigt, bleibt stehen.",
   "ladder.floats":
@@ -739,6 +741,8 @@ export const de = {
     "Neben dir: {obstacle}. Antippen, um ihn statt eines Angriffs einzureißen: Alle trockenen Flussbetten laufen voll und reißen jeden mit, auch eigene.",
   "battle.tether":
     "Neben dir: {obstacle}. Antippen, um statt eines Angriffs die Seile zu kappen: Die Brücke stürzt ab, mit allen darauf. Nicht, solange du selbst auf ihr stehst.",
+  "battle.reflect":
+    "Neben dir: {obstacle}. Antippen, um ihn statt eines Angriffs zu drehen: Der Strahl trifft sofort alle auf seinem neuen Weg.",
   "battle.ride":
     "Neben dir: {obstacle}. Antippen, um sie statt eines Angriffs von dir weg anzuschieben: Sie folgt den Schienen und schiebt vor sich her, wer im Weg steht.",
   "battle.hive":
@@ -944,6 +948,10 @@ export const de = {
     "Einreißen von nebenan, statt anzugreifen, oder durch eine Explosion, nur einmal: Alle trockenen Flussbetten laufen voll, und die Strömung reißt jeden mit, der darin steht",
   "obstacle.tethers":
     "Hält eine Hängebrücke. Von nebenan die Seile kappen, statt anzugreifen, aber nicht von der Brücke aus: Sie stürzt ab, mit allen darauf, Freund und Feind. Eine Explosion tut dasselbe",
+  "obstacle.shines":
+    "Lichtstrahl: {harm} Schaden an allen, die am Ende einer Runde darin stehen, an jeder Rüstung vorbei. Hindernisse und höherer Boden halten ihn auf, Spiegel lenken ihn um",
+  "obstacle.mirrors":
+    "Wirft einen Lichtstrahl zur Seite. Von nebenan drehen, statt anzugreifen, wenn Licht darauf fällt: Der Strahl trifft sofort alle auf seinem neuen Weg, Freund und Feind",
   "obstacle.rides":
     "Anschieben von nebenan, statt anzugreifen: Folgt den Schienen bis zum Ende. Trifft nach einem Hex mit Angriff {attack}, je weiterem Hex {gains} mehr, und schiebt alle vor sich her, Freund und Feind. Wer verteidigt, hält es auf",
   "obstacle.swarms":
@@ -1080,6 +1088,7 @@ export const de = {
   "event.leverPulled": "{squad}: legt um: {obstacle}, {hexes} Hex ändern sich",
   "event.floodCame": "Das Wasser kommt: {hexes} Hex laufen voll",
   "event.bridgeFell": "Die Brücke stürzt ab, {hexes} Hex",
+  "event.lightShone": "Der Lichtstrahl brennt",
   "event.snowSlid": "Eine Lawine geht ab, {hexes} Hex",
   "event.raftsDrifted": "Die Flöße treiben weiter",
   "event.ringSpun": "{squad} dreht: {obstacle}",

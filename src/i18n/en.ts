@@ -450,6 +450,8 @@ export const en = {
     "Dams: whoever stands beside one can break it instead of attacking. All dry river beds fill up, and the water takes along everybody who stands in them.",
   "ladder.hangs":
     "Rope bridges: whoever stands beside a post can cut the ropes instead of attacking. Then everybody on the bridge falls, your own as well. Fire does the same, and so does a blast at the post.",
+  "ladder.mirrors":
+    "Beams of light: whoever stands in one at the end of a round is hurt, friend and foe. Whoever stands beside a mirror can turn it instead of attacking: then the beam hits everybody on its new way at once.",
   "ladder.slips":
     "Avalanches: if something blows up beside a snowy slope, or a gong is struck there, it comes down. The snow hurts everybody in the direction of the arrows and takes them along, your own as well. Whoever defends stays.",
   "ladder.floats":
@@ -726,6 +728,8 @@ export const en = {
     "Beside you: {obstacle}. Tap to break it instead of attacking: all dry river beds fill up and take along whoever stands there, your own as well.",
   "battle.tether":
     "Beside you: {obstacle}. Tap to cut the ropes instead of attacking: the bridge falls, with everybody on it. Not while you stand on it yourself.",
+  "battle.reflect":
+    "Next to you: {obstacle}. Tap it to turn it instead of attacking: the beam hits everybody on its new way at once.",
   "battle.ride":
     "Beside you: {obstacle}. Tap to push it away from you instead of attacking: it follows the rails and shoves before it whoever is in its way.",
   "battle.hive":
@@ -925,6 +929,10 @@ export const en = {
     "Break it from beside it instead of attacking, or with a blast, only once: all dry river beds fill up, and the water takes along everybody who stands in them",
   "obstacle.tethers":
     "Holds a rope bridge. Cut the ropes from beside it instead of attacking, but not from the bridge: it falls, with everybody on it, friend and foe. A blast does the same",
+  "obstacle.shines":
+    "Beam of light: {harm} damage to everybody who stands in it at the end of a round, past any armour. Obstacles and higher ground stop it, mirrors redirect it",
+  "obstacle.mirrors":
+    "Throws a beam of light to the side. Turn it from beside instead of attacking if there is light on it: the beam hits everybody on its new way at once, friend and foe",
   "obstacle.rides":
     "Push it from beside it instead of attacking: it follows the rails to their end. After one hex it hits with attack {attack}, {gains} more for each further hex, and shoves everybody before it, friend and foe. Whoever defends stops it",
   "obstacle.swarms":
@@ -1059,6 +1067,7 @@ export const en = {
   "event.leverPulled": "{squad}: pulls {obstacle}, {hexes} hexes change",
   "event.floodCame": "The water comes: {hexes} hexes fill up",
   "event.bridgeFell": "The bridge falls, {hexes} hexes",
+  "event.lightShone": "The beam of light burns",
   "event.snowSlid": "An avalanche comes down, {hexes} hexes",
   "event.raftsDrifted": "The rafts drift on",
   "event.ringSpun": "{squad} turns: {obstacle}",

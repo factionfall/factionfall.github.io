@@ -9,6 +9,7 @@ import { driftOf } from "./core/battle/current.ts";
 import { dropsAt, harmAt, mendAt } from "./core/battle/effects.ts";
 import { type Foreseen, foresee } from "./core/battle/foresee.ts";
 import { grantAt } from "./core/battle/grant.ts";
+import { raysOf } from "./core/battle/light.ts";
 import { omensOf } from "./core/battle/omen.ts";
 import { reachOf } from "./core/battle/reach.ts";
 import { everybody, landingsOf } from "./core/battle/reserves.ts";
@@ -215,6 +216,7 @@ export function openBattle(
         : [
             ...ringAt(story, battle, battle.round + 1),
             ...strikesAt(battle, battle.round),
+            ...raysOf(story, battle).flatMap(({ way }) => way),
             ...omensOf(story, battle).flatMap(({ hexes }) => hexes),
             ...turningAt(story, battle, battle.round).map(({ hex: turning }) => turning),
             ...growingAt(story, battle, battle.round).map(({ hex: growing }) => growing),

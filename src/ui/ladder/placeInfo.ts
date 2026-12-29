@@ -15,6 +15,7 @@ const THINGS = [
   ["ladder.holds", (one: ObstacleDef) => one.holds],
   ["ladder.hangs", (one: ObstacleDef) => one.tethers],
   ["ladder.spins", (one: ObstacleDef) => one.spins],
+  ["ladder.mirrors", (one: ObstacleDef) => one.mirrors],
   ["ladder.swarms", (one: ObstacleDef) => one.swarms],
   ["ladder.rides", (one: ObstacleDef) => one.rides],
 ] as const;

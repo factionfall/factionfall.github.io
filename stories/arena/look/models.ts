@@ -606,6 +606,46 @@ function mineCart(): ThingDef {
 }
 
 /** A wheel of stone with a capstan on it. `turns`: a lamp for each that is left. Stuck, its bars hang down. */
+/** Looks to the right: a big round glass in brass on three legs. */
+function sunLamp(turn: number): ThingDef {
+  const barrel = (paint: Colour, from: number, to: number, width: readonly [number, number]) =>
+    ({ shape: "tube", bone: "", paint, from: [from, 1.05, 0], to: [to, 1.05, 0], width }) as const;
+  return {
+    ...{ shines: true, turn },
+    extra: [
+      ...[0, 1, 2].map((index) => {
+        const angle = (index * 2 * Math.PI) / 3 + Math.PI;
+        return {
+          ...{ shape: "limb" as const, bone: "", paint: "#5a3a2c" as const, width: [0.1, 0.07] as const },
+          ...{ from: [0, 0.82, 0] as const, to: [0.6 * Math.cos(angle), 0, 0.6 * Math.sin(angle)] as const },
+        };
+      }),
+      barrel("#8a6a30", -0.52, -0.34, [0.2, 0.36]),
+      barrel(GOLD, -0.34, 0.3, [0.36, 0.44]),
+      barrel("#f0cc74", 0.3, 0.4, [0.5, 0.5]),
+      barrel("#fff6cc", 0.4, 0.44, [0.41, 0.41]),
+    ],
+  };
+}
+
+/** Both of its sides throw the light back, and one glance shows which way it stands. */
+function mirror(turn: number): ThingDef {
+  const box = (paint: Colour, at: Vec, size: Vec) => ({ shape: "box", bone: "", paint, at, size }) as const;
+  return {
+    ...{ shines: true, turn },
+    extra: [
+      box("#5a3a2c", [0, 0.06, 0], [0.42, 0.06, 0.3]),
+      box("#8a6a30", [0, 0.26, 0], [0.08, 0.2, 0.08]),
+      box(GOLD, [0, 1.12, 0], [0.8, 0.74, 0.05]),
+      box("#dff2ff", [0, 1.12, 0], [0.7, 0.64, 0.07]),
+      ...[-0.8, 0.8].map((side) => ({
+        ...{ shape: "ball" as const, bone: "", paint: "#f0cc74" as const },
+        ...{ at: [side, 1.9, 0] as const, size: [0.1, 0.1, 0.1] as const },
+      })),
+    ],
+  };
+}
+
 function turntable(turns: number): ThingDef {
   const bars = [0, 1, 2, 3].map((index) => {
     const angle = (index * Math.PI) / 2 + 0.4;
@@ -1055,6 +1095,10 @@ export const models: ModelsLook = {
       ],
     },
     "mine-cart": mineCart(),
+    "sun-lamp-east": sunLamp(0),
+    "sun-lamp-west": sunLamp(180),
+    "mirror-up": mirror(30),
+    "mirror-down": mirror(150),
     turntable: turntable(2),
     "turntable-last": turntable(1),
     "turntable-stuck": turntable(0),

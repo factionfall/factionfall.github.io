@@ -1,4 +1,5 @@
 // The models of a story, if it has any: loaded together with the code that draws them. Belongs to the entry point.
+import { raysOf } from "./core/battle/light.ts";
 import type { StoryPack } from "./story/types.ts";
 import type { BattleViewOptions } from "./view/game.ts";
 import type { BattleView3d, Theatre, TheatreOptions } from "./view3d/open.ts";
@@ -35,7 +36,11 @@ export function loadModels(story: StoryPack, path: string): Promise<Models | nul
     const picture = code.painter(kit, models);
     const kinds = code.kindsOf(story.terrain);
     return {
-      show: (options) => code.showBattle3d({ ...options, ...kinds, kit, models }),
+      show: (options) =>
+        code.showBattle3d({
+          ...{ ...options, ...kinds, kit, models },
+          raysOf: (battle) => raysOf(story, battle),
+        }),
       picture: (unit, faction, whole = false) =>
         picture(unit, theme.factions[faction]?.colour ?? theme.colours.muted, whole),
       theatre: (parent, options) =>

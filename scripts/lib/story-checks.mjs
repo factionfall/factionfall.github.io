@@ -403,6 +403,8 @@ function checkObstacle(
     swarms,
     rallies = 0,
     soothes,
+    shines,
+    mirrors,
   },
   { terrain, resources, units, factions, obstacles },
 ) {
@@ -518,6 +520,35 @@ function checkObstacle(
     if (booms.leaves === id) problems.push(`${at}: a gong that never breaks`);
     if (!obstacles.some((one) => one.id === booms.leaves))
       problems.push(`${at}: leaves the unknown obstacle "${booms.leaves}"`);
+  }
+  const uses = [
+    roll,
+    blast,
+    breaks,
+    lever,
+    loot,
+    captive,
+    burns,
+    fires,
+    booms,
+    topples,
+    spins,
+    holds,
+    tethers,
+  ];
+  if ((shines || mirrors) && [...uses, rides, swarms, bounces].some((one) => one !== undefined))
+    problems.push(`${at}: lamps and mirrors do nothing else`);
+  if (shines && mirrors) problems.push(`${at}: a lamp is no mirror`);
+  if (shines && !(Number.isSafeInteger(shines.to) && shines.to >= 0 && shines.to < 6))
+    problems.push(`${at}: shines to ${shines.to}`);
+  if (shines && !(Number.isSafeInteger(shines.harm) && shines.harm > 0))
+    problems.push(`${at}: harm ${shines.harm} is not a positive integer`);
+  if (mirrors) {
+    // With an even one there would be beams that pass along it
+    if (![1, 3, 5].includes(mirrors.axis)) problems.push(`${at}: axis ${mirrors.axis}`);
+    const next = obstacles.find((one) => one.id === mirrors.next)?.mirrors;
+    if (!next || next.axis === mirrors.axis)
+      problems.push(`${at}: turns into "${mirrors.next}", which is not the same mirror in another way`);
   }
   if (lever && lever[0] === lever[1]) problems.push(`${at}: lever changes nothing`);
   for (const one of lever ?? []) {
@@ -1043,7 +1074,9 @@ function checkBoard(board, pack) {
   const kinds = new Set(single.map(({ terrain, obstacle }) => terrain ?? obstacle));
   const turnedOf = new Map(
     features.flatMap(({ terrain, turned, stamp }) =>
-      stamp ? stamp.map((part) => [part.terrain, part.turned?.terrain]) : [[terrain, turned]],
+      stamp
+        ? stamp.map((part) => [part.terrain ?? part.obstacle, part.turned?.terrain ?? part.turned?.obstacle])
+        : [[terrain, turned]],
     ),
   );
   for (let seed = 0; seed < BOARD_SEEDS; seed++) {

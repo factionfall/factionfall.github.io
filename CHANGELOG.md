@@ -8,7 +8,8 @@ What changes for players, newest version first.
 - **The gorge**, a new place in free battles and in some battles of the league.
 - **Avalanches:** if something blows up beside a snowy slope, or somebody strikes a gong there, the snow comes down in the direction of the arrows. It hurts everybody in its way and takes them along, over the edge if there is one. Whoever defends stays.
 - **The snowy slope**, the second new place.
-- **Rafts:** at a new lake they drift over deep water after each round and take along whoever and whatever is on them.
+- **The lake with the rafts**, a new place: rafts drift over deep water after each round and take along whoever and whatever is on them.
+- **Light and mirrors:** in a hall lamps send beams across the field that burn everybody in them at the end of a round. Whoever turns a mirror sends the beam somewhere else, and it burns everybody there at once.
 
 ## 1.12.0 – 2026-12-29
 
