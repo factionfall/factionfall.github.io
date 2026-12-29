@@ -221,6 +221,12 @@ function checkValues(pack) {
     if (!to || to.moveCost === null || to.melts || moveCost === null || burns)
       problems.push(`terrain.${id}: melts into "${melts}", where nobody can stand or which melts again`);
   }
+  for (const { id, moveCost, fills } of terrain) {
+    if (fills === undefined) continue;
+    const to = terrain.find((other) => other.id === fills);
+    if (!to || to.moveCost === null || to.fills || moveCost === null)
+      problems.push(`terrain.${id}: fills up to "${fills}", where nobody can stand or which fills up again`);
+  }
   for (const { id, moveCost, chasm } of terrain) {
     if (chasm && moveCost !== null) problems.push(`terrain.${id}: a chasm needs the moveCost null`);
   }
@@ -335,6 +341,7 @@ function checkObstacle(
     bounces,
     topples,
     spins,
+    holds,
     rallies = 0,
     soothes,
   },
@@ -412,6 +419,11 @@ function checkObstacle(
     problems.push(`${at}: rallies ${rallies} is not a percentage from 0 to 100`);
   if (soothes !== undefined && (!Number.isSafeInteger(soothes) || soothes < 1))
     problems.push(`${at}: soothes ${soothes} is not a positive integer`);
+  if (holds) {
+    if (roll || blast || breaks || lever || loot || captive || burns || fires || booms || topples || spins)
+      problems.push(`${at}: a dam only holds the water back`);
+    if (!terrain.some(({ fills }) => fills)) problems.push(`${at}: no ground that the water could fill`);
+  }
   if (spins) {
     if (roll || blast || breaks || lever || loot || captive || burns || fires || booms || topples)
       problems.push(`${at}: a turntable only turns`);
@@ -908,7 +920,9 @@ function checkBoard(board, pack) {
   problems.push(...checkWind(board.wind).map((problem) => `${at}: ${problem}`));
   problems.push(...checkMist(board.mist).map((problem) => `${at}: ${problem}`));
   if (!cost(ground)) problems.push(`${at}: nobody can stand on "${ground}"`);
-  const flowsOf = (id) => pack.terrain.find((terrain) => terrain.id === id)?.flows;
+  // A dry bed is as good as the current that it will be
+  const groundOf = (id) => pack.terrain.find((terrain) => terrain.id === id);
+  const flowsOf = (id) => groundOf(groundOf(id)?.fills ?? id)?.flows;
   for (const { terrain, obstacle, height, turned, count, size = [1, 1], columns: where } of features) {
     const name = `${at}: ${terrain ?? obstacle}`;
     const known = terrain ? cost(terrain) !== undefined : pack.obstacles?.some(({ id }) => id === obstacle);

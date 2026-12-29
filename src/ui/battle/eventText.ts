@@ -223,6 +223,8 @@ export function eventText(
           terrain: terrain(event.to),
         },
       );
+    case "floodCame":
+      return t("event.floodCame", { hexes: event.changed.length });
     case "groundTurned":
       return t("event.groundTurned", { hexes: event.changed.length });
     case "mistMoved":

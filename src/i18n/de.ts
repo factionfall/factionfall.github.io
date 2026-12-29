@@ -457,6 +457,8 @@ export const de = {
     "Rollsteine: Tritt sie los, statt anzugreifen. Je länger einer rollt, desto härter trifft er, und er stößt weiter, wen er trifft, auch eigene. Danach kann man ihn wieder treten.",
   "ladder.grants":
     "Runen: Wer auf einer den Zug beendet, bekommt ihre Kraft, einmal. Blau gibt einen Schild, Rot einen doppelt starken Angriff, Gold wehrt den nächsten Treffer ab.",
+  "ladder.holds":
+    "Dämme: Wer daneben steht, kann einen einreißen, statt anzugreifen. Alle trockenen Flussbetten laufen voll, und die Strömung reißt jeden mit, der darin steht.",
   "ladder.spins":
     "Drehscheiben: Wer daneben steht, kann eine drehen, statt anzugreifen. Alle ringsum rücken im Uhrzeigersinn ein Hex weiter, auch eigene. Wer verteidigt, bleibt stehen.",
   "ladder.booms":
@@ -721,6 +723,8 @@ export const de = {
     "Neben dir: {obstacle}. Antippen, um sie zu öffnen, statt anzugreifen: {loot} für dein Lager, wenn du siegst.",
   "battle.column":
     "Neben dir: {obstacle}. Antippen, um sie statt eines Angriffs umzustoßen: Sie fällt {hexes} Hex weit von dir weg, auch auf eigene, und reißt die nächste mit.",
+  "battle.holds":
+    "Neben dir: {obstacle}. Antippen, um ihn statt eines Angriffs einzureißen: Alle trockenen Flussbetten laufen voll und reißen jeden mit, auch eigene.",
   "battle.spin":
     "Neben dir: {obstacle}. Antippen, um sie statt eines Angriffs zu drehen: Alle ringsum rücken im Uhrzeigersinn ein Hex weiter, auch du.",
   "battle.boom":
@@ -848,6 +852,7 @@ export const de = {
   "field.turns": "Wechselt ab Runde {round} zu: {terrain}",
   "field.growth": "Wuchert ab Runde {round} zu: {terrain}. Feuer oder ein Hindernis hier hält das auf.",
   "field.spreads": "Wächst nach jeder {rounds}. Runde auf alle Felder daneben: {terrain}",
+  "field.fills": "Trocken, bis ein Damm bricht: dann {terrain}, und wer hier steht, wird mitgerissen.",
   "field.burns": "Brennt: Feuer vernichtet alles, was zusammenhängt, und ringsum brennt es mit.",
   "field.omen": "Ziel von {squad}: Mit dessen nächstem Zug schlägt es hier ein (Angriff {attack}).",
   "field.wet": "Wasser: Hier brennt nichts, und ein Blitz läuft durch die ganze Wasserfläche.",
@@ -907,6 +912,8 @@ export const de = {
   "obstacle.poison": "Vergiftet alle im Umkreis {radius}: {amount} Schaden je Zug, Züge: {turns}",
   "obstacle.soothes": "Wer den Zug daneben beendet, bekommt {amount} Leben zurück, Freund und Feind",
   "obstacle.rallies": "Wer daneben steht, richtet {percent} % mehr Schaden an, Freund und Feind",
+  "obstacle.holds":
+    "Einreißen von nebenan, statt anzugreifen, oder durch eine Explosion, nur einmal: Alle trockenen Flussbetten laufen voll, und die Strömung reißt jeden mit, der darin steht",
   "obstacle.spins":
     "Drehen von nebenan, statt anzugreifen: Alle auf den sechs Hex ringsum rücken zugleich im Uhrzeigersinn ein Hex weiter, Freund und Feind. Wer verteidigt, bleibt stehen und versperrt den Weg",
   "obstacle.booms":
@@ -1036,6 +1043,7 @@ export const de = {
   "event.obstacleBurnt": "{obstacle} brennt nieder",
   "event.obstacleBroken": "{obstacle} zerbricht",
   "event.leverPulled": "{squad}: legt um: {obstacle}, {hexes} Hex ändern sich",
+  "event.floodCame": "Das Wasser kommt: {hexes} Hex laufen voll",
   "event.ringSpun": "{squad} dreht: {obstacle}",
   "event.boomSounded": "{squad} schlägt: {obstacle}",
   "event.boomPulled": "{squad} weckt: {obstacle}",

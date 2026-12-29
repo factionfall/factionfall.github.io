@@ -4,7 +4,7 @@
 //
 // Usage:   npm run effects -- [hit shot barrel …] [--story arena] [--by humans.archmage.3] [--on orcs.brawler]
 //          [--times 0.2,0.36,0.5,0.75] [--terrain grass] [--place powder,yard] [--detail rich|plain] [--zoom 1.4] [--size 380x260] [--out tmp/effects.png]
-// Scenes:  hit block shot blast barrel spill storm frost oil lodestone boulder heal shield poison rout walk surrender rest fire trap crash engine boom spin bounce topple banner raise stun summon scare darken dark ignite chill broken (--by a boss). Missing: hit shot barrel heal shield poison
+// Scenes:  hit block shot blast barrel spill storm frost oil lodestone boulder heal shield poison rout walk surrender rest fire trap crash engine boom spin flood bounce topple banner raise stun summon scare darken dark ignite chill broken (--by a boss). Missing: hit shot barrel heal shield poison
 //          With --place: one row for each scene in the light and on the ground of each of these maps
 // Output:  path of the picture
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -120,6 +120,7 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
     const stone = pack.obstacles?.find(({ booms }) => booms?.pulls);
     const rock = pack.obstacles?.find(({ rams }) => rams);
     const gong = pack.obstacles?.find(({ booms }) => booms);
+    const dam = pack.obstacles?.find(({ holds }) => holds);
     const table = pack.obstacles?.find(({ spins }) => spins);
     const cap = pack.obstacles?.find(({ bounces }) => bounces);
     const column = pack.obstacles?.find(({ topples }) => topples);
@@ -254,6 +255,12 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
           ],
         },
       ],
+      flood: [
+        {
+          type: "floodCame",
+          changed: [2, 3, 4].map((row) => ({ hex: fromOffset(4, row), to: "stream-down" })),
+        },
+      ],
       bounce: [
         {
           ...{ type: "squadBounced", squad: "d1", by: null, obstacle: cap?.id, hex: barrel, lost: false },
@@ -307,6 +314,7 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
       obstacles[hexKey(fromOffset(2, 1))] = next.booms?.leaves ?? next.id;
     }
     if (name === "spin" && table) obstacles[hexKey(barrel)] = table.id;
+    if (name === "flood" && dam) obstacles[hexKey(barrel)] = dam.id;
     if (name === "bounce" && cap) obstacles[hexKey(barrel)] = cap.id;
     if (name === "topple" && column)
       for (const at of [barrel, fromOffset(2, 1), fromOffset(4, 1)]) obstacles[hexKey(at)] = column.id;
@@ -368,7 +376,14 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
     const none = { targets: [], healed: [], chosen: null, reach: null, preview: null };
     const chasms = new Set(pack.terrain.filter(({ chasm }) => chasm).map(({ id }) => id));
     const steams = new Set(pack.terrain.filter(({ steams }) => steams).map(({ id }) => id));
-    const flows = new Map(pack.terrain.flatMap(({ id, flows }) => (flows ? [[id, flows.to]] : [])));
+    // Also those that are still dry: everybody has to see beforehand which way the water will go
+    const wayOf = new Map(pack.terrain.map(({ id, flows }) => [id, flows?.to]));
+    const flows = new Map(
+      pack.terrain.flatMap(({ id, fills = id }) => {
+        const to = wayOf.get(fills);
+        return to === undefined ? [] : [[id, to]];
+      }),
+    );
     const nothing = () => {};
     const board = new Board(parent, {
       ...{

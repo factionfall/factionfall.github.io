@@ -325,7 +325,8 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] Oil kegs: slippery, and the smallest fire sets all of it alight (D141), and the oil mill
 - [x] Steam where fire reaches water (D142)
 - [x] Turntables (D143) and the turning works
-- [ ] More of that kind: a dam; then lessons and puzzles with all four
+- [x] Dams and dry river beds (D144), and the dry valley
+- [ ] Lessons and puzzles with oil, steam, turntables and dams
 - [x] Six puzzles that need a mushroom or a column (`npm run puzzles -- --need`), and the search through all puzzles three times as fast for the slowest
 - [ ] Figures with more detail, asked on 2026-12-28: finer additions and painted surfaces, first one people as a sample; measure the frame rate
 

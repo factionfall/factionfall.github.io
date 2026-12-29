@@ -81,6 +81,9 @@ export type TerrainDef = {
   // A current: whoever ends a turn here or is shoved here is taken along, so many hexes. `to`: 0 = east, then counter-clockwise
   // in steps of 60 degrees. It does nothing else, and not with moveCost null. To be seen only in three dimensions so far
   readonly flows?: { readonly to: number; readonly distance: number };
+  // The dry bed of a river: as soon as something that `holds` the water back breaks, all of it on the board turns into this terrain, and
+  // whoever stands there is taken along if it `flows`. Everybody can stand on either
+  readonly fills?: string;
   // After each `every` rounds it grows onto all ground of the kind `onto` beside it, unless something stands or burns there
   readonly spreads?: { readonly every: number; readonly onto: string };
   // As soon as fire reaches it, all of it that hangs together turns into `to`, and burns with everything around it. `to` does not burn
@@ -177,6 +180,9 @@ export type ObstacleDef = {
     readonly leaves: string;
     readonly pulls?: true;
   };
+  // A dam: whoever stands next to it can break it, and so does a blast. All that is dry fills up (`fills` of a terrain), and every other
+  // one on the board goes with it
+  readonly holds?: true;
   // Whoever stands next to it can turn it: everybody on the six hexes around it moves on to the next one, clockwise and all at once, friend
   // and foe, and whoever turns it as well. Whoever defends or is `steady` stays and is in the way. `leaves`: as for `fires`
   readonly spins?: { readonly leaves: string };

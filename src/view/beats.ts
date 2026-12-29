@@ -398,6 +398,7 @@ export function frameOf(beat: Beat, time: number): Frame {
         if (landed) bursts.push({ at: centreOf(event.squad), part: since });
         break;
       case "groundTurned":
+      case "floodCame":
       case "groundGrew":
         area.push(...event.changed.map(({ hex }) => hex));
         break;

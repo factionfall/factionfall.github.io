@@ -1,5 +1,6 @@
 // What the events of a battle leave behind on the board, before the next state of the game has the last word.
 
+import { afterFlood } from "../core/battle/beds.ts";
 import { afterBoom } from "../core/battle/boom.ts";
 import { afterBoon } from "../core/battle/boons.ts";
 import { afterFreeing } from "../core/battle/captive.ts";
@@ -113,6 +114,8 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
       return afterFreeing(battle, event);
     case "engineFired":
       return afterFiring(battle, event);
+    case "floodCame":
+      return afterFlood(battle, event);
     case "ringSpun":
       return afterSpin(battle, event);
     case "boomSounded":

@@ -221,6 +221,13 @@ const places = {
     sky: { above: "#a4d0d8", side: "#ece4cc", below: "#50584e", strength: 114 },
     air: [{ ...pollen, colours: ["#d8fff0", "#fff0c0"] }],
   },
+  // Summer without rain, and clouds behind the mountains
+  "dry-valley": {
+    ...{ background: "#26303c", haze: "#e8d8a8" },
+    sun: { colour: "#fff0c4", from: [-10, 24, 14], strength: 106 },
+    sky: { above: "#94bce0", side: "#f0e4bc", below: "#68603c", strength: 110 },
+    air: [{ ...sand, many: 5 }],
+  },
   // Evening on a bare hill, and the rocks hum with light
   lodestones: {
     ...{ background: "#1e2038", haze: "#8ab4f0" },

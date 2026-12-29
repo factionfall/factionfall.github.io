@@ -283,6 +283,8 @@ export type BattleEvent =
       readonly hexes: readonly Hex[];
       readonly leaves: string;
     }
+  /** A dam has broken: comes after its `obstacleBroken`, and before a `squadCarried` for everybody whom the water takes along. */
+  | { readonly type: "floodCame"; readonly changed: readonly { readonly hex: Hex; readonly to: string }[] }
   /** Everybody in `moves` has moved at once. Comes before what waits for them there. */
   | {
       readonly type: "ringSpun";

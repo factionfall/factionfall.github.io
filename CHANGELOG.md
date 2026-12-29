@@ -4,12 +4,14 @@ What changes for players, newest version first.
 
 ## 1.10.0 – 2026-12-29
 
-Mind your step, and mind the fire.
+Mind your step, mind the fire, and mind the water.
 
 - **Oil kegs:** kick one or shoot at it, and everything around it is covered with oil. It hurts nobody, but whoever is shoved onto it slides on, and the smallest fire sets all of it alight at once.
 - **The oil mill**, a new place in free battles and in some battles of the league: oil, powder and wood side by side.
 - **Turntables:** turn one instead of attacking, and everybody around it moves on by one hex, clockwise, you as well. Into the spikes, over the edge, or out of reach. Whoever defends stays where they are.
 - **The turning works**, a new place full of them.
+- **Dams:** break one, and all dry river beds on the field fill up at once. Whoever stands in them is swept along, over the edge if there is one. The arrows show beforehand where the water will go.
+- **The dry valley**, a new place between two dams.
 - **Steam:** fire that reaches water does not burn there any more without a trace. It rises as steam, and whoever stands in it reaches only their neighbours for a while. Bad for archers in a pond.
 
 ## 1.9.0 – 2026-12-29

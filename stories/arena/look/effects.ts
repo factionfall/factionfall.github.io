@@ -370,6 +370,13 @@ export const effects: EffectsLook = {
         ...{ from: [0.35, 1.1], out: 0.25, up: -0.4 },
       },
     ],
+    // It leaks: this will not hold for long
+    "river-dam": [
+      {
+        ...{ many: 8, colours: ["#ffffff", "#a8dcf4"], size: [0.16, 0.1], lasts: 900, thick: 80 },
+        ...{ from: [0.4, 0.7], out: 0.35, up: 0.1, falls: 0.7 },
+      },
+    ],
     // Over the six hexes around it, and the way they will go
     ...Object.fromEntries(
       ["turntable", "turntable-last"].map((id) => [

@@ -898,6 +898,61 @@ export const models: ModelsLook = {
         }),
       ],
     },
+    // Trunks one above the other between two posts, and it leaks already
+    "river-dam": {
+      ...{ shines: true, turn: 60 },
+      extra: [
+        ...[-0.74, 0.74].flatMap((x) => [
+          {
+            shape: "limb" as const,
+            bone: "",
+            paint: "#5a3a22" as const,
+            from: [x, 0, 0] as const,
+            to: [x, 1.5, 0] as const,
+            width: [0.17, 0.14] as const,
+          },
+          {
+            shape: "limb" as const,
+            bone: "",
+            paint: "#6a4628" as const,
+            from: [x, 1.1, 0] as const,
+            to: [x * 0.9, 0, 0.62] as const,
+            width: [0.1, 0.1] as const,
+          },
+        ]),
+        ...[0.2, 0.54, 0.88, 1.2].map((height, index) => ({
+          ...{
+            shape: "limb" as const,
+            bone: "",
+            paint: index % 2 ? ("#9a6c40" as const) : ("#84592f" as const),
+          },
+          ...{
+            from: [-0.86, height, 0] as const,
+            to: [0.86, height, 0] as const,
+            width: [0.17, 0.16] as const,
+          },
+        })),
+        // The water behind it, and what comes through
+        { shape: "box", bone: "", paint: "#3f9fd0", at: [0, 0.56, -0.26], size: [0.68, 0.54, 0.13] },
+        {
+          shape: "limb",
+          bone: "",
+          paint: "#bfe8ff",
+          from: [0.2, 0.72, 0.14],
+          to: [0.26, 0.04, 0.42],
+          width: [0.05, 0.09],
+        },
+        {
+          shape: "limb",
+          bone: "",
+          paint: "#bfe8ff",
+          from: [-0.36, 0.38, 0.14],
+          to: [-0.38, 0.04, 0.32],
+          width: [0.04, 0.07],
+        },
+        { shape: "ball", bone: "", paint: "#8fd0f0", at: [0.1, 0.02, 0.46], size: [0.5, 0.04, 0.24] },
+      ],
+    },
     turntable: turntable(2),
     "turntable-last": turntable(1),
     "turntable-stuck": turntable(0),

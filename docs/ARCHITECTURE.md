@@ -604,6 +604,7 @@ New decision = new line. Reversed ones stay and point to their replacement.
 | D141 | Oil is ground that `burns` and is put there by `blast.to`. Fire below it is not put out but lights it (`coverGround()` calls `ignite()`) | Everything else about it was there already: ice slides, brambles burn. In whichever order a keg and an oil keg go off, the end is the same |
 | D142 | Steam is darkness (`shades`) that fire leaves on ground with `steams`; the display tells them apart by that ground | The same rule for reach, the same help for the AI, nothing new in the state and no new save version. Darkness that somebody casts on water looks like steam, and does the same |
 | D143 | A turntable moves everybody around it in one step and tells it as one event (`ringSpun` with all moves), not as a row of shoves | A full ring has nobody who could go first, and one after the other would look and count wrong. What waits at the new place is the same as after a shove (`landed()` in `shove.ts`) |
+| D144 | What a dry bed turns into stands at the terrain (`fills`), not at the dam (`holds`). One dam that breaks takes all others along | A bed can say by itself which way the water will go, before there is any. A second flood would do nothing, and nobody would know which dam belongs to which river |
 
 ## 16. Open questions for the maintainer
 

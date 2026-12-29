@@ -439,6 +439,22 @@ export const boards = [
       { terrain: "rubble", count: [0, 1], size: [2, 3], columns: [3, 5] },
     ],
   },
+  // Two dry rivers across the way: a road for whoever is quick, until somebody breaks a dam. Who is in them by then?
+  {
+    id: "dry-valley",
+    ...{ columns: 14, rows: 10, ground: "moss" },
+    features: [
+      {
+        ...{ terrain: "bed-up", turned: "bed-down", upright: true },
+        ...{ count: [2, 2], size: [4, 5], columns: [4, 6] },
+      },
+      { obstacle: "river-dam", count: [1, 1], columns: [3, 5] },
+      { terrain: "abyss", count: [2, 2], size: [1, 2], columns: [4, 6] },
+      { obstacle: "thorn-post", count: [0, 1], columns: [4, 6] },
+      { obstacle: "barrel", count: [0, 1], columns: [4, 6] },
+      { terrain: "thicket", count: [0, 1], size: [2, 3], columns: [3, 5] },
+    ],
+  },
   // What lies between the stone and whoever it draws? And who wakes it first?
   {
     id: "lodestones",
@@ -1007,6 +1023,7 @@ export const ladder = {
       "ruins",
       "oil-mill",
       "turning-works",
+      "dry-valley",
     ],
   },
   // From battle 3 on: before that every gem is needed for the army. The prizes follow how rarely it happens by itself
@@ -1108,6 +1125,7 @@ export const ladder = {
           "ruins",
           "oil-mill",
           "turning-works",
+          "dry-valley",
         ],
         joins: [],
         reward: gems(13),
@@ -1194,6 +1212,7 @@ export const ladder = {
         "ruins",
         "oil-mill",
         "turning-works",
+        "dry-valley",
       ],
       joins: [],
       reward: gems(9),
@@ -1268,6 +1287,7 @@ export const ladder = {
         "ruins",
         "oil-mill",
         "turning-works",
+        "dry-valley",
       ],
       joins: [],
       reward: gems(13),

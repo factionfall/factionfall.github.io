@@ -4,6 +4,7 @@ import type { BattleEvent, RuleError } from "../commands.ts";
 import { distance, type Hex, type HexKey, hexKey, line, neighbours, sameHex } from "../hex.ts";
 import { obstacleDef, type Rules, terrainDef } from "../rules.ts";
 import { burstDamageOf, shootsTo } from "./attack.ts";
+import { bedsOf, release } from "./beds.ts";
 import { sound } from "./boom.ts";
 import { freeCaptive } from "./captive.ts";
 import { giveWayAt, isSlippery, poisoned, routed, struck } from "./effects.ts";
@@ -38,7 +39,7 @@ export function hitObstacle(
   if (!id) return "noTarget";
   // Built anew: the hex comes from a command
   const hex = { q: target.q, r: target.r };
-  const { roll, blast, lever, loot, captive, fires, booms, topples, spins } = obstacleDef(rules, id);
+  const { roll, blast, lever, loot, captive, fires, booms, topples, spins, holds } = obstacleDef(rules, id);
   const away = distance(squad.hex, hex);
   if (lever) return away === 1 ? pullLever(rules, battle, squad, { obstacle: id, hex, lever }) : "outOfRange";
   if (loot) return away === 1 ? openChest(battle, squad, { obstacle: id, hex, loot }) : "outOfRange";
@@ -48,6 +49,10 @@ export function hitObstacle(
     return away === 1 ? fire(rules, battle, squad, { obstacle: id, hex, fires }, luck) : "outOfRange";
   if (booms) return away === 1 ? sound(rules, battle, squad, { obstacle: id, hex, booms }) : "outOfRange";
   if (spins) return away === 1 ? spin(rules, battle, squad, { obstacle: id, hex, spins }) : "outOfRange";
+  if (holds) {
+    if (away !== 1) return "outOfRange";
+    return bedsOf(rules, battle).length > 0 ? burst(rules, battle, squad, hex, false, luck) : "noEffect";
+  }
   if (topples) {
     if (away !== 1) return "outOfRange";
     const way = stepFrom(squad.hex, hex);
@@ -242,12 +247,13 @@ export function explode(rules: Rules, before: BattleState, squad: Squad, first: 
   const areas: Area[] = [first];
   const events: BattleEvent[] = [];
   const obstacles = { ...before.obstacles };
+  let broken = false;
   // Grows while it is walked through
   for (const { hexes, shot = false, way, middle } of areas) {
     for (const hex of hexes) {
       const obstacle = obstacles[hexKey(hex)];
       if (!obstacle) continue;
-      const { blast, breaks, topples } = obstacleDef(rules, obstacle);
+      const { blast, breaks, topples, holds } = obstacleDef(rules, obstacle);
       if (topples) {
         const on = way ?? awayFrom(middle, hex);
         const fallen = on ? fallOf(before, hex, on, topples.reach) : [];
@@ -258,7 +264,8 @@ export function explode(rules: Rules, before: BattleState, squad: Squad, first: 
         events.push({ type: "obstacleToppled", squad: squad.id, obstacle, hex, hexes: fallen });
         continue;
       }
-      if (!blast && !breaks) continue;
+      if (!blast && !breaks && !holds) continue;
+      if (holds) broken = true;
       delete obstacles[hexKey(hex)];
       if (!blast) {
         events.push({ type: "obstacleBroken", obstacle, hex });
@@ -316,7 +323,10 @@ export function explode(rules: Rules, before: BattleState, squad: Squad, first: 
     battle = given.battle;
     events.push(...given.events);
   }
-  return { battle, events };
+  if (!broken) return { battle, events };
+  // The water needs longer than the blast
+  const flooded = release(rules, battle, squad.id);
+  return { battle: flooded.battle, events: [...events, ...flooded.events] };
 }
 
 function strongestHits({ squads }: BattleState, areas: readonly Area[]): Map<string, number> {

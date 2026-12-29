@@ -444,6 +444,8 @@ export const en = {
     "Boulders: kick them instead of attacking. The longer one rolls, the harder it hits, and it pushes on whoever it hits, your own as well. Afterwards it can be kicked again.",
   "ladder.grants":
     "Runes: whoever ends a turn on one gets its power, once. Blue gives a shield, red an attack twice as hard, gold wards off the next hit.",
+  "ladder.holds":
+    "Dams: whoever stands beside one can break it instead of attacking. All dry river beds fill up, and the water takes along everybody who stands in them.",
   "ladder.spins":
     "Turntables: whoever stands beside one can turn it instead of attacking. Everybody around it moves on by one hex, clockwise, your own as well. Whoever defends stays.",
   "ladder.booms":
@@ -708,6 +710,8 @@ export const en = {
     "Beside you: {obstacle}. Tap it to open it instead of attacking: {loot} for your camp if you win.",
   "battle.column":
     "Beside you: {obstacle}. Tap to push it over instead of attacking: it falls {hexes} hexes away from you, on your own as well, and takes the next one along.",
+  "battle.holds":
+    "Beside you: {obstacle}. Tap to break it instead of attacking: all dry river beds fill up and take along whoever stands there, your own as well.",
   "battle.spin":
     "Beside you: {obstacle}. Tap to turn it instead of attacking: everybody around it moves on by one hex, clockwise, and so do you.",
   "battle.boom":
@@ -833,6 +837,7 @@ export const en = {
   "field.turns": "Changes from round {round} on to: {terrain}",
   "field.growth": "Overgrown from round {round} on: {terrain}. Fire or an obstacle here stops that.",
   "field.spreads": "Grows onto all hexes beside it after every {rounds} rounds: {terrain}",
+  "field.fills": "Dry until a dam breaks: then {terrain}, and whoever stands here is swept along.",
   "field.burns": "It burns: fire destroys all of it that hangs together, and all around it burns too.",
   "field.omen": "Target of {squad}: a blow comes down here when their next turn begins (attack {attack}).",
   "field.wet": "Water: nothing burns here, and lightning runs through all of it.",
@@ -888,6 +893,8 @@ export const en = {
   "obstacle.poison": "Poisons everybody within {radius}: {amount} damage per turn, turns: {turns}",
   "obstacle.soothes": "Whoever ends a turn beside it gets {amount} health back, friend and foe",
   "obstacle.rallies": "Whoever stands beside it does {percent} % more damage, friend and foe",
+  "obstacle.holds":
+    "Break it from beside it instead of attacking, or with a blast, only once: all dry river beds fill up, and the water takes along everybody who stands in them",
   "obstacle.spins":
     "Turn it from beside it instead of attacking: everybody on the six hexes around it moves on by one, clockwise and at once, friend and foe. Whoever defends stays and is in the way",
   "obstacle.booms":
@@ -1015,6 +1022,7 @@ export const en = {
   "event.obstacleBurnt": "{obstacle} burns down",
   "event.obstacleBroken": "{obstacle} breaks",
   "event.leverPulled": "{squad}: pulls {obstacle}, {hexes} hexes change",
+  "event.floodCame": "The water comes: {hexes} hexes fill up",
   "event.ringSpun": "{squad} turns: {obstacle}",
   "event.boomSounded": "{squad} strikes: {obstacle}",
   "event.boomPulled": "{squad} wakes: {obstacle}",

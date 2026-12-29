@@ -47,6 +47,10 @@ export function besideText(story: StoryPack, battle: BattleState, active: Squad 
     const topples = id ? obstacleDef(story, id).topples : undefined;
     return id && topples ? [{ id, hexes: topples.reach }] : [];
   });
+  const dams = neighbours(active.hex).flatMap((hex) => {
+    const id = battle.obstacles[hexKey(hex)];
+    return id && obstacleDef(story, id).holds ? [id] : [];
+  });
   const tables = neighbours(active.hex).flatMap((hex) => {
     const id = battle.obstacles[hexKey(hex)];
     return id && obstacleDef(story, id).spins ? [id] : [];
@@ -68,6 +72,10 @@ export function besideText(story: StoryPack, battle: BattleState, active: Squad 
     ...columns.slice(0, 1).map(({ id, hexes }) => {
       const obstacle = storyText(story.texts, `obstacle.${id}`);
       return el("p", {}, el("strong", {}, t("battle.column", { obstacle, hexes })));
+    }),
+    ...dams.slice(0, 1).map((id) => {
+      const obstacle = storyText(story.texts, `obstacle.${id}`);
+      return el("p", {}, el("strong", {}, t("battle.holds", { obstacle })));
     }),
     ...tables.slice(0, 1).map((id) => {
       const obstacle = storyText(story.texts, `obstacle.${id}`);

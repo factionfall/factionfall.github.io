@@ -35,7 +35,14 @@ export function loadModels(story: StoryPack, path: string): Promise<Models | nul
     const picture = code.painter(kit, models);
     const chasms = new Set(story.terrain.filter(({ chasm }) => chasm).map(({ id }) => id));
     const steams = new Set(story.terrain.filter(({ steams }) => steams).map(({ id }) => id));
-    const flows = new Map(story.terrain.flatMap(({ id, flows }) => (flows ? [[id, flows.to]] : [])));
+    // Also those that are still dry: everybody has to see beforehand which way the water will go
+    const wayOf = new Map(story.terrain.map(({ id, flows }) => [id, flows?.to]));
+    const flows = new Map(
+      story.terrain.flatMap(({ id, fills = id }) => {
+        const to = wayOf.get(fills);
+        return to === undefined ? [] : [[id, to]];
+      }),
+    );
     return {
       show: (options) => code.showBattle3d({ ...options, kit, models, chasms, steams, flows }),
       picture: (unit, faction, whole = false) =>

@@ -24,6 +24,7 @@ export function placeInfo(
   const ramming = new Set(obstacles.filter(({ rams }) => rams).map(({ id }) => id));
   const throwing = new Set(obstacles.filter(({ bounces }) => bounces).map(({ id }) => id));
   const toppling = new Set(obstacles.filter(({ topples }) => topples).map(({ id }) => id));
+  const damming = new Set(obstacles.filter(({ holds }) => holds).map(({ id }) => id));
   const turning = new Set(obstacles.filter(({ spins }) => spins).map(({ id }) => id));
   const rallying = obstacles.find(
     ({ id, rallies }) => rallies && board?.features.some((one) => one.obstacle === id),
@@ -89,6 +90,7 @@ export function placeInfo(
     ...(board?.features.some((one) => one.obstacle && toppling.has(one.obstacle))
       ? [t("ladder.topples")]
       : []),
+    ...(board?.features.some((one) => one.obstacle && damming.has(one.obstacle)) ? [t("ladder.holds")] : []),
     ...(board?.features.some((one) => one.obstacle && turning.has(one.obstacle)) ? [t("ladder.spins")] : []),
     ...(board?.features.some((one) => one.terrain && giving.has(one.terrain)) ? [t("ladder.grants")] : []),
     ...(fierce?.fierce
