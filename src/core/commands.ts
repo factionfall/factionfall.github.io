@@ -334,6 +334,8 @@ export type BattleEvent =
       readonly harm: number;
       readonly until: number;
     }
+  /** Fire has reached water: whoever stands there reaches only their neighbours until the round `until` is over. */
+  | { readonly type: "steamRose"; readonly hexes: readonly Hex[]; readonly until: number }
   /** Burnt down. Comes after `roundStarted`. */
   | { readonly type: "firesOut"; readonly hexes: readonly Hex[] }
   /** The edge of the board has become dangerous. Comes after `roundStarted`. */

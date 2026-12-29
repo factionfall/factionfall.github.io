@@ -423,6 +423,8 @@ export const en = {
     "Three circles: whoever holds more of them at the end of a round gets a point, {needed} points are the victory. A circle belongs to whoever has more figures in it.",
   "ladder.poison":
     "Poison cauldrons: kick them away or shoot at them. Everybody around loses {amount} health in each of {turns} turns, armour and shield do not help.",
+  "ladder.steams":
+    "Steam: fire on water shrouds it. Whoever stands in it reaches only their neighbours: good against archers.",
   "ladder.shocks":
     "Storm jars: kick them away or shoot at them. In water the lightning strikes everybody who stands in the same water, your own as well.",
   "ladder.oils":
@@ -816,6 +818,7 @@ export const en = {
     "Battle rage: {each} % more damage for everybody who has fallen, friend or foe. {most} % at most.",
   "squad.fervourNow": "in battle rage: +{percent} % damage",
   "field.cover": "Cover {percent} % against shots",
+  "field.steam": "Steam until the end of round {round}: whoever stands here reaches only their neighbours.",
   "field.dark": "Dark until the end of round {round}: whoever stands here reaches only their neighbours.",
   "field.fallen": "Somebody has fallen here and can be raised once: {unit}.",
   "field.edge": "At the edge: whoever stands here can be pushed into the chasm.",
@@ -829,6 +832,7 @@ export const en = {
   "field.burns": "It burns: fire destroys all of it that hangs together, and all around it burns too.",
   "field.omen": "Target of {squad}: a blow comes down here when their next turn begins (attack {attack}).",
   "field.wet": "Water: nothing burns here, and lightning runs through all of it.",
+  "field.steams": "Fire turns it into steam: whoever stands in it reaches only their neighbours.",
   "field.melts": "Melts as soon as fire reaches it.",
   "field.sheltered": "Out of the wind: the next gust moves nobody from here.",
   "field.gust": "Dangerous: from here the next gust blows into a chasm or against something sharp.",
@@ -987,7 +991,7 @@ export const en = {
   "event.hexesDarkened": "{squad} darkens {hexes} hexes until the end of round {round}",
   "event.squadHitAgain": "{squad} strikes once more → {target}: {damage} damage, {health} left",
   "event.moraleFull": "{side}: full of courage. The next attack strikes twice",
-  "event.darknessLifted": "It is light again on {hexes} hexes",
+  "event.darknessLifted": "The view is clear again on {hexes} hexes",
   "event.squadSummoned": "{squad} calls {unit}, can act from the next round on",
   "event.squadRaised": "{squad} raises {fallen} as {unit}, can act from the next round on",
   "event.squadFaded": "{squad} fades away",
@@ -1017,6 +1021,7 @@ export const en = {
   "event.squadCarried": "{squad} drifts {steps} hexes",
   "event.squadPassed": "{squad} passes through the gate",
   "event.fireSpread": "{hexes} hexes burn until the end of round {round}",
+  "event.steamRose": "Steam on {hexes} hexes until the end of round {round}",
   "event.firesOut": "The fire on {hexes} hexes is out",
   "event.trapSet": "{squad}: sets a trap ({harm} health)",
   "event.trapSprung": "{squad}: caught in the trap, {damage} damage, {health} left",

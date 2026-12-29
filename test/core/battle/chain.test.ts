@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { foresee } from "../../../src/core/battle/foresee.ts";
+import { sightAt } from "../../../src/core/battle/mist.ts";
 import { findSquad } from "../../../src/core/battle/state.ts";
 import type { BattleCommand } from "../../../src/core/commands.ts";
 import { fromOffset, hexKey } from "../../../src/core/hex.ts";
@@ -46,8 +47,11 @@ function checked(start: GameState) {
   assert.ok(start.battle);
   const result = play(start, shoot);
   const shown = result.events.reduce(afterEvent, start.battle);
-  const { board, obstacles, fires } = result.battle;
-  assert.deepEqual([shown.board, shown.obstacles, shown.fires], [board, obstacles, fires]);
+  const { board, obstacles, fires, shades } = result.battle;
+  assert.deepEqual(
+    [shown.board, shown.obstacles, shown.fires, shown.shades],
+    [board, obstacles, fires, shades],
+  );
   return result;
 }
 
@@ -97,4 +101,15 @@ test("a blast does to rotten ground what a step does, and takes along what is on
 test("neither poison nor lightning shakes the ground", () => {
   for (const thing of ["vat", "capacitor"])
     assert.equal(checked(scene(thing, { 4: "loose" }, [8])).battle.board[key(4)]?.terrain, "loose");
+});
+
+test("fire on water rises as steam: nobody in it reaches further than their neighbours, until the fire would be out", () => {
+  const { battle, events } = checked(scene("canister", { 2: "coolant", 4: "frost" }, [8]));
+  // The ice has only just melted: no steam there
+  assert.deepEqual(battle.shades, { [key(2)]: { until: battle.round + 1 } });
+  assert.equal(sightAt(battle, fromOffset(2, 1)), 1);
+  assert.equal(sightAt(battle, fromOffset(2, 1), battle.round + 2), Number.POSITIVE_INFINITY);
+  assert.ok(typesOf(events).includes("steamRose"));
+  // Without fire there is none
+  assert.deepEqual(checked(scene("drum", { 2: "coolant" }, [8])).battle.shades, {});
 });

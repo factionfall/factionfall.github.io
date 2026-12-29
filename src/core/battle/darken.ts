@@ -5,6 +5,7 @@ import type { AbilityDef } from "../../story/types.ts";
 import type { BattleEvent, RuleError } from "../commands.ts";
 import { type Hex, type HexKey, hexKey } from "../hex.ts";
 import { type Rules, terrainDef } from "../rules.ts";
+import { withoutShades, withShades } from "./mist.ts";
 import { hexesAround } from "./obstacles.ts";
 import type { BattleState, Shade, Squad } from "./state.ts";
 
@@ -27,24 +28,6 @@ export function darken(
   if (!hexes.some((hex) => (battle.shades[hexKey(hex)]?.until ?? 0) < until)) return "noEffect";
   const event = { type: "hexesDarkened", squad, target: middle, hexes, until } as const;
   return { battle: withShades(battle, event), events: [event] };
-}
-
-/** Also for the display, which knows only the event. */
-export function withShades(
-  battle: BattleState,
-  { hexes, until }: { readonly hexes: readonly Hex[]; readonly until: number },
-): BattleState {
-  const shades: Record<HexKey, Shade> = { ...battle.shades };
-  for (const hex of hexes) shades[hexKey(hex)] = { until: Math.max(until, shades[hexKey(hex)]?.until ?? 0) };
-  return { ...battle, shades };
-}
-
-export function withoutShades(battle: BattleState, hexes: readonly Hex[]): BattleState {
-  const gone = new Set<string>(hexes.map(hexKey));
-  return {
-    ...battle,
-    shades: Object.fromEntries(Object.entries(battle.shades).filter(([key]) => !gone.has(key))),
-  };
 }
 
 /** A round has begun: it lifts where its time is up. */

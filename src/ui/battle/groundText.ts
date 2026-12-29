@@ -53,7 +53,10 @@ const standingNotes = ({ leads, fierce, slippery }: TerrainDef): string[] => [
   ...(slippery ? [t("field.slippery")] : []),
 ];
 
-const changingNotes = ({ texts }: StoryPack, { spreads, burns, wet, melts }: TerrainDef): string[] => [
+const changingNotes = (
+  { texts }: StoryPack,
+  { spreads, burns, wet, melts, steams }: TerrainDef,
+): string[] => [
   ...(spreads
     ? [
         t("field.spreads", {
@@ -64,6 +67,7 @@ const changingNotes = ({ texts }: StoryPack, { spreads, burns, wet, melts }: Ter
     : []),
   ...(burns ? [t("field.burns")] : []),
   ...(wet ? [t("field.wet")] : []),
+  ...(steams ? [t("field.steams")] : []),
   ...(melts ? [t("field.melts")] : []),
 ];
 
@@ -105,7 +109,7 @@ export function groundAt(story: StoryPack, battle: BattleState, hex: Hex, going 
   const soothed = battle.obstacles[key] ? 0 : soothedAt(story, battle, hex);
   const others = [
     ...(barrier ? [t("field.barrier", { side: nameOf(barrier.side), round: barrier.until })] : []),
-    ...(shade ? [t("field.dark", { round: shade.until })] : []),
+    ...(shade ? [t(def.steams ? "field.steam" : "field.dark", { round: shade.until })] : []),
     ...(trap ? [t("field.trap", { side: nameOf(trap.side), harm: trap.harm })] : []),
     ...(chasm ? [t("field.chasm")] : []),
     ...(battle.goal?.hexes.includes(key)

@@ -4,6 +4,7 @@ import type { BattleEvent } from "../commands.ts";
 import { type Hex, type HexKey, hexKey, neighbours } from "../hex.ts";
 import { obstacleDef, type Rules, terrainDef } from "../rules.ts";
 import { withTerrain } from "./closing.ts";
+import { withShades } from "./mist.ts";
 import type { BattleState, Fire, Fires } from "./state.ts";
 
 type Step = { readonly battle: BattleState; readonly events: readonly BattleEvent[] };
@@ -54,6 +55,16 @@ export function ignite(rules: Rules, before: BattleState, area: readonly Hex[], 
     const thawed = thaw(rules, battle, reached);
     battle = thawed.battle;
     events.push(...thawed.events);
+    // Not over ice that has only just melted
+    const steaming = reached.filter((hex) => {
+      const field = before.board[hexKey(hex)];
+      return field !== undefined && terrainDef(rules, field.terrain).steams === true;
+    });
+    if (steaming.length > 0) {
+      const rose = { type: "steamRose", hexes: steaming, until: battle.round + by.rounds } as const;
+      battle = withShades(battle, rose);
+      events.push(rose);
+    }
     const hexes = reached.filter((hex) => {
       const field = battle.board[hexKey(hex)];
       const { moveCost = null, wet } = field ? terrainDef(rules, field.terrain) : {};

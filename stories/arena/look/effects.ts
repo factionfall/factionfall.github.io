@@ -314,6 +314,13 @@ export const effects: EffectsLook = {
       ...{ from: [1, 0.3], up: 0.4, turns: 0.1 },
     },
   ],
+  // Thin at the feet and thick above: who stands in it can still be seen
+  steaming: [
+    {
+      ...{ many: 7, colours: ["#ffffff", "#dcebf2"], size: [0.7, 1.9], lasts: 2200, thick: 30 },
+      ...{ from: [0.7, 0.15], up: 1.1, turns: 0.08 },
+    },
+  ],
   // Low enough that a figure in it can still be told apart
   burning: [
     {

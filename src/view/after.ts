@@ -4,11 +4,11 @@ import { afterBoom } from "../core/battle/boom.ts";
 import { afterBoon } from "../core/battle/boons.ts";
 import { afterFreeing } from "../core/battle/captive.ts";
 import { withTerrain } from "../core/battle/closing.ts";
-import { withoutShades, withShades } from "../core/battle/darken.ts";
 import { afterFiring } from "../core/battle/engine.ts";
 import { cleared, withFire } from "../core/battle/fire.ts";
 import { circlesOf, leaderOf } from "../core/battle/goal.ts";
 import { afterLoot } from "../core/battle/loot.ts";
+import { withoutShades, withShades } from "../core/battle/mist.ts";
 import { announced, without } from "../core/battle/omen.ts";
 import { afterOrder } from "../core/battle/orders.ts";
 import { withoutWall, withWall } from "../core/battle/raise.ts";
@@ -132,6 +132,7 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
     case "squadSummoned":
       return withSummoned(battle, event);
     case "hexesDarkened":
+    case "steamRose":
       return withShades(battle, event);
     case "darknessLifted":
       return withoutShades(battle, event.hexes);

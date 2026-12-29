@@ -435,6 +435,8 @@ export const de = {
     "Drei Kreise: Wer am Ende einer Runde mehr davon hält, bekommt einen Punkt, {needed} Punkte sind der Sieg. Ein Kreis gehört dem, der mehr Figuren darin hat.",
   "ladder.poison":
     "Giftkessel: Tritt sie weg oder schieß darauf. Alle ringsum verlieren {turns} Züge lang je {amount} Leben, Rüstung und Schild helfen nicht.",
+  "ladder.steams":
+    "Dampf: Feuer auf Wasser hüllt es ein. Wer darin steht, reicht nur bis zum Nachbarhex: gut gegen Schützen.",
   "ladder.shocks":
     "Blitzkrüge: Tritt sie weg oder schieß darauf. Im Wasser trifft der Blitz alle, die in derselben Wasserfläche stehen, auch eigene.",
   "ladder.oils":
@@ -831,6 +833,7 @@ export const de = {
     "Kampfrausch: {each} % mehr Schaden für jeden Gefallenen, eigene wie Gegner. Höchstens {most} %.",
   "squad.fervourNow": "im Kampfrausch: +{percent} % Schaden",
   "field.cover": "Deckung {percent} % gegen Schüsse",
+  "field.steam": "Dampf bis Ende von Runde {round}: Wer hier steht, reicht nur bis zum Nachbarhex.",
   "field.dark": "Dunkel bis Ende von Runde {round}: Wer hier steht, reicht nur bis zum Nachbarhex.",
   "field.fallen": "Hier ist jemand gefallen und kann noch einmal aufstehen: {unit}.",
   "field.edge": "Am Abgrund: Wer hier steht, kann hineingestoßen werden.",
@@ -844,6 +847,7 @@ export const de = {
   "field.burns": "Brennt: Feuer vernichtet alles, was zusammenhängt, und ringsum brennt es mit.",
   "field.omen": "Ziel von {squad}: Mit dessen nächstem Zug schlägt es hier ein (Angriff {attack}).",
   "field.wet": "Wasser: Hier brennt nichts, und ein Blitz läuft durch die ganze Wasserfläche.",
+  "field.steams": "Feuer verwandelt es in Dampf: Wer darin steht, reicht nur bis zum Nachbarhex.",
   "field.melts": "Schmilzt, sobald Feuer es erreicht.",
   "field.sheltered": "Windschatten: Die nächste Böe weht hier niemanden weg.",
   "field.gust": "Gefährlich: Die nächste Böe weht von hier in einen Abgrund oder gegen etwas Spitzes.",
@@ -1008,7 +1012,7 @@ export const de = {
   "event.hexesDarkened": "{squad} verdunkelt {hexes} Hex bis Ende von Runde {round}",
   "event.squadHitAgain": "{squad} schlägt noch einmal zu → {target}: {damage} Schaden, noch {health}",
   "event.moraleFull": "{side}: Der Mut ist voll. Der nächste Angriff trifft zweimal",
-  "event.darknessLifted": "Auf {hexes} Hex wird es wieder hell",
+  "event.darknessLifted": "Auf {hexes} Hex sieht man wieder klar",
   "event.squadSummoned": "{squad} ruft {unit}, ab der nächsten Runde am Zug",
   "event.squadRaised": "{squad} erweckt {fallen} als {unit}, ab der nächsten Runde am Zug",
   "event.squadFaded": "{squad} vergeht",
@@ -1038,6 +1042,7 @@ export const de = {
   "event.squadCarried": "{squad} treibt {steps} Hex weit",
   "event.squadPassed": "{squad} geht durch das Tor",
   "event.fireSpread": "{hexes} Hex brennen bis Ende von Runde {round}",
+  "event.steamRose": "Dampf auf {hexes} Hex bis Ende von Runde {round}",
   "event.firesOut": "Das Feuer auf {hexes} Hex ist aus",
   "event.trapSet": "{squad}: stellt eine Falle ({harm} Leben)",
   "event.trapSprung": "{squad}: sitzt in der Falle, {damage} Schaden, noch {health}",

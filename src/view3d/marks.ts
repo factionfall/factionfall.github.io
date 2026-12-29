@@ -18,6 +18,7 @@ import { rimOf } from "../view/hexLayout.ts";
 import { rim, spaceAt } from "./space.ts";
 
 const DARKNESS = "#140c26";
+const STEAM = "#eef6fa";
 
 /** Seen on every ground. Whose trap it is says the ring around it. */
 const STEEL: Colour = "#e6e0d2";
@@ -139,7 +140,11 @@ export function markPicture(
   marks: Marks,
   picture: BattlePicture,
   theme: Theme,
-  { active, hovered }: { readonly active: Hex | null; readonly hovered: Hex | null },
+  {
+    active,
+    hovered,
+    steams,
+  }: { readonly active: Hex | null; readonly hovered: Hex | null; readonly steams: ReadonlySet<string> },
 ): void {
   const {
     battle,
@@ -170,8 +175,10 @@ export function markPicture(
     if (hex) marks.tile(hex, FIRE, 0.38, 0.93);
   }
   for (const key of Object.keys(battle.shades)) {
-    const hex = battle.board[key as HexKey]?.hex;
-    if (hex) marks.tile(hex, DARKNESS, 0.62, 0.97);
+    const field = battle.board[key as HexKey];
+    if (!field) continue;
+    if (steams.has(field.terrain)) marks.tile(field.hex, STEAM, 0.45, 0.97);
+    else marks.tile(field.hex, DARKNESS, 0.62, 0.97);
   }
   for (const [key, { side }] of Object.entries(battle.barriers)) {
     const hex = battle.board[key as HexKey]?.hex;

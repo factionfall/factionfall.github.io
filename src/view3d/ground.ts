@@ -113,7 +113,8 @@ export function groundOf(fields: FieldMap, look: Look, isDeep: (terrain: string)
   }
   const group = new Group();
   for (const [surface, list] of all) group.add(meshOf(surface, list));
-  group.add(...growthOn(solid, look.terrain));
+  // One after the other: without any, add() would complain
+  for (const grown of growthOn(solid, look.terrain)) group.add(grown);
   return group;
 }
 

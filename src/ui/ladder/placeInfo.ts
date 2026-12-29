@@ -36,6 +36,10 @@ export function placeInfo(
   const shocking = obstacles.some(
     ({ id, blast }) => blast?.shocks && board?.features.some((one) => one.obstacle === id),
   );
+  // Only where there is something to light it with
+  const steaming =
+    terrain.some(({ id, steams }) => steams && board?.features.some((one) => one.terrain === id)) &&
+    obstacles.some(({ id, blast }) => blast?.burn && board?.features.some((one) => one.obstacle === id));
   const covering = obstacles.find(
     ({ id, blast }) => blast?.to && board?.features.some((one) => one.obstacle === id),
   );
@@ -94,6 +98,7 @@ export function placeInfo(
         ]
       : []),
     ...(shocking ? [t("ladder.shocks")] : []),
+    ...(steaming ? [t("ladder.steams")] : []),
     ...(covering?.blast?.to
       ? [
           t(oils ? "ladder.oils" : "ladder.covers", {

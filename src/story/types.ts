@@ -87,6 +87,8 @@ export type TerrainDef = {
   readonly burns?: BurnDef & { readonly to: string };
   // Nothing burns here, and a blast that `shocks` runs through all of it that hangs together. Not with moveCost null
   readonly wet?: true;
+  // Fire that reaches it does not burn, but for as long as it would have, whoever stands here reaches only their neighbours. Only with `wet`
+  readonly steams?: true;
   // As soon as fire reaches it, it turns into this terrain, on which everybody can stand. Only the hexes that the fire reaches
   readonly melts?: string;
 };

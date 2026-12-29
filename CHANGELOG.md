@@ -8,6 +8,7 @@ Mind your step, and mind the fire.
 
 - **Oil kegs:** kick one or shoot at it, and everything around it is covered with oil. It hurts nobody, but whoever is shoved onto it slides on, and the smallest fire sets all of it alight at once.
 - **The oil mill**, a new place in free battles and in some battles of the league: oil, powder and wood side by side.
+- **Steam:** fire that reaches water does not burn there any more without a trace. It rises as steam, and whoever stands in it reaches only their neighbours for a while. Bad for archers in a pond.
 
 ## 1.9.0 – 2026-12-29
 

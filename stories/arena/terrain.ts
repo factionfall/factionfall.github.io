@@ -24,10 +24,10 @@ export const terrain = [
   { id: "ice", moveCost: 1, slippery: true, melts: "shallows" },
   // Only from a keg of it. As slippery as ice, until the smallest fire turns all of it into one
   { id: "oil", moveCost: 1, slippery: true, burns: { to: "ash", harm: 7, rounds: 1 } },
-  // Nothing burns in it, and lightning strikes everybody who stands in the same water
-  { id: "shallows", moveCost: 1, wet: true },
+  // Nothing burns in it, lightning strikes everybody who stands in the same water, and fire turns it into steam: no place to shoot from
+  { id: "shallows", moveCost: 1, wet: true, steams: true },
   // Dries up as soon as it has helped somebody: whoever comes first, or needs it most?
-  { id: "spring", moveCost: 1, wet: true, mends: { amount: 10, to: "moss" } },
+  { id: "spring", moveCost: 1, wet: true, steams: true, mends: { amount: 10, to: "moss" } },
   { id: "moss", moveCost: 1 },
   // One gift each, a colour for each kind: worth a detour, but only one step out of the way of an enemy
   { id: "rune-shield", moveCost: 1, grants: { use: "shield", amount: 12, to: "dead-rune" } },
@@ -51,10 +51,10 @@ export const terrain = [
   { id: "moon-gate", moveCost: 1, leads: true },
   { id: "sun-gate", moveCost: 1, leads: true },
   // Four ways, so that a river can wind. Whoever ends a turn in it is taken along: closer to the enemy, or over an edge
-  { id: "stream-east", moveCost: 1, wet: true, flows: { to: 0, distance: 2 } },
-  { id: "stream-west", moveCost: 1, wet: true, flows: { to: 3, distance: 2 } },
-  { id: "stream-up", moveCost: 1, wet: true, flows: { to: 1, distance: 2 } },
-  { id: "stream-down", moveCost: 1, wet: true, flows: { to: 4, distance: 2 } },
+  { id: "stream-east", moveCost: 1, wet: true, steams: true, flows: { to: 0, distance: 2 } },
+  { id: "stream-west", moveCost: 1, wet: true, steams: true, flows: { to: 3, distance: 2 } },
+  { id: "stream-up", moveCost: 1, wet: true, steams: true, flows: { to: 1, distance: 2 } },
+  { id: "stream-down", moveCost: 1, wet: true, steams: true, flows: { to: 4, distance: 2 } },
   // Where a stone has come down: slow, but whoever crouches in it is harder to hit
   { id: "crater", moveCost: 2, cover: 25 },
   // Where the arena closes in (`closing` in arenas.ts)

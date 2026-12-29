@@ -309,6 +309,7 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
     case "barriersFell":
     case "fireSpread":
     case "firesOut":
+    case "steamRose":
     case "darknessLifted":
     case "moraleFull":
     case "squadWaited":

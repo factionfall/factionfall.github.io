@@ -31,7 +31,7 @@ export default {
       ...{ id: "weed", moveCost: 1, harm: 2, spreads: { every: 2, onto: "deck" } },
       burns: { to: "rubble", harm: 3, rounds: 1 },
     },
-    { id: "coolant", moveCost: 1, wet: true },
+    { id: "coolant", moveCost: 1, wet: true, steams: true },
     { id: "frost", moveCost: 1, slippery: true, melts: "coolant" },
     { id: "slick", moveCost: 1, slippery: true, burns: { to: "rubble", harm: 4, rounds: 1 } },
   ],

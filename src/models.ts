@@ -34,9 +34,10 @@ export function loadModels(story: StoryPack, path: string): Promise<Models | nul
     const kit = code.readKit(bytes);
     const picture = code.painter(kit, models);
     const chasms = new Set(story.terrain.filter(({ chasm }) => chasm).map(({ id }) => id));
+    const steams = new Set(story.terrain.filter(({ steams }) => steams).map(({ id }) => id));
     const flows = new Map(story.terrain.flatMap(({ id, flows }) => (flows ? [[id, flows.to]] : [])));
     return {
-      show: (options) => code.showBattle3d({ ...options, kit, models, chasms, flows }),
+      show: (options) => code.showBattle3d({ ...options, kit, models, chasms, steams, flows }),
       picture: (unit, faction, whole = false) =>
         picture(unit, theme.factions[faction]?.colour ?? theme.colours.muted, whole),
       theatre: (parent, options) =>

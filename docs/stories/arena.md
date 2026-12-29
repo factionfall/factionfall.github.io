@@ -289,6 +289,8 @@ are thrown back in each battle. Battle 9 (2 of 6) is too hard there and does not
 
 **The oil mill** (wherever the mushroom ruins are): two oil kegs for each side, powder and wood beside them, and a hole at the end of the slide. Measured on 2026-12-29, battles 5, 7 and 9, both sides "normal", everything unlocked: 11 of 18 won after about 8 rounds, ground burns down 4.8 times in each battle.
 
+**Steam** (all water, 2026-12-29): the thunder ponds 11 of 14 won and 1.6 clouds of steam in each battle, the rapids 8 of 14 and 2.5.
+
 **The edge** turns into lava from round 10 on (7 health), ring by ring. Until 0.29.0 it was round 8, which was too early for the maintainer; the law "closing in" went from round 5 to 7 with it.
 With round 10, battles 7 and 11, 24 battles: the longest took 15 rounds, 10 won. Before, with round 8, measured on 2026-12-26, battles 7 and 11, both sides "normal", 24 battles with the same seeds: the longest took 12 rounds
 instead of 15 and 17, and as many were won (12). With a middle that stays safe battles took as long as before, also when it began in round 6.

@@ -106,6 +106,7 @@ function keyOf(event: BattleEvent): string {
     case "groundGave":
       return `${event.type} ${hexKey(event.hex)}`;
     case "fireSpread":
+    case "steamRose":
     case "groundBurnt":
       return `${event.type} ${event.hexes.map(hexKey).join(" ")}`;
     case "battleEnded":

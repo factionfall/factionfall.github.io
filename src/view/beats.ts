@@ -173,6 +173,7 @@ const OF_ORDERS: ReadonlySet<BattleEvent["type"]> = new Set([
   "squadPoisoned",
   "squadDefended",
   "fireSpread",
+  "steamRose",
   "groundBurnt",
   "obstacleBroken",
 ]);
@@ -197,7 +198,8 @@ function belongsTo(lead: BattleEvent, next: BattleEvent | undefined): boolean {
     return next?.type === "squadHarmed";
   if (lead.type === "groundBroke")
     return (
-      next !== undefined && ["squadHarmed", "fireSpread", "groundBurnt", "obstacleBroken"].includes(next.type)
+      next !== undefined &&
+      ["squadHarmed", "fireSpread", "steamRose", "groundBurnt", "obstacleBroken"].includes(next.type)
     );
   if (!isBlast(lead)) return false;
   return (
@@ -207,6 +209,7 @@ function belongsTo(lead: BattleEvent, next: BattleEvent | undefined): boolean {
     next?.type === "obstacleBroken" ||
     next?.type === "groundBurnt" ||
     next?.type === "fireSpread" ||
+    next?.type === "steamRose" ||
     next?.type === "firesOut" ||
     (next?.type === "groundGave" && next.squad === null)
   );
@@ -243,6 +246,7 @@ function durationOf(event: BattleEvent): number {
     case "roundStarted":
     case "barriersFell":
     case "fireSpread":
+    case "steamRose":
     case "groundBurnt":
     case "firesOut":
     case "darknessLifted":

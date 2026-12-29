@@ -44,6 +44,7 @@ export type Scenery = {
 export type EffectsOptions = {
   readonly look: EffectsLook | null;
   readonly flows: Flows;
+  readonly steams: ReadonlySet<string>;
   /** Whether the next attack of the squad does more than usual. */
   readonly hasForce: (squad: Squad) => boolean;
   readonly heightOf: (hex: Hex) => number;
@@ -137,7 +138,7 @@ export class Effects {
 
   /** What is there all the time. */
   private linger({ battle, frame, clock }: Scenery): void {
-    const { look, heightOf, air, middle, radius, flows, hasForce } = this.options;
+    const { look, heightOf, air, middle, radius, flows, steams, hasForce } = this.options;
     const misty = Number.isFinite(sightNow(battle));
     for (const def of misty ? [...air, ...(look?.mist ?? [])] : air) {
       const [wide, high] = def.from ?? [1, 0];
@@ -165,6 +166,11 @@ export class Effects {
     for (const key of Object.keys(battle.fires)) {
       const hex = battle.board[key as HexKey]?.hex;
       if (hex) drift(look.burning, spaceAt(hex, heightOf(hex)), hex.q * 17 + hex.r);
+    }
+    for (const key of Object.keys(battle.shades)) {
+      const field = battle.board[key as HexKey];
+      if (field && steams.has(field.terrain))
+        drift(look.steaming, spaceAt(field.hex, heightOf(field.hex)), field.hex.q * 13 + field.hex.r);
     }
     if (look.grounds) {
       for (const { hex, terrain } of Object.values(battle.board)) {

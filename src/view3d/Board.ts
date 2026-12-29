@@ -44,6 +44,8 @@ export type BoardOptions = Omit<BattleSceneOptions, "pixelRatio"> & {
   readonly models: ModelsLook;
   /** Ids of terrain without a floor. */
   readonly chasms: ReadonlySet<string>;
+  /** Terrains on which nobody sees far because of steam and not of darkness. */
+  readonly steams: ReadonlySet<string>;
   readonly flows: Flows;
 };
 
@@ -104,6 +106,7 @@ export class Board {
     const field = new Box3().setFromPoints(this.corners()).getBoundingSphere(new Sphere());
     this.effects = new Effects({
       ...{ look: models.effects ?? null, heightOf: this.heightOf, flows: options.flows },
+      steams: options.steams,
       hasForce: (squad) => forceIn(squad, options.units.get(squad.unit)) > 0,
       ...{ air: this.mood.air ?? [], middle: field.center.setY(0), radius: field.radius },
     });
@@ -322,7 +325,8 @@ export class Board {
 
   private drawMarks(): void {
     const active = this.picture.motion ? null : this.active();
-    markPicture(this.marks, this.picture, this.options.theme, { active, hovered: this.hovered });
+    const { theme, steams } = this.options;
+    markPicture(this.marks, this.picture, theme, { active, hovered: this.hovered, steams });
   }
 
   close(): void {

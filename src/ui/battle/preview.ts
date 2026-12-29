@@ -96,6 +96,7 @@ export function previewMarks(battle: BattleState, foreseen: readonly Foreseen[])
         area.push(...battle.squads.flatMap(({ id, hex }) => (event.target === id ? [hex] : [])));
         break;
       case "fireSpread":
+      case "steamRose":
       case "groundBurnt":
         area.push(...event.hexes);
         break;

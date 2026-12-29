@@ -356,10 +356,19 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
     const beat = events && beatsOf(battle, events)[0];
     const none = { targets: [], healed: [], chosen: null, reach: null, preview: null };
     const chasms = new Set(pack.terrain.filter(({ chasm }) => chasm).map(({ id }) => id));
+    const steams = new Set(pack.terrain.filter(({ steams }) => steams).map(({ id }) => id));
     const flows = new Map(pack.terrain.flatMap(({ id, flows }) => (flows ? [[id, flows.to]] : [])));
     const nothing = () => {};
     const board = new Board(parent, {
-      ...{ kit, models, chasms, flows, theme, units: new Map(pack.units.map((unit) => [unit.id, unit])) },
+      ...{
+        kit,
+        models,
+        chasms,
+        steams,
+        flows,
+        theme,
+        units: new Map(pack.units.map((unit) => [unit.id, unit])),
+      },
       ...{ picture: { ...none, battle, motion: null }, onTick: nothing, onPoint: nothing },
       ...{ still: () => false, place },
     });

@@ -202,6 +202,8 @@ export function eventText(
       });
     case "fireSpread":
       return t("event.fireSpread", { hexes: event.hexes.length, round: event.until });
+    case "steamRose":
+      return t("event.steamRose", { hexes: event.hexes.length, round: event.until });
     case "firesOut":
       return t("event.firesOut", { hexes: event.hexes.length });
     case "ringClosed":

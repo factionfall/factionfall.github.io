@@ -213,7 +213,8 @@ function checkValues(pack) {
         `terrain.${id}: burns down to "${burns.to}", where nobody can stand or which burns again`,
       );
   }
-  for (const { id, moveCost, wet, melts, burns } of terrain) {
+  for (const { id, moveCost, wet, melts, burns, steams } of terrain) {
+    if (steams && !wet) problems.push(`terrain.${id}: steams, but is not wet`);
     if (wet && moveCost === null) problems.push(`terrain.${id}: wet ground, but nobody can stand there`);
     if (melts === undefined) continue;
     const to = terrain.find((other) => other.id === melts);
@@ -1766,6 +1767,7 @@ function checkEffects(pack, kit) {
     roused = [],
     obstacles = {},
     grounds = {},
+    steaming = [],
   } = effects;
   const known = [...pack.units, ...pack.heroes].map(({ id }) => id);
   // What bursts by itself may look different, too
@@ -1790,7 +1792,7 @@ function checkEffects(pack, kit) {
   for (const id of Object.keys(grounds)) {
     if (!contentIds(pack).terrain.includes(id)) problems.push(`effects.grounds: "${id}" is no terrain`);
   }
-  const always = { poisoned, shielded, warded, stunned, roused, ...obstacles, ...grounds };
+  const always = { steaming, poisoned, shielded, warded, stunned, roused, ...obstacles, ...grounds };
   for (const [group, puffs] of Object.entries(always)) checkPuffs(`effects.${group}`, puffs);
   return problems;
 }
