@@ -455,6 +455,21 @@ export const boards = [
       { terrain: "thicket", count: [0, 1], size: [2, 3], columns: [3, 5] },
     ],
   },
+  // Rails across the way to the enemy, and a cart at the end of each: who has to cross them while somebody stands behind it?
+  {
+    id: "old-mine",
+    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    features: [
+      {
+        ...{ terrain: "cart-rails", carries: "mine-cart", upright: true },
+        ...{ count: [2, 2], size: [5, 6], columns: [4, 6] },
+      },
+      { terrain: "abyss", count: [1, 1], size: [1, 2], columns: [4, 6] },
+      { terrain: "rubble", count: [1, 1], size: [2, 3], columns: [3, 5] },
+      { obstacle: "crates", count: [0, 1], columns: [3, 5] },
+      { obstacle: "barrel", count: [0, 1], columns: [4, 6] },
+    ],
+  },
   // What lies between the stone and whoever it draws? And who wakes it first?
   {
     id: "lodestones",
@@ -1071,6 +1086,7 @@ export const ladder = {
       "oil-mill",
       "turning-works",
       "dry-valley",
+      "old-mine",
     ],
   },
   // From battle 3 on: before that every gem is needed for the army. The prizes follow how rarely it happens by itself
@@ -1173,6 +1189,7 @@ export const ladder = {
           "oil-mill",
           "turning-works",
           "dry-valley",
+          "old-mine",
         ],
         joins: [],
         reward: gems(13),
@@ -1260,6 +1277,7 @@ export const ladder = {
         "oil-mill",
         "turning-works",
         "dry-valley",
+        "old-mine",
       ],
       joins: [],
       reward: gems(9),
@@ -1335,6 +1353,7 @@ export const ladder = {
         "oil-mill",
         "turning-works",
         "dry-valley",
+        "old-mine",
       ],
       joins: [],
       reward: gems(13),

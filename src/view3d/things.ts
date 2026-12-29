@@ -1,13 +1,15 @@
 // Obstacles on the board, and the one that is rolling or falling over.
 import { type BufferGeometry, Group, Mesh, Quaternion, Vector3 } from "three";
 import type { BattleState } from "../core/battle/state.ts";
-import { type Hex, hexKey } from "../core/hex.ts";
+import { DIRECTIONS, type Hex, hexKey } from "../core/hex.ts";
+import type { FieldMap } from "../core/map.ts";
 import type { ModelsLook, ThingDef } from "../story/model.ts";
 import type { Frame } from "../view/beats.ts";
 import type { Kit } from "./kit.ts";
 import { contactOf } from "./light.ts";
 import { metalTest, mixedMaterial } from "./material.ts";
 import { chance } from "./paint.ts";
+import { railsFrom, turnTowards } from "./rails.ts";
 import { spaceAt, spaceOf } from "./space.ts";
 import { thingGeometry } from "./thing.ts";
 
@@ -28,8 +30,15 @@ export class Things {
   private readonly standing = new Map<string, Mesh>();
   private rolling: Mesh | null = null;
   private falling: Mesh | null = null;
+  private readonly rails: ReadonlySet<string>;
 
-  constructor(kit: Kit, { obstacles, metals = [] }: ModelsLook, heightOf: (hex: Hex) => number) {
+  constructor(
+    kit: Kit,
+    { obstacles, metals = [] }: ModelsLook,
+    heightOf: (hex: Hex) => number,
+    rails: ReadonlySet<string> = new Set(),
+  ) {
+    this.rails = rails;
     this.kit = kit;
     this.defs = obstacles;
     this.isMetal = metalTest(metals);
@@ -46,7 +55,7 @@ export class Things {
         if (!hex) continue;
         const mesh = this.meshOf(id);
         mesh.position.copy(spaceAt(hex, this.heightOf(hex)));
-        mesh.rotation.y = this.turnOf(id, hex);
+        mesh.rotation.y = this.defs[id]?.wheels ? this.alongRails(board, hex) : this.turnOf(id, hex);
         const { max } = this.shapeOf(id).geometry.boundingBox ?? { max: new Vector3(1, 1, 1) };
         mesh.add(contactOf(max.x + SPREAD, max.z + SPREAD));
         this.standing.set(key, mesh);
@@ -61,12 +70,23 @@ export class Things {
       this.fall(frame?.falling ?? null);
       return;
     }
-    const { obstacle, from, at, towards, part, steps } = rolling;
-    const start = this.standing.get(`${from.q},${from.r}`);
-    if (start) start.visible = false;
+    const { obstacle, from, goal: end, at, towards, part, steps } = rolling;
+    const start = this.standing.get(hexKey(from));
+    // From the middle of its way on the battle is already the one after it: there it stands at the end as well
+    for (const mesh of [start, this.standing.get(hexKey(end))]) if (mesh) mesh.visible = false;
     if (!this.rolling) {
       this.rolling = this.meshOf(obstacle);
+      if (this.defs[obstacle]?.wheels) this.rolling.rotation.y = start?.rotation.y ?? 0;
       this.group.add(this.rolling);
+    }
+    if (this.defs[obstacle]?.wheels) {
+      const now = spaceOf(at);
+      // It follows the bends, and looks the way it goes
+      const gone = now.clone().sub(this.rolling.position).setY(0).length();
+      if (part > 0 && gone > 0.02 && gone < 3)
+        this.rolling.rotation.y = turnTowards(this.rolling.position, now);
+      this.rolling.position.copy(now);
+      return;
     }
     // On its side, turning around the axis across its way
     const { radius } = this.shapeOf(obstacle);
@@ -103,6 +123,12 @@ export class Things {
     mesh.position.y += part * radius;
     this.falling = mesh;
     this.group.add(mesh);
+  }
+
+  private alongRails(board: BattleState["board"], hex: Hex): number {
+    const fields = new Map(Object.entries(board)) as unknown as FieldMap;
+    const step = DIRECTIONS[railsFrom(fields, this.rails, hex)[0] ?? 0] ?? { q: 1, r: 0 };
+    return turnTowards(spaceAt(hex, 0), spaceAt({ q: hex.q + step.q, r: hex.r + step.r }, 0));
   }
 
   private turnOf(id: string, { q, r }: Hex): number {

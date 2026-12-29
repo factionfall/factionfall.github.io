@@ -193,6 +193,7 @@ Look at some: `npm run ladder -- --boards --faction orcs --steps 5 --games 3`.
 | The oil mill | 14 × 10 | Who brings the fire, and who stands in the oil by then? |
 | The turning works | 14 × 10 | What lies one hex on, clockwise, around each wheel? |
 | The dry valley | 14 × 10 | Who breaks the dam, and who is in the river beds by then? |
+| The old mine | 14 × 10 | Who has to cross the rails while somebody stands behind the cart? |
 | Coliseum | 17 × 10 | Everything at once |
 
 **Spikes** on the ramparts, in the field of pillars and in the coliseum: 8 health for whoever is pushed in or ends a turn there, as much as a blow. Slow to cross.
@@ -299,6 +300,8 @@ are thrown back in each battle. Battle 9 (2 of 6) is too hard there and does not
 
 **The dry valley** (wherever the turning works are): two dry rivers for each side and one dam each. Measured on 2026-12-29, battles 5, 7 and 9, everything unlocked: 15 of 18 won after about 7 rounds, a dam breaks in every battle, 2.6 fall.
 
+**The old mine** (wherever the dry valley is): two lines of rails for each side with a cart at the end of each. Measured on 2026-12-29, battles 5, 7 and 9, everything unlocked: 13 of 18 won after about 7 rounds, 2.2 are hit by a cart in each battle and 1.4 fall.
+
 **The edge** turns into lava from round 10 on (7 health), ring by ring. Until 0.29.0 it was round 8, which was too early for the maintainer; the law "closing in" went from round 5 to 7 with it.
 With round 10, battles 7 and 11, 24 battles: the longest took 15 rounds, 10 won. Before, with round 8, measured on 2026-12-26, battles 7 and 11, both sides "normal", 24 battles with the same seeds: the longest took 12 rounds
 instead of 15 and 17, and as many were won (12). With a middle that stays safe battles took as long as before, also when it began in round 6.
@@ -326,6 +329,7 @@ Measured on 2026-12-25, strong AI against normal: battles 2 to 12 78 % won (188 
 | Wobbly column | Whoever stands next to it can push it over: it falls 2 hexes away from them, attack 14 for friend and foe there, and takes the next column along. A blast beside it does the same. 25 % less damage from shots while it stands |
 | Turntable | Whoever stands next to it can turn it: everybody on the six hexes around it moves on by one, clockwise and at once, friend and foe, also whoever turns it. Whoever defends stays and is in the way. Two turns |
 | Dam | Whoever stands next to it can break it, a blast does it as well: all dry river beds fill up, become currents and take along whoever stands in them. Both dams go at once |
+| Mine cart | Whoever stands next to it can push it away from them: it follows the rails to their end, hits everybody on the way once with 6 attack and 2 more for each hex it has come, friend and foe, and shoves them before it. Whoever defends stops it. It stays and can be pushed back |
 | Lodestone | Whoever stands next to it can wake it: everybody else up to 3 hexes around is drawn 2 hexes towards it, friend and foe, unless they defend. Two calls |
 | Boulder | Rolls 5 hexes when kicked and stays. Hits whoever is in its way with 5 attack and 3 more for each hex it has rolled, friend and foe, and pushes them one hex on. Needs a run-up of one hex |
 | Wall | Half the damage from shots for whoever stands right behind it |

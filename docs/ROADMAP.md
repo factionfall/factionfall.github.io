@@ -335,6 +335,10 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] Room in the code: 332 KB instead of 347, menu texts packed and more of three.js left out (D145)
 - [x] The same for the dwarves (braids and rings in their beards) and the dark elves (silver spiders), pieces in `look/fineryPieces.ts`
 - [x] The same for orcs (hides, teeth, war paint), undead (wrappings, rust, a light in the chest) and demons (chains, brass, embers), in `look/fineryWild.ts`. The maintainer liked the humans on the phone, where everything runs smoothly (2026-12-29)
+- [x] Mine carts that follow their rails (D147), and the old mine. Chosen by the maintainer on 2026-12-29, like the next two
+- [ ] Seesaws and the fair
+- [ ] Beehives and the bee garden
+- [ ] Lessons, puzzles, plans and laws with all three
 
 **Exit:** does the maintainer want to play one more battle after each battle?
 
@@ -351,7 +355,7 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 
 Released on 2026-12-27 as 1.0.0 by decision of the maintainer: the Arena as it was in 0.45.0. Phase 6 and what is open here come after it.
 
-- [ ] Phone polish: touch, small screens, battery
+- [x] Phone polish: fewer pictures while nobody touches the board (D146), whoever acts is not left under the buttons, and `npm run touch` checks all screens on small phones
 - [x] Tests in Firefox and in WebKit, what Safari is made of (`scripts/build/check-browsers.mjs`). Sound, touch and the home screen on a real iPhone only the maintainer can try
 - [x] The start screen says when the game only runs in a tab, and how to install it, reported by the maintainer (D136)
 - [ ] Decide on native packages (§10); macOS first if so

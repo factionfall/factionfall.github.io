@@ -14,6 +14,7 @@ import { coverGround } from "./freeze.ts";
 import { pullLever } from "./lever.ts";
 import { openChest } from "./loot.ts";
 import { evenLuck, type Luck, withLuck } from "./luck.ts";
+import { ride } from "./ride.ts";
 import { moveAlong, wayFrom } from "./shove.ts";
 import { spin } from "./spin.ts";
 import { type BattleState, findSquad, heightAt, isStanding, type Squad } from "./state.ts";
@@ -39,7 +40,8 @@ export function hitObstacle(
   if (!id) return "noTarget";
   // Built anew: the hex comes from a command
   const hex = { q: target.q, r: target.r };
-  const { roll, blast, lever, loot, captive, fires, booms, topples, spins, holds } = obstacleDef(rules, id);
+  const def = obstacleDef(rules, id);
+  const { roll, blast, lever, loot, captive, fires, booms, topples, spins, holds, rides } = def;
   const away = distance(squad.hex, hex);
   if (lever) return away === 1 ? pullLever(rules, battle, squad, { obstacle: id, hex, lever }) : "outOfRange";
   if (loot) return away === 1 ? openChest(battle, squad, { obstacle: id, hex, loot }) : "outOfRange";
@@ -49,6 +51,13 @@ export function hitObstacle(
     return away === 1 ? fire(rules, battle, squad, { obstacle: id, hex, fires }, luck) : "outOfRange";
   if (booms) return away === 1 ? sound(rules, battle, squad, { obstacle: id, hex, booms }) : "outOfRange";
   if (spins) return away === 1 ? spin(rules, battle, squad, { obstacle: id, hex, spins }) : "outOfRange";
+  if (rides) {
+    if (away !== 1) return "outOfRange";
+    return ride(rules, battle, squad, { obstacle: id, hex, rides }, (now, on, way, attack) => {
+      const damage = (other: Squad) => burstDamageOf(rules, now, other, attack);
+      return explode(rules, now, squad, { hexes: [on], damage, way }, luck);
+    });
+  }
   if (holds) {
     if (away !== 1) return "outOfRange";
     return bedsOf(rules, battle).length > 0 ? burst(rules, battle, squad, hex, false, luck) : "noEffect";

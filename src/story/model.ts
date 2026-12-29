@@ -56,6 +56,8 @@ export type ThingDef = {
   readonly shines?: true;
   // Degrees. Missing = differs from hex to hex
   readonly turn?: number;
+  // Does not tumble when it rolls. Its right side goes ahead, and at rest it stands along the rails
+  readonly wheels?: true;
 };
 
 // The light of a place: where the sun stands, what the sky is like and what hangs in the air

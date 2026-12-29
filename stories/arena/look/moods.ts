@@ -228,6 +228,13 @@ const places = {
     sky: { above: "#94bce0", side: "#f0e4bc", below: "#68603c", strength: 110 },
     air: [{ ...sand, many: 5 }],
   },
+  // Below the mountain: lamps on the beams, and dust in their light
+  "old-mine": {
+    ...{ background: "#1e1a1c", haze: "#d8a45c" },
+    sun: { colour: "#ffd49a", from: [10, 26, 8], strength: 104 },
+    sky: { above: "#8c88a0", side: "#e4bc88", below: "#544638", strength: 116 },
+    air: [{ ...sand, many: 6 }],
+  },
   // Evening on a bare hill, and the rocks hum with light
   lodestones: {
     ...{ background: "#1e2038", haze: "#8ab4f0" },

@@ -4,7 +4,7 @@
 //
 // Usage:   npm run effects -- [hit shot barrel …] [--story arena] [--by humans.archmage.3] [--on orcs.brawler]
 //          [--times 0.2,0.36,0.5,0.75] [--terrain grass] [--place powder,yard] [--detail rich|plain] [--zoom 1.4] [--size 380x260] [--out tmp/effects.png]
-// Scenes:  hit block shot blast barrel spill storm frost oil lodestone boulder heal shield poison rout walk surrender rest fire trap crash engine boom spin flood bounce topple banner raise stun summon scare darken dark ignite chill broken (--by a boss). Missing: hit shot barrel heal shield poison
+// Scenes:  hit block shot blast barrel spill storm frost oil lodestone boulder cart heal shield poison rout walk surrender rest fire trap crash engine boom spin flood bounce topple banner raise stun summon scare darken dark ignite chill broken (--by a boss). Missing: hit shot barrel heal shield poison
 //          With --place: one row for each scene in the light and on the ground of each of these maps
 // Output:  path of the picture
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -70,12 +70,15 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
     const shot = name === "shot" || name === "blast";
     const attacker = unitOf(by ?? (shot ? far : near)[0].id).id;
     const target = unitOf(on ?? near.find(({ id }) => factionOf(id) !== factionOf(attacker)).id).id;
+    const track = [fromOffset(3, 2), fromOffset(4, 2), fromOffset(5, 2), fromOffset(5, 3)];
     const board = new Map();
     for (let row = 0; row < 4; row++) {
       for (let column = 0; column < 7; column++) {
         const hex = fromOffset(column, row);
         const map = pack.boards?.find(({ id }) => id === place);
-        const ground = terrain ?? map?.ground ?? pack.terrain[0].id;
+        const usual = terrain ?? map?.ground ?? pack.terrain[0].id;
+        const onTrack = name === "cart" && track.some((one) => hexKey(one) === hexKey(hex));
+        const ground = onTrack ? pack.terrain.find(({ guides }) => guides).id : usual;
         board.set(hexKey(hex), { hex, terrain: ground, height: column === 6 ? 1 : 0 });
       }
     }
@@ -87,7 +90,9 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
           ? 5
           : ["barrel", "spill", "storm", "rest"].includes(name)
             ? 4
-            : 3,
+            : name === "cart"
+              ? 1
+              : 3,
         2,
       ),
     ];
@@ -122,6 +127,7 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
     const gong = pack.obstacles?.find(({ booms }) => booms);
     const dam = pack.obstacles?.find(({ holds }) => holds);
     const table = pack.obstacles?.find(({ spins }) => spins);
+    const cart = pack.obstacles?.find(({ rides }) => rides);
     const cap = pack.obstacles?.find(({ bounces }) => bounces);
     const column = pack.obstacles?.find(({ topples }) => topples);
     const last = pack.obstacles?.find(({ id }) => id === engine?.fires.leaves);
@@ -255,6 +261,13 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
           ],
         },
       ],
+      // One hex of run-up, then whoever stands there goes along
+      cart: [
+        {
+          ...{ type: "obstacleRolled", squad: "a1", obstacle: cart?.id, lost: false },
+          path: track,
+        },
+      ],
       flood: [
         {
           type: "floodCame",
@@ -314,6 +327,7 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
       obstacles[hexKey(fromOffset(2, 1))] = next.booms?.leaves ?? next.id;
     }
     if (name === "spin" && table) obstacles[hexKey(barrel)] = table.id;
+    if (name === "cart" && cart) obstacles[hexKey(barrel)] = cart.id;
     if (name === "flood" && dam) obstacles[hexKey(barrel)] = dam.id;
     if (name === "bounce" && cap) obstacles[hexKey(barrel)] = cap.id;
     if (name === "topple" && column)
@@ -392,6 +406,7 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
         chasms,
         steams,
         flows,
+        rails: new Set(pack.terrain.filter(({ guides }) => guides).map(({ id }) => id)),
         theme,
         units: new Map(pack.units.map((unit) => [unit.id, unit])),
       },

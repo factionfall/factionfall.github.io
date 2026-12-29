@@ -34,6 +34,7 @@ import { Light, plainMood } from "./light.ts";
 import { Marks, markPicture } from "./marks.ts";
 import { LOOKS_ON, laneOf, Prelude } from "./Prelude.ts";
 import { type Detail, pace, pauseOf, qualityOf } from "./quality.ts";
+import { railsOf } from "./rails.ts";
 import { rim, STEP, spaceAt, groundOf as underneath } from "./space.ts";
 import { Squads } from "./squads.ts";
 import { forceIn } from "./tags.ts";
@@ -47,6 +48,7 @@ export type BoardOptions = Omit<BattleSceneOptions, "pixelRatio"> & {
   /** Terrains on which nobody sees far because of steam and not of darkness. */
   readonly steams: ReadonlySet<string>;
   readonly flows: Flows;
+  readonly rails: ReadonlySet<string>;
 };
 
 /** Milliseconds: after a rest everything goes on from where it was, instead of leaping ahead. */
@@ -100,7 +102,7 @@ export class Board {
 
     this.eye = new Eye(options.insets ?? { top: 0, bottom: 0 });
     this.marks = new Marks(this.heightOf);
-    this.things = new Things(kit, models, this.heightOf);
+    this.things = new Things(kit, models, this.heightOf, options.rails);
     this.squads = new Squads({
       ...{ kit, look: models, theme, units: options.units, labels: this.labels },
       ...{
@@ -135,6 +137,8 @@ export class Board {
     this.ground = groundOf(this.map, { ...theme, colours }, (terrain) => chasms.has(terrain));
     const arrows = arrowsOf(this.map, theme, flows);
     if (arrows) this.ground.add(arrows);
+    const rails = railsOf(this.map, this.options.rails);
+    if (rails) this.ground.add(rails);
     const gust = gustOf(this.picture.battle);
     const wind = gust === null ? null : gustArrows(this.map, gust, chasms);
     if (wind) this.ground.add(wind);

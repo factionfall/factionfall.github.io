@@ -560,6 +560,51 @@ function gong(strokes: number): ThingDef {
 }
 
 /** A leaning rock of iron, with a ring of light around it for each time it still answers. */
+/** A box of boards with iron around it, on four wheels and full of ore. The right side goes ahead. */
+function mineCart(): ThingDef {
+  const tube = (from: Vec, to: Vec, paint: Colour, wide: number) => ({
+    ...{ shape: "limb" as const, bone: "", paint, from, to, width: [wide, wide] as const },
+  });
+  const wheels = [-0.36, 0.36].flatMap((x) =>
+    [-0.3, 0.3].flatMap((z) => [
+      tube([x, 0.24, z - 0.05], [x, 0.24, z + 0.05], "#4a4d55", 0.2),
+      tube([x, 0.24, z - 0.07], [x, 0.24, z + 0.07], "#c8963c", 0.07),
+    ]),
+  );
+  // Wider at the top
+  const posts = [-1, 1].flatMap((x) =>
+    [-1, 1].map((z) => tube([x * 0.46, 0.38, z * 0.3], [x * 0.62, 1.04, z * 0.43], "#8a919c", 0.055)),
+  );
+  const rim = [
+    tube([-0.62, 1.04, -0.43], [0.62, 1.04, -0.43], "#9aa2ae", 0.055),
+    tube([-0.62, 1.04, 0.43], [0.62, 1.04, 0.43], "#9aa2ae", 0.055),
+    tube([-0.62, 1.04, -0.43], [-0.62, 1.04, 0.43], "#9aa2ae", 0.055),
+    tube([0.62, 1.04, -0.43], [0.62, 1.04, 0.43], "#9aa2ae", 0.055),
+  ];
+  const ore = [
+    [-0.34, 1.04, -0.14, 0.24, "#6d6a72"],
+    [0.02, 1.12, 0.1, 0.28, "#7d7a84"],
+    [0.36, 1.05, -0.1, 0.23, "#625f68"],
+    [-0.16, 1.24, 0.04, 0.13, "#ffc93c"],
+    [0.24, 1.25, -0.02, 0.12, "#5ad0ff"],
+  ] as const;
+  return {
+    ...{ shines: true, turn: 0, wheels: true },
+    extra: [
+      { shape: "box", bone: "", paint: "#8c5c34", at: [0, 0.56, 0], size: [0.5, 0.2, 0.34] },
+      { shape: "box", bone: "", paint: "#a06c3e", at: [0, 0.86, 0], size: [0.57, 0.16, 0.4] },
+      { shape: "box", bone: "", paint: "#4a4d55", at: [0, 0.34, 0], size: [0.52, 0.05, 0.24] },
+      ...wheels,
+      ...posts,
+      ...rim,
+      ...ore.map(([x, y, z, size, paint]) => ({
+        ...{ shape: "ball" as const, bone: "", paint, at: [x, y, z] as const },
+        size: [size, size, size] as const,
+      })),
+    ],
+  };
+}
+
 /** A wheel of stone with a capstan on it. `turns`: a lamp for each that is left. Stuck, its bars hang down. */
 function turntable(turns: number): ThingDef {
   const bars = [0, 1, 2, 3].map((index) => {
@@ -954,6 +999,7 @@ export const models: ModelsLook = {
         { shape: "ball", bone: "", paint: "#8fd0f0", at: [0.1, 0.02, 0.46], size: [0.5, 0.04, 0.24] },
       ],
     },
+    "mine-cart": mineCart(),
     turntable: turntable(2),
     "turntable-last": turntable(1),
     "turntable-stuck": turntable(0),

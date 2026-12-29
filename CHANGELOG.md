@@ -2,6 +2,15 @@
 
 What changes for players, newest version first.
 
+## 1.12.0 – 2026-12-29
+
+All aboard, and hold on tight.
+
+- **Mine carts:** push one from beside it, and it follows its rails to the end, around bends as well. It hits everybody on the way and shoves them before it, friend and foe. Whoever defends stops it. Afterwards it can be pushed back again.
+- **The old mine**, a new place in free battles and in some battles of the league.
+- **Easier on the battery:** the battlefield is drawn less often while you think, and not at all once you have put the phone down.
+- **Better on small phones:** the fighter whose turn it is no longer hides under the buttons.
+
 ## 1.11.0 – 2026-12-29
 
 Every people in its Sunday best.

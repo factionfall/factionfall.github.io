@@ -58,6 +58,8 @@ export const terrain = [
   // Dry until a dam breaks. The arrows say already where the water will go
   { id: "bed-up", moveCost: 1, fills: "stream-up" },
   { id: "bed-down", moveCost: 1, fills: "stream-down" },
+  // They show where a cart will go. Whoever stands on them is in its way
+  { id: "cart-rails", moveCost: 1, guides: true },
   // Where a stone has come down: slow, but whoever crouches in it is harder to hit
   { id: "crater", moveCost: 2, cover: 25 },
   // Where the arena closes in (`closing` in arenas.ts)
@@ -99,6 +101,8 @@ export const obstacles = [
   { id: "turntable-stuck" },
   // Once in a battle, for all beds at once. A keg does it from afar
   { id: "river-dam", holds: true },
+  // Less than a blow from close by, but for everybody on the rails, and off them again. It stays, and goes back the same way
+  { id: "mine-cart", rides: { attack: 6, gains: 2 } },
   { id: "spike-lever", lever: ["grate", "spikes"] },
   // Two bolts each, a little more than a blow for everybody in the line. Made of wood: a burning keg takes it from both
   { id: "ballista", fires: { reach: 5, attack: 13, leaves: "ballista-last" }, burns: { harm: 5, rounds: 1 } },

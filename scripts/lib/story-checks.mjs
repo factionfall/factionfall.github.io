@@ -196,6 +196,10 @@ function checkValues(pack) {
     if (!(Number.isSafeInteger(to) && to >= 0 && to < 6 && Number.isSafeInteger(distance) && distance > 0))
       problems.push(`terrain.${id}: flows ${distance} hexes to ${to}`);
   }
+  for (const { id, moveCost, guides, cover: _, ...more } of terrain) {
+    if (guides && (moveCost === null || Object.keys(more).length > 0))
+      problems.push(`terrain.${id}: rails do nothing else, and everybody can enter them`);
+  }
   for (const { id, moveCost, spreads, burns } of terrain) {
     const other = (name) => terrain.find((one) => one.id === name && name !== id);
     if (spreads) {
@@ -342,6 +346,7 @@ function checkObstacle(
     topples,
     spins,
     holds,
+    rides,
     rallies = 0,
     soothes,
   },
@@ -423,6 +428,14 @@ function checkObstacle(
     if (roll || blast || breaks || lever || loot || captive || burns || fires || booms || topples || spins)
       problems.push(`${at}: a dam only holds the water back`);
     if (!terrain.some(({ fills }) => fills)) problems.push(`${at}: no ground that the water could fill`);
+  }
+  if (rides) {
+    if (roll || blast || breaks || crash || lever || loot || captive || burns || fires || booms || topples)
+      problems.push(`${at}: a cart only follows its rails`);
+    for (const name of ["attack", "gains"])
+      if (!Number.isSafeInteger(rides[name]) || rides[name] < 1)
+        problems.push(`${at}: ${name} ${rides[name]} is not a positive integer`);
+    if (!terrain.some(({ guides }) => guides)) problems.push(`${at}: no rails that it could follow`);
   }
   if (spins) {
     if (roll || blast || breaks || lever || loot || captive || burns || fires || booms || topples)
@@ -923,10 +936,21 @@ function checkBoard(board, pack) {
   // A dry bed is as good as the current that it will be
   const groundOf = (id) => pack.terrain.find((terrain) => terrain.id === id);
   const flowsOf = (id) => groundOf(groundOf(id)?.fills ?? id)?.flows;
-  for (const { terrain, obstacle, height, turned, count, size = [1, 1], columns: where } of features) {
+  for (const {
+    terrain,
+    obstacle,
+    height,
+    turned,
+    carries,
+    count,
+    size = [1, 1],
+    columns: where,
+  } of features) {
     const name = `${at}: ${terrain ?? obstacle}`;
     const known = terrain ? cost(terrain) !== undefined : pack.obstacles?.some(({ id }) => id === obstacle);
     if (!known) problems.push(`${name} is unknown`);
+    if (carries !== undefined && !pack.obstacles?.some(({ id }) => id === carries))
+      problems.push(`${name} carries the unknown "${carries}"`);
     // Two levels are a cliff, and then somebody could be walled in
     if (height !== undefined && (height !== 1 || !cost(terrain))) problems.push(`${name}: height ${height}`);
     if (pack.terrain.find(({ id }) => id === terrain)?.leads) {

@@ -53,6 +53,7 @@ export type Frame = {
   readonly rolling: {
     readonly obstacle: string;
     readonly from: Hex;
+    readonly goal: Hex;
     readonly at: Spot;
     readonly towards: Spot;
     readonly steps: number;
@@ -367,7 +368,7 @@ export function frameOf(beat: Beat, time: number): Frame {
         const part = lost ? Math.min(1, time / FALLS_FROM) : time;
         const at = along(path.map(placeOf), part);
         rolling = {
-          ...{ obstacle, from, towards: placeOf(goal), part, steps: path.length - 1 },
+          ...{ obstacle, from, goal, towards: placeOf(goal), part, steps: path.length - 1 },
           at: lost ? sunk(at, (time - FALLS_FROM) / (1 - FALLS_FROM)) : at,
         };
         acts.set(event.squad, { clip: "kick", time: Math.min(1, IMPACT + time), towards: placeOf(goal) });

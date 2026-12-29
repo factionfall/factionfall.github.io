@@ -84,6 +84,9 @@ export type TerrainDef = {
   // The dry bed of a river: as soon as something that `holds` the water back breaks, all of it on the board turns into this terrain, and
   // whoever stands there is taken along if it `flows`. Everybody can stand on either
   readonly fills?: string;
+  // Rails: whatever `rides` follows them, as long as the next hex of them lies ahead, straight on or half a turn of 60 degrees
+  // to either side. Everybody can stand on them, and they do nothing else
+  readonly guides?: true;
   // After each `every` rounds it grows onto all ground of the kind `onto` beside it, unless something stands or burns there
   readonly spreads?: { readonly every: number; readonly onto: string };
   // As soon as fire reaches it, all of it that hangs together turns into `to`, and burns with everything around it. `to` does not burn
@@ -131,6 +134,10 @@ export type ObstacleDef = {
   // Too heavy to go off: whoever is in its way is hit, friend or foe, and pushed `force` hexes on, unless they defend or are `steady`.
   // `attack`, and `gains` more for each hex that it has rolled. It sets off or breaks obstacles as a blast does, and stays
   readonly rams?: { readonly attack: number; readonly gains: number; readonly force: number };
+  // A cart on `guides`: whoever stands next to it can push it, and it follows the rails away from them, up to their end. Whoever is in
+  // its way is hit once, friend and foe, with `attack` and `gains` more for each hex it has come, and pushed on before it for as long as
+  // there is room. Whoever defends or is `steady` stops it, and so does whatever stands there: that breaks or goes off as by a blast
+  readonly rides?: { readonly attack: number; readonly gains: number };
   // Goes off when it rolls against something, when it is shot at, or when another blast reaches it. Hits friend and foe. poison:
   // everybody it reaches loses `amount` at the start of each of their next `turns` turns. With it `attack` can be 0
   readonly blast?: {
@@ -494,12 +501,15 @@ export type BoardFeatureDef = {
       readonly obstacle?: undefined;
       // For currents: the terrain of the other half, which flows the other way
       readonly turned?: string;
+      // An obstacle that stands where it begins, and in the other half where that one begins
+      readonly carries?: string;
     }
   | {
       readonly obstacle: string;
       readonly terrain?: undefined;
       readonly height?: undefined;
       readonly turned?: undefined;
+      readonly carries?: undefined;
     }
 );
 

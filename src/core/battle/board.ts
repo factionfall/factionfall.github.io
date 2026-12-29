@@ -42,7 +42,8 @@ export type DrawnBoard = {
   readonly goal?: { readonly hexes: readonly HexKey[]; readonly needed: number };
 };
 /** What was put on the ground, by hex. */
-type Features = ReadonlyMap<HexKey, BoardFeatureDef>;
+type Features = ReadonlyMap<HexKey, Put>;
+type Put = { readonly terrain?: string; readonly height?: 1; readonly obstacle?: string };
 
 /** Where a hex lies for whoever looks from the other edge. Exact only with an even number of rows. */
 export function turned({ columns, rows }: BoardDef, hex: Hex): Hex {
@@ -136,9 +137,15 @@ function withPair(
     const hexes = grown(def, before, feature, size, rng);
     if (!hexes) continue;
     const after = new Map(before);
-    const other = feature.turned === undefined ? feature : { ...feature, terrain: feature.turned };
-    for (const hex of hexes) after.set(hexKey(hex), feature).set(hexKey(turned(def, hex)), other);
-    if (!blocks(rules, feature) || isOpen(rules, def, after)) return after;
+    const { terrain, height, obstacle, carries, turned: mirrored = terrain } = feature;
+    hexes.forEach((hex, index) => {
+      const on = index === 0 ? (carries ?? obstacle) : obstacle;
+      const more = { ...(height && { height }), ...(on !== undefined && { obstacle: on }) };
+      after.set(hexKey(hex), { ...more, ...(terrain !== undefined && { terrain }) });
+      after.set(hexKey(turned(def, hex)), { ...more, ...(mirrored !== undefined && { terrain: mirrored }) });
+    });
+    if (!blocks(rules, { ...feature, obstacle: carries ?? obstacle }) || isOpen(rules, def, after))
+      return after;
   }
   return before;
 }
@@ -187,7 +194,10 @@ function grown(
   return null;
 }
 
-const blocks = (rules: Rules, { terrain, obstacle }: BoardFeatureDef): boolean =>
+const blocks = (
+  rules: Rules,
+  { terrain, obstacle }: { terrain?: string | undefined; obstacle?: string | undefined },
+): boolean =>
   obstacle !== undefined || (terrain !== undefined && terrainDef(rules, terrain).moveCost === null);
 
 /** Nobody is walled in, and no single squad can hold the only way across. */

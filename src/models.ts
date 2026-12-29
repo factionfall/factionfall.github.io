@@ -43,8 +43,9 @@ export function loadModels(story: StoryPack, path: string): Promise<Models | nul
         return to === undefined ? [] : [[id, to]];
       }),
     );
+    const rails = new Set(story.terrain.filter(({ guides }) => guides).map(({ id }) => id));
     return {
-      show: (options) => code.showBattle3d({ ...options, kit, models, chasms, steams, flows }),
+      show: (options) => code.showBattle3d({ ...options, kit, models, chasms, steams, flows, rails }),
       picture: (unit, faction, whole = false) =>
         picture(unit, theme.factions[faction]?.colour ?? theme.colours.muted, whole),
       theatre: (parent, options) =>

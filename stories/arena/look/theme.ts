@@ -85,6 +85,13 @@ export const theme = {
     "sun-gate": { fill: "#e08a1e", line: "#fff2c4", texture: "ripples", shiny: true },
     "stream-east": { fill: "#2f7fae", line: "#e2f6ff", texture: "ripples", shiny: true },
     "stream-west": { fill: "#2f7fae", line: "#e2f6ff", texture: "ripples", shiny: true },
+    "cart-rails": {
+      fill: "#7d7468",
+      line: "#3c3630",
+      texture: "stones",
+      surface: "drifted",
+      other: "#6a6056",
+    },
     "bed-up": {
       fill: "#a08a68",
       line: "#e8f4ff",

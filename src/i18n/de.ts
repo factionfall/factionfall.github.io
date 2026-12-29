@@ -459,6 +459,8 @@ export const de = {
     "Runen: Wer auf einer den Zug beendet, bekommt ihre Kraft, einmal. Blau gibt einen Schild, Rot einen doppelt starken Angriff, Gold wehrt den nächsten Treffer ab.",
   "ladder.holds":
     "Dämme: Wer daneben steht, kann einen einreißen, statt anzugreifen. Alle trockenen Flussbetten laufen voll, und die Strömung reißt jeden mit, der darin steht.",
+  "ladder.rides":
+    "Loren: Wer daneben steht, kann eine von sich weg anschieben, statt anzugreifen. Sie folgt den Schienen, trifft alle darauf und schiebt sie vor sich her, auch eigene. Wer verteidigt, hält sie auf.",
   "ladder.spins":
     "Drehscheiben: Wer daneben steht, kann eine drehen, statt anzugreifen. Alle ringsum rücken im Uhrzeigersinn ein Hex weiter, auch eigene. Wer verteidigt, bleibt stehen.",
   "ladder.booms":
@@ -725,6 +727,8 @@ export const de = {
     "Neben dir: {obstacle}. Antippen, um sie statt eines Angriffs umzustoßen: Sie fällt {hexes} Hex weit von dir weg, auch auf eigene, und reißt die nächste mit.",
   "battle.holds":
     "Neben dir: {obstacle}. Antippen, um ihn statt eines Angriffs einzureißen: Alle trockenen Flussbetten laufen voll und reißen jeden mit, auch eigene.",
+  "battle.ride":
+    "Neben dir: {obstacle}. Antippen, um sie statt eines Angriffs von dir weg anzuschieben: Sie folgt den Schienen und schiebt vor sich her, wer im Weg steht.",
   "battle.spin":
     "Neben dir: {obstacle}. Antippen, um sie statt eines Angriffs zu drehen: Alle ringsum rücken im Uhrzeigersinn ein Hex weiter, auch du.",
   "battle.boom":
@@ -881,6 +885,7 @@ export const de = {
     "Strömung: Wer hier seinen Zug beendet oder hierher gestoßen wird, treibt {hexes} Hex in Richtung der Pfeile. Vorher kann man noch angreifen.",
   "field.leads":
     "Tor: Wer hier stehen bleibt oder hierher gestoßen wird, kommt sofort aus dem anderen heraus, wenn es frei ist. Danach kann man noch angreifen.",
+  "field.guides": "Schienen: Wird hier eine Lore angeschoben, trifft sie dich und schiebt dich vor sich her",
   "field.slippery":
     "Glatt: Wer hierher gestoßen wird, rutscht weiter, bis der Boden wechselt oder etwas im Weg ist.",
   "field.fierce": "Wer hier steht, richtet {percent} % mehr Schaden an und steckt ebenso viel mehr ein.",
@@ -914,6 +919,8 @@ export const de = {
   "obstacle.rallies": "Wer daneben steht, richtet {percent} % mehr Schaden an, Freund und Feind",
   "obstacle.holds":
     "Einreißen von nebenan, statt anzugreifen, oder durch eine Explosion, nur einmal: Alle trockenen Flussbetten laufen voll, und die Strömung reißt jeden mit, der darin steht",
+  "obstacle.rides":
+    "Anschieben von nebenan, statt anzugreifen: Folgt den Schienen bis zum Ende. Trifft nach einem Hex mit Angriff {attack}, je weiterem Hex {gains} mehr, und schiebt alle vor sich her, Freund und Feind. Wer verteidigt, hält es auf",
   "obstacle.spins":
     "Drehen von nebenan, statt anzugreifen: Alle auf den sechs Hex ringsum rücken zugleich im Uhrzeigersinn ein Hex weiter, Freund und Feind. Wer verteidigt, bleibt stehen und versperrt den Weg",
   "obstacle.booms":
