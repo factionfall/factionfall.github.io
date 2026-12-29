@@ -9,6 +9,7 @@ const rare = { w: "webs", q: "spring" };
 const runes = { m: "rune-might", v: "rune-ward", c: "crater" };
 const red = { d: "sand", e: "red-sand" };
 const pond = { g: "moss", a: "shallows" };
+const river = { b: "bed-down" };
 
 export const maps = [
   // The tutorial. A barrel in the middle of whoever comes, and two holes that leave a way between them
@@ -235,6 +236,59 @@ export const maps = [
       { obstacle: "loose-column", column, row: 1 },
       { obstacle: "loose-column", column, row: 3 },
     ]),
+  },
+  // They stand around the oil already, and the powder is within reach
+  {
+    id: "drill-oil",
+    legend: { f: legend.f },
+    rows: Array.from({ length: 5 }, () => "f0 f0 f0 f0 f0 f0 f0 f0 f0 f0"),
+    obstacles: [
+      { obstacle: "oil-keg", column: 5, row: 2 },
+      { obstacle: "oil-keg", column: 7, row: 3 },
+      { obstacle: "barrel", column: 5, row: 1 },
+    ],
+  },
+  // The cannons stand in the pond, with a keg at their feet
+  {
+    id: "drill-steam",
+    legend: { g: pond.g, a: pond.a },
+    rows: [
+      "g0 g0 g0 g0 g0 g0 g0 a0 a0 g0 g0",
+      "g0 g0 g0 g0 g0 g0 a0 a0 a0 a0 g0",
+      "g0 g0 g0 g0 g0 g0 g0 a0 a0 a0 g0",
+      "g0 g0 g0 g0 g0 g0 a0 a0 a0 a0 g0",
+      "g0 g0 g0 g0 g0 g0 g0 a0 a0 g0 g0",
+    ],
+    obstacles: [
+      { obstacle: "barrel", column: 7, row: 1 },
+      { obstacle: "barrel", column: 7, row: 3 },
+    ],
+  },
+  // One hex on, clockwise, is a hole for whoever stands on the far side
+  {
+    id: "drill-wheels",
+    legend: { f: legend.f, x: legend.x },
+    rows: [
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 x0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+    ],
+    obstacles: [{ obstacle: "turntable", column: 4, row: 2 }],
+  },
+  // The only way leads through the bed, and at its end is a hole
+  {
+    id: "drill-valley",
+    legend: { m: legend.m, x: legend.x, b: river.b },
+    rows: [
+      "m0 m0 m0 m0 b0 b0 m0 m0 m0 m0",
+      "m0 m0 m0 m0 b0 b0 m0 m0 m0 m0",
+      "m0 m0 m0 m0 b0 b0 m0 m0 m0 m0",
+      "m0 m0 m0 m0 b0 b0 m0 m0 m0 m0",
+      "m0 m0 m0 m0 x0 x0 m0 m0 m0 m0",
+    ],
+    obstacles: [{ obstacle: "river-dam", column: 2, row: 2 }],
   },
   {
     id: "drill-cage",
@@ -1308,6 +1362,64 @@ export const lessons = [
         at("orcs.brawler", 6, 1),
         at("orcs.brawler", 6, 3),
         at("orcs.brawler", 8, 1),
+        at("orcs.brawler", 8, 3),
+      ],
+    },
+  },
+  {
+    ...{ id: "oil-and-fire", map: "drill-oil", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [at("humans.crossbow", 1, 1), at("humans.crossbow", 1, 3), at("humans.guard", 1, 2)],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [
+        at("orcs.brawler", 6, 1),
+        at("orcs.brawler", 6, 2),
+        at("orcs.brawler", 6, 3),
+        at("orcs.brawler", 7, 2),
+      ],
+    },
+  },
+  {
+    ...{ id: "full-steam", map: "drill-steam", practice: true },
+    attacker: {
+      faction: "darkelves",
+      squads: [at("darkelves.archer", 2, 2), at("darkelves.assassin", 1, 1), at("darkelves.assassin", 1, 3)],
+    },
+    defender: {
+      faction: "dwarves",
+      squads: [at("dwarves.cannoneer", 8, 1), at("dwarves.cannoneer", 8, 2), at("dwarves.cannoneer", 8, 3)],
+    },
+  },
+  {
+    ...{ id: "round-we-go", map: "drill-wheels", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [at("humans.swordsman", 2, 1), at("humans.swordsman", 2, 3), at("humans.guard", 3, 2)],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [at("orcs.troll", 5, 2), at("orcs.brawler", 6, 1), at("orcs.brawler", 6, 3)],
+    },
+  },
+  {
+    ...{ id: "when-the-dam-breaks", map: "drill-valley", practice: true },
+    attacker: {
+      faction: "dwarves",
+      squads: [
+        at("dwarves.shieldbearer", 1, 1),
+        at("dwarves.axeman", 1, 2),
+        at("dwarves.shieldbearer", 1, 3),
+      ],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [
+        at("orcs.brawler", 8, 0),
+        at("orcs.brawler", 8, 1),
+        at("orcs.brawler", 8, 2),
         at("orcs.brawler", 8, 3),
       ],
     },

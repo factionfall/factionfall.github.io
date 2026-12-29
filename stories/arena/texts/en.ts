@@ -225,6 +225,10 @@ export const en = {
   "map.drill-tide": "The tidal creek",
   "map.drill-caps": "The mushroom glade",
   "map.drill-columns": "The old hall",
+  "map.drill-oil": "The oil cellar",
+  "map.drill-steam": "The cannon pond",
+  "map.drill-wheels": "The mill yard",
+  "map.drill-valley": "The river bed",
   "map.drill-cage": "The dungeon yard",
   "map.drill-fence": "The wooden fence",
   "map.drill-range": "The shooting range",
@@ -264,6 +268,18 @@ export const en = {
   "battle.domino": "Dominoes",
   "battle.domino.lesson":
     "Stand beside the first column and tap it: it falls away from you and takes the next one along. Wait until the enemies stand between the columns.",
+  "battle.oil-and-fire": "Oil on the fire",
+  "battle.oil-and-fire.lesson":
+    "Shoot at the oil keg: everything around it is covered with oil, which hurts nobody yet. Then the powder keg beside it: one spark, and all of the oil burns, with everybody who stands in it.",
+  "battle.full-steam": "Full steam",
+  "battle.full-steam.lesson":
+    "Cannoneers hit from five hexes away, but they stand in water. Shoot at a keg beside them: the fire turns into steam, and whoever stands in it reaches only their neighbours. Then run.",
+  "battle.round-we-go": "Round we go",
+  "battle.round-we-go.lesson":
+    "The troll is too much for you. Stand beside the turntable and tap it: everybody around it moves on by one hex, clockwise, and so do you. For the troll there is a hole.",
+  "battle.when-the-dam-breaks": "When the dam breaks",
+  "battle.when-the-dam-breaks.lesson":
+    "The orcs have to cross the dry river bed. Wait beside the dam until they stand in it, then tap it. The arrows show where the water will take them.",
   "battle.in-time": "In time",
   "battle.in-time.lesson":
     "After every second round the spikes come up through the grates, and after two more they are gone again. Count along: cross while they are down, and push the enemies in before they rise.",

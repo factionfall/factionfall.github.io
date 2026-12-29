@@ -226,6 +226,10 @@ export const de = {
   "map.drill-tide": "Der Priel",
   "map.drill-caps": "Die Pilzlichtung",
   "map.drill-columns": "Die alte Halle",
+  "map.drill-oil": "Der Ölkeller",
+  "map.drill-steam": "Der Kanonenteich",
+  "map.drill-wheels": "Der Mühlhof",
+  "map.drill-valley": "Das Flussbett",
   "map.drill-cage": "Der Kerkerhof",
   "map.drill-fence": "Der Holzzaun",
   "map.drill-range": "Der Schießstand",
@@ -265,6 +269,18 @@ export const de = {
   "battle.domino": "Domino",
   "battle.domino.lesson":
     "Stell dich neben die erste Säule und tippe sie an: Sie fällt von dir weg und reißt die nächste mit. Warte, bis die Gegner zwischen den Säulen stehen.",
+  "battle.oil-and-fire": "Öl ins Feuer",
+  "battle.oil-and-fire.lesson":
+    "Schieß auf das Ölfass: Alles ringsum ist voll Öl, und das tut noch niemandem weh. Danach das Pulverfass daneben: Ein Funke genügt, und das ganze Öl brennt mit allen, die darin stehen.",
+  "battle.full-steam": "Volldampf",
+  "battle.full-steam.lesson":
+    "Kanoniere treffen über fünf Hex, aber sie stehen im Wasser. Schieß auf ein Fass neben ihnen: Aus dem Feuer wird Dampf, und wer darin steht, reicht nur bis zum Nachbarhex. Dann lauf hin.",
+  "battle.round-we-go": "Runde Sache",
+  "battle.round-we-go.lesson":
+    "Der Troll ist dir über. Stell dich an die Drehscheibe und tippe sie an: Alle ringsum rücken im Uhrzeigersinn ein Hex weiter, auch du. Für den Troll liegt dort ein Loch.",
+  "battle.when-the-dam-breaks": "Dammbruch",
+  "battle.when-the-dam-breaks.lesson":
+    "Die Orks müssen durch das trockene Flussbett. Warte neben dem Damm, bis sie darin stehen, und tippe ihn dann an. Die Pfeile zeigen, wohin das Wasser sie trägt.",
   "battle.in-time": "Im Takt",
   "battle.in-time.lesson":
     "Nach jeder zweiten Runde kommen die Stacheln aus den Rosten, und nach zwei weiteren verschwinden sie wieder. Zähl mit: Geh hinüber, solange sie unten sind, und stoß die Gegner hinein, bevor sie kommen.",
