@@ -18,6 +18,8 @@ export type ModelDef = {
   // Joints besides those of the kit, for the legs of a beast. Each hangs on a bone of the kit, `at` as for `extra`, and turns
   // `like` another one. What `extra` puts on them is seen upright
   readonly joints?: readonly JointDef[];
+  // Painted like a figure of tin: edges lighter, hollows darker
+  readonly painted?: true;
   // So much higher than on its own legs, for whoever rides or stands on longer ones
   readonly lift?: number;
   // 1 = as in the kit: how wide, how high

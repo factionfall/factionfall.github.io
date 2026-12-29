@@ -5,6 +5,7 @@ import type { ModelDef, ModelsLook, ThingDef } from "../../../src/story/model.ts
 import type { Colour } from "../../../src/story/types.ts";
 import { leaders } from "./bosses.ts";
 import { effects } from "./effects.ts";
+import { finer } from "./finery.ts";
 import { fusedLooks } from "./fused.ts";
 import { moods } from "./moods.ts";
 import {
@@ -655,12 +656,12 @@ export const models: ModelsLook = {
     win: { clip: "Cheer" },
     lose: { clip: "Blocking" },
   },
-  figures: {
+  figures: finer({
     ...shaped({ ...figures, ...unlocked }),
     ...fusedLooks({ ...figures, ...unlocked }),
     ...leaders,
     ...summoned,
-  },
+  }),
   obstacles: {
     barrel: { thing: "keg", size: 0.8, shines: true, paint: [["#92513d", "#c0392b"]] },
     wall: { thing: "wall_half", size: [0.92, 0.42], turn: 90 },

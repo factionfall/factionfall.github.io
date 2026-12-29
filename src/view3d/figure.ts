@@ -14,6 +14,7 @@ import {
 import type { Paint } from "../story/figure.ts";
 import type { ModelDef } from "../story/model.ts";
 import type { Colour } from "../story/types.ts";
+import { brush } from "./brush.ts";
 import { type Joint, restOf, skeletonOf } from "./joints.ts";
 import type { Kit, KitClip, KitMesh } from "./kit.ts";
 import { metalTest, mixedMaterial, setMetal } from "./material.ts";
@@ -60,6 +61,7 @@ export function figureGeometry(
     if (!joint) throw new Error(`The kit has no bone "${part.bone}"`);
     addSolid(lists, solid(part).applyMatrix4(restOf(joint)), bone, colourOf(part.paint, faction), isMetal);
   }
+  if (model.painted) brush(lists);
   const geometry = new BufferGeometry();
   geometry.setAttribute("position", new Float32BufferAttribute(lists.places, 3));
   geometry.setAttribute("normal", new Float32BufferAttribute(lists.normals, 3));
