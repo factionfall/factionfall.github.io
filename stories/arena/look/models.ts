@@ -559,6 +559,42 @@ function gong(strokes: number): ThingDef {
 }
 
 /** A leaning rock of iron, with a ring of light around it for each time it still answers. */
+/** A wheel of stone with a capstan on it. `turns`: a lamp for each that is left. Stuck, its bars hang down. */
+function turntable(turns: number): ThingDef {
+  const bars = [0, 1, 2, 3].map((index) => {
+    const angle = (index * Math.PI) / 2 + 0.4;
+    const [x, z] = [Math.cos(angle), Math.sin(angle)];
+    const end = turns > 0 ? 1.02 : 0.42 + 0.3 * (index % 2);
+    return {
+      ...{ shape: "limb" as const, bone: "", paint: "#8a5a34" as const, width: [0.09, 0.07] as const },
+      ...{ from: [x * 0.12, 1, z * 0.12] as const, to: [x * 0.86, end, z * 0.86] as const },
+    };
+  });
+  const teeth = Array.from({ length: 8 }, (_, index) => {
+    const angle = (index * Math.PI) / 4;
+    return {
+      ...{ shape: "ball" as const, bone: "", paint: "#c8963c" as const, size: [0.13, 0.1, 0.13] as const },
+      at: [Math.cos(angle) * 0.8, 0.12, Math.sin(angle) * 0.8] as const,
+    };
+  });
+  const lamps = Array.from({ length: turns }, (_, index) => ({
+    ...{ shape: "ball" as const, bone: "", paint: "#8ff0d0" as const, size: [0.15, 0.15, 0.15] as const },
+    at: [0, 1.3 + index * 0.28, 0] as const,
+  }));
+  return {
+    ...{ shines: true, turn: 0 },
+    extra: [
+      { shape: "tube", bone: "", paint: "#77716c", from: [0, 0, 0], to: [0, 0.14, 0], width: [0.84, 0.8] },
+      { shape: "tube", bone: "", paint: "#9a938c", from: [0, 0.14, 0], to: [0, 0.24, 0], width: [0.66, 0.6] },
+      { shape: "tube", bone: "", paint: "#6a4326", from: [0, 0.24, 0], to: [0, 1.2, 0], width: [0.24, 0.19] },
+      { shape: "tube", bone: "", paint: "#c8963c", from: [0, 0.9, 0], to: [0, 1.1, 0], width: [0.28, 0.28] },
+      ...teeth,
+      ...bars,
+      ...lamps,
+    ],
+  };
+}
+
 function lodestone(calls: number): ThingDef {
   const [stone, side] = calls > 0 ? (["#4a4f63", "#5d6480"] as const) : (["#55534f", "#64615c"] as const);
   const ring = (height: number, wide: number): NonNullable<ThingDef["extra"]>[number] => ({
@@ -862,6 +898,9 @@ export const models: ModelsLook = {
         }),
       ],
     },
+    turntable: turntable(2),
+    "turntable-last": turntable(1),
+    "turntable-stuck": turntable(0),
     // Squat and black, held by brass, and what has run over shines on its lid and beside it
     "oil-keg": {
       ...{ shines: true, turn: 0 },

@@ -14,6 +14,7 @@ import { afterOrder } from "../core/battle/orders.ts";
 import { withoutWall, withWall } from "../core/battle/raise.ts";
 import { afterReserves } from "../core/battle/reserves.ts";
 import type { Changed } from "../core/battle/rhythm.ts";
+import { afterSpin } from "../core/battle/spin.ts";
 import { type BattleState, changeSquad, findSquad, type Side, type SquadId } from "../core/battle/state.ts";
 import { afterLosing } from "../core/battle/stun.ts";
 import { faded, withSummoned } from "../core/battle/summon.ts";
@@ -112,6 +113,8 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
       return afterFreeing(battle, event);
     case "engineFired":
       return afterFiring(battle, event);
+    case "ringSpun":
+      return afterSpin(battle, event);
     case "boomSounded":
       return afterBoom(battle, event);
     case "orderGiven":

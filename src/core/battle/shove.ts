@@ -7,7 +7,15 @@ import type { Field } from "../map.ts";
 import { moveCostOf, obstacleDef, type Rules, terrainDef } from "../rules.ts";
 import { hurt, hurtByGround, isSlippery, routed } from "./effects.ts";
 import { arrive, farEnd } from "./gate.ts";
-import { type BattleState, changeSquad, heightAt, isBarred, isStanding, type Squad } from "./state.ts";
+import {
+  type BattleState,
+  changeSquad,
+  heightAt,
+  isBarred,
+  isStanding,
+  type Squad,
+  type SquadId,
+} from "./state.ts";
 import { isTrapped } from "./trap.ts";
 
 /** Health lost per level of a fall. */
@@ -116,16 +124,20 @@ export function moveAlong(
     at = thrown.to;
   }
   const battle = changeSquad(crashed?.battle ?? before, target.id, { hex: at });
-  const fall = drop > 0 ? hurt(battle, target.id, drop * FALL_DAMAGE) : null;
+  const settled = landed(rules, battle, target.id, drop);
+  return { path, battle: settled.battle, events: [...events, ...settled.events] };
+}
+
+/** What waits where somebody has been moved to: the fall over `drop` levels, a trap or a gate, and the ground. */
+export function landed(rules: Rules, battle: BattleState, id: SquadId, drop: number): Step {
+  const events: BattleEvent[] = [];
+  const fall = drop > 0 ? hurt(battle, id, drop * FALL_DAMAGE) : null;
   if (fall) {
-    events.push(
-      { type: "squadFell", squad: target.id, deep: false, ...fall.loss },
-      ...routed(fall.loss.health, target.id),
-    );
+    events.push({ type: "squadFell", squad: id, deep: false, ...fall.loss }, ...routed(fall.loss.health, id));
   }
-  const caught = arrive(rules, fall?.battle ?? battle, target.id);
-  const landed = hurtByGround(rules, caught.battle, target.id);
-  return { path, battle: landed.battle, events: [...events, ...caught.events, ...landed.events] };
+  const caught = arrive(rules, fall?.battle ?? battle, id);
+  const after = hurtByGround(rules, caught.battle, id);
+  return { battle: after.battle, events: [...events, ...caught.events, ...after.events] };
 }
 
 /** Against something that hurts. Null: it only stops. */
@@ -176,7 +188,7 @@ function canLand(rules: Rules, battle: BattleState, target: Squad, from: Hex, fi
 }
 
 /** Over the edge: neither health nor shield help. */
-function plunge(before: BattleState, target: Squad, hex: Hex): Step {
+export function plunge(before: BattleState, target: Squad, hex: Hex): Step {
   const loss = { damage: target.health, absorbed: target.shield, health: 0 };
   return {
     battle: changeSquad(before, target.id, { hex, health: 0, shield: 0 }),

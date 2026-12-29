@@ -29,7 +29,11 @@ test("nothing is said twice", () => {
 });
 
 test("what is left of a thing that has been used is no entry of its own", () => {
-  const left = (rules.obstacles ?? []).flatMap(({ fires, booms }) => [fires?.leaves, booms?.leaves]);
+  const left = (rules.obstacles ?? []).flatMap(({ fires, booms, spins }) => [
+    fires?.leaves,
+    booms?.leaves,
+    spins?.leaves,
+  ]);
   const spent = left.filter((id) => id !== undefined);
   assert.ok(spent.length > 0);
   assert.equal(obstacleEntries(rules).length <= (rules.obstacles ?? []).length - new Set(spent).size, true);

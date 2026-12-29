@@ -189,6 +189,7 @@ Look at some: `npm run ladder -- --boards --faction orcs --steps 5 --games 3`.
 | The tideway | 14 × 10 | Where does the water carry somebody now, and where after the next round? |
 | The mushroom ruins | 14 × 10 | Who stands in one line with the columns, and what lies behind whoever shoves? |
 | The oil mill | 14 × 10 | Who brings the fire, and who stands in the oil by then? |
+| The turning works | 14 × 10 | What lies one hex on, clockwise, around each wheel? |
 | Coliseum | 17 × 10 | Everything at once |
 
 **Spikes** on the ramparts, in the field of pillars and in the coliseum: 8 health for whoever is pushed in or ends a turn there, as much as a blow. Slow to cross.
@@ -291,6 +292,8 @@ are thrown back in each battle. Battle 9 (2 of 6) is too hard there and does not
 
 **Steam** (all water, 2026-12-29): the thunder ponds 11 of 14 won and 1.6 clouds of steam in each battle, the rapids 8 of 14 and 2.5.
 
+**The turning works** (wherever the oil mill is): two turntables for each side between holes and spikes. Measured on 2026-12-29, battles 5, 7 and 9, everything unlocked: 13 of 18 won after about 8 rounds, 2.8 turns in each battle and 3.4 falls.
+
 **The edge** turns into lava from round 10 on (7 health), ring by ring. Until 0.29.0 it was round 8, which was too early for the maintainer; the law "closing in" went from round 5 to 7 with it.
 With round 10, battles 7 and 11, 24 battles: the longest took 15 rounds, 10 won. Before, with round 8, measured on 2026-12-26, battles 7 and 11, both sides "normal", 24 battles with the same seeds: the longest took 12 rounds
 instead of 15 and 17, and as many were won (12). With a middle that stays safe battles took as long as before, also when it began in round 6.
@@ -316,6 +319,7 @@ Measured on 2026-12-25, strong AI against normal: battles 2 to 12 78 % won (188 
 | Oil keg | Rolls 4 hexes when kicked. Bursts like a keg and hurts nobody: the ground on it and around it turns into oil, which is slippery and burns down at once wherever fire reaches it (7 health, one more round) |
 | Bouncy mushroom | Whoever is shoved, pulled or blown against it, also from right beside it, flies 3 hexes back over everything. It hurts nobody by itself |
 | Wobbly column | Whoever stands next to it can push it over: it falls 2 hexes away from them, attack 14 for friend and foe there, and takes the next column along. A blast beside it does the same. 25 % less damage from shots while it stands |
+| Turntable | Whoever stands next to it can turn it: everybody on the six hexes around it moves on by one, clockwise and at once, friend and foe, also whoever turns it. Whoever defends stays and is in the way. Two turns |
 | Lodestone | Whoever stands next to it can wake it: everybody else up to 3 hexes around is drawn 2 hexes towards it, friend and foe, unless they defend. Two calls |
 | Boulder | Rolls 5 hexes when kicked and stays. Hits whoever is in its way with 5 attack and 3 more for each hex it has rolled, friend and foe, and pushes them one hex on. Needs a run-up of one hex |
 | Wall | Half the damage from shots for whoever stands right behind it |

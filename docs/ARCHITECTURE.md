@@ -603,6 +603,7 @@ New decision = new line. Reversed ones stay and point to their replacement.
 | D140 | What throws back is `bounces` of an obstacle, worked out at the end of `moveAlong()`. Columns are `topples`, worked out in `explode()`: each blast knows its middle and each fall its direction. A shove against a column does not bring it down | Every way of moving somebody (shoves, hooks, wind, gongs, currents) and everything that goes off knows both at once, with nothing new in the state and no new save version. For the shove `moveAlong()` would have to know blasts and luck, and those know it already |
 | D141 | Oil is ground that `burns` and is put there by `blast.to`. Fire below it is not put out but lights it (`coverGround()` calls `ignite()`) | Everything else about it was there already: ice slides, brambles burn. In whichever order a keg and an oil keg go off, the end is the same |
 | D142 | Steam is darkness (`shades`) that fire leaves on ground with `steams`; the display tells them apart by that ground | The same rule for reach, the same help for the AI, nothing new in the state and no new save version. Darkness that somebody casts on water looks like steam, and does the same |
+| D143 | A turntable moves everybody around it in one step and tells it as one event (`ringSpun` with all moves), not as a row of shoves | A full ring has nobody who could go first, and one after the other would look and count wrong. What waits at the new place is the same as after a shove (`landed()` in `shove.ts`) |
 
 ## 16. Open questions for the maintainer
 

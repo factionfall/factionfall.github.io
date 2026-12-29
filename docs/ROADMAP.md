@@ -324,7 +324,8 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] Things on the battlefield that push further, chosen by the maintainer on 2026-12-28: a mushroom that throws back whoever is shoved against it, columns that fall over like dominoes (D140), the mushroom ruins and two lessons
 - [x] Oil kegs: slippery, and the smallest fire sets all of it alight (D141), and the oil mill
 - [x] Steam where fire reaches water (D142)
-- [ ] More of that kind: a turntable, a dam; then lessons and puzzles with all four
+- [x] Turntables (D143) and the turning works
+- [ ] More of that kind: a dam; then lessons and puzzles with all four
 - [x] Six puzzles that need a mushroom or a column (`npm run puzzles -- --need`), and the search through all puzzles three times as fast for the slowest
 - [ ] Figures with more detail, asked on 2026-12-28: finer additions and painted surfaces, first one people as a sample; measure the frame rate
 

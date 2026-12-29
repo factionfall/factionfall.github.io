@@ -214,6 +214,13 @@ const places = {
     sky: { above: "#a898b8", side: "#f0c890", below: "#5c4c44", strength: 114 },
     air: [{ ...embers, many: 14 }],
   },
+  // Noon in a yard full of wheels, the light falls straight in
+  "turning-works": {
+    ...{ background: "#1c2c30", haze: "#a8e0cc" },
+    sun: { colour: "#fff4dc", from: [6, 28, 10], strength: 100 },
+    sky: { above: "#a4d0d8", side: "#ece4cc", below: "#50584e", strength: 114 },
+    air: [{ ...pollen, colours: ["#d8fff0", "#fff0c0"] }],
+  },
   // Evening on a bare hill, and the rocks hum with light
   lodestones: {
     ...{ background: "#1e2038", haze: "#8ab4f0" },

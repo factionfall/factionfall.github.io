@@ -334,6 +334,7 @@ function checkObstacle(
     rams,
     bounces,
     topples,
+    spins,
     rallies = 0,
     soothes,
   },
@@ -411,6 +412,13 @@ function checkObstacle(
     problems.push(`${at}: rallies ${rallies} is not a percentage from 0 to 100`);
   if (soothes !== undefined && (!Number.isSafeInteger(soothes) || soothes < 1))
     problems.push(`${at}: soothes ${soothes} is not a positive integer`);
+  if (spins) {
+    if (roll || blast || breaks || lever || loot || captive || burns || fires || booms || topples)
+      problems.push(`${at}: a turntable only turns`);
+    if (spins.leaves === id) problems.push(`${at}: a turntable that never wears out`);
+    if (!obstacles.some((one) => one.id === spins.leaves))
+      problems.push(`${at}: leaves the unknown obstacle "${spins.leaves}"`);
+  }
   if (booms) {
     if (roll || blast || lever || loot || captive || fires) problems.push(`${at}: a gong only sounds`);
     for (const name of ["radius", "force"])

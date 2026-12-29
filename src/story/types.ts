@@ -177,6 +177,9 @@ export type ObstacleDef = {
     readonly leaves: string;
     readonly pulls?: true;
   };
+  // Whoever stands next to it can turn it: everybody on the six hexes around it moves on to the next one, clockwise and all at once, friend
+  // and foe, and whoever turns it as well. Whoever defends or is `steady` stays and is in the way. `leaves`: as for `fires`
+  readonly spins?: { readonly leaves: string };
 };
 
 // By resource id, integers

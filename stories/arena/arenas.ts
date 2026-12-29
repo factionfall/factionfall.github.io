@@ -427,6 +427,18 @@ export const boards = [
       { terrain: "rubble", count: [0, 1], size: [2, 3], columns: [3, 5] },
     ],
   },
+  // Nobody stays where they stand: what lies one hex on, clockwise, around each of the wheels?
+  {
+    id: "turning-works",
+    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    features: [
+      { obstacle: "turntable", count: [2, 2], columns: [4, 6] },
+      { terrain: "abyss", count: [2, 2], size: [1, 2], columns: [4, 6] },
+      { terrain: "spikes", count: [1, 2], size: [1, 2], columns: [4, 6] },
+      { obstacle: "barrel", count: [0, 1], columns: [4, 6] },
+      { terrain: "rubble", count: [0, 1], size: [2, 3], columns: [3, 5] },
+    ],
+  },
   // What lies between the stone and whoever it draws? And who wakes it first?
   {
     id: "lodestones",
@@ -994,6 +1006,7 @@ export const ladder = {
       "tideway",
       "ruins",
       "oil-mill",
+      "turning-works",
     ],
   },
   // From battle 3 on: before that every gem is needed for the army. The prizes follow how rarely it happens by itself
@@ -1094,6 +1107,7 @@ export const ladder = {
           "tideway",
           "ruins",
           "oil-mill",
+          "turning-works",
         ],
         joins: [],
         reward: gems(13),
@@ -1179,6 +1193,7 @@ export const ladder = {
         "tideway",
         "ruins",
         "oil-mill",
+        "turning-works",
       ],
       joins: [],
       reward: gems(9),
@@ -1252,6 +1267,7 @@ export const ladder = {
         "tideway",
         "ruins",
         "oil-mill",
+        "turning-works",
       ],
       joins: [],
       reward: gems(13),

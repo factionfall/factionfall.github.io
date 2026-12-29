@@ -90,6 +90,10 @@ export const obstacles = [
   { id: "spring-cap", bounces: 3 },
   // As much as a keg, on two hexes in a line. Two of them with a hex between are a trap for whoever stands there
   { id: "loose-column", shelter: 25, topples: { reach: 2, attack: 14 } },
+  // Two turns each. Only one hex, but for everybody around at once: into the spikes, out of a row, or oneself out of reach
+  { id: "turntable", spins: { leaves: "turntable-last" } },
+  { id: "turntable-last", spins: { leaves: "turntable-stuck" } },
+  { id: "turntable-stuck" },
   { id: "spike-lever", lever: ["grate", "spikes"] },
   // Two bolts each, a little more than a blow for everybody in the line. Made of wood: a burning keg takes it from both
   { id: "ballista", fires: { reach: 5, attack: 13, leaves: "ballista-last" }, burns: { harm: 5, rounds: 1 } },

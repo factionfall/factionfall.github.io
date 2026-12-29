@@ -151,6 +151,12 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
         add("impact", IMPACT, null, hex, event.hex);
       return;
     }
+    case "ringSpun":
+      add("kick", 0, event.squad, event.hex);
+      add("roll", 0.05, null, event.hex);
+      for (const { from } of event.moves) add("step", 0.1, null, from);
+      add("block", 0.9, null, event.hex);
+      return;
     case "boomSounded":
       add("swing", 0, event.squad, event.hex);
       add("block", IMPACT, null, event.hex);

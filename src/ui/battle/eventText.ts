@@ -183,6 +183,8 @@ export function eventText(
         unit: unitName(story, event.freed.unit),
         health: event.freed.health,
       });
+    case "ringSpun":
+      return t("event.ringSpun", { squad: name(event.squad), obstacle: obstacle(event.obstacle) });
     case "boomSounded":
       return t(event.pulls ? "event.boomPulled" : "event.boomSounded", {
         squad: name(event.squad),

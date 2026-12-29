@@ -457,6 +457,8 @@ export const de = {
     "Rollsteine: Tritt sie los, statt anzugreifen. Je länger einer rollt, desto härter trifft er, und er stößt weiter, wen er trifft, auch eigene. Danach kann man ihn wieder treten.",
   "ladder.grants":
     "Runen: Wer auf einer den Zug beendet, bekommt ihre Kraft, einmal. Blau gibt einen Schild, Rot einen doppelt starken Angriff, Gold wehrt den nächsten Treffer ab.",
+  "ladder.spins":
+    "Drehscheiben: Wer daneben steht, kann eine drehen, statt anzugreifen. Alle ringsum rücken im Uhrzeigersinn ein Hex weiter, auch eigene. Wer verteidigt, bleibt stehen.",
   "ladder.booms":
     "Gongs: Wer daneben steht, kann einen schlagen, statt anzugreifen. Alle anderen ringsum fliegen von ihm weg, auch eigene. Wer verteidigt, bleibt stehen.",
   "ladder.pulls":
@@ -719,6 +721,8 @@ export const de = {
     "Neben dir: {obstacle}. Antippen, um sie zu öffnen, statt anzugreifen: {loot} für dein Lager, wenn du siegst.",
   "battle.column":
     "Neben dir: {obstacle}. Antippen, um sie statt eines Angriffs umzustoßen: Sie fällt {hexes} Hex weit von dir weg, auch auf eigene, und reißt die nächste mit.",
+  "battle.spin":
+    "Neben dir: {obstacle}. Antippen, um sie statt eines Angriffs zu drehen: Alle ringsum rücken im Uhrzeigersinn ein Hex weiter, auch du.",
   "battle.boom":
     "Neben dir: {obstacle}. Antippen, um ihn statt eines Angriffs zu schlagen: Alle anderen bis {radius} Hex um ihn herum fliegen {hexes} Hex weit weg, auch eigene.",
   "battle.pull":
@@ -903,6 +907,8 @@ export const de = {
   "obstacle.poison": "Vergiftet alle im Umkreis {radius}: {amount} Schaden je Zug, Züge: {turns}",
   "obstacle.soothes": "Wer den Zug daneben beendet, bekommt {amount} Leben zurück, Freund und Feind",
   "obstacle.rallies": "Wer daneben steht, richtet {percent} % mehr Schaden an, Freund und Feind",
+  "obstacle.spins":
+    "Drehen von nebenan, statt anzugreifen: Alle auf den sechs Hex ringsum rücken zugleich im Uhrzeigersinn ein Hex weiter, Freund und Feind. Wer verteidigt, bleibt stehen und versperrt den Weg",
   "obstacle.booms":
     "Schlagen von nebenan, statt anzugreifen: Alle anderen bis {radius} Hex ringsum fliegen {hexes} Hex weit weg, Freund und Feind. Wer verteidigt, bleibt stehen",
   "obstacle.pulls":
@@ -1030,6 +1036,7 @@ export const de = {
   "event.obstacleBurnt": "{obstacle} brennt nieder",
   "event.obstacleBroken": "{obstacle} zerbricht",
   "event.leverPulled": "{squad}: legt um: {obstacle}, {hexes} Hex ändern sich",
+  "event.ringSpun": "{squad} dreht: {obstacle}",
   "event.boomSounded": "{squad} schlägt: {obstacle}",
   "event.boomPulled": "{squad} weckt: {obstacle}",
   "event.engineFired": "{squad} feuert: {obstacle}",

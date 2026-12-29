@@ -370,6 +370,18 @@ export const effects: EffectsLook = {
         ...{ from: [0.35, 1.1], out: 0.25, up: -0.4 },
       },
     ],
+    // Over the six hexes around it, and the way they will go
+    ...Object.fromEntries(
+      ["turntable", "turntable-last"].map((id) => [
+        id,
+        [
+          {
+            ...{ many: 16, colours: ["#d8fff0", "#4fd8a8"], size: [0.26, 0.1], lasts: 2600, glows: true },
+            ...{ from: [1.75, 0.12], ring: true, turns: 0.22 },
+          },
+        ],
+      ]),
+    ),
     // As far as it reaches, and all of it moves inwards
     ...Object.fromEntries(
       ["lodestone", "lodestone-last"].map((id) => [

@@ -444,6 +444,8 @@ export const en = {
     "Boulders: kick them instead of attacking. The longer one rolls, the harder it hits, and it pushes on whoever it hits, your own as well. Afterwards it can be kicked again.",
   "ladder.grants":
     "Runes: whoever ends a turn on one gets its power, once. Blue gives a shield, red an attack twice as hard, gold wards off the next hit.",
+  "ladder.spins":
+    "Turntables: whoever stands beside one can turn it instead of attacking. Everybody around it moves on by one hex, clockwise, your own as well. Whoever defends stays.",
   "ladder.booms":
     "Gongs: whoever stands beside one can strike it instead of attacking. Everybody else around is thrown away from it, your own as well. Whoever defends stays.",
   "ladder.pulls":
@@ -706,6 +708,8 @@ export const en = {
     "Beside you: {obstacle}. Tap it to open it instead of attacking: {loot} for your camp if you win.",
   "battle.column":
     "Beside you: {obstacle}. Tap to push it over instead of attacking: it falls {hexes} hexes away from you, on your own as well, and takes the next one along.",
+  "battle.spin":
+    "Beside you: {obstacle}. Tap to turn it instead of attacking: everybody around it moves on by one hex, clockwise, and so do you.",
   "battle.boom":
     "Beside you: {obstacle}. Tap to strike it instead of attacking: everybody else up to {radius} hexes around it is thrown {hexes} hexes away, your own as well.",
   "battle.pull":
@@ -884,6 +888,8 @@ export const en = {
   "obstacle.poison": "Poisons everybody within {radius}: {amount} damage per turn, turns: {turns}",
   "obstacle.soothes": "Whoever ends a turn beside it gets {amount} health back, friend and foe",
   "obstacle.rallies": "Whoever stands beside it does {percent} % more damage, friend and foe",
+  "obstacle.spins":
+    "Turn it from beside it instead of attacking: everybody on the six hexes around it moves on by one, clockwise and at once, friend and foe. Whoever defends stays and is in the way",
   "obstacle.booms":
     "Strike it from beside it instead of attacking: everybody else up to {radius} hexes around is thrown {hexes} hexes away, friend and foe. Whoever defends stays",
   "obstacle.pulls":
@@ -1009,6 +1015,7 @@ export const en = {
   "event.obstacleBurnt": "{obstacle} burns down",
   "event.obstacleBroken": "{obstacle} breaks",
   "event.leverPulled": "{squad}: pulls {obstacle}, {hexes} hexes change",
+  "event.ringSpun": "{squad} turns: {obstacle}",
   "event.boomSounded": "{squad} strikes: {obstacle}",
   "event.boomPulled": "{squad} wakes: {obstacle}",
   "event.engineFired": "{squad} fires: {obstacle}",

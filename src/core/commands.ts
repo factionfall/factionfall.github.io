@@ -283,6 +283,15 @@ export type BattleEvent =
       readonly hexes: readonly Hex[];
       readonly leaves: string;
     }
+  /** Everybody in `moves` has moved at once. Comes before what waits for them there. */
+  | {
+      readonly type: "ringSpun";
+      readonly squad: SquadId;
+      readonly obstacle: string;
+      readonly hex: Hex;
+      readonly moves: readonly { readonly id: SquadId; readonly from: Hex; readonly to: Hex }[];
+      readonly leaves: string;
+    }
   /** Comes before everything that happens to those around it. */
   | {
       readonly type: "boomSounded";

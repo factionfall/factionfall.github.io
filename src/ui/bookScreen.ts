@@ -35,7 +35,9 @@ export function groundEntries(story: StoryPack): Entry[] {
 /** Not what only becomes of another one: an empty ballista has no use of its own. */
 export function obstacleEntries(story: StoryPack): Entry[] {
   const obstacles = story.obstacles ?? [];
-  const later = new Set(obstacles.flatMap(({ fires, booms }) => [fires?.leaves, booms?.leaves]));
+  const later = new Set(
+    obstacles.flatMap(({ fires, booms, spins }) => [fires?.leaves, booms?.leaves, spins?.leaves]),
+  );
   return obstacles
     .filter(({ id }) => !later.has(id))
     .map(({ id }) => ({

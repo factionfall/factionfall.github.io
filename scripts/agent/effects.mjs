@@ -4,7 +4,7 @@
 //
 // Usage:   npm run effects -- [hit shot barrel …] [--story arena] [--by humans.archmage.3] [--on orcs.brawler]
 //          [--times 0.2,0.36,0.5,0.75] [--terrain grass] [--place powder,yard] [--detail rich|plain] [--zoom 1.4] [--size 380x260] [--out tmp/effects.png]
-// Scenes:  hit block shot blast barrel spill storm frost oil lodestone boulder heal shield poison rout walk surrender rest fire trap crash engine boom bounce topple banner raise stun summon scare darken dark ignite chill broken (--by a boss). Missing: hit shot barrel heal shield poison
+// Scenes:  hit block shot blast barrel spill storm frost oil lodestone boulder heal shield poison rout walk surrender rest fire trap crash engine boom spin bounce topple banner raise stun summon scare darken dark ignite chill broken (--by a boss). Missing: hit shot barrel heal shield poison
 //          With --place: one row for each scene in the light and on the ground of each of these maps
 // Output:  path of the picture
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -120,6 +120,7 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
     const stone = pack.obstacles?.find(({ booms }) => booms?.pulls);
     const rock = pack.obstacles?.find(({ rams }) => rams);
     const gong = pack.obstacles?.find(({ booms }) => booms);
+    const table = pack.obstacles?.find(({ spins }) => spins);
     const cap = pack.obstacles?.find(({ bounces }) => bounces);
     const column = pack.obstacles?.find(({ topples }) => topples);
     const last = pack.obstacles?.find(({ id }) => id === engine?.fires.leaves);
@@ -244,6 +245,15 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
           ...{ radius: gong?.booms.radius, leaves: gong?.booms.leaves },
         },
       ],
+      spin: [
+        {
+          ...{ type: "ringSpun", squad: "a1", obstacle: table?.id, hex: barrel, leaves: table?.spins.leaves },
+          moves: [
+            { id: "a1", from: fromOffset(2, 2), to: fromOffset(2, 1) },
+            { id: "d1", from: goal, to: fromOffset(3, 3) },
+          ],
+        },
+      ],
       bounce: [
         {
           ...{ type: "squadBounced", squad: "d1", by: null, obstacle: cap?.id, hex: barrel, lost: false },
@@ -296,6 +306,7 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
       obstacles[hexKey(fromOffset(4, 1))] = next.id;
       obstacles[hexKey(fromOffset(2, 1))] = next.booms?.leaves ?? next.id;
     }
+    if (name === "spin" && table) obstacles[hexKey(barrel)] = table.id;
     if (name === "bounce" && cap) obstacles[hexKey(barrel)] = cap.id;
     if (name === "topple" && column)
       for (const at of [barrel, fromOffset(2, 1), fromOffset(4, 1)]) obstacles[hexKey(at)] = column.id;

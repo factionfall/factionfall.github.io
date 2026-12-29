@@ -226,6 +226,7 @@ function durationOf(event: BattleEvent): number {
     case "obstacleRolled":
       return PER_ROLL * (event.path.length - 1) + (event.lost ? DEED : 0);
     case "obstacleToppled":
+    case "ringSpun":
       return TOPPLE;
     case "squadBounced":
       return Math.max(DEED, PER_STEP * distance(event.from, event.to));
@@ -423,6 +424,16 @@ export function frameOf(beat: Beat, time: number): Frame {
         if (!landed) shot = between(from, goal, time / IMPACT);
         break;
       }
+      case "ringSpun":
+        // The heavy thing begins to move first, and stops with a jolt
+        for (const { id, from, to } of event.moves) {
+          const part = time * time * (3 - 2 * time);
+          squads.set(id, { at: between(placeOf(from), placeOf(to), part), alpha: 1 });
+          acts.set(id, { clip: id === event.squad ? "kick" : "hurt", time, towards: null });
+        }
+        if (!event.moves.some(({ id }) => id === event.squad))
+          acts.set(event.squad, { clip: "kick", time, towards: placeOf(event.hex) });
+        break;
       case "boomSounded":
         area.push(...hexesAround(before, event.hex, event.radius));
         acts.set(event.squad, { clip: "strike", time, towards: placeOf(event.hex) });
