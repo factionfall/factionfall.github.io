@@ -2,7 +2,9 @@
 
 What changes for players, newest version first.
 
-## Unreleased
+## 1.13.0 – 2026-12-29
+
+Mind the edge, keep your voice down, and stay out of the light.
 
 - **Rope bridges:** a short cut over a gorge. Whoever stands beside a post can cut the ropes instead of attacking, and everybody on the bridge falls, friend and foe. Fire and blasts do the same.
 - **The gorge**, a new place in free battles and in some battles of the league.
