@@ -55,7 +55,10 @@ export function turned({ columns, rows }: BoardDef, hex: Hex): Hex {
 export function drawBoard(rules: Rules, def: BoardDef, seed: number): DrawnBoard {
   const rng = createRng(seedRng(seed, "board"));
   let features: Features = new Map();
-  for (const feature of def.features) {
+  // What has a fixed shape comes first: a law or a plan may bring it to a place that is full of other things
+  const isFixed = ({ stamp }: BoardFeatureDef) => stamp !== undefined;
+  const inOrder = [...def.features.filter(isFixed), ...def.features.filter((one) => !isFixed(one))];
+  for (const feature of inOrder) {
     for (let pairs = between(rng, feature.count); pairs > 0; pairs--) {
       features = withPair(rules, def, features, feature, rng);
     }

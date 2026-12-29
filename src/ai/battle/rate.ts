@@ -22,6 +22,7 @@ import { gustAt, gustHarm, holdsOut } from "../../core/battle/wind.ts";
 import { distance, type Hex, type HexKey, hexKey } from "../../core/hex.ts";
 import { type Rules, terrainDef } from "../../core/rules.ts";
 import type { Distances, Profile } from "./distances.ts";
+import { landings, nearer, perils } from "./perils.ts";
 import { tossHarm } from "./seesaws.ts";
 
 /** More than everything else together. */
@@ -101,13 +102,18 @@ export function rate(rules: Rules, distances: Distances, battle: BattleState, si
   for (const { way, harm } of raysOf(rules, battle))
     for (const hex of way) harms.set(hexKey(hex), harm + (harms.get(hexKey(hex)) ?? 0));
   const gust = gustAt(battle, battle.round);
+  const feared = perils(rules, battle, speedOf);
+  // Whoever has had their turn is somewhere else before the next one
+  const landed = landings(rules, battle);
   for (const squad of standing) {
     const { threat, way: toEnemy } = outlook(rules, distances, battle, standing, squad);
-    const way = battle.goal && squad.side === side ? toCircle(wanted, squad) : toEnemy;
+    const way =
+      (battle.goal && squad.side === side ? toCircle(wanted, squad) : toEnemy) -
+      nearer(standing, squad, landed?.get(hexKey(squad.hex)));
     const value =
       worth(rules, distances, battle, squad) +
       threat -
-      announced(squad, tossHarm(rules, battle, squad, speedOf)) -
+      announced(squad, Math.max(tossHarm(rules, battle, squad, speedOf), feared.get(squad.id) ?? 0)) -
       announced(squad, (harms.get(hexKey(squad.hex)) ?? 0) + blownBy(gust, squad) + aimedAt(squad)) +
       (isCaptain(battle, squad) ? CAPTAIN * (squad.health + squad.shield) : 0);
     // Patience ends: otherwise two careful sides could wait for each other forever
