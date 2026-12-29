@@ -55,9 +55,10 @@ The plan for the battles in 3D. Decided on 2026-12-25 (D46): the engine stays, t
 - Drifts made of round heaps look like eggs. They have to be long, flat, and all lie the same way.
 - What is high stands at the edge of the hex, so that figure, ring and marks stay visible.
 
-**L7 is built for one people, as a sample** (`src/view3d/brush.ts`, `painted` in `story/model.ts`, `stories/arena/look/finery.ts`): edges lighter, hollows darker, darker towards the ground, and buckles, straps and rivets by what somebody wears. Learned on the way:
+**L7 is built for all six peoples**, the humans first as a sample, which the maintainer liked on the phone (`src/view3d/brush.ts`, `painted` in `story/model.ts`, `stories/arena/look/finery.ts` for who wears what, `fineryPieces.ts` and `fineryWild.ts` for the pieces): edges lighter, hollows darker, darker towards the ground, and buckles, straps and rivets by what somebody wears. Learned on the way:
 - It is computed once into the corner colours: 7 ms for each kind of figure on a laptop, nothing in a battle.
-- Humans against orcs, great battle, 844 × 390 at twice the pixels, on an M3: 60 pictures per second before and after (the browser shows no more), as many draw calls, 118 000 instead of 103 000 to 106 000 triangles. **Not measured on a phone.**
+- Humans against orcs, great battle, 844 × 390 at twice the pixels, on an M3: 60 pictures per second before and after (the browser shows no more), as many draw calls, 118 000 instead of 103 000 to 106 000 triangles. On the phone of the maintainer it runs smoothly.
+- Triangles for each figure on average, before and after: humans 7000 after, orcs 5600 and 7200, dark elves 5300 and 7000, demons 5500 and 8100, dwarves 5500 and 7100, undead 6300 and 7100. Rows of small links cost the most: few and long ones look the same from the usual distance.
 
 **Order:** L1 changes the most for the least. L3 and L4 are what one feels in play. L5 last, because it may turn out to be unnecessary.
 

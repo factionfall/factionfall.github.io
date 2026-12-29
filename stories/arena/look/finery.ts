@@ -3,6 +3,7 @@
 import type { PartDef } from "../../../src/story/figure.ts";
 import type { ModelDef } from "../../../src/story/model.ts";
 import { inCloth, inLeather, inPlate, type Style } from "./fineryPieces.ts";
+import { inChains, inHides, inRags } from "./fineryWild.ts";
 import { ball, limb, sides, tube } from "./forms.ts";
 import { GOLD, HAIR } from "./peoples.ts";
 
@@ -22,6 +23,12 @@ const dressed = (style: Style): Record<string, Wear> => ({
   Rogue_Body: (rank) => inLeather(style, rank),
   Barbarian_Body: (rank) => inLeather(style, rank),
 });
+
+/** The same for everybody, whatever body the kit gives them. */
+const all = (wear: Wear, ...bodies: readonly string[]): Record<string, Wear> =>
+  Object.fromEntries(bodies.map((name) => [`${name}_Body`, wear]));
+const BODIES = ["Knight", "Mage", "Rogue", "Barbarian"];
+const BONES = ["Minion", "Warrior", "Rogue", "Mage"].map((name) => `Skeleton_${name}`);
 
 const HUMAN: Style = {
   ...{ metal: "#c9ced6", trim: GOLD, leather: "#6b4a33", dark: "#3d2c22", paper: "#efe4c4", gem: "#8fd8ff" },
@@ -44,6 +51,18 @@ const DROW: Style = {
     dark: "#1b1428",
     paper: "#b9a8d8",
     gem: "#d06bff",
+  },
+};
+
+/** The vampire dresses for the evening. */
+const NOBLE: Style = {
+  ...{
+    metal: "#c4c9d4",
+    trim: "#d9b25a",
+    leather: "#2a2024",
+    dark: "#141014",
+    paper: "#d8ccb0",
+    gem: "#e0283c",
   },
 };
 
@@ -99,6 +118,9 @@ const spider = (rank: number): PartDef[] => [
 const PEOPLES: Readonly<Record<string, People>> = {
   humans: { worn: dressed(HUMAN) },
   dwarves: { worn: dressed(DWARF), own: braided, bare: ["golem"] },
+  orcs: { worn: all(inHides, ...BODIES) },
+  necromancers: { worn: { ...all(inRags, ...BONES), Rogue_Body: (rank) => inLeather(NOBLE, rank) } },
+  demons: { worn: all(inChains, ...BODIES, "Skeleton_Mage") },
   darkelves: { worn: dressed(DROW), own: spider, bare: ["obsidian"] },
 };
 
