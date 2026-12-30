@@ -1,9 +1,11 @@
 import type { TextTable } from "../../../../src/story/types.ts";
+import { enEnd } from "./enEnd.ts";
 import { enSeals } from "./enSeals.ts";
 import { numbered } from "./numbered.ts";
 
 export const en: TextTable = {
   ...enSeals,
+  ...enEnd,
   "campaign.old-treaty": "Factionfall",
   "campaign.old-treaty.intro":
     "For three hundred years the six peoples have waged no war. Whoever has a quarrel settles it in the Arena, and whoever falls there gets up again afterwards. It has always been like that.\nUntil today.",

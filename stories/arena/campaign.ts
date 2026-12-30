@@ -3,6 +3,7 @@
 // Measured with `npm run lessons -- --campaign`.
 import type { CampaignDef } from "../../src/story/campaign.ts";
 import type { MapDef } from "../../src/story/types.ts";
+import { endMaps, endPeople, factionfallAct } from "./campaignEnd.ts";
 import { at, by, outcasts, rowsOf, said } from "./campaignParts.ts";
 import { sealMaps, sealPeople, sixSeals } from "./campaignSeals.ts";
 
@@ -81,6 +82,7 @@ export const campaignMaps = [
     ],
   },
   ...sealMaps,
+  ...endMaps,
 ] satisfies MapDef[];
 
 export const factionfall = {
@@ -97,6 +99,7 @@ export const factionfall = {
     { id: "wido", faction: "humans", unit: "humans.swordsman" },
     { id: "brogh", faction: "orcs", unit: "orcs.brawler" },
     ...sealPeople,
+    ...endPeople,
   ],
   company: ["hedda"],
   acts: [
@@ -227,5 +230,6 @@ export const factionfall = {
       ],
     },
     sixSeals,
+    factionfallAct,
   ],
 } satisfies CampaignDef;

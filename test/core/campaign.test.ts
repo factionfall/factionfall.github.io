@@ -200,7 +200,7 @@ const long: CampaignDef = {
             ...visit("dark").battle,
             defender: { faction: "amber", squads: [welder(4, 0), welder(4, 1), welder(4, 2), welder(4, 3)] },
           },
-          tallied: 2,
+          tallied: { least: 2, every: 2 },
         },
       ],
     },
@@ -261,12 +261,12 @@ test("whoever is routed counts from the turning point on, and only in a victory"
   assert.equal(after.tally, 1);
 });
 
-test("as many wait at the end as were routed, but never fewer than the chapter says", () => {
+test("the more were routed, the more wait at the end, but never fewer than the chapter says", () => {
   const enemies = (tally: number) =>
     chapterBattle(mini, long, { ...longStart, tally }, inLong("dark")).game.battle?.squads.filter(
       ({ side }) => side === "defender",
     ).length;
-  assert.deepEqual([0, 2, 3, 4, 9].map(enemies), [2, 2, 3, 4, 4]);
+  assert.deepEqual([0, 4, 6, 7, 8, 19].map(enemies), [2, 2, 3, 3, 4, 4]);
 });
 
 test("the enemy depends on which chapter was left out, and so do the lines", () => {

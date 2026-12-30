@@ -50,8 +50,8 @@ export type ChapterDef = {
   readonly more?: BattleSideDef["squads"];
   // Other defenders: the first whose condition holds. If none does, those of the battle
   readonly instead?: readonly { readonly when: ConditionDef; readonly defender: BattleSideDef }[];
-  // Of the defenders only as many as the company has routed (`tallies`), but at least so many
-  readonly tallied?: number;
+  // Of the defenders only one for `every` so many whom the company has routed (`tallies`), but at least so many
+  readonly tallied?: { readonly least: number; readonly every: number };
   // They come to the company's aid when this round begins, in the middle of the edge. Not on boards with reserves of their own
   readonly allies?: { readonly round: number; readonly squads: readonly AllyDef[] };
   // After the victory

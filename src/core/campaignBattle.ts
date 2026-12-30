@@ -28,7 +28,10 @@ function defenderOf(def: CampaignDef, state: CampaignState, chapter: ChapterDef)
     instead.find(({ when }) => holds(def, state, when))?.defender ?? battle.defender;
   const act = actOf(def, chapter.id);
   const all = [...squads, ...more.slice(0, act ? wonIn(act, state) : 0)];
-  return { faction, squads: tallied === undefined ? all : all.slice(0, Math.max(tallied, state.tally)) };
+  return {
+    faction,
+    squads: tallied ? all.slice(0, Math.max(tallied.least, Math.floor(state.tally / tallied.every))) : all,
+  };
 }
 
 /** The battle of a chapter. `called`: who the squads are, by id. */

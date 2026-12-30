@@ -1,9 +1,11 @@
 import type { TextTable } from "../../../../src/story/types.ts";
+import { deEnd } from "./deEnd.ts";
 import { deSeals } from "./deSeals.ts";
 import { numbered } from "./numbered.ts";
 
 export const de: TextTable = {
   ...deSeals,
+  ...deEnd,
   "campaign.old-treaty": "Factionfall",
   "campaign.old-treaty.intro":
     "Seit dreihundert Jahren führen die sechs Völker keinen Krieg mehr. Wer sich streitet, trägt es in der Arena aus, und wer dort fällt, steht danach wieder auf. So war es immer.\nBis heute.",

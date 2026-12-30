@@ -44,7 +44,7 @@ export const deSeals: TextTable = {
   ),
 
   "act.six-seals.tally":
-    "Seit ihr es wisst, in den Staub geschickt: {count}. Sie stehen wieder auf. Aber jeder von ihnen wartet jetzt auch hinter den Siegeln.",
+    "Seit ihr es wisst, in den Staub geschickt: {count}. Sie stehen wieder auf. Aber je mehr es sind, desto voller wird es hinter den Siegeln, und am Ende steht ihr davor.",
   ...numbered(
     "line.six-seals.turn",
     "Zwei Sätze haben wir, und den Schluss kann ich mir denken. Klauseln gehen immer gleich aus. Soll ich vorlesen?",

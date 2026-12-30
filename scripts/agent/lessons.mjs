@@ -87,7 +87,12 @@ function play(rules, def, seed, levels, visits) {
     game = result.state;
     for (const { type } of result.events) if (!USUAL.test(type)) seen[type] = (seen[type] ?? 0) + 1;
   }
-  return { won: game.battle.winner === "attacker", rounds: game.battle.round, seen };
+  return {
+    won: game.battle.winner === "attacker",
+    rounds: game.battle.round,
+    seen,
+    foe: game.battle.sides.defender,
+  };
 }
 
 async function main() {
@@ -134,6 +139,12 @@ async function main() {
     );
     const rounds = played.reduce((sum, one) => sum + one.rounds, 0) / played.length;
     const won = played.filter((one) => one.won).length;
+    // Where the enemy depends on what was done before
+    const foes = [...new Set(played.map(({ foe }) => foe))].map((foe) => {
+      const against = played.filter((one) => one.foe === foe);
+      return `${foe} ${against.filter((one) => one.won).length}/${against.length}`;
+    });
+    if (foes.length > 1) events.unshift(`[${foes.join(", ")}]`);
     console.log(`${id.padEnd(8)} ${won}/${played.length}  ${rounds.toFixed(1)} rounds  ${events.join(", ")}`);
   }
 }

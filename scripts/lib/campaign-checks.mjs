@@ -112,6 +112,12 @@ function checkCampaign(campaign, pack, checkBattle) {
     if (battle.task?.kind === "escort" && battle.task.side === "attacker" && last.who)
       if (!needs?.includes(last.who))
         problems.push(`${where}: without ${last.who} there is nobody to escort`);
+    const { tallied } = chapter;
+    if (
+      tallied &&
+      !(tallied.least > 0 && tallied.every > 0 && tallied.least <= battle.defender.squads.length)
+    )
+      problems.push(`${where}: at least ${tallied.least} of ${battle.defender.squads.length}`);
     for (const { who } of chapter.allies?.squads ?? []) known(`${where}.allies`, who ? [who] : []);
     for (const { when } of [...(chapter.instead ?? []), ...(chapter.allies?.squads ?? [])])
       if (when && !possible(when)) problems.push(`${where}: ${JSON.stringify(when)} can never be`);
@@ -141,7 +147,7 @@ function playThrough(campaign, pack) {
           problems.add(`chapter.${chapter.id}, ${state.done.length} won before: ${error.message}`);
         }
       }
-      state = { ...state, done: [...state.done, now.open[way % now.open.length].id], tally: way * 3 };
+      state = { ...state, done: [...state.done, now.open[way % now.open.length].id], tally: way * 9 };
     }
   }
   return [...problems];

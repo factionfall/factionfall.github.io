@@ -44,7 +44,7 @@ export const enSeals: TextTable = {
   ),
 
   "act.six-seals.tally":
-    "Sent into the dust since you know: {count}. They get up again. But each of them now waits behind the seals as well.",
+    "Sent into the dust since you know: {count}. They get up again. But the more there are, the more crowded it gets behind the seals, and in the end you will stand before them.",
   ...numbered(
     "line.six-seals.turn",
     "We have two sentences, and I can guess the end. Clauses always end the same way. Shall I read it out?",
