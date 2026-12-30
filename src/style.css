@@ -1718,3 +1718,10 @@ select {
 .chapter > * {
   margin: 0;
 }
+
+.city-text summary {
+  display: list-item;
+  min-height: 2.75rem;
+  line-height: 2.75rem;
+  cursor: pointer;
+}

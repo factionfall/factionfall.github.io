@@ -31,6 +31,9 @@ const SCREENS = {
   battle: ["#story=arena&free=tournament", "Kampf beginnen"],
   /** Without an address it goes on where the one before has stopped. */
   menu: [null, "Menü"],
+  campaign: ["#story=arena&campaign=old-treaty"],
+  talk: ["#story=arena&campaign=old-treaty", "Geschichte beginnen"],
+  fire: ["#story=arena&campaign=old-treaty", "Geschichte beginnen", "Überspringen", "☰", "Ins Lager"],
   practice: ["#story=arena&practice="],
   puzzles: ["#story=arena&puzzles="],
   book: ["#story=arena&book="],

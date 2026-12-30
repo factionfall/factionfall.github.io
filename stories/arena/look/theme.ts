@@ -145,5 +145,6 @@ export const theme = {
     demons: { colour: "#ff6a4f" },
     dwarves: { colour: "#f0a93c" },
     necromancers: { colour: "#48cdb6" },
+    outcasts: { colour: "#eadfc8" },
   },
 } satisfies Theme;

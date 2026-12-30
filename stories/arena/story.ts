@@ -1,6 +1,7 @@
 // The Arena: only battles, no world map. Factions, reasons and values: docs/stories/arena.md
 import type { StoryPack } from "../../src/story/types.ts";
 import { boards, boons, items, ladder } from "./arenas.ts";
+import { campaignMaps, factionfall } from "./campaign.ts";
 import { bosses } from "./factions/bosses.ts";
 import { orders } from "./factions/orders.ts";
 import { summoned } from "./factions/summoned.ts";
@@ -30,17 +31,21 @@ export default {
   ],
   terrain,
   obstacles,
-  factions: Object.keys(ladder.armies).map((id) => ({
-    id,
-    orders: orders[id as keyof typeof orders],
-    // With 6 squads a side that is every third round
-    ...(id === "humans" && { morale: { full: 14, rout: 2 } }),
-  })),
+  factions: [
+    ...Object.keys(ladder.armies).map((id) => ({
+      id,
+      orders: orders[id as keyof typeof orders],
+      // With 6 squads a side that is every third round
+      ...(id === "humans" && { morale: { full: 14, rout: 2 } }),
+    })),
+    // Of all six, and of none any more: only the campaign knows them, nobody can play them
+    { id: factionfall.faction, neutral: true as const },
+  ],
   units: [...units, ...Object.values(bosses), ...summoned],
   spells: [],
   heroes: [],
   skills: [],
-  maps: [...maps, ...puzzleMaps],
+  maps: [...maps, ...puzzleMaps, ...campaignMaps],
   boards,
   items,
   perks,
@@ -48,6 +53,7 @@ export default {
   heirlooms,
   boons,
   battles: [...lessons, ...puzzles],
+  campaigns: [factionfall],
   ladders: [ladder],
   outposts: [],
   finds: [],

@@ -43,7 +43,11 @@ Every battle has a situation that is made by hand, most on boards that exist, an
 | 1 | The quarrel over the well | First yard | Rout, two against two | Brogh falls and does not get up |
 | 2 | Out of here | Dungeon | Get Hedda to the gate (escort) | Ossip opens her cell: he has never seen a dead man here before |
 | 3 | Blood for blood | Crossroads | Hold out for six rounds | Tarka comes for Hedda. When the king's men attack both, she changes sides |
-| 4 | The archive | Arsenal | Break the gate | Dagna and Clause find the treaty. Its last page is torn out |
+| 4 | The archive | Arsenal | Get Dagna to the door (escort), through a gate barred with crates | Dagna and Clause find the treaty. Its last page is torn out, and Vesh has been standing there for a while |
+
+Built, in `stories/arena/campaign.ts`, with two more names: **Wido**, Hedda's comrade, who fights beside her in the first battle, lets her go in the second and stays behind to listen;
+and **the Poet**, Ossip's skeleton. In battle 3 Tarka's orcs change sides in round 3 (`turncoats`). The company wears colours of its own (`outcasts`). Measured, AI against AI at "normal" and with nobody risen:
+the company wins 78, 83, 83 and 70 % (30 to 40 battles each, `npm run lessons -- --campaign --level normal`).
 
 **Act II, Six seals.** Four of six visits, in any order, so a second time is different. Each people at home, with its leader, a goal and a decision without a right answer.
 The leader becomes an ally, or only loses the seal. Halfway, after two visits, Clause reads out the last page: from here on everybody knows what the fallen cost (§4).

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // lessons – AI against AI in the practice battles of a story: can each be won, and does what it teaches happen?
 //
-// Usage:   npm run lessons -- [--story arena] [--games 20] [--level easy] [--player hard] [--only hill,hook]
+// Usage:   npm run lessons -- [--story arena] [--games 20] [--level easy] [--player hard] [--only hill,hook] [--campaign]
+//          --campaign: the battles of the campaigns instead
 //          --level of the enemy (a lesson begins with "easy"), --player: how well the learner plays
 // Output:  one line per lesson: won, rounds, and how often each telling event happens in a battle
 import { join } from "node:path";
@@ -27,8 +28,14 @@ if (isMainThread) {
 } else {
   const { dir, ids, games, levels } = workerData;
   const rules = await readPack(dir);
-  const known = new Map(rules.battles.map((def) => [def.id, def]));
+  const known = new Map(battlesOf(rules).map((def) => [def.id, def]));
   workOn((index) => play(rules, known.get(ids[Math.floor(index / games)]), (index % games) + 1, levels));
+}
+
+/** Those of a campaign with everybody as they begin: whoever has risen by then has it easier. */
+function battlesOf({ battles, campaigns = [] }) {
+  const chapters = campaigns.flatMap(({ acts }) => acts.flatMap((act) => act.chapters));
+  return [...battles, ...chapters.map(({ id, battle }) => ({ ...battle, id, chapter: true }))];
 }
 
 /** One battle: whether the learner won, the rounds, and what happened how often. */
@@ -54,14 +61,18 @@ async function main() {
       level: { type: "string", default: "easy" },
       player: { type: "string", default: "hard" },
       only: { type: "string" },
+      campaign: { type: "boolean", default: false },
     },
   });
   if (!SKILLS[values.level] || !SKILLS[values.player])
     throw new Error(`Levels are ${Object.keys(SKILLS).join(", ")}`);
   const dir = join(storiesRoot, values.story);
   const only = values.only?.split(",");
-  const ids = (await readPack(dir)).battles
-    .filter(({ id, practice, guide }) => (practice || guide) && (!only || only.includes(id)))
+  const ids = battlesOf(await readPack(dir))
+    .filter(
+      ({ id, practice, guide, chapter }) =>
+        (values.campaign ? chapter : practice || guide) && (!only || only.includes(id)),
+    )
     .map(({ id }) => id);
   if (ids.length === 0) throw new Error("No such lesson");
   const games = Number(values.games);

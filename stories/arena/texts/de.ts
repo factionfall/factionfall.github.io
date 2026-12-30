@@ -1,6 +1,8 @@
+import { de as factionfall } from "./factionfall/de.ts";
 import { mergedNames, unitNames } from "./names.ts";
 
 export const de = {
+  ...factionfall,
   "story.name": "Die Arena",
   "story.intro":
     "Nur Kämpfe: Beginne mit einem einzigen Kämpfer, verdiene Gems für neue Kämpfer und Talente, und tritt Gegner in den Abgrund.",
