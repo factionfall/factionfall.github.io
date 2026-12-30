@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { defineConfig } from "vite";
 import { DRAWN, WORLDS } from "./scripts/lib/modes.mjs";
 import { phaserPlugin } from "./scripts/lib/phaser.mjs";
+import { sharedWorkerPlugin } from "./scripts/lib/shared-worker.mjs";
 import { storiesPlugin } from "./scripts/lib/stories.mjs";
 import { textsPlugin } from "./scripts/lib/texts.mjs";
 import { threePlugin } from "./scripts/lib/three.mjs";
@@ -53,11 +54,10 @@ export default defineConfig(({ command }) => ({
   plugins: [
     phaserPlugin(),
     threePlugin,
+    sharedWorkerPlugin,
     storiesPlugin(),
     policyPlugin,
     textsPlugin(WORLDS ? [] : TOPICS),
     ...(WORLDS ? [] : [worldsOffPlugin]),
   ],
-  // Its own list: the worker is a build of its own
-  worker: { plugins: () => (WORLDS ? [] : [worldsOffPlugin]) },
 }));

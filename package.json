@@ -26,6 +26,7 @@
     "format": "biome check --write .",
     "stories": "node scripts/build/check-stories.mjs",
     "size": "node scripts/build/check-size.mjs",
+    "weight": "node scripts/agent/weight.mjs",
     "icons": "node scripts/build/icons.mjs",
     "unit-pages": "node scripts/build/unit-pages.mjs",
     "pictures": "node scripts/build/pictures.mjs",

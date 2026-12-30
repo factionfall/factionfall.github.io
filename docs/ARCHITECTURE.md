@@ -204,7 +204,7 @@ what one side must not know kept from the other.
 
 Ordinary program code that searches and rates moves. **No language model, no API key, no network** (D14).
 
-Runs in a web worker so the interface never freezes. Limits are counted in **evaluated states, not milliseconds**;
+Runs in a web worker so the interface never freezes. In the built game it shares the chunk with the rules (D154). Limits are counted in **evaluated states, not milliseconds**;
 otherwise a fast computer would play differently from a slow one, and replays would break.
 
 **Battle:** luck is small, so the AI looks ahead with average hits. For each squad it rates every combination of move and action, takes
@@ -614,6 +614,7 @@ New decision = new line. Reversed ones stay and point to their replacement.
 | D151 | A slope that slips is ground with a direction (`slips`), and what brings it down is worked out in `explode()` and `sound()`, where the noise is (`loud` of an area). The change of the ground is that of a flood (`afterFlood()`) | Whatever goes off is loud without knowing about snow: kegs, bombs, thunder, demons. Nothing new in the state and no new save version. The AI counts what an avalanche would cost while an enemy can get to a gong or keg beside the slope; in 12 battles each no difference could be measured |
 | D152 | Rafts are two kinds of terrain, one for each way (`floats: { to, distance, over, back }`), and move as ground after each round; the display draws them as pieces above the water and shifts them | Nothing new to save: which way a raft goes is the terrain it is. The board stays one hex, one terrain, and the AI and the preview need no special case. For the AI the way that a raft will take a squad counts as gone already |
 | D153 | A beam is computed from what stands on the board (`raysOf`) and never kept. Mirrors are obstacles that become one another, with an odd axis | No new state to save, and display, AI and preview all ask the same function. With an odd axis no beam passes along a mirror, and a mirror is the same one seen from the other side of the board. What has a fixed shape (`stamp`) is put on a board first, so that a law or a plan can bring a lamp, a bridge or a pond to other places |
+| D154 | The AI's worker is one more entry of the same build (`scripts/lib/shared-worker.mjs`) and shares the rules with the interface, instead of a build of its own as Vite does it | 21 KB (gzip) of 345: the rules were in the game twice, and every new one cost its size twice. The dev server keeps Vite's way. `npm run weight` shows which modules are large |
 
 ## 16. Open questions for the maintainer
 

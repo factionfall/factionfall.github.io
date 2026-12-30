@@ -346,7 +346,7 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] A beam of light with mirrors (D153), and the hall of mirrors
 - [x] Four lessons, four plans and four laws with them, and nine puzzles. None with rafts: they drift once a round is over, which a puzzle does not have
 - [x] The AI knows what bridges and slopes can cost and where rafts go, and all six factions once more: nothing to change
-- [ ] Room in the code: 345 of 350 KB (D116). Needed before the next rule
+- [x] Room in the code: 324 of 350 KB, 345 before (D154). A new rule now counts once instead of twice
 - [ ] Dark elves in the misty moor: they win 20 % there. Ask first: does a place have to be fair for everybody?
 
 **Exit:** does the maintainer want to play one more battle after each battle?
