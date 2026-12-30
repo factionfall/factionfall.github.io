@@ -340,6 +340,34 @@ const places = {
     sky: { above: "#8c84c0", side: "#f0a890", below: "#4c4440", strength: 112 },
     air: [mist],
   },
+  // Grey morning in front of cold walls: whoever is awake in there has seen you long ago
+  "castle-gate": {
+    ...{ background: "#1e242e", haze: "#b4bccc" },
+    sun: { colour: "#f0e4d4", from: [-18, 14, 10], strength: 96 },
+    sky: { above: "#90a4c4", side: "#c8ccd8", below: "#4c5058", strength: 112 },
+    air: [mist],
+  },
+  // Dusk over tents and fires. They are singing already
+  "war-camp": {
+    ...{ background: "#2a2028", haze: "#e0a070" },
+    sun: { colour: "#ffc490", from: [18, 9, -10], strength: 106 },
+    sky: { above: "#9088b8", side: "#f4b484", below: "#54443c", strength: 108 },
+    air: [pollen],
+  },
+  // Embers under the beams, and the air could be cut into slices
+  smokehouse: {
+    ...{ background: "#241c1a", haze: "#a89488" },
+    sun: { colour: "#ffcc98", from: [16, 13, 8], strength: 96 },
+    sky: { above: "#8c8488", side: "#d4b8a0", below: "#50403a", strength: 112 },
+    air: [mist],
+  },
+  // Gold light through high windows, and time enough to look at it
+  "hall-of-hours": {
+    ...{ background: "#241e34", haze: "#e8cc98" },
+    sun: { colour: "#ffe4a8", from: [-14, 18, 8], strength: 112 },
+    sky: { above: "#a094d4", side: "#f4dcac", below: "#584a40", strength: 110 },
+    air: [pollen],
+  },
   // Low clouds that race over a bare ridge
   "storm-ridge": {
     ...{ background: "#1e2a30", haze: "#b8ccd4" },
@@ -417,6 +445,7 @@ const lent = {
     "drill-colours": places["red-pit"],
   },
   ...{ "drill-ferry": places["raft-lake"], "drill-lamp": places["mirror-hall"] },
+  ...{ "drill-smoke": places.smokehouse, "drill-hours": places["hall-of-hours"] },
   ...{ "drill-cage": places.dungeon, "drill-fence": places.moor },
   ...{ "drill-range": places.arsenal, "drill-thorns": places.garden },
   ...{ "drill-murk": places.moor, "drill-boards": places.walkways },

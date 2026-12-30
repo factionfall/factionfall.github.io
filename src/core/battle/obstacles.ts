@@ -14,12 +14,14 @@ import { afterFiring, boltPath, type EngineDef } from "./engine.ts";
 import { takeUp } from "./fetch.ts";
 import { ignite } from "./fire.ts";
 import { coverGround } from "./freeze.ts";
+import { turnGlass } from "./glass.ts";
 import { hew } from "./hew.ts";
 import { loose } from "./hive.ts";
 import { pullLever } from "./lever.ts";
 import { turnMirror } from "./light.ts";
 import { openChest } from "./loot.ts";
 import { evenLuck, type Luck, withLuck } from "./luck.ts";
+import { withShades } from "./mist.ts";
 import { ride } from "./ride.ts";
 import { moveAlong, wayFrom } from "./shove.ts";
 import { spin } from "./spin.ts";
@@ -64,6 +66,7 @@ export function hitObstacle(
     mirrors,
     yields,
     carried,
+    sands,
   } = def;
   const away = distance(squad.hex, hex);
   if (lever) return away === 1 ? pullLever(rules, battle, squad, { obstacle: id, hex, lever }) : "outOfRange";
@@ -78,6 +81,7 @@ export function hitObstacle(
     return away === 1
       ? turnMirror(rules, battle, squad, { obstacle: id, hex, leaves: mirrors.next })
       : "outOfRange";
+  if (sands) return away === 1 ? turnGlass(rules, battle, squad, { obstacle: id, hex, sands }) : "outOfRange";
   if (carried) return away === 1 ? takeUp(battle, squad, { obstacle: id, hex }) : "outOfRange";
   if (yields)
     return away === 1 ? hew(battle, squad, { obstacle: id, hex, leaves: yields.leaves }) : "outOfRange";
@@ -276,6 +280,8 @@ type Area = {
   readonly poison?: PoisonDef;
   /** What the ground turns into. */
   readonly to?: string;
+  /** Rounds that smoke lies there. */
+  readonly smokes?: number;
   /** Where it throws over what can fall: one step, or away from its middle. */
   readonly way?: Hex;
   readonly middle?: Hex;
@@ -326,12 +332,17 @@ export function explode(rules: Rules, before: BattleState, squad: Squad, first: 
         events.push({ type: "obstacleBroken", obstacle, hex });
         continue;
       }
-      const { attack, burn, poison, to, shocks = false } = blast;
+      const { attack, burn, poison, to, smokes, shocks = false } = blast;
       const around = hexesAround(before, hex, blast.radius);
       const reached = shocks ? conducted(rules, before, around) : around;
       const damage = (other: Squad) => (attack > 0 ? burstDamageOf(rules, before, other, attack) : 0);
       const shakes = attack > 0 && !shocks;
-      const more = { ...(burn && { burn }), ...(poison && { poison }), ...(to && { to }) };
+      const more = {
+        ...(burn && { burn }),
+        ...(poison && { poison }),
+        ...(to && { to }),
+        ...(smokes && { smokes }),
+      };
       areas.push({ hexes: reached, damage, shakes, loud: attack > 0, middle: hex, ...more });
       events.push({
         ...{ type: "obstacleBurst", squad: squad.id, obstacle, hex, hexes: reached, shot },
@@ -352,7 +363,7 @@ export function explode(rules: Rules, before: BattleState, squad: Squad, first: 
       ...routed(hit.loss.health, other.id),
     );
   }
-  for (const { hexes, burn, poison, to } of areas) {
+  for (const { hexes, burn, poison, to, smokes } of areas) {
     for (const { id, hex } of poison ? before.squads : []) {
       const other = findSquad(battle, id);
       if (!poison || !other || !isStanding(other) || !hexes.some((one) => sameHex(one, hex))) continue;
@@ -365,6 +376,15 @@ export function explode(rules: Rules, before: BattleState, squad: Squad, first: 
       const covered = coverGround(rules, battle, hexes, to);
       battle = covered.battle;
       events.push(...covered.events);
+    }
+    if (smokes) {
+      const covered = hexes.filter((hex) => {
+        const field = battle.board[hexKey(hex)];
+        return field && terrainDef(rules, field.terrain).moveCost !== null;
+      });
+      const rose = { type: "steamRose", hexes: covered, until: battle.round + smokes, smoke: true } as const;
+      battle = withShades(battle, rose);
+      events.push(rose);
     }
     if (!burn) continue;
     const lit = ignite(rules, battle, hexes, burn);

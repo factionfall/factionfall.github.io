@@ -480,6 +480,10 @@ export const de = {
     "Hängebrücken: Wer neben einem Pfosten steht, kann die Seile kappen, statt anzugreifen. Dann stürzen alle ab, die auf der Brücke sind, auch eigene. Feuer und Explosionen am Pfosten tun dasselbe.",
   "ladder.mirrors":
     "Lichtstrahlen: Wer am Ende einer Runde in einem steht, nimmt Schaden, Freund und Feind. Wer neben einem Spiegel steht, kann ihn drehen, statt anzugreifen: Dann trifft der Strahl sofort alle auf seinem neuen Weg.",
+  "ladder.sands":
+    "Sanduhren: Wer daneben steht, kann sie umdrehen, statt anzugreifen. Von da an sind die Langsamsten zuerst dran, und beim nächsten Umdrehen wieder die Schnellsten.",
+  "ladder.smokes":
+    "Rauchtöpfe: Wo einer platzt, reicht jeder nur noch bis nebenan, Freund und Feind. Gut gegen Schützen.",
   "ladder.slips":
     "Lawinen: Explodiert neben einem Schneehang etwas oder schlägt dort ein Gong, geht er ab. Der Schnee verletzt alle in Pfeilrichtung und reißt sie mit, auch eigene. Wer verteidigt, bleibt stehen.",
   "ladder.floats":
@@ -526,6 +530,14 @@ export const de = {
   "ladder.hold": "Standhalten: Steht nach {rounds} Runden noch jemand von euch, habt ihr gewonnen.",
   "ladder.holdTheirs":
     "Die Gegner müssen nur standhalten: Steht nach {rounds} Runden noch jemand von ihnen, haben sie gewonnen.",
+  "ladder.raze":
+    "Tor: Es zählt das Tor in der Mauer der Gegner. Ist es aufgebrochen, habt ihr gewonnen. Wer daneben steht, kann darauf einschlagen, und Fässer helfen.",
+  "ladder.razeTheirs":
+    "Tor: Die Gegner wollen euer Tor aufbrechen. Gelingt es ihnen, haben sie gewonnen. Lasst niemanden daneben stehen.",
+  "ladder.fetch":
+    "Banner: Vor den Gegnern steht etwas, das ihr haben wollt ({obstacle}). Wer daneben steht, hebt es auf. Trägt er es zu einem markierten Feld an eurem Rand, habt ihr gewonnen. Fällt er, liegt es wieder da.",
+  "ladder.fetchTheirs":
+    "Banner: Die Gegner wollen euch etwas wegnehmen ({obstacle}). Tragen sie es zu einem markierten Feld an ihrem Rand, haben sie gewonnen. Fällt der Träger, liegt es wieder da.",
   "ladder.captains":
     "Jede Seite hat einen Hauptmann mit {shield} Schild mehr. Fällt er, ist der Kampf sofort entschieden.",
   "ladder.treasure":
@@ -723,6 +735,7 @@ export const de = {
   "battle.board":
     "Kampffeld. Die Pfeiltasten wählen ein Feld, die Vorschau steht daneben. „Nächstes Ziel“ geht alle Möglichkeiten durch.",
   "battle.order": "Reihenfolge",
+  "battle.orderTurned": "⇄ Langsame zuerst",
   "battle.wave": "Welle {number} von {all}",
   "battle.nextWave": "nächste spätestens in Runde {round}",
   "battle.lastWave": "die letzte",
@@ -769,6 +782,8 @@ export const de = {
     "Neben dir: {obstacle}. Antippen, um statt eines Angriffs die Seile zu kappen: Die Brücke stürzt ab, mit allen darauf. Nicht, solange du selbst auf ihr stehst.",
   "battle.reflect":
     "Neben dir: {obstacle}. Antippen, um ihn statt eines Angriffs zu drehen: Der Strahl trifft sofort alle auf seinem neuen Weg.",
+  "battle.glass":
+    "Neben dir: eine Sanduhr. Antippen, um sie statt eines Angriffs umzudrehen: Die Reihenfolge kehrt sich sofort um.",
   "battle.ride":
     "Neben dir: {obstacle}. Antippen, um sie statt eines Angriffs von dir weg anzuschieben: Sie folgt den Schienen und schiebt vor sich her, wer im Weg steht.",
   "battle.hive":
@@ -1013,6 +1028,9 @@ export const de = {
     "Lichtstrahl: {harm} Schaden an allen, die am Ende einer Runde darin stehen, an jeder Rüstung vorbei. Hindernisse und höherer Boden halten ihn auf, Spiegel lenken ihn um",
   "obstacle.mirrors":
     "Wirft einen Lichtstrahl zur Seite. Von nebenan drehen, statt anzugreifen, wenn Licht darauf fällt: Der Strahl trifft sofort alle auf seinem neuen Weg, Freund und Feind",
+  "obstacle.sands":
+    "Von nebenan umdrehen, statt anzugreifen: Ab sofort sind die Langsamsten zuerst dran, oder wieder die Schnellsten",
+  "obstacle.smokes": "Hüllt alles im Umkreis {radius} in Rauch: Wer darin steht, reicht nur bis nebenan",
   "obstacle.rides":
     "Anschieben von nebenan, statt anzugreifen: Folgt den Schienen bis zum Ende. Trifft nach einem Hex mit Angriff {attack}, je weiterem Hex {gains} mehr, und schiebt alle vor sich her, Freund und Feind. Wer verteidigt, hält es auf",
   "obstacle.swarms":
@@ -1136,6 +1154,7 @@ export const de = {
   "event.areaStruck": "{squad}: Beschuss auf {hexes} Hex",
   "event.obstacleRolled": "{obstacle} rollt {steps} Hex",
   "event.obstacleLost": "{obstacle} rollt in den Abgrund",
+  "event.obstacleSmoked": "{obstacle} platzt",
   "event.obstacleSpilt": "{obstacle} läuft aus, {hexes} Hex",
   "event.obstacleToppled": "{obstacle} stürzt um",
   "event.squadTossed": "{squad} fliegt von der Wippe, {steps} Hex weit",
@@ -1176,6 +1195,9 @@ export const de = {
   "event.squadPassed": "{squad} geht durch das Tor",
   "event.fireSpread": "{hexes} Hex brennen bis Ende von Runde {round}",
   "event.steamRose": "Dampf auf {hexes} Hex bis Ende von Runde {round}",
+  "event.smokeRose": "Rauch auf {hexes} Hex bis Ende von Runde {round}",
+  "event.glassTurned": "{squad} dreht die Sanduhr um: Jetzt sind die Langsamsten zuerst dran",
+  "event.glassBack": "{squad} dreht die Sanduhr zurück: Jetzt sind wieder die Schnellsten zuerst dran",
   "event.firesOut": "Das Feuer auf {hexes} Hex ist aus",
   "event.trapSet": "{squad}: stellt eine Falle ({harm} Leben)",
   "event.trapSprung": "{squad}: sitzt in der Falle, {damage} Schaden, noch {health}",

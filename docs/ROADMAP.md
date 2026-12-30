@@ -358,10 +358,10 @@ A mixed ten, chosen by the maintainer on 2026-12-30:
 
 - [x] Room in the code: 331 of 350 KB, 338 before (D168)
 - [x] Puzzle of the day, easy on Mondays to tricky on Sundays, found and proven by a program (D169)
-- [ ] A gate as goal in tournament, leagues and free battles, with a place
-- [ ] A banner as goal there, with a place
-- [ ] A new thing on the board, with a place and a lesson
-- [ ] Another one, with a place and a lesson
+- [x] A gate as goal in tournament, leagues and free battles, with a place: the castle gate (D170)
+- [x] A banner as goal there, with a place: the war camp (D170)
+- [x] A new thing on the board, with a place and a lesson: the smoke pot
+- [x] Another one, with a place and a lesson: the hourglass, which reverses the order (D171)
 - [ ] Plans and laws with them
 - [ ] New puzzles
 - [ ] New scenes before a battle

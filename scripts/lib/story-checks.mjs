@@ -436,6 +436,7 @@ function checkObstacle(
     soothes,
     shines,
     mirrors,
+    sands,
   },
   { terrain, resources, units, factions, obstacles },
 ) {
@@ -445,7 +446,7 @@ function checkObstacle(
     problems.push(`${at}: shelter ${shelter} is not a percentage from 0 to 100`);
   const { burn, poison, attack, shocks, to, ...values } = blast ?? {};
   // What only poisons or covers the ground hurts nobody at once
-  if (blast && !(Number.isSafeInteger(attack) && attack >= (poison || to ? 0 : 1)))
+  if (blast && !(Number.isSafeInteger(attack) && attack >= (poison || to || values.smokes ? 0 : 1)))
     problems.push(`${at}: attack ${attack} is not a positive integer`);
   if (shocks && (burn || poison)) problems.push(`${at}: a shock neither burns nor poisons`);
   if (to !== undefined) {
@@ -597,6 +598,11 @@ function checkObstacle(
     const next = obstacles.find((one) => one.id === mirrors.next)?.mirrors;
     if (!next || next.axis === mirrors.axis)
       problems.push(`${at}: turns into "${mirrors.next}", which is not the same mirror in another way`);
+  }
+  if (sands) {
+    const back = obstacles.find((one) => one.id === sands.leaves)?.sands;
+    if (back?.leaves !== id || !back.backwards === !sands.backwards)
+      problems.push(`${at}: turns into "${sands.leaves}", which is not the same glass the other way round`);
   }
   if (lever && lever[0] === lever[1]) problems.push(`${at}: lever changes nothing`);
   for (const one of lever ?? []) {
@@ -1021,7 +1027,7 @@ function checkCaptains(captains) {
 }
 
 // One way to win besides the usual one, and a guest whom the pack knows
-function checkBoardTask({ task, circle, captains, reserves }, { units }) {
+function checkBoardTask({ task, circle, captains, reserves }, { units, obstacles = [] }) {
   if (!task) return [];
   const problems = circle || captains || reserves ? ["a task and another way to win, or reserves"] : [];
   if (!["attacker", "defender"].includes(task.side)) problems.push(`a task for "${task.side}"`);
@@ -1029,6 +1035,11 @@ function checkBoardTask({ task, circle, captains, reserves }, { units }) {
     problems.push(`the unknown guest "${task.unit}"`);
   if (task.kind === "hold" && !(Number.isSafeInteger(task.rounds) && task.rounds > 0))
     problems.push(`hold for ${task.rounds} rounds`);
+  const known = (wanted) => obstacles.find(({ id }) => id === wanted);
+  if (task.kind === "raze" && !known(task.gate)?.yields) problems.push(`"${task.gate}" is no gate`);
+  if (task.kind === "raze" && !known(task.wall)) problems.push(`the unknown wall "${task.wall}"`);
+  if (task.kind === "fetch" && !known(task.thing)?.carried)
+    problems.push(`"${task.thing}" cannot be carried`);
   return problems;
 }
 

@@ -34,6 +34,7 @@ export function obstacleFacts(story: StoryPack, id: string, freed: string | null
     soothes,
     shines,
     mirrors,
+    sands,
   } = obstacleDef(story, id);
   const nameOf = (terrain: string) => storyText(story.texts, `terrain.${terrain}`);
   const known = [
@@ -52,6 +53,7 @@ export function obstacleFacts(story: StoryPack, id: string, freed: string | null
         ]
       : []),
     ...(blast?.poison ? [t("obstacle.poison", { ...blast.poison, radius: blast.radius })] : []),
+    ...(blast?.smokes ? [t("obstacle.smokes", { radius: blast.radius })] : []),
     ...(blast?.burn ? [t("abilityInfo.burn", { ...blast.burn })] : []),
     ...(lever ? [t("obstacle.lever", { one: nameOf(lever[0]), other: nameOf(lever[1]) })] : []),
     ...(loot ? [t("obstacle.loot", { loot: amountsText(story, loot) })] : []),
@@ -77,6 +79,7 @@ export function obstacleFacts(story: StoryPack, id: string, freed: string | null
     ...(spins ? [t("obstacle.spins")] : []),
     ...(shines ? [t("obstacle.shines", { harm: shines.harm })] : []),
     ...(mirrors ? [t("obstacle.mirrors")] : []),
+    ...(sands ? [t("obstacle.sands")] : []),
     ...(rides ? [t("obstacle.rides", { attack: rides.attack + rides.gains, gains: rides.gains })] : []),
     ...(swarms ? [t("obstacle.swarms", { harm: swarms })] : []),
     ...(holds ? [t("obstacle.holds")] : []),

@@ -7,7 +7,6 @@ import type {
   ReservesDef,
   RhythmDef,
   StrikesDef,
-  TaskDef,
   WindDef,
 } from "../../story/types.ts";
 import {
@@ -25,9 +24,9 @@ import type { Field, FieldMap } from "../map.ts";
 import { createRng, type Rng, seedRng } from "../rng.ts";
 import { isAfloat, type Rules, terrainDef } from "../rules.ts";
 import { ZONE } from "../world/deploy.ts";
+import { plantedFor, tasked } from "./boardTask.ts";
 import type { Side, Strikes, Task } from "./state.ts";
 import { drawStrikes } from "./strikes.ts";
-import { GUEST } from "./task.ts";
 
 /** So many places are tried for each pair before the board goes without it. */
 const TRIES = 60;
@@ -46,7 +45,7 @@ export type DrawnBoard = {
   /** Comes with one of the armies, under the id `GUEST`. */
   readonly guest?: { readonly side: Side; readonly unit: string };
 };
-/** What was put on the ground, by hex. */
+/** What was put on the ground, by hex. Empty: nothing may be put there. */
 type Features = ReadonlyMap<HexKey, Put>;
 type Put = { readonly terrain?: string; readonly height?: 1; readonly obstacle?: string };
 
@@ -59,7 +58,12 @@ export function turned({ columns, rows }: BoardDef, hex: Hex): Hex {
 /** The same board for the same seed. Both edges stay free, and there are always two ways from one to the other. */
 export function drawBoard(rules: Rules, def: BoardDef, seed: number): DrawnBoard {
   const rng = createRng(seedRng(seed, "board"));
-  let features: Features = new Map();
+  const planted = plantedFor(def, (hex) => turned(def, hex));
+  // The other side has nothing there, but nothing else either
+  let features: Features = new Map([
+    ...planted.map(({ hex }) => [hexKey(turned(def, hex)), {}] as const),
+    ...planted.map(({ hex, obstacle }) => [hexKey(hex), { obstacle }] as const),
+  ]);
   // What has a fixed shape comes first: a law or a plan may bring it to a place that is full of other things
   const isFixed = ({ stamp }: BoardFeatureDef) => stamp !== undefined;
   const inOrder = [...def.features.filter(isFixed), ...def.features.filter((one) => !isFixed(one))];
@@ -84,22 +88,9 @@ export function drawBoard(rules: Rules, def: BoardDef, seed: number): DrawnBoard
     ...(def.wind && { wind: windOn(def.wind, seed) }),
     ...(def.mist && { mist: def.mist }),
     ...(def.reserves && { reserves: def.reserves }),
-    ...(def.task && tasked(def, def.task)),
+    ...(def.task && tasked(def, def.task, (hex) => turned(def, hex))),
     ...(def.circle && { goal: { hexes: circleOf(def).map(hexKey), needed: def.circle.points } }),
   };
-}
-
-/** Rows in the middle of the edge where whoever is escorted has arrived. */
-const ARRIVAL = 4;
-
-function tasked(def: BoardDef, wanted: TaskDef): Pick<DrawnBoard, "task" | "guest"> {
-  if (wanted.kind === "hold") return { task: wanted };
-  const { side, unit } = wanted;
-  const top = (def.rows - Math.min(ARRIVAL, def.rows)) / 2;
-  const own = Array.from({ length: def.rows - 2 * top }, (_, index) => fromOffset(0, top + index));
-  // The own edge, seen from the other side, is the one to get to
-  const to = own.map((hex) => hexKey(side === "defender" ? hex : turned(def, hex)));
-  return { task: { kind: "escort", side, squad: GUEST, to }, guest: { side, unit } };
 }
 
 /** Only where nothing was put: a stone shall not take away what a place is about. Its own numbers, so that the board stays the same. */

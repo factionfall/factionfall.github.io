@@ -22,6 +22,7 @@ const USES: readonly Line[] = [
   ({ tethers }, obstacle) => (tethers ? t("battle.tether", { obstacle }) : null),
   ({ spins }, obstacle) => (spins ? t("battle.spin", { obstacle }) : null),
   ({ mirrors }, obstacle) => (mirrors ? t("battle.reflect", { obstacle }) : null),
+  ({ sands }) => (sands ? t("battle.glass") : null),
   ({ rides }, obstacle) => (rides ? t("battle.ride", { obstacle }) : null),
   ({ swarms }, obstacle) => (swarms ? t("battle.hive", { obstacle }) : null),
 ];

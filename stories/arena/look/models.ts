@@ -529,6 +529,38 @@ function ballista(bolts: number): ThingDef {
 }
 
 /** A bronze disc between two posts. A tassel for each stroke that is left, and in the end it hangs down on one side. */
+/** Two glass bulbs between two wheels, held by three posts. The sand says which way it stands, and turned the wheels are violet. */
+function hourglass(turned: boolean): ThingDef {
+  const wheel = turned ? ("#7a4fc0" as const) : ("#c08a3c" as const);
+  const post = turned ? ("#5c3a94" as const) : ("#8a5c24" as const);
+  const sand = "#ffd66a";
+  const glass = "#cfeaf4";
+  // The lower one first
+  const bulbs = [
+    { from: [0, 0.2, 0], to: [0, 0.78, 0], width: [0.42, 0.08], paint: turned ? sand : glass },
+    { from: [0, 0.78, 0], to: [0, 1.36, 0], width: [0.08, 0.42], paint: turned ? glass : sand },
+  ] as const;
+  return {
+    ...{ shines: true, turn: 0 },
+    extra: [
+      ...[0.06, 1.36].map((height) => ({
+        ...{ shape: "tube" as const, bone: "", paint: wheel, width: [0.6, 0.6] as const },
+        ...{ from: [0, height, 0] as const, to: [0, height + 0.13, 0] as const },
+      })),
+      ...bulbs.map((one) => ({ ...{ shape: "tube" as const, bone: "" }, ...one })),
+      ...[0, 1, 2].map((index) => {
+        const angle = (index * 2 * Math.PI) / 3 + Math.PI / 2;
+        const [x, z] = [Math.cos(angle) * 0.5, Math.sin(angle) * 0.5];
+        return {
+          ...{ shape: "limb" as const, bone: "", paint: post, width: [0.06, 0.06] as const },
+          ...{ from: [x, 0.12, z] as const, to: [x, 1.42, z] as const },
+        };
+      }),
+      { shape: "ball", bone: "", paint: "#fff2c0", at: [0, 0.78, 0], size: [0.1, 0.1, 0.1] },
+    ],
+  };
+}
+
 function gong(strokes: number): ThingDef {
   const limb = (paint: Colour, from: Vec, to: Vec, width: readonly [number, number]) =>
     ({ shape: "limb", bone: "", paint, from, to, width }) as const;
@@ -1024,6 +1056,29 @@ export const models: ModelsLook = {
           width: [0.05, 0.03],
         },
         { shape: "ball", bone: "", paint: "#fff4a0", at: [0, 1.66, 0], size: [0.12, 0.12, 0.12] },
+      ],
+    },
+    hourglass: hourglass(false),
+    "hourglass-turned": hourglass(true),
+    // A clay pot with holes all around, and what comes out of them is grey
+    "smoke-pot": {
+      ...{ shines: true, turn: 0 },
+      extra: [
+        { shape: "ball", bone: "", paint: "#8c5a44", at: [0, 0.56, 0], size: [0.54, 0.52, 0.54] },
+        {
+          ...{ shape: "tube", bone: "", paint: "#6e4232" },
+          ...{ from: [0, 0.98, 0], to: [0, 1.16, 0], width: [0.3, 0.38] },
+        },
+        { shape: "ball", bone: "", paint: "#d8dade", at: [0, 1.22, 0], size: [0.34, 0.24, 0.34] },
+        { shape: "ball", bone: "", paint: "#aeb2ba", at: [0.18, 1.44, 0.06], size: [0.24, 0.2, 0.24] },
+        ...[0, 1, 2, 3, 4, 5].map((index) => {
+          const angle = (index * Math.PI) / 3;
+          const [x, z] = [Math.cos(angle) * 0.5, Math.sin(angle) * 0.5];
+          return {
+            ...{ shape: "ball" as const, bone: "", paint: "#2a2226" as const },
+            ...{ at: [x, 0.66, z] as const, size: [0.1, 0.1, 0.1] as const },
+          };
+        }),
       ],
     },
     // A clay pot with a crust of ice, icicles over its rim and snow on top

@@ -6,7 +6,7 @@ import { storyText, t } from "../../i18n/i18n.ts";
 import type { StoryPack } from "../../story/types.ts";
 
 /** `called`: squads with a name of their own, by id. `note`: what the player wants to keep in mind in this battle. */
-export type Names = Pick<StoryPack, "factions" | "heroes" | "texts"> & {
+export type Names = Pick<StoryPack, "factions" | "heroes" | "texts" | "obstacles"> & {
   readonly called?: ReadonlyMap<SquadId, string>;
   readonly note?: string;
 };

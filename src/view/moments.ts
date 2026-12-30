@@ -306,6 +306,9 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
     case "mirrorTurned":
       add("cast", IMPACT / 2, null, event.hexes[0] ?? null);
       return;
+    case "glassTurned":
+      add("cast", IMPACT / 2, event.squad, event.hex);
+      return;
     case "stonesFell":
       // One after the other, as they would come
       for (const [index, hex] of spread(event.hexes, 4).entries())

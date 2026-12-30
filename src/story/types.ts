@@ -193,6 +193,9 @@ export type ObstacleDef = {
     // All ground it reaches turns into this terrain, on which everybody can stand, and fire there goes out, or sets it alight if it
     // `burns`. Not below obstacles. With it `attack` can be 0
     readonly to?: string;
+    // Smoke lies on everything it reaches until so many rounds later: whoever stands in it only reaches close by, as in the dark. With
+    // it `attack` can be 0
+    readonly smokes?: number;
   };
   // A blast sweeps it away
   readonly breaks?: true;
@@ -252,6 +255,9 @@ export type ObstacleDef = {
   // from the east down, 5 the other way round, 3 sends both back. Whoever stands next to it can turn it if there is light on it: it becomes
   // `next`, and the beam burns everybody on its new way behind it at once
   readonly mirrors?: { readonly axis: number; readonly next: string };
+  // An hourglass: whoever stands next to it can turn it, and everybody acts in the opposite order from then on, the slowest first, or the
+  // fastest again. `leaves`: the same glass the other way round, `backwards` for one of the two. Of several every turn counts
+  readonly sands?: { readonly leaves: string; readonly backwards?: true };
 };
 
 // By resource id, integers
@@ -525,7 +531,18 @@ export type TaskDef =
   // the battle is lost
   | { readonly kind: "escort"; readonly side: "attacker" | "defender"; readonly unit: string }
   // This side wins as soon as so many rounds are over and one of its squads still stands
-  | { readonly kind: "hold"; readonly side: "attacker" | "defender"; readonly rounds: number };
+  | { readonly kind: "hold"; readonly side: "attacker" | "defender"; readonly rounds: number }
+  // This side wins as soon as the gate is gone. It stands at the edge behind the others, in a wall.
+  // gate: an obstacle that `yields`
+  | {
+      readonly kind: "raze";
+      readonly side: "attacker" | "defender";
+      readonly gate: string;
+      readonly wall: string;
+    }
+  // This side wins as soon as one of its squads brings this obstacle (`carried`) to the middle of its own edge. It stands in front of
+  // the others
+  | { readonly kind: "fetch"; readonly side: "attacker" | "defender"; readonly thing: string };
 // After every so many rounds one terrain becomes the other everywhere on the board, and the other way round. Both have to be ground
 // that everybody can stand on. Whoever stands where it hurts then pays at once
 export type RhythmDef = { readonly every: number; readonly swap: readonly [string, string] };

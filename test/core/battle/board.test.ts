@@ -5,7 +5,8 @@ import { drawBoard, turned } from "../../../src/core/battle/board.ts";
 import { DIRECTIONS, findPath, fromOffset, type Hex, hexKey, toOffset } from "../../../src/core/hex.ts";
 import { afterBattle, startLadder } from "../../../src/core/ladder.ts";
 import { ladderBattle } from "../../../src/core/ladderBattle.ts";
-import { ZONE } from "../../../src/core/world/deploy.ts";
+import { groundOf } from "../../../src/core/ladderGround.ts";
+import { deploy, ZONE } from "../../../src/core/world/deploy.ts";
 import type { BoardDef, LadderDef, TaskDef } from "../../../src/story/types.ts";
 import mini from "../../fixtures/stories/mini/story.ts";
 
@@ -158,4 +159,54 @@ test("a side that only has to hold out has nobody with it", () => {
   const { battle } = tasked(task);
   assert.deepEqual(battle.task, task);
   assert.equal(battle.squads.length, 2);
+});
+
+const wide: BoardDef = { ...arcade, columns: 14, rows: 10 };
+
+test("a gate stands in a wall at the back of whoever guards it", () => {
+  for (const side of ["attacker", "defender"] as const)
+    for (const seed of seeds) {
+      const task = { kind: "raze", side, gate: "grille", wall: "mast" } as const;
+      const def: BoardDef = { ...wide, features: wide.features.filter(({ obstacle }) => !obstacle), task };
+      const { board, obstacles, task: drawnTask } = drawBoard(mini, def, seed);
+      assert.ok(drawnTask?.kind === "raze" && drawnTask.side === side);
+      const [gate = "0,0"] = drawnTask.at;
+      assert.equal(obstacles[gate], "grille");
+      const column = (key: string) => toOffset(board.get(key as typeof gate)?.hex ?? assert.fail()).column;
+      const guards = side === "attacker" ? wide.columns - 1 : 0;
+      assert.deepEqual(
+        Object.entries(obstacles).map(([key, what]) => [column(key), what]),
+        Object.keys(obstacles).map((key) => [guards, key === gate ? "grille" : "mast"]),
+      );
+      assert.equal(Object.keys(obstacles).length, 5);
+    }
+});
+
+test("nobody starts in the wall of a gate, whichever side guards it", () => {
+  const army = Array.from({ length: 8 }, (_, index) => ({ id: `s${index}`, unit: "slinger", health: 9 }));
+  for (const side of ["attacker", "defender"] as const)
+    for (const seed of seeds.slice(0, 8)) {
+      const def: BoardDef = { ...wide, task: { kind: "raze", side, gate: "grille", wall: "mast" } };
+      const rules = { ...mini, boards: [def] };
+      const { board, obstacles, facing } = groundOf(rules, def.id, { seed, fought: 0 });
+      const free = new Map([...board].filter(([key]) => !Object.hasOwn(obstacles, key)));
+      for (const placed of [deploy(rules, free, "attacker", army), facing(free, army)]) {
+        assert.equal(placed.length, army.length);
+        for (const { hex } of placed) assert.ok(free.has(hexKey(hex)), `${side} ${seed}: ${hexKey(hex)}`);
+      }
+    }
+});
+
+test("a banner stands in front of the others, and home is the own edge", () => {
+  for (const side of ["attacker", "defender"] as const) {
+    const def: BoardDef = { ...wide, task: { kind: "fetch", side, thing: "pennant" } };
+    const { board, obstacles, task } = drawBoard(mini, def, 3);
+    assert.ok(task?.kind === "fetch" && task.bearer === null && task.side === side);
+    const columnOf = (key: keyof typeof obstacles) => toOffset(board.get(key)?.hex ?? assert.fail()).column;
+    const [at] = (Object.keys(obstacles) as (keyof typeof obstacles)[]).filter(
+      (key) => obstacles[key] === "pennant",
+    );
+    assert.equal(at && columnOf(at), side === "attacker" ? wide.columns - 2 - ZONE : ZONE + 1);
+    assert.deepEqual(task.to.map(columnOf), Array(4).fill(side === "attacker" ? 0 : wide.columns - 1));
+  }
 });

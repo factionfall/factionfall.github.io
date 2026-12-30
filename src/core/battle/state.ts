@@ -7,7 +7,7 @@ import type { FactionId } from "../state.ts";
 import { strongestOf } from "./captain.ts";
 import { gathered } from "./force.ts";
 import { LUCK } from "./luck.ts";
-import { turnOrder } from "./order.ts";
+import { isBackwards, turnOrder } from "./order.ts";
 import { ridersOf } from "./reserves.ts";
 
 export type Side = "attacker" | "defender";
@@ -309,6 +309,7 @@ export function startBattle(rules: Rules, setup: BattleSetup): BattleState {
   const [first] = turnOrder(
     rules,
     squads.filter(({ acted }) => !acted),
+    isBackwards(rules, obstacles),
   ) as [Squad, ...Squad[]];
   return {
     sides: { attacker: attacker.faction, defender: defender.faction },

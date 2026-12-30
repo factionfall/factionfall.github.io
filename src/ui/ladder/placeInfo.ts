@@ -17,6 +17,8 @@ const THINGS = [
   ["ladder.hangs", (one: ObstacleDef) => one.tethers],
   ["ladder.spins", (one: ObstacleDef) => one.spins],
   ["ladder.mirrors", (one: ObstacleDef) => one.mirrors],
+  ["ladder.sands", (one: ObstacleDef) => one.sands],
+  ["ladder.smokes", (one: ObstacleDef) => one.blast?.smokes],
   ["ladder.swarms", (one: ObstacleDef) => one.swarms],
   ["ladder.rides", (one: ObstacleDef) => one.rides],
 ] as const;
@@ -116,5 +118,10 @@ export function placeInfo(
 function taskText(story: Pick<StoryPack, "texts" | "heroes">, task: TaskDef): string {
   const own = task.side === "attacker";
   if (task.kind === "hold") return t(own ? "ladder.hold" : "ladder.holdTheirs", { rounds: task.rounds });
+  if (task.kind === "raze") return t(own ? "ladder.raze" : "ladder.razeTheirs");
+  if (task.kind === "fetch")
+    return t(own ? "ladder.fetch" : "ladder.fetchTheirs", {
+      obstacle: storyText(story.texts, `obstacle.${task.thing}`),
+    });
   return t(own ? "ladder.escort" : "ladder.escortTheirs", { unit: unitName(story, task.unit) });
 }

@@ -468,6 +468,10 @@ export function frameOf(beat: Beat, time: number): Frame {
         area.push(...event.hexes);
         acts.set(event.squad, { clip: "kick", time, towards: placeOf(event.hex) });
         break;
+      case "glassTurned":
+        area.push(event.hex);
+        acts.set(event.squad, { clip: "kick", time, towards: placeOf(event.hex) });
+        break;
       case "burdenLeft":
         area.push(event.hex);
         break;

@@ -147,11 +147,14 @@ export function eventText(
       return t("event.squadTossed", { squad: name(event.squad), steps: distance(event.from, event.to) });
     case "obstacleRammed":
       return t("event.obstacleRammed", { obstacle: obstacle(event.obstacle) });
-    case "obstacleBurst":
-      return t(event.gentle ? "event.obstacleSpilt" : "event.obstacleBurst", {
+    case "obstacleBurst": {
+      const smokes = story.obstacles?.find(({ id }) => id === event.obstacle)?.blast?.smokes;
+      const gentle = smokes ? "event.obstacleSmoked" : "event.obstacleSpilt";
+      return t(event.gentle ? gentle : "event.obstacleBurst", {
         obstacle: obstacle(event.obstacle),
         hexes: event.hexes.length,
       });
+    }
     case "leverPulled":
       return t("event.leverPulled", {
         squad: name(event.squad),
@@ -214,7 +217,10 @@ export function eventText(
     case "fireSpread":
       return t("event.fireSpread", { hexes: event.hexes.length, round: event.until });
     case "steamRose":
-      return t("event.steamRose", { hexes: event.hexes.length, round: event.until });
+      return t(event.smoke ? "event.smokeRose" : "event.steamRose", {
+        hexes: event.hexes.length,
+        round: event.until,
+      });
     case "firesOut":
       return t("event.firesOut", { hexes: event.hexes.length });
     case "ringClosed":
@@ -254,6 +260,8 @@ export function eventText(
       return t("event.omenFell", { squad: name(event.squad) });
     case "lightShone":
       return t("event.lightShone");
+    case "glassTurned":
+      return t(event.backwards ? "event.glassTurned" : "event.glassBack", { squad: name(event.squad) });
     case "mirrorTurned":
       return t("event.ringSpun", { squad: name(event.squad), obstacle: obstacle(event.obstacle) });
     case "stonesFell":

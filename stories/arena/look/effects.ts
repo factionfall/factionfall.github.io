@@ -119,6 +119,11 @@ const lightning: readonly PuffDef[] = [
     ...{ from: [0.5, 0.3], out: 1.9, up: 2.6, falls: 3 },
   },
 ];
+/** Thick and grey, and in no hurry to go away. */
+const fumes: readonly PuffDef[] = [
+  { many: 14, colours: ["#d4d6dc", "#8c9098"], size: [0.9, 2.4], lasts: 1300, thick: 55, out: 1.5, up: 0.5 },
+  { many: 8, colours: ["#6a6e78"], size: [0.7, 1.8], lasts: 1000, thick: 50, from: [0.4, 0.4], up: 1.1 },
+];
 /** Splinters of ice that fly far, and cold air that stays for a moment. */
 const frost: readonly PuffDef[] = [
   {
@@ -303,6 +308,7 @@ export const effects: EffectsLook = {
     ...{ "geyser-east-hot": { burst: spout }, "geyser-west-hot": { burst: spout } },
     "storm-jar": { burst: lightning },
     "frost-pot": { burst: frost },
+    "smoke-pot": { burst: fumes },
     "oil-keg": { burst: oil },
   },
   shots: { ...forAll(shots), ...asBefore(shots) },
@@ -420,6 +426,12 @@ export const effects: EffectsLook = {
           glows: true,
         },
         ...{ from: [0.2, 1.5], out: 0.5, up: 0.5, falls: 0.6 },
+      },
+    ],
+    "smoke-pot": [
+      {
+        ...{ many: 4, colours: ["#c8ccd4", "#8c9098"], size: [0.25, 0.7], lasts: 1700, thick: 45 },
+        ...{ from: [0.2, 1.3], out: 0.15, up: 0.6 },
       },
     ],
     "frost-pot": [

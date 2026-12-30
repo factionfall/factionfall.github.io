@@ -2,6 +2,7 @@
 import type { BoardFeatureDef, LadderLawDef } from "../story/types.ts";
 import { drawBoard, turned } from "./battle/board.ts";
 import type { Placement } from "./battle/state.ts";
+import { hexKey } from "./hex.ts";
 import type { LadderState } from "./ladder.ts";
 import { type FieldMap, readMap, readObstacles } from "./map.ts";
 import { createRng, seedRng } from "./rng.ts";
@@ -59,8 +60,13 @@ export function groundOf(
     // After a defeat another one, but whoever leaves a battle halfway finds the same again
     const drawn = drawBoard(rules, def, createRng(seedRng(seed, `ground ${fought}`)).int(2 ** 32));
     // As if they came from the left as well, then turned: so equal armies stand equally
-    const facing = (free: FieldMap, army: Fresh): Placement[] =>
-      deploy(rules, free, "attacker", army).map((one) => ({ ...one, hex: turned(def, one.hex) }));
+    // The free hexes are turned too: a gate or a banner stands on one side only
+    const facing = (free: FieldMap, army: Fresh): Placement[] => {
+      const seen = [...free.values()].map((field) => ({ ...field, hex: turned(def, field.hex) }));
+      return deploy(rules, new Map(seen.map((field) => [hexKey(field.hex), field])), "attacker", army).map(
+        (one) => ({ ...one, hex: turned(def, one.hex) }),
+      );
+    };
     return { ...PLAIN, ...drawn, facing };
   }
   const map = rules.maps.find(({ id }) => id === place);

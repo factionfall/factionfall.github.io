@@ -705,6 +705,56 @@ export const boards = [
       { terrain: "rubble", count: [1, 1], size: [2, 3], columns: [4, 6] },
     ],
   },
+  // Three blows at a gate, with everybody around who wants to stop it. Or one keg that gets there
+  {
+    id: "castle-gate",
+    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    task: { kind: "raze", side: "attacker", gate: "oak-gate", wall: "wall" },
+    features: [
+      { obstacle: "barrel", count: [1, 1], columns: [4, 6] },
+      { obstacle: "wall", count: [1, 1], size: [2, 2], columns: [4, 6], upright: true },
+      { terrain: "rubble", count: [1, 2], size: [2, 3], columns: [4, 6] },
+      { terrain: "spikes", count: [0, 1], size: [1, 2], columns: [4, 6] },
+      { terrain: "moss", height: 1, count: [1, 1], size: [2, 3], columns: [4, 6] },
+    ],
+  },
+  // Taking it is easy, the way home is not: who runs, and who stays to hold them back?
+  {
+    id: "war-camp",
+    ...{ columns: 14, rows: 10, ground: "heath" },
+    task: { kind: "fetch", side: "attacker", thing: "clan-colours" },
+    features: [
+      { terrain: "thicket", count: [2, 2], size: [2, 3], columns: [3, 6] },
+      { obstacle: "crates", count: [1, 2], columns: [4, 6] },
+      { terrain: "moss", height: 1, count: [1, 1], size: [2, 4], columns: [4, 6] },
+      { obstacle: "thorn-post", count: [1, 1], columns: [4, 6] },
+      { terrain: "abyss", count: [0, 1], size: [1, 2], columns: [5, 6] },
+    ],
+  },
+  // Archers everywhere to be pleased about, until the first pot bursts
+  {
+    id: "smokehouse",
+    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    features: [
+      { obstacle: "smoke-pot", count: [2, 3], columns: [3, 6] },
+      { obstacle: "barrel", count: [1, 1], columns: [4, 6] },
+      { terrain: "moss", height: 1, count: [1, 1], size: [3, 4], columns: [3, 6] },
+      { obstacle: "crates", count: [1, 2], columns: [4, 6] },
+      { terrain: "spikes", count: [0, 1], size: [1, 2], columns: [4, 6] },
+    ],
+  },
+  // Who is first? Whoever got to a glass last. One of the two is always closer to the others
+  {
+    id: "hall-of-hours",
+    ...{ columns: 14, rows: 10, ground: "sand" },
+    features: [
+      { obstacle: "hourglass", count: [1, 1], columns: [5, 6] },
+      { terrain: "flagstone", height: 1, count: [1, 1], size: [3, 4], columns: [4, 6] },
+      { obstacle: "wall", count: [1, 1], size: [2, 2], columns: [4, 6], upright: true },
+      { obstacle: "barrel", count: [0, 1], columns: [4, 6] },
+      { terrain: "dunes", count: [1, 1], size: [2, 3], columns: [3, 6] },
+    ],
+  },
   // Everything at once
   {
     id: "coliseum",
@@ -1368,6 +1418,10 @@ export const ladder = {
       "crossroads",
       "trade-road",
       "old-watch",
+      "castle-gate",
+      "war-camp",
+      "smokehouse",
+      "hall-of-hours",
       "dungeon",
       "moor",
       "arsenal",
@@ -1481,6 +1535,10 @@ export const ladder = {
           "bridges",
           "trade-road",
           "old-watch",
+          "castle-gate",
+          "war-camp",
+          "smokehouse",
+          "hall-of-hours",
           "portals",
           "rapids",
           "clockwork",
@@ -1628,6 +1686,10 @@ export const ladder = {
       others: [
         "trade-road",
         "old-watch",
+        "castle-gate",
+        "war-camp",
+        "smokehouse",
+        "hall-of-hours",
         "columns",
         "heights",
         "throne-court",
@@ -1662,6 +1724,9 @@ export const ladder = {
         "temple",
         "trade-road",
         "old-watch",
+        "castle-gate",
+        "war-camp",
+        "smokehouse",
         "quarry",
       ],
       joins: [],

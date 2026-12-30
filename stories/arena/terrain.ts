@@ -102,6 +102,11 @@ export const obstacles = [
   // Less than a keg on dry ground, where nobody would want it. In water it reaches a whole pond
   { id: "storm-jar", roll: 4, blast: { radius: 1, attack: 12, shocks: true } },
   // It hardly hurts. What counts is the ice it leaves: a slide towards whatever lies behind it, and it puts out every fire
+  // Hurts nobody, but whoever stands in it reaches no further than their neighbours: archers have to move
+  { id: "smoke-pot", roll: 4, blast: { radius: 1, attack: 0, smokes: 1 } },
+  // Reverses the order. Slow peoples want it turned, quick ones want it back
+  { id: "hourglass", sands: { leaves: "hourglass-turned" } },
+  { id: "hourglass-turned", sands: { leaves: "hourglass", backwards: true } },
   { id: "frost-pot", roll: 4, blast: { radius: 1, attack: 7, to: "ice" } },
   // It hurts nobody until somebody brings fire: then it is worse than any keg, and nobody has to be hit for it
   { id: "oil-keg", roll: 4, blast: { radius: 1, attack: 0, to: "oil" } },

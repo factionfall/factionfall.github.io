@@ -85,6 +85,9 @@ export const en = {
   "obstacle.ballista-last": "Ballista (last bolt)",
   "obstacle.ballista-empty": "Empty ballista",
   "obstacle.frost-pot": "Frost pot",
+  "obstacle.smoke-pot": "Smoke pot",
+  "obstacle.hourglass": "Hourglass",
+  "obstacle.hourglass-turned": "Turned hourglass",
   "obstacle.oil-keg": "Oil keg",
   "obstacle.river-dam": "Dam",
   "obstacle.turntable": "Turntable",
@@ -191,6 +194,10 @@ export const en = {
   "map.crossroads": "The crossroads",
   "map.trade-road": "The trade road",
   "map.old-watch": "The old watchtower",
+  "map.castle-gate": "The castle gate",
+  "map.war-camp": "The war camp",
+  "map.smokehouse": "The smokehouse",
+  "map.hall-of-hours": "The hall of hours",
   "map.coliseum": "Coliseum",
   "ladder.tournament": "The tournament",
   "free.skirmish": "Skirmish",
@@ -275,6 +282,8 @@ export const en = {
   "map.drill-geyser": "The geyser",
   "map.drill-quicksand": "The belt of sand",
   "map.drill-lamp": "The lamp",
+  "map.drill-smoke": "The smoke pots",
+  "map.drill-hours": "The hourglass",
   "map.drill-cage": "The dungeon yard",
   "map.drill-fence": "The wooden fence",
   "map.drill-range": "The shooting range",
@@ -369,6 +378,12 @@ export const en = {
   "battle.shed-some-light": "Shed some light",
   "battle.shed-some-light.lesson":
     "Arrows are weak against their shields, but no armour helps against light. Stand beside the mirror and tap it when there are dwarves where it will throw the beam then.",
+  "battle.no-smoke-without": "Thick air",
+  "battle.no-smoke-without.lesson":
+    "Three crossbows are waiting for you. Push a smoke pot so that it rolls over to them: whoever stands in the smoke only reaches close by. It soon clears, so be with them by then.",
+  "battle.last-come-first": "Last come, first served",
+  "battle.last-come-first.lesson":
+    "The dark elves are quicker and always act before you. Stand beside the hourglass and turn it: then the slowest act first. See to it that nobody turns it back.",
   "battle.in-time": "In time",
   "battle.in-time.lesson":
     "After every second round the spikes come up through the grates, and after two more they are gone again. Count along: cross while they are down, and push the enemies in before they rise.",

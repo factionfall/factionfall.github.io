@@ -156,6 +156,7 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
       if (event.leaves === null) return battle;
       return { ...battle, obstacles: { ...battle.obstacles, [hexKey(event.hex)]: event.leaves } };
     case "mirrorTurned":
+    case "glassTurned":
       return { ...battle, obstacles: { ...battle.obstacles, [hexKey(event.hex)]: event.leaves } };
     case "spoutsBlew":
       return afterSpouts(battle, event);

@@ -1,7 +1,7 @@
 // Who acts when: the rest of this round and the whole next one. Tapping a squad shows its values.
 import { isCaptain } from "../../core/battle/captain.ts";
 import { mightOf } from "../../core/battle/might.ts";
-import { turnQueue } from "../../core/battle/order.ts";
+import { isBackwards, turnQueue } from "../../core/battle/order.ts";
 import type { BattleState, Side, Squad } from "../../core/battle/state.ts";
 import { isBearer, isEscorted, isVital } from "../../core/battle/task.ts";
 import type { Hex } from "../../core/hex.ts";
@@ -74,7 +74,9 @@ export function orderBar(
       // Only the turn that is lost, not the one after it
       const loses = (squad: Squad, later: boolean) =>
         squad.stun === "coming" && later !== current.some(({ id }) => id === squad.id);
+      const turned = isBackwards(story, battle.obstacles);
       element.replaceChildren(
+        ...(turned ? [el("li", { class: "order-round" }, t("battle.orderTurned"))] : []),
         ...current.map((squad) => chip(battle, squad, squad.id === battle.active, loses(squad, false))),
         ...(next.length > 0
           ? [el("li", { class: "order-round" }, t("battle.round", { round: battle.round + 1 }))]

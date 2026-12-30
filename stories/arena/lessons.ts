@@ -414,6 +414,36 @@ export const maps = [
       { obstacle: "mirror-down", column: 3, row: 2 },
     ],
   },
+  // The pots lie on this side, those who should stand in the smoke on the other: a push sends them over
+  {
+    id: "drill-smoke",
+    legend: { f: legend.f },
+    rows: [
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0 f0",
+    ],
+    obstacles: [
+      { obstacle: "smoke-pot", column: 3, row: 1 },
+      { obstacle: "smoke-pot", column: 3, row: 2 },
+      { obstacle: "smoke-pot", column: 3, row: 3 },
+    ],
+  },
+  // The slow ones are closer to the glass
+  {
+    id: "drill-hours",
+    legend: { f: legend.f },
+    rows: [
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+    ],
+    obstacles: [{ obstacle: "hourglass", column: 2, row: 2 }],
+  },
   {
     id: "drill-cage",
     legend: { f: legend.f },
@@ -1856,6 +1886,43 @@ export const lessons = [
         at("dwarves.shieldbearer", 8, 1),
         at("dwarves.axeman", 8, 2),
         at("dwarves.shieldbearer", 8, 3),
+      ],
+    },
+  },
+  {
+    ...{ id: "no-smoke-without", map: "drill-smoke", practice: true },
+    attacker: {
+      faction: "orcs",
+      squads: [
+        at("orcs.brawler", 1, 1),
+        at("orcs.brawler", 1, 2),
+        at("orcs.brawler", 1, 3),
+        at("orcs.basher", 0, 2),
+      ],
+    },
+    defender: {
+      faction: "humans",
+      squads: [at("humans.crossbow", 7, 1), at("humans.crossbow", 7, 2), at("humans.crossbow", 7, 3)],
+    },
+  },
+  {
+    ...{ id: "last-come-first", map: "drill-hours", practice: true },
+    attacker: {
+      faction: "dwarves",
+      squads: [
+        at("dwarves.shieldbearer", 1, 1),
+        at("dwarves.axeman", 1, 2),
+        at("dwarves.shieldbearer", 1, 3),
+        at("dwarves.bombardier", 0, 2),
+      ],
+    },
+    defender: {
+      faction: "darkelves",
+      squads: [
+        at("darkelves.blade", 7, 1),
+        at("darkelves.blade", 7, 2),
+        at("darkelves.blade", 7, 3),
+        at("darkelves.knifer", 8, 2),
       ],
     },
   },

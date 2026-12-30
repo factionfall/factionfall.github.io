@@ -423,7 +423,22 @@ export type BattleEvent =
       readonly until: number;
     }
   /** Fire has reached water: whoever stands there reaches only their neighbours until the round `until` is over. */
-  | { readonly type: "steamRose"; readonly hexes: readonly Hex[]; readonly until: number }
+  // smoke: out of a pot, not out of water
+  | {
+      readonly type: "steamRose";
+      readonly hexes: readonly Hex[];
+      readonly until: number;
+      readonly smoke?: true;
+    }
+  // From now on everybody acts in the opposite order: `backwards` = the slowest first
+  | {
+      readonly type: "glassTurned";
+      readonly squad: SquadId;
+      readonly obstacle: string;
+      readonly hex: Hex;
+      readonly leaves: string;
+      readonly backwards: boolean;
+    }
   /** Burnt down. Comes after `roundStarted`. */
   | { readonly type: "firesOut"; readonly hexes: readonly Hex[] }
   /** The edge of the board has become dangerous. Comes after `roundStarted`. */

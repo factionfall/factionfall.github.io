@@ -85,6 +85,9 @@ export const de = {
   "obstacle.ballista-last": "Balliste (letzter Bolzen)",
   "obstacle.ballista-empty": "Leere Balliste",
   "obstacle.frost-pot": "Frosttopf",
+  "obstacle.smoke-pot": "Rauchtopf",
+  "obstacle.hourglass": "Sanduhr",
+  "obstacle.hourglass-turned": "Umgedrehte Sanduhr",
   "obstacle.oil-keg": "Ölfass",
   "obstacle.river-dam": "Damm",
   "obstacle.turntable": "Drehscheibe",
@@ -192,6 +195,10 @@ export const de = {
   "map.crossroads": "Die Wegkreuzung",
   "map.trade-road": "Die Handelsstraße",
   "map.old-watch": "Der alte Wachturm",
+  "map.castle-gate": "Das Burgtor",
+  "map.war-camp": "Das Kriegslager",
+  "map.smokehouse": "Die Räucherkammer",
+  "map.hall-of-hours": "Die Halle der Stunden",
   "map.coliseum": "Kolosseum",
   "ladder.tournament": "Das Turnier",
   "free.skirmish": "Geplänkel",
@@ -276,6 +283,8 @@ export const de = {
   "map.drill-geyser": "Der Geysir",
   "map.drill-quicksand": "Der Sandgürtel",
   "map.drill-lamp": "Die Lampe",
+  "map.drill-smoke": "Die Rauchtöpfe",
+  "map.drill-hours": "Die Sanduhr",
   "map.drill-cage": "Der Kerkerhof",
   "map.drill-fence": "Der Holzzaun",
   "map.drill-range": "Der Schießstand",
@@ -370,6 +379,12 @@ export const de = {
   "battle.shed-some-light": "Ein Licht geht auf",
   "battle.shed-some-light.lesson":
     "Gegen ihre Schilde sind Pfeile schwach, gegen Licht hilft keine Rüstung. Stell dich neben den Spiegel und tippe ihn an, wenn Zwerge dort stehen, wohin er den Strahl dann wirft.",
+  "battle.no-smoke-without": "Dicke Luft",
+  "battle.no-smoke-without.lesson":
+    "Drei Armbrüste warten auf dich. Stoß einen Rauchtopf an, sodass er zu ihnen rollt: Wer im Rauch steht, reicht nur noch bis nebenan. Er verzieht sich bald, also sei bis dahin bei ihnen.",
+  "battle.last-come-first": "Die Letzten zuerst",
+  "battle.last-come-first.lesson":
+    "Die Dunkelelfen sind schneller und immer vor dir dran. Stell dich neben die Sanduhr und dreh sie um: Dann handeln die Langsamsten zuerst. Pass auf, dass niemand sie zurückdreht.",
   "battle.in-time": "Im Takt",
   "battle.in-time.lesson":
     "Nach jeder zweiten Runde kommen die Stacheln aus den Rosten, und nach zwei weiteren verschwinden sie wieder. Zähl mit: Geh hinüber, solange sie unten sind, und stoß die Gegner hinein, bevor sie kommen.",

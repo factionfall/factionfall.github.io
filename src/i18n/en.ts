@@ -467,6 +467,10 @@ export const en = {
     "Rope bridges: whoever stands beside a post can cut the ropes instead of attacking. Then everybody on the bridge falls, your own as well. Fire does the same, and so does a blast at the post.",
   "ladder.mirrors":
     "Beams of light: whoever stands in one at the end of a round is hurt, friend and foe. Whoever stands beside a mirror can turn it instead of attacking: then the beam hits everybody on its new way at once.",
+  "ladder.sands":
+    "Hourglasses: whoever stands beside one can turn it instead of attacking. From then on the slowest act first, and with the next turn the fastest again.",
+  "ladder.smokes":
+    "Smoke pots: where one bursts, everybody only reaches close by, friend and foe. Good against archers.",
   "ladder.slips":
     "Avalanches: if something blows up beside a snowy slope, or a gong is struck there, it comes down. The snow hurts everybody in the direction of the arrows and takes them along, your own as well. Whoever defends stays.",
   "ladder.floats":
@@ -513,6 +517,14 @@ export const en = {
   "ladder.hold": "Hold out: if anybody of yours still stands after {rounds} rounds, you have won.",
   "ladder.holdTheirs":
     "The enemies only have to hold out: if anybody of theirs still stands after {rounds} rounds, they have won.",
+  "ladder.raze":
+    "Gate: what counts is the gate in the enemies' wall. Once it is broken, you have won. Whoever stands beside it can strike it, and kegs help.",
+  "ladder.razeTheirs":
+    "Gate: the enemies want to break your gate. If they do, they have won. Let nobody stand beside it.",
+  "ladder.fetch":
+    "Banner: in front of the enemies stands something you want ({obstacle}). Whoever stands beside it picks it up. Once it is carried to a marked field at your edge, you have won. If the bearer falls, it lies there again.",
+  "ladder.fetchTheirs":
+    "Banner: the enemies want something of yours ({obstacle}). Once they carry it to a marked field at their edge, they have won. If the bearer falls, it lies there again.",
   "ladder.captains":
     "Each side has a captain with {shield} more shield. If they fall, the battle is decided at once.",
   "ladder.treasure":
@@ -708,6 +720,7 @@ export const en = {
   "battle.back": "← Map",
   "battle.board":
     "Battlefield. The arrow keys choose a hex, the preview is next to it. “Next target” steps through everything you can do.",
+  "battle.orderTurned": "⇄ Slowest first",
   "battle.order": "Turn order",
   "battle.wave": "Wave {number} of {all}",
   "battle.nextWave": "next one in round {round} at the latest",
@@ -756,6 +769,8 @@ export const en = {
     "Beside you: {obstacle}. Tap to cut the ropes instead of attacking: the bridge falls, with everybody on it. Not while you stand on it yourself.",
   "battle.reflect":
     "Next to you: {obstacle}. Tap it to turn it instead of attacking: the beam hits everybody on its new way at once.",
+  "battle.glass":
+    "Next to you: an hourglass. Tap it to turn it instead of attacking: the order is reversed at once.",
   "battle.ride":
     "Beside you: {obstacle}. Tap to push it away from you instead of attacking: it follows the rails and shoves before it whoever is in its way.",
   "battle.hive":
@@ -992,6 +1007,9 @@ export const en = {
     "Beam of light: {harm} damage to everybody who stands in it at the end of a round, past any armour. Obstacles and higher ground stop it, mirrors redirect it",
   "obstacle.mirrors":
     "Throws a beam of light to the side. Turn it from beside instead of attacking if there is light on it: the beam hits everybody on its new way at once, friend and foe",
+  "obstacle.sands":
+    "Turn it from beside instead of attacking: from now on the slowest act first, or the fastest again",
+  "obstacle.smokes": "Wraps everything within {radius} in smoke: whoever stands in it only reaches close by",
   "obstacle.rides":
     "Push it from beside it instead of attacking: it follows the rails to their end. After one hex it hits with attack {attack}, {gains} more for each further hex, and shoves everybody before it, friend and foe. Whoever defends stops it",
   "obstacle.swarms":
@@ -1113,6 +1131,7 @@ export const en = {
   "event.areaStruck": "{squad}: blast on {hexes} hexes",
   "event.obstacleRolled": "{obstacle} rolls {steps} hex",
   "event.obstacleLost": "{obstacle} rolls into the chasm",
+  "event.obstacleSmoked": "{obstacle} bursts",
   "event.obstacleSpilt": "{obstacle} spills, {hexes} hexes",
   "event.obstacleToppled": "{obstacle} falls over",
   "event.squadTossed": "{squad} flies off the seesaw, {steps} hexes far",
@@ -1153,6 +1172,9 @@ export const en = {
   "event.squadPassed": "{squad} passes through the gate",
   "event.fireSpread": "{hexes} hexes burn until the end of round {round}",
   "event.steamRose": "Steam on {hexes} hexes until the end of round {round}",
+  "event.smokeRose": "Smoke on {hexes} hexes until the end of round {round}",
+  "event.glassTurned": "{squad} turns the hourglass: now the slowest act first",
+  "event.glassBack": "{squad} turns the hourglass back: now the fastest act first again",
   "event.firesOut": "The fire on {hexes} hexes is out",
   "event.trapSet": "{squad}: sets a trap ({harm} health)",
   "event.trapSprung": "{squad}: caught in the trap, {damage} damage, {health} left",
