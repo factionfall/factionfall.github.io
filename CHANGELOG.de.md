@@ -3,6 +3,15 @@
 Was sich für Spieler ändert, die neueste Version zuerst. Seit 1.17.0 auf Deutsch, vorher nur [auf Englisch](CHANGELOG.md). Das Spiel zeigt beides auf dem Titelbild, bevor man aktualisiert:
 gleiche Versionen, gleich viele Punkte.
 
+## 1.18.0 – 2026-12-30
+
+Die Geschichte geht weiter: sechs Völker, sechs Siegel, und nicht genug Zeit für alle.
+
+- **Die Kampagne „Factionfall“, zweiter Akt:** vier von sechs Besuchen, in der Reihenfolge, die euch gefällt. Jedes Volk ist bei sich zu Hause, mit eigenem Anführer und eigenem Ziel: das Clanbanner holen, einen Stollen halten, eine Zeugin durch den Nebel bringen, einen Vertrag rechtzeitig erfüllen, drei Ringe aus Stein halten oder nur an den Hauptmann herankommen.
+- **Entscheidungen:** Nach jedem Besuch wählt ihr etwas, wofür es keine richtige Antwort gibt. Was ihr gewählt habt, kommt wieder zur Sprache.
+- **Siege zählen:** Auf halbem Weg erfahrt ihr, was auf der letzten Seite steht. Ab dann zeigt das Lager, wie viele ihr in den Staub geschickt habt, und das wird noch wichtig.
+- **Verletzte Gefährten** stehen dabei, bevor ihr euch für den nächsten Weg entscheidet.
+
 ## 1.17.0 – 2026-12-30
 
 Kämpfe, in denen es um mehr geht, als alle zu besiegen.

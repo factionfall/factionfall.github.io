@@ -61,6 +61,12 @@ The leader becomes an ally, or only loses the seal. Halfway, after two visits, C
 | Necromancers | Heal grove | The three circles | Let the oldest of the dead go, who knows the most |
 | Humans | Throne court | Captains | Tell the people, or spare them the truth |
 
+Built, in `stories/arena/campaignSeals.ts`. The leaders are **Grolm**, **Halvar**, **Nerith**, **Lord Levy** (*Fürst Zins*), **Ewald**, and for the humans captain **Reik**, because the king is away; the witness is **Tilda**, the king's scribe.
+Each people keeps one sentence of the last page, and two are enough for Clause to guess the rest: so the turning point fits whichever visits came first. Every decision is between what is **kind** (silent, mended, kept, signed,
+asked, spared) and what is **true** (told, told, exposed, torn, freed, told); the endings ask how often it was which. The demons are the only ones where everybody has to be routed: that is their price.
+Measured, AI against AI ("hard" against "normal"), as the first visit and as the fourth: orcs 20 of 25 and 11 of 12 won, dwarves 22 of 28 and 10 of 12, dark elves 17 of 24 and 9 of 12,
+demons 20 of 24 and 18 of 24, necromancers 12 of 15 and 22 of 25, humans 25 of 35 and 8 of 11 (`npm run lessons -- --campaign --level normal --visits 3`).
+
 **Act III, Factionfall.** Four battles.
 
 | # | Battle | Place | Goal | What happens |

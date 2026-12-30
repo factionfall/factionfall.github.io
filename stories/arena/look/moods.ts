@@ -405,6 +405,9 @@ const lent = {
   "drill-quicksand": places.quicksands,
   ...{ "old-well": places.springs, "king-dungeon": places.dungeon },
   ...{ "night-crossroads": places.crossroads, "king-armoury": places.arsenal },
+  ...{ "clan-camp": places["red-pit"], "seal-mine": places["old-mine"], "misty-bank": places.moor },
+  ...{ "contract-field": places["geyser-field"], "quiet-grove": places["heal-grove"] },
+  "empty-throne": places["throne-court"],
   ...{
     "drill-escort": places.crossroads,
     "drill-pass": places.ramparts,

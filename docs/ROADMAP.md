@@ -366,7 +366,8 @@ Asked for on 2026-12-30, with the six factions as they are. Concept: `docs/stori
 - [x] Conversations and camp, and lines in the middle of a battle
 - [x] Act I, four battles, in German and English, then a release
 - [x] Goals gate and banner, with AI and a lesson each (D163, D165)
-- [ ] Act II, six visits
+- [x] What depends on earlier chapters: enemies, allies, lines, answers, a turning point and the tally (D166)
+- [x] Act II, six visits
 - [ ] Act III and three endings
 
 **Exit:** does someone who has never played such a game understand the first mission without help?

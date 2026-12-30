@@ -2,6 +2,15 @@
 
 What changes for players, newest version first.
 
+## 1.18.0 – 2026-12-30
+
+The story goes on: six peoples, six seals, and not enough time for all of them.
+
+- **The campaign "Factionfall", act two:** four of six visits, in the order you like. Each people is at home, has its own leader and its own goal: fetch the clan colours, hold a tunnel, bring a witness through the mist, fulfil a contract in time, hold three rings of stone, or get at the captain alone.
+- **Decisions:** after every visit you choose something that has no right answer. What you chose comes up again.
+- **Victories count:** halfway through you learn what the last page says. From then on the camp shows how many you have sent into the dust, and it will matter.
+- **Hurt companions** are named before you choose where to go next.
+
 ## 1.17.0 – 2026-12-30
 
 Battles about more than beating everybody.
