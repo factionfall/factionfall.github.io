@@ -3,7 +3,7 @@ import { isCaptain } from "../../core/battle/captain.ts";
 import { mightOf } from "../../core/battle/might.ts";
 import { turnQueue } from "../../core/battle/order.ts";
 import type { BattleState, Side, Squad } from "../../core/battle/state.ts";
-import { isEscorted, isVital } from "../../core/battle/task.ts";
+import { isBearer, isEscorted, isVital } from "../../core/battle/task.ts";
 import type { Hex } from "../../core/hex.ts";
 import { kindOf, unitDef } from "../../core/rules.ts";
 import { t } from "../../i18n/i18n.ts";
@@ -27,7 +27,7 @@ export function orderBar(
 
   const chip = (battle: BattleState, squad: Squad, active: boolean, stunned = false) => {
     const { health, tier = 0 } = unitDef(story, squad.unit);
-    const leads = isVital(battle, squad);
+    const leads = isVital(battle, squad) || isBearer(battle, squad);
     const values = t("squad.health", { health: squad.health, most: health });
     const might = changeText(mightOf(story, battle, squad));
     const name = [
@@ -37,6 +37,7 @@ export function orderBar(
       ...(active ? [t("battle.active")] : []),
       ...(isCaptain(battle, squad) ? [t("squad.captain")] : []),
       ...(isEscorted(battle, squad) ? [t("squad.guest")] : []),
+      ...(isBearer(battle, squad) ? [t("squad.bearer")] : []),
       ...(stunned ? [t("squad.stunned")] : []),
     ].join(", ");
     const colour = story.look.theme.factions[battle.sides[squad.side]]?.colour;
@@ -52,7 +53,7 @@ export function orderBar(
             type: "button",
             "aria-label": name,
             title: name,
-            ...(leads && { "data-sign": isEscorted(battle, squad) ? "⚑" : "♛" }),
+            ...(leads && { "data-sign": isCaptain(battle, squad) ? "♛" : "⚑" }),
             ...(tier > 0 && { "data-stars": "✦".repeat(tier) }),
           },
           on: { click: () => onInspect(squad.hex) },

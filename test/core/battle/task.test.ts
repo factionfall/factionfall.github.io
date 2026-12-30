@@ -5,11 +5,12 @@ import { chooseBattleCommand } from "../../../src/ai/battle/choose.ts";
 import { givesUp } from "../../../src/ai/battle/giveUp.ts";
 import { SKILLS } from "../../../src/ai/battle/skill.ts";
 import { applyBattle } from "../../../src/core/battle/apply.ts";
+import { putDown, standsAt } from "../../../src/core/battle/fetch.ts";
 import { battleGame } from "../../../src/core/battle/fromStory.ts";
 import { blowsLeft } from "../../../src/core/battle/hew.ts";
 import type { BattleState, Side, Task } from "../../../src/core/battle/state.ts";
-import { isVital } from "../../../src/core/battle/task.ts";
-import { fromOffset, hexKey } from "../../../src/core/hex.ts";
+import { isBearer, isVital } from "../../../src/core/battle/task.ts";
+import { distance, fromOffset, hexKey } from "../../../src/core/hex.ts";
 import { seedRng } from "../../../src/core/rng.ts";
 import type { GameState } from "../../../src/core/state.ts";
 import { at, battleOf, play, rules } from "../../fixtures/battle.ts";
@@ -187,4 +188,78 @@ test("a battle of a story knows where its gate stands", () => {
   const options = { controllers: {}, difficulty: "easy", seed: 1 } as const;
   // Nothing stands there on this map, which the checks of a pack would refuse
   assert.deepEqual(battleGame(rules, { ...def, task }, options).battle?.task, raze());
+});
+
+const pole = fromOffset(2, 2);
+const left = [0, 2, 4].map((row) => hexKey(fromOffset(0, row)));
+const fetching = (bearer: string | null = null): Task => ({
+  ...{ kind: "fetch", side: "attacker", thing: "pennant", to: left },
+  bearer,
+});
+const withPole = { obstacles: { [hexKey(pole)]: "pennant" } };
+const take = (squad: string, target = pole) => ({ type: "hitObstacle", squad, target }) as const;
+
+test("a banner is taken up from beside it, and brought to where it belongs it wins the battle", () => {
+  const start = battleOf([at("welder", 1, 2)], [at("slinger", 4, 0)]);
+  const state = withTask(start, fetching(), { ...withPole, active: "a1" });
+  const taken = play(state, take("a1"), end("d1"));
+  assert.equal(taken.battle.winner, null);
+  assert.deepEqual(taken.battle.obstacles, {});
+  assert.ok(isBearer(taken.battle, { id: "a1" }));
+  // The slinger is quicker in the next round
+  const home = { type: "moveSquad", squad: "a1", to: fromOffset(0, 2) } as const;
+  const { battle, events } = play(taken.state, ...(taken.battle.active === "a1" ? [] : [end("d1")]), home);
+  assert.equal(battle.winner, "attacker");
+  assert.deepEqual(events.at(-2), { type: "taskDone", side: "attacker", kind: "fetch" });
+});
+
+test("only the side whose task it is can take it up, and nobody wins without it", () => {
+  const start = battleOf([at("welder", 1, 4)], [at("welder", 1, 2)]);
+  const state = withTask(start, fetching(), { ...withPole, active: "d1" });
+  const refused = applyBattle(rules, state.battle ?? assert.fail(), take("d1"));
+  assert.ok(!refused.ok && refused.reason === "noEffect");
+  const mine = withTask(start, fetching(), { ...withPole, active: "a1" });
+  assert.equal(play(mine, { type: "moveSquad", squad: "a1", to: fromOffset(0, 4) }).battle.winner, null);
+});
+
+test("where its bearer falls it stands again, for the next one", () => {
+  const start = battleOf([at("slinger", 2, 2), at("welder", 3, 2)], [at("welder", 1, 2)], {
+    a1: { health: 1 },
+  });
+  const state = withTask(start, fetching("a1"), { active: "d1" });
+  const fallen = play(state, { type: "attack", squad: "d1", target: "a1" });
+  assert.equal(fallen.battle.winner, null);
+  assert.deepEqual(fallen.battle.obstacles, withPole.obstacles);
+  assert.deepEqual(
+    fallen.events.filter(({ type }) => type === "burdenLeft"),
+    [{ type: "burdenLeft", obstacle: "pennant", hex: pole }],
+  );
+  assert.ok(isBearer(play(fallen.state, take("a2")).battle, { id: "a2" }));
+});
+
+test("over a chasm it is not lost: it stands beside it, and never where somebody is", () => {
+  const start = battleOf([at("welder", 2, 2), at("welder", 4, 4)], [at("welder", 1, 2)], {
+    a1: { health: 0 },
+  });
+  const board = start.battle?.board ?? assert.fail();
+  const field = board[hexKey(pole)] ?? assert.fail();
+  const battle: BattleState = {
+    ...(withTask(start, fetching("a1")).battle ?? assert.fail()),
+    board: { ...board, [hexKey(pole)]: { ...field, terrain: "shaft" } },
+  };
+  const after = putDown(rules, battle, battle);
+  const hex = standsAt(after.battle, after.battle.obstacles, "pennant") ?? assert.fail();
+  assert.equal(distance(hex, pole), 1);
+  assert.notDeepEqual(hex, fromOffset(1, 2));
+  assert.deepEqual(putDown(rules, after.battle, after.battle).events, []);
+});
+
+test("the AI fetches the banner instead of routing everybody first", () => {
+  const start = battleOf([at("welder", 0, 2), at("welder", 0, 4)], [at("welder", 4, 0), at("welder", 4, 4)]);
+  const battle = played(
+    withTask(start, fetching(), { obstacles: { [hexKey(fromOffset(3, 2))]: "pennant" } }),
+    7,
+  );
+  assert.equal(battle.winner, "attacker");
+  assert.ok(battle.squads.filter(({ side, health }) => side === "defender" && health > 0).length > 0);
 });

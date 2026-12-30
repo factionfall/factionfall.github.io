@@ -2,12 +2,6 @@
 
 What changes for players, newest version first.
 
-## Unreleased
-
-- **Two new places with a goal of their own:** on the trade road a priest comes with you and has to get to the other edge, at the old watchtower it is enough to hold out for eight rounds. In the tournament, in the leagues and in free battles against the AI.
-- **Gates:** whoever stands beside one can strike it. After three blows it is open, and a powder keg does it at once. A new lesson, "Knock, knock", in which nothing else counts.
-- **What is new?** When there is a new version, a button beside "Update now" shows everything that has changed since the one you have, before you decide.
-
 ## 1.16.0 – 2026-12-30
 
 A story of its own: a well, a cell, and people who should not get along.

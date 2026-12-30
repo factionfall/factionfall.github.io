@@ -626,6 +626,7 @@ New decision = new line. Reversed ones stay and point to their replacement.
 | D162 | Drawn boards can have a `task` as well. Only one side has it, the guest is a squad with the id `guest` that no army knows, and `placesFor()` leaves such places out between two people | Making it even would need a task for both sides at once, a race. Measured against an ordinary place the odds are the same, so the enemies need no other strength. Completes D159 |
 | D163 | A gate is a row of obstacles, each of which `yields` to the next one, struck with the command for obstacles; the task `raze` only looks whether one of its hexes is empty. No new save version: old saves have none of it | No state for damage, the board always shows how far it is, and the AI finds the blow among the legal commands |
 | D164 | What is new is read from `changes.json` of the live version, made at build time from `CHANGELOG.md` and `CHANGELOG.de.md`, and only when somebody asks; the service worker does not store it | The installed version cannot know what comes after it. Shown is everything after the installed version, however many were skipped |
+| D165 | A banner is an obstacle while it stands and `bearer` in the task while somebody carries it; `putDown()` runs with everything else that follows from harm (`settle`), so it can never be lost | Shown, tapped and checked like any other obstacle, and no squad needs a new value |
 
 ## 16. Open questions for the maintainer
 

@@ -49,6 +49,14 @@ export function circleBar(story: StoryPack & Names): {
     const { side } = battle.task;
     const colour = story.look.theme.factions[battle.sides[side]]?.colour;
     const name = storyText(story.texts, `faction.${battle.sides[side]}`);
+    if (battle.task.kind === "fetch") {
+      const { thing, bearer } = battle.task;
+      const values = { side: name, obstacle: storyText(story.texts, `obstacle.${thing}`) };
+      return [
+        el("strong", { vars: colour ? { "--faction": colour } : {} }, t("battle.fetch", values)),
+        bearer === null ? el("span", {}, t("battle.fetchFree")) : vital(battle, bearer, "⚑"),
+      ];
+    }
     if (battle.task.kind === "raze") {
       const left = battle.task.at.map((key) => {
         const id = battle.obstacles[key];

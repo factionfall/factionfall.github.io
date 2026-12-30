@@ -204,6 +204,12 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
     case "wallCrumbled":
       for (const hex of spread(event.hexes, 3)) add("break", IMPACT, null, hex);
       return;
+    case "burdenTaken":
+      add("cast", IMPACT / 2, event.squad, event.hex);
+      return;
+    case "burdenLeft":
+      add("block", IMPACT / 2, null, event.hex);
+      return;
     case "obstacleStruck":
       add("swing", 0, event.squad, event.hex);
       add("block", IMPACT, null, event.hex);

@@ -201,6 +201,10 @@ export function eventText(
         hexes: event.hexes.length,
         terrain: event.to === null ? "" : storyText(story.texts, `terrain.${event.to}`),
       });
+    case "burdenTaken":
+      return t("event.burdenTaken", { squad: name(event.squad), obstacle: obstacle(event.obstacle) });
+    case "burdenLeft":
+      return t("event.burdenLeft", { obstacle: obstacle(event.obstacle) });
     case "obstacleStruck":
       return t("event.obstacleStruck", { squad: name(event.squad), obstacle: obstacle(event.obstacle) });
     case "obstacleBroken":
@@ -327,6 +331,7 @@ export function eventText(
     case "taskDone": {
       const side = storyText(story.texts, `faction.${battle.sides[event.side]}`);
       const { task } = battle;
+      if (task?.kind === "fetch") return t("event.fetched", { side, obstacle: obstacle(task.thing) });
       if (task?.kind === "raze") return t("event.razed", { side });
       if (task?.kind !== "escort") return t("event.held", { side });
       return t(event.side === task.side ? "event.arrived" : "event.guestLost", { squad: name(task.squad) });

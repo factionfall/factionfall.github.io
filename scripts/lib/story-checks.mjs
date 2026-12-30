@@ -427,6 +427,7 @@ function checkObstacle(
     holds,
     tethers,
     yields,
+    carried,
     rides,
     swarms,
     rallies = 0,
@@ -564,7 +565,10 @@ function checkObstacle(
     holds,
     tethers,
     yields,
+    carried,
   ];
+  if (carried && uses.filter((one) => one !== undefined).length > 1)
+    problems.push(`${at}: a banner is only carried`);
   if (yields) {
     const others = uses.filter((one) => one !== undefined && one !== yields);
     if (others.length > 0) problems.push(`${at}: a gate only gives way`);
@@ -1215,7 +1219,16 @@ function checkTask({ id, captains, task }, battle, pack) {
       ? problems
       : [...problems, `battle.${id}: a gate that nobody can break`];
   }
-  const { unit } = battle.squads.find((squad) => squad.id === battle.task.squad);
+  if (task.kind === "fetch") {
+    const carried = Object.values(battle.obstacles).filter(
+      (one) => pack.obstacles.find((other) => other.id === one).carried,
+    );
+    if (carried.length !== 1) problems.push(`battle.${id}: ${carried.length} banners to fetch, not one`);
+  }
+  // Anybody can fetch it, so the first one stands for all
+  const { unit } = battle.squads.find((squad) =>
+    task.kind === "fetch" ? squad.side === task.side : squad.id === battle.task.squad,
+  );
   const wrong = battle.task.to.filter((key) => {
     const field = battle.board[key];
     return !field || battle.obstacles[key] || !moveCostOf(pack, unit, field.terrain);

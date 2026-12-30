@@ -818,6 +818,20 @@ export const maps = [
     ],
     obstacles: [0, 1, 4, 5].map((row) => ({ obstacle: "rocks", column: 4, row })),
   },
+  // Colours behind the middle, with a hill on one side and a thicket on the other
+  {
+    id: "drill-colours",
+    legend: { e: red.d, h: legend.h, t: latest.t },
+    rows: [
+      "e0 e0 e0 e0 e0 h1 h1 e0 e0 e0 e0 e0",
+      "e0 e0 e0 e0 e0 h1 h1 e0 e0 e0 e0 e0",
+      "e0 e0 e0 e0 e0 e0 e0 e0 e0 e0 e0 e0",
+      "e0 e0 e0 e0 e0 e0 e0 e0 e0 e0 e0 e0",
+      "e0 e0 e0 e0 e0 t0 t0 e0 e0 e0 e0 e0",
+      "e0 e0 e0 e0 e0 t0 e0 e0 e0 e0 e0 e0",
+    ],
+    obstacles: [{ obstacle: "clan-colours", column: 8, row: 3 }],
+  },
   // A gate in a wall, and a keg whose way to it is not free
   {
     id: "drill-gate",
@@ -1805,6 +1819,28 @@ export const lessons = [
         at("humans.crossbow", 7, 1),
         at("humans.crossbow", 7, 3),
         at("humans.champion", 7, 2),
+      ],
+    },
+  },
+  {
+    ...{ id: "borrowed-colours", map: "drill-colours", practice: true },
+    task: { kind: "fetch", side: "attacker", to: [1, 2, 3, 4].map((row) => ({ column: 0, row })) },
+    attacker: {
+      faction: "darkelves",
+      squads: [
+        at("darkelves.blade", 1, 3),
+        at("darkelves.blade", 1, 2),
+        at("darkelves.knifer", 1, 4),
+        at("darkelves.archer", 0, 1),
+      ],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [
+        at("orcs.brawler", 6, 3),
+        at("orcs.brawler", 9, 2),
+        at("orcs.brawler", 9, 4),
+        at("orcs.basher", 10, 3),
       ],
     },
   },

@@ -115,6 +115,8 @@ export const obstacles = [
   { id: "oak-gate", yields: { leaves: "oak-gate-cracked" } },
   { id: "oak-gate-cracked", yields: { leaves: "oak-gate-splintered" } },
   { id: "oak-gate-splintered", yields: {} },
+  // Nobody breaks it and nobody hides behind it: it is there to be fetched
+  { id: "clan-colours", carried: true },
   { id: "pillar", shelter: 25 },
   // Not on any board: dwarves raise it between enemies and their friends (factions/units.ts), and a round later it crumbles
   { id: "rocks", shelter: 50, breaks: true },

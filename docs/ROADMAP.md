@@ -365,7 +365,7 @@ Asked for on 2026-12-30, with the six factions as they are. Concept: `docs/stori
 - [x] Campaign as data: battles, conversations, decisions, course and saving (D160)
 - [x] Conversations and camp, and lines in the middle of a battle
 - [x] Act I, four battles, in German and English, then a release
-- [ ] Goals gate and banners
+- [x] Goals gate and banner, with AI and a lesson each (D163, D165)
 - [ ] Act II, six visits
 - [ ] Act III and three endings
 

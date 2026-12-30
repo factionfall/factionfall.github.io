@@ -559,6 +559,41 @@ function gong(strokes: number): ThingDef {
   };
 }
 
+/** What a clan would hate to lose: a horned skull on a pole, with a green cloth and a golden hem. */
+function clanColours(): ThingDef {
+  const limb = (paint: Colour, from: Vec, to: Vec, width: readonly [number, number]) =>
+    ({ shape: "limb", bone: "", paint, from, to, width }) as const;
+  const ball = (paint: Colour, at: Vec, size: Vec) => ({ shape: "ball", bone: "", paint, at, size }) as const;
+  const cloth = (paint: Colour, wide: number, low: number, deep: number) =>
+    ({
+      ...({ shape: "plate", bone: "", paint } as const),
+      points: [
+        [-wide, 2.1, deep],
+        [wide, 2.1, deep],
+        [wide, low, deep + 0.08],
+        [0, low - 0.28, deep + 0.1],
+        [-wide, low, deep + 0.08],
+      ],
+    }) as const;
+  return {
+    ...{ shines: true, turn: 0 },
+    extra: [
+      { shape: "tube", bone: "", paint: "#6d6a70", from: [0, 0, 0], to: [0, 0.18, 0], width: [0.46, 0.36] },
+      limb("#5a3a2c", [0, 0.1, 0], [0, 2.4, 0], [0.08, 0.07]),
+      limb("#5a3a2c", [-0.52, 2.12, 0.04], [0.52, 2.12, 0.04], [0.06, 0.06]),
+      cloth(GOLD, 0.48, 0.98, 0.08),
+      cloth("#2f8f4e", 0.41, 1.08, 0.1),
+      { shape: "ball", bone: "", paint: "#efe6d0", at: [0, 2.55, 0.02], size: [0.22, 0.2, 0.2] },
+      { shape: "ball", bone: "", paint: "#efe6d0", at: [0, 2.4, 0.12], size: [0.13, 0.11, 0.13] },
+      ...[-1, 1].flatMap((side) => [
+        limb("#d8c9a0", [side * 0.16, 2.62, 0], [side * 0.42, 2.72, 0], [0.08, 0.06]),
+        limb("#d8c9a0", [side * 0.42, 2.72, 0], [side * 0.5, 3, 0.04], [0.06, 0.01]),
+        ball("#2a1f1f", [side * 0.085, 2.55, 0.2], [0.05, 0.055, 0.03]),
+      ]),
+    ],
+  };
+}
+
 /** Two wings of boards with iron bands between stone posts, across the way. With each blow boards are missing, and it leans. */
 function gate(blows: number): ThingDef {
   const limb = (paint: Colour, from: Vec, to: Vec, wide: number) =>
@@ -825,6 +860,7 @@ export const models: ModelsLook = {
         },
       ],
     },
+    "clan-colours": clanColours(),
     "oak-gate": gate(3),
     "oak-gate-cracked": gate(2),
     "oak-gate-splintered": gate(1),

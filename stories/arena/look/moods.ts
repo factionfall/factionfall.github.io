@@ -405,7 +405,12 @@ const lent = {
   "drill-quicksand": places.quicksands,
   ...{ "old-well": places.springs, "king-dungeon": places.dungeon },
   ...{ "night-crossroads": places.crossroads, "king-armoury": places.arsenal },
-  ...{ "drill-escort": places.crossroads, "drill-pass": places.ramparts, "drill-gate": places.ramparts },
+  ...{
+    "drill-escort": places.crossroads,
+    "drill-pass": places.ramparts,
+    "drill-gate": places.ramparts,
+    "drill-colours": places["red-pit"],
+  },
   ...{ "drill-ferry": places["raft-lake"], "drill-lamp": places["mirror-hall"] },
   ...{ "drill-cage": places.dungeon, "drill-fence": places.moor },
   ...{ "drill-range": places.arsenal, "drill-thorns": places.garden },

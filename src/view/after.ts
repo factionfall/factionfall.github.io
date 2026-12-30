@@ -6,6 +6,7 @@ import { afterBoon } from "../core/battle/boons.ts";
 import { afterFreeing } from "../core/battle/captive.ts";
 import { withTerrain } from "../core/battle/closing.ts";
 import { afterFiring } from "../core/battle/engine.ts";
+import { afterLeaving, afterTaking } from "../core/battle/fetch.ts";
 import { cleared, withFire } from "../core/battle/fire.ts";
 import { circlesOf, leaderOf } from "../core/battle/goal.ts";
 import { driven } from "../core/battle/hive.ts";
@@ -147,6 +148,10 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
       return afterFlood(battle, event);
     case "raftsDrifted":
       return afterDrift(battle, event);
+    case "burdenTaken":
+      return afterTaking(battle, event);
+    case "burdenLeft":
+      return afterLeaving(battle, event);
     case "obstacleStruck":
       if (event.leaves === null) return battle;
       return { ...battle, obstacles: { ...battle.obstacles, [hexKey(event.hex)]: event.leaves } };
@@ -258,7 +263,9 @@ export function circlePlaces(battle: BattleState): { hexes: Hex[]; holder: Side 
   const placesOf = (keys: Iterable<HexKey>) => [...keys].flatMap((key) => board[key]?.hex ?? []);
   return [
     ...circlesOf(battle).map(({ hexes, lead }) => ({ hexes: placesOf(hexes), holder: leaderOf(lead) })),
-    ...(task?.kind === "escort" ? [{ hexes: placesOf(task.to), holder: task.side }] : []),
+    ...(task?.kind === "escort" || task?.kind === "fetch"
+      ? [{ hexes: placesOf(task.to), holder: task.side }]
+      : []),
     // Belongs to those who guard it
     ...(task?.kind === "raze" ? [{ hexes: placesOf(task.at), holder: otherSide(task.side) }] : []),
   ];

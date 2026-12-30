@@ -71,6 +71,7 @@ export const de = {
   "obstacle.wall": "Mauer",
   "obstacle.palisade": "Palisade",
   "obstacle.crates": "Kisten",
+  "obstacle.clan-colours": "Clanbanner",
   "obstacle.oak-gate": "Tor",
   "obstacle.oak-gate-cracked": "Angeschlagenes Tor",
   "obstacle.oak-gate-splintered": "Zersplittertes Tor",
@@ -297,6 +298,7 @@ export const de = {
   "map.drill-orchard": "Der Heilbaum",
   "map.drill-escort": "Der Weg um den Hügel",
   "map.drill-pass": "Die Lücke in der Mauer",
+  "map.drill-colours": "Das Lager der Orks",
   "map.drill-gate": "Das verschlossene Tor",
   "map.drill-pond": "Der Teich",
   "map.drill-frost": "Zwei Frosttöpfe",
@@ -353,6 +355,9 @@ export const de = {
   "battle.not-one-step": "Keinen Schritt zurück",
   "battle.not-one-step.lesson":
     "Sechs Orks gegen drei Zwerge: Das kann man nicht gewinnen, aber fünf Runden aushalten. Durch die Lücke kommen immer nur zwei auf einmal. Halte sie dicht, verteidige dich und gib dem Schild, der als Nächster getroffen wird.",
+  "battle.borrowed-colours": "Nur geliehen",
+  "battle.borrowed-colours.lesson":
+    "Du musst die Orks nicht besiegen, du willst nur ihr Banner. Stell dich daneben und nimm es auf, statt anzugreifen. Bring es dann auf eines der markierten Felder an deinem Rand. Fällt, wer es trägt, steht es wieder dort, und der Nächste kann es holen. Die anderen halten dir den Rücken frei.",
   "battle.knock-knock": "Klopf, klopf",
   "battle.knock-knock.lesson":
     "Das Tor muss fallen, mehr nicht. Wer daneben steht, kann darauf einschlagen statt auf einen Gegner: Nach drei Hieben ist es offen, und der Kampf ist gewonnen. Ein Pulverfass schafft es auf einmal, wenn es daneben hochgeht. Dafür muss der Weg dorthin frei sein.",

@@ -354,6 +354,10 @@ export type BattleEvent =
       readonly melted?: true;
       readonly covered?: true;
     }
+  /** What the battle is about: from now on the squad carries it. */
+  | { readonly type: "burdenTaken"; readonly squad: SquadId; readonly obstacle: string; readonly hex: Hex }
+  /** Nobody carries it any more: it stands here. */
+  | { readonly type: "burdenLeft"; readonly obstacle: string; readonly hex: Hex }
   /** With a blow, as something that `yields`. `leaves`: the obstacle that it is now. Null: an `obstacleBroken` follows. */
   | {
       readonly type: "obstacleStruck";

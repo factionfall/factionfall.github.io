@@ -151,6 +151,14 @@ export function groundAt(story: StoryPack, battle: BattleState, hex: Hex, going 
     ...(battle.task?.kind === "escort" && battle.task.to.includes(key)
       ? [t("field.arrival", { side: nameOf(battle.task.side) })]
       : []),
+    ...(battle.task?.kind === "fetch" && battle.task.to.includes(key)
+      ? [
+          t("field.fetch", {
+            side: nameOf(battle.task.side),
+            obstacle: storyText(story.texts, `obstacle.${battle.task.thing}`),
+          }),
+        ]
+      : []),
     ...(battle.task?.kind === "raze" && battle.task.at.includes(key)
       ? [t("field.raze", { side: nameOf(battle.task.side) })]
       : []),

@@ -383,9 +383,11 @@ Each faction is played by a person or by the AI, in any mix. Two ways to play to
   - **Hold out**: a side wins as soon as a number of rounds is over and somebody of theirs still stands. What falls or breaks at the end of the last round does not count any more.
   - **Break open** (`raze`): a side wins as soon as one of certain obstacles is gone, whoever has done it. Gates (`yields` of an obstacle, `core/battle/hew.ts`) stand in the way until then: whoever is beside one can strike it instead of an
     enemy, and it breaks after a fixed number of blows, however hard they are. A blast breaks it at once. So the way to the gate counts, not strength, and a keg is the shortcut.
+  - **Fetch** (`fetch`): a side wins as soon as one of its squads brings a banner (`carried` of an obstacle, `core/battle/fetch.ts`) to one of the marked fields. Whoever of that side is beside it can take it up instead of attacking, and walks and
+    fights with it as before. If they fall or change sides, it stands again there, or as near as somebody can stand: it is never lost. The others cannot take it, but they can stand around it and go for whoever carries it.
   - **On drawn boards** (`task` of a board): the guest comes as one more squad of the player and has to get to the four hexes in the middle of the other edge; or the player holds out for some rounds. Whoever comes along
     belongs to no army and is gone after the battle. Only one side has the task, so such a place is not even: it is on offer against the AI, not between two people, and has neither a circle nor captains nor reserves.
-  - The AI plays both sides of it: it keeps whoever is escorted out of reach of too many at once and goes for the guest of the others, and it comes at once where the others win by waiting. It gives up neither an escort nor a place that only has to be held.
+  - The AI plays both sides of it: it keeps whoever is escorted out of reach of too many at once and goes for the guest of the others, and it comes at once where the others win by waiting. It goes for the gate or the banner instead of routing everybody first. It gives up neither an escort nor anything it still can fulfil itself.
 - **Turncoats** (`turncoats` of a battle): certain defenders fight for the attackers as soon as a round begins, where they stand and as they are. The story says so before or while it happens. Whoever has fallen by then stays where they are.
 - **Captains** (`captains` of a board, `core/battle/captain.ts`): each side has one, and the battle is over as soon as one of them falls, whoever still stands. It is the strongest squad, with more shield than usual. A crown marks both, and their health is always in sight. The AI guards its own and goes for the other, and does not give up while one blow can decide it.
 - **Stones from the sky** (`strikes` of a board or a law, `core/battle/strikes.ts`): when a round ends, stones fall on some hexes, hurt whoever stands there and leave other ground. The hexes are marked a round before, so
@@ -404,7 +406,6 @@ Each faction is played by a person or by the AI, in any mix. Two ways to play to
   round before, the ring is marked and the card says so. It changes when a round begins and hurts at the end of a turn, so everybody has one turn to leave. In the end there is no safe place: a middle
   that stays only moves a long battle there.
   With `rage` every attack, every answer and that ground get harder with each round from then on, so that two strong sides cannot wait for each other.
-- **Goals other than wiping out**, not built yet: fetch a banner.
 - **Ask the ground:** a tap on a free hex tells its height, what a step costs, cover, harm, and what will happen there soon.
 - **Target:** 5–8 rounds, 3–8 minutes.
 - **Automatic:** during a battle anyone can hand their side to the AI and take it back at any time. It plays at the battle

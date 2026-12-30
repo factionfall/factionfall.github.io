@@ -199,6 +199,9 @@ export type ObstacleDef = {
   // Whoever stands next to it can strike it: then it is the obstacle `leaves`, or gone if that is missing. A blast breaks it at once,
   // however many blows are left
   readonly yields?: { readonly leaves?: string };
+  // A banner: in a battle about it (`fetch`) whoever stands next to it can take it up, if it is their side's task, and it stands again
+  // where they fall. Nothing breaks it. To all others it is only in the way
+  readonly carried?: true;
   // Made of wood: as soon as fire reaches its hex it burns down, and that hex and all around it are on fire like this
   readonly burns?: BurnDef;
   // Health that it costs whoever is shoved against it, also from right beside it. A shield helps, armour does not
@@ -828,6 +831,12 @@ export type BattleTaskDef =
       readonly kind: "raze";
       readonly side: "attacker" | "defender";
       readonly at: readonly { readonly column: number; readonly row: number }[];
+    }
+  // This side wins as soon as one of its squads brings the only obstacle of the map that is `carried` to one of these hexes
+  | {
+      readonly kind: "fetch";
+      readonly side: "attacker" | "defender";
+      readonly to: readonly { readonly column: number; readonly row: number }[];
     };
 // Needs the text "battle.<battle>.step.<id>"
 export type GuideStepDef = {

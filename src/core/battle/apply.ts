@@ -9,6 +9,7 @@ import { closeRing } from "./closing.ts";
 import { endOnGround } from "./current.ts";
 import { endShades } from "./darken.ts";
 import { startTurn } from "./effects.ts";
+import { putDown } from "./fetch.ts";
 import { endFires } from "./fire.ts";
 import { arrive } from "./gate.ts";
 import { countPoint } from "./goal.ts";
@@ -361,9 +362,10 @@ function settle(rules: Rules, start: BattleState, now: BattleState) {
   const faded = fadeCalled(broken.battle);
   const chased = swarmOn(rules, faded.battle);
   const out = surface(rules, chased.battle);
+  const left = putDown(rules, start, out.battle);
   return {
-    battle: out.battle,
-    events: [...broken.events, ...faded.events, ...chased.events, ...out.events],
+    battle: left.battle,
+    events: [...broken.events, ...faded.events, ...chased.events, ...out.events, ...left.events],
   };
 }
 

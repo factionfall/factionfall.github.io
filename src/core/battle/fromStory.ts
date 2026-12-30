@@ -3,9 +3,9 @@ import type { BattleDef, BattleSideDef, BattleTaskDef } from "../../story/types.
 import { fromOffset, hexKey } from "../hex.ts";
 import { readMap, readObstacles } from "../map.ts";
 import { seedRng } from "../rng.ts";
-import type { Rules } from "../rules.ts";
+import { obstacleDef, type Rules } from "../rules.ts";
 import type { Controller, Difficulty, FactionId, GameState } from "../state.ts";
-import { type Side, startBattle, type Task } from "./state.ts";
+import { type Obstacles, type Side, startBattle, type Task } from "./state.ts";
 
 export type BattleOptions = {
   readonly controllers: Readonly<Record<FactionId, Controller>>;
@@ -16,11 +16,16 @@ export type BattleOptions = {
 
 const PREFIX: Readonly<Record<Side, string>> = { attacker: "a", defender: "d" };
 
-function taskOf(def: BattleDef, task: BattleTaskDef): Task {
+function taskOf(rules: Rules, def: BattleDef, task: BattleTaskDef, obstacles: Obstacles): Task {
   if (task.kind === "hold") return task;
   const keysOf = (places: readonly { readonly column: number; readonly row: number }[]) =>
     places.map(({ column, row }) => hexKey(fromOffset(column, row)));
   if (task.kind === "raze") return { ...task, at: keysOf(task.at) };
+  if (task.kind === "fetch") {
+    const thing = Object.values(obstacles).find((id) => obstacleDef(rules, id).carried);
+    if (thing === undefined) throw new Error(`"${def.id}" has nothing to fetch`);
+    return { ...task, thing, to: keysOf(task.to), bearer: null };
+  }
   const { kind, side, to } = task;
   const squad = `${PREFIX[side]}${def[side].squads.length}`;
   return { kind, side, squad, to: keysOf(to) };
@@ -52,7 +57,7 @@ export function battleGame(
     obstacles: readObstacles(map),
     puzzle: def.puzzle,
     captains: def.captains,
-    task: def.task && taskOf(def, def.task),
+    task: def.task && taskOf(rules, def, def.task, readObstacles(map)),
     turncoats: def.turncoats && {
       round: def.turncoats.round,
       squads: def.turncoats.squads.map((position) => `${PREFIX.defender}${position + 1}`),

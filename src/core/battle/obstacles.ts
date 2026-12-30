@@ -11,6 +11,7 @@ import { dropBridges, heldBy } from "./bridge.ts";
 import { freeCaptive } from "./captive.ts";
 import { giveWayAt, isSlippery, poisoned, routed, struck } from "./effects.ts";
 import { afterFiring, boltPath, type EngineDef } from "./engine.ts";
+import { takeUp } from "./fetch.ts";
 import { ignite } from "./fire.ts";
 import { coverGround } from "./freeze.ts";
 import { hew } from "./hew.ts";
@@ -62,6 +63,7 @@ export function hitObstacle(
     tethers,
     mirrors,
     yields,
+    carried,
   } = def;
   const away = distance(squad.hex, hex);
   if (lever) return away === 1 ? pullLever(rules, battle, squad, { obstacle: id, hex, lever }) : "outOfRange";
@@ -76,6 +78,7 @@ export function hitObstacle(
     return away === 1
       ? turnMirror(rules, battle, squad, { obstacle: id, hex, leaves: mirrors.next })
       : "outOfRange";
+  if (carried) return away === 1 ? takeUp(battle, squad, { obstacle: id, hex }) : "outOfRange";
   if (yields)
     return away === 1 ? hew(battle, squad, { obstacle: id, hex, leaves: yields.leaves }) : "outOfRange";
   if (rides) {

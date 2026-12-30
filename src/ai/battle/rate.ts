@@ -17,7 +17,7 @@ import {
   type Squad,
 } from "../../core/battle/state.ts";
 import { strikesAt } from "../../core/battle/strikes.ts";
-import { isVital } from "../../core/battle/task.ts";
+import { isBearer, isVital } from "../../core/battle/task.ts";
 import { burnsWith } from "../../core/battle/weapon.ts";
 import { gustAt, gustHarm, holdsOut } from "../../core/battle/wind.ts";
 import { distance, type Hex, type HexKey, hexKey } from "../../core/hex.ts";
@@ -270,14 +270,16 @@ function outlook(
   const from = distances.numberOf(squad.hex);
   const idle = squad.stun === "coming";
   const speed = squad.sunk > 0 ? paceOf(rules, battle, squad) : usually;
-  // Whoever is escorted is the only one whom it helps to catch
-  const hunted = battle.task?.kind === "escort" && battle.task.side !== squad.side;
+  // Whoever is escorted, or carries what the battle is about, is the only one whom it helps to catch
+  const { task } = battle;
+  const hunted =
+    (task?.kind === "escort" || (task?.kind === "fetch" && task.bearer !== null)) && task.side !== squad.side;
   let threat = 0;
   let way = Number.MAX_SAFE_INTEGER;
   for (const target of standing) {
     if (target.side === squad.side) continue;
     const cost = wayTo(from, distances.numberOf(target.hex));
-    if (!hunted || isVital(battle, target)) way = Math.min(way, cost);
+    if (!hunted || isVital(battle, target) || isBearer(battle, target)) way = Math.min(way, cost);
     if (idle || cost > speed || target.ward > 0) continue;
     const left = target.health + target.shield;
     const damage = Math.max(1, attack - distances.profile(target.unit).armour) + burnsWith(squad);

@@ -37,6 +37,14 @@ const task = (it) => (p) => (p.battles[0].task = it);
 const boardTask = (it) => (p) => (p.boards[1].task = it);
 const obstacle = (it) => (p) => p.obstacles.push(it);
 const broken = {
+  "battle about a banner that is not there": [
+    task({ kind: "fetch", side: "attacker", to: [{ column: 0, row: 0 }] }),
+    /battle\.drill: .*has nothing to fetch/,
+  ],
+  "banner that rolls": [
+    obstacle({ id: "ball", carried: true, roll: 2 }),
+    /obstacle\.ball: a banner is only carried/,
+  ],
   "gate that never breaks": [
     obstacle({ id: "door", yields: { leaves: "door" } }),
     /obstacle\.door: a gate that never breaks/,

@@ -766,6 +766,8 @@ export const en = {
   "battle.spoils": "Taken from chests: {loot}. Yours as soon as you win.",
   "battle.reserves": "Coming in round {round} for {side}: {squads}",
   "battle.captains": "When a captain falls, the battle is decided.",
+  "battle.fetch": "{side} have to fetch it: {obstacle}",
+  "battle.fetchFree": "Nobody carries it yet",
   "battle.raze": "{side} have to break the gate open.",
   "battle.razeLeft": "Blows until then: {blows}",
   "battle.escort": "Once the one under escort arrives, the battle is decided.",
@@ -840,6 +842,9 @@ export const en = {
   "squad.captain": "captain",
   "squad.captainInfo": "♛ Captain: if they fall, their side has lost at once.",
   "squad.guest": "under escort",
+  "squad.bearer": "carries the goal",
+  "squad.bearerInfo":
+    "⚑ Carries what this is about: on a marked field their side wins at once. If they fall, it stands there again, and somebody else can take it up.",
   "squad.guestInfo": "⚑ Under escort: on a marked field their side wins at once. If they fall, it has lost.",
   "squad.reach": "Coloured hexes: where it can go next turn. Line: how far it can strike then.",
   "squad.ranged": "Ranged",
@@ -925,6 +930,7 @@ export const en = {
     "Circle: it belongs to whoever has more figures in it. Whoever holds more circles at the end of a round gets a point. {needed} points are the victory.",
   "field.circle":
     "Circle: whoever has more figures in it at the end of a round gets a point. {needed} points are the victory.",
+  "field.fetch": "Goal: once somebody arrives here with “{obstacle}”, {side} wins at once.",
   "field.raze": "Goal: once this is destroyed, {side} wins at once.",
   "field.arrival": "Destination: once the one under escort gets here, {side} wins at once.",
   "field.gives": "Holds once: whoever ends a turn here or is pushed here cracks it. The next one falls.",
@@ -954,6 +960,7 @@ export const en = {
   "obstacle.blast": "Goes off when hit: attack {attack}, radius {radius}",
   "obstacle.burns":
     "Made of wood: once fire reaches it, it burns down, and so do all hexes around it ({harm} health at the end of a turn)",
+  "obstacle.carried": "Whoever is to fetch it can take it up from beside it and carry it",
   "obstacle.yields": "Takes {blows} more blows from beside it, a blast destroys it at once",
   "obstacle.breaks": "A blast destroys it",
   "obstacle.bounces":
@@ -1107,6 +1114,8 @@ export const en = {
   "event.groundBroke": "{squad}: the ground breaks. {hexes} hexes become: {terrain}",
   "event.groundBurns": "{squad}: the ground breaks and burns, {hexes} hexes",
   "event.obstacleBurnt": "{obstacle} burns down",
+  "event.burdenTaken": "{squad} takes up: {obstacle}",
+  "event.burdenLeft": "{obstacle} stands on the board again.",
   "event.obstacleStruck": "{squad} strikes: {obstacle}",
   "event.obstacleBroken": "{obstacle} breaks",
   "event.leverPulled": "{squad}: pulls {obstacle}, {hexes} hexes change",
@@ -1168,6 +1177,7 @@ export const en = {
   "event.squadsTurned": "Changed sides: {squads}. Now for {side}.",
   "event.arrived": "{squad} has arrived.",
   "event.guestLost": "{squad} has fallen and will not arrive.",
+  "event.fetched": "{side} have done it: {obstacle} has arrived.",
   "event.razed": "{side}: the way is open.",
   "event.held": "{side} has held out.",
   "event.battleEnded": "Victory: {side}",
