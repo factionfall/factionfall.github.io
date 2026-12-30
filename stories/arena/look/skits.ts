@@ -3,6 +3,7 @@
 import type { SkitCue, SkitDef, SkitsLook } from "../../../src/story/skit.ts";
 import { cheers, does, drops, falls, getsUp, OUT, type Rest, run, stamps, unit, walk } from "./skitCues.ts";
 import { moreSkits } from "./skitsMore.ts";
+import { thingSkits } from "./skitsThings.ts";
 
 // Whoever hunts is hunted next, and the smallest one is the last
 const chase: SkitDef = {
@@ -318,5 +319,5 @@ const steps: SkitDef = {
 export const skits: SkitsLook = {
   ground: "grass",
   mood: "yard",
-  skits: [chase, keg, cure, shrunk, thief, dance, apple, steps, ...moreSkits],
+  skits: [chase, keg, cure, shrunk, thief, dance, apple, steps, ...moreSkits, ...thingSkits],
 };

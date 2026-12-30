@@ -1,5 +1,6 @@
 // What every scene of the title screen is made of. Half a stage is seen on phones up to about 5, whoever waits outside
 // stands at 9.
+import type { PuffDef } from "../../../src/story/effect.ts";
 import type { ActorDef, SkitCue } from "../../../src/story/skit.ts";
 
 export type Rest = Omit<SkitCue, "at" | "who">;
@@ -45,4 +46,8 @@ export const bounds = (
 export const becomes = (at: number, before: string, after: string): SkitCue[] => [
   { at, who: before, leaves: true },
   { at, who: after, enters: true },
+];
+/** Out of a pot, or out of whoever stood beside it. */
+export const cloud = (many: number): readonly PuffDef[] => [
+  { many, colours: ["#d4d6dc", "#8c9098"], size: [0.5, 1.4], lasts: 1300, thick: 60, out: 0.8, up: 0.8 },
 ];

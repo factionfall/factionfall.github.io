@@ -376,8 +376,8 @@ The next mixed ten (2026-12-30):
 - [x] Another one, with a place and a lesson: the bomb with a fuse (D172, D173)
 - [x] Plans and laws with them: traders and fuse lighters, open market and short fuse
 - [x] Puzzles with them: four with trading stones. A bomb goes off when the round ends, and a puzzle is over by then
-- [ ] Sounds for the new things
-- [ ] New scenes on the title screen
+- [x] Sounds of their own for fuse, bomb, smoke pot, hourglass and trading stone, worked out by a script
+- [x] New scenes on the title screen: four, with bomb, trading stone, hourglass and smoke pot
 - [ ] How long the AI thinks at every place, and the balance of all six factions
 
 **Exit:** does the maintainer want to play one more battle after each battle?

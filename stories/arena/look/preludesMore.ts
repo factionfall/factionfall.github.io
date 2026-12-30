@@ -1,12 +1,6 @@
 // More of what happens before the armies come, see preludes.ts: four with things that stand on a board now and then.
-import type { PuffDef } from "../../../src/story/effect.ts";
 import type { PreludeDef } from "../../../src/story/skit.ts";
-import { becomes, cheers, does, falls, getsUp, OUT, run, unit, walk } from "./skitCues.ts";
-
-/** Out of a pot, or out of whoever stood beside it. */
-const cloud = (many: number): readonly PuffDef[] => [
-  { many, colours: ["#d4d6dc", "#8c9098"], size: [0.5, 1.4], lasts: 1300, thick: 60, out: 0.8, up: 0.8 },
-];
+import { becomes, cheers, cloud, does, falls, getsUp, OUT, run, unit, walk } from "./skitCues.ts";
 
 // Three minutes, not one second more
 const softBoiled: PreludeDef = {

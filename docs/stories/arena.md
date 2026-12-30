@@ -509,9 +509,9 @@ smokes, colossi raise dust, a spark on the barrel says that it can burst. Bubble
 **Music** (`look/music.ts`): one piece for each faction. In the camp one's own is heard, in battle first that of the enemy, then one's own, in turn. Silence for the blow that
 decides, so that victory and defeat are heard.
 
-**Title screen** (`look/skits.ts`, `look/skitsMore.ts`): fifteen short scenes without words, about 12 seconds each. The chase (whoever hunts is hunted next), the keg (it does go off), the cure (healing hurts
+**Title screen** (`look/skits.ts`, `look/skitsMore.ts`, `look/skitsThings.ts`): nineteen short scenes without words, about 12 seconds each. The chase (whoever hunts is hunted next), the keg (it does go off), the cure (healing hurts
 the dead), the shrunk troll, the thief (takes the chest and its sleeping guard), the dance, the apple, the steps (the small one stamps loudest); since 0.39.0 the hiccups (out of the cauldron), the echo of a gong, the duel (and whoever heals it), the cage (one good turn),
-the cannonball (the world is round), the statues (nobody has moved) and the ball. A figure that is tapped jumps, at the third
+the cannonball (the world is round), the statues (nobody has moved) and the ball; since 1.21.0 the potato (a bomb nobody wants), the trade (the place of the other one is always better), the slow one with the hourglass, and the vanishing trick. A figure that is tapped jumps, at the third
 tap it falls over. When somebody heavy stamps, the letters of the name hop. Look at them: `npm run skits`.
 
 **Before a battle** (`look/preludes.ts`, animals and things in `look/animals.ts`, since 1.7.0): about once in ten battles somebody is on the field who has nothing to do with it, until
