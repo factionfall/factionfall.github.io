@@ -13,7 +13,8 @@ Starting this skill is the consent to commit, tag and push **this one release**.
 
 1. `git pull --ff-only`, `npm run check`, `npm run offline`, `npm run online`.
 2. Saves: can the new version load one from the last release (migration test green)? If not, no release.
-3. `npm version <kind> --no-git-tag-version`. `CHANGELOG.md`: new section `## X.Y.Z`, written for players, not from commit messages.
+3. `npm version <kind> --no-git-tag-version`. `CHANGELOG.md`: new section `## X.Y.Z – date`, written for players, not from commit messages, and the same
+   in German in `CHANGELOG.de.md`, point by point (a test compares them): the title screen shows it before an update.
 4. `git commit -m "chore(release): vX.Y.Z"`, `git tag vX.Y.Z`.
 5. `node scripts/agent/release-push.mjs`: pushes `main`, then the tag (only the tag deploys), waits for the workflow and for the new
    version on the live site. The workflow also makes the GitHub release with the server for all systems. Error = not released: fix the cause, run again.

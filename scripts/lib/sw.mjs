@@ -4,8 +4,8 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, sep } from "node:path";
 import { repoRoot } from "./cli.mjs";
 
-// The worker itself, and the file that only release-push.mjs asks for
-const NOT_STORED = new Set(["sw.js", "version.json"]);
+// The worker itself, the number of the live version, and what is new in it: stored they would tell about the installed one
+const NOT_STORED = new Set(["sw.js", "version.json", "changes.json"]);
 // Only for search engines, link previews and the install dialog: nobody needs them offline. The last two prove to
 // Google and Bing whose site this is
 const FOR_OTHERS =

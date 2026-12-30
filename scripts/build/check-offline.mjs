@@ -208,6 +208,12 @@ try {
       writeFileSync(join(site, "version.json"), JSON.stringify({ version: release }));
       return stampDist(site, release).version;
     };
+    const told = (text) => ({ intro: "", points: [`**${text}:** a point`] });
+    const change = (version, text) => ({ version, date: "", texts: { en: told(text), de: told(text) } });
+    writeFileSync(
+      join(site, "changes.json"),
+      JSON.stringify([change("99.0.0", "Newest"), change("98.0.0", "Skipped"), change("0.1.0", "Installed")]),
+    );
     const version = deploy("99.0.0");
     await send("Page.navigate", { url: "about:blank" });
     await send("Page.navigate", { url });
@@ -218,7 +224,15 @@ try {
       `navigator.serviceWorker.getRegistration().then((found) => found.update()).then(() => true, () => true)`,
     );
     await new Promise((later) => setTimeout(later, 1500));
-    const early = asked.filter((path) => path !== "sw.js" && path !== "version.json");
+    await evaluate(`document.querySelectorAll(".update button")[1].click()`);
+    await until(`document.querySelectorAll("dialog.changes[open] li strong").length > 0`);
+    const news = await evaluate(
+      `[...document.querySelectorAll("dialog.changes li strong")].map((one) => one.textContent).join(" ")`,
+    );
+    if (news !== "Newest: Skipped:") throw new Error(`What is new since the installed version: ${news}`);
+    await evaluate(`document.querySelector("dialog.changes button").click()`);
+    done("what is new: all versions after the installed one, and no older one");
+    const early = asked.filter((path) => !["sw.js", "version.json", "changes.json"].includes(path));
     const kept = await evaluate("caches.keys()");
     const same = [...kept].sort().join() === [...current].sort().join();
     if (early.length > 0 || !same) throw new Error(`Loaded unasked: ${early} ${kept}`);

@@ -18,6 +18,7 @@ import { moveIn } from "./moveIn.ts";
 import { stopMusic } from "./music.ts";
 import { networkCard } from "./network.ts";
 import { openOnslaught, openOnslaughtBattle } from "./onslaught.ts";
+import { loadChanges } from "./platform/changes.ts";
 import { installWay, isApplePhone, runsAsApp, startInstaller } from "./platform/install.ts";
 import { startMeter } from "./platform/meter.ts";
 import { broughtFrom } from "./platform/moved.ts";
@@ -36,6 +37,7 @@ import type { BattleDef, LadderDef, StoryIndexEntry, StoryPack } from "./story/t
 import { openTutorial } from "./tutorial.ts";
 import { type Opponent, opponentFrom, setupScreen } from "./ui/battle/setupScreen.ts";
 import { bookScreen } from "./ui/bookScreen.ts";
+import { changesDialog } from "./ui/changesDialog.ts";
 import { setVars } from "./ui/el.ts";
 import { keepPlace } from "./ui/keepPlace.ts";
 import { listenForKeys } from "./ui/keys.ts";
@@ -112,6 +114,12 @@ function showTitle(entries: readonly StoryIndexEntry[]): void {
     stories: entries,
     onLanguage,
     onUpdate: () => offline?.update(),
+    onChanges() {
+      const installed = import.meta.env.RELEASE;
+      const dialog = changesDialog(installed, () => loadChanges(installed));
+      app.append(dialog);
+      dialog.showModal();
+    },
     onInstall: () => installer.install(),
     onRefuseInstall() {
       writeSetting("install", String(today()));

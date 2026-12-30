@@ -9,6 +9,8 @@ export type TitleOptions = {
   readonly stories: readonly StoryIndexEntry[];
   readonly onLanguage: (language: Language) => void;
   readonly onUpdate: () => void;
+  /** Somebody wants to know first what the new version brings. */
+  readonly onChanges: () => void;
   readonly onInstall: () => void;
   readonly onRefuseInstall: () => void;
   /** The version that is running. */
@@ -45,6 +47,7 @@ export function titleScreen({
   stories,
   onLanguage,
   onUpdate,
+  onChanges,
   onInstall,
   onRefuseInstall,
   release,
@@ -63,6 +66,11 @@ export function titleScreen({
     "button",
     { class: "button", attrs: { type: "button" }, on: { click: onUpdate } },
     t("title.updateNow"),
+  );
+  const changes = el(
+    "button",
+    { class: "button", attrs: { type: "button" }, on: { click: onChanges } },
+    t("title.changes"),
   );
   const install = el("div", { class: "update install", attrs: { role: "status" } });
   const name = hoppingName("Factionfall");
@@ -115,7 +123,9 @@ export function titleScreen({
       if (news.textContent !== text) news.textContent = text;
       if (!news.isConnected) update.append(news);
       if (loading) change.remove();
-      else if (!change.isConnected) update.append(change);
+      else if (!change.isConnected) news.after(change);
+      // Also while it loads: that is the time to read
+      if (!changes.isConnected) update.append(changes);
     },
   };
 }
