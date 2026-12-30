@@ -302,32 +302,35 @@ export function boardText(rules, { board, obstacles, squads, goal }) {
     slips,
     floats,
     spouts,
+    sinks,
   }) =>
     moveCost === null
       ? "x"
-      : flows || slips || floats || spouts
-        ? ">"
-        : tosses || hangs
-          ? "_"
-          : guides
-            ? "/"
-            : leads
-              ? "@"
-              : grants
-                ? "*"
-                : mends
-                  ? "+"
-                  : gives
-                    ? "%"
-                    : fierce
-                      ? "!"
-                      : wet
-                        ? "w"
-                        : slippery
-                          ? "="
-                          : moveCost > 1
-                            ? "~"
-                            : ".";
+      : sinks
+        ? "s"
+        : flows || slips || floats || spouts
+          ? ">"
+          : tosses || hangs
+            ? "_"
+            : guides
+              ? "/"
+              : leads
+                ? "@"
+                : grants
+                  ? "*"
+                  : mends
+                    ? "+"
+                    : gives
+                      ? "%"
+                      : fierce
+                        ? "!"
+                        : wet
+                          ? "w"
+                          : slippery
+                            ? "="
+                            : moveCost > 1
+                              ? "~"
+                              : ".";
   const sides = new Map(squads.map(({ hex, side }) => [hexKey(hex), side[0]]));
   const rows = [];
   for (const [key, { hex, terrain, height }] of fields) {

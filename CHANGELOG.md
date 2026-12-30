@@ -2,6 +2,11 @@
 
 What changes for players, newest version first.
 
+## Unreleased
+
+- **Quicksand:** whoever ends a turn in it sinks. After the first turn they are slower, after the second they are stuck, after the third they are gone. A friend beside them can pull them out: just tap them.
+- **The quicksand**, a new place in free battles and in some battles of the league, and a lesson, "Lend a hand".
+
 ## 1.14.0 – 2026-12-30
 
 Watch your step, the ground is about to blow.

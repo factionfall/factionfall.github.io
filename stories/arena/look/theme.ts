@@ -34,6 +34,15 @@ export const theme = {
     },
     cinders: { fill: "#5a4548", line: "#2d2025", surface: "cobbles", other: "#7a4a3a", grows: ["stones"] },
     sand: { fill: "#d8b878", line: "#8b6a3e", surface: "drifted", other: "#c9a062", grows: ["pebbles"] },
+    // Wet and dark, so that nobody takes it for the sand around it
+    quicksand: {
+      fill: "#6b4f2c",
+      line: "#e8c88c",
+      texture: "ripples",
+      surface: "soft",
+      other: "#8a6a3c",
+      shiny: true,
+    },
     "red-sand": {
       fill: "#a9432f",
       line: "#ffb089",

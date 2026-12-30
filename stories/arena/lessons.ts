@@ -373,6 +373,18 @@ export const maps = [
       "g0 g0 g0 y0 y0 y0 y0 g0 g0 g0",
     ],
   },
+  // Four hexes wide: whoever is slow does not get through without help
+  {
+    id: "drill-quicksand",
+    legend: { d: "sand", y: "quicksand" },
+    rows: [
+      "d0 d0 d0 y0 y0 y0 y0 d0 d0 d0",
+      "d0 d0 d0 y0 y0 y0 y0 d0 d0 d0",
+      "d0 d0 d0 y0 y0 y0 y0 d0 d0 d0",
+      "d0 d0 d0 y0 y0 y0 y0 d0 d0 d0",
+      "d0 d0 d0 y0 y0 y0 y0 d0 d0 d0",
+    ],
+  },
   // Nobody climbs up there. Those at the foot of it take turns: one boils while the others are still
   {
     id: "drill-geyser",
@@ -1663,6 +1675,22 @@ export const lessons = [
     defender: {
       faction: "orcs",
       squads: [at("orcs.brawler", 7, 1), at("orcs.brawler", 7, 2), at("orcs.brawler", 7, 3)],
+    },
+  },
+  {
+    ...{ id: "lend-a-hand", map: "drill-quicksand", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [
+        at("humans.swordsman", 1, 1),
+        at("humans.swordsman", 1, 2),
+        at("humans.swordsman", 1, 3),
+        at("humans.crossbow", 0, 2),
+      ],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [at("orcs.brawler", 8, 1), at("orcs.thrower", 9, 2), at("orcs.brawler", 8, 3)],
     },
   },
   {

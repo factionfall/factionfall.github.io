@@ -588,6 +588,19 @@ export const boards = [
       { terrain: "thicket", count: [0, 1], size: [1, 2], columns: [3, 5] },
     ],
   },
+  // The short way is wider than one turn: go through it, wait for the enemy to do so, or walk around? The prize lies in the middle
+  {
+    id: "quicksands",
+    ...{ columns: 14, rows: 10, ground: "sand" },
+    features: [
+      { terrain: "quicksand", count: [1, 1], size: [6, 8], columns: [5, 6] },
+      { terrain: "quicksand", count: [1, 1], size: [2, 4], columns: [4, 5] },
+      { obstacle: "gong", count: [0, 1], columns: [4, 5] },
+      { obstacle: "lodestone", count: [0, 1], columns: [4, 5] },
+      { obstacle: "rocks", count: [1, 2], columns: [3, 6] },
+      { terrain: "dunes", count: [0, 1], size: [1, 2], columns: [3, 4] },
+    ],
+  },
   // Two ponds with a raft each, and a keg on it: who rides along, and who shoots first?
   {
     id: "raft-lake",
@@ -1329,6 +1342,7 @@ export const ladder = {
       "snow-slope",
       "raft-lake",
       "geyser-field",
+      "quicksands",
       "mirror-hall",
     ],
   },
@@ -1439,6 +1453,7 @@ export const ladder = {
           "snow-slope",
           "raft-lake",
           "geyser-field",
+          "quicksands",
           "mirror-hall",
         ],
         joins: [],
@@ -1534,6 +1549,7 @@ export const ladder = {
         "snow-slope",
         "raft-lake",
         "geyser-field",
+        "quicksands",
         "mirror-hall",
       ],
       joins: [],
@@ -1617,6 +1633,7 @@ export const ladder = {
         "snow-slope",
         "raft-lake",
         "geyser-field",
+        "quicksands",
         "mirror-hall",
       ],
       joins: [],

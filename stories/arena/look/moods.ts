@@ -270,6 +270,13 @@ const places = {
     sky: { above: "#9ccbe4", side: "#f0e4d0", below: "#4a5c4c", strength: 114 },
     air: [{ ...pollen, colours: ["#ffffff", "#e8f6d8"] }],
   },
+  // Low sun over a wide hollow, and nobody around who could help
+  quicksands: {
+    ...{ background: "#4a3420", haze: "#f0d8a8" },
+    sun: { colour: "#ffd898", from: [-16, 18, 10], strength: 112 },
+    sky: { above: "#d8c8a0", side: "#f4d0a0", below: "#6a5030", strength: 104 },
+    air: [sand],
+  },
   // Cold air over warm ground, and everything steams
   "geyser-field": {
     ...{ background: "#26384a", haze: "#d8e8ec" },
@@ -381,6 +388,7 @@ const lent = {
   },
   ...{ "drill-ropes": places.gorge, "drill-slope": places["snow-slope"] },
   "drill-geyser": places["geyser-field"],
+  "drill-quicksand": places.quicksands,
   ...{ "drill-ferry": places["raft-lake"], "drill-lamp": places["mirror-hall"] },
   ...{ "drill-cage": places.dungeon, "drill-fence": places.moor },
   ...{ "drill-range": places.arsenal, "drill-thorns": places.garden },

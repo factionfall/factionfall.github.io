@@ -57,6 +57,7 @@ export const en = {
   "terrain.deep-water": "Deep water",
   "terrain.raft-east": "Raft",
   "terrain.raft-west": "Raft",
+  "terrain.quicksand": "Quicksand",
   "terrain.geyser-east": "Geyser",
   "terrain.geyser-east-hot": "Boiling geyser",
   "terrain.geyser-west": "Geyser",
@@ -174,6 +175,7 @@ export const en = {
   "map.snow-slope": "The snowy slope",
   "map.raft-lake": "The lake with the rafts",
   "map.geyser-field": "The geyser field",
+  "map.quicksands": "The quicksand",
   "map.mirror-hall": "The hall of mirrors",
   "map.runes": "The field of runes",
   "map.quarry": "The quarry",
@@ -263,6 +265,7 @@ export const en = {
   "map.drill-slope": "Below the slope",
   "map.drill-ferry": "The raft",
   "map.drill-geyser": "The geyser",
+  "map.drill-quicksand": "The belt of sand",
   "map.drill-lamp": "The lamp",
   "map.drill-cage": "The dungeon yard",
   "map.drill-fence": "The wooden fence",
@@ -330,6 +333,9 @@ export const en = {
   "battle.snowed-under": "Snowed under",
   "battle.snowed-under.lesson":
     "Above the way lies loose snow, and the arrows show where it will slide. Strike the gong when the orcs are below it: the avalanche takes them along, over the edge.",
+  "battle.lend-a-hand": "Lend a hand",
+  "battle.lend-a-hand.lesson":
+    "The dark sand does not hold. Whoever ends a turn in it sinks and is slower afterwards, after the second turn they are stuck, after the third they are gone. Whoever stands beside a friend with firm ground next to them can pull them out: just tap them. You can also wait until the orcs are stuck in it.",
   "battle.going-up": "Going up",
   "battle.going-up.lesson":
     "Nobody gets up to the plateau on foot. The geysers in front of it are still for a round and boil in the next one (orange). Whoever is on one when that round ends flies the way its arrow points, which is up here. Put your dwarves on them in time.",

@@ -57,6 +57,7 @@ export const de = {
   "terrain.deep-water": "Tiefes Wasser",
   "terrain.raft-east": "Floß",
   "terrain.raft-west": "Floß",
+  "terrain.quicksand": "Treibsand",
   "terrain.geyser-east": "Geysir",
   "terrain.geyser-east-hot": "Brodelnder Geysir",
   "terrain.geyser-west": "Geysir",
@@ -175,6 +176,7 @@ export const de = {
   "map.snow-slope": "Der Schneehang",
   "map.raft-lake": "Der See mit den Flößen",
   "map.geyser-field": "Das Geysirfeld",
+  "map.quicksands": "Der Treibsand",
   "map.mirror-hall": "Der Spiegelsaal",
   "map.runes": "Das Runenfeld",
   "map.quarry": "Der Steinbruch",
@@ -264,6 +266,7 @@ export const de = {
   "map.drill-slope": "Unter dem Hang",
   "map.drill-ferry": "Das Floß",
   "map.drill-geyser": "Der Geysir",
+  "map.drill-quicksand": "Der Sandgürtel",
   "map.drill-lamp": "Die Lampe",
   "map.drill-cage": "Der Kerkerhof",
   "map.drill-fence": "Der Holzzaun",
@@ -331,6 +334,9 @@ export const de = {
   "battle.snowed-under": "Unter Schnee",
   "battle.snowed-under.lesson":
     "Über dem Weg liegt loser Schnee, die Pfeile zeigen, wohin er rutscht. Schlag den Gong, wenn die Orks darunter sind: Die Lawine reißt sie mit, bis über die Kante.",
+  "battle.lend-a-hand": "Reich mir die Hand",
+  "battle.lend-a-hand.lesson":
+    "Der dunkle Sand trägt nicht. Wer darin einen Zug beendet, sinkt ein und geht danach langsamer, nach dem zweiten Zug steckt er fest, nach dem dritten ist er weg. Wer an festem Boden steht, kann einen Verbündeten neben sich herausziehen: einfach antippen. Du kannst auch warten, bis die Orks darin stecken.",
   "battle.going-up": "Aufwärts",
   "battle.going-up.lesson":
     "Zu Fuß kommt niemand auf das Plateau. Die Geysire davor sind eine Runde lang still und brodeln in der nächsten (orange). Wer am Ende dieser Runde darauf steht, fliegt in Pfeilrichtung, hier nach oben. Stell deine Zwerge rechtzeitig darauf.",

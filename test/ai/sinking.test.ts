@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { chooseBattleCommand } from "../../src/ai/battle/choose.ts";
-import { sinkingAway } from "../../src/ai/battle/quicksand.ts";
+import { sinkingAway } from "../../src/ai/battle/sinking.ts";
 import { applyBattle } from "../../src/core/battle/apply.ts";
 import { sinkingNow } from "../../src/core/battle/sink.ts";
 import { type BattleState, findSquad, isStanding, type Squad } from "../../src/core/battle/state.ts";

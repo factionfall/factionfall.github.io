@@ -52,6 +52,13 @@ const spout: PuffDef[] = [
     ...{ from: [0.4, 0.2], out: 0.8, up: 2.6 },
   },
 ];
+// Air that comes up out of quicksand: slow, or it would look like water
+const seeps: PuffDef[] = [
+  {
+    ...{ many: 3, colours: ["#caa66a", "#a88450"], size: [0.12, 0.34], lasts: 2600, thick: 70 },
+    ...{ from: [0.7, 0.02], up: 0.12 },
+  },
+];
 const gate = (colours: readonly Colour[]): PuffDef[] => [
   {
     ...{ many: 16, colours, size: [0.32, 0.08], lasts: 1500, glows: true },
@@ -383,6 +390,7 @@ export const effects: EffectsLook = {
   ],
   // Light that rises from the ring and turns: seen from every side that this is a way
   grounds: {
+    quicksand: seeps,
     ...{ "geyser-east": wisps, "geyser-west": wisps, "geyser-east-hot": bubbles, "geyser-west-hot": bubbles },
     ...{ "stream-east": foam, "stream-west": foam, "stream-up": foam, "stream-down": foam },
     "moon-gate": gate(["#efe6ff", "#a184ff", "#5a3fd0"]),

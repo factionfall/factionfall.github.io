@@ -89,9 +89,10 @@ export class Squads {
       one.figure.body.visible = true;
       one.figure.body.position.copy(place);
       this.flags.show(squad.id, place, flagOf(battle, motion, squad), this.options.angle());
-      one.foot.visible = squad.health > 0 || act?.clip !== "fall";
+      one.foot.visible = moving?.foot !== null && (squad.health > 0 || act?.clip !== "fall");
       // On the ground, however deep somebody has sunk into it
-      one.foot.position.copy(place).setY(place.y + depthOf(squad) * STEP + 0.05);
+      const foot = moving?.foot ? spaceOf(moving.foot).y : place.y + depthOf(squad) * STEP;
+      one.foot.position.copy(place).setY(foot + 0.05);
       const goal = act?.towards
         ? headingTo(spot, act.towards)
         : act?.clip === "move" && motion

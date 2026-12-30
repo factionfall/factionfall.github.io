@@ -18,7 +18,7 @@
 //          --plan     the enemies always come with this plan, by its id
 //          --heirlooms   the army takes heirlooms: "any", or the id of the one it prefers
 //          --place    every battle at this place, by the id of its board
-//          --boards   only show the boards as text, nothing is played: . ground, ^ hill, ~ slow, = slippery, w wet, ! fierce, + heals, * gift, % gives way, @ gate, > current, slope, raft or geyser, / rails, _ seesaw or bridge, o circle, x closed, a d squads, capitals obstacles
+//          --boards   only show the boards as text, nothing is played: . ground, ^ hill, ~ slow, = slippery, w wet, ! fierce, + heals, * gift, % gives way, s quicksand, @ gate, > current, slope, raft or geyser, / rails, _ seesaw or bridge, o circle, x closed, a d squads, capitals obstacles
 //          --seconds  no new battles after this time; the output says how many are missing
 // Example: npm run ladder -- --steps 12 --faction dwarves
 // Output:  one line per battle: won, rounds, the longest, squads left, slowest command; one line per faction

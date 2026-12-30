@@ -80,6 +80,8 @@ export const terrain = [
   { id: "geyser-east-hot", moveCost: 1, spouts: { to: 0, next: "geyser-east", blows: true } },
   { id: "geyser-west", moveCost: 1, spouts: { to: 3, next: "geyser-west-hot" } },
   { id: "geyser-west-hot", moveCost: 1, spouts: { to: 3, next: "geyser-west", blows: true } },
+  // Three turns, and it swallows whoever is still there. Nobody walks more slowly at first: it is wide that makes it dangerous
+  { id: "quicksand", moveCost: 1, sinks: 2 },
   // Where a stone has come down: slow, but whoever crouches in it is harder to hit
   { id: "crater", moveCost: 2, cover: 25 },
   // Where the arena closes in (`closing` in arenas.ts)

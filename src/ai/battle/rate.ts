@@ -24,8 +24,8 @@ import { distance, type Hex, type HexKey, hexKey } from "../../core/hex.ts";
 import { type Rules, terrainDef } from "../../core/rules.ts";
 import type { Distances, Profile } from "./distances.ts";
 import { landings, nearer, perils } from "./perils.ts";
-import { sinkingAway } from "./quicksand.ts";
 import { tossHarm } from "./seesaws.ts";
+import { sinkingAway } from "./sinking.ts";
 
 /** More than everything else together. */
 const VICTORY = 1_000_000;

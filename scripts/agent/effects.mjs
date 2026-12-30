@@ -4,7 +4,7 @@
 //
 // Usage:   npm run effects -- [hit shot barrel …] [--story arena] [--by humans.archmage.3] [--on orcs.brawler]
 //          [--times 0.2,0.36,0.5,0.75] [--terrain grass] [--place powder,yard] [--detail rich|plain] [--zoom 1.4] [--size 380x260] [--out tmp/effects.png]
-// Scenes:  hit block shot blast barrel spill storm frost oil lodestone boulder cart heal shield poison rout walk surrender rest fire trap crash engine boom spin flood bounce toss bees topple banner raise stun summon scare darken dark ignite chill broken (--by a boss). Missing: hit shot barrel heal shield poison
+// Scenes:  hit block shot blast barrel spill storm frost oil lodestone boulder cart heal shield poison rout walk surrender rest fire trap crash engine boom spin flood bounce toss bees sink sinkpull sinkgone topple banner raise stun summon scare darken dark ignite chill broken (--by a boss). Missing: hit shot barrel heal shield poison
 //          With --place: one row for each scene in the light and on the ground of each of these maps
 // Output:  path of the picture
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -103,7 +103,10 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
         const geyser =
           onGeyser &&
           pack.terrain.find(({ spouts }) => spouts?.to === 0 && !spouts.blows === (column === 2)).id;
+        const sandy =
+          name.startsWith("sink") && column > 1 && column < 5 && pack.terrain.find(({ sinks }) => sinks).id;
         const special =
+          sandy ||
           geyser ||
           afloat ||
           seesaw ||
@@ -337,6 +340,14 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
           moves: [{ id: "d1", from: goal, to: fromOffset(4, 2) }],
         },
       ],
+      sink: [{ type: "squadSank", squad: "d1", sunk: 2, lost: false }],
+      sinkgone: [
+        { type: "squadSank", squad: "d1", sunk: 3, lost: true },
+        { type: "squadRouted", squad: "d1" },
+      ],
+      sinkpull: [
+        { ...{ type: "squadRescued", squad: "a1", target: "d1" }, from: goal, to: fromOffset(1, 2) },
+      ],
       raft: [
         {
           type: "raftsDrifted",
@@ -422,6 +433,8 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
         poison: { damage: 2, turns: 2 },
         ...(name === "stun" && { stun: "coming" }),
         ...(name === "bees" && { swarm: 3 }),
+        ...(name === "sink" && { sunk: 1 }),
+        ...((name === "sinkgone" || name === "sinkpull") && { sunk: 2 }),
       },
     };
     const obstacles = name === "barrel" || name === "rest" ? { [hexKey(barrel)]: obstacle } : {};

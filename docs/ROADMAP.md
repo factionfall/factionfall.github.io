@@ -350,7 +350,7 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] Room in the code: 324 of 350 KB, 345 before (D154). A new rule now counts once instead of twice
 - [x] Dark elves in the misty moor win 20 % there. Decided by the maintainer on 2026-12-30: it stays, a place need not suit everybody
 - [x] Geysers (D156), the geyser field and a lesson. Chosen by the maintainer on 2026-12-30. No puzzle: they blow once a round is over, which a puzzle does not have
-- [ ] Quicksand: whoever ends a turn in it sinks, slower at first, then stuck, then lost, and a friend beside them can pull them out. With a place and a lesson. Chosen by the maintainer on 2026-12-30
+- [x] Quicksand (D157): whoever ends a turn in it sinks, slower at first, then stuck, then lost, and a friend beside them can pull them out. With a place and a lesson. Chosen by the maintainer on 2026-12-30
 - [ ] Plans and laws with geysers and quicksand
 
 **Exit:** does the maintainer want to play one more battle after each battle?

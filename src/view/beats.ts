@@ -37,6 +37,9 @@ export type Act = {
   readonly towards: Spot | null;
 };
 
+/** `foot`: the mark of their side, if it is not where they are. Null: it has gone. */
+type Placed = { readonly at: Spot; readonly alpha: number; readonly foot?: Spot | null };
+
 /** One moment of a beat. */
 export type Frame = {
   /** The beat it belongs to, and from 0 to 1 how much of it is over. */
@@ -44,7 +47,7 @@ export type Frame = {
   readonly time: number;
   readonly battle: BattleState;
   /** Squads that are not at rest: where they are now, and how visible. */
-  readonly squads: ReadonlyMap<SquadId, { readonly at: Spot; readonly alpha: number }>;
+  readonly squads: ReadonlyMap<SquadId, Placed>;
   /** Whoever is not in here just stands there. */
   readonly acts: ReadonlyMap<SquadId, Act>;
   /** Something on its way to a target. */
@@ -283,7 +286,7 @@ function durationOf(event: BattleEvent): number {
 export function frameOf(beat: Beat, time: number): Frame {
   const { before, after, events, labels } = beat;
   const landed = time >= IMPACT;
-  const squads = new Map<SquadId, { at: Spot; alpha: number }>();
+  const squads = new Map<SquadId, Placed>();
   const placeOf = (hex: Hex) => spotOf(hex, before.board[hexKey(hex)]?.height ?? 0);
   const depthAt = (battle: BattleState, id: SquadId) => depthOf(findSquad(battle, id));
   const centreOf = (id: SquadId) => lowered(placeOf(hexOf(before, id)), depthAt(before, id));
@@ -357,9 +360,11 @@ export function frameOf(beat: Beat, time: number): Frame {
         break;
       case "squadSank": {
         const [from, to] = [depthAt(before, event.squad), depthAt(after, event.squad)];
-        const at = lowered(placeOf(hexOf(before, event.squad)), from + (to - from) * eased(time));
-        squads.set(event.squad, { at, alpha: 1 });
-        acts.set(event.squad, { clip: "hurt", time, towards: null });
+        const ground = placeOf(hexOf(before, event.squad));
+        const at = lowered(ground, from + (to - from) * eased(time));
+        // The mark of their side stays on top, and goes with them
+        squads.set(event.squad, { at, alpha: 1, foot: event.lost && landed ? null : ground });
+        acts.set(event.squad, { clip: "hurt", time: startled(time), towards: null });
         break;
       }
       case "squadRescued": {
@@ -369,7 +374,7 @@ export function frameOf(beat: Beat, time: number): Frame {
           at: { ...way, height: way.height + ARC * 4 * time * (1 - time) },
           alpha: 1,
         });
-        acts.set(event.target, { clip: "hurt", time, towards: null });
+        acts.set(event.target, { clip: "hurt", time: startled(time), towards: null });
         acts.set(event.squad, { clip: "kick", time, towards: placeOf(event.from) });
         break;
       }
@@ -668,6 +673,9 @@ function between(from: Spot, to: Spot, part: number): Spot {
 
 /** Slow at the beginning and at the end. */
 export const eased = (time: number): number => time * time * (3 - 2 * time);
+
+/** The end of a hit without the blow: nobody has struck them. */
+const startled = (time: number): number => 0.35 + 0.65 * time;
 
 /** Falling out of sight. */
 const sunk = (spot: Spot, time: number): Spot => lowered(spot, 16 * Math.max(0, time) ** 2);
