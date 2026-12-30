@@ -12,14 +12,17 @@ const MAX_ROUNDS = 30;
 /**
  * Every pairing `games` times from either side. Both battles of such a pair share place, size and seed, so neither the
  * board nor the first turn favours a faction. Game by game: whoever stops early has still played all pairings equally often.
+ * `against`: only the pairing of `faction` with this one.
  */
-export function peopleJobs(def, { games, seed, sizes, faction }) {
+export function peopleJobs(def, { games, seed, sizes, faction, against }) {
   const known = (def.free ?? []).map(({ id }) => id);
   for (const size of sizes) if (!known.includes(size)) throw new Error(`Unknown size "${size}": ${known}`);
   const factions = Object.keys(def.armies);
-  if (faction && !factions.includes(faction)) throw new Error(`Unknown faction "${faction}"`);
+  for (const one of [faction, against])
+    if (one && !factions.includes(one)) throw new Error(`Unknown faction "${one}"`);
+  if (against && (!faction || faction === against)) throw new Error("A pairing needs two factions");
   const pairs = factions.flatMap((one, index) => factions.slice(index + 1).map((two) => [one, two]));
-  const wanted = pairs.filter((pair) => !faction || pair.includes(faction));
+  const wanted = pairs.filter((pair) => [faction, against].every((one) => !one || pair.includes(one)));
   // Each place once before one comes again, and in another order for another seed
   const places = createRng(seedRng(seed, "peoples")).shuffled(freePlaces(def));
   return Array.from({ length: games }, (_, game) => ({

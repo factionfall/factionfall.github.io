@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // peoples – the factions of a ladder against each other, AI against AI with the same roles on both sides: who wins how often?
 //
-// Usage:   npm run peoples -- [--story arena] [--games 8] [--faction dwarves] [--sizes skirmish,fray] [--level normal] [--tune dwarves.health=+8%] [--seed 1] [--seconds 120]
+// Usage:   npm run peoples -- [--story arena] [--games 8] [--faction dwarves] [--against orcs] [--sizes skirmish,fray] [--level normal] [--tune dwarves.health=+8%] [--seed 1] [--seconds 120]
 //          --games    how often each pairing meets from either side, so it is twice as many battles
 //          --faction  only the pairings of this one: enough to try values for it, and three times as fast
+//          --against  with --faction: only this one pairing, to be sure about it
 //          --sizes    of the free battles of the ladder, in turn
 //          --tune     other values for this run, more than once if needed: a faction, a kind or a form, in percent or added,
 //                     as in dwarves.axeman.speed=+1 or humans.guard.abilities.0.reload=+1
@@ -40,6 +41,7 @@ async function main() {
       story: { type: "string", default: "arena" },
       games: { type: "string", default: "8" },
       faction: { type: "string" },
+      against: { type: "string" },
       sizes: { type: "string", default: "skirmish,fray" },
       level: { type: "string", default: "normal" },
       tune: { type: "string", multiple: true, default: [] },
@@ -60,6 +62,7 @@ async function main() {
     seed: Number(values.seed),
     sizes: values.sizes.split(","),
     faction: values.faction,
+    against: values.against,
   });
   const until = Date.now() + Number(values.seconds) * 1000;
   const data = { dir, jobs, level: values.level, tune: values.tune, until, counted: values.count.split(",") };

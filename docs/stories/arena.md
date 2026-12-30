@@ -426,8 +426,8 @@ Measured on 2026-12-27, percent won:
 The 28 % of the dark elves were mostly the seed: 53 % in 160 battles with another one, 48 % in 450 in the same eight places with other boards, 45 % in 287 in the three new places, so 46 % in 977. No value was changed. But the place matters much for them:
 73 % at the brink and 66 % on the heights, 32 % in the quarry and 20 % in the misty moor (50 to 60 battles each), where their archers see nobody.
 
-In the last row the humans had 39 % after those four seeds and 52 % in 189 battles of their own with two others, so no value was changed. Orcs win about 69 % against humans (some 60 battles, ±12), a little more than the goal for a pairing: the first
-one to look at when it is measured again.
+In the last row the humans had 39 % after those four seeds and 52 % in 189 battles of their own with two others, so no value was changed. Orcs seemed to win 69 % against humans (some 60 battles).
+Measured again with nothing but this pairing (`--against`): 61 % of 129, 63 % of all 215 (±7), at the edge of the goal, so no value was changed.
 
 With the four rules after 1.12.0 no value was changed either: single seeds gave the dark elves 58, 53 and 25 % and the demons 39, 53 and 48 %, all three together stay within the goal.
 
@@ -523,7 +523,7 @@ Asked for by the maintainer on 2026-12-27: the factions share nearly all abiliti
 what is there, because two abilities for each fighter stay the limit. One small package for each row, measured with `npm run peoples` before and after, and the AI has to understand it first.
 Puzzles and exercises are checked again each time. Built so far: both rows of the dwarves, the vampire (necromancers 51 % instead of 52 %, 200 battles each, ±7) and the battle rage
 (orcs 51 % instead of 48 %; 55 % before all of them got 4 % less health). The others came together and were evened out together (table in §3): one after the other, each had
-moved those before it. The AI darkens and scares rarely, in fewer than one battle of ten: what these two are worth in good hands only people can show.
+moved those before it. The AI darkened and scared rarely at first; since `BEYOND` in `src/ai/battle/choose.ts` it does so in every other battle.
 
 | Faction | Its own | What keeps it fair |
 |---|---|---|

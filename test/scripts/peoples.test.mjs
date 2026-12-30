@@ -19,6 +19,13 @@ test("every pairing from either side, on the same place", () => {
   assert.equal(dwarves.length, 2 * 5 * 2);
   assert.ok(dwarves.every(({ own, other }) => [own, other].includes("dwarves")));
   assert.throws(() => peopleJobs(ladder, { ...usual, faction: "elves" }), /Unknown faction/);
+  const pairing = peopleJobs(ladder, { ...usual, faction: "dwarves", against: "orcs" });
+  assert.deepEqual(
+    new Set(pairing.map(({ own, other }) => [own, other].sort().join())),
+    new Set(["dwarves,orcs"]),
+  );
+  assert.equal(pairing.length, 2 * usual.games);
+  assert.throws(() => peopleJobs(ladder, { ...usual, against: "orcs" }), /two factions/);
   assert.throws(() => peopleJobs(ladder, { ...usual, sizes: ["huge"] }), /Unknown size/);
 });
 

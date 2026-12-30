@@ -367,6 +367,19 @@ A mixed ten, chosen by the maintainer on 2026-12-30:
 - [x] New scenes before a battle: four, with hourglass, smoke pot, banner and boulder
 - [x] The AI and the balance of all six factions once more: 46 to 57 %, no value changed; in the war camp the AI thinks a fifth as long
 
+The next mixed ten (2026-12-30):
+
+- [x] Orcs against humans, measured alone (`npm run peoples -- --faction orcs --against humans`): 63 %, within the goal, no value changed
+- [x] The AI turns an hourglass a third as often and is as strong as before
+- [ ] Puzzles of the day that were missed can be made up for
+- [ ] A new thing on the board, with a place and a lesson
+- [ ] Another one, with a place and a lesson
+- [ ] Plans and laws with them
+- [ ] Puzzles with them
+- [ ] Sounds for the new things
+- [ ] New scenes on the title screen
+- [ ] How long the AI thinks at every place, and the balance of all six factions
+
 **Exit:** does the maintainer want to play one more battle after each battle?
 
 ## Phase 6 – Story: a campaign for the Arena
