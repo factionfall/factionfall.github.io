@@ -258,6 +258,7 @@ export const de = {
   "riddle.changeSure": "Eigenes Rätsel ersetzen?",
   "riddle.solved": "✓ Gelöst!",
   "battle.puzzle": "Rätsel: Besiege alle in dieser Runde",
+  "battle.puzzleTask": "Rätsel: Schaff es in dieser Runde",
   "battle.puzzleLeft": "noch {count} am Zug",
   "watch.title": "Kampf ansehen",
   "watch.save": "Kampf als Datei",

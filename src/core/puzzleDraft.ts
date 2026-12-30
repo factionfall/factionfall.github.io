@@ -33,8 +33,9 @@ export function emptyDraft(rules: Rules, def: LadderDef): PuzzleDraft {
   };
 }
 
-/** A puzzle of the story to begin with, null if it has another size or somebody whom nobody can choose. */
+/** A puzzle of the story to begin with, null if it has another size, a task or somebody whom nobody can choose. */
 export function draftOf(rules: Rules, def: LadderDef, battle: BattleDef): PuzzleDraft | null {
+  if (battle.task) return null;
   const map = rules.maps.find(({ id }) => id === battle.map);
   const tokens = map?.rows.map((row) => row.split(" ")) ?? [];
   if (!map || tokens.length !== ROWS || tokens.some((row) => row.length !== COLUMNS)) return null;

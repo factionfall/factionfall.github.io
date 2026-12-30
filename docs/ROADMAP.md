@@ -363,7 +363,7 @@ A mixed ten, chosen by the maintainer on 2026-12-30:
 - [x] A new thing on the board, with a place and a lesson: the smoke pot
 - [x] Another one, with a place and a lesson: the hourglass, which reverses the order (D171)
 - [x] Plans and laws with them: smokers and clockmakers, thick air and borrowed time. None with a gate or a banner: a law holds for both sides
-- [ ] New puzzles
+- [x] New puzzles: three with a gate, and the search finds more (`npm run puzzles -- --gate`)
 - [x] New scenes before a battle: four, with hourglass, smoke pot, banner and boulder
 - [ ] The AI and the balance of all six factions once more
 

@@ -6,6 +6,7 @@ import { puzzleCode, readPuzzle } from "../../src/core/puzzleCode.ts";
 import {
   clearAt,
   draftGame,
+  draftOf,
   emptyDraft,
   isPlayable,
   MOST,
@@ -41,6 +42,22 @@ test("a built puzzle can be played and won in one round", () => {
   const after = applyBattle(mini, battle, blow);
   assert.ok(after.ok);
   assert.equal(after.battle.winner, "attacker");
+});
+
+test("a puzzle with a task is no pattern: what is built is always about routing everybody", () => {
+  const legend = { a: mini.terrain.find(({ moveCost }) => moveCost !== null)?.id ?? assert.fail() };
+  const map = { id: "drawn", legend, rows: Array(6).fill(Array(8).fill("a0").join(" ")) };
+  const rules = { ...mini, maps: [...mini.maps, map] };
+  const side = (faction: string, unit: string, column: number) => ({
+    ...{ faction, squads: [{ unit, column, row: 0 }] },
+  });
+  const battle = {
+    ...{ id: "one", map: "drawn", puzzle: true as const },
+    ...{ attacker: side(own, fighter, 1), defender: side(other, foe, 3) },
+  };
+  assert.ok(draftOf(rules, def, battle));
+  const task = { kind: "raze", side: "attacker", at: [{ column: 5, row: 0 }] } as const;
+  assert.equal(draftOf(rules, def, { ...battle, task }), null);
 });
 
 test("whatever cannot stand somewhere goes, and two never share a place", () => {

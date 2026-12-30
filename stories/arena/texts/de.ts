@@ -753,6 +753,9 @@ export const de = {
   "map.riddle-pull-me-out-place": "Zieh mich raus",
   "map.riddle-all-for-one-place": "Einer für alle",
   "map.riddle-nick-of-time-place": "In letzter Sekunde",
+  "map.riddle-cold-delivery-place": "Kalte Lieferung",
+  "map.riddle-relay-place": "Staffellauf",
+  "map.riddle-kind-regards-place": "Mit besten Grüßen",
   "battle.riddle-one-stone": "Ein Stein, drei Dämonen",
   "battle.riddle-one-stone.lesson":
     "Zwei von ihnen sind stark. Weck den Stein zuerst, dann sieh nach, wer jetzt vor einem Loch steht.",
@@ -846,6 +849,15 @@ export const de = {
   "battle.riddle-nick-of-time": "In letzter Sekunde",
   "battle.riddle-nick-of-time.lesson":
     "Drei Gegner, und der Einzige, der mehrere trifft, steckt bis zum Bauch im Sand.",
+  "battle.riddle-cold-delivery": "Kalte Lieferung",
+  "battle.riddle-cold-delivery.lesson":
+    "Das Tor hält zwei Schläge aus, und ihr seid nur zu zweit. Das Fass kennt einen kürzeren Weg.",
+  "battle.riddle-relay": "Staffellauf",
+  "battle.riddle-relay.lesson":
+    "Einer allein stößt das Fass nicht weit genug. Die Gegner dürfen stehen bleiben, das Tor nicht.",
+  "battle.riddle-kind-regards": "Mit besten Grüßen",
+  "battle.riddle-kind-regards.lesson":
+    "Das Tor steht in der Ecke, das Fass liegt in der Mitte. Wer stößt zuerst, und von wo?",
   "doctrine.trappers": "Fallensteller",
   "doctrine.trappers.info":
     "Sie bringen Stacheln mit und wollen dich hineinstoßen. Halte Abstand, oder stoß zuerst.",

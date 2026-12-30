@@ -251,6 +251,7 @@ export const en = {
   "riddle.changeSure": "Replace your own puzzle?",
   "riddle.solved": "✓ Solved!",
   "battle.puzzle": "Puzzle: beat them all in this round",
+  "battle.puzzleTask": "Puzzle: get it done in this round",
   "battle.puzzleLeft": "{count} still to act",
   "watch.title": "Watch a battle",
   "watch.save": "Battle as a file",

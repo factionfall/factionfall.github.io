@@ -216,9 +216,9 @@ const doesSomething = ({ moveCost, cover, ...more }) => Object.keys(more).length
 /**
  * Other squads on this map, and its obstacles in other places. `pack` has only this map. `must`: a unit of the player.
  * `kinds`: these obstacles instead of its own, so that any ground can be tried with anything on it. `needs`: events without which
- * the enemies cannot lose as much.
+ * the enemies cannot lose as much. `gate`: breaking this obstacle is enough, so the enemies are as healthy as ever.
  */
-export function candidate(rules, id, seed, most, { must, kinds, needs = [] }) {
+export function candidate(rules, id, seed, most, { must, kinds, needs = [], gate }) {
   const rng = createRng(seedRng(seed, "puzzle"));
   const map = rules.maps.find((one) => one.id === id);
   const fields = [...readMap(map).values()].map(({ hex, terrain }) => ({ ...toOffset(hex), terrain }));
@@ -264,6 +264,9 @@ export function candidate(rules, id, seed, most, { must, kinds, needs = [] }) {
     obstacle: wanted[index],
     ...placeOf(wanted[index], index),
   }));
+  // At the far end, with everybody in between who does not want it to fall
+  const goal = gate && take(({ column }) => column >= columns - 2);
+  if (goal) obstacles.push({ obstacle: gate, ...goal });
   const factions = rng.shuffled(Object.keys(rules.ladders[0].armies));
   // Higher ranks as well: some learn what they can do only then
   const fits = (unit) => must === unit || must.startsWith(`${unit}.`);
@@ -296,8 +299,10 @@ export function candidate(rules, id, seed, most, { must, kinds, needs = [] }) {
     unit,
     ...take(rng.int(4) > 0 && free.some(near) ? near : ({ column }) => column > 2),
   }));
-  const def = { id: "found", map: id, puzzle: true, attacker, defender };
+  const task = goal && { kind: "raze", side: "attacker", at: [goal] };
+  const def = { id: "found", map: id, puzzle: true, ...(task && { task }), attacker, defender };
   const pack = { ...rules, maps: [{ ...map, obstacles }] };
+  if (task) return { def, pack };
   // With just as much health as can be taken there are few ways to do it
   const start = startOf(pack, def);
   let lost = harvest(pack, start, most) ?? [];

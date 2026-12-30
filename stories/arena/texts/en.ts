@@ -750,6 +750,9 @@ export const en = {
   "map.riddle-pull-me-out-place": "Pull me out",
   "map.riddle-all-for-one-place": "All for one",
   "map.riddle-nick-of-time-place": "In the nick of time",
+  "map.riddle-cold-delivery-place": "Cold delivery",
+  "map.riddle-relay-place": "Relay",
+  "map.riddle-kind-regards-place": "Kind regards",
   "battle.riddle-one-stone": "One stone, three demons",
   "battle.riddle-one-stone.lesson":
     "Two of them are strong. Wake the stone first, then look who stands in front of a hole now.",
@@ -844,6 +847,15 @@ export const en = {
   "battle.riddle-nick-of-time": "In the nick of time",
   "battle.riddle-nick-of-time.lesson":
     "Three enemies, and the only one who can hit several of them is up to the waist in sand.",
+  "battle.riddle-cold-delivery": "Cold delivery",
+  "battle.riddle-cold-delivery.lesson":
+    "The gate takes two blows and still stands, and there are only two of you. The keg knows a shorter way.",
+  "battle.riddle-relay": "Relay",
+  "battle.riddle-relay.lesson":
+    "Nobody pushes the keg far enough alone. The enemies may stay where they are, the gate may not.",
+  "battle.riddle-kind-regards": "Kind regards",
+  "battle.riddle-kind-regards.lesson":
+    "The gate is in the corner, the keg in the middle. Who pushes first, and from where?",
   "doctrine.trappers": "Trappers",
   "doctrine.trappers.info": "They bring spikes and want to push you in. Keep away, or push first.",
   "doctrine.lookout": "Lookout",

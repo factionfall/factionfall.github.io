@@ -5,7 +5,7 @@
 //          --line            also prints the first solution found
 //          --find riddle-ice looks for new ones on this map instead: other squads, and its obstacles in other places
 //          [--obstacles gong,keg: these instead of its own] [--with squadFell: an event that has to be part of it]
-//          [--need squadBounced,obstacleToppled: events without which it cannot be solved, each of them; slower and certain] [--unit orcs.herald: one of the player, orcs.shaman.2 in a higher rank] [--seconds 40] [--seed 1] [--best 5]
+//          [--need squadBounced,obstacleToppled: events without which it cannot be solved, each of them; slower and certain] [--unit orcs.herald: one of the player, orcs.shaman.2 in a higher rank] [--gate oak-gate: one to break instead of the enemies] [--seconds 40] [--seed 1] [--best 5]
 // Example: npm run puzzles -- --find riddle-ice --seconds 30
 // Output:  one line per puzzle: ways to win, first turns after which it can still be won, what the solution makes use of,
 //          whether the AI wins it by chance. Exit code 1 if one cannot be solved, or without all squads. --find: as JSON
@@ -40,6 +40,7 @@ if (isMainThread) {
       must: values.unit,
       kinds,
       needs,
+      gate: values.gate,
     });
     if (!def) return { why: "nothing to gain" };
     // Everybody is needed, few beginnings are right, and the ground or an ability has to help
@@ -73,6 +74,7 @@ async function main() {
       only: { type: "string" },
       line: { type: "boolean", default: false },
       find: { type: "string" },
+      gate: { type: "string" },
       obstacles: { type: "string" },
       with: { type: "string" },
       need: { type: "string" },

@@ -847,6 +847,22 @@ export const puzzleMaps = [
     ...grounds.mire,
     obstacles: [obstacle("barrel", 3, 4), obstacle("thorn-post", 2, 3)],
   },
+  // Three with a gate: two blows are not enough, and nobody asks for the enemies
+  {
+    id: "riddle-cold-delivery-place",
+    ...grounds.ice,
+    obstacles: [obstacle("barrel", 3, 3), obstacle("oak-gate", 6, 0)],
+  },
+  {
+    id: "riddle-relay-place",
+    ...grounds.gallery,
+    obstacles: [obstacle("barrel", 2, 4), obstacle("oak-gate", 6, 0)],
+  },
+  {
+    id: "riddle-kind-regards-place",
+    ...grounds.gallery,
+    obstacles: [obstacle("barrel", 4, 4), obstacle("oak-gate", 7, 5)],
+  },
 ] satisfies MapDef[];
 
 export const puzzles = [
@@ -1995,6 +2011,30 @@ export const puzzles = [
         hurt("demons.horned", 6, 1, 6),
         hurt("demons.warlock", 6, 4, 7),
       ],
+    },
+  },
+  {
+    ...{ id: "riddle-cold-delivery", map: "riddle-cold-delivery-place", puzzle: true },
+    task: { kind: "raze", side: "attacker", at: [{ column: 6, row: 0 }] },
+    attacker: { faction: "dwarves", squads: [at("dwarves.hammerer", 1, 2), at("dwarves.hammerer", 2, 5)] },
+    defender: {
+      faction: "necromancers",
+      squads: [at("necromancers.boneguard", 5, 2), at("necromancers.archer", 5, 5)],
+    },
+  },
+  {
+    ...{ id: "riddle-relay", map: "riddle-relay-place", puzzle: true },
+    task: { kind: "raze", side: "attacker", at: [{ column: 6, row: 0 }] },
+    attacker: { faction: "orcs", squads: [at("orcs.hunter", 2, 0), at("orcs.shaman", 2, 3)] },
+    defender: { faction: "dwarves", squads: [at("dwarves.marksman", 4, 3), at("dwarves.runesmith", 4, 1)] },
+  },
+  {
+    ...{ id: "riddle-kind-regards", map: "riddle-kind-regards-place", puzzle: true },
+    task: { kind: "raze", side: "attacker", at: [{ column: 7, row: 5 }] },
+    attacker: { faction: "humans", squads: [at("humans.priest", 1, 2), at("humans.swordsman", 3, 5)] },
+    defender: {
+      faction: "orcs",
+      squads: [at("orcs.hurler", 4, 2), at("orcs.brewer", 5, 0), at("orcs.berserker", 7, 2)],
     },
   },
 ] satisfies BattleDef[];

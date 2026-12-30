@@ -10,12 +10,12 @@ export function puzzleBar(): {
   const element = el("p", { class: "circle-bar" });
   return {
     element,
-    update({ deadline, squads }) {
+    update({ deadline, squads, task }) {
       element.hidden = deadline === null;
       if (deadline === null) return;
       const left = squads.filter((one) => one.side === "attacker" && isStanding(one) && !one.acted).length;
       element.replaceChildren(
-        el("strong", {}, t("battle.puzzle")),
+        el("strong", {}, t(task ? "battle.puzzleTask" : "battle.puzzle")),
         el("span", {}, t("battle.puzzleLeft", { count: left })),
       );
     },
