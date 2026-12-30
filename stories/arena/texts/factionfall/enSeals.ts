@@ -42,4 +42,56 @@ export const enSeals: TextTable = {
     "One people for all six. I have read many sentences. I do not like that one.",
     "Neither do I, little one. Eat something.",
   ),
+
+  "act.six-seals.tally":
+    "Sent into the dust since you know: {count}. They get up again. But each of them now waits behind the seals as well.",
+  ...numbered(
+    "line.six-seals.turn",
+    "We have two sentences, and I can guess the end. Clauses always end the same way. Shall I read it out?",
+    "Read, little one.",
+    '"Nobody dies in the Arena. It is put off. What is put off is held by six seals. Once they are full, one people pays for all. This is the Factionfall."',
+    "For a long time nobody at the fire says a word.",
+    "So they are all behind it. Everybody who ever fell. And everybody we knock down tomorrow will join them.",
+    "Three hundred years. We used to laugh when somebody fell over.",
+    "From today on I am counting.",
+  ),
+
+  "map.seal-mine": "The chamber of the seal",
+  "person.runelord": "Halvar",
+  "chapter.hot-stone": "The crack in the stone",
+  "chapter.hot-stone.aim":
+    "Dagna wants to get at the seal of the dwarves, and their lord will not have it. She needs six rounds in the chamber. Hold the tunnel until then.",
+  ...numbered(
+    "line.hot-stone.before",
+    "The seal of the dwarves lies deep in the old mine. The air before it shimmers as it does above a forge.",
+    "No stranger touches the seal. And neither do you, Dagna. You have left the mountain.",
+    "You threw me out, Halvar. Because I said that it has a crack.",
+    "It has no crack. It has an ornament.",
+    "I need six rounds with hammer and chisel. Then you may throw me out again.",
+    "You go ahead. We will stay in the tunnel and talk to them about the ornament.",
+  ),
+  ...numbered(
+    "remark.hot-stone",
+    "It is hot in here! And somebody is knocking. From the inside!",
+    "Nearly done! Keep them busy a moment longer!",
+  ),
+  ...numbered(
+    "line.hot-stone.after",
+    "The crack goes all the way through. I can wedge it, then it will hold for a few years. I cannot heal it.",
+    'Our sentence of the treaty goes: "What is put off is held by six seals." Held, Dagna. Dwarves hold.',
+    "It was never meant to last. Our forebears knew, it says so in their drawings. At the bottom right, very small.",
+    "Four thousand dwarves are waiting up there. What do I tell them?",
+    "That depends on what I do with this wedge now.",
+  ),
+  "choice.cracked-seal": "The wedge lies in Dagna's hand. What does she do?",
+  "choice.cracked-seal.mended": "She wedges the crack. Let the mountain sleep in peace.",
+  "choice.cracked-seal.told": "She puts the wedge away. Let the mountain know.",
+  ...numbered(
+    "line.hot-stone.fire",
+    "Forgive me, Dagna. That knocking from the inside: was it a knocking or a throbbing?",
+    "A knocking. It is quieter since the wedge is in. I do not know whether that is better.",
+    "A knocking. When I showed them the crack, everybody heard it. Halvar took off his cap.",
+    "For my poem: what rhymes with crack?",
+    "Take it back.",
+  ),
 };

@@ -25,13 +25,38 @@ export const sealMaps = [
       { obstacle: "barrel", column: 7, row: 1 },
     ],
   },
+  // Two tracks across the way to the chamber on the left, and a cart at the end of each
+  {
+    id: "seal-mine",
+    legend: { f: "flagstone", r: "cart-rails", b: "rubble", x: "abyss" },
+    rows: [
+      "f0 f0 f0 f0 f0 r0 f0 f0 r0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 r0 f0 f0 r0 f0 f0 f0",
+      "f0 f0 b0 f0 f0 r0 f0 b0 r0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 r0 f0 f0 r0 f0 f0 f0",
+      "f0 f0 b0 f0 f0 r0 x0 f0 r0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 r0 f0 f0 r0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 r0 f0 f0 r0 f0 f0 f0",
+    ],
+    obstacles: [
+      { obstacle: "wall", column: 3, row: 1 },
+      { obstacle: "wall", column: 3, row: 5 },
+      { obstacle: "mine-cart", column: 5, row: 1 },
+      { obstacle: "mine-cart", column: 8, row: 5 },
+      { obstacle: "barrel", column: 7, row: 3 },
+    ],
+  },
 ] satisfies MapDef[];
 
-export const sealPeople = [{ id: "warlord", faction: "orcs", unit: "orcs.warlord" }] satisfies PersonDef[];
+export const sealPeople = [
+  { id: "warlord", faction: "orcs", unit: "orcs.warlord" },
+  { id: "runelord", faction: "dwarves", unit: "dwarves.runelord" },
+] satisfies PersonDef[];
 
 export const sixSeals = {
   id: "six-seals",
-  visits: 1,
+  visits: 2,
+  turn: { after: 2, tallies: true, talk: said("clause", "dagna", "clause", null, "ossip", "tarka", "hedda") },
   chapters: [
     {
       id: "red-banner",
@@ -76,6 +101,53 @@ export const sixSeals = {
         },
       },
       more: [at("orcs.shaman", 11, 4), at("orcs.thrower", 11, 3), at("orcs.brawler", 9, 2)],
+    },
+    // Dagna is at work meanwhile, so she does not fight
+    {
+      id: "hot-stone",
+      before: said(null, "runelord", "dagna", "runelord", "dagna", "hedda"),
+      after: {
+        ...said("dagna", "runelord", "dagna", "runelord", "dagna"),
+        choice: { id: "cracked-seal", options: ["mended", "told"] },
+      },
+      fire: said(
+        "ossip",
+        only(chose("cracked-seal", "mended"), "dagna"),
+        only(chose("cracked-seal", "told"), "dagna"),
+        "vesh",
+        "dagna",
+      ),
+      remarks: [
+        { round: 3, who: "dagna" },
+        { round: 6, who: "dagna" },
+      ],
+      rises: ["dagna", "hedda"],
+      battle: {
+        map: "seal-mine",
+        task: { kind: "hold", side: "attacker", rounds: 6 },
+        attacker: {
+          faction: outcasts,
+          squads: [
+            by("hedda", "humans.guard", 3, 2),
+            by("tarka", "orcs.basher", 3, 4),
+            by("clause", "demons.imp", 3, 3),
+            by("vesh", "darkelves.assassin", 1, 2),
+            by("ossip", "necromancers.caller", 1, 4),
+          ],
+        },
+        defender: {
+          faction: "dwarves",
+          squads: [
+            by("runelord", "dwarves.runelord", 9, 3),
+            at("dwarves.axeman", 9, 1),
+            at("dwarves.axeman", 9, 5),
+            at("dwarves.shieldbearer", 9, 2),
+            at("dwarves.marksman", 10, 2),
+            at("dwarves.marksman", 10, 4),
+          ],
+        },
+      },
+      more: [at("dwarves.hammerer", 10, 3), at("dwarves.axeman", 9, 4), at("dwarves.bombardier", 10, 5)],
     },
   ],
 } satisfies ActDef;
