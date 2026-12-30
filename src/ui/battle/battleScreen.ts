@@ -85,6 +85,7 @@ export function battleScreen(
     readonly waiting?: string;
     readonly watching?: () => boolean;
     readonly guide?: Guide;
+    readonly remarks?: { readonly element: HTMLElement };
   },
   letters: ReadonlyMap<string, string>,
   portraits: Portraits,
@@ -188,6 +189,7 @@ export function battleScreen(
     el("div", { class: "battle-bars" }, circle.element, wave.element, puzzle.element),
     boons.element,
     ...(guide ? [guide.element] : []),
+    ...(frame.remarks ? [frame.remarks.element] : []),
     // In sight: figures hide each other, so this is needed all the time
     turnButtons(handlers.onTurn, start.above ?? undefined, start.above === null ? null : handlers.onAbove),
     el("div", { class: "hud-bottom" }, card.element, buttons),

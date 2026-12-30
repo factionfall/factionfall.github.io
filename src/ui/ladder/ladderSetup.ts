@@ -7,6 +7,7 @@ import { storyText, t } from "../../i18n/i18n.ts";
 import type { LadderDef, StoryPack } from "../../story/types.ts";
 import { opponentName } from "../battle/setupScreen.ts";
 import { bookLink } from "../bookScreen.ts";
+import { campaignLinks } from "../campaign/campaignStart.ts";
 import { choiceCards } from "../choiceCards.ts";
 import { el } from "../el.ts";
 import { openBattles, practiceLink, puzzlesLink, tutorialInvite, tutorialLink } from "../practiceScreen.ts";
@@ -95,6 +96,7 @@ export function ladderSetup(
     el(
       "div",
       { class: "camp-ways" },
+      ...campaignLinks(story),
       ...dailyLink(story, def),
       ...freeLink(def, freeHash(story.id, def.id)),
       ...onslaughtLink(story, def),

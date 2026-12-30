@@ -3,8 +3,10 @@ import "./style.css";
 import "./hud.css";
 import type { OpenBattle } from "./battle.ts";
 import { openBench, openRiddle, playBench, playRiddle } from "./bench.ts";
+import { openCampaign, openChapter } from "./campaign.ts";
 import { carryCard } from "./carry.ts";
 import { openChallenge, openChallengeBattle } from "./challenge.ts";
+import { findCampaign } from "./core/campaign.ts";
 import { openDaily, openDailyBattle } from "./dailyBattle.ts";
 import { donate } from "./donate.ts";
 import { flat, loadFlat } from "./flat.ts";
@@ -28,6 +30,7 @@ import { recommend } from "./recommend.ts";
 import { openSingle } from "./singleBattle.ts";
 import { knowSounds } from "./sounds.ts";
 import { openStage } from "./stage.ts";
+import type { CampaignDef } from "./story/campaign.ts";
 import { loadStory, loadStoryIndex, type ReadJson } from "./story/load.ts";
 import type { BattleDef, LadderDef, StoryIndexEntry, StoryPack } from "./story/types.ts";
 import { openTutorial } from "./tutorial.ts";
@@ -44,6 +47,7 @@ import { practiceScreen } from "./ui/practiceScreen.ts";
 import {
   battleFrom,
   benchHash,
+  campaignFrom,
   challengeFrom,
   codeFrom,
   dailyFrom,
@@ -302,6 +306,14 @@ const showFree = (story: StoryPack, def: LadderDef, models: Models | null) =>
     (on) => openFreeBattle(story, def, models, on),
   );
 
+const showCampaign = (story: StoryPack, def: CampaignDef, models: Models | null) =>
+  showAround(
+    story,
+    storyText(story.texts, `campaign.${def.id}`),
+    (on) => openCampaign(story, def, models, on),
+    (on) => openChapter(story, def, models, on),
+  );
+
 const showWatch = (story: StoryPack, models: Models | null) =>
   showAround(
     story,
@@ -455,6 +467,7 @@ async function openAddress(): Promise<void> {
       const free = ladderOf(freeFrom(location.hash));
       const onslaught = ladderOf(onslaughtFrom(location.hash));
       const challenge = ladderOf(challengeFrom(location.hash));
+      const campaign = findCampaign(story, campaignFrom(location.hash) ?? "");
       const riddle = riddleFrom(location.hash);
       const builds = story.ladders?.[0];
       const ladder = ladderOf(ladderFrom(location.hash)) ?? ladderOnly(story);
@@ -463,6 +476,7 @@ async function openAddress(): Promise<void> {
       const online =
         wanted === null ? undefined : (ladderOf(wanted) ?? story.ladders?.find(({ free }) => free));
       if (online?.free && hasServer()) await showOnline(story, online, models, mine);
+      else if (campaign) showCampaign(story, campaign, models);
       else if (fight) showFight(story, fight, models);
       else if (daily?.free) showDaily(story, daily, models);
       else if (free?.free) showFree(story, free, models);

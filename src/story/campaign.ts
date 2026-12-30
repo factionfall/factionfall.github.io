@@ -32,7 +32,9 @@ export type ChapterDef = {
   readonly battle: ChapterBattleDef;
   readonly before?: TalkDef;
   readonly after?: TalkDef;
-  // Something said in the middle of the battle, as soon as this round begins. Text "remark.<chapter>.<number>", from 1
+  // Afterwards at the fire, for whoever wants to listen
+  readonly fire?: TalkDef;
+  // Something said in the middle of the battle, as soon as this round begins, from the second on. Text "remark.<chapter>.<number>", from 1
   readonly remarks?: readonly { readonly round: number; readonly who: string }[];
   // Of the attackers by `who`: they fight even if they are hurt
   readonly needs?: readonly string[];
@@ -43,7 +45,7 @@ export type ChapterDef = {
 };
 // `who` of a squad: somebody of `people`. Whoever belongs to the company comes as what they have become
 export type ChapterBattleDef = Omit<BattleDef, "id" | "practice" | "puzzle" | "guide">;
-// Text of each line: "line.<chapter>.<before|after>.<number>", from 1
+// Text of each line: "line.<chapter>.<before|after|fire>.<number>", from 1
 export type TalkDef = {
   readonly lines: readonly LineDef[];
   // At the end, and it cannot be skipped. Texts "choice.<id>" and "choice.<id>.<option>"

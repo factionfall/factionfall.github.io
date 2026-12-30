@@ -5,7 +5,8 @@ import { DIFFICULTIES } from "../../src/core/state.ts";
 
 const campaignsOf = ({ campaigns = [] }) => campaigns;
 const chaptersOf = ({ acts }) => acts.flatMap(({ chapters }) => chapters);
-const talksOf = ({ before, after }) => Object.entries({ before, after }).filter(([, talk]) => talk);
+const talksOf = ({ before, after, fire }) =>
+  Object.entries({ before, after, fire }).filter(([, talk]) => talk);
 
 /** Ids by kind, as in contentIds() of story-checks.mjs. */
 export function campaignIds(pack) {
@@ -68,6 +69,8 @@ function checkCampaign(campaign, pack, checkBattle) {
     const squads = [...battle.attacker.squads, ...battle.defender.squads];
     known(where, [...squads.flatMap(({ who }) => who ?? []), ...(joins ?? []), ...(rises ?? [])]);
     known(where, [...(needs ?? []), ...remarks.map(({ who }) => who)]);
+    if (remarks.some(({ round }) => !(Number.isSafeInteger(round) && round > 1)))
+      problems.push(`${where}: something is said before the second round`);
     // Whoever is escorted has to be the last of them, however many are hurt
     const last = battle.attacker.squads.at(-1);
     if (battle.task?.kind === "escort" && battle.task.side === "attacker" && last.who)

@@ -28,7 +28,7 @@ export type CampaignState = {
 };
 
 export type Talk = {
-  /** "<chapter>.before" or "<chapter>.after". */
+  /** "<chapter>.before", "<chapter>.after" or "<chapter>.fire". */
   readonly id: string;
   /** `text`: the number in the key of the text, whichever lines are left out. */
   readonly lines: readonly (LineDef & { readonly text: number })[];
@@ -84,11 +84,17 @@ export function talkNow(def: CampaignDef, state: CampaignState, next: string | n
   );
 }
 
+/** What somebody would tell at the fire, until the next battle is won. */
+export function fireTalk(def: CampaignDef, state: CampaignState): Talk | null {
+  const last = state.done.at(-1);
+  return last === undefined ? null : talkOf(def, state, last, "fire");
+}
+
 function talkOf(
   def: CampaignDef,
   { heard, choices }: CampaignState,
   chapter: string,
-  when: "before" | "after",
+  when: "before" | "after" | "fire",
 ): Talk | null {
   const id = `${chapter}.${when}`;
   const talk = chapterOf(def, chapter)?.[when];

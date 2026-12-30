@@ -11,6 +11,7 @@ import {
   companyOf,
   easier,
   findCampaign,
+  fireTalk,
   hear,
   nowIn,
   readCampaign,
@@ -102,6 +103,15 @@ test("a conversation is held once, and what was chosen in it decides later lines
     talkNow(def, hear(won, talk, chosen), "lock")?.lines.map(({ text }) => text);
   assert.deepEqual(linesAfter("spare"), [1, 2]);
   assert.deepEqual(linesAfter("chase"), [2]);
+});
+
+test("at the fire somebody tells something once, for whoever asks", () => {
+  assert.equal(fireTalk(def, start), null);
+  const won = after(start, "dock");
+  const told = fireTalk(def, won) ?? assert.fail();
+  assert.equal(told.id, "dock.fire");
+  assert.notEqual(talkNow(def, won)?.id, told.id);
+  assert.equal(fireTalk(def, hear(won, told)), null);
 });
 
 test("people join, and rise once for each chapter that lets them", () => {

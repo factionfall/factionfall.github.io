@@ -363,7 +363,7 @@ Asked for on 2026-12-30, with the six factions as they are. Concept: `docs/stori
 - [x] Maintainer: scenario *Factionfall*, and a mixed company (2026-12-30)
 - [x] Goals of a battle: escort and hold out, with AI and a lesson each (D159). Places of the tournament do not have them yet: half of that is on the local branch `wip/battle-tasks`
 - [x] Campaign as data: battles, conversations, decisions, course and saving (D160)
-- [ ] Conversations and camp
+- [x] Conversations and camp, and lines in the middle of a battle
 - [ ] Act I, four battles, in German and English, then a release
 - [ ] Goals gate and banners
 - [ ] Act II, six visits

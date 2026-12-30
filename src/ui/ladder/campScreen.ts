@@ -8,6 +8,7 @@ import { storyText, t } from "../../i18n/i18n.ts";
 import type { BadgeDef, LadderDef, StoryPack } from "../../story/types.ts";
 import { bookLink } from "../bookScreen.ts";
 import { button, sureButton } from "../button.ts";
+import { campaignLinks } from "../campaign/campaignStart.ts";
 import { type Channel, channelRow } from "../channelRow.ts";
 import { el } from "../el.ts";
 import { withKey } from "../keys.ts";
@@ -200,6 +201,7 @@ const morePage = (
     el(
       "div",
       { class: "camp-ways" },
+      ...campaignLinks(story),
       ...dailyLink(story, def),
       ...freeLink(def, freeHash(story.id, def.id)),
       ...onslaughtLink(story, def),

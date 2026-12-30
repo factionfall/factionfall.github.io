@@ -466,6 +466,12 @@
   }
 }
 
+.remark canvas {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+}
+
 /* What an army can take after a wave: over the board, but the board stays in sight */
 .boons {
   position: absolute;

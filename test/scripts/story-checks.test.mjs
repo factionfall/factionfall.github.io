@@ -59,6 +59,10 @@ const broken = {
     second((c) => (c.needs = [])),
     /chapter\.lock: without ada there is nobody to escort/,
   ],
+  "remark before anything has happened": [
+    second((c) => (c.remarks[0].round = 1)),
+    /chapter\.lock: something is said before the second round/,
+  ],
   "line without a text": [
     first((c) => c.after.lines.push({ who: "ben" })),
     /texts\/en: "line\.dock\.after\.2" is missing/,

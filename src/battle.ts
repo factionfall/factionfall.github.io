@@ -53,6 +53,7 @@ import { unitLetters } from "./ui/battle/names.ts";
 import { previewMarks } from "./ui/battle/preview.ts";
 import type { ReportEntry } from "./ui/battle/reportText.ts";
 import { changeText } from "./ui/battle/squadText.ts";
+import type { Remarks } from "./ui/campaign/remarkBox.ts";
 import { amountsText } from "./ui/world/worldEventText.ts";
 import type { Frame } from "./view/beats.ts";
 import { createDirector } from "./view/director.ts";
@@ -114,6 +115,8 @@ export type BattleFrame = {
   readonly watching?: () => boolean;
   /** Explains the game meanwhile. */
   readonly guide?: Guide;
+  /** Somebody says something meanwhile. */
+  readonly remarks?: Remarks;
   /** Shows the battle in three dimensions. */
   readonly models?: Models | null;
   /** Id of the map. */
@@ -148,7 +151,10 @@ export function openBattle(
   let speed = chosenSpeed();
   const director = createDirector(shown, {
     speed,
-    onEvents: (events) => screen.tell(battleNow(), events),
+    onEvents(events) {
+      screen.tell(battleNow(), events);
+      frameOf.remarks?.tell(events);
+    },
     onBeat: (beat, pace) => sounds?.beat(beat, pace),
     onFrame(next) {
       const begins = frame === null;
