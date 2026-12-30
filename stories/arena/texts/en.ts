@@ -945,6 +945,12 @@ export const en = {
   "doctrine.desert-guides": "Desert guides",
   "doctrine.desert-guides.info":
     "They bring quicksand, and shooters. Do not go in alone: whoever is stuck needs somebody to pull them out.",
+  "doctrine.smokers": "Smokers",
+  "doctrine.smokers.info":
+    "They bring smoke pots and hardly any shooters. Keep your own shooters away from the pots, or come with fighters.",
+  "doctrine.clockmakers": "Clockmakers",
+  "doctrine.clockmakers.info":
+    "They are slow, and turn the hourglass so that the slow act first. Turn it back, or stand in front of it.",
   "doctrine.mirror": "Mirror image",
   "doctrine.mirror.info": "They come with the same roles as you. What would work best against your own army?",
   "doctrine.swarm": "Swarm",
@@ -1092,6 +1098,12 @@ export const en = {
   "law.soft-ground": "Soft ground",
   "law.soft-ground.info":
     "There is quicksand on every battlefield. Whoever ends three turns in it is lost, unless somebody pulls them out.",
+  "law.thick-air": "Thick air",
+  "law.thick-air.info":
+    "There are smoke pots on every battlefield. Whoever stands in the smoke only reaches close by.",
+  "law.borrowed-time": "Borrowed time",
+  "law.borrowed-time.info":
+    "There are two hourglasses on every battlefield. Whoever turns one reverses the order: the slow act first.",
   "law.field-hospital": "Field hospital",
   "law.field-hospital.info":
     "Everybody begins each battle with a quarter less health, but there are healing trees and springs everywhere.",

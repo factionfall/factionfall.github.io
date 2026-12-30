@@ -948,6 +948,12 @@ export const de = {
   "doctrine.desert-guides": "Wüstenführer",
   "doctrine.desert-guides.info":
     "Sie bringen Treibsand und Schützen mit. Geh nicht allein hinein: Wer feststeckt, braucht jemanden, der ihn herauszieht.",
+  "doctrine.smokers": "Räucherer",
+  "doctrine.smokers.info":
+    "Sie bringen Rauchtöpfe und kaum Schützen mit. Halte deine eigenen Schützen von den Töpfen fern, oder komm mit Nahkämpfern.",
+  "doctrine.clockmakers": "Uhrmacher",
+  "doctrine.clockmakers.info":
+    "Sie sind langsam und drehen die Sanduhr um, damit die Langsamen zuerst handeln. Dreh sie zurück oder stell dich davor.",
   "doctrine.mirror": "Spiegelbild",
   "doctrine.mirror.info":
     "Sie kommen mit denselben Rollen wie du. Was wäre gegen deine eigene Armee das beste Mittel?",
@@ -1100,6 +1106,11 @@ export const de = {
   "law.soft-ground": "Weicher Boden",
   "law.soft-ground.info":
     "Auf jedem Kampfplatz liegt Treibsand. Wer drei Züge darin beendet, ist verloren, wenn ihn niemand herauszieht.",
+  "law.thick-air": "Dicke Luft",
+  "law.thick-air.info": "Auf jedem Kampfplatz stehen Rauchtöpfe. Wer im Rauch steht, reicht nur bis nebenan.",
+  "law.borrowed-time": "Geborgte Zeit",
+  "law.borrowed-time.info":
+    "Auf jedem Kampfplatz stehen zwei Sanduhren. Wer eine umdreht, kehrt die Reihenfolge um: die Langsamen zuerst.",
   "law.field-hospital": "Feldlazarett",
   "law.field-hospital.info":
     "Alle beginnen jeden Kampf mit einem Viertel weniger Leben, aber überall gibt es Heilbäume und Quellen.",

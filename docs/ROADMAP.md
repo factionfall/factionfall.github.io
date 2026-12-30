@@ -362,7 +362,7 @@ A mixed ten, chosen by the maintainer on 2026-12-30:
 - [x] A banner as goal there, with a place: the war camp (D170)
 - [x] A new thing on the board, with a place and a lesson: the smoke pot
 - [x] Another one, with a place and a lesson: the hourglass, which reverses the order (D171)
-- [ ] Plans and laws with them
+- [x] Plans and laws with them: smokers and clockmakers, thick air and borrowed time. None with a gate or a banner: a law holds for both sides
 - [ ] New puzzles
 - [x] New scenes before a battle: four, with hourglass, smoke pot, banner and boulder
 - [ ] The AI and the balance of all six factions once more

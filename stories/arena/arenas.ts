@@ -1041,6 +1041,9 @@ export const ladder = {
       id: "soft-ground",
       features: [{ terrain: "quicksand", count: [1, 2], size: [3, 5], columns: [4, 6] }],
     },
+    // For whoever has few archers, and for whoever is slow
+    { id: "thick-air", features: [{ obstacle: "smoke-pot", count: [1, 2], columns: [4, 6] }] },
+    { id: "borrowed-time", features: [{ obstacle: "hourglass", count: [1, 1], columns: [4, 6] }] },
     // Everybody comes hurt, and there is something to be done about it everywhere
     {
       ...{ id: "field-hospital", wounds: 25 },
@@ -1334,6 +1337,17 @@ export const ladder = {
           { terrain: "quicksand", count: [1, 2], size: [3, 6], columns: [4, 6] },
           { obstacle: "gong", count: [0, 1], columns: [4, 6] },
         ],
+      },
+      // One takes the archers out of the battle, the other one turns the slow into the quick
+      {
+        id: "smokers",
+        roles: [FIGHTER, CHAMPION, SKIRMISHER, FIGHTER, GUARD, CHAMPION, SPECIALIST],
+        features: [{ obstacle: "smoke-pot", count: [2, 2], columns: [4, 6] }],
+      },
+      {
+        id: "clockmakers",
+        roles: [GUARD, FIGHTER, CASTER, SHOOTER, GUARD, SPECIALIST, FAR_SHOOTER],
+        features: [{ obstacle: "hourglass", count: [1, 1], columns: [4, 6] }],
       },
       // Whatever somebody has built up, now they have to find its weakness
       { id: "mirror", roles: [FIGHTER, SHOOTER, GUARD, CASTER, CHAMPION], mirror: true },
