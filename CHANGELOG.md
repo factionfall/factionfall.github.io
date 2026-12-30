@@ -2,6 +2,11 @@
 
 What changes for players, newest version first.
 
+## 1.13.1 – 2026-12-30
+
+- **Back from another app:** the ground is no longer black when you return to the game after a while.
+- The game is a little smaller and loads faster the first time.
+
 ## 1.13.0 – 2026-12-29
 
 Mind the edge, keep your voice down, and stay out of the light.
