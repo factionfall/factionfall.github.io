@@ -46,16 +46,37 @@ export const sealMaps = [
       { obstacle: "barrel", column: 7, row: 3 },
     ],
   },
+  // Firm ground in between, but never for long, and a mist that comes and goes
+  {
+    id: "misty-bank",
+    legend: { m: "moss", o: "mud", t: "thicket", x: "abyss" },
+    rows: [
+      "m0 m0 m0 m0 t0 m0 m0 m0 o0 m0 m0 m0 m0",
+      "m0 m0 m0 m0 m0 m0 x0 m0 m0 m0 t0 m0 m0",
+      "m0 m0 m0 o0 m0 m0 x0 m0 m0 m0 m0 m0 m0",
+      "m0 m0 m0 o0 m0 m0 m0 m0 o0 m0 m0 m0 m0",
+      "m0 m0 m0 m0 m0 m0 x0 m0 m0 m0 m0 m0 m0",
+      "m0 m0 m0 m0 m0 m0 m0 m0 m0 t0 m0 m0 m0",
+      "m0 m0 m0 m0 t0 m0 m0 o0 m0 m0 m0 m0 m0",
+    ],
+    obstacles: [
+      { obstacle: "palisade", column: 8, row: 2 },
+      { obstacle: "palisade", column: 8, row: 4 },
+      { obstacle: "barrel", column: 7, row: 5 },
+    ],
+  },
 ] satisfies MapDef[];
 
 export const sealPeople = [
   { id: "warlord", faction: "orcs", unit: "orcs.warlord" },
   { id: "runelord", faction: "dwarves", unit: "dwarves.runelord" },
+  { id: "queen", faction: "darkelves", unit: "darkelves.queen" },
+  { id: "scribe", faction: "humans", unit: "humans.priest" },
 ] satisfies PersonDef[];
 
 export const sixSeals = {
   id: "six-seals",
-  visits: 2,
+  visits: 3,
   turn: { after: 2, tallies: true, talk: said("clause", "dagna", "clause", null, "ossip", "tarka", "hedda") },
   chapters: [
     {
@@ -148,6 +169,53 @@ export const sixSeals = {
         },
       },
       more: [at("dwarves.hammerer", 10, 3), at("dwarves.axeman", 9, 4), at("dwarves.bombardier", 10, 5)],
+    },
+    {
+      id: "last-witness",
+      before: said(null, "vesh", "queen", "scribe", "hedda", "queen"),
+      after: {
+        ...said("scribe", "scribe", "queen", "tarka", "vesh"),
+        choice: { id: "double-game", options: ["kept", "exposed"] },
+      },
+      fire: said(
+        "vesh",
+        only(chose("double-game", "kept"), "hedda"),
+        only(chose("double-game", "kept"), "vesh"),
+        only(chose("double-game", "exposed"), "hedda"),
+        only(chose("double-game", "exposed"), "vesh"),
+        "ossip",
+      ),
+      remarks: [{ round: 2, who: "scribe" }],
+      needs: ["scribe"],
+      rises: ["vesh", "ossip"],
+      battle: {
+        map: "misty-bank",
+        mist: { every: 2, sight: 2 },
+        task: { kind: "escort", side: "attacker", to: [2, 3, 4].map((row) => ({ column: 12, row })) },
+        attacker: {
+          faction: outcasts,
+          squads: [
+            by("hedda", "humans.guard", 2, 3),
+            by("tarka", "orcs.basher", 2, 4),
+            by("clause", "demons.imp", 2, 2),
+            by("vesh", "darkelves.assassin", 1, 1),
+            by("ossip", "necromancers.caller", 1, 4),
+            by("dagna", "dwarves.runesmith", 1, 2),
+            by("scribe", "humans.priest", 0, 3),
+          ],
+        },
+        defender: {
+          faction: "darkelves",
+          squads: [
+            by("queen", "darkelves.queen", 10, 3),
+            at("darkelves.blade", 8, 1),
+            at("darkelves.blade", 9, 4),
+            at("darkelves.warden", 9, 2),
+            at("darkelves.archer", 11, 2),
+          ],
+        },
+      },
+      more: [at("darkelves.witch", 11, 4), at("darkelves.knifer", 10, 5), at("darkelves.archer", 11, 5)],
     },
   ],
 } satisfies ActDef;
