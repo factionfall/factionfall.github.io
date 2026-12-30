@@ -167,7 +167,11 @@ export function battleScreen(
     channelRow(start.music, t("music.title"), "J"),
     looks,
   );
-  const buttons = el("div", { class: "battle-buttons" }, next, confirm, takeOver, undo, wait, end);
+  // What differs from squad to squad stays apart from what everybody can do: that is always in the same place, where the
+  // thumb finds it without looking
+  const special = el("div", { class: "battle-special" }, next, confirm, undo);
+  const usual = el("div", { class: "battle-usual" }, takeOver, wait, end);
+  const buttons = el("div", { class: "battle-buttons" }, special, usual);
   const element = el("div", { class: "battle-screen" }, ...board.parts);
   const keys = keyList();
   const extras = menu(element, advise, restart, automatic, staying, keys.opener, retreat.element, frame.back);
@@ -227,7 +231,7 @@ export function battleScreen(
       if (action.kind === "order") toggle.classList.add("order");
       return { action, element: withKey(toggle, action.kind === "order" ? "B" : String(index + 1)) };
     });
-    wait.before(...toggles.map((toggle) => toggle.element));
+    undo.after(...toggles.map((toggle) => toggle.element));
   };
 
   return {

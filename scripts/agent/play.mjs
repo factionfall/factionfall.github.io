@@ -9,6 +9,7 @@
 //          "*x,y"   taps a place on the screen, "*x,y,x,y" drags from one to the other
 //          "+a=b"   keeps b as the setting a and loads the page anew (src/platform/settings.ts)
 //          "!"      prints the text of what is open on top     "~500"  waits so many milliseconds
+//          "%name"  prints where the button with this name is: left, top, width, height
 //          [--width 844] [--height 390] [--lang de] [--wait 8: seconds for each step] [--mouse: a computer, not a phone]
 // Example: npm run play -- "#story=mini&world=yard" "Spiel starten" "Nächstes Ziel" "!" =yard
 // Output:  one line per step; the step that failed and exit code 1, or errors of the page
@@ -89,7 +90,14 @@ async function walk({ send, evaluate }, url) {
   for (const step of steps) {
     if (step.startsWith("~")) await sleep(Number(step.slice(1)));
     else if (step === "!") console.log(await topText(evaluate));
-    else if (step.startsWith("=")) {
+    else if (step.startsWith("%")) {
+      const place = `(() => {
+        const one = [...document.querySelectorAll("button")].find((one) => one.textContent.trim() === ${JSON.stringify(step.slice(1))} && one.offsetParent);
+        const box = one?.getBoundingClientRect();
+        return box ? [box.left, box.top, box.width, box.height].map(Math.round).join(" ") : "not there";
+      })()`;
+      console.log(`${step.slice(1)}: ${await evaluate(place)}`);
+    } else if (step.startsWith("=")) {
       const { data } = await send("Page.captureScreenshot", { format: "png" });
       mkdirSync(join(repoRoot, "tmp"), { recursive: true });
       writeFileSync(join(repoRoot, "tmp", `${step.slice(1)}.png`), Buffer.from(data, "base64"));
@@ -126,7 +134,7 @@ async function walk({ send, evaluate }, url) {
       await within(press(step), step);
       await sleep(300);
     }
-    if (step !== "!") console.log(`✓ ${step}`);
+    if (step !== "!" && !step.startsWith("%")) console.log(`✓ ${step}`);
   }
 }
 
