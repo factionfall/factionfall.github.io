@@ -2,7 +2,9 @@
 
 What changes for players, newest version first.
 
-## Unreleased
+## 1.14.0 – 2026-12-30
+
+Watch your step, the ground is about to blow.
 
 - **Geysers:** they are still for a round and boil in the next one, and when that ends they throw whoever is on them onto the next hex, the way the arrow points: up a cliff, or over an edge. Defending does not help.
 - **The geyser field**, a new place in free battles and in some battles of the league, and a lesson, "Going up".
