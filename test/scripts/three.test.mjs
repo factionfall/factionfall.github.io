@@ -3,7 +3,19 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { repoRoot } from "../../scripts/lib/cli.mjs";
-import { NEVER, SHADERS, slim, tight, withoutDead, withoutJson } from "../../scripts/lib/three.mjs";
+import {
+  NEVER,
+  ownCode,
+  readPackage,
+  SHADERS,
+  slim,
+  slimPackage,
+  tight,
+  withoutDead,
+  withoutJson,
+  withoutNames,
+  withoutWarnings,
+} from "../../scripts/lib/three.mjs";
 
 test("branches that never hold are left out, with their other side kept", () => {
   const shader = ["a", "#ifdef USE_SHEEN", "b", "#ifdef USE_MAP", "c", "#endif", "#else", "d", "#endif", "e"];
@@ -74,4 +86,35 @@ test("the display uses nothing that is left out", () => {
   assert.doesNotMatch(code, /\b(?:to|from)JSON\b/);
   for (const name of new Set([...Object.values(SHADERS), ...Object.values(NEVER)]))
     assert.ok(!new RegExp(`\\b${name}\\b`).test(code), name);
+});
+
+test("only src/view3d/ knows the package, so only its words count", () => {
+  const source = join(repoRoot, "src");
+  const others = readdirSync(source, { recursive: true }).filter(
+    (file) => file.endsWith(".ts") && !file.startsWith("view3d"),
+  );
+  const knows = others.filter((file) => /from "three["/]/.test(readFileSync(join(source, file), "utf8")));
+  assert.deepEqual(knows, []);
+});
+
+test("methods nobody mentions are gone, and what we call is still there", () => {
+  const { module, core } = readPackage();
+  const left = slimPackage({ module, core }, ownCode());
+  assert.ok(core.length - left.core.length > 150_000, `only ${core.length - left.core.length}`);
+  assert.equal(left.core.match(/^class /gm).length, core.match(/^class /gm).length);
+  for (const name of ["lookAt", "setColorAt", "getHexString"])
+    assert.match(left.core, new RegExp(`^\\t${name}\\(`, "m"));
+});
+
+test("our colours are numbers, so the names of colours can go", () => {
+  const { core } = readPackage();
+  assert.match(withoutNames(core), /_colorKeywords = \{\};/);
+  const names = core.match(/_colorKeywords = \{([^}]*)\}/)[1].match(/\w+(?=')/g);
+  assert.ok(names.length > 100);
+  const named = new RegExp(`(?:new Color|\\.set|setStyle)\\(\\s*["'\`](?:${names.join("|")})["'\`]`);
+  assert.doesNotMatch(ownCode(), named);
+});
+
+test("warnings go, errors stay", () => {
+  assert.equal(withoutWarnings("if (a) warn('b');\nelse error('c');"), "if (a) ;\nelse error('c');");
 });

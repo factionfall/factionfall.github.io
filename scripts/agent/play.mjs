@@ -11,13 +11,14 @@
 //          "!"      prints the text of what is open on top     "~500"  waits so many milliseconds
 //          "%name"  prints where the button with this name is: left, top, width, height
 //          [--width 844] [--height 390] [--lang de] [--wait 8: seconds for each step] [--mouse: a computer, not a phone]
+//          [--built: the game in dist/ after "npm run build", instead of the source]
 // Example: npm run play -- "#story=mini&world=yard" "Spiel starten" "Nächstes Ziel" "!" =yard
 // Output:  one line per step; the step that failed and exit code 1, or errors of the page
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { parseArgs } from "node:util";
-import { createServer } from "vite";
+import { createServer, preview } from "vite";
 import { withPage } from "../lib/browser.mjs";
 import { fail, helpFrom, repoRoot } from "../lib/cli.mjs";
 
@@ -30,6 +31,7 @@ const { values, positionals } = parseArgs({
     lang: { type: "string", default: "de" },
     wait: { type: "string", default: "8" },
     mouse: { type: "boolean", default: false },
+    built: { type: "boolean", default: false },
   },
 });
 const [address = "", ...steps] = positionals;
@@ -47,12 +49,10 @@ const press = (text) => `(() => {
   return true;
 })()`;
 
-const server = await createServer({
-  root: repoRoot,
-  logLevel: "error",
-  server: { port: 0, host: "127.0.0.1" },
-});
-await server.listen();
+const place = { port: 0, host: "127.0.0.1" };
+const server = values.built
+  ? await preview({ root: repoRoot, logLevel: "error", preview: place })
+  : await (await createServer({ root: repoRoot, logLevel: "error", server: place })).listen();
 const problems = [];
 try {
   const url = `http://127.0.0.1:${server.httpServer.address().port}/${address}`;

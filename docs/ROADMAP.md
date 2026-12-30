@@ -354,6 +354,19 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] Plans and laws with geysers and quicksand, and three puzzles in which somebody has to be pulled out
 - [x] Seen on the figures and in the order: how much more or less damage somebody does just now. Wish of the maintainer on 2026-12-30
 
+A mixed ten, chosen by the maintainer on 2026-12-30:
+
+- [x] Room in the code: 331 of 350 KB, 338 before (D168)
+- [ ] Puzzle of the day
+- [ ] A gate as goal in tournament, leagues and free battles, with a place
+- [ ] A banner as goal there, with a place
+- [ ] A new thing on the board, with a place and a lesson
+- [ ] Another one, with a place and a lesson
+- [ ] Plans and laws with them
+- [ ] New puzzles
+- [ ] New scenes before a battle
+- [ ] The AI and the balance of all six factions once more
+
 **Exit:** does the maintainer want to play one more battle after each battle?
 
 ## Phase 6 – Story: a campaign for the Arena

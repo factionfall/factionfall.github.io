@@ -22,6 +22,7 @@ documentation (`helpFrom`). Output stays small, errors go through `fail()`. Logi
 | `lib/modes.mjs` | What the built game contains: the world map is switched off here (D83) | – | ✅ |
 | `lib/worlds-off.mjs` | Leaves the rules, the AI and the texts of the world map out of the built game while it is switched off, as a Vite plugin (D109) | runs in `npm run build` | ✅ |
 | `lib/three.mjs` | Leaves the shaders and parts of three.js that nothing here uses, and the spaces in the others, out of the built game, as a Vite plugin (D116) | runs in `npm run build` | ✅ |
+| `lib/unused-methods.mjs` | Leaves methods out of classes that nobody mentions anywhere, for `lib/three.mjs` (D168) | runs in `npm run build` | ✅ |
 | `lib/texts.mjs` | Packs the menu texts of the built game, both languages with one list of keys, as a Vite plugin (D145) | runs in `npm run build` | ✅ |
 | `lib/shared-worker.mjs` | Builds the AI's worker as one more entry of the game, so that both share the rules instead of having them twice, as a Vite plugin (D154) | runs in `npm run build` | ✅ |
 | `build/check-size.mjs` | Size budgets of `dist/` (ARCHITECTURE §12), limits in `lib/size.mjs` | `npm run size`, part of `npm run check` | ✅ |
@@ -34,7 +35,7 @@ documentation (`helpFrom`). Output stays small, errors go through `fail()`. Logi
 | `build/unit-pages.mjs` | Pages for players: all fighters and who can become whom, from the pack; logic in `lib/unit-pages.mjs` | `npm run unit-pages`, after a change of units, prices or merges (a test notices) | ✅ |
 | `lib/browser.mjs` | `withPage`: drives a headless Chrome, for other scripts | – | ✅ |
 | `build/shot.mjs` | Headless screenshot as a phone, `mini` included; reports page errors. `--tap x,y`, `--drag x,y,x,y` (`--hold`: without letting go), `--pinch x,y,factor`, `--run <js>`, `--lang`; `?fixture=` from phase 2 | `npm run shot -- "#story=mini" --width 844` | ✅ |
-| `agent/play.mjs` | Goes through the running app by the names of its buttons, or by keys (`^Tab`), `+name=value` sets a setting: whole flows, with texts and screenshots on the way | `npm run play -- "#story=mini&world=yard" "Spiel starten" "!" =yard` | ✅ |
+| `agent/play.mjs` | Goes through the running app by the names of its buttons, or by keys (`^Tab`), `+name=value` sets a setting: whole flows, with texts and screenshots on the way | `npm run play -- "#story=mini&world=yard" "Spiel starten" "!" =yard`; `--built` plays `dist/` | ✅ |
 | `agent/touch.mjs` | Goes through the screens on small phones and lists buttons that are too small, stick out, lie under something or have cut off text | `npm run touch -- [--only camp] [--sizes 568x320] [--shots]` | ✅ |
 | `agent/figures.mjs` | Picture of the figures of a story, places included, large: from six sides, or with `--clip` in the moments of a movement | `npm run figures -- [--only league.dockhand] [--clip strike]`, 3D models: `--story arena --only orcs.troll` | ✅ |
 | `agent/skits.mjs` | The scenes of the title screen, and those before a battle (without the armies), as pictures: one row for each scene, one column for each moment | `npm run skits -- [chase keg] [--many 6] [--times 1500,3000]` | ✅ |

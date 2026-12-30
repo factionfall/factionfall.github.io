@@ -1,7 +1,14 @@
 // three.js without the parts no story can reach, as a Vite plugin for the built game: virtual reality, the shaders of materials that
 // src/view3d/ does not use, branches of the others that are never switched on, and saving things as JSON. The package is one file with all of it as texts,
 // which no bundler can leave out by itself. What remains is what the graphics card would have been given anyway.
+// Methods that nobody mentions go as well (unused-methods.mjs), and that needs no list.
 // Whoever needs one of these takes it off the lists here (test/scripts/three.test.mjs notices).
+
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { parseAst } from "rolldown/parseAst";
+import { repoRoot } from "./cli.mjs";
+import { withoutUnused } from "./unused-methods.mjs";
 
 /** Shaders by the names of three.js (`ShaderChunk`), and what in the package would ask for them. */
 export const SHADERS = {
@@ -119,13 +126,73 @@ export const tight = (shader) =>
     .map((line) => (line.startsWith("#") ? line : line.replace(/\s*([=*/,;(){}<>?:&|])\s*/g, "$1")))
     .join("\n");
 
+/** The core without the names of colours (ours are written as `#rrggbb`), about 150 of them. */
+export function withoutNames(code) {
+  const names = /^const _colorKeywords = \{[^}]*\};$/m;
+  if (!names.test(code))
+    throw new Error("three.js looks different, scripts/lib/three.mjs finds no names of colours");
+  return code.replace(names, "const _colorKeywords = {};");
+}
+
+/** Without warnings: they are for whoever writes the code, and the dev server still shows them. Errors stay. */
+export function withoutWarnings(code) {
+  let left = "";
+  let from = 0;
+  const visit = (node) => {
+    if (Array.isArray(node)) {
+      for (const one of node) visit(one);
+      return;
+    }
+    if (node === null || typeof node !== "object") return;
+    if (
+      node.type === "ExpressionStatement" &&
+      node.expression.type === "CallExpression" &&
+      ["warn", "warnOnce"].includes(node.expression.callee.name)
+    ) {
+      left += `${code.slice(from, node.start)};`;
+      from = node.end;
+      return;
+    }
+    for (const key in node) if (key !== "type") visit(node[key]);
+  };
+  visit(parseAst(code).body);
+  return left + code.slice(from);
+}
+
+/** Both files of the package without all of that, and without methods that neither they nor our code (`outside`, as text) mention. */
+export function slimPackage({ module, core }, outside) {
+  const [left, basis] = withoutUnused(
+    [slim(module), withoutNames(withoutJson(core))].map(withoutWarnings),
+    outside,
+  );
+  return { module: left, core: basis };
+}
+
+const built = join(repoRoot, "node_modules/three/build");
+const source = join(repoRoot, "src/view3d");
+
+/** Everything of ours that could call a method of three.js: only this folder knows the package (a test sees to it). */
+export const ownCode = () =>
+  readdirSync(source)
+    .map((file) => readFileSync(join(source, file), "utf8"))
+    .join("\n");
+
+export const readPackage = () => ({
+  module: readFileSync(join(built, "three.module.js"), "utf8"),
+  core: readFileSync(join(built, "three.core.js"), "utf8"),
+});
+
+let slimmed;
 export const threePlugin = {
   name: "factionfall-three",
   apply: "build",
   enforce: "pre",
-  transform(code, id) {
-    if (id.endsWith("/three/build/three.module.js")) return { code: slim(code), map: null };
-    if (id.endsWith("/three/build/three.core.js")) return { code: withoutJson(code), map: null };
+  buildStart() {
+    slimmed = slimPackage(readPackage(), ownCode());
+  },
+  transform(_, id) {
+    if (id.endsWith("/three/build/three.module.js")) return { code: slimmed.module, map: null };
+    if (id.endsWith("/three/build/three.core.js")) return { code: slimmed.core, map: null };
     return null;
   },
 };
