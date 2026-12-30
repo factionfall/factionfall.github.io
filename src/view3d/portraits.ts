@@ -9,6 +9,7 @@ import {
 } from "three";
 import type { ModelsLook } from "../story/model.ts";
 import type { Colour } from "../story/types.ts";
+import { KEPT } from "./drawings.ts";
 import { Figure } from "./figure.ts";
 import { Geometries } from "./geometries.ts";
 import { highOf, wideOf } from "./joints.ts";
@@ -46,7 +47,7 @@ export function painter(kit: Kit, look: ModelsLook): Painter {
     pictures.set(key, picture);
     // The order shows a squad several times
     const copy = picture.cloneNode() as HTMLCanvasElement;
-    copy.getContext("2d")?.drawImage(picture, 0, 0);
+    copy.getContext("2d", KEPT)?.drawImage(picture, 0, 0);
     return copy;
   };
 }
@@ -74,7 +75,7 @@ function createStudio() {
     const canvas = document.createElement("canvas");
     canvas.width = SIZE;
     canvas.height = SIZE;
-    canvas.getContext("2d")?.drawImage(renderer.domElement, 0, 0);
+    canvas.getContext("2d", KEPT)?.drawImage(renderer.domElement, 0, 0);
     return canvas;
   };
 }

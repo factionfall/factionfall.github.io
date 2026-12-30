@@ -101,6 +101,11 @@ export class Board {
     this.renderer.toneMappingExposure = 1.15;
     this.renderer.shadowMap.autoUpdate = false;
     parent.append(this.renderer.domElement, this.labels.element);
+    // After the listener of three.js
+    this.renderer.domElement.addEventListener("webglcontextrestored", () => {
+      this.light.restore();
+      this.wake();
+    });
 
     this.eye = new Eye(options.insets ?? { top: 0, bottom: 0 });
     this.marks = new Marks(this.heightOf);

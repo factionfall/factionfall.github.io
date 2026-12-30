@@ -1,7 +1,8 @@
 // What the ground looks like from close by: one picture for each kind of surface, drawn once. All of them are nearly white, because
 // the terrain brings the colour, and they fit to themselves at the edges, because the ground repeats them.
-import { CanvasTexture, RepeatWrapping, SRGBColorSpace } from "three";
+import { type CanvasTexture, RepeatWrapping } from "three";
 import type { Surface } from "../story/types.ts";
+import { drawingOf } from "./drawings.ts";
 import { chance } from "./paint.ts";
 
 /** How much of the ground one picture covers. */
@@ -249,13 +250,7 @@ const drawn = new Map<Surface, CanvasTexture>();
 export function surfaceOf(surface: Surface): CanvasTexture {
   const known = drawn.get(surface);
   if (known) return known;
-  const canvas = document.createElement("canvas");
-  canvas.width = SIZE;
-  canvas.height = SIZE;
-  const pen = canvas.getContext("2d");
-  if (pen) RECIPES[surface](pen);
-  const texture = new CanvasTexture(canvas);
-  texture.colorSpace = SRGBColorSpace;
+  const texture = drawingOf(SIZE, RECIPES[surface]);
   texture.wrapS = RepeatWrapping;
   texture.wrapT = RepeatWrapping;
   texture.anisotropy = 4;

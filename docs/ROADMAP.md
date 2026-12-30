@@ -186,7 +186,7 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] Look L3: particles and halos (D49)
 - [x] Look L4: weight of a blow, camera, livelier figures
 - [x] Look L5: real glow, on trial with "Picture: rich"
-- [ ] Maintainer: keep the glow or take it out again? (`docs/LOOK.md` §2)
+- [x] The glow stays, only with "Picture: rich" (decided by the maintainer on 2026-12-30, `docs/LOOK.md` §2)
 - [x] Gems step 1: recruiting and rising for gems, one of two talents, harder battles for more, 10 fighters at most (`docs/stories/arena.md` §6)
 - [x] A new board for each battle, the same for both sides (`docs/stories/arena.md` §2)
 - [x] Gems step 2: levels, a team that stays, leagues without an end (`docs/stories/arena.md` §6, D51)
@@ -346,6 +346,7 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] A beam of light with mirrors (D153), and the hall of mirrors
 - [x] Four lessons, four plans and four laws with them, and nine puzzles. None with rafts: they drift once a round is over, which a puzzle does not have
 - [x] The AI knows what bridges and slopes can cost and where rafts go, and all six factions once more: nothing to change
+- [x] Black ground after the game was in the background for a while, reported by the maintainer (D155)
 - [x] Room in the code: 324 of 350 KB, 345 before (D154). A new rule now counts once instead of twice
 - [ ] Dark elves in the misty moor: they win 20 % there. Ask first: does a place have to be fair for everybody?
 

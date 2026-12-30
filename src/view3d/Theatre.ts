@@ -64,6 +64,11 @@ export class Theatre {
     this.renderer.toneMapping = ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.15;
     parent.append(this.renderer.domElement, this.troupe.signs);
+    // After the listener of three.js
+    this.renderer.domElement.addEventListener("webglcontextrestored", () => {
+      this.light.restore();
+      this.draw(0);
+    });
 
     const { ground = "", mood } = models.skits ?? {};
     const fields = [-1, 0, 1].flatMap((row) =>

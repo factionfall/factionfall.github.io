@@ -3,7 +3,7 @@
 import {
   BackSide,
   type Camera,
-  CanvasTexture,
+  type CanvasTexture,
   Color,
   DirectionalLight,
   Float32BufferAttribute,
@@ -16,13 +16,13 @@ import {
   PMREMGenerator,
   Scene,
   SphereGeometry,
-  SRGBColorSpace,
   Vector3,
   type WebGLRenderer,
   type WebGLRenderTarget,
 } from "three";
 import type { MoodDef } from "../story/model.ts";
 import type { Theme } from "../story/types.ts";
+import { drawAgain, drawingOf } from "./drawings.ts";
 import type { Quality } from "./quality.ts";
 
 const [AHEAD, AWAY] = [new Vector3(), new Vector3()];
@@ -40,7 +40,9 @@ export class Light {
   private readonly plain = new HemisphereLight();
   private readonly haze: Fog;
   private misty = false;
-  private readonly around: WebGLRenderTarget;
+  private readonly backdrop: CanvasTexture;
+  private around: WebGLRenderTarget;
+  private extras = true;
   private readonly corners: readonly Vector3[];
 
   /** `corners`: the outermost places of the field. */
@@ -56,7 +58,8 @@ export class Light {
       .reduce((sum, corner) => sum.add(corner), new Vector3())
       .divideScalar(Math.max(1, corners.length));
     this.haze = new Fog(new Color(background).lerp(new Color(haze), 0.45));
-    scene.background = backdropOf(mood);
+    this.backdrop = backdropOf(mood);
+    scene.background = this.backdrop;
     this.around = surroundings(renderer, mood);
 
     const { sun, plain } = this;
@@ -78,7 +81,20 @@ export class Light {
     scene.add(sun, sun.target, rim, rim.target, this.plain);
   }
 
+  /** The graphics card has forgotten everything (`webglcontextrestored`). three.js brings back what it has been given, but not what
+   * the card has computed itself. */
+  restore(): void {
+    drawAgain();
+    this.around = surroundings(this.renderer, this.mood);
+    this.surround();
+  }
+
+  private surround(): void {
+    this.scene.environment = this.extras ? this.around.texture : null;
+  }
+
   set({ ratio, shadows, extras }: Quality): void {
+    this.extras = extras;
     this.renderer.setPixelRatio(Math.min(ratio, Math.max(1, window.devicePixelRatio)));
     const { shadow } = this.sun;
     if (shadow.mapSize.x !== shadows) {
@@ -87,7 +103,7 @@ export class Light {
       shadow.map?.dispose();
       shadow.map = null;
     }
-    this.scene.environment = extras ? this.around.texture : null;
+    this.surround();
     this.scene.environmentIntensity = (AROUND * (this.mood.sky.strength ?? 100)) / 100;
     this.scene.fog = extras ? this.haze : null;
     this.plain.visible = !extras;
@@ -120,6 +136,7 @@ export class Light {
 
   close(): void {
     this.around.dispose();
+    this.backdrop.dispose();
     this.sun.shadow.map?.dispose();
   }
 }
@@ -200,17 +217,10 @@ function backdropOf({ background: colour, haze }: MoodDef): CanvasTexture {
 }
 
 function paintedOf(size: number, paint: (brush: CanvasRenderingContext2D) => CanvasGradient): CanvasTexture {
-  const canvas = document.createElement("canvas");
-  canvas.width = size;
-  canvas.height = size;
-  const brush = canvas.getContext("2d");
-  if (brush) {
+  return drawingOf(size, (brush) => {
     brush.fillStyle = paint(brush);
     brush.fillRect(0, 0, size, size);
-  }
-  const texture = new CanvasTexture(canvas);
-  texture.colorSpace = SRGBColorSpace;
-  return texture;
+  });
 }
 
 /** A warm afternoon, where a story says nothing about the light. */

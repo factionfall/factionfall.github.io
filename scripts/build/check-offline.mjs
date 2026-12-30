@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 // check-offline – plays through offline use and an update of the built game in a headless browser: everything is
 // stored, title, every story and a battle against the AI open without a server, the browser finds the app installable, a
-// new version is loaded only after the button on the title screen, old files are removed. In a build with world maps also that a game there is saved and survives a reload. Also reports what the Content Security Policy blocks.
+// battlefield looks the same after the graphics card was lost, a new version is loaded only after the button on the title screen, old files are removed. In a build with world maps also that a game there is saved and survives a reload. Also reports what the Content Security Policy blocks.
 // Needs an installed Chrome, Chromium or Edge (or CHROME_PATH). Works on a copy of dist/ in tmp/.
 //
 // Usage:   npm run build && npm run offline
 import { appendFileSync, cpSync, existsSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { join } from "node:path";
+import { setTimeout as sleep } from "node:timers/promises";
 import { withPage } from "../lib/browser.mjs";
 import { fail, helpFrom, repoRoot } from "../lib/cli.mjs";
 import { listFiles, stampDist } from "../lib/sw.mjs";
@@ -29,6 +30,22 @@ const TYPES = {
   png: "image/png",
   webmanifest: "application/manifest+json",
 };
+/** Until the battlefield is drawn and nothing moves but the breath of the figures. */
+const SETTLE = 1500;
+/** Mean of the whole page, from 0 to 255. */
+async function brightness({ send, evaluate }) {
+  const { data } = await send("Page.captureScreenshot", { format: "png" });
+  return evaluate(`(async () => {
+    const picture = new Image();
+    picture.src = "data:image/png;base64,${data}";
+    await picture.decode();
+    const pen = Object.assign(document.createElement("canvas"), { width: 100, height: 100 }).getContext("2d");
+    pen.drawImage(picture, 0, 0, 100, 100);
+    const { data } = pen.getImageData(0, 0, 100, 100);
+    return data.reduce((sum, value, at) => sum + (at % 4 < 3 ? value : 0), 0) / 30000;
+  })()`);
+}
+
 let online = true;
 const asked = [];
 const server = createServer((request, response) => {
@@ -114,6 +131,37 @@ try {
       await evaluate(`document.querySelector(".camp-header .primary").click()`);
       await until(`document.querySelectorAll(".board-area canvas, .board-tag").length === 3`);
       done("ladder opens offline, in three dimensions");
+
+      // What a phone does to a page in the background: the graphics card forgets everything, and so do the canvases that
+      // pictures for it were drawn on
+      const pictured = arena.battles.find(({ puzzle }) => puzzle) ?? arena.battles[0];
+      await evaluate(`{
+        const { getContext } = HTMLCanvasElement.prototype;
+        window.pens = [];
+        HTMLCanvasElement.prototype.getContext = function (...asked) {
+          const context = getContext.apply(this, asked);
+          if (asked[0] === "2d") window.pens.push(context);
+          return context;
+        };
+      }`);
+      await evaluate(`location.hash = "#story=${arena.id}&battle=${pictured.id}"`);
+      await until(`document.querySelectorAll(".board-area canvas").length > 0`);
+      await sleep(SETTLE);
+      const before = await brightness({ send, evaluate });
+      await evaluate(`(async () => {
+        const card = document.querySelector(".board-area canvas").getContext("webgl2").getExtension("WEBGL_lose_context");
+        card.loseContext();
+        for (const pen of window.pens) if (!pen.canvas.isConnected) pen.reset();
+        await new Promise((done) => setTimeout(done, 300));
+        card.restoreContext();
+      })()`);
+      await sleep(SETTLE);
+      const after = await brightness({ send, evaluate });
+      if (Math.abs(after / before - 1) > 0.03)
+        throw new Error(
+          `Brightness ${before.toFixed(1)}, but ${after.toFixed(1)} after the graphics card was lost`,
+        );
+      done("the battlefield looks the same after the graphics card was lost");
     }
 
     // Only in a build with world maps (lib/modes.mjs): end a day, reload, and it goes on where it was, also from the start of the story
