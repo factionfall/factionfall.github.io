@@ -421,9 +421,13 @@ Measured on 2026-12-27, percent won:
 | 2026-12-29, with 1.12.0, one seed, 80 battles each (±11) | 48 | 55 | 28 | 60 | 55 | 55 |
 | 2026-12-29, with bridges, snow, rafts and light, three seeds, about 117 battles each (±9) | 55 | 51 | 45 | 47 | 52 | 51 |
 | 2026-12-30, with geysers, quicksand and seesaws that throw everybody, four seeds, about 240 battles each (±6) | 50 | 42 | 57 | 55 | 48 | 47 |
+| 2026-12-30, with smoke pots and hourglasses, four seeds, about 130 battles each (±9), humans 318 (±6) | 47 | 57 | 53 | 53 | 53 | 46 |
 
 The 28 % of the dark elves were mostly the seed: 53 % in 160 battles with another one, 48 % in 450 in the same eight places with other boards, 45 % in 287 in the three new places, so 46 % in 977. No value was changed. But the place matters much for them:
 73 % at the brink and 66 % on the heights, 32 % in the quarry and 20 % in the misty moor (50 to 60 battles each), where their archers see nobody.
+
+In the last row the humans had 39 % after those four seeds and 52 % in 189 battles of their own with two others, so no value was changed. Orcs win about 69 % against humans (some 60 battles, ±12), a little more than the goal for a pairing: the first
+one to look at when it is measured again.
 
 With the four rules after 1.12.0 no value was changed either: single seeds gave the dark elves 58, 53 and 25 % and the demons 39, 53 and 48 %, all three together stay within the goal.
 

@@ -365,7 +365,7 @@ A mixed ten, chosen by the maintainer on 2026-12-30:
 - [x] Plans and laws with them: smokers and clockmakers, thick air and borrowed time. None with a gate or a banner: a law holds for both sides
 - [x] New puzzles: three with a gate, and the search finds more (`npm run puzzles -- --gate`)
 - [x] New scenes before a battle: four, with hourglass, smoke pot, banner and boulder
-- [ ] The AI and the balance of all six factions once more
+- [x] The AI and the balance of all six factions once more: 46 to 57 %, no value changed; in the war camp the AI thinks a fifth as long
 
 **Exit:** does the maintainer want to play one more battle after each battle?
 
