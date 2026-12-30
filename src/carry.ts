@@ -1,15 +1,18 @@
 // "Take your saved game along" on the title screen: connects the box with the clipboard and the storage. Belongs to the
 // entry point, like network.ts.
-import { isApplePhone, runsAsApp } from "./platform/install.ts";
+import { isApplePhone, runsAsApp, runsInFrame } from "./platform/install.ts";
 import { type Brought, broughtIn, hasPlayed, linkWith } from "./platform/moved.ts";
+import { homeLink } from "./platform/passOn.ts";
 import { carryBox } from "./ui/carryBox.ts";
 
 export function carryCard(onBrought: (brought: Brought) => void): HTMLElement {
   const played = hasPlayed();
+  // The address inside a page of somebody else changes with every version there
+  const here = runsInFrame() ? homeLink() : location.origin + location.pathname;
   return carryBox({
     // The one case in which somebody may miss an army that they have: Safari keeps it apart from the installed game
     missing: !played && isApplePhone() && runsAsApp(),
-    link: played ? linkWith(location.origin + location.pathname) : null,
+    link: played ? linkWith(here) : null,
     copy: async (text) => {
       try {
         await navigator.clipboard.writeText(text);

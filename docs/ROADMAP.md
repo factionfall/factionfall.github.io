@@ -403,9 +403,11 @@ First a good first impression, then people. No paid ads, no tracking, no account
 
 - [x] R1 Page: description, link preview with a picture, facts for search engines (JSON-LD), text without JavaScript, `robots.txt`, `sitemap.xml`,
   `llms.txt` for agents, pictures for the install dialog, honest README
-- [ ] R2 Maintainer (description and topics of the repository are set): Google Search Console for `https://factionfall.github.io/` (proof file `public/google….html` is there and has to stay, at the old address as well; then hand in `sitemap.xml`, and “Change of address” from the old one) and Bing Webmaster Tools
+- [ ] R2 Maintainer (description and topics of the repository are set, without the world map and Phaser since 2026-12-30): Google Search Console for `https://factionfall.github.io/` (proof file `public/google….html` is there and has to stay, at the old address as well; then hand in `sitemap.xml`, and “Change of address” from the old one) and Bing Webmaster Tools
 - [x] R3 Game: "Recommend" with `navigator.share`, copying the link as a fallback, in a calm place (title screen, end of a tournament)
-- [ ] R4 After 1.0, maintainer: directories of free and open-source games, itch.io, one Show HN
+- [x] R4a Directories of free games, sent in by order of the maintainer on 2026-12-30: [Open Source Games List](https://github.com/Trilarion/opensourcegames/issues/542), [open-source-games](https://github.com/bobeff/open-source-games/pull/201). A third one asks for 40 stars and 30 days
+- [x] R4b The game runs in a frame of another page, and `npm run itch` makes the package for itch.io
+- [ ] R4c Maintainer: upload it to itch.io, one Show HN
 
 ## Later (unordered)
 

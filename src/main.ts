@@ -19,7 +19,7 @@ import { stopMusic } from "./music.ts";
 import { networkCard } from "./network.ts";
 import { openOnslaught, openOnslaughtBattle } from "./onslaught.ts";
 import { loadChanges } from "./platform/changes.ts";
-import { installWay, isApplePhone, runsAsApp, startInstaller } from "./platform/install.ts";
+import { installWay, isApplePhone, runsAsApp, runsInFrame, startInstaller } from "./platform/install.ts";
 import { startMeter } from "./platform/meter.ts";
 import { broughtFrom } from "./platform/moved.ts";
 import { type Offline, startOffline } from "./platform/offline.ts";
@@ -151,7 +151,7 @@ function showTitle(entries: readonly StoryIndexEntry[]): void {
 function showInstall(): void {
   title?.screen.showInstall(
     installWay({
-      ...{ app: runsAsApp(), offered: installer.offered(), apple: isApplePhone() },
+      ...{ app: runsAsApp(), framed: runsInFrame(), offered: installer.offered(), apple: isApplePhone() },
       ...{ refused: readSetting("install"), today: today() },
     }),
   );

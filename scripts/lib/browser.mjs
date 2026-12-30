@@ -17,7 +17,8 @@ const BROWSERS = [
   "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
 ];
 
-// Opens an empty page and calls run({ send, evaluate, until }). Returns the errors the page reported,
+// Opens an empty page and calls run({ send, evaluate, until, frame }). `frame(address)` waits for a page of another origin inside of it,
+// whose address contains this, and gives the same four for it. Returns the errors the page reported,
 // including what its Content Security Policy blocked. Throws if `run` does or if it takes too long.
 export async function withPage(run, { timeout = 30_000 } = {}) {
   const browser = BROWSERS.find((path) => path && existsSync(path));
@@ -61,6 +62,10 @@ async function openPage(send) {
   const { targetInfos } = await send("Target.getTargets");
   const { targetId } = targetInfos.find(({ type }) => type === "page");
   const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
+  return session(send, sessionId);
+}
+
+async function session(send, sessionId) {
   const page = (method, params) => send(method, params, sessionId);
   for (const domain of ["Runtime", "Page", "Log"]) await page(`${domain}.enable`);
   // The value of an expression in the page; promises are awaited
@@ -77,7 +82,18 @@ async function openPage(send) {
     // A page that is just changing has no context to ask
     while (!(await evaluate(expression).catch(() => false))) await sleep(100);
   }
-  return { send: page, evaluate, until };
+  async function frame(address) {
+    for (;;) {
+      const { targetInfos } = await send("Target.getTargets");
+      const found = targetInfos.find(({ type, url }) => type === "iframe" && url.includes(address));
+      if (found) {
+        const inside = await send("Target.attachToTarget", { targetId: found.targetId, flatten: true });
+        return session(send, inside.sessionId);
+      }
+      await sleep(100);
+    }
+  }
+  return { send: page, evaluate, until, frame };
 }
 
 // DevTools protocol over pipes: JSON messages, each ended by a zero byte. No port, no package.

@@ -8,6 +8,8 @@ export type InstallWay = "button" | "share";
 export type Surroundings = {
   /** Runs in a window of its own. */
   readonly app: boolean;
+  /** Inside a page of somebody else, as on itch.io: whoever installed now would get that page. */
+  readonly framed: boolean;
   /** The browser has said that it can install the game. It says nothing if that is done already. */
   readonly offered: boolean;
   readonly apple: boolean;
@@ -17,8 +19,8 @@ export type Surroundings = {
 };
 
 /** Null: it is installed, there is no way, or the player has said no. */
-export function installWay({ app, offered, apple, refused, today }: Surroundings): InstallWay | null {
-  if (app || !asksAgain(refused, today)) return null;
+export function installWay({ app, framed, offered, apple, refused, today }: Surroundings): InstallWay | null {
+  if (app || framed || !asksAgain(refused, today)) return null;
   return offered ? "button" : apple ? "share" : null;
 }
 
@@ -32,6 +34,8 @@ export function runsAsApp(): boolean {
   if (document.fullscreenElement) return false;
   return OWN_WINDOW.some((mode) => matchMedia(`(display-mode: ${mode})`).matches);
 }
+
+export const runsInFrame = (): boolean => window.self !== window.top;
 
 /** iPads say that they are a Mac, but no Mac can be touched. */
 export const isApplePhone = (): boolean =>
