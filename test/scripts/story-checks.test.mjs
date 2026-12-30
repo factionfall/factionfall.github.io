@@ -115,6 +115,10 @@ const broken = {
     first((c) => (c.after.choice.needs = { spare: { least: 2, of: [{ left: "moon" }] } })),
     /choice\.mercy: "spare" can never be open/,
   ],
+  "epilogue that nobody decides": [
+    first((_, all) => (all.epilogue = "mercy")),
+    /campaign\.voyage: the last conversation does not decide the epilogue/,
+  ],
   "circle beside the board": [
     (p) => (p.battles[0].circle = { points: 0, at: [{ column: 40, row: 1 }] }),
     /battle\.drill: 0 points\n.*battle\.drill: a circle that is not on the board/,

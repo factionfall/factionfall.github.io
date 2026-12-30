@@ -48,7 +48,6 @@ export function talkScreen(
     }
     if (!choice) return onDone();
     speech.className = "talk told";
-    speech.replaceChildren(el("p", {}, text(`choice.${choice.id}`)));
     const key = (option: string) => `choice.${choice.id}.${option}`;
     const options = choice.options.map((option) => {
       const take = button(text(key(option)), () => onDone(option), "primary");
@@ -56,7 +55,8 @@ export function talkScreen(
       return take;
     });
     // What could have been, and what it would have needed
-    speech.append(...closed.map((option) => el("p", { class: "muted" }, text(`${key(option)}.closed`))));
+    const why = closed.map((option) => el("p", { class: "muted closed" }, text(`${key(option)}.closed`)));
+    speech.replaceChildren(el("div", {}, el("p", {}, text(`choice.${choice.id}`)), ...why));
     buttons.replaceChildren(...options);
     options.find(({ disabled }) => !disabled)?.focus();
   };

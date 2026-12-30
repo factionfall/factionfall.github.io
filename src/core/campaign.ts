@@ -112,6 +112,17 @@ export function nowIn(
   return null;
 }
 
+/** How the story ended, once everything is over: what was chosen last. */
+export const endingOf = (def: CampaignDef, state: Pick<CampaignState, "done" | "choices">): string | null =>
+  def.epilogue === undefined || nowIn(def, state) ? null : (state.choices[def.epilogue] ?? null);
+
+/** Back to the last choice: nobody has to fight everything again to see how else it could have ended. */
+export function reconsider(def: CampaignDef, state: CampaignState): CampaignState {
+  const last = `${state.done.at(-1)}.after`;
+  const choices = Object.fromEntries(Object.entries(state.choices).filter(([id]) => id !== def.epilogue));
+  return { ...state, choices, heard: state.heard.filter((id) => id !== last) };
+}
+
 /** What is said now: first about the last battle, then before `next`, once somebody has chosen it. Null: nothing. */
 export function talkNow(def: CampaignDef, state: CampaignState, next: string | null = null): Talk | null {
   const last = state.done.at(-1);

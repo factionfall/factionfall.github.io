@@ -102,6 +102,7 @@ export const factionfall = {
     ...endPeople,
   ],
   company: ["hedda"],
+  epilogue: "last-clause",
   acts: [
     {
       id: "the-well",

@@ -1575,6 +1575,8 @@ export const de = {
   "campaign.lost": "Verloren. Alle stehen wieder auf, und der Kampf wartet noch.",
   "campaign.easier": "Leichter machen: {level}",
   "campaign.over": "Hier endet die Geschichte vorerst. Die Fortsetzung ist in Arbeit.",
+  "campaign.end": "Ende. Danke, dass ihr bis hierher mitgegangen seid.",
+  "campaign.reconsider": "Anders entscheiden",
   "campaign.restart": "Von vorn beginnen",
   "campaign.restartSure": "Wirklich alles neu?",
   "campaign.leave": "Ins Lager",

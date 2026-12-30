@@ -7,11 +7,13 @@ import {
   chapterOf,
   companyOf,
   easier,
+  endingOf,
   findCampaign,
   fireTalk,
   hear,
   nowIn,
   readCampaign,
+  reconsider,
   riseTo,
   startCampaign,
   talkNow,
@@ -163,6 +165,7 @@ const dealing = (id: string): ChapterDef => ({
 const welder = (column: number, row: number) => ({ unit: "welder", column, row });
 const long: CampaignDef = {
   ...def,
+  epilogue: "end",
   acts: [
     ...def.acts.slice(0, 1),
     {
@@ -333,4 +336,17 @@ test("an answer can need friends, and is closed without them", () => {
 test("a state from before there was a tally is read as well", () => {
   const { tally: _, ...old } = through(["dock"]);
   assert.equal(readCampaign(mini, long, old)?.tally, 0);
+});
+
+test("a story ends as was chosen, and that can be thought over", () => {
+  const all = ["dock", "lock", "comet", "sun", "race", "dark"];
+  assert.equal(endingOf(long, through(all.slice(0, -1))), null, "not before the last battle");
+  const over = through(all, "stay", through(all.slice(0, -1)));
+  assert.equal(nowIn(long, over), null);
+  assert.equal(endingOf(long, over), "stay");
+  const again = reconsider(long, over);
+  assert.equal(endingOf(long, again), null);
+  assert.equal(talkNow(long, again)?.id, "dark.after");
+  assert.deepEqual(again.done, over.done);
+  assert.equal(endingOf(def, over), null, "a story without an epilogue");
 });

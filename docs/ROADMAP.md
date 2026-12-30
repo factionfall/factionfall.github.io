@@ -368,7 +368,8 @@ Asked for on 2026-12-30, with the six factions as they are. Concept: `docs/stori
 - [x] Goals gate and banner, with AI and a lesson each (D163, D165)
 - [x] What depends on earlier chapters: enemies, allies, lines, answers, a turning point and the tally (D166)
 - [x] Act II, six visits
-- [ ] Act III and three endings
+- [x] Act III, four battles, and three endings
+- [ ] Maintainer: play it from the beginning to one end (tone, length, difficulty)
 
 **Exit:** does someone who has never played such a game understand the first mission without help?
 

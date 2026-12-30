@@ -5,10 +5,12 @@ import {
   type CampaignState,
   chapterOf,
   easier,
+  endingOf,
   fireTalk,
   hear,
   nowIn,
   readCampaign,
+  reconsider,
   riseTo,
   startCampaign,
   type Talk,
@@ -24,6 +26,7 @@ import type { CampaignDef } from "./story/campaign.ts";
 import type { StoryPack } from "./story/types.ts";
 import { button } from "./ui/button.ts";
 import { campaignStart } from "./ui/campaign/campaignStart.ts";
+import { epilogueScreen } from "./ui/campaign/epilogueScreen.ts";
 import { fireScreen } from "./ui/campaign/fireScreen.ts";
 import { remarkBox } from "./ui/campaign/remarkBox.ts";
 import { talkScreen } from "./ui/campaign/talkScreen.ts";
@@ -90,6 +93,16 @@ export function openCampaign(
       else redraw();
     });
   }
+  const onRestart = () => {
+    next = null;
+    change(null);
+  };
+  const ending = endingOf(def, state);
+  if (ending !== null)
+    return epilogueScreen(story, def, state, ending, picture, {
+      onAgain: () => change(reconsider(def, state)),
+      onRestart,
+    });
   const told: Talk | null = fireTalk(def, state);
   const level = state.lost > 0 ? easier(state) : null;
   const screen = fireScreen(story, def, state, picture, {
@@ -102,10 +115,7 @@ export function openCampaign(
           talkScreen(story, def, told, picture, (chosen) => change(hear(state, told, chosen))),
         )),
     easier: level && { level, take: () => change({ ...state, difficulty: level }) },
-    onRestart: () => {
-      next = null;
-      change(null);
-    },
+    onRestart,
   });
   return screen;
 }

@@ -15,6 +15,12 @@ const allTalksOf = ({ acts }) =>
     ...(turn ? [[`${id}.turn`, turn.talk]] : []),
   ]);
 
+/** What the last conversation can end with. */
+const endingsOf = (campaign) => {
+  const last = campaign.acts.at(-1).chapters.at(-1).after?.choice;
+  return campaign.epilogue !== undefined && last?.id === campaign.epilogue ? last.options : [];
+};
+
 /** Ids by kind, as in contentIds() of story-checks.mjs. */
 export function campaignIds(pack) {
   const all = campaignsOf(pack);
@@ -45,6 +51,10 @@ export function campaignKeys(pack) {
         ...(choice?.options ?? []).map((option) => `choice.${choice.id}.${option}`),
         ...Object.keys(choice?.needs ?? {}).map((option) => `choice.${choice.id}.${option}.closed`),
       ]),
+      ...endingsOf(campaign).flatMap((ending) => [
+        ...[`epilogue.${ending}`, `epilogue.${ending}.told`],
+        ...[...members].map((id) => `epilogue.${ending}.${id}`),
+      ]),
       ...campaign.acts.filter(({ turn }) => turn?.tallies).map(({ id }) => `act.${id}.tally`),
     ];
   });
@@ -69,6 +79,8 @@ function checkCampaign(campaign, pack, checkBattle) {
   }
   if (!factions.has(campaign.faction)) problems.push(`${at}: unknown faction "${campaign.faction}"`);
   known(at, campaign.company);
+  if (campaign.epilogue !== undefined && endingsOf(campaign).length === 0)
+    problems.push(`${at}: the last conversation does not decide the epilogue`);
   const choices = new Map();
   const lefts = new Set(
     campaign.acts.flatMap(({ visits, chapters }) => (visits ? chapters.map(({ id }) => id) : [])),

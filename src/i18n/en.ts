@@ -1550,6 +1550,8 @@ export const en = {
   "campaign.lost": "Lost. Everybody gets up again, and the battle is still waiting.",
   "campaign.easier": "Make it easier: {level}",
   "campaign.over": "This is where the story ends for now. More of it is being written.",
+  "campaign.end": "The end. Thank you for coming all this way.",
+  "campaign.reconsider": "Choose differently",
   "campaign.restart": "Start over",
   "campaign.restartSure": "Really start over?",
   "campaign.leave": "To the camp",

@@ -146,4 +146,51 @@ export const deEnd: TextTable = {
   "choice.last-clause.released": "Jedes Volk holt seine Toten heim. Die Arena schließt.",
   "choice.last-clause.released.closed":
     "Die Toten heimholen: Dafür müssten mindestens zwei Völker die Wahrheit kennen. Ihr habt sie fast überall geschont, und wer nichts weiß, kommt niemanden holen.",
+
+  "epilogue.renewed": "Noch einmal dreihundert Jahre",
+  "epilogue.renewed.told":
+    "Sechs Völker kommen und legen die Hand auf den Stein. Die Siegel werden kalt, und dahinter wird es still. Am nächsten Morgen fällt in der Arena jemand um, steht auf und klopft sich den Staub ab. Alle jubeln.\nNur sechs Leute auf den Rängen zählen leise mit.",
+  "epilogue.renewed.hedda":
+    "Hütet den Schlüssel zur Treppe. Jedes Jahr geht sie hinunter und erzählt den Toten, was es Neues gibt.",
+  "epilogue.renewed.tarka":
+    "Hat Brogh noch einmal umarmt, bevor sich der Stein schloss. Seine Ziegen gehören jetzt ihr. Sie singt beim Kochen. Furchtbar.",
+  "epilogue.renewed.dagna":
+    "Hat in jedes Siegel ein Datum geschlagen, sehr groß und ganz oben. Damit es diesmal keiner übersieht.",
+  "epilogue.renewed.vesh":
+    "Schreibt weiter jeden Abend. Es ist jetzt wirklich ein Gedicht. Es reimt sich nicht, aber das ist Absicht.",
+  "epilogue.renewed.clause":
+    "Hat die neue letzte Klausel geschrieben: „Wer das liest, fange bitte rechtzeitig an.“ Mit Verzierungen.",
+  "epilogue.renewed.ossip":
+    "Hat höflich zugestimmt. Danach saß er lange allein am Feuer und hat keinen gerufen.",
+
+  "epilogue.seventh": "Das siebte Volk",
+  "epilogue.seventh.told":
+    "Ein Volk hat eigene Farben, ein eigenes Feuer und Leute, die füreinander einstehen. Klausel findet das überzeugend, und der Vertrag auch. Sechs gehen durch den Stein, und hinter ihnen wird es für alle anderen wieder hell.\nSeither fällt in der Arena jeder um und steht wieder auf. Vor jedem Kampf bleibt auf den Rängen eine Bank frei. Sechs Plätze.",
+  "epilogue.seventh.hedda":
+    "Ist als Erste gegangen, mit erhobenem Schild. Am alten Brunnen steht ihr Name. Mensch und Ork trinken daraus, ohne zu fragen, wer zuerst darf.",
+  "epilogue.seventh.tarka":
+    "Hat Brogh gefunden, ihm eine Ohrfeige gegeben und sich dann neben ihn gesetzt. Es ist jetzt weniger eng dort.",
+  "epilogue.seventh.dagna":
+    "Repariert die Siegel von innen. Sie sagt, man kommt viel besser an die Schrauben.",
+  "epilogue.seventh.vesh":
+    "Hat seinen letzten Bericht auf den Stein gelegt. Darin steht nur: „Bin gern hier.“",
+  "epilogue.seventh.clause":
+    "Hat drüben eine Schreibstube eröffnet. Dreihundert Jahre lang hat keiner die Toten beraten. Es ist sehr viel zu tun.",
+  "epilogue.seventh.ossip":
+    "Ist angekommen, wo er immer hinwollte. Der Dichter hat ihm einen Platz freigehalten.",
+
+  "epilogue.released": "Jeder holt seine heim",
+  "epilogue.released.told":
+    "Sie kommen aus sechs Ländern, mit Lampen, und steigen die Treppe hinunter. Jeder ruft einen Namen. Am Morgen sind die Ränge unter der Arena leer, und oben ist die Erde an vielen Stellen frisch.\nDie Arena bleibt zu. Wer sich jetzt streitet, muss reden, und wer fällt, bleibt liegen. Es wird seither viel geredet.",
+  "epilogue.released.hedda":
+    "Hat Brogh mit begraben, zwischen zwei Dörfern. Den Schild hat sie auf den Brunnen gelegt, als Deckel. Er passt genau.",
+  "epilogue.released.tarka":
+    "Führt jetzt die Clans. Das Clanbanner hängt über dem Suppentopf, und wer mitreden will, muss kosten.",
+  "epilogue.released.dagna":
+    "Hat die leeren Siegel eingeschmolzen. Daraus sind sechs Glocken geworden. Eine hat einen Riss. Es ist eine Verzierung.",
+  "epilogue.released.vesh": "Ist nicht nach Hause gegangen und hat es niemandem gemeldet.",
+  "epilogue.released.clause":
+    "Hat den ganzen Vertrag durchgestrichen und darunter geschrieben: „Seid freundlich. Einzelheiten nach Bedarf.“",
+  "epilogue.released.ossip":
+    "Hat zum ersten Mal niemanden mehr zu rufen. Er hat mit dem Harken von Moos angefangen und ist sehr zufrieden.",
 };

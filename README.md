@@ -33,7 +33,7 @@ the spikes and pull the lever, or let lightning run through the pond they stand 
 A story in battles, for a small company from several peoples who would never have chosen each other. They talk before and after each battle and at the
 fire of their camp, and it is not always enough to beat everybody: get somebody out alive, or hold out for six rounds.
 
-**Acts one and two are here:** four battles at the beginning, then four visits out of six, in any order, each with a decision that has no right answer. Act three is being written. You find the campaign where you choose your people for the tournament, and
+**All three acts are here:** four battles at the beginning, then four visits out of six, in any order, each with a decision that has no right answer, and four battles to one of three endings. You find the campaign where you choose your people for the tournament, and
 later in the camp under "More". How it is meant to go on: [the concept](docs/stories/arena-campaign.md), which gives away the whole story.
 
 ## What else you can play

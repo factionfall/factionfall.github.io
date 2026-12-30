@@ -142,4 +142,49 @@ export const enEnd: TextTable = {
   "choice.last-clause.released": "Each people takes its own dead home. The Arena closes.",
   "choice.last-clause.released.closed":
     "Take the dead home: for that at least two peoples would have to know the truth. You have spared them nearly everywhere, and whoever does not know comes for nobody.",
+
+  "epilogue.renewed": "Another three hundred years",
+  "epilogue.renewed.told":
+    "Six peoples come and lay their hands on the stone. The seals turn cold, and behind them it grows quiet. The next morning somebody falls over in the Arena, gets up and brushes off the dust. Everybody cheers.\nOnly six people in the stands are quietly counting.",
+  "epilogue.renewed.hedda":
+    "Keeps the key to the stairs. Every year she goes down and tells the dead the news.",
+  "epilogue.renewed.tarka":
+    "Hugged Brogh once more before the stone closed. His goats are hers now. She sings while she cooks. Terribly.",
+  "epilogue.renewed.dagna":
+    "Has struck a date into each of the seals, very large and right at the top. So that nobody misses it this time.",
+  "epilogue.renewed.vesh":
+    "Still writes every evening. It really is a poem now. It does not rhyme, but that is on purpose.",
+  "epilogue.renewed.clause":
+    'Has written the new last clause: "Whoever reads this, please begin in good time." With ornaments.',
+  "epilogue.renewed.ossip":
+    "Politely agreed. Afterwards he sat at the fire alone for a long time and called nobody.",
+
+  "epilogue.seventh": "The seventh people",
+  "epilogue.seventh.told":
+    "A people has colours of its own, a fire of its own, and members who stand up for each other. Clause finds that convincing, and so does the treaty. Six walk through the stone, and behind them it grows light again for everybody else.\nSince then everybody who falls in the Arena gets up again. Before each fight one bench in the stands is left free. Six seats.",
+  "epilogue.seventh.hedda":
+    "Went first, with her shield raised. Her name stands on the old well. Humans and orcs drink from it without asking who may go first.",
+  "epilogue.seventh.tarka":
+    "Found Brogh, slapped him, and then sat down beside him. It is less cramped there now.",
+  "epilogue.seventh.dagna":
+    "Is mending the seals from the inside. She says it is much easier to get at the screws.",
+  "epilogue.seventh.vesh": 'Left his last report on the stone. All it says is: "Glad to be here."',
+  "epilogue.seventh.clause":
+    "Has opened an office over there. For three hundred years nobody has given the dead any advice. There is a great deal to do.",
+  "epilogue.seventh.ossip": "Has arrived where he always wanted to go. The Poet had kept a seat for him.",
+
+  "epilogue.released": "Everybody takes their own home",
+  "epilogue.released.told":
+    "They come from six countries, with lamps, and climb down the stairs. Everybody calls a name. In the morning the stands under the Arena are empty, and above, the earth is fresh in many places.\nThe Arena stays closed. Whoever has a quarrel now has to talk, and whoever falls stays down. There has been a lot of talking since.",
+  "epilogue.released.hedda":
+    "Helped to bury Brogh, between two villages. She laid her shield on the well as a lid. It fits exactly.",
+  "epilogue.released.tarka":
+    "Now leads the clans. The clan colours hang above the soup pot, and whoever wants a say has to have a taste.",
+  "epilogue.released.dagna":
+    "Has melted down the empty seals. They have become six bells. One has a crack. It is an ornament.",
+  "epilogue.released.vesh": "Did not go home, and has reported it to nobody.",
+  "epilogue.released.clause":
+    'Has crossed out the whole treaty and written below it: "Be kind. Details as required."',
+  "epilogue.released.ossip":
+    "Has nobody left to call, for the first time. He has taken up raking moss and is very content.",
 };

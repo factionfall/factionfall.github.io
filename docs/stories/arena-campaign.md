@@ -1,6 +1,6 @@
 # The campaign of the Arena (*Factionfall*)
 
-Status: **decided on 2026-12-30** (§8): this scenario, with a mixed company. Being built, see ROADMAP, Phase 6. Contains spoilers, from the first line on.
+Status: **decided on 2026-12-30** (§8): this scenario, with a mixed company. Built from the first battle to the endings, see ROADMAP, Phase 6. Contains spoilers, from the first line on.
 It replaces the campaign of the Great Ebb, which needs the world map (switched off, D83) and other peoples. The six factions, their units, leaders and places stay as they are.
 
 ## 1. The idea in five sentences
@@ -76,12 +76,18 @@ demons 20 of 24 and 18 of 24, necromancers 12 of 15 and 22 of 25, humans 25 of 3
 | 13 | The king | Throne court | The Iron King as leader | He does not give up, he hands over: "Then do the sums yourself" |
 | 14 | Under the Arena | Columns, broken | Get Ossip to the middle and hold it | Those who come up are those whom *you* have routed, with Brogh in front |
 
+Built, in `stories/arena/campaignEnd.ts`. The enemy in battle 11 is the first people in the list that was left out, the same army of roles each time. In battle 12 each people that was visited sends one fighter in round 3.
+Measured, AI against AI ("hard" against "normal"), company in the third rank: tournament 48 of 60 won (orcs 18 of 24, dwarves 11 of 13, demons 6 of 6, dark elves 7 of 11, necromancers 6 of 6), last wall 17 of 24, the king 20 of 33,
+under the Arena 14 of 20 against nine of the dead and 15 of 16 against seven.
+
 **Three endings**, open according to who is your ally: the seals are renewed and everybody is safe, until the next three hundred years are over; one people falls, as it was agreed;
 or everybody takes back their own dead, the Arena closes, and peace has to do without it. An epilogue of one picture and one line for each of the company.
+As built: *renewed* needs two kind decisions, *released* two true ones, so four visits always leave at least one of them open. The one in the middle is always open: the treaty does not say how large a people has to be, and the company has
+had colours of its own for a while. They are the seventh people, and they pay.
 
 ## 4. What the rules tell
 
-- **What a victory costs.** From the middle of Act II a number stands in the camp: how many you have routed since. They are the army of battle 14, at least five and at most nine.
+- **What a victory costs.** From the middle of Act II a number stands in the camp: how many you have routed since. One for every four of them is the army of battle 14, at least seven and at most nine.
   So holding, carrying, breaking a gate or letting somebody give up is worth something, without forbidding anybody to fight. It is announced, never a trap.
 - **Whoever falls gets up again, but not at once.** One of the company who falls is hurt and misses the next battle, unless there would be fewer than three. Nobody is lost for good, and nothing has to be loaded again.
 - **No shop.** The tournament has gems and recruiting; here everybody rises through the story, with one of two talents each time. Those are there already.

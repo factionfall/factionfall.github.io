@@ -10,6 +10,9 @@ export type CampaignDef = {
   readonly people: readonly PersonDef[];
   readonly company: readonly string[];
   readonly acts: readonly ActDef[];
+  // The choice that decides how it ends, in the last conversation. Texts "epilogue.<option>", "epilogue.<option>.told" and, for each of the
+  // company, "epilogue.<option>.<person>"
+  readonly epilogue?: string;
 };
 // Texts "person.<id>" and, for the company, "person.<id>.about"
 export type PersonDef = {
