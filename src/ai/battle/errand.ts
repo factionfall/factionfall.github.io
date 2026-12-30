@@ -51,8 +51,12 @@ function fetching(
   { side, thing, to, bearer }: Extract<Task, { kind: "fetch" }>,
 ): number {
   const goals = arrivals(battle, to).map(distances.numberOf);
-  const home = (unit: string, from: number) =>
-    Math.min(...goals.map((goal) => distances.walk(battle, side)(unit)(from, goal)));
+  // Asked for once: to find out what is in the way costs more than all the ways together
+  const walk = distances.walk(battle, side);
+  const home = (unit: string, from: number) => {
+    const way = walk(unit);
+    return Math.min(...goals.map((goal) => way(from, goal)));
+  };
   const squad = bearer === null ? undefined : findSquad(battle, bearer);
   if (squad && isStanding(squad))
     return (
@@ -67,7 +71,7 @@ function fetching(
   const ways = battle.squads
     .filter((one) => one.side === side && isStanding(one))
     .flatMap(({ unit, hex }) => {
-      const way = distances.walk(battle, side)(unit);
+      const way = walk(unit);
       return beside.map((place) => way(distances.numberOf(hex), place) + home(unit, place));
     });
   return ways.length > 0 ? TAKE + FETCH * Math.min(...ways) : 0;
@@ -81,12 +85,13 @@ function raze(
   { side, at }: Extract<Task, { kind: "raze" }>,
 ): number {
   const own = battle.squads.filter((squad) => squad.side === side && isStanding(squad));
+  const walk = distances.walk(battle, side);
   const left = at.map((key) => {
     const beside = neighbours(battle.board[key]?.hex ?? hexFrom(key)).filter(
       (hex) => battle.board[hexKey(hex)],
     );
     const ways = own.map(({ unit, hex }) => {
-      const way = distances.walk(battle, side)(unit);
+      const way = walk(unit);
       return Math.min(...beside.map((to) => way(distances.numberOf(hex), distances.numberOf(to))));
     });
     const blows = Math.max(1, blowsLeft(rules, battle.obstacles[key] ?? ""));
