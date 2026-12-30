@@ -378,7 +378,7 @@ The next mixed ten (2026-12-30):
 - [x] Puzzles with them: four with trading stones. A bomb goes off when the round ends, and a puzzle is over by then
 - [x] Sounds of their own for fuse, bomb, smoke pot, hourglass and trading stone, worked out by a script
 - [x] New scenes on the title screen: four, with bomb, trading stone, hourglass and smoke pot
-- [ ] How long the AI thinks at every place, and the balance of all six factions
+- [x] How long the AI thinks at every place (`npm run thinking`, at most 0.54 s), and the balance of all six factions: 44 to 56 %, no value changed
 
 **Exit:** does the maintainer want to play one more battle after each battle?
 

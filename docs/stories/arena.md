@@ -310,6 +310,10 @@ burst; hall 9 of 12 in battle 7 after 8.5, a glass is turned 7.9 times. In battl
 **The swap meet and the bomb workshop** (in place of others where the hall of hours is, not in battle 10): two trading stones and two bombs for each side. A bomb hits with 16 within two hexes, a keg with 14 within one and burns.
 Battles 5, 7 and 9, both sides "normal", everything unlocked: swap meet 26 of 36 won after 8.9 rounds, 5.0 trades and 1.1 lost in the abyss; workshop 27 of 36 after 8.0, 4.0 go off and hurt 3.8.
 
+The AI trades about once in two rounds there, in 7 of 10 cases with an enemy, and 8 % are traded back at once (44 free battles), so it needs no price as the hourglass does.
+
+**How long the AI thinks** (`npm run thinking`, 2026-12-30): the first 40 commands of a fray at each of the 53 places, "hard", on the computer: median 15 to 153 ms, the slowest command 539 ms (bomb workshop) and 527 ms (crossroads).
+
 **The quarry** (in place of others in battles 7, 10 and 11, in one battle of each league, and in free battles): three boulders for each side, a hole, a wall and room to roll. Measured on 2026-12-27, battles 5, 7, 9, 10 and 11, both sides
 "normal", everything unlocked: 26 of 33 won after 7.6 rounds, boulders are kicked 8 times in each battle and hit something 4 times. Battle 9 is too easy there (9 of 9) and does not have it.
 
@@ -429,6 +433,7 @@ Measured on 2026-12-27, percent won:
 | 2026-12-29, with bridges, snow, rafts and light, three seeds, about 117 battles each (±9) | 55 | 51 | 45 | 47 | 52 | 51 |
 | 2026-12-30, with geysers, quicksand and seesaws that throw everybody, four seeds, about 240 battles each (±6) | 50 | 42 | 57 | 55 | 48 | 47 |
 | 2026-12-30, with smoke pots and hourglasses, four seeds, about 130 battles each (±9), humans 318 (±6) | 47 | 57 | 53 | 53 | 53 | 46 |
+| 2026-12-30, with trading stones and bombs, three seeds, 240 battles each (±6) | 55 | 50 | 44 | 51 | 56 | 45 |
 
 The 28 % of the dark elves were mostly the seed: 53 % in 160 battles with another one, 48 % in 450 in the same eight places with other boards, 45 % in 287 in the three new places, so 46 % in 977. No value was changed. But the place matters much for them:
 73 % at the brink and 66 % on the heights, 32 % in the quarry and 20 % in the misty moor (50 to 60 battles each), where their archers see nobody.

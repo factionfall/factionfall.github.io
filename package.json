@@ -45,6 +45,7 @@
     "replay": "node scripts/agent/replay.mjs",
     "ladder": "node scripts/agent/ladder.mjs",
     "onslaught": "node scripts/agent/onslaught.mjs",
+    "thinking": "node scripts/agent/thinking.mjs",
     "peoples": "node scripts/agent/peoples.mjs",
     "lessons": "node scripts/agent/lessons.mjs",
     "puzzles": "node scripts/agent/puzzles.mjs",
