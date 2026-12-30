@@ -1563,6 +1563,8 @@ export const de = {
   "campaign.next": "Weiter",
   "campaign.skip": "Überspringen",
   "campaign.listen": "Am Feuer zuhören",
+  "campaign.visits": "Noch {count} dieser Wege, in beliebiger Reihenfolge. Für alle reicht die Zeit nicht.",
+  "campaign.lastVisit": "Noch einer dieser Wege, dann ist die Zeit um.",
   "campaign.fight": "Auf in den Kampf",
   "campaign.company": "Deine Truppe",
   "campaign.skills": "Werte und Fähigkeiten",

@@ -808,8 +808,13 @@ export type BattleDef = {
   readonly rhythm?: RhythmDef;
   readonly wind?: WindDef;
   readonly mist?: MistDef;
-  // Not together with captains: one way to win besides the usual one is enough
+  // Not together with captains or a circle: one way to win besides the usual one is enough
   readonly task?: BattleTaskDef;
+  // As in BoardDef, but around these hexes: each with its neighbours is a circle
+  readonly circle?: {
+    readonly points: number;
+    readonly at: readonly { readonly column: number; readonly row: number }[];
+  };
   // Of the defenders, by position from 0: they fight for the attackers as soon as this round begins, from the second on
   readonly turncoats?: { readonly round: number; readonly squads: readonly number[] };
   readonly attacker: BattleSideDef;

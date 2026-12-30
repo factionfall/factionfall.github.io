@@ -1,6 +1,6 @@
 // A story told in battles: what it consists of, without any rule (core/campaign.ts). Its texts are in the pack, see `textsOf` in
 // scripts/lib/campaign-checks.mjs.
-import type { BattleDef } from "./types.ts";
+import type { BattleDef, BattleSideDef } from "./types.ts";
 
 export type CampaignDef = {
   readonly id: string;
@@ -25,7 +25,15 @@ export type ActDef = {
   // So many of the chapters, in any order. Missing: all of them, one after the other
   readonly visits?: number;
   readonly chapters: readonly ChapterDef[];
+  // Told as soon as so many of the chapters are won, whichever they are. Texts "line.<act>.turn.<number>".
+  // tallies: from then on the campaign counts whom the company routs (`tallied`). Text "act.<act>.tally", with {count}
+  readonly turn?: { readonly after: number; readonly talk: TalkDef; readonly tallies?: true };
 };
+// Something that was done before
+export type ConditionDef =
+  | { readonly choice: string; readonly is: string }
+  // Of an act with `visits`: this chapter is the first in the list that was left out
+  | { readonly left: string };
 // Texts "chapter.<id>" and "chapter.<id>.aim": what it is about, in one or two sentences
 export type ChapterDef = {
   readonly id: string;
@@ -38,6 +46,14 @@ export type ChapterDef = {
   readonly remarks?: readonly { readonly round: number; readonly who: string }[];
   // Of the attackers by `who`: they fight even if they are hurt
   readonly needs?: readonly string[];
+  // One more defender for each chapter of the act that is won already, in this order: the company has grown as well
+  readonly more?: BattleSideDef["squads"];
+  // Other defenders: the first whose condition holds. If none does, those of the battle
+  readonly instead?: readonly { readonly when: ConditionDef; readonly defender: BattleSideDef }[];
+  // Of the defenders only as many as the company has routed (`tallies`), but at least so many
+  readonly tallied?: number;
+  // They come to the company's aid when this round begins, in the middle of the edge. Not on boards with reserves of their own
+  readonly allies?: { readonly round: number; readonly squads: readonly AllyDef[] };
   // After the victory
   readonly joins?: readonly string[];
   // After the victory each of them chooses what to become next (`evolves` of the unit)
@@ -45,15 +61,21 @@ export type ChapterDef = {
 };
 // `who` of a squad: somebody of `people`. Whoever belongs to the company comes as what they have become
 export type ChapterBattleDef = Omit<BattleDef, "id" | "practice" | "puzzle" | "guide">;
+export type AllyDef = { readonly unit: string; readonly who?: string; readonly when?: ConditionDef };
 // Text of each line: "line.<chapter>.<before|after|fire>.<number>", from 1
 export type TalkDef = {
   readonly lines: readonly LineDef[];
   // At the end, and it cannot be skipped. Texts "choice.<id>" and "choice.<id>.<option>"
-  readonly choice?: { readonly id: string; readonly options: readonly string[] };
+  readonly choice?: ChoiceDef;
+};
+export type ChoiceDef = {
+  readonly id: string;
+  readonly options: readonly string[];
+  // An option that is closed unless at least so many of these hold. Text "choice.<id>.<option>.closed": why
+  readonly needs?: Readonly<Record<string, { readonly least: number; readonly of: readonly ConditionDef[] }>>;
 };
 export type LineDef = {
   // Null: nobody says it, it is told
   readonly who: string | null;
-  // Only if that was chosen before
-  readonly when?: { readonly choice: string; readonly is: string };
+  readonly when?: ConditionDef;
 };

@@ -2,9 +2,7 @@
 // entry point, like ladder.ts.
 import type { OpenBattle } from "./battle.ts";
 import {
-  afterChapter,
   type CampaignState,
-  chapterBattle,
   chapterOf,
   easier,
   fireTalk,
@@ -16,6 +14,7 @@ import {
   type Talk,
   talkNow,
 } from "./core/campaign.ts";
+import { afterChapter, chapterBattle } from "./core/campaignBattle.ts";
 import { storyText, t } from "./i18n/i18n.ts";
 import { ladderPicture } from "./ladder.ts";
 import type { Models } from "./models.ts";

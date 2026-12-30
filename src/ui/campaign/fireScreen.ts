@@ -1,5 +1,6 @@
 // The camp between two battles of a campaign: the company around a fire, what comes next, and who may rise.
-import { absentIn, type CampaignState, type Companion, companyOf, nowIn } from "../../core/campaign.ts";
+import { type CampaignState, type Companion, companyOf, nowIn, tallyOf } from "../../core/campaign.ts";
+import { absentIn } from "../../core/campaignBattle.ts";
 import type { Difficulty } from "../../core/state.ts";
 import { storyText, t } from "../../i18n/i18n.ts";
 import type { CampaignDef, ChapterDef } from "../../story/campaign.ts";
@@ -34,6 +35,8 @@ export function fireScreen(
   const text = (key: string) => storyText(story.texts, key);
   const now = nowIn(def, state);
   const company = companyOf(story, def, state);
+  const tally = tallyOf(def, state);
+  const counting = def.acts.find(({ turn }) => turn?.tallies)?.id;
   const around = company.map(({ person, hurt }) =>
     el(
       "figure",
@@ -53,6 +56,12 @@ export function fireScreen(
       ...(on.onListen ? [button(t("campaign.listen"), on.onListen)] : []),
     ),
     ...(state.lost > 0 ? [defeat(story, on)] : []),
+    ...(tally === null
+      ? []
+      : [el("p", { class: "tally" }, text(`act.${counting}.tally`).replace("{count}", `${tally}`))]),
+    ...(now && now.open.length > 1
+      ? [el("p", {}, t(now.left === 1 ? "campaign.lastVisit" : "campaign.visits", { count: now.left }))]
+      : []),
     ...(now
       ? now.open.map((chapter) => chapterCard(story, state, chapter, () => on.onFight(chapter.id)))
       : [el("section", { class: "chapter" }, el("p", {}, t("campaign.over")))]),

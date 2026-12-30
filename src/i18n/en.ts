@@ -1538,6 +1538,8 @@ export const en = {
   "campaign.next": "Next",
   "campaign.skip": "Skip",
   "campaign.listen": "Listen at the fire",
+  "campaign.visits": "{count} more of these ways, in any order. There is no time for all of them.",
+  "campaign.lastVisit": "One more of these ways, then time is up.",
   "campaign.fight": "To battle",
   "campaign.company": "Your company",
   "campaign.skills": "Values and abilities",

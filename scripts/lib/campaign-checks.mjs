@@ -1,12 +1,19 @@
 // Checks of a story told in battles (src/story/campaign.ts): whether everybody and everything it names is there.
 
-import { chapterBattle, companyOf, nowIn, startCampaign } from "../../src/core/campaign.ts";
+import { companyOf, nowIn, startCampaign } from "../../src/core/campaign.ts";
+import { chapterBattle } from "../../src/core/campaignBattle.ts";
 import { DIFFICULTIES } from "../../src/core/state.ts";
 
 const campaignsOf = ({ campaigns = [] }) => campaigns;
 const chaptersOf = ({ acts }) => acts.flatMap(({ chapters }) => chapters);
 const talksOf = ({ before, after, fire }) =>
   Object.entries({ before, after, fire }).filter(([, talk]) => talk);
+/** Every conversation with the start of its keys, in the order in which they can come. */
+const allTalksOf = ({ acts }) =>
+  acts.flatMap(({ id, chapters, turn }) => [
+    ...chapters.flatMap((chapter) => talksOf(chapter).map(([when, talk]) => [`${chapter.id}.${when}`, talk])),
+    ...(turn ? [[`${id}.turn`, turn.talk]] : []),
+  ]);
 
 /** Ids by kind, as in contentIds() of story-checks.mjs. */
 export function campaignIds(pack) {
@@ -17,7 +24,7 @@ export function campaignIds(pack) {
     act: all.flatMap(({ acts }) => acts.map(({ id }) => id)),
     chapter: chapters.map(({ id }) => id),
     person: all.flatMap(({ people }) => people.map(({ id }) => id)),
-    choice: chapters.flatMap((chapter) => talksOf(chapter).flatMap(([, { choice }]) => choice?.id ?? [])),
+    choice: all.flatMap(allTalksOf).flatMap(([, { choice }]) => choice?.id ?? []),
   };
 }
 
@@ -32,11 +39,13 @@ export function campaignKeys(pack) {
       ...chapters.flatMap((chapter) => [
         `chapter.${chapter.id}.aim`,
         ...(chapter.remarks ?? []).map((_, index) => `remark.${chapter.id}.${index + 1}`),
-        ...talksOf(chapter).flatMap(([when, { lines, choice }]) => [
-          ...lines.map((_, index) => `line.${chapter.id}.${when}.${index + 1}`),
-          ...(choice?.options ?? []).map((option) => `choice.${choice.id}.${option}`),
-        ]),
       ]),
+      ...allTalksOf(campaign).flatMap(([talk, { lines, choice }]) => [
+        ...lines.map((_, index) => `line.${talk}.${index + 1}`),
+        ...(choice?.options ?? []).map((option) => `choice.${choice.id}.${option}`),
+        ...Object.keys(choice?.needs ?? {}).map((option) => `choice.${choice.id}.${option}.closed`),
+      ]),
+      ...campaign.acts.filter(({ turn }) => turn?.tallies).map(({ id }) => `act.${id}.tally`),
     ];
   });
 }
@@ -61,6 +70,33 @@ function checkCampaign(campaign, pack, checkBattle) {
   if (!factions.has(campaign.faction)) problems.push(`${at}: unknown faction "${campaign.faction}"`);
   known(at, campaign.company);
   const choices = new Map();
+  const lefts = new Set(
+    campaign.acts.flatMap(({ visits, chapters }) => (visits ? chapters.map(({ id }) => id) : [])),
+  );
+  const possible = (when) =>
+    "choice" in when ? choices.get(when.choice)?.includes(when.is) : lefts.has(when.left);
+  for (const { id, visits, chapters, turn } of campaign.acts) {
+    const most = visits ?? chapters.length;
+    if (!(most > 0 && most <= chapters.length)) problems.push(`act.${id}: ${visits} visits`);
+    if (turn && !(turn.after > 0 && turn.after <= most))
+      problems.push(`act.${id}: turns after ${turn.after}`);
+  }
+  for (const [talk, { lines, choice }] of allTalksOf(campaign)) {
+    known(
+      `line.${talk}`,
+      lines.flatMap(({ who }) => who ?? []),
+    );
+    for (const { when } of lines)
+      if (when && !possible(when)) problems.push(`line.${talk}: ${JSON.stringify(when)} can never be`);
+    if (!choice) continue;
+    if (choice.options.length < 2) problems.push(`line.${talk}: nothing to choose`);
+    const needs = Object.entries(choice.needs ?? {});
+    if (needs.length >= choice.options.length) problems.push(`choice.${choice.id}: everything can be closed`);
+    for (const [option, { least, of }] of needs)
+      if (!choice.options.includes(option) || !of.every(possible) || !(least > 0 && least <= of.length))
+        problems.push(`choice.${choice.id}: "${option}" can never be open`);
+    choices.set(choice.id, choice.options);
+  }
   for (const chapter of chaptersOf(campaign)) {
     const { id, battle, joins, rises, needs, remarks = [] } = chapter;
     const where = `chapter.${id}`;
@@ -76,36 +112,37 @@ function checkCampaign(campaign, pack, checkBattle) {
     if (battle.task?.kind === "escort" && battle.task.side === "attacker" && last.who)
       if (!needs?.includes(last.who))
         problems.push(`${where}: without ${last.who} there is nobody to escort`);
-    for (const [when, { lines, choice }] of talksOf(chapter)) {
-      known(
-        `${where}.${when}`,
-        lines.flatMap(({ who }) => who ?? []),
-      );
-      for (const line of lines)
-        if (line.when && !choices.get(line.when.choice)?.includes(line.when.is))
-          problems.push(`${where}.${when}: nobody has chosen "${line.when.is}" by then`);
-      if (choice && choice.options.length < 2) problems.push(`${where}.${when}: nothing to choose`);
-      if (choice) choices.set(choice.id, choice.options);
-    }
+    for (const { who } of chapter.allies?.squads ?? []) known(`${where}.allies`, who ? [who] : []);
+    for (const { when } of [...(chapter.instead ?? []), ...(chapter.allies?.squads ?? [])])
+      if (when && !possible(when)) problems.push(`${where}: ${JSON.stringify(when)} can never be`);
+    if (chapter.allies && !(Number.isSafeInteger(chapter.allies.round) && chapter.allies.round > 1))
+      problems.push(`${where}: allies in round ${chapter.allies.round}`);
+    for (const { unit } of chapter.allies?.squads ?? [])
+      if (!pack.units.some((one) => one.id === unit)) problems.push(`${where}: unknown ally "${unit}"`);
     problems.push(...checkBattle({ ...battle, id }, pack));
   }
   return problems.length > 0 ? problems : playThrough(campaign, pack);
 }
 
-/** Every chapter can be begun, and somebody of the company is in it. */
+/** Every chapter can be begun, whatever came before it, and somebody of the company is in it. */
 function playThrough(campaign, pack) {
-  const problems = [];
-  let state = startCampaign(campaign, { difficulty: DIFFICULTIES[0], seed: 1 });
-  for (let now = nowIn(campaign, state); now; now = nowIn(campaign, state)) {
-    const members = new Set(companyOf(pack, campaign, state).map(({ person }) => person.id));
-    for (const chapter of now.open) {
-      const { game, called } = chapterBattle(pack, campaign, state, chapter);
-      const mine = game.battle.squads.filter(
-        ({ id, side }) => side === "attacker" && members.has(called.get(id)),
-      );
-      if (mine.length === 0) problems.push(`chapter.${chapter.id}: nobody of the company fights`);
+  const problems = new Set();
+  // As many ways as an act has chapters: each of them comes first once, and each is left out
+  for (let way = 0; way < Math.max(...campaign.acts.map(({ chapters }) => chapters.length)); way++) {
+    let state = startCampaign(campaign, { difficulty: DIFFICULTIES[0], seed: 1 });
+    for (let now = nowIn(campaign, state); now; now = nowIn(campaign, state)) {
+      const members = new Set(companyOf(pack, campaign, state).map(({ person }) => person.id));
+      for (const chapter of now.open) {
+        try {
+          const { game, called } = chapterBattle(pack, campaign, state, chapter);
+          if (!game.battle.squads.some(({ id, side }) => side === "attacker" && members.has(called.get(id))))
+            problems.add(`chapter.${chapter.id}: nobody of the company fights`);
+        } catch (error) {
+          problems.add(`chapter.${chapter.id}, ${state.done.length} won before: ${error.message}`);
+        }
+      }
+      state = { ...state, done: [...state.done, now.open[way % now.open.length].id], tally: way * 3 };
     }
-    state = { ...state, done: [...state.done, now.open[0].id] };
   }
-  return problems;
+  return [...problems];
 }

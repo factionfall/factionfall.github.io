@@ -33,6 +33,12 @@ const spawns = (changes) => (p) => {
 const ladder = (change) => (p) => change(p.ladders[0]);
 const first = (change) => (p) => change(p.campaigns[0].acts[0].chapters[0], p.campaigns[0]);
 const second = (change) => (p) => change(p.campaigns[0].acts[0].chapters[1]);
+const third =
+  (change, visits) =>
+  ({ campaigns: [{ acts }] }) => {
+    acts[1].visits = visits;
+    change(acts[1].chapters[1]);
+  };
 const task = (it) => (p) => (p.battles[0].task = it);
 const boardTask = (it) => (p) => (p.boards[1].task = it);
 const obstacle = (it) => (p) => p.obstacles.push(it);
@@ -87,7 +93,31 @@ const broken = {
   ],
   "line after a choice nobody had": [
     second((c) => (c.before.lines[0].when.is = "forgive")),
-    /chapter\.lock\.before: nobody has chosen "forgive" by then/,
+    /line\.lock\.before: \{"choice":"mercy","is":"forgive"\} can never be/,
+  ],
+  "friend who can never have been won over": [
+    second((c) => (c.allies = { round: 2, squads: [{ unit: "medic", when: { left: "dock" } }] })),
+    /chapter\.lock: \{"left":"dock"\} can never be/,
+  ],
+  "friends who are there from the beginning": [
+    second((c) => (c.allies = { round: 1, squads: [{ unit: "medic" }] })),
+    /chapter\.lock: allies in round 1/,
+  ],
+  "enemies who grow onto each other": [
+    third((c) => (c.more = [{ unit: "welder", column: 4, row: 1 }]), 2),
+    /chapter\.moon, 3 won before: .*stand on the same hex/,
+  ],
+  "turning point after the end of the act": [
+    (p) => (p.campaigns[0].acts[1].turn = { after: 2, talk: { lines: [{ who: "ada" }] } }),
+    /act\.stars: turns after 2/,
+  ],
+  "choice with nothing left to choose": [
+    first((c) => (c.after.choice.needs = { spare: { least: 2, of: [{ left: "moon" }] } })),
+    /choice\.mercy: "spare" can never be open/,
+  ],
+  "circle beside the board": [
+    (p) => (p.battles[0].circle = { points: 0, at: [{ column: 40, row: 1 }] }),
+    /battle\.drill: 0 points\n.*battle\.drill: a circle that is not on the board/,
   ],
   "escort who may stay behind": [
     second((c) => (c.needs = [])),

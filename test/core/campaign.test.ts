@@ -3,10 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { BattleState } from "../../src/core/battle/state.ts";
 import {
-  absentIn,
-  afterChapter,
   type CampaignState,
-  chapterBattle,
   chapterOf,
   companyOf,
   easier,
@@ -18,7 +15,10 @@ import {
   riseTo,
   startCampaign,
   talkNow,
+  tallyOf,
 } from "../../src/core/campaign.ts";
+import { absentIn, afterChapter, chapterBattle } from "../../src/core/campaignBattle.ts";
+import type { CampaignDef, ChapterDef, TalkDef } from "../../src/story/campaign.ts";
 import mini from "../fixtures/stories/mini/story.ts";
 
 const def = findCampaign(mini, "voyage") ?? assert.fail();
@@ -143,4 +143,194 @@ test("what comes from storage is taken as far as it can be true", () => {
   assert.deepEqual(stored({ done: ["moon", "dock", "dock", 3] })?.done, ["dock"]);
   assert.deepEqual(stored({ forms: { ada: ["slinger"], nobody: ["launcher"] } })?.forms, {});
   assert.deepEqual(stored({ hurt: "ben", heard: null, choices: { mercy: 1 } })?.hurt, []);
+});
+
+// The same voyage with a longer second act and a third one, for everything that depends on what was done before
+const visit = (id: string): ChapterDef => ({ ...chapter("comet"), id });
+const ending: TalkDef = {
+  lines: [{ who: "ada" }],
+  choice: {
+    ...{ id: "end", options: ["home", "stay"] },
+    needs: {
+      stay: { least: 2, of: ["comet", "moon", "sun"].map((id) => ({ choice: `deal-${id}`, is: "yes" })) },
+    },
+  },
+};
+const dealing = (id: string): ChapterDef => ({
+  ...visit(id),
+  after: { lines: [{ who: "cyd" }], choice: { id: `deal-${id}`, options: ["yes", "no"] } },
+});
+const welder = (column: number, row: number) => ({ unit: "welder", column, row });
+const long: CampaignDef = {
+  ...def,
+  acts: [
+    ...def.acts.slice(0, 1),
+    {
+      ...{ id: "stars", visits: 2, chapters: ["comet", "moon", "sun"].map(dealing) },
+      turn: { after: 1, talk: { lines: [{ who: "ada" }] }, tallies: true },
+    },
+    {
+      id: "home",
+      chapters: [
+        {
+          ...visit("race"),
+          before: {
+            lines: [
+              { who: "ada", when: { left: "comet" } },
+              { who: "ada", when: { left: "sun" } },
+              { who: "ada", when: { choice: "deal-moon", is: "yes" } },
+            ],
+          },
+          instead: [
+            { when: { left: "sun" }, defender: { faction: "violet", squads: [welder(4, 0)] } },
+            { when: { left: "moon" }, defender: { faction: "violet", squads: [welder(4, 3)] } },
+          ],
+          allies: {
+            round: 2,
+            squads: [
+              { unit: "medic", who: "dockhand", when: { choice: "deal-comet", is: "yes" } },
+              { unit: "slinger", when: { choice: "deal-moon", is: "yes" } },
+            ],
+          },
+        },
+        {
+          ...visit("dark"),
+          after: ending,
+          battle: {
+            ...visit("dark").battle,
+            defender: { faction: "amber", squads: [welder(4, 0), welder(4, 1), welder(4, 2), welder(4, 3)] },
+          },
+          tallied: 2,
+        },
+      ],
+    },
+  ],
+};
+const longStart = startCampaign(long, { difficulty: "normal", seed: 7 });
+const inLong = (id: string) => chapterOf(long, id) ?? assert.fail();
+/** Every chapter won and every conversation held, always with this answer. */
+function through(ids: readonly string[], answer = "yes", from = longStart, routed = 1): CampaignState {
+  let state = from;
+  for (const id of ids) {
+    const battle = chapterBattle(mini, long, state, inLong(id)).game.battle ?? assert.fail();
+    let left = routed;
+    const squads = battle.squads.map((squad) =>
+      squad.side === "defender" && left-- > 0 ? { ...squad, health: 0 } : squad,
+    );
+    state = afterChapter(mini, long, state, inLong(id), { ...battle, squads, winner: "attacker" });
+    for (let talk = talkNow(long, state); talk; talk = talkNow(long, state))
+      state = hear(state, talk, talk.choice?.options.includes(answer) ? answer : talk.choice?.options[0]);
+  }
+  return state;
+}
+
+test("an act has a turning point, whichever chapters came before it", () => {
+  const before = through(["dock", "lock"]);
+  const battle = chapterBattle(mini, long, before, inLong("sun")).game.battle ?? assert.fail();
+  const won = afterChapter(mini, long, before, inLong("sun"), { ...battle, winner: "attacker" });
+  const first = talkNow(long, won) ?? assert.fail();
+  assert.equal(first.id, "sun.after", "first about the battle itself");
+  const turn = talkNow(long, hear(won, first, "no")) ?? assert.fail();
+  assert.equal(turn.id, "stars.turn");
+  assert.equal(talkNow(long, hear(hear(won, first, "no"), turn)), null);
+  assert.equal(through(["dock", "lock", "sun", "moon"]).heard.filter((id) => id === "stars.turn").length, 1);
+});
+
+test("whoever is routed counts from the turning point on, and only in a victory", () => {
+  const turned = through(["dock", "lock", "sun"]);
+  assert.equal(turned.tally, 0, "nobody knew by then");
+  assert.equal(tallyOf(long, through(["dock", "lock"])), null, "nothing to be told yet");
+  assert.equal(tallyOf(long, turned), 0);
+  const later = through(["moon"], "yes", turned);
+  assert.equal(later.tally, 1);
+  const { game } = chapterBattle(mini, long, later, inLong("race"));
+  const lost = { ...(game.battle ?? assert.fail()), winner: "defender" as const };
+  assert.equal(afterChapter(mini, long, later, inLong("race"), lost).tally, 1);
+  // Whoever was called during the battle was dead before
+  const more = { ...lost, winner: "attacker" as const };
+  const called = {
+    ...(more.squads.at(-1) ?? assert.fail()),
+    id: "d1x",
+    side: "defender" as const,
+    health: 0,
+  };
+  const after = afterChapter(mini, long, later, inLong("race"), {
+    ...more,
+    squads: [...more.squads, called],
+  });
+  assert.equal(after.tally, 1);
+});
+
+test("as many wait at the end as were routed, but never fewer than the chapter says", () => {
+  const enemies = (tally: number) =>
+    chapterBattle(mini, long, { ...longStart, tally }, inLong("dark")).game.battle?.squads.filter(
+      ({ side }) => side === "defender",
+    ).length;
+  assert.deepEqual([0, 2, 3, 4, 9].map(enemies), [2, 2, 3, 4, 4]);
+});
+
+test("the enemy depends on which chapter was left out, and so do the lines", () => {
+  const state = through(["dock", "lock", "comet", "moon"]);
+  const { game } = chapterBattle(mini, long, state, inLong("race"));
+  assert.equal(game.battle?.sides.defender, "violet");
+  assert.deepEqual(game.controllers, { strays: "human", violet: "ai" });
+  assert.deepEqual(
+    talkNow(long, state, "race")?.lines.map(({ text }) => text),
+    [2, 3],
+  );
+  // Nothing fits: as the battle itself says
+  const other = through(["dock", "lock", "sun", "moon"], "no");
+  assert.equal(chapterBattle(mini, long, other, inLong("race")).game.battle?.sides.defender, "amber");
+  assert.deepEqual(
+    talkNow(long, other, "race")?.lines.map(({ text }) => text),
+    [1],
+  );
+});
+
+test("friends come later, if they were won over", () => {
+  const { game, called } = chapterBattle(
+    mini,
+    long,
+    through(["dock", "lock", "comet", "sun"]),
+    inLong("race"),
+  );
+  const { reserves } = game.battle ?? assert.fail();
+  assert.deepEqual(
+    reserves?.squads.map(({ id, side, unit }) => [id, side, unit]),
+    [["a2", "attacker", "medic"]],
+  );
+  assert.equal(reserves?.from, 2);
+  assert.equal(called.get("a2"), "dockhand");
+  const alone = through(["dock", "lock", "comet", "sun"], "no");
+  assert.equal(chapterBattle(mini, long, alone, inLong("race")).game.battle?.reserves, null);
+});
+
+test("with every chapter of an act the enemies of the next one are more", () => {
+  const grown = { ...inLong("sun"), more: [welder(4, 3), welder(4, 4), welder(4, 2)] };
+  const count = (state: CampaignState) =>
+    chapterBattle(mini, long, state, grown).game.battle?.squads.filter(({ side }) => side === "defender")
+      .length;
+  assert.equal(count(through(["dock", "lock"])), 1);
+  assert.equal(count(through(["dock", "lock", "moon"])), 2);
+});
+
+test("an answer can need friends, and is closed without them", () => {
+  const all = ["dock", "lock", "comet", "sun", "race", "dark"];
+  const last = (answer: string) => {
+    const state = through(all.slice(0, -1), answer);
+    const battle = chapterBattle(mini, long, state, inLong("dark")).game.battle ?? assert.fail();
+    return afterChapter(mini, long, state, inLong("dark"), { ...battle, winner: "attacker" });
+  };
+  const open = talkNow(long, last("yes")) ?? assert.fail();
+  assert.deepEqual(open.closed, []);
+  assert.equal(hear(last("yes"), open, "stay").choices.end, "stay");
+  const closed = talkNow(long, last("no")) ?? assert.fail();
+  assert.deepEqual(closed.closed, ["stay"]);
+  assert.throws(() => hear(last("no"), closed, "stay"));
+  assert.equal(hear(last("no"), closed, "home").choices.end, "home");
+});
+
+test("a state from before there was a tally is read as well", () => {
+  const { tally: _, ...old } = through(["dock"]);
+  assert.equal(readCampaign(mini, long, old)?.tally, 0);
 });

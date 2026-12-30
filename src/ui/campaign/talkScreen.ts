@@ -12,7 +12,7 @@ import type { UnitPicture } from "../world/worldInfo.ts";
 export function talkScreen(
   story: StoryPack,
   def: CampaignDef,
-  { id, lines, choice }: Talk,
+  { id, lines, choice, closed }: Talk,
   picture: UnitPicture,
   onDone: (chosen?: string) => void,
 ): HTMLElement {
@@ -49,11 +49,16 @@ export function talkScreen(
     if (!choice) return onDone();
     speech.className = "talk told";
     speech.replaceChildren(el("p", {}, text(`choice.${choice.id}`)));
-    const options = choice.options.map((option) =>
-      button(text(`choice.${choice.id}.${option}`), () => onDone(option), "primary"),
-    );
+    const key = (option: string) => `choice.${choice.id}.${option}`;
+    const options = choice.options.map((option) => {
+      const take = button(text(key(option)), () => onDone(option), "primary");
+      take.disabled = closed.includes(option);
+      return take;
+    });
+    // What could have been, and what it would have needed
+    speech.append(...closed.map((option) => el("p", { class: "muted" }, text(`${key(option)}.closed`))));
     buttons.replaceChildren(...options);
-    options[0]?.focus();
+    options.find(({ disabled }) => !disabled)?.focus();
   };
   // Anywhere, not only on the button. Once the choice is there, only that counts
   element.addEventListener("click", ({ target }) => {

@@ -1,6 +1,6 @@
 // A battle as the story describes it, ready to be played.
 import type { BattleDef, BattleSideDef, BattleTaskDef } from "../../story/types.ts";
-import { fromOffset, hexKey } from "../hex.ts";
+import { fromOffset, hexKey, neighbours } from "../hex.ts";
 import { readMap, readObstacles } from "../map.ts";
 import { seedRng } from "../rng.ts";
 import { obstacleDef, type Rules } from "../rules.ts";
@@ -52,11 +52,17 @@ export function battleGame(
       })),
     };
   };
+  const board = readMap(map);
+  const around = def.circle?.at.flatMap(({ column, row }) => {
+    const middle = fromOffset(column, row);
+    return [middle, ...neighbours(middle)].map(hexKey).filter((key) => board.has(key));
+  });
   const battle = startBattle(rules, {
-    board: readMap(map),
+    board,
     obstacles: readObstacles(map),
     puzzle: def.puzzle,
     captains: def.captains,
+    goal: def.circle && { hexes: [...new Set(around)], needed: def.circle.points },
     task: def.task && taskOf(rules, def, def.task, readObstacles(map)),
     turncoats: def.turncoats && {
       round: def.turncoats.round,

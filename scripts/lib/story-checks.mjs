@@ -5,6 +5,7 @@ import { basename, extname, isAbsolute, join, normalize } from "node:path";
 import { drawBoard } from "../../src/core/battle/board.ts";
 import { battleGame } from "../../src/core/battle/fromStory.ts";
 import { LOST, sinksAt } from "../../src/core/battle/sink.ts";
+import { fromOffset, hexKey } from "../../src/core/hex.ts";
 import { costOf, recruit, recruitsOf, startLadder } from "../../src/core/ladder.ts";
 import { challenge, challengesOf, foesOf, ladderBattle } from "../../src/core/ladderBattle.ts";
 import { fits } from "../../src/core/ladderCustom.ts";
@@ -1180,6 +1181,7 @@ function checkBattle(battle, pack) {
       ...checkSunk(battle, begun, pack),
       ...checkTurncoats(battle),
       ...checkTask(battle, begun, pack),
+      ...checkCircle(battle, begun),
       ...checkGuide(battle, pack),
     ];
   } catch (error) {
@@ -1203,6 +1205,17 @@ function checkTurncoats({ id, turncoats, defender }) {
   return round > 1 && Number.isSafeInteger(round) && known && new Set(squads).size < defender.squads.length
     ? []
     : [`battle.${id}: turncoats ${squads.join(", ")} in round ${round}`];
+}
+
+function checkCircle({ id, circle, captains, task }, battle) {
+  if (!circle) return [];
+  const problems = captains || task ? [`battle.${id}: a circle and something else to win by`] : [];
+  if (!Number.isSafeInteger(circle.points) || circle.points < 1)
+    problems.push(`battle.${id}: ${circle.points} points`);
+  const missing = circle.at.filter(({ column, row }) => !battle.board[hexKey(fromOffset(column, row))]);
+  if (circle.at.length === 0 || missing.length > 0)
+    problems.push(`battle.${id}: a circle that is not on the board`);
+  return problems;
 }
 
 // Nobody can win by arriving where nobody can stand

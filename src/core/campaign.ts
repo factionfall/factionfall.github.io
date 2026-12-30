@@ -1,8 +1,19 @@
 // The course of a story told in battles (GAME_DESIGN §6): which chapter comes next, who fights in it, and what is left of it
 // afterwards. The battles themselves know nothing of it.
-import type { CampaignDef, ChapterDef, LineDef, PersonDef, TalkDef } from "../story/campaign.ts";
+import type {
+  ActDef,
+  AllyDef,
+  CampaignDef,
+  ChapterDef,
+  ConditionDef,
+  LineDef,
+  PersonDef,
+  TalkDef,
+} from "../story/campaign.ts";
+import type { BattleSideDef } from "../story/types.ts";
 import { battleGame } from "./battle/fromStory.ts";
-import { type BattleState, findSquad, type SquadId } from "./battle/state.ts";
+import { type BattleState, findSquad, type SquadId, squadOf } from "./battle/state.ts";
+import { fromOffset } from "./hex.ts";
 import { createRng, seedRng } from "./rng.ts";
 import { type Rules, unitDef } from "./rules.ts";
 import { DIFFICULTIES, type Difficulty, type GameState } from "./state.ts";
@@ -25,14 +36,18 @@ export type CampaignState = {
   readonly hurt: readonly string[];
   /** Defeats since the last victory. */
   readonly lost: number;
+  /** How many the company has routed since that counts (`ActDef.turn`). */
+  readonly tally: number;
 };
 
 export type Talk = {
-  /** "<chapter>.before", "<chapter>.after" or "<chapter>.fire". */
+  /** "<chapter>.before", "<chapter>.after", "<chapter>.fire" or "<act>.turn". */
   readonly id: string;
   /** `text`: the number in the key of the text, whichever lines are left out. */
   readonly lines: readonly (LineDef & { readonly text: number })[];
   readonly choice: TalkDef["choice"] | null;
+  /** Options of the choice that cannot be taken. */
+  readonly closed: readonly string[];
 };
 
 export type Companion = {
@@ -43,9 +58,6 @@ export type Companion = {
   readonly rises: readonly string[];
 };
 
-/** With fewer than that nobody stays behind. */
-export const FEWEST = 3;
-
 export const findCampaign = (rules: Pick<Rules, "campaigns">, id: string): CampaignDef | null =>
   rules.campaigns?.find((campaign) => campaign.id === id) ?? null;
 
@@ -54,7 +66,7 @@ export const startCampaign = (
   { difficulty, seed }: Pick<CampaignState, "difficulty" | "seed">,
 ): CampaignState => ({
   ...{ campaign: id, difficulty, seed, done: [], heard: [] },
-  ...{ choices: {}, forms: {}, hurt: [], lost: 0 },
+  ...{ choices: {}, forms: {}, hurt: [], lost: 0, tally: 0 },
 });
 
 const chaptersOf = (def: CampaignDef): readonly ChapterDef[] => def.acts.flatMap(({ chapters }) => chapters);
@@ -62,15 +74,40 @@ const chaptersOf = (def: CampaignDef): readonly ChapterDef[] => def.acts.flatMap
 export const chapterOf = (def: CampaignDef, id: string): ChapterDef | null =>
   chaptersOf(def).find((chapter) => chapter.id === id) ?? null;
 
-/** The act that is being played, and what can be played in it. Null once the story is over. */
+export const actOf = (def: CampaignDef, chapter: string): ActDef | undefined =>
+  def.acts.find(({ chapters }) => chapters.some(({ id }) => id === chapter));
+
+export const wonIn = ({ chapters }: ActDef, { done }: Pick<CampaignState, "done">): number =>
+  chapters.filter(({ id }) => done.includes(id)).length;
+
+/** Whether that was done before. Without a condition: yes. */
+export function holds(
+  def: CampaignDef,
+  { choices, done }: Pick<CampaignState, "choices" | "done">,
+  condition: ConditionDef | undefined,
+): boolean {
+  if (!condition) return true;
+  if ("choice" in condition) return choices[condition.choice] === condition.is;
+  const chapters = actOf(def, condition.left)?.chapters ?? [];
+  return chapters.find(({ id }) => !done.includes(id))?.id === condition.left;
+}
+
+/** How many the company has routed. Null as long as nobody knows that it counts. */
+export function tallyOf({ acts }: CampaignDef, state: Pick<CampaignState, "done" | "tally">): number | null {
+  const counts = acts.some((act) => act.turn?.tallies && wonIn(act, state) >= act.turn.after);
+  return counts ? state.tally : null;
+}
+
+/** The act that is being played, what can be played in it, and how much of that is needed. Null once the story is over. */
 export function nowIn(
   def: CampaignDef,
   { done }: Pick<CampaignState, "done">,
-): { readonly act: string; readonly open: readonly ChapterDef[] } | null {
+): { readonly act: string; readonly open: readonly ChapterDef[]; readonly left: number } | null {
   for (const { id: act, chapters, visits } of def.acts) {
     const left = chapters.filter(({ id }) => !done.includes(id));
-    if (chapters.length - left.length >= (visits ?? chapters.length)) continue;
-    return { act, open: visits === undefined ? left.slice(0, 1) : left };
+    const needed = (visits ?? chapters.length) - (chapters.length - left.length);
+    if (needed <= 0) continue;
+    return { act, open: visits === undefined ? left.slice(0, 1) : left, left: needed };
   }
   return null;
 }
@@ -79,7 +116,7 @@ export function nowIn(
 export function talkNow(def: CampaignDef, state: CampaignState, next: string | null = null): Talk | null {
   const last = state.done.at(-1);
   return (
-    (last === undefined ? null : talkOf(def, state, last, "after")) ??
+    (last === undefined ? null : (talkOf(def, state, last, "after") ?? turnOf(def, state, last))) ??
     (next === null ? null : talkOf(def, state, next, "before"))
   );
 }
@@ -90,26 +127,42 @@ export function fireTalk(def: CampaignDef, state: CampaignState): Talk | null {
   return last === undefined ? null : talkOf(def, state, last, "fire");
 }
 
-function talkOf(
+function turnOf(def: CampaignDef, state: CampaignState, last: string): Talk | null {
+  const act = actOf(def, last);
+  if (!act?.turn || wonIn(act, state) < act.turn.after) return null;
+  return talkFrom(def, state, `${act.id}.turn`, act.turn.talk);
+}
+
+const talkOf = (
   def: CampaignDef,
-  { heard, choices }: CampaignState,
+  state: CampaignState,
   chapter: string,
   when: "before" | "after" | "fire",
+): Talk | null => talkFrom(def, state, `${chapter}.${when}`, chapterOf(def, chapter)?.[when]);
+
+function talkFrom(
+  def: CampaignDef,
+  state: CampaignState,
+  id: string,
+  talk: TalkDef | undefined,
 ): Talk | null {
-  const id = `${chapter}.${when}`;
-  const talk = chapterOf(def, chapter)?.[when];
-  if (!talk || heard.includes(id)) return null;
+  if (!talk || state.heard.includes(id)) return null;
+  const { choice = null } = talk;
   const lines = talk.lines
     .map((line, index) => ({ ...line, text: index + 1 }))
-    .filter((line) => !line.when || choices[line.when.choice] === line.when.is);
-  return { id, lines, choice: talk.choice ?? null };
+    .filter(({ when }) => holds(def, state, when));
+  const closed = Object.entries(choice?.needs ?? {}).flatMap(([option, { least, of }]) =>
+    of.filter((one) => holds(def, state, one)).length < least ? [option] : [],
+  );
+  return { id, lines, choice, closed };
 }
 
 /** The conversation is over. `chosen`: needed if there was something to choose. */
-export function hear(state: CampaignState, { id, choice }: Talk, chosen?: string): CampaignState {
+export function hear(state: CampaignState, { id, choice, closed }: Talk, chosen?: string): CampaignState {
   const heard = state.heard.includes(id) ? state.heard : [...state.heard, id];
   if (!choice) return { ...state, heard };
-  if (chosen === undefined || !choice.options.includes(chosen)) throw new Error(`"${id}" needs a choice`);
+  if (chosen === undefined || !choice.options.includes(chosen) || closed.includes(chosen))
+    throw new Error(`"${id}" needs a choice`);
   return { ...state, heard, choices: { ...state.choices, [choice.id]: chosen } };
 }
 
@@ -145,62 +198,6 @@ export function riseTo(
   return { ...state, forms: { ...state.forms, [id]: [...(state.forms[id] ?? []), unit] } };
 }
 
-/** Who stays behind this time. */
-export function absentIn(state: CampaignState, { battle, needs = [] }: ChapterDef): readonly string[] {
-  const { squads } = battle.attacker;
-  const away = squads.flatMap(({ who }) =>
-    who !== undefined && state.hurt.includes(who) && !needs.includes(who) ? [who] : [],
-  );
-  return squads.length - away.length < Math.min(FEWEST, squads.length) ? [] : away;
-}
-
-/** The battle of a chapter. `called`: who the squads are, by id. */
-export function chapterBattle(
-  rules: Rules,
-  def: CampaignDef,
-  state: CampaignState,
-  chapter: ChapterDef,
-): { readonly game: GameState; readonly called: ReadonlyMap<SquadId, string> } {
-  const { id, battle } = chapter;
-  const away = absentIn(state, chapter);
-  const members = new Map(companyOf(rules, def, state).map((one) => [one.person.id, one.unit]));
-  const squads = battle.attacker.squads
-    .filter(({ who }) => who === undefined || !away.includes(who))
-    .map((squad) => ({ ...squad, unit: members.get(squad.who ?? "") ?? squad.unit }));
-  const game = battleGame(
-    rules,
-    { ...battle, id, attacker: { ...battle.attacker, squads } },
-    {
-      controllers: { [battle.attacker.faction]: "human", [battle.defender.faction]: "ai" },
-      difficulty: state.difficulty,
-      // Another go shall not be the same battle again
-      seed: createRng(seedRng(state.seed, `${id} ${state.lost}`)).int(2 ** 32),
-    },
-  );
-  // The ids that battleGame() gives, in the order of the list
-  const named = (list: readonly { readonly who?: string }[], prefix: string) =>
-    list.flatMap(({ who }, index): [SquadId, string][] => (who ? [[`${prefix}${index + 1}`, who]] : []));
-  return { game, called: new Map([...named(squads, "a"), ...named(battle.defender.squads, "d")]) };
-}
-
-/** A victory leads on, a defeat only to another go. Whoever fell gets up again, but not at once. */
-export function afterChapter(
-  rules: Rules,
-  def: CampaignDef,
-  state: CampaignState,
-  chapter: ChapterDef,
-  battle: BattleState,
-): CampaignState {
-  if (battle.winner !== "attacker") return { ...state, lost: state.lost + 1 };
-  const { called } = chapterBattle(rules, def, state, chapter);
-  const done = [...state.done, chapter.id];
-  const members = new Set(companyOf(rules, def, { ...state, done }).map(({ person }) => person.id));
-  const hurt = [...called].flatMap(([squad, who]) =>
-    members.has(who) && !findSquad(battle, squad)?.health ? [who] : [],
-  );
-  return { ...state, done, hurt, lost: 0 };
-}
-
 /** What is offered after a defeat: nobody shall miss the end of a story because of one battle. Null: it is as easy as it gets. */
 export function easier({ difficulty }: Pick<CampaignState, "difficulty">): Difficulty | null {
   return DIFFICULTIES[DIFFICULTIES.indexOf(difficulty) - 1] ?? null;
@@ -210,9 +207,13 @@ export function easier({ difficulty }: Pick<CampaignState, "difficulty">): Diffi
 export function readCampaign(rules: Rules, def: CampaignDef, stored: unknown): CampaignState | null {
   const state = stored as Partial<CampaignState> | null;
   if (typeof state !== "object" || state === null || state.campaign !== def.id) return null;
-  const { difficulty, seed, lost } = state;
+  const { difficulty, seed, lost, tally } = state;
   if (!difficulty || !DIFFICULTIES.includes(difficulty) || !isCount(seed) || seed >= 2 ** 32) return null;
-  const begun = { ...startCampaign(def, { difficulty, seed }), lost: isCount(lost) ? lost : 0 };
+  const begun = {
+    ...startCampaign(def, { difficulty, seed }),
+    lost: isCount(lost) ? lost : 0,
+    tally: isCount(tally) ? tally : 0,
+  };
   // Only as far as it can have gone like this
   let done: readonly string[] = [];
   for (const id of texts(state.done))

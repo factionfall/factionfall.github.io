@@ -283,7 +283,7 @@ Behaviour is in the engine as a catalogue; stories choose from it and set values
 | Spells of heroes | `core/battle/spells.ts` | no catalogue of their own: abilities with an id and a price in spell power |
 | Faction traits | `core/world/traits.ts` | buy squads at once, better trade rates |
 | Obstacles in battle | `core/battle/obstacles.ts` | shelter from shots, roll when kicked, blast, break |
-| Campaigns | `core/campaign.ts` | chapters in a row or so many of them, who joins, who is hurt, lines that depend on a choice |
+| Campaigns | `core/campaign.ts`, `core/campaignBattle.ts` | chapters in a row or so many of them, a turning point, who joins, who is hurt, a tally, and lines, enemies and allies that depend on what was done |
 | Ladders | `core/ladder.ts` | battles one after the other with an army that grows, without a world map |
 | Rule modules | `core/modules/` | terrain cycle, neutral spawns, ritual, spreading territory, mobile city |
 | Victory conditions | `core/world/victory.ts` | domination, ritual, alliance |
@@ -627,6 +627,7 @@ New decision = new line. Reversed ones stay and point to their replacement.
 | D163 | A gate is a row of obstacles, each of which `yields` to the next one, struck with the command for obstacles; the task `raze` only looks whether one of its hexes is empty. No new save version: old saves have none of it | No state for damage, the board always shows how far it is, and the AI finds the blow among the legal commands |
 | D164 | What is new is read from `changes.json` of the live version, made at build time from `CHANGELOG.md` and `CHANGELOG.de.md`, and only when somebody asks; the service worker does not store it | The installed version cannot know what comes after it. Shown is everything after the installed version, however many were skipped |
 | D165 | A banner is an obstacle while it stands and `bearer` in the task while somebody carries it; `putDown()` runs with everything else that follows from harm (`settle`), so it can never be lost | Shown, tapped and checked like any other obstacle, and no squad needs a new value |
+| D166 | Everything in a campaign that depends on earlier chapters asks one kind of condition (`ConditionDef`: that was chosen, or this chapter was the first to be left out). The battle of a chapter is put together in `core/campaignBattle.ts`: more, other or counted defenders, and allies as reserves with a list of their own. Only `tally` is new in the stored state | The battle itself knows nothing of it, so there is no new save version and no rule for the AI. The checks play the campaign once for each chapter an act has, with every number of visits before it |
 
 ## 16. Open questions for the maintainer
 
