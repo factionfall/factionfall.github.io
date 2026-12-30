@@ -2,6 +2,16 @@
 
 What changes for players, newest version first.
 
+## 1.16.0 – 2026-12-30
+
+A story of its own: a well, a cell, and people who should not get along.
+
+- **The campaign "Factionfall", act one:** four battles told as a story, with conversations before and after, a few words in the middle of the fight, and a camp in between. You lead a small mixed company from several peoples. You find it where you choose your people, and in the camp under "More".
+- **Your company stays with you:** new companions join, and after some battles somebody rises and learns something. Lost? Everybody gets up again, and the battle waits for you.
+- **Two new goals for a battle:** bring somebody safely to a place, or hold out for some rounds. The bar at the top says what it is about.
+- **Two new lessons:** "Safe passage" and "Not one step back".
+- **Changing sides:** in the story somebody may think again in the middle of a battle.
+
 ## 1.15.0 – 2026-12-30
 
 Do not stand still, and lend a friend a hand.
