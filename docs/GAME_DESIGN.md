@@ -410,7 +410,7 @@ Each faction is played by a person or by the AI, in any mix. Two ways to play to
   Whoever gives up raises a white flag, and their squads keep it up until the battle is closed.
 
 Formula (integers only): `damage = max(1, attack − armour) × modifiers`, modifiers added together as percentages.
-A squad below half health deals 25 % less. Rounded down once at the end, at least 1.
+A squad below half health deals 25 % less. Rounded down once at the end, at least 1. How much more or less than usual a squad does just now, whoever the target is (`mightOf`: wounds, being roused, a banner, red sand), everybody sees as a green or red number above it and in the order.
 
 **Ladder (arena):** a story can offer battles without a world map (`ladders`). The player picks a faction and begins with one squad. Victories fill
 a purse, and before each battle it pays for new squads, up to a limit, or lets experienced ones rise to the next rank: somebody new, or somebody better? Whoever is

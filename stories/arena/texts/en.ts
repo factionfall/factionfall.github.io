@@ -708,6 +708,9 @@ export const en = {
   "map.riddle-bright-idea-place": "A bright idea",
   "map.riddle-spotlight-place": "In the spotlight",
   "map.riddle-hall-of-lights-place": "Light show",
+  "map.riddle-pull-me-out-place": "Pull me out",
+  "map.riddle-all-for-one-place": "All for one",
+  "map.riddle-nick-of-time-place": "In the nick of time",
   "battle.riddle-one-stone": "One stone, three demons",
   "battle.riddle-one-stone.lesson":
     "Two of them are strong. Wake the stone first, then look who stands in front of a hole now.",
@@ -793,6 +796,15 @@ export const en = {
   "battle.riddle-spotlight.lesson": "Two of them already stand where it is about to get bright.",
   "battle.riddle-hall-of-lights": "Light show",
   "battle.riddle-hall-of-lights.lesson": "Two lamps, two mirrors, and only one of them helps.",
+  "battle.riddle-pull-me-out": "Pull me out",
+  "battle.riddle-pull-me-out.lesson":
+    "The brewmaster is stuck. Who still has a hand free, and what does the other one do first?",
+  "battle.riddle-all-for-one": "All for one",
+  "battle.riddle-all-for-one.lesson":
+    "The swordsman does not get out alone. And then he has to be able to wait.",
+  "battle.riddle-nick-of-time": "In the nick of time",
+  "battle.riddle-nick-of-time.lesson":
+    "Three enemies, and the only one who can hit several of them is up to the waist in sand.",
   "doctrine.trappers": "Trappers",
   "doctrine.trappers.info": "They bring spikes and want to push you in. Keep away, or push first.",
   "doctrine.lookout": "Lookout",

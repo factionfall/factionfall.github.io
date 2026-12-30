@@ -711,6 +711,9 @@ export const de = {
   "map.riddle-bright-idea-place": "Heller Einfall",
   "map.riddle-spotlight-place": "Im Rampenlicht",
   "map.riddle-hall-of-lights-place": "Lichtspiele",
+  "map.riddle-pull-me-out-place": "Zieh mich raus",
+  "map.riddle-all-for-one-place": "Einer für alle",
+  "map.riddle-nick-of-time-place": "In letzter Sekunde",
   "battle.riddle-one-stone": "Ein Stein, drei Dämonen",
   "battle.riddle-one-stone.lesson":
     "Zwei von ihnen sind stark. Weck den Stein zuerst, dann sieh nach, wer jetzt vor einem Loch steht.",
@@ -795,6 +798,15 @@ export const de = {
   "battle.riddle-spotlight.lesson": "Zwei stehen schon dort, wo es gleich hell wird.",
   "battle.riddle-hall-of-lights": "Lichtspiele",
   "battle.riddle-hall-of-lights.lesson": "Zwei Lampen, zwei Spiegel, und nur einer davon hilft.",
+  "battle.riddle-pull-me-out": "Zieh mich raus",
+  "battle.riddle-pull-me-out.lesson":
+    "Der Braumeister steckt fest. Wer hat noch eine Hand frei, und was macht der andere zuerst?",
+  "battle.riddle-all-for-one": "Einer für alle",
+  "battle.riddle-all-for-one.lesson":
+    "Der Schwertkämpfer kommt nicht allein heraus. Danach muss er noch warten können.",
+  "battle.riddle-nick-of-time": "In letzter Sekunde",
+  "battle.riddle-nick-of-time.lesson":
+    "Drei Gegner, und der Einzige, der mehrere trifft, steckt bis zum Bauch im Sand.",
   "doctrine.trappers": "Fallensteller",
   "doctrine.trappers.info":
     "Sie bringen Stacheln mit und wollen dich hineinstoßen. Halte Abstand, oder stoß zuerst.",

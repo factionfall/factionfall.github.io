@@ -803,12 +803,13 @@ export type GuideStepDef = {
 export type BattleSideDef = {
   readonly faction: string;
   // Units and heroes by id
-  // health: missing = unhurt
+  // health: missing = unhurt. sunk: turns it has spent in quicksand already, where it begins (TerrainDef.sinks)
   readonly squads: readonly {
     readonly unit: string;
     readonly column: number;
     readonly row: number;
     readonly health?: number;
+    readonly sunk?: number;
   }[];
 };
 

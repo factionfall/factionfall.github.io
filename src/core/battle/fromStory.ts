@@ -26,11 +26,12 @@ export function battleGame(
     if (!rules.factions.some(({ id }) => id === faction)) throw new Error(`Unknown faction "${faction}"`);
     return {
       faction,
-      squads: squads.map(({ unit, column, row, health }, index) => ({
+      squads: squads.map(({ unit, column, row, health, sunk }, index) => ({
         id: `${prefix}${index + 1}`,
         unit,
         hex: fromOffset(column, row),
         ...(health !== undefined && { health }),
+        ...(sunk !== undefined && { sunk }),
       })),
     };
   };

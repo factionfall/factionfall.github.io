@@ -16,10 +16,11 @@ const needs = {
   bridgeFell: ["riddle-last-crossing", "riddle-burnt-bridges", "riddle-loose-ends"],
   snowSlid: ["riddle-quiet-please", "riddle-black-run", "riddle-snowball"],
   mirrorTurned: ["riddle-bright-idea", "riddle-spotlight", "riddle-hall-of-lights"],
+  squadRescued: ["riddle-pull-me-out", "riddle-all-for-one", "riddle-nick-of-time"],
   squadTossed: ["riddle-counterweight", "riddle-launch", "riddle-ups-and-downs"],
 };
 
-test("puzzles about mushrooms, columns, turntables, oil, dams, carts, seesaws, bridges, snow and mirrors cannot be solved without them", async () => {
+test("puzzles about mushrooms, columns, turntables, oil, dams, carts, seesaws, bridges, snow, mirrors and quicksand cannot be solved without them", async () => {
   const arena = await readPack(join(storiesRoot, "arena"));
   for (const [without, ids] of Object.entries(needs))
     for (const id of ids) {

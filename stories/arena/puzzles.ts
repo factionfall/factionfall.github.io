@@ -347,10 +347,24 @@ const grounds = {
       "f0 f0 f0 f0 f0 f0 f0 f0",
     ],
   },
+  // Firm ground beside everything that swallows somebody, and holes for whoever is thrown
+  mire: {
+    legend: { d: "sand", y: "quicksand", x: "abyss" },
+    rows: [
+      "d0 d0 d0 d0 d0 d0 x0 d0",
+      "d0 y0 y0 d0 d0 d0 d0 d0",
+      "d0 y0 y0 d0 x0 d0 d0 d0",
+      "d0 d0 y0 y0 d0 d0 d0 x0",
+      "d0 d0 d0 y0 d0 x0 d0 d0",
+      "d0 d0 d0 d0 d0 d0 d0 d0",
+    ],
+  },
 } satisfies Readonly<Record<string, Pick<MapDef, "legend" | "rows">>>;
 
 const obstacle = (id: string, column: number, row: number) => ({ obstacle: id, column, row });
 const at = (unit: string, column: number, row: number) => ({ unit, column, row });
+/** Has been in quicksand for so long that only a friend can help. */
+const stuck = (unit: string, column: number, row: number) => ({ unit, column, row, sunk: 2 });
 const hurt = (unit: string, column: number, row: number, health: number) => ({ unit, column, row, health });
 
 export const puzzleMaps = [
@@ -817,6 +831,21 @@ export const puzzleMaps = [
       obstacle("mirror-up", 3, 1),
       obstacle("mirror-up", 4, 4),
     ],
+  },
+  {
+    id: "riddle-pull-me-out-place",
+    ...grounds.mire,
+    obstacles: [obstacle("barrel", 5, 3), obstacle("thorn-post", 2, 5)],
+  },
+  {
+    id: "riddle-all-for-one-place",
+    ...grounds.mire,
+    obstacles: [obstacle("barrel", 2, 1), obstacle("thorn-post", 5, 5)],
+  },
+  {
+    id: "riddle-nick-of-time-place",
+    ...grounds.mire,
+    obstacles: [obstacle("barrel", 3, 4), obstacle("thorn-post", 2, 3)],
   },
 ] satisfies MapDef[];
 
@@ -1924,6 +1953,47 @@ export const puzzles = [
         hurt("darkelves.witch", 6, 0, 7),
         hurt("darkelves.warden", 7, 2, 5),
         hurt("darkelves.weaver", 5, 5, 5),
+      ],
+    },
+  },
+  {
+    ...{ id: "riddle-pull-me-out", map: "riddle-pull-me-out-place", puzzle: true },
+    attacker: {
+      faction: "orcs",
+      squads: [stuck("orcs.brewer", 2, 3), at("orcs.brawler", 0, 5), at("orcs.hunter", 2, 2)],
+    },
+    defender: {
+      faction: "demons",
+      squads: [hurt("demons.imp", 4, 3, 19), hurt("demons.imp", 6, 4, 12)],
+    },
+  },
+  {
+    ...{ id: "riddle-all-for-one", map: "riddle-all-for-one-place", puzzle: true },
+    attacker: {
+      faction: "humans",
+      squads: [stuck("humans.swordsman", 3, 3), at("humans.crossbow", 1, 3), at("humans.guard", 3, 4)],
+    },
+    defender: {
+      faction: "necromancers",
+      squads: [hurt("necromancers.boneguard", 7, 1, 6), hurt("necromancers.skeleton", 5, 1, 30)],
+    },
+  },
+  {
+    ...{ id: "riddle-nick-of-time", map: "riddle-nick-of-time-place", puzzle: true },
+    attacker: {
+      faction: "necromancers",
+      squads: [
+        stuck("necromancers.plague", 1, 2),
+        at("necromancers.caller", 2, 5),
+        at("necromancers.caller", 0, 2),
+      ],
+    },
+    defender: {
+      faction: "demons",
+      squads: [
+        hurt("demons.bloodpriest", 7, 4, 7),
+        hurt("demons.horned", 6, 1, 6),
+        hurt("demons.warlock", 6, 4, 7),
       ],
     },
   },

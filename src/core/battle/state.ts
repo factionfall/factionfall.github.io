@@ -174,6 +174,8 @@ export type Placement = {
   readonly hex: Hex;
   /** Missing = unhurt. */
   readonly health?: number;
+  /** Turns spent in quicksand already, missing = none. */
+  readonly sunk?: number;
   /** To begin with, missing = none. */
   readonly shield?: number;
   /** Turns without abilities to begin with, missing = none. */
@@ -232,7 +234,8 @@ export const squadOf = (rules: Rules, side: Side, { silence = 0, ...squad }: Pla
   defending: false,
   countered: false,
   shield: squad.shield ?? 0,
-  ...{ ward: 0, boost: 0, charge: 0, swarm: 0, sunk: 0 },
+  sunk: squad.sunk ?? 0,
+  ...{ ward: 0, boost: 0, charge: 0, swarm: 0 },
   ...{ poison: null, stun: null, origin: null, weapon: null },
   reload: (unitDef(rules, squad.unit).abilities ?? []).map(() => (silence > 0 ? silence + 1 : 0)),
   power: (heroDef(rules, squad.unit)?.power ?? 0) + (squad.power ?? 0),

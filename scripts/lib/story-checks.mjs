@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, extname, isAbsolute, join, normalize } from "node:path";
 import { drawBoard } from "../../src/core/battle/board.ts";
 import { battleGame } from "../../src/core/battle/fromStory.ts";
+import { LOST, sinksAt } from "../../src/core/battle/sink.ts";
 import { costOf, recruit, recruitsOf, startLadder } from "../../src/core/ladder.ts";
 import { challenge, challengesOf, foesOf, ladderBattle } from "../../src/core/ladderBattle.ts";
 import { fits } from "../../src/core/ladderCustom.ts";
@@ -1138,12 +1139,21 @@ function checkStamp({ stamp }, { terrain, obstacles = [] }) {
 // The rules refuse an impossible battle themselves
 function checkBattle(battle, pack) {
   try {
-    battleGame(pack, battle, { controllers: {}, difficulty: "normal", seed: 0 });
-    return checkGuide(battle, pack);
+    const { battle: begun } = battleGame(pack, battle, { controllers: {}, difficulty: "normal", seed: 0 });
+    return [...checkSunk(battle, begun, pack), ...checkGuide(battle, pack)];
   } catch (error) {
     return [`battle.${battle.id}: ${error.message}`];
   }
 }
+
+// Whoever has begun to sink stands where that happens, and is not lost yet
+const checkSunk = ({ id }, battle, pack) =>
+  battle.squads
+    .filter(
+      ({ hex, sunk }) =>
+        sunk !== 0 && !(Number.isSafeInteger(sunk) && sunk > 0 && sunk < LOST && sinksAt(pack, battle, hex)),
+    )
+    .map(({ unit, sunk }) => `battle.${id}: ${unit} cannot begin with sunk ${sunk} there`);
 
 // A tutorial that points past the board would confuse exactly those who know nothing yet
 function checkGuide({ id, map, guide = [], practice, puzzle }, { maps }) {

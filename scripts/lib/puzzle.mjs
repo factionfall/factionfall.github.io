@@ -3,6 +3,7 @@ import { chooseBattleCommand } from "../../src/ai/battle/choose.ts";
 import { SKILLS } from "../../src/ai/battle/skill.ts";
 import { applyBattle, legalBattleCommands } from "../../src/core/battle/apply.ts";
 import { battleGame } from "../../src/core/battle/fromStory.ts";
+import { STUCK } from "../../src/core/battle/sink.ts";
 import { fromOffset, hexKey, neighbours, toOffset } from "../../src/core/hex.ts";
 import { readMap } from "../../src/core/map.ts";
 import { createRng, seedRng } from "../../src/core/rng.ts";
@@ -36,10 +37,14 @@ export function solve(
     JSON.stringify([
       ...[active, moved, board === start.board ? 0 : board, obstacles === start.obstacles ? 0 : obstacles],
       ...[fires, traps, shades, morale],
-      squads.map(({ health, hex, acted, waited, countered, shield, poison, swarm, weapon, reload }) =>
-        health > 0
-          ? [hex.q, hex.r, health, acted, waited, countered, shield, poison, swarm, weapon, reload]
-          : raises && [hex.q, hex.r],
+      squads.map(
+        ({ health, hex, acted, waited, countered, shield, poison, swarm, weapon, reload, ...more }) =>
+          health > 0
+            ? [
+                ...[hex.q, hex.r, health, acted, waited, countered, shield, poison, swarm, weapon, reload],
+                ...[more.sunk, more.boost, more.ward, more.charge],
+              ]
+            : raises && [hex.q, hex.r],
       ),
     ]);
   const own = ({ squads }) => squads.filter((one) => one.side === "attacker" && standing(one) && !one.acted);
@@ -281,6 +286,12 @@ export function candidate(rules, id, seed, most, { must, kinds, needs = [] }) {
     ...take(({ column }) => column < 4),
   }));
   if (must) attacker.squads[0].unit = must;
+  // Somebody has to be stuck for that
+  if (needs.includes("squadRescued")) {
+    const sinks = ({ terrain }) => rules.terrain.find((one) => one.id === terrain).sinks;
+    if (!free.some(sinks)) return { def: null, pack: rules };
+    attacker.squads[0] = { ...attacker.squads[0], ...take(sinks), sunk: STUCK };
+  }
   const defender = side(other, 2 + rng.int(2), (unit) => ({
     unit,
     ...take(rng.int(4) > 0 && free.some(near) ? near : ({ column }) => column > 2),
