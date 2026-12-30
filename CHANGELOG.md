@@ -2,6 +2,16 @@
 
 What changes for players, newest version first.
 
+## 1.20.0 – 2026-12-30
+
+A puzzle for every day, and two new things that turn a battle around.
+
+- **Puzzle of the day:** the same for everybody, easy on Mondays, tricky on Sundays, a whole year of them. The game counts your days in a row, and you can pass a puzzle on as a link.
+- **Two new places with a goal:** break open the castle gate, or bring the banner home from the war camp. In the tournament, the leagues and free battles against the AI.
+- **The hourglass:** turn it, and from then on the slowest act first. It stands in the hall of hours, and there is a practice battle for it.
+- **The smoke pot:** whoever stands in the smoke only reaches close by. Roll it to their archers. It stands in the smokehouse, with a practice battle as well.
+- **More variety:** two new plans of your enemies, two new laws, three puzzles about a gate, and four new scenes before a battle.
+
 ## 1.19.0 – 2026-12-30
 
 The story has an end. Three of them.

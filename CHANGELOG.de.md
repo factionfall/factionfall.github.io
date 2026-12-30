@@ -3,6 +3,16 @@
 Was sich für Spieler ändert, die neueste Version zuerst. Seit 1.17.0 auf Deutsch, vorher nur [auf Englisch](CHANGELOG.md). Das Spiel zeigt beides auf dem Titelbild, bevor man aktualisiert:
 gleiche Versionen, gleich viele Punkte.
 
+## 1.20.0 – 2026-12-30
+
+Ein Rätsel für jeden Tag, und zwei neue Dinge, die einen Kampf umdrehen.
+
+- **Rätsel des Tages:** für alle dasselbe, montags leicht, sonntags knifflig, ein ganzes Jahr lang. Das Spiel zählt eure Tage in Folge, und ihr könnt ein Rätsel als Link weitergeben.
+- **Zwei neue Orte mit einem Ziel:** Brecht das Burgtor auf, oder holt das Banner aus dem Kriegslager. Im Turnier, in den Ligen und in freien Kämpfen gegen die KI.
+- **Die Sanduhr:** Dreht sie um, und ab dann handeln die Langsamsten zuerst. Sie steht in der Halle der Stunden, und es gibt eine Übung dazu.
+- **Der Rauchtopf:** Wer im Rauch steht, reicht nur noch bis nebenan. Rollt ihn zu ihren Schützen. Er steht in der Räucherkammer, auch mit einer Übung.
+- **Mehr Abwechslung:** zwei neue Pläne der Gegner, zwei neue Gesetze, drei Rätsel um ein Tor und vier neue Szenen vor dem Kampf.
+
 ## 1.19.0 – 2026-12-30
 
 Die Geschichte hat ein Ende. Drei sogar.
