@@ -60,6 +60,11 @@ const lamp: readonly StampDef[] = [
   { at: [0, 0], obstacle: "sun-lamp-east", turned: { obstacle: "sun-lamp-west" } },
   { at: [2, 0], obstacle: "mirror-up" },
 ];
+const vents: readonly StampDef[] = [
+  { at: [0, 0], terrain: "geyser-east", turned: { terrain: "geyser-west" } },
+  { at: [1, 0], terrain: "abyss" },
+  { at: [0, 1], terrain: "geyser-east-hot", turned: { terrain: "geyser-west-hot" } },
+];
 
 export const boards = [
   // One against one: a keg within reach of both
@@ -955,6 +960,11 @@ export const ladder = {
     },
     { id: "ferry-service", features: [{ stamp: pool, count: [1, 1], columns: [3, 6] }] },
     { id: "limelight", features: [{ stamp: lamp, count: [1, 1], columns: [3, 6] }] },
+    { id: "under-pressure", features: [{ stamp: vents, count: [1, 1], columns: [3, 6] }] },
+    {
+      id: "soft-ground",
+      features: [{ terrain: "quicksand", count: [1, 2], size: [3, 5], columns: [4, 6] }],
+    },
     // Everybody comes hurt, and there is something to be done about it everywhere
     {
       ...{ id: "field-hospital", wounds: 25 },
@@ -1233,6 +1243,20 @@ export const ladder = {
         features: [
           { stamp: lamp, count: [1, 1], columns: [3, 6] },
           { obstacle: "crates", count: [0, 1], columns: [4, 6] },
+        ],
+      },
+      // One is carried over your heads, the other one waits until you are stuck
+      {
+        id: "geyser-riders",
+        roles: [CHAMPION, SKIRMISHER, GUARD, CHAMPION, FIGHTER, SPECIALIST, SHOOTER],
+        features: [{ stamp: vents, count: [1, 1], columns: [3, 6] }],
+      },
+      {
+        id: "desert-guides",
+        roles: [FAR_SHOOTER, GUARD, SHOOTER, SPECIALIST, SHOOTER, GUARD, CASTER],
+        features: [
+          { terrain: "quicksand", count: [1, 2], size: [3, 6], columns: [4, 6] },
+          { obstacle: "gong", count: [0, 1], columns: [4, 6] },
         ],
       },
       // Whatever somebody has built up, now they have to find its weakness

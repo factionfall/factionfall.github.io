@@ -323,7 +323,7 @@ export const en = {
     "Only the track leads to the orcs. Stand behind the cart and tap it as soon as some of them are on it: it shoves all of them before it, and where it bends there is a hole straight ahead.",
   "battle.up-you-go": "Up you go",
   "battle.up-you-go.lesson":
-    "The seesaws are the only bridges. When an orc stands on the other end, step onto yours: the orc flies three hexes far, and right there is a hole.",
+    "The seesaws are the only bridges. When an orc stands on the other end, step onto yours: the orc flies three hexes far, and right there is a hole. Do not wait on the seesaw yourself, or you are the one who flies.",
   "battle.busy-bees": "Busy bees",
   "battle.busy-bees.lesson":
     "Arrows are weak against their shields, but no armour helps against bees. Shoot at a hive when a dwarf is nearest to it. If they come for you, run through the pond.",
@@ -872,7 +872,7 @@ export const en = {
     "They bring rails, a cart and powder. Keep off the track while one of them stands behind the cart, or be there first yourself.",
   "doctrine.acrobats": "Acrobats",
   "doctrine.acrobats.info":
-    "They bring seesaws and spikes. Don't end a turn on a seesaw when one of them can reach the other end, or defend there.",
+    "They bring seesaws and spikes. Don't end a turn on a seesaw when one of them can reach the other end: defending does not help there.",
   "doctrine.beekeepers": "Beekeepers",
   "doctrine.beekeepers.info":
     "They bring beehives and shoot at them when you are the nearest. Keep your distance, or remember the way to the pond.",
@@ -888,6 +888,12 @@ export const en = {
   "doctrine.lamplighters": "Lamplighters",
   "doctrine.lamplighters.info":
     "They bring a lamp and mirrors, and turn them as soon as you stand where the beam would go. Be at the mirror first.",
+  "doctrine.geyser-riders": "Geyser riders",
+  "doctrine.geyser-riders.info":
+    "They bring geysers and let themselves be carried over to you. Count along: orange means that they blow when the round ends.",
+  "doctrine.desert-guides": "Desert guides",
+  "doctrine.desert-guides.info":
+    "They bring quicksand, and shooters. Do not go in alone: whoever is stuck needs somebody to pull them out.",
   "doctrine.mirror": "Mirror image",
   "doctrine.mirror.info": "They come with the same roles as you. What would work best against your own army?",
   "doctrine.swarm": "Swarm",
@@ -1029,6 +1035,12 @@ export const en = {
   "law.limelight": "Limelight",
   "law.limelight.info":
     "There are lamps and mirrors on every battlefield. Whoever stands in the beam at the end of a round gets burnt.",
+  "law.under-pressure": "Under pressure",
+  "law.under-pressure.info":
+    "Geysers blow on every battlefield. Whoever is on a boiling one when the round ends flies the way its arrow points.",
+  "law.soft-ground": "Soft ground",
+  "law.soft-ground.info":
+    "There is quicksand on every battlefield. Whoever ends three turns in it is lost, unless somebody pulls them out.",
   "law.field-hospital": "Field hospital",
   "law.field-hospital.info":
     "Everybody begins each battle with a quarter less health, but there are healing trees and springs everywhere.",

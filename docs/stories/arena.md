@@ -88,6 +88,8 @@ Since 0.45.0 deep freeze (one or two frost pots for each army), magnetism (a lod
   The laws branch line, playground and bee season, battles 3 and 5 in the first division: 8, 9 and 8 of 11 won; 0.6 rammed, 3.3 thrown, 2.0 stings.
 - **Bridges, snow, rafts and light as plans and laws** (2026-12-29): the plans rope cutters, mountaineers, raftsmen and lamplighters, battles 7 and 9: 11 of 19, 6 of 6, 5 of 6 and 5 of 6 won; 1.4 to 1.9 bridges fall, 2 avalanches come down, rafts drift 8 times, 3.5 mirrors are turned per battle.
   The laws narrow ways, heavy snow, ferry service and limelight, battles 3 and 5 in the first division: 9 of 13, 5 of 6, 5 of 6 and 6 of 6 won. They bring small versions that fit on five of six places; the smallest boards go without.
+- **Geysers and quicksand as plans and laws** (2026-12-30): the plans geyser riders and desert guides, battles 7 and 9: 8 and 6 of 10 won; 6.4 eruptions, or 5.0 sinks and 1.0 rescues per battle.
+  The laws under pressure and soft ground, battles 3 and 5 in the first division: 6 of 7 and 5 of 6 won (soft ground: only battle 5); 6.7 eruptions, or 6.3 sinks and 1.2 rescues.
 - **A law for one battle** (`twists`): from battle 4 on in 35 of 100 battles, one of the laws of the leagues. Plans and laws together, battles 5, 7, 9, 10 and 11, both sides "normal": 17 of 30 won.
 - **Another way to win**: circles, altars, and captains (§2).
 

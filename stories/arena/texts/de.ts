@@ -324,7 +324,7 @@ export const de = {
     "Zu den Orks führt nur das Gleis. Stell dich hinter die Lore und tippe sie an, sobald welche darauf stehen: Sie schiebt alle vor sich her, und in der Kurve liegt geradeaus ein Loch.",
   "battle.up-you-go": "Hoch mit dir",
   "battle.up-you-go.lesson":
-    "Die Wippen sind die einzigen Brücken. Steht ein Ork auf dem anderen Ende, tritt auf deines: Er fliegt drei Hex weit, und genau dort ist ein Loch.",
+    "Die Wippen sind die einzigen Brücken. Steht ein Ork auf dem anderen Ende, tritt auf deines: Er fliegt drei Hex weit, und genau dort ist ein Loch. Warte nicht selbst auf der Wippe, sonst fliegst du.",
   "battle.busy-bees": "Fleißige Bienen",
   "battle.busy-bees.lesson":
     "Gegen ihre Schilde sind Pfeile schwach, gegen Bienen hilft keine Rüstung. Schieß auf einen Bienenstock, wenn ein Zwerg am nächsten dran ist. Kommen sie zu dir, lauf durch den Teich.",
@@ -875,7 +875,7 @@ export const de = {
     "Sie bringen Schienen, eine Lore und Pulver mit. Geh nicht auf das Gleis, solange einer von ihnen hinter der Lore steht, oder sei selbst zuerst dort.",
   "doctrine.acrobats": "Akrobaten",
   "doctrine.acrobats.info":
-    "Sie bringen Wippen und Stacheln mit. Beende deinen Zug nicht auf einer Wippe, wenn einer von ihnen das andere Ende erreicht, oder verteidige dich dort.",
+    "Sie bringen Wippen und Stacheln mit. Beende deinen Zug nicht auf einer Wippe, wenn einer von ihnen das andere Ende erreicht: Verteidigen hilft dort nicht.",
   "doctrine.beekeepers": "Imker",
   "doctrine.beekeepers.info":
     "Sie bringen Bienenstöcke mit und schießen darauf, wenn du am nächsten stehst. Halte Abstand, oder merk dir den Weg zum Teich.",
@@ -891,6 +891,12 @@ export const de = {
   "doctrine.lamplighters": "Lampenträger",
   "doctrine.lamplighters.info":
     "Sie bringen eine Lampe und Spiegel mit und drehen sie, sobald du auf dem Weg des Strahls stehst. Sei zuerst am Spiegel.",
+  "doctrine.geyser-riders": "Geysirreiter",
+  "doctrine.geyser-riders.info":
+    "Sie bringen Geysire mit und lassen sich davon zu dir tragen. Zähl mit: Orange heißt, dass sie am Ende der Runde ausbrechen.",
+  "doctrine.desert-guides": "Wüstenführer",
+  "doctrine.desert-guides.info":
+    "Sie bringen Treibsand und Schützen mit. Geh nicht allein hinein: Wer feststeckt, braucht jemanden, der ihn herauszieht.",
   "doctrine.mirror": "Spiegelbild",
   "doctrine.mirror.info":
     "Sie kommen mit denselben Rollen wie du. Was wäre gegen deine eigene Armee das beste Mittel?",
@@ -1037,6 +1043,12 @@ export const de = {
   "law.limelight": "Rampenlicht",
   "law.limelight.info":
     "Auf jedem Kampfplatz stehen Lampen und Spiegel. Wer am Ende einer Runde im Strahl steht, verbrennt sich.",
+  "law.under-pressure": "Unter Druck",
+  "law.under-pressure.info":
+    "Auf jedem Kampfplatz brechen Geysire aus. Wer am Ende der Runde auf einem brodelnden steht, fliegt in Pfeilrichtung.",
+  "law.soft-ground": "Weicher Boden",
+  "law.soft-ground.info":
+    "Auf jedem Kampfplatz liegt Treibsand. Wer drei Züge darin beendet, ist verloren, wenn ihn niemand herauszieht.",
   "law.field-hospital": "Feldlazarett",
   "law.field-hospital.info":
     "Alle beginnen jeden Kampf mit einem Viertel weniger Leben, aber überall gibt es Heilbäume und Quellen.",
