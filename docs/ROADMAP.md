@@ -357,7 +357,7 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 A mixed ten, chosen by the maintainer on 2026-12-30:
 
 - [x] Room in the code: 331 of 350 KB, 338 before (D168)
-- [ ] Puzzle of the day
+- [x] Puzzle of the day, easy on Mondays to tricky on Sundays, found and proven by a program (D169)
 - [ ] A gate as goal in tournament, leagues and free battles, with a place
 - [ ] A banner as goal there, with a place
 - [ ] A new thing on the board, with a place and a lesson
@@ -412,4 +412,4 @@ First a good first impression, then people. No paid ads, no tracking, no account
 ## Later (unordered)
 
 More stories · guide and check for stories by others · Wreckwalkers · Deepfolk, Salt Order and Reefgrowth campaigns · alliance victory and the Undertow as final battle ·
-scenario editor · daily puzzle battle · chronicle export · more languages · app stores
+scenario editor · chronicle export · more languages · app stores

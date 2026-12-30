@@ -14,7 +14,7 @@ export type Brought = {
 const NOT_TAKEN: readonly Setting[] = ["password", "serverKey"];
 /** What somebody has played for. Everything else is chosen again in a moment. */
 const PLAYED: readonly Setting[] = [
-  ...(["ladder", "chronicle", "victories", "badges", "puzzles"] as const),
+  ...(["ladder", "chronicle", "victories", "badges", "puzzles", "riddles"] as const),
   ...(["onslaught", "daily", "bench", "campaign", "versus"] as const),
 ];
 

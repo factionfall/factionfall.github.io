@@ -13,6 +13,7 @@ import { freeBattle, freePlaces, readFreeChoice } from "../../src/core/ladderFre
 import { formsOf, recruitRoles } from "../../src/core/ladderMerge.ts";
 import { stepsOf } from "../../src/core/ladderWays.ts";
 import { readMap } from "../../src/core/map.ts";
+import { readPuzzle } from "../../src/core/puzzleCode.ts";
 import { moveCostOf } from "../../src/core/rules.ts";
 import { DIFFICULTIES } from "../../src/core/state.ts";
 import { DEFENDERS } from "../../src/core/world/city.ts";
@@ -1320,6 +1321,11 @@ function checkLadder(ladder, pack) {
       if (![...pack.maps, ...(pack.boards ?? [])].some(({ id }) => id === map))
         problems.push(`${at}: a way to unknown map "${map}"`);
   }
+  const { riddles = [] } = ladder;
+  if (riddles.length % 7 > 0) problems.push(`${at}: riddles are not whole weeks`);
+  if (new Set(riddles).size < riddles.length) problems.push(`${at}: the same riddle on two days`);
+  for (const [day, code] of riddles.entries())
+    if (!readPuzzle(pack, ladder, `${code}.`)) problems.push(`${at}: riddle ${day} cannot be read`);
   if (ladder.custom) {
     const { id, budget, squads } = ladder.custom;
     rewards[`free.${id}`] = budget;

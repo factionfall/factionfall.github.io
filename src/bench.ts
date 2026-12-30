@@ -27,7 +27,7 @@ import { benchScreen, type Hand } from "./ui/benchScreen.ts";
 import { button } from "./ui/button.ts";
 import { puzzlesOf } from "./ui/practiceScreen.ts";
 import { recommendRow } from "./ui/recommendRow.ts";
-import { brokenRiddle, riddleScreen } from "./ui/riddleScreen.ts";
+import { brokenRiddle, type DailyRiddle, riddleScreen } from "./ui/riddleScreen.ts";
 import { riddleHash } from "./ui/route.ts";
 
 /** `solved`: the code that its author has solved. Any change makes it another one. */
@@ -178,6 +178,7 @@ export function openRiddle(
   story: StoryPack,
   def: LadderDef,
   code: string,
+  daily: DailyRiddle | undefined,
   on: { readonly start: () => void; readonly change: () => void },
 ): HTMLElement {
   const read = readPuzzle(story, def, code);
@@ -187,7 +188,7 @@ export function openRiddle(
   const overwrites = busy.some(({ length }) => length > 0);
   return riddleScreen(
     story,
-    { ...read, solved: solvedRiddles.has(code), overwrites },
+    { ...read, solved: daily?.solved ?? solvedRiddles.has(code), overwrites, ...(daily && { daily }) },
     {
       start: on.start,
       change() {
@@ -198,11 +199,19 @@ export function openRiddle(
   );
 }
 
-export function playRiddle(story: StoryPack, def: LadderDef, code: string, frame: Frame): OpenBattle {
+export function playRiddle(
+  story: StoryPack,
+  def: LadderDef,
+  code: string,
+  { title, onSolved, ...frame }: Frame & { readonly title: string; readonly onSolved: () => void },
+): OpenBattle {
   const read = readPuzzle(story, def, code);
   if (!read) throw new Error("This puzzle cannot be read");
-  const texts = { title: t("riddle.title"), back: t("practice.leave"), done: t("ladder.done") };
-  return play(story, read.draft, texts, frame, () => solvedRiddles.add(code));
+  const texts = { title, back: t("practice.leave"), done: t("ladder.done") };
+  return play(story, read.draft, texts, frame, () => {
+    solvedRiddles.add(code);
+    onSolved();
+  });
 }
 
 function play(

@@ -240,6 +240,14 @@ export const de = {
   "bench.back": "← Werkstatt",
   "bench.toBuild": "Zurück zur Werkstatt",
   "riddle.title": "Ein Rätsel für dich",
+  "riddle.today": "Rätsel des Tages",
+  "riddle.todayInfo":
+    "heute für alle gleich, montags leicht, sonntags knifflig. Gewinne mit jeder Figur in einem einzigen Zug.",
+  "riddle.streak": "Tage in Folge gelöst: {streak}",
+  "riddle.keep": "Tage in Folge gelöst: {streak}. Heute geht es weiter!",
+  "riddle.ask": "Freunde um Rat fragen",
+  "riddle.help": "Ich hänge am Rätsel vom {date} in Factionfall. Siehst du die Lösung?",
+  "riddle.dare": "Ich habe das Rätsel vom {date} in Factionfall gelöst. Schaffst du es auch?",
   "riddle.info": "Jemand hat es selbst gebaut. Gewinne mit jeder Figur in einem einzigen Zug.",
   "riddle.changed":
     "Seit es gebaut wurde, hat sich im Spiel etwas geändert, oder deine Version ist älter. Vielleicht lässt es sich nicht mehr lösen.",

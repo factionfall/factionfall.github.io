@@ -233,6 +233,14 @@ export const en = {
   "bench.back": "← Builder",
   "bench.toBuild": "Back to building",
   "riddle.title": "A puzzle for you",
+  "riddle.today": "Puzzle of the day",
+  "riddle.todayInfo":
+    "the same for everybody today, easy on Mondays, tricky on Sundays. Win with one single turn for each fighter.",
+  "riddle.streak": "Days solved in a row: {streak}",
+  "riddle.keep": "Days solved in a row: {streak}. Keep it going today!",
+  "riddle.ask": "Ask friends for advice",
+  "riddle.help": "I am stuck on the Factionfall puzzle of {date}. Can you see the solution?",
+  "riddle.dare": "I solved the Factionfall puzzle of {date}. Can you do it too?",
   "riddle.info": "Somebody has built it. Win with one single turn for each fighter.",
   "riddle.changed":
     "Something in the game has changed since it was built, or your version is older. Perhaps it can no longer be solved.",

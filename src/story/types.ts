@@ -959,6 +959,9 @@ export type LadderDef = {
   readonly orders?: { readonly from: number; readonly choice: number };
   // Battles outside of the ladder, by size: any faction against any other, everywhere the ladder leads. Missing = none
   readonly free?: readonly LadderFreeDef[];
+  // A puzzle for each day, a week after the other, from Monday (easy) to Sunday (hard), as in `core/puzzleCode.ts` without the last
+  // part. Made by scripts/build/daily-puzzles.mjs. Missing = none
+  readonly riddles?: readonly string[];
   // One more size: the player puts the army together, up to `limit` squads for this budget. It begins with `squads`. Prices: `cost`
   // of the units, all ranks before included, so every unit of the armies needs one. Needs `free`. Text: "free.<id>"
   readonly custom?: Pick<LadderFreeDef, "id" | "squads"> & { readonly budget: Amounts };

@@ -33,6 +33,7 @@ documentation (`helpFrom`). Output stays small, errors go through `fail()`. Logi
 | `build/itch.mjs` | The built game as a ZIP for itch.io, checked in a frame of another page; uploads nothing; logic in `lib/zip.mjs` | `npm run build && npm run itch`, for each version that goes there | ✅ |
 | `build/icons.mjs` | PNG app icons from `public/icons/logo.svg` | `npm run icons`, after a change of the logo | ✅ |
 | `build/pictures.mjs` | Pictures for link previews and install dialog (`public/pictures`) and for the README (`docs/pictures`), from the start page and real battles | `npm run pictures`, after a change of the look | ✅ |
+| `build/daily-puzzles.mjs` | Looks for puzzles of the day and writes a year of them, each proven; throws out what a change of the rules has broken; logic in `lib/daily-puzzles.mjs` | `npm run daily-puzzles`, about 20 a minute, when its test fails | ✅ |
 | `build/unit-pages.mjs` | Pages for players: all fighters and who can become whom, from the pack; logic in `lib/unit-pages.mjs` | `npm run unit-pages`, after a change of units, prices or merges (a test notices) | ✅ |
 | `lib/browser.mjs` | `withPage`: drives a headless Chrome, for other scripts; `frame()` for a page inside of another | – | ✅ |
 | `build/shot.mjs` | Headless screenshot as a phone, `mini` included; reports page errors. `--tap x,y`, `--drag x,y,x,y` (`--hold`: without letting go), `--pinch x,y,factor`, `--run <js>`, `--lang`; `?fixture=` from phase 2 | `npm run shot -- "#story=mini" --width 844` | ✅ |

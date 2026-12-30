@@ -3,6 +3,7 @@ import { storyText, t } from "../i18n/i18n.ts";
 import type { BattleDef, StoryPack } from "../story/types.ts";
 import { button } from "./button.ts";
 import { el } from "./el.ts";
+import { riddleLink } from "./riddleScreen.ts";
 import { battleHash, benchHash, practiceHash, puzzlesHash, storyHash } from "./route.ts";
 
 export const practiceBattles = ({ battles }: Pick<StoryPack, "battles">): readonly BattleDef[] =>
@@ -81,7 +82,7 @@ export function puzzlesScreen(story: StoryPack, solved: ReadonlySet<string>): HT
   const intro = `${t("puzzles.intro")} ${t("puzzles.count", { count, all: all.length })}`;
   // Only where there are armies to choose from
   const build = el("a", { class: "button", attrs: { href: benchHash(story.id) } }, t("bench.title"));
-  const more = story.ladders?.length ? [build] : [];
+  const more = story.ladders?.length ? [...riddleLink(story), build] : [];
   return battleList(story, all, { title: t("puzzles.title"), intro, more }, solved);
 }
 

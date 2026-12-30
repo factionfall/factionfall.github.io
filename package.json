@@ -29,6 +29,7 @@
     "weight": "node scripts/agent/weight.mjs",
     "itch": "node scripts/build/itch.mjs",
     "icons": "node scripts/build/icons.mjs",
+    "daily-puzzles": "node scripts/build/daily-puzzles.mjs",
     "unit-pages": "node scripts/build/unit-pages.mjs",
     "pictures": "node scripts/build/pictures.mjs",
     "server": "node scripts/build/server.mjs",

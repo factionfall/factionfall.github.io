@@ -19,6 +19,7 @@ export const SETTINGS = [
   "victories",
   "badges",
   "puzzles",
+  "riddles",
   "tutorial",
   "bench",
   "campaign",

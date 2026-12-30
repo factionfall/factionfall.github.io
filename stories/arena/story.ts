@@ -2,6 +2,7 @@
 import type { StoryPack } from "../../src/story/types.ts";
 import { boards, boons, items, ladder } from "./arenas.ts";
 import { campaignMaps, factionfall } from "./campaign.ts";
+import { riddles } from "./daily.ts";
 import { bosses } from "./factions/bosses.ts";
 import { orders } from "./factions/orders.ts";
 import { summoned } from "./factions/summoned.ts";
@@ -54,7 +55,7 @@ export default {
   boons,
   battles: [...lessons, ...puzzles],
   campaigns: [factionfall],
-  ladders: [ladder],
+  ladders: [{ ...ladder, riddles }],
   outposts: [],
   finds: [],
   buildings: [],

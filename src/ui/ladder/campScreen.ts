@@ -13,6 +13,7 @@ import { type Channel, channelRow } from "../channelRow.ts";
 import { el } from "../el.ts";
 import { withKey } from "../keys.ts";
 import { practiceLink, puzzlesLink, tutorialLink } from "../practiceScreen.ts";
+import { riddleLink } from "../riddleScreen.ts";
 import { fightHash, freeHash } from "../route.ts";
 import { watchLink } from "../watchScreen.ts";
 import type { UnitPicture } from "../world/worldInfo.ts";
@@ -203,6 +204,7 @@ const morePage = (
       { class: "camp-ways" },
       ...campaignLinks(story),
       ...dailyLink(story, def),
+      ...riddleLink(story),
       ...freeLink(def, freeHash(story.id, def.id)),
       ...onslaughtLink(story, def),
       ...puzzlesLink(story),

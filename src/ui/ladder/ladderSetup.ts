@@ -11,6 +11,7 @@ import { campaignLinks } from "../campaign/campaignStart.ts";
 import { choiceCards } from "../choiceCards.ts";
 import { el } from "../el.ts";
 import { openBattles, practiceLink, puzzlesLink, tutorialInvite, tutorialLink } from "../practiceScreen.ts";
+import { riddleLink } from "../riddleScreen.ts";
 import { freeHash, storyHash } from "../route.ts";
 import { watchLink } from "../watchScreen.ts";
 import type { UnitPicture } from "../world/worldInfo.ts";
@@ -98,6 +99,7 @@ export function ladderSetup(
       { class: "camp-ways" },
       ...campaignLinks(story),
       ...dailyLink(story, def),
+      ...riddleLink(story),
       ...freeLink(def, freeHash(story.id, def.id)),
       ...onslaughtLink(story, def),
       ...puzzlesLink(story),
