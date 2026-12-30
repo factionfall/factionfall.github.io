@@ -3,14 +3,18 @@ import { isCaptain } from "../core/battle/captain.ts";
 import { LOST } from "../core/battle/sink.ts";
 import type { Squad } from "../core/battle/state.ts";
 import type { Theme } from "../story/types.ts";
-import type { BattlePicture } from "../view/BattleScene.ts";
+import type { BattlePicture, BattleSceneOptions } from "../view/BattleScene.ts";
 import type { UnitLook, UnitLooks } from "../view/tokens.ts";
 import type { TagText } from "./labels.ts";
 
 type Change = NonNullable<BattlePicture["preview"]>["health"][number];
 
 export function tagText(
-  { theme, units }: { readonly theme: Theme; readonly units: UnitLooks },
+  {
+    theme,
+    units,
+    might,
+  }: { readonly theme: Theme; readonly units: UnitLooks; readonly might: BattleSceneOptions["might"] },
   { battle, healed }: Pick<BattlePicture, "battle" | "healed">,
   squad: Squad,
   change: Change | null,
@@ -20,7 +24,7 @@ export function tagText(
     isCaptain(battle, squad) ? "♛" : "",
     squad.shield > 0 ? `⛨${squad.shield}` : "",
     squad.ward > 0 ? `❖${squad.ward}` : "",
-    forceText(squad, units.get(squad.unit)),
+    gatheringText(squad, units.get(squad.unit)),
     squad.poison ? "☠" : "",
     squad.swarm > 0 ? "🐝" : "",
     squad.sunk > 0 ? `⤓${squad.sunk}/${LOST}` : "",
@@ -36,6 +40,7 @@ export function tagText(
     full: squad.health / most,
     after: change && [change.after[0] / most, change.after[1] / most],
     stars: "✦".repeat(units.get(squad.unit)?.tier ?? 0),
+    might: might(battle, squad),
     signs: signs.filter(Boolean).join(" "),
     forecast: change && changeText(change.before, change.after),
     active: squad.id === battle.active && !battle.winner,
@@ -49,12 +54,9 @@ type Gathers = Pick<UnitLook, "charge"> | undefined;
 export const forceIn = ({ boost, charge }: Force, look: Gathers): number =>
   boost + (look?.charge && charge >= look.charge.turns ? look.charge.percent : 0);
 
-/** "↯×3": how hard the next attack is. "↯1/3": how far it has got with gathering force. */
-export function forceText(squad: Force, look: Gathers): string {
-  const force = forceIn(squad, look);
-  if (force > 0) return `↯×${(100 + force) / 100}`;
-  return look?.charge ? `↯${squad.charge}/${look.charge.turns}` : "";
-}
+/** "↯1/3": how far it has got with gathering force. Once it has all of it, the number beside the health says what that does. */
+export const gatheringText = ({ charge }: Force, look: Gathers): string =>
+  look?.charge ? `↯${charge}/${look.charge.turns}` : "";
 
 /** "−7–9 ✕?": loses 7 to 9 health and may be routed. */
 export function changeText(before: number, [least, most]: readonly [number, number]): string {

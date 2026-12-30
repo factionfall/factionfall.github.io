@@ -835,6 +835,8 @@ export const en = {
   "squad.ignited": "weapon burns: +{harm} damage, attacks left: {attacks}",
   "squad.chilled": "weapon of frost: no answer, attacks left: {attacks}",
   "squad.force": "next attack: {times} times the damage",
+  "squad.wounds": "below half health: {change} damage",
+  "squad.might": "damage just now {change}",
   "squad.pause": "Pause afterwards: {turns} own turns.",
   "squad.charge":
     "Gathers force: from its own turn {turns} on the next attack does {times} times the damage. Then it begins anew. Striking back uses nothing up.",

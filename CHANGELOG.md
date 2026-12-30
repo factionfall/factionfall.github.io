@@ -7,6 +7,7 @@ What changes for players, newest version first.
 - **Quicksand:** whoever ends a turn in it sinks. After the first turn they are slower, after the second they are stuck, after the third they are gone. A friend beside them can pull them out: just tap them.
 - **The quicksand**, a new place in free battles and in some battles of the league, and a lesson, "Lend a hand".
 - **Two new plans of the enemies:** geyser riders and desert guides. **Two new laws:** under pressure and soft ground.
+- **Who hits harder just now?** A green or red number above a figure and in the order at the top says how much more or less damage than usual its next attack does: roused, wounded, beside a banner, on red sand.
 - **Seesaws work on whoever waits on them:** ending a turn there counted as defending, and so nothing happened when somebody stepped on the other end. Now they fly.
 - **What is this place?** Tapping a rune, or any other ground, always tells what it does: also if you cannot get there, if the figure has no use for it now, and on a phone held sideways, where the text was cut off.
 

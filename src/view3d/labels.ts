@@ -12,6 +12,8 @@ export type TagText = {
   readonly after: readonly [number, number] | null;
   /** How many times it has merged: "✦✦". */
   readonly stars: string;
+  /** How much more or less than usual it does: "+25%". Empty: as usual. */
+  readonly might: string;
   /** What is on the squad, as short signs. */
   readonly signs: string;
   readonly forecast: string | null;
@@ -92,6 +94,7 @@ export class Labels {
     const forecast = make("board-forecast", root);
     const stars = make("board-stars", root);
     const signs = make("board-signs", root);
+    const might = make("board-might might", root);
     const bar = make("board-bar", root);
     const [left, unsure] = [make("board-left", bar), make("board-unsure", bar)];
     const number = make("board-number", bar);
@@ -112,6 +115,8 @@ export class Labels {
         number.textContent = String(text.health);
         stars.textContent = text.stars;
         signs.textContent = text.signs;
+        might.textContent = text.might;
+        might.classList.toggle("less", !text.might.startsWith("+"));
         forecast.textContent = text.forecast ?? "";
       },
     };

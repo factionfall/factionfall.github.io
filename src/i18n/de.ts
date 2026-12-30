@@ -850,6 +850,8 @@ export const de = {
   "squad.ignited": "Waffe brennt: +{harm} Schaden, noch {attacks} Angriffe",
   "squad.chilled": "Waffe aus Frost: keine Gegenwehr, noch {attacks} Angriffe",
   "squad.force": "nächster Angriff: {times}-facher Schaden",
+  "squad.wounds": "unter der Hälfte des Lebens: {change} Schaden",
+  "squad.might": "Schaden gerade {change}",
   "squad.pause": "Pause danach: {turns} eigene Züge.",
   "squad.charge":
     "Aufladen: Ab dem {turns}. eigenen Zug macht der nächste Angriff {times}-fachen Schaden. Danach lädt er neu auf. Gegenschläge verbrauchen nichts.",

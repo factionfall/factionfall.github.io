@@ -2,6 +2,7 @@
 
 import { fervourOf } from "../../core/battle/fervour.ts";
 import { forceOf } from "../../core/battle/force.ts";
+import { woundsOf } from "../../core/battle/might.ts";
 import { strikeRange } from "../../core/battle/reach.ts";
 import { STUCK } from "../../core/battle/sink.ts";
 import type { BattleState, Squad } from "../../core/battle/state.ts";
@@ -29,6 +30,8 @@ export function squadFacts(story: StoryPack, squad: Squad, battle: Pick<BattleSt
   if (squad.power > 0) facts.push(t("squad.power", { power: squad.power }));
   if (squad.shield > 0) facts.push(t("squad.shield", { shield: squad.shield }));
   if (squad.ward > 0) facts.push(t("squad.ward", { hits: squad.ward }));
+  const wounds = woundsOf(story, squad);
+  if (wounds) facts.push(t("squad.wounds", { change: changeText(wounds) }));
   const force = forceOf(story, squad);
   if (force > 0) facts.push(t("squad.force", { times: timesText(force) }));
   if (squad.weapon) facts.push(t(squad.weapon.harm > 0 ? "squad.ignited" : "squad.chilled", squad.weapon));
@@ -41,6 +44,10 @@ export function squadFacts(story: StoryPack, squad: Squad, battle: Pick<BattleSt
   if (squad.defending) facts.push(t("squad.defending"));
   return facts;
 }
+
+/** "+25%", or nothing if there is no change. */
+export const changeText = (percent: number): string =>
+  percent === 0 ? "" : `${percent > 0 ? "+" : "−"}${Math.abs(percent)}%`;
 
 /** The same for somebody who is not in a battle. */
 export function unitFacts(rules: Rules, unit: string): string[] {

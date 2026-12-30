@@ -4,17 +4,15 @@ import { distance, type Hex, hexKey, line } from "../hex.ts";
 import { obstacleDef, type Rules, terrainDef, unitDef } from "../rules.ts";
 import { rageOf } from "./closing.ts";
 import { routed, struck } from "./effects.ts";
-import { fervourOf } from "./fervour.ts";
 import { forceOf, spent } from "./force.ts";
 import { type Luck, withLuck } from "./luck.ts";
+import { fierceAt, ownModifiers } from "./might.ts";
 import { sightAt } from "./mist.ts";
 import { calmed, isInspired } from "./morale.ts";
-import { rallyAt } from "./rally.ts";
 import { type BattleState, changeSquad, findSquad, heightAt, isStanding, type Squad } from "./state.ts";
 import { burnsWith, sheathed } from "./weapon.ts";
 
 /** Percent. */
-export const WOUNDED = -25;
 export const FLANKING = 25;
 export const HIGH_GROUND = 15;
 /** Hexes further from above, for whoever does not need to stand beside the target anyway. */
@@ -82,10 +80,7 @@ function damageWith(
   position: number,
 ): number {
   const base = Math.max(1, attack - unitDef(rules, target.unit).armour);
-  let modifiers = position + rallyAt(rules, battle, squad.hex) + fervourOf(rules, battle, squad);
-  modifiers += fierceAt(rules, battle, squad.hex) + fierceAt(rules, battle, target.hex);
-  const { health, fury } = unitDef(rules, squad.unit);
-  if (squad.health * 2 < health) modifiers += fury ?? WOUNDED;
+  let modifiers = position + ownModifiers(rules, battle, squad) + fierceAt(rules, battle, target.hex);
   if (heightAt(battle, squad.hex) > heightAt(battle, target.hex)) modifiers += HIGH_GROUND;
   if (target.defending) modifiers += DEFENDING;
   return Math.max(1, Math.floor((base * (100 + modifiers)) / 100));
@@ -106,12 +101,6 @@ function isFlanking(battle: BattleState, squad: Squad, target: Squad): boolean {
 function coverOf(rules: Rules, battle: BattleState, squad: Squad): number {
   const field = battle.board[hexKey(squad.hex)];
   return field ? (terrainDef(rules, field.terrain).cover ?? 0) : 0;
-}
-
-/** Ground on which everything counts for more: what one does there, and what one gets. */
-function fierceAt(rules: Rules, { board }: BattleState, hex: Hex): number {
-  const field = board[hexKey(hex)];
-  return field ? (terrainDef(rules, field.terrain).fierce ?? 0) : 0;
 }
 
 /** What stands right in front of the target, on the line to the attacker. Only for attacks at a distance. */

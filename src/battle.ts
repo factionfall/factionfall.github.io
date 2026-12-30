@@ -10,6 +10,7 @@ import { dropsAt, harmAt, mendAt } from "./core/battle/effects.ts";
 import { type Foreseen, foresee } from "./core/battle/foresee.ts";
 import { grantAt } from "./core/battle/grant.ts";
 import { raysOf } from "./core/battle/light.ts";
+import { mightOf } from "./core/battle/might.ts";
 import { omensOf } from "./core/battle/omen.ts";
 import { reachOf } from "./core/battle/reach.ts";
 import { everybody, landingsOf } from "./core/battle/reserves.ts";
@@ -51,6 +52,7 @@ import type { Info } from "./ui/battle/infoText.ts";
 import { unitLetters } from "./ui/battle/names.ts";
 import { previewMarks } from "./ui/battle/preview.ts";
 import type { ReportEntry } from "./ui/battle/reportText.ts";
+import { changeText } from "./ui/battle/squadText.ts";
 import { amountsText } from "./ui/world/worldEventText.ts";
 import type { Frame } from "./view/beats.ts";
 import { createDirector } from "./view/director.ts";
@@ -491,6 +493,7 @@ export function openBattle(
         ...{ theme: story.look.theme, place },
         picture: read().picture,
         units: looks,
+        might: (now, squad) => changeText(mightOf(story, now, squad)),
         lootText: (loot) => amountsText(story, loot, true),
         onTap(hex) {
           if (skipped()) return;

@@ -1,7 +1,8 @@
 // Everything to look up: the rules in short, every kind of ground, what stands on the boards, and what fighters can do. Made from the
 // data of the story, so that it never says anything else than the game does.
-import { DEFENDING, FLANKING, HIGH_GROUND, HIGH_RANGE, WOUNDED } from "../core/battle/attack.ts";
+import { DEFENDING, FLANKING, HIGH_GROUND, HIGH_RANGE } from "../core/battle/attack.ts";
 import { LUCK } from "../core/battle/luck.ts";
+import { WOUNDED } from "../core/battle/might.ts";
 import { storyText, t } from "../i18n/i18n.ts";
 import type { AbilityDef, StoryPack } from "../story/types.ts";
 import { terrainFacts } from "./battle/groundText.ts";

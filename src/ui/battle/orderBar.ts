@@ -1,5 +1,6 @@
 // Who acts when: the rest of this round and the whole next one. Tapping a squad shows its values.
 import { isCaptain } from "../../core/battle/captain.ts";
+import { mightOf } from "../../core/battle/might.ts";
 import { turnQueue } from "../../core/battle/order.ts";
 import type { BattleState, Side, Squad } from "../../core/battle/state.ts";
 import type { Hex } from "../../core/hex.ts";
@@ -8,6 +9,7 @@ import { t } from "../../i18n/i18n.ts";
 import type { StoryPack } from "../../story/types.ts";
 import { el } from "../el.ts";
 import { unitName } from "./names.ts";
+import { changeText } from "./squadText.ts";
 
 export type OrderBar = { readonly element: HTMLElement; readonly update: (battle: BattleState) => void };
 
@@ -26,9 +28,11 @@ export function orderBar(
     const { health, tier = 0 } = unitDef(story, squad.unit);
     const leads = isCaptain(battle, squad);
     const values = t("squad.health", { health: squad.health, most: health });
+    const might = changeText(mightOf(story, battle, squad));
     const name = [
       unitName(story, squad.unit),
       values,
+      ...(might ? [t("squad.might", { change: might })] : []),
       ...(active ? [t("battle.active")] : []),
       ...(leads ? [t("squad.captain")] : []),
       ...(stunned ? [t("squad.stunned")] : []),
@@ -52,6 +56,7 @@ export function orderBar(
         },
         portraits(kindOf(squad.unit), squad.side) ?? el("strong", {}, letters.get(kindOf(squad.unit)) ?? "?"),
         el("span", {}, String(squad.health)),
+        ...(might ? [el("b", { class: `might${might.startsWith("+") ? "" : " less"}` }, might)] : []),
       ),
     );
   };

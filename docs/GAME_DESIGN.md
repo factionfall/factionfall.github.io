@@ -293,7 +293,7 @@ Each faction is played by a person or by the AI, in any mix. Two ways to play to
   - **Reloading:** a unit's ability can pause for a number of its own turns after each use. It reloads by itself; moving,
     attacking and the other ability stay possible.
 - **Gathering force** (`charge` of a unit): once so many of its own turns have begun, its next attack does so many percent more damage. Then it begins anew. An attack that comes too early uses nothing up, answers
-  neither. Everybody sees how far it has got (↯1/3, then ↯×3), so the enemy can get out of the way, and it asks its owner whom such a blow is worth. Together with being roused the percentages are added.
+  neither. Everybody sees how far it has got (↯1/3, then +200%), so the enemy can get out of the way, and it asks its owner whom such a blow is worth. Together with being roused the percentages are added.
 - **Ground that hurts** (`harm`): costs health, past the armour but not past a shield. It counts for whoever comes to rest there: shoved onto it, at once; and at the
   end of a turn on it, each time. Passing through is free, also when shoved across. Whoever waits is not done yet. The preview warns before a move and as long as the
   active squad stands on it. So shoving is worth something in more places, and a good place can have its price.

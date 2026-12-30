@@ -6,7 +6,7 @@ import { kindOf } from "../core/rules.ts";
 import type { ClipName } from "../story/figure.ts";
 import type { ModelsLook, MoveDef } from "../story/model.ts";
 import type { Colour, Theme } from "../story/types.ts";
-import type { BattlePicture } from "../view/BattleScene.ts";
+import type { BattlePicture, BattleSceneOptions } from "../view/BattleScene.ts";
 import { type Act, depthOf, flagOf, IMPACT, lowered } from "../view/beats.ts";
 import { headingTo, headingToNearest, turnTowards } from "../view/figures/facing.ts";
 import { type Point, type Spot, spotOf } from "../view/hexLayout.ts";
@@ -47,6 +47,7 @@ export type SquadsOptions = {
   readonly look: ModelsLook;
   readonly theme: Theme;
   readonly units: UnitLooks;
+  readonly might: BattleSceneOptions["might"];
   readonly labels: Labels;
   readonly heightOf: (hex: Hex) => number;
   readonly screenOf: (place: Vector3) => Point;

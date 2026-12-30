@@ -54,6 +54,8 @@ export type BattleSceneOptions = Omit<HexSceneOptions, "fields"> &
   CarryHandlers & {
     readonly picture: BattlePicture;
     readonly units: UnitLooks;
+    /** How much more or less than usual a squad does just now, as "+25%". Empty: as usual. */
+    readonly might: (battle: BattleState, squad: Squad) => string;
     /** Loot in words, such as "+2 gems". Missing = only the number. */
     readonly lootText?: (loot: Amounts) => string;
     /** Id of the map, if it has one: it may have a light of its own. */

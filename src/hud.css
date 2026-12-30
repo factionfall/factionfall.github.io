@@ -91,6 +91,31 @@
   font-size: 1.09em;
 }
 
+/* More damage than usual, or less. Dark on light, unlike everything else there */
+.might {
+  padding: 0 0.3em;
+  border-radius: 0.3em;
+  background: #9df07c;
+  color: #10141f;
+  font-weight: 800;
+  line-height: 1.25;
+  text-shadow: none;
+  white-space: nowrap;
+}
+
+.might.less {
+  background: #ff9d85;
+}
+
+.might:empty {
+  display: none;
+}
+
+.board-might {
+  margin-bottom: 0.15em;
+  font-size: 1.09em;
+}
+
 .board-forecast {
   color: var(--accent);
   font-size: 1.36em;
@@ -541,6 +566,11 @@
 
 .order-chip.defender {
   border-radius: 0.25rem;
+}
+
+.order-chip .might {
+  margin-top: -1px;
+  font-size: 0.625rem;
 }
 
 .order-chip.captain {

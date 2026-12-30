@@ -111,7 +111,7 @@ export class Board {
     this.marks = new Marks(this.heightOf);
     this.things = new Things(kit, models, this.heightOf, options.rails);
     this.squads = new Squads({
-      ...{ kit, look: models, theme, units: options.units, labels: this.labels },
+      ...{ kit, look: models, theme, units: options.units, might: options.might, labels: this.labels },
       ...{
         heightOf: this.heightOf,
         screenOf: (place) => this.eye.screenOf(place),
