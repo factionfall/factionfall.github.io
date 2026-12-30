@@ -73,3 +73,29 @@ test("nobody hears somebody land at the bottom of a chasm", () => {
   assert.deepEqual(names(beatOf([fell, { type: "squadRouted", squad: "d1" }])), ["drop"]);
   assert.deepEqual(names(beatOf([{ type: "squadRouted", squad: "d1" }])), ["rout"]);
 });
+
+test("a thing on the board has its own sound, whoever has touched it", () => {
+  const lit = {
+    type: "fuseLit",
+    squad: "a1",
+    obstacle: "squib",
+    hex: hex(2, 2),
+    leaves: "squib-lit",
+  } as const;
+  assert.deepEqual(
+    cuesOf(beatOf([lit])).map(({ cue, unit }) => [cue, unit]),
+    [["cast", "squib"]],
+  );
+  const burst = {
+    type: "obstacleBurst",
+    ...{ squad: null, obstacle: "squib-lit", hex: hex(2, 2), hexes: [], shot: false },
+  } as const;
+  const hurt = {
+    type: "squadHarmed",
+    ...{ squad: "d1", terrain: null, by: "squib-lit", damage: 4, absorbed: 0, health: 3 },
+  } as const;
+  assert.deepEqual(
+    cuesOf(beatOf([burst, hurt])).map(({ cue, unit }) => [cue, unit]),
+    [["burst", "squib-lit"]],
+  );
+});

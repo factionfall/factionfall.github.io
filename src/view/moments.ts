@@ -231,7 +231,7 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
       return;
     case "squadsSwapped":
       for (const hex of [event.from, event.to]) {
-        add("cast", 0, null, hex);
+        add("cast", 0, null, hex, undefined, event.obstacle);
         add("shield", IMPACT, null, hex);
       }
       return;
@@ -314,7 +314,8 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
       return;
     case "fuseLit":
     case "glassTurned":
-      add("cast", IMPACT / 2, event.squad, event.hex);
+      // It is the thing that is heard, not whoever has touched it
+      add("cast", IMPACT / 2, null, event.hex, undefined, event.obstacle);
       return;
     case "stonesFell":
       // One after the other, as they would come

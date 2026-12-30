@@ -2134,6 +2134,10 @@ const burstingIn = ({ obstacles = [], terrain }) =>
     ({ id }) => id,
   );
 
+/** Things that are heard themselves when somebody uses them. */
+const heardIn = ({ obstacles = [] }) =>
+  obstacles.filter(({ sands, swaps, fuse }) => sands || swaps || fuse).map(({ id }) => id);
+
 function checkSounds(pack, dir) {
   const { sounds = { cues: {} }, music = {} } = pack.look;
   const problems = [];
@@ -2144,7 +2148,7 @@ function checkSounds(pack, dir) {
   }
   const units = [...pack.units, ...pack.heroes].map(({ id }) => id);
   for (const id of Object.keys(sounds.units ?? {})) {
-    if (!units.includes(id) && !burstingIn(pack).includes(id))
+    if (![units, burstingIn(pack), heardIn(pack)].some((ids) => ids.includes(id)))
       problems.push(`sounds.units: "${id}" is no unit`);
   }
   const groups = { cues: sounds.cues, ...sounds.units };

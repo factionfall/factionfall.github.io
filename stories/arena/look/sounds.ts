@@ -81,6 +81,8 @@ const leaders: Readonly<Record<string, SoundDefs>> = {
 };
 
 const gush = takes("poison", 2, 120);
+const sand: SoundDefs = { cast: takes("sand", 2, 75) };
+const boom = takes("boom", 2, 140);
 
 export const sounds = {
   cues: {
@@ -117,5 +119,9 @@ export const sounds = {
     ...leaders,
     // Hot water and no powder
     ...{ "geyser-east-hot": { burst: gush }, "geyser-west-hot": { burst: gush } },
+    "smoke-pot": { burst: takes("puff", 2, 95) },
+    ...{ hourglass: sand, "hourglass-turned": sand },
+    ...{ bomb: { cast: takes("fuse", 2, 80), burst: boom }, "bomb-lit": { burst: boom } },
+    "swap-stone": { cast: takes("swap", 2, 65) },
   },
 } satisfies SoundsLook;

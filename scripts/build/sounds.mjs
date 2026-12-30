@@ -1,14 +1,16 @@
 #!/usr/bin/env node
-// sounds – makes the short sounds of a story from downloaded packs (docs/ASSETS.md): cuts silence, mixes layers, brings
-// all to the same loudness, writes small mono MP3 files. Needs ffmpeg.
+// sounds – makes the short sounds of a story from downloaded packs (docs/ASSETS.md), and some that are only worked out: cuts
+// silence, mixes layers, brings all to the same loudness, writes small mono MP3 files. Needs ffmpeg.
 //
-// Usage:   npm run sounds -- --from <folder with one folder per pack> [--to stories/arena/look/sounds]
+// Usage:   npm run sounds -- [--from <folder with one folder per pack>] [--to stories/arena/look/sounds]
+//          Without --from only those that are worked out
 // Output:  one line per file: length and size
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { fail, helpFrom, repoRoot } from "../lib/cli.mjs";
+import { MADE } from "../lib/sound-make.mjs";
 import { mixed, RATE } from "../lib/sound-mix.mjs";
 
 const RPG = "80-CC0-RPG-SFX_0/";
@@ -21,7 +23,7 @@ const SWISH = "swishes/swishes/swish-";
 
 /**
  * File → layers. `at`: milliseconds, `gain`: 1 = as loud as the others, `speed`: below 1 is slower and deeper.
- * `cut`: milliseconds after which it fades.
+ * `cut`: milliseconds after which it fades. `make`: one of lib/sound-make.mjs instead of a file, `seed` for another take.
  */
 const RECIPES = {
   "step-1": [{ from: `${TWO}footstep_01.ogg` }],
@@ -107,6 +109,16 @@ const RECIPES = {
     { from: `${ONE}bell_01.ogg`, at: 380, speed: 1.5 },
     { from: `${ONE}gong_01.ogg`, at: 380, gain: 0.5 },
   ],
+  "fuse-1": [{ make: "fuse", seed: 11 }],
+  "fuse-2": [{ make: "fuse", seed: 47 }],
+  "puff-1": [{ make: "puff", seed: 5 }],
+  "puff-2": [{ make: "puff", seed: 23, speed: 0.88 }],
+  "sand-1": [{ make: "sand", seed: 7 }],
+  "sand-2": [{ make: "sand", seed: 31, speed: 1.1 }],
+  "swap-1": [{ make: "swap", seed: 2 }],
+  "swap-2": [{ make: "swap", seed: 14 }],
+  "boom-1": [{ make: "boom", seed: 3 }],
+  "boom-2": [{ make: "boom", seed: 19, speed: 0.9 }],
   "lose-1": [
     { from: `${ONE}gong_02.ogg`, speed: 0.8 },
     { from: `${ONE}gong_01.ogg`, at: 420, speed: 0.6 },
@@ -117,7 +129,6 @@ helpFrom(import.meta.url);
 const { values } = parseArgs({
   options: { from: { type: "string" }, to: { type: "string", default: "stories/arena/look/sounds" } },
 });
-if (!values.from) fail("--from <folder> is missing: where the packs of docs/ASSETS.md are");
 const to = resolve(repoRoot, values.to);
 mkdirSync(to, { recursive: true });
 
@@ -133,7 +144,9 @@ const decode = (name) => {
   return decoded.get(name);
 };
 for (const [name, layers] of Object.entries(RECIPES)) {
-  const sound = mixed(layers.map(({ from, ...layer }) => ({ ...layer, samples: decode(from) })));
+  if (!values.from && layers.some(({ from }) => from)) continue;
+  const samplesOf = ({ from, make, seed }) => (make ? MADE[make](seed) : decode(from));
+  const sound = mixed(layers.map((layer) => ({ ...layer, samples: samplesOf(layer) })));
   const file = join(to, `${name}.mp3`);
   const input = ["-f", "f32le", "-ac", "1", "-ar", String(RATE), "-i", "-"];
   // Without tags and dates, so that the same sources give the same file
