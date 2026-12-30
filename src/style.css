@@ -578,6 +578,20 @@ select {
   font-weight: 700;
 }
 
+.riddle-week {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.riddle-week .button[aria-current] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .opponent {
   display: flex;
   align-items: center;

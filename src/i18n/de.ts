@@ -243,6 +243,12 @@ export const de = {
   "riddle.today": "Rätsel des Tages",
   "riddle.todayInfo":
     "heute für alle gleich, montags leicht, sonntags knifflig. Gewinne mit jeder Figur in einem einzigen Zug.",
+  "riddle.pastInfo": "nachgeholt, damals für alle gleich. Gewinne mit jeder Figur in einem einzigen Zug.",
+  "riddle.week": "Die letzten sieben Tage",
+  "riddle.weekInfo":
+    "Was du verpasst hast, kannst du eine Woche lang nachholen. Für die Tage in Folge zählt es nicht.",
+  "riddle.dayOpen": "{date}, noch nicht gelöst",
+  "riddle.daySolved": "{date}, gelöst",
   "riddle.streak": "Tage in Folge gelöst: {streak}",
   "riddle.keep": "Tage in Folge gelöst: {streak}. Heute geht es weiter!",
   "riddle.ask": "Freunde um Rat fragen",
@@ -251,6 +257,7 @@ export const de = {
   "riddle.info": "Jemand hat es selbst gebaut. Gewinne mit jeder Figur in einem einzigen Zug.",
   "riddle.changed":
     "Seit es gebaut wurde, hat sich im Spiel etwas geändert, oder deine Version ist älter. Vielleicht lässt es sich nicht mehr lösen.",
+  "riddle.over": "Dieser Tag ist länger als eine Woche her oder kommt erst noch.",
   "riddle.broken":
     "Dieses Rätsel lässt sich nicht lesen. Vielleicht fehlt ein Stück vom Link, oder deine Version ist zu alt.",
   "riddle.start": "Rätsel starten",

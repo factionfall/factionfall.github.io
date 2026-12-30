@@ -21,6 +21,7 @@ import { ladderPicture } from "./ladder.ts";
 import type { Models } from "./models.ts";
 import { homeLink, passOn } from "./platform/passOn.ts";
 import { readSetting, writeSetting } from "./platform/settings.ts";
+import { dayFrom } from "./platform/today.ts";
 import { playBattle } from "./singleBattle.ts";
 import type { LadderDef, StoryPack } from "./story/types.ts";
 import { benchScreen, type Hand } from "./ui/benchScreen.ts";
@@ -182,7 +183,7 @@ export function openRiddle(
   on: { readonly start: () => void; readonly change: () => void },
 ): HTMLElement {
   const read = readPuzzle(story, def, code);
-  if (!read || !isPlayable(read.draft)) return brokenRiddle(story);
+  if (!read || !isPlayable(read.draft)) return brokenRiddle(story, dayFrom(code) !== null);
   const { sides, obstacles } = benchOf(story, def).draft;
   const busy = [sides.attacker.squads, sides.defender.squads, Object.keys(obstacles)];
   const overwrites = busy.some(({ length }) => length > 0);

@@ -43,7 +43,7 @@ export const benchHash = (story: string): string => `#${new URLSearchParams({ st
 
 export const isBench = (hash: string): boolean => new URLSearchParams(hash.slice(1)).has("bench");
 
-/** In place of a code: the puzzle of the day. */
+/** In place of a code: the puzzle of the day. That of an earlier one stands there as "2026-12-28". */
 export const TODAY = "today";
 
 /** A puzzle that somebody has built. */

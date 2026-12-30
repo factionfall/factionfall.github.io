@@ -8,7 +8,7 @@ import { carryCard } from "./carry.ts";
 import { openChallenge, openChallengeBattle } from "./challenge.ts";
 import { findCampaign } from "./core/campaign.ts";
 import { openDaily, openDailyBattle } from "./dailyBattle.ts";
-import { keepSolved, riddleOfDay } from "./dailyRiddle.ts";
+import { dayWanted, keepSolved, riddleOfDay } from "./dailyRiddle.ts";
 import { donate } from "./donate.ts";
 import { flat, loadFlat } from "./flat.ts";
 import { openFree, openFreeBattle } from "./freeBattle.ts";
@@ -71,7 +71,6 @@ import {
   riddleFrom,
   serverFrom,
   storyFrom,
-  TODAY,
 } from "./ui/route.ts";
 import type { SaveEntry } from "./ui/savesScreen.ts";
 import { themeVars } from "./ui/theme.ts";
@@ -239,15 +238,16 @@ function showBench(story: StoryPack, def: LadderDef, models: Models | null): voi
 
 function showRiddle(story: StoryPack, def: LadderDef, models: Models | null, wanted: string): void {
   // Whoever plays past midnight still solves the one of the day it began on
-  const day = today();
-  const ofDay = wanted === TODAY ? riddleOfDay(story, def, day) : null;
+  const now = today();
+  const day = dayWanted(wanted, now);
+  const ofDay = day === null ? null : riddleOfDay(story, def, day, now);
   const code = ofDay?.code ?? wanted;
   const title = t(ofDay ? "riddle.today" : "riddle.title");
   const start = () =>
     showBuilt(story, title, () =>
       playRiddle(story, def, code, {
         ...{ models, title, onError: failed, onAgain: start },
-        onSolved: () => ofDay && keepSolved(day),
+        onSolved: () => day !== null && keepSolved(day, day < now),
         onLeave: () => showRiddle(story, def, models, wanted),
       }),
     );

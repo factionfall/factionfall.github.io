@@ -371,7 +371,7 @@ The next mixed ten (2026-12-30):
 
 - [x] Orcs against humans, measured alone (`npm run peoples -- --faction orcs --against humans`): 63 %, within the goal, no value changed
 - [x] The AI turns an hourglass a third as often and is as strong as before
-- [ ] Puzzles of the day that were missed can be made up for
+- [x] Puzzles of the day that were missed can be made up for, a week long
 - [ ] A new thing on the board, with a place and a lesson
 - [ ] Another one, with a place and a lesson
 - [ ] Plans and laws with them

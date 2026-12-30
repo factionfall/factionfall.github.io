@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { agoText, dateText, dayOf } from "../../src/platform/today.ts";
+import { agoText, dateText, dayCode, dayFrom, dayOf, weekdayText } from "../../src/platform/today.ts";
 
 test("a day is the one of the calendar on the wall, from midnight to midnight", () => {
   const morning = dayOf(new Date(2026, 11, 26, 0, 1));
@@ -20,4 +20,12 @@ test("how long ago something was, in the largest unit that fits", () => {
     [ago(0), ago(-5), ago(1), ago(119), ago(24 * 60), ago(24 * 60 * 9)],
     [...["this minute", "this minute", "1 minute ago", "1 hour ago", "yesterday", "9 days ago"]],
   );
+});
+
+test("a day in an address is read as it was written, and nothing else is a day", () => {
+  const day = dayFrom("2026-12-28") ?? assert.fail();
+  assert.equal(dayCode(day), "2026-12-28");
+  assert.equal(weekdayText(day, "en"), "Mon");
+  for (const other of ["today", "2026-02-30", "2026-13-01", "26-12-28", "", "2026-12-28x"])
+    assert.equal(dayFrom(other), null);
 });

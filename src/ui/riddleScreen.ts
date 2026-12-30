@@ -14,7 +14,37 @@ export type DailyRiddle = {
   readonly streak: number;
   readonly solved: boolean;
   readonly share: () => HTMLElement;
+  /** One that was missed on its day. */
+  readonly past: boolean;
+  /** Today and the six days before, to make up for what was missed. */
+  readonly week: readonly {
+    readonly name: string;
+    readonly date: string;
+    readonly hash: string;
+    readonly solved: boolean;
+    readonly open: boolean;
+  }[];
 };
+
+function weekRow({ week }: DailyRiddle): HTMLElement {
+  const days = week.map(({ name, date, hash, solved, open }) => {
+    const label = t(solved ? "riddle.daySolved" : "riddle.dayOpen", { date });
+    const day = el(
+      "a",
+      { class: "button", attrs: { href: hash, "aria-label": label } },
+      solved ? `✓ ${name}` : name,
+    );
+    if (open) day.setAttribute("aria-current", "page");
+    return el("li", {}, day);
+  });
+  return el(
+    "section",
+    {},
+    el("h2", {}, t("riddle.week")),
+    el("ul", { class: "riddle-week" }, ...days),
+    el("p", {}, t("riddle.weekInfo")),
+  );
+}
 
 /** Beside the puzzles and the battle of the day. Nothing if the story brings none. */
 export const riddleLink = (story: StoryPack): HTMLElement[] =>
@@ -41,9 +71,14 @@ const frame = (
     ...children,
   );
 
-/** The address says nothing that this version knows. */
-export const brokenRiddle = (story: StoryPack): HTMLElement =>
-  frame(story, t("riddle.title"), [], el("p", { attrs: { role: "alert" } }, t("riddle.broken")));
+/** The address says nothing that this version knows, or a day that is `over`. */
+export const brokenRiddle = (story: StoryPack, over: boolean): HTMLElement =>
+  frame(
+    story,
+    t(over ? "riddle.today" : "riddle.title"),
+    over ? riddleLink(story) : [],
+    el("p", { attrs: { role: "alert" } }, t(over ? "riddle.over" : "riddle.broken")),
+  );
 
 export function riddleScreen(
   story: StoryPack,
@@ -80,15 +115,28 @@ export function riddleScreen(
     [button(t("riddle.start"), on.start, "primary")],
     ...(solved ? [el("p", { class: "solved" }, t("riddle.solved"))] : []),
     ...(daily
-      ? [el("p", {}, el("strong", {}, daily.date), ` · ${t("riddle.todayInfo")}`)]
+      ? [
+          el(
+            "p",
+            {},
+            el("strong", {}, daily.date),
+            ` · ${t(daily.past ? "riddle.pastInfo" : "riddle.todayInfo")}`,
+          ),
+        ]
       : [el("p", {}, t("riddle.info"))]),
     ...(streak
-      ? [el("p", {}, el("strong", {}, t(solved ? "riddle.streak" : "riddle.keep", { streak })))]
+      ? [
+          el(
+            "p",
+            {},
+            el("strong", {}, t(solved || daily?.past ? "riddle.streak" : "riddle.keep", { streak })),
+          ),
+        ]
       : []),
     ...(same ? [] : [el("p", {}, el("strong", {}, t("riddle.changed")))]),
     list("attacker"),
     list("defender"),
-    ...(daily ? [daily.share()] : []),
+    ...(daily ? [weekRow(daily), daily.share()] : []),
     el("div", {}, change),
   );
 }

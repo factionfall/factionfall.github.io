@@ -479,7 +479,7 @@ are hurt already, and there is no luck. So it is about seeing what the ground ca
 the start, and the device remembers which are solved. A program tries every way (`npm run puzzles`): each can be solved, and none without a turn of every squad.
 A puzzle can have a task instead: break a gate in this round, and the enemies may stay where they are. Such a one is no pattern for puzzles that players build.
 The **puzzle of the day** (`riddles` of a ladder, `core/ladderRiddles.ts`, `src/dailyRiddle.ts`) is one for each date, the same for everybody, from easy on Mondays to tricky on Sundays; the device counts days
-in a row. The story brings a whole year of them, found by a program (`npm run daily-puzzles`) and each kept with a way to win, which a test plays again. What is passed on is the puzzle itself, not the date.
+in a row. The story brings a whole year of them, found by a program (`npm run daily-puzzles`) and each kept with a way to win, which a test plays again. What is passed on is the puzzle itself, not the date. Whoever missed one can make up for it within a week (`&riddle=2026-12-28`); that does not count for the days in a row.
 Players **build puzzles themselves** (`src/bench.ts`, `core/puzzleDraft.ts`): 8 × 6 hexes, every ground, height and obstacle, up to four fighters against six, or one of the puzzles of the story to begin with. The link to pass it
 on exists only once its author has solved it, so nobody gets one that cannot be done. Whoever opens it can solve it or build on it. If a fighter or the ground has changed since, the game says so.
 

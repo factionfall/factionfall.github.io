@@ -236,6 +236,13 @@ export const en = {
   "riddle.today": "Puzzle of the day",
   "riddle.todayInfo":
     "the same for everybody today, easy on Mondays, tricky on Sundays. Win with one single turn for each fighter.",
+  "riddle.pastInfo":
+    "made up for, the same for everybody back then. Win with one single turn for each fighter.",
+  "riddle.week": "The last seven days",
+  "riddle.weekInfo":
+    "What you have missed you can make up for within a week. It does not count for the days in a row.",
+  "riddle.dayOpen": "{date}, not solved yet",
+  "riddle.daySolved": "{date}, solved",
   "riddle.streak": "Days solved in a row: {streak}",
   "riddle.keep": "Days solved in a row: {streak}. Keep it going today!",
   "riddle.ask": "Ask friends for advice",
@@ -244,6 +251,7 @@ export const en = {
   "riddle.info": "Somebody has built it. Win with one single turn for each fighter.",
   "riddle.changed":
     "Something in the game has changed since it was built, or your version is older. Perhaps it can no longer be solved.",
+  "riddle.over": "That day is more than a week ago, or still to come.",
   "riddle.broken":
     "This puzzle cannot be read. Perhaps part of the link is missing, or your version is too old.",
   "riddle.start": "Start the puzzle",
