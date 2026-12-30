@@ -1,5 +1,6 @@
 // What a story pack contains (ARCHITECTURE §7.1). Data only: a pack becomes JSON, so no functions, no undefined.
 // Grows with the rules: victory conditions get their types together with the code using them.
+import type { CampaignDef } from "./campaign.ts";
 import type { FigureDef } from "./figure.ts";
 import type { ModelsLook } from "./model.ts";
 import type { MusicLook, SoundsLook } from "./sound.ts";
@@ -36,6 +37,8 @@ export type StoryPack = {
   // What an army can get between two waves of an onslaught. Missing = nothing
   readonly boons?: readonly BoonDef[];
   readonly ladders?: readonly LadderDef[];
+  // Stories told in battles. Missing = none
+  readonly campaigns?: readonly CampaignDef[];
   readonly outposts: readonly OutpostDef[];
   readonly buildings: readonly BuildingDef[];
   readonly finds: readonly FindDef[];
@@ -823,6 +826,8 @@ export type BattleSideDef = {
     readonly row: number;
     readonly health?: number;
     readonly sunk?: number;
+    // Only in a campaign (CampaignDef.people)
+    readonly who?: string;
   }[];
 };
 

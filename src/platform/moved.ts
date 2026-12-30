@@ -15,7 +15,7 @@ const NOT_TAKEN: readonly Setting[] = ["password", "serverKey"];
 /** What somebody has played for. Everything else is chosen again in a moment. */
 const PLAYED: readonly Setting[] = [
   ...(["ladder", "chronicle", "victories", "badges", "puzzles"] as const),
-  ...(["onslaught", "daily", "bench", "versus"] as const),
+  ...(["onslaught", "daily", "bench", "campaign", "versus"] as const),
 ];
 
 /** Nor do they say anything on another device. */

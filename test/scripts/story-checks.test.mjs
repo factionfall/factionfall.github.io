@@ -31,7 +31,38 @@ const spawns = (changes) => (p) => {
   p.modules.push({ module: "neutralSpawns", ...def, ...changes });
 };
 const ladder = (change) => (p) => change(p.ladders[0]);
+const first = (change) => (p) => change(p.campaigns[0].acts[0].chapters[0], p.campaigns[0]);
+const second = (change) => (p) => change(p.campaigns[0].acts[0].chapters[1]);
+const task = (it) => (p) => (p.battles[0].task = it);
 const broken = {
+  "battle with a way to nowhere": [
+    task({ kind: "escort", side: "attacker", to: [{ column: 1, row: 1 }] }),
+    /battle\.drill: slinger cannot arrive anywhere/,
+  ],
+  "battle to be held for no time": [
+    task({ kind: "hold", side: "attacker", rounds: 0 }),
+    /battle\.drill: hold for 0 rounds/,
+  ],
+  "campaign with a stranger": [
+    first((c) => (c.battle.attacker.squads[0].who = "eve")),
+    /chapter\.dock: nobody is called "eve"/,
+  ],
+  "company in the colours of its enemy": [
+    first((c, all) => (all.faction = c.battle.attacker.faction = "violet")),
+    /chapter\.dock: the company against itself/,
+  ],
+  "line after a choice nobody had": [
+    second((c) => (c.before.lines[0].when.is = "forgive")),
+    /chapter\.lock\.before: nobody has chosen "forgive" by then/,
+  ],
+  "escort who may stay behind": [
+    second((c) => (c.needs = [])),
+    /chapter\.lock: without ada there is nobody to escort/,
+  ],
+  "line without a text": [
+    first((c) => c.after.lines.push({ who: "ben" })),
+    /texts\/en: "line\.dock\.after\.2" is missing/,
+  ],
   "badges nobody can get": [
     ladder(
       (l) =>

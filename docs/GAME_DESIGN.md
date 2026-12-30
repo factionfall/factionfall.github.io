@@ -485,6 +485,14 @@ The purse also pays for equipment (`items`, `gear`): one piece of each kind, one
 carries it, some for better and for worse, so it is a question of who, not of how much. A piece can also bring an ability. Pieces can cost something that only bosses bring.
 The board of a battle can be drawn anew each time (`boards`): the same for both sides when turned half around, never with only one way across.
 
+### Campaign
+
+A story told in battles, without a world map (`core/campaign.ts`; the first one: `docs/stories/arena-campaign.md`). It has acts, and each act chapters: all of them in order, or so many of them in any order.
+- **A chapter** is a conversation, a battle, and another conversation. What is chosen in one can change lines in later ones.
+- **The company** are people with a name. They join after certain chapters, and rise after certain chapters, each time into one of the forms of their unit. There is nothing to buy.
+- **Whoever falls** in a battle that is won gets up again but misses the next one, unless that would leave fewer than three or they are needed there. A defeat hurts nobody.
+- **A defeat** repeats the battle, with other luck, and offers an easier level.
+
 ## 7. Challenging, not frustrating
 
 | Source of frustration | Our answer |

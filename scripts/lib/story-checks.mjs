@@ -22,6 +22,7 @@ import { canPay } from "../../src/core/world/economy.ts";
 import { worldGame } from "../../src/core/world/fromStory.ts";
 import { ENGINE_VERSION } from "../../src/story/load.ts";
 import { readKit } from "../../src/view3d/kit.ts";
+import { campaignIds, campaignKeys, checkCampaigns } from "./campaign-checks.mjs";
 import { musicFiles, soundFiles } from "./stories.mjs";
 
 const ID = /^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/;
@@ -98,6 +99,7 @@ export function contentIds(pack) {
     outpost: ids(pack.outposts),
     find: ids(pack.finds),
     world: [...ids(pack.worlds), ...ids(pack.recipes)],
+    ...campaignIds(pack),
   };
 }
 
@@ -114,6 +116,7 @@ export function checkPack(pack, dir) {
     ),
     ...(pack.boards ?? []).flatMap((board) => checkBoard(board, pack)),
     ...pack.battles.flatMap((battle) => checkBattle(battle, pack)),
+    ...checkCampaigns(pack, checkBattle),
     ...(pack.ladders ?? []).flatMap((ladder) => checkLadder(ladder, pack)),
     ...pack.worlds.flatMap((world) => checkWorld(world, pack)),
     ...pack.recipes.flatMap((recipe) => checkRecipe(recipe, pack)),
@@ -1703,6 +1706,7 @@ function checkTexts(pack) {
     ...moduleKeys(pack),
     ...findKeys(pack),
     ...lessons,
+    ...campaignKeys(pack),
     ...steps,
     ...intros,
     ...contentIds(pack).law.map((id) => `law.${id}.info`),

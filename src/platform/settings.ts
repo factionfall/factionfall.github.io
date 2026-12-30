@@ -21,6 +21,7 @@ export const SETTINGS = [
   "puzzles",
   "tutorial",
   "bench",
+  "campaign",
   "sound",
   "music",
   "soundVolume",

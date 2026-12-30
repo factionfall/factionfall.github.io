@@ -283,6 +283,7 @@ Behaviour is in the engine as a catalogue; stories choose from it and set values
 | Spells of heroes | `core/battle/spells.ts` | no catalogue of their own: abilities with an id and a price in spell power |
 | Faction traits | `core/world/traits.ts` | buy squads at once, better trade rates |
 | Obstacles in battle | `core/battle/obstacles.ts` | shelter from shots, roll when kicked, blast, break |
+| Campaigns | `core/campaign.ts` | chapters in a row or so many of them, who joins, who is hurt, lines that depend on a choice |
 | Ladders | `core/ladder.ts` | battles one after the other with an army that grows, without a world map |
 | Rule modules | `core/modules/` | terrain cycle, neutral spawns, ritual, spreading territory, mobile city |
 | Victory conditions | `core/world/victory.ts` | domination, ritual, alliance |
@@ -620,6 +621,7 @@ New decision = new line. Reversed ones stay and point to their replacement.
 | D157 | How deep somebody has sunk is a number of their squad (`sunk`, save version 23), and pulling somebody out is a command of its own (`rescueSquad`), not an ability | It counts turns, so the ground alone cannot tell it. Everybody can pull, or a place with quicksand would need an army made for it. The two of them agree on one place by a fixed rule, so there is one target and one tap |
 | D158 | A seesaw also throws whoever defends; only the `steady` stay (reverses that part of D148) | Ending a turn is defending, so whoever waited on their end never flew, and nothing at all happened. The same as D156 |
 | D159 | What decides a battle besides a rout is its `task`, a union in the state (save version 24) with a fixed number of kinds, and only battles with a map of their own have one | The rules ask one function (`taskWinner()`) wherever a battle can end. Boards that are drawn would need a balance for both sides first: half of that is on the local branch `wip/battle-tasks` |
+| D160 | A campaign is data of the pack (`campaigns`, `src/story/campaign.ts`): acts, chapters with a battle each, conversations with choices. `core/campaign.ts` keeps only what was done, heard and chosen, as the setting `campaign`; who is there, who may rise and what comes next follows from it. The company has a faction of its own | No version of the saved games depends on it, and a stored state can be checked by playing it again. Two sides of one faction cannot be told apart in a battle, and the company meets every people |
 
 ## 16. Open questions for the maintainer
 
