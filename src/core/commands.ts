@@ -208,7 +208,7 @@ export type BattleEvent =
   /** It fell over onto `hexes` and is gone. Like `areaStruck`, it comes before the hits. */
   | {
       readonly type: "obstacleToppled";
-      readonly squad: SquadId;
+      readonly squad: SquadId | null;
       readonly obstacle: string;
       readonly hex: Hex;
       readonly hexes: readonly Hex[];
@@ -216,7 +216,8 @@ export type BattleEvent =
   /** It went off and is gone. Like `areaStruck`, it comes before the hits. `shot`: the squad has aimed at it from afar. */
   | {
       readonly type: "obstacleBurst";
-      readonly squad: SquadId;
+      /** Null: nobody just now, its fuse has burnt down. Then `squadHarmed` follows instead of `squadHit`. */
+      readonly squad: SquadId | null;
       readonly obstacle: string;
       readonly hex: Hex;
       readonly hexes: readonly Hex[];
@@ -439,6 +440,24 @@ export type BattleEvent =
       readonly leaves: string;
       readonly backwards: boolean;
     }
+  /** From now on it is `leaves`, and goes off when the round ends: an `obstacleBurst` without a squad, after `roundStarted`. */
+  | {
+      readonly type: "fuseLit";
+      readonly squad: SquadId;
+      readonly obstacle: string;
+      readonly hex: Hex;
+      readonly leaves: string;
+    }
+  /** `squad` has touched the stone on `hex` and stands on `to` now, `target` on `from`. */
+  | {
+      readonly type: "squadsSwapped";
+      readonly squad: SquadId;
+      readonly target: SquadId;
+      readonly obstacle: string;
+      readonly hex: Hex;
+      readonly from: Hex;
+      readonly to: Hex;
+    }
   /** Burnt down. Comes after `roundStarted`. */
   | { readonly type: "firesOut"; readonly hexes: readonly Hex[] }
   /** The edge of the board has become dangerous. Comes after `roundStarted`. */
@@ -477,7 +496,7 @@ export type BattleEvent =
   | {
       readonly type: "squadHarmed";
       readonly squad: SquadId;
-      /** Null: by the fire on it, or by a beam from the obstacle `by`. */
+      /** Null: by the fire on it, or by the obstacle `by`: its beam, or its blast when a fuse has burnt down. */
       readonly terrain: string | null;
       readonly by?: string;
       readonly damage: number;

@@ -97,6 +97,7 @@ function keyOf(event: BattleEvent): string {
     case "trapSprung":
     case "squadRouted":
     case "squadPassed":
+    case "squadsSwapped":
     case "squadFaded":
     case "squadCarried":
     case "squadBounced":
@@ -114,6 +115,7 @@ function keyOf(event: BattleEvent): string {
     case "groundGave":
     case "mirrorTurned":
     case "glassTurned":
+    case "fuseLit":
       return `${event.type} ${hexKey(event.hex)}`;
     case "snowSlid":
       return `${event.type} ${event.changed[0] ? hexKey(event.changed[0].hex) : ""}`;

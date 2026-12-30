@@ -416,6 +416,22 @@ export const effects: EffectsLook = {
         ...{ from: [0.05, 1.5], out: 0.25, up: 0.45, falls: 0.2 },
       },
     ],
+    "bomb-lit": [
+      {
+        ...{ many: 14, colours: ["#ffffff", "#ffd060", "#ff5a20"], size: [0.34, 0.1], lasts: 420 },
+        ...{ glows: true, from: [0.08, 1.4], out: 0.7, up: 0.7, falls: 1.2 },
+      },
+      {
+        ...{ many: 3, colours: ["#8c8890", "#5c5860"], size: [0.2, 0.5], lasts: 1300, thick: 40 },
+        ...{ from: [0.08, 1.5], out: 0.12, up: 0.7 },
+      },
+    ],
+    "swap-stone": [
+      {
+        ...{ many: 5, colours: ["#ffffff", "#7ce8e0", "#b890ff"], size: [0.16, 0.06], lasts: 1500 },
+        ...{ glows: true, from: [0.5, 0.4], out: 0.05, up: 0.55 },
+      },
+    ],
     "storm-jar": [
       {
         ...{

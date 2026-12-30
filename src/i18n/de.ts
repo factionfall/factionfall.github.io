@@ -490,6 +490,10 @@ export const de = {
     "Lichtstrahlen: Wer am Ende einer Runde in einem steht, nimmt Schaden, Freund und Feind. Wer neben einem Spiegel steht, kann ihn drehen, statt anzugreifen: Dann trifft der Strahl sofort alle auf seinem neuen Weg.",
   "ladder.sands":
     "Sanduhren: Wer daneben steht, kann sie umdrehen, statt anzugreifen. Von da an sind die Langsamsten zuerst dran, und beim nächsten Umdrehen wieder die Schnellsten.",
+  "ladder.swaps":
+    "Tauschsteine: Wer daneben steht, kann statt eines Angriffs den Platz mit dem Ersten tauschen, der in gerader Linie dahinter steht, Freund oder Feind.",
+  "ladder.fuse":
+    "Bomben mit Lunte: Ein Stoß oder Schuss zündet sie nur an. Sie explodieren am Ende der Runde, und bis dahin kann jeder sie weiterschieben.",
   "ladder.smokes":
     "Rauchtöpfe: Wo einer platzt, reicht jeder nur noch bis nebenan, Freund und Feind. Gut gegen Schützen.",
   "ladder.slips":
@@ -790,6 +794,15 @@ export const de = {
     "Neben dir: {obstacle}. Antippen, um statt eines Angriffs die Seile zu kappen: Die Brücke stürzt ab, mit allen darauf. Nicht, solange du selbst auf ihr stehst.",
   "battle.reflect":
     "Neben dir: {obstacle}. Antippen, um ihn statt eines Angriffs zu drehen: Der Strahl trifft sofort alle auf seinem neuen Weg.",
+  "battle.swap":
+    "Neben dir: {obstacle}. Antippen, um statt eines Angriffs den Platz mit dem Ersten zu tauschen, der in gerader Linie dahinter steht, Freund oder Feind.",
+  "battle.fuse":
+    "Neben dir: {obstacle}. Antippen, um sie statt eines Angriffs anzuzünden und von dir weg zu stoßen. Sie explodiert am Ende der Runde.",
+  "battle.fuseLit":
+    "Neben dir: {obstacle}. Sie explodiert am Ende der Runde. Antippen, um sie statt eines Angriffs von dir weg zu stoßen.",
+  "battle.bombs":
+    "Am Ende dieser Runde explodiert eine Bombe. Sie verletzt alle in der Nähe, Freund und Feind.",
+  "battle.bombHere": "Du stehst neben einer brennenden Bombe: Sie explodiert am Ende dieser Runde.",
   "battle.glass":
     "Neben dir: eine Sanduhr. Antippen, um sie statt eines Angriffs umzudrehen: Die Reihenfolge kehrt sich sofort um.",
   "battle.ride":
@@ -1036,6 +1049,12 @@ export const de = {
     "Lichtstrahl: {harm} Schaden an allen, die am Ende einer Runde darin stehen, an jeder Rüstung vorbei. Hindernisse und höherer Boden halten ihn auf, Spiegel lenken ihn um",
   "obstacle.mirrors":
     "Wirft einen Lichtstrahl zur Seite. Von nebenan drehen, statt anzugreifen, wenn Licht darauf fällt: Der Strahl trifft sofort alle auf seinem neuen Weg, Freund und Feind",
+  "obstacle.fuse":
+    "Ein Stoß oder Schuss zündet nur die Lunte: Explodiert am Ende der Runde, in Feuer oder durch eine andere Explosion sofort (Angriff {attack}, Radius {radius})",
+  "obstacle.fuseLit":
+    "Die Lunte brennt: Explodiert am Ende der Runde (Angriff {attack}, Radius {radius}). Bis dahin kann jeder sie weiterschieben",
+  "obstacle.swaps":
+    "Benutzen von nebenan, statt anzugreifen: Du tauschst den Platz mit dem Ersten, der in gerader Linie dahinter steht, bis {hexes} Hex entfernt, Freund oder Feind. Wer verteidigt, bleibt stehen",
   "obstacle.sands":
     "Von nebenan umdrehen, statt anzugreifen: Ab sofort sind die Langsamsten zuerst dran, oder wieder die Schnellsten",
   "obstacle.smokes": "Hüllt alles im Umkreis {radius} in Rauch: Wer darin steht, reicht nur bis nebenan",
@@ -1204,6 +1223,8 @@ export const de = {
   "event.fireSpread": "{hexes} Hex brennen bis Ende von Runde {round}",
   "event.steamRose": "Dampf auf {hexes} Hex bis Ende von Runde {round}",
   "event.smokeRose": "Rauch auf {hexes} Hex bis Ende von Runde {round}",
+  "event.squadsSwapped": "{squad} und {target} tauschen die Plätze",
+  "event.fuseLit": "{obstacle} brennt: Sie explodiert am Ende der Runde",
   "event.glassTurned": "{squad} dreht die Sanduhr um: Jetzt sind die Langsamsten zuerst dran",
   "event.glassBack": "{squad} dreht die Sanduhr zurück: Jetzt sind wieder die Schnellsten zuerst dran",
   "event.firesOut": "Das Feuer auf {hexes} Hex ist aus",

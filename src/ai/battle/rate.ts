@@ -1,5 +1,6 @@
 // How good a battle looks for one side: health, threat, position (ARCHITECTURE §6). Integers only.
 import { fervourOf } from "../../core/battle/fervour.ts";
+import { blastHarm, burningDown } from "../../core/battle/fuse.ts";
 import { balanceOf, type Circle, circlesOf, leaderOf } from "../../core/battle/goal.ts";
 import { raysOf } from "../../core/battle/light.ts";
 import { moraleOf } from "../../core/battle/morale.ts";
@@ -108,6 +109,7 @@ export function rate(rules: Rules, distances: Distances, battle: BattleState, si
   for (const { way, harm } of raysOf(rules, battle))
     for (const hex of way) harms.set(hexKey(hex), harm + (harms.get(hexKey(hex)) ?? 0));
   const gust = gustAt(battle, battle.round);
+  const bombs = burningDown(rules, battle);
   const feared = perils(rules, battle, speedOf);
   // Whoever has had their turn is somewhere else before the next one
   const landed = landings(rules, battle);
@@ -120,7 +122,10 @@ export function rate(rules: Rules, distances: Distances, battle: BattleState, si
       worth(rules, distances, battle, squad) +
       threat -
       announced(squad, Math.max(tossHarm(rules, battle, squad, speedOf), feared.get(squad.id) ?? 0)) -
-      announced(squad, (harms.get(hexKey(squad.hex)) ?? 0) + blownBy(gust, squad) + aimedAt(squad)) -
+      announced(
+        squad,
+        (harms.get(hexKey(squad.hex)) ?? 0) + blownBy(gust, squad) + aimedAt(squad) + blownUp(squad),
+      ) -
       sinking(squad) +
       (isVital(battle, squad) ? CAPTAIN * (squad.health + squad.shield) : 0);
     // Patience ends: otherwise two careful sides could wait for each other forever
@@ -144,6 +149,10 @@ export function rate(rules: Rules, distances: Distances, battle: BattleState, si
   }
   function aimedAt(squad: Squad): number {
     return battle.omens.length > 0 ? omenHarm(rules, battle, squad) : 0;
+  }
+  function blownUp(squad: Squad): number {
+    const near = bombs.filter(({ hex, radius }) => distance(hex, squad.hex) <= radius);
+    return Math.max(0, ...near.map(({ attack }) => blastHarm(rules, battle, squad, attack)));
   }
   function blownBy(to: number | null, squad: Squad): number {
     return to === null || holdsOut(rules, squad) ? 0 : gustHarm(rules, battle, squad.hex, to);

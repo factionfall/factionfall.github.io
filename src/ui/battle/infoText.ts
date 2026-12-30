@@ -1,19 +1,14 @@
-import { rageOf, ringAt } from "../../core/battle/closing.ts";
 import { driftOf } from "../../core/battle/current.ts";
 import { dropsAt, harmAt, mendAt } from "../../core/battle/effects.ts";
 import type { Foreseen } from "../../core/battle/foresee.ts";
 import { grantAt } from "../../core/battle/grant.ts";
 import { mistTurnsIn, sightNow } from "../../core/battle/mist.ts";
-import { omensOf } from "../../core/battle/omen.ts";
 import { orderOf } from "../../core/battle/orders.ts";
 import { awaits } from "../../core/battle/reserves.ts";
-import { turningAt } from "../../core/battle/rhythm.ts";
 import { LOST, STUCK, sinkingNow } from "../../core/battle/sink.ts";
-import { growingAt } from "../../core/battle/spreading.ts";
 import { type BattleState, findSquad, type Squad } from "../../core/battle/state.ts";
-import { strikesAt } from "../../core/battle/strikes.ts";
 import { gustAt, gustHarm, isSheltered } from "../../core/battle/wind.ts";
-import { type Hex, sameHex } from "../../core/hex.ts";
+import type { Hex } from "../../core/hex.ts";
 import { spellDef, unitDef } from "../../core/rules.ts";
 import { storyText, t } from "../../i18n/i18n.ts";
 import type { Refusal } from "../../session/session.ts";
@@ -22,8 +17,9 @@ import { el } from "../el.ts";
 import { MORE } from "../hudCard.ts";
 import { besideText } from "./besideText.ts";
 import { type Action, healingOf } from "./choice.ts";
+import { comingText } from "./comingText.ts";
 import { foreseenText } from "./eventText.ts";
-import { grantText, isStruck } from "./groundText.ts";
+import { grantText } from "./groundText.ts";
 import { goalFacts, goalNotes, hexInfo, isBare, lines, paragraphs, squadInfo, type Told } from "./hexText.ts";
 import { fullName } from "./names.ts";
 import { type ReportEntry, reportText } from "./reportText.ts";
@@ -145,11 +141,7 @@ export function infoOf(story: Told, battle: BattleState, action: Action, shown: 
     ...(story.note ? [el("p", {}, story.note)] : []),
     ...besideText(story, battle, active),
     ...reservesText(story, battle),
-    ...closingText(story, battle),
-    ...strikesText(battle, active),
-    ...omensText(story, battle, active),
-    ...turningText(story, battle, active),
-    ...growingText(story, battle, active),
+    ...comingText(story, battle, active),
     ...windText(story, battle, active),
     ...mistText(battle),
     ...warning(active ? harmAt(story, battle, active.hex, active.unit) : 0),
@@ -219,57 +211,6 @@ function reservesText(story: Told, battle: BattleState): HTMLElement[] {
       t("battle.reserves", { round: reserves.from, side: faction, squads: squads.join(", ") }),
     );
   });
-}
-
-/** Said a round before, while there is still time to leave. */
-function closingText(story: StoryPack, battle: BattleState): HTMLElement[] {
-  const round = battle.round + 1;
-  const rage = rageOf(battle, battle.round);
-  const terrain = battle.closing ? storyText(story.texts, `terrain.${battle.closing.to}`) : "";
-  return [
-    ...(ringAt(story, battle, round).length > 0 ? [t("battle.closing", { round, terrain })] : []),
-    ...(rage > 0 ? [t("battle.rage", { percent: rage })] : []),
-  ].map((text) => el("p", {}, el("strong", {}, text)));
-}
-
-/** Said for everybody in a line, and louder to whoever stands there. */
-function strikesText(battle: BattleState, active: Squad | undefined): HTMLElement[] {
-  const { strikes, round } = battle;
-  if (!strikes || strikesAt(battle, round).length === 0) return [];
-  const { harm } = strikes;
-  return active && isStruck(battle, active.hex)
-    ? [el("p", {}, el("strong", {}, t("battle.struck", { harm })))]
-    : [el("p", { class: "muted" }, t("battle.strikes", { harm }))];
-}
-
-/** Who has taken aim: as long as the leader stands, and louder to whoever stands there. */
-function omensText(story: Told, battle: BattleState, active: Squad | undefined): HTMLElement[] {
-  return omensOf(story, battle).map(({ squad, omen, hexes }) => {
-    const values = { squad: fullName(story, squad), attack: omen.attack };
-    return active && active.id !== squad.id && hexes.some((hex) => sameHex(hex, active.hex))
-      ? el("p", {}, el("strong", {}, t("battle.omenHere", values)))
-      : el("p", { class: "muted" }, t("battle.omen", values));
-  });
-}
-
-/** The same for ground that is about to change. */
-function turningText(story: Told, battle: BattleState, active: Squad | undefined): HTMLElement[] {
-  const turning = turningAt(story, battle, battle.round);
-  const harm = turning[0]?.harm;
-  if (harm === undefined) return [];
-  return active && turning.some(({ hex }) => sameHex(hex, active.hex))
-    ? [el("p", {}, el("strong", {}, t("battle.turned", { harm })))]
-    : [el("p", { class: "muted" }, t("battle.turns", { harm }))];
-}
-
-/** And for what is about to grow there. */
-function growingText(story: Told, battle: BattleState, active: Squad | undefined): HTMLElement[] {
-  const growing = growingAt(story, battle, battle.round);
-  const harm = growing[0]?.harm;
-  if (harm === undefined) return [];
-  return active && growing.some(({ hex }) => sameHex(hex, active.hex))
-    ? [el("p", {}, el("strong", {}, t("battle.overgrown", { harm })))]
-    : [el("p", { class: "muted" }, t("battle.grows", { harm }))];
 }
 
 /** While it lies there, and in the round before: then there is still time for a last long shot. */

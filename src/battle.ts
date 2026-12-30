@@ -8,6 +8,7 @@ import { ringAt } from "./core/battle/closing.ts";
 import { driftOf } from "./core/battle/current.ts";
 import { dropsAt, harmAt, mendAt } from "./core/battle/effects.ts";
 import { type Foreseen, foresee } from "./core/battle/foresee.ts";
+import { blownUpAt } from "./core/battle/fuse.ts";
 import { grantAt } from "./core/battle/grant.ts";
 import { raysOf } from "./core/battle/light.ts";
 import { mightOf } from "./core/battle/might.ts";
@@ -226,6 +227,7 @@ export function openBattle(
         : [
             ...ringAt(story, battle, battle.round + 1),
             ...strikesAt(battle, battle.round),
+            ...blownUpAt(story, battle),
             ...spoutingAt(story, battle),
             ...raysOf(story, battle).flatMap(({ way }) => way),
             ...omensOf(story, battle).flatMap(({ hexes }) => hexes),

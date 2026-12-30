@@ -437,6 +437,8 @@ function checkObstacle(
     shines,
     mirrors,
     sands,
+    fuse,
+    swaps,
   },
   { terrain, resources, units, factions, obstacles },
 ) {
@@ -461,6 +463,7 @@ function checkObstacle(
     crash: crash ?? 1,
     bounces: bounces ?? 1,
     swarms: swarms ?? 1,
+    swaps: swaps ?? 1,
     ...poison,
     ...values,
   })) {
@@ -603,6 +606,14 @@ function checkObstacle(
     const back = obstacles.find((one) => one.id === sands.leaves)?.sands;
     if (back?.leaves !== id || !back.backwards === !sands.backwards)
       problems.push(`${at}: turns into "${sands.leaves}", which is not the same glass the other way round`);
+  }
+  if (fuse) {
+    if (!blast || !roll) problems.push(`${at}: a fuse needs a blast, and something that rolls`);
+    const lit = obstacles.find((one) => one.id === fuse.lights);
+    if (fuse.lights && (!lit?.fuse || lit.fuse.lights || lit.roll !== roll))
+      problems.push(`${at}: turns into "${fuse.lights}", which is not the same thing with a burning fuse`);
+    if (lit && JSON.stringify(lit.blast) !== JSON.stringify(blast))
+      problems.push(`${at}: "${fuse.lights}" has another blast`);
   }
   if (lever && lever[0] === lever[1]) problems.push(`${at}: lever changes nothing`);
   for (const one of lever ?? []) {

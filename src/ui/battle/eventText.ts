@@ -33,6 +33,10 @@ export function eventText(
   switch (event.type) {
     case "squadMoved":
       return t("event.squadMoved", { squad: name(event.squad), steps: event.path.length - 1 });
+    case "squadsSwapped":
+      return t("event.squadsSwapped", { squad: name(event.squad), target: name(event.target) });
+    case "fuseLit":
+      return t("event.fuseLit", { obstacle: obstacle(event.obstacle) });
     case "squadPassed":
       return t("event.squadPassed", { squad: name(event.squad) });
     case "squadHit": {

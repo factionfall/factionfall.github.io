@@ -21,7 +21,7 @@ export const isHeld = (rules: Rules, { obstacles }: Pick<BattleState, "obstacles
   Object.values(obstacles).some((id) => obstacleDef(rules, id).holds);
 
 /** `spared`: whose turn ends anyway, and with it comes what the water does. */
-export function release(rules: Rules, before: BattleState, spared: SquadId): Step {
+export function release(rules: Rules, before: BattleState, spared: SquadId | null): Step {
   const changed = bedsOf(rules, before);
   const events: BattleEvent[] = [];
   const obstacles = { ...before.obstacles };

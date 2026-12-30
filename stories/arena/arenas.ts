@@ -755,6 +755,30 @@ export const boards = [
       { terrain: "dunes", count: [1, 1], size: [2, 3], columns: [3, 6] },
     ],
   },
+  // Whoever feels safe in the last row stands in the first one a moment later
+  {
+    id: "swap-meet",
+    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    features: [
+      { obstacle: "swap-stone", count: [2, 2], columns: [3, 6] },
+      { terrain: "abyss", count: [1, 1], size: [1, 3], columns: [5, 6] },
+      { terrain: "moss", height: 1, count: [1, 1], size: [3, 4], columns: [3, 6] },
+      { obstacle: "crates", count: [1, 2], columns: [4, 6] },
+      { terrain: "spikes", count: [0, 1], size: [1, 2], columns: [4, 6] },
+    ],
+  },
+  // Nobody wants to be the last one who has touched it
+  {
+    id: "bomb-works",
+    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    features: [
+      { obstacle: "bomb", count: [2, 2], columns: [4, 6] },
+      { obstacle: "wall", count: [1, 1], size: [2, 2], columns: [4, 6], upright: true },
+      { terrain: "rubble", count: [1, 1], size: [2, 3], columns: [3, 6] },
+      { terrain: "moss", height: 1, count: [1, 1], size: [2, 4], columns: [3, 6] },
+      { obstacle: "crates", count: [0, 1], columns: [4, 6] },
+    ],
+  },
   // Everything at once
   {
     id: "coliseum",
@@ -1436,6 +1460,8 @@ export const ladder = {
       "war-camp",
       "smokehouse",
       "hall-of-hours",
+      "swap-meet",
+      "bomb-works",
       "dungeon",
       "moor",
       "arsenal",
@@ -1553,6 +1579,8 @@ export const ladder = {
           "war-camp",
           "smokehouse",
           "hall-of-hours",
+          "swap-meet",
+          "bomb-works",
           "portals",
           "rapids",
           "clockwork",
@@ -1704,6 +1732,8 @@ export const ladder = {
         "war-camp",
         "smokehouse",
         "hall-of-hours",
+        "swap-meet",
+        "bomb-works",
         "columns",
         "heights",
         "throne-court",

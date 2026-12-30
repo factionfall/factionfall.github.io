@@ -1,6 +1,6 @@
 // Turns the events of a battle into beats: short scenes one after another, each with a picture for every moment.
 // Works out no rules: events carry the results, and the next state of the game has the last word (see director.ts).
-import { hexesAround } from "../core/battle/obstacles.ts";
+import { hexesAround } from "../core/battle/explode.ts";
 import type { Drift } from "../core/battle/raft.ts";
 import {
   type BattleState,
@@ -216,6 +216,8 @@ function belongsTo(lead: BattleEvent, next: BattleEvent | undefined): boolean {
   if (!isBlast(lead)) return false;
   return (
     next?.type === "squadHit" ||
+    // Of a fuse that has burnt down
+    next?.type === "squadHarmed" ||
     next?.type === "squadPoisoned" ||
     next?.type === "obstacleBurst" ||
     next?.type === "obstacleBroken" ||
@@ -402,6 +404,16 @@ export function frameOf(beat: Beat, time: number): Frame {
         if (landed)
           for (const { id, hex } of event.squads) squads.set(id, { at: placeOf(hex), alpha: since });
         break;
+      case "squadsSwapped": {
+        // Both gone before either is seen again
+        const there = time >= IMPACT;
+        const alpha = there ? since : 1 - time / IMPACT;
+        const { squad, target, from, to } = event;
+        squads.set(squad, { at: placeOf(there ? to : from), alpha });
+        squads.set(target, { at: placeOf(there ? from : to), alpha });
+        area.push(from, to);
+        break;
+      }
       case "squadPassed": {
         // Gone at the one end before it is seen at the other
         const there = time >= IMPACT;
@@ -469,6 +481,7 @@ export function frameOf(beat: Beat, time: number): Frame {
         acts.set(event.squad, { clip: "kick", time, towards: placeOf(event.hex) });
         break;
       case "glassTurned":
+      case "fuseLit":
         area.push(event.hex);
         acts.set(event.squad, { clip: "kick", time, towards: placeOf(event.hex) });
         break;
@@ -570,7 +583,7 @@ export function frameOf(beat: Beat, time: number): Frame {
         break;
       }
       case "obstacleBurst":
-        if (event.shot) reach(event.squad, event.hex);
+        if (event.shot && event.squad) reach(event.squad, event.hex);
         area.push(...event.hexes);
         if (landed && !event.gentle) bursts.push({ at: placeOf(event.hex), part: since });
         break;

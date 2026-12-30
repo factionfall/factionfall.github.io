@@ -31,6 +31,7 @@ import {
 } from "../core/battle/state.ts";
 import { afterLosing } from "../core/battle/stun.ts";
 import { faded, withSummoned } from "../core/battle/summon.ts";
+import { afterSwap } from "../core/battle/swap.ts";
 import { afterTurning } from "../core/battle/turncoats.ts";
 import { afterWave } from "../core/battle/waves.ts";
 import type { BattleEvent } from "../core/commands.ts";
@@ -55,6 +56,8 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
       return changeSquad(battle, event.target, { hex: event.path.at(-1) as Hex });
     case "squadScared":
       return changeSquad(battle, event.target, { hex: event.path.at(-1) as Hex });
+    case "squadsSwapped":
+      return afterSwap(battle, event);
     case "squadPassed":
       return changeSquad(battle, event.squad, { hex: event.to });
     case "squadHit":
@@ -157,6 +160,7 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
       return { ...battle, obstacles: { ...battle.obstacles, [hexKey(event.hex)]: event.leaves } };
     case "mirrorTurned":
     case "glassTurned":
+    case "fuseLit":
       return { ...battle, obstacles: { ...battle.obstacles, [hexKey(event.hex)]: event.leaves } };
     case "spoutsBlew":
       return afterSpouts(battle, event);

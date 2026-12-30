@@ -11,6 +11,7 @@ import { endShades } from "./darken.ts";
 import { startTurn } from "./effects.ts";
 import { putDown } from "./fetch.ts";
 import { endFires } from "./fire.ts";
+import { burnDown } from "./fuse.ts";
 import { arrive } from "./gate.ts";
 import { countPoint } from "./goal.ts";
 import { drivesOff, sting, swarmOn } from "./hive.ts";
@@ -280,6 +281,7 @@ function nextTurn(
       }
       // Before points are counted: whoever is gone holds nothing
       for (const happens of [
+        burnDown,
         fallStones,
         shine,
         turnGround,

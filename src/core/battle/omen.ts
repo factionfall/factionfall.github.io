@@ -5,8 +5,8 @@ import type { BattleEvent } from "../commands.ts";
 import { distance, type Hex, type HexKey, hexKey } from "../hex.ts";
 import { type Rules, terrainDef, unitDef } from "../rules.ts";
 import { burstDamageOf } from "./attack.ts";
+import { explode, hexesAround } from "./explode.ts";
 import { evenLuck } from "./luck.ts";
-import { explode, hexesAround } from "./obstacles.ts";
 import { type BattleState, findSquad, isStanding, type Squad, type SquadId } from "./state.ts";
 
 type Step = { readonly battle: BattleState; readonly events: readonly BattleEvent[] };

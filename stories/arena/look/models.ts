@@ -528,7 +528,6 @@ function ballista(bolts: number): ThingDef {
   };
 }
 
-/** A bronze disc between two posts. A tassel for each stroke that is left, and in the end it hangs down on one side. */
 /** Two glass bulbs between two wheels, held by three posts. The sand says which way it stands, and turned the wheels are violet. */
 function hourglass(turned: boolean): ThingDef {
   const wheel = turned ? ("#7a4fc0" as const) : ("#c08a3c" as const);
@@ -561,6 +560,48 @@ function hourglass(turned: boolean): ThingDef {
   };
 }
 
+/** Round and black with a cord. Lit it is red, and the cord is shorter and glows. */
+function bomb(lit: boolean): ThingDef {
+  const [body, shine, neck] = lit
+    ? (["#b02a2a", "#ff8a5c", "#5c1a1a"] as const)
+    : (["#2c3040", "#7c88a8", "#8a5c24"] as const);
+  const end = lit ? ([0.1, 1.34, 0] as const) : ([0.3, 1.62, 0] as const);
+  return {
+    ...{ shines: true, turn: 0 },
+    extra: [
+      { shape: "ball", bone: "", paint: body, at: [0, 0.58, 0], size: [0.58, 0.58, 0.58] },
+      { shape: "ball", bone: "", paint: shine, at: [-0.24, 0.84, 0.32], size: [0.14, 0.14, 0.1] },
+      {
+        ...{ shape: "tube", bone: "", paint: neck },
+        ...{ from: [0, 1.06, 0], to: [0, 1.24, 0], width: [0.22, 0.2] },
+      },
+      {
+        ...{ shape: "limb", bone: "", paint: "#efe0b8" },
+        ...{ from: [0, 1.22, 0], to: end, width: [0.06, 0.05] },
+      },
+      ...(lit
+        ? [
+            {
+              shape: "ball" as const,
+              bone: "",
+              paint: "#ffb040" as const,
+              at: end,
+              size: [0.17, 0.17, 0.17] as const,
+            },
+            {
+              shape: "ball" as const,
+              bone: "",
+              paint: "#fff8d0" as const,
+              at: [0.1, 1.42, 0.04] as const,
+              size: [0.1, 0.12, 0.1] as const,
+            },
+          ]
+        : []),
+    ],
+  };
+}
+
+/** A bronze disc between two posts. A tassel for each stroke that is left, and in the end it hangs down on one side. */
 function gong(strokes: number): ThingDef {
   const limb = (paint: Colour, from: Vec, to: Vec, width: readonly [number, number]) =>
     ({ shape: "limb", bone: "", paint, from, to, width }) as const;
@@ -1060,6 +1101,34 @@ export const models: ModelsLook = {
     },
     hourglass: hourglass(false),
     "hourglass-turned": hourglass(true),
+    bomb: bomb(false),
+    "bomb-lit": bomb(true),
+    // Two halves that belong together and stand the wrong way round: one is teal below, the other above
+    "swap-stone": {
+      ...{ shines: true, turn: 0 },
+      extra: [
+        {
+          ...{ shape: "tube", bone: "", paint: "#6c6480" },
+          ...{ from: [0, 0, 0], to: [0, 0.14, 0], width: [0.72, 0.64] },
+        },
+        ...(
+          [
+            [-0.27, "#38b8b0", "#8c5cd8"],
+            [0.27, "#8c5cd8", "#38b8b0"],
+          ] as const
+        ).flatMap(([x, low, high]) => [
+          {
+            ...{ shape: "limb" as const, bone: "", paint: low },
+            ...{ from: [x, 0.12, 0] as const, to: [x, 0.72, 0] as const, width: [0.22, 0.2] as const },
+          },
+          {
+            ...{ shape: "limb" as const, bone: "", paint: high },
+            ...{ from: [x, 0.84, 0] as const, to: [x, 1.4, 0] as const, width: [0.2, 0.14] as const },
+          },
+        ]),
+        { shape: "ball", bone: "", paint: "#fff2c0", at: [0, 0.78, 0], size: [0.16, 0.16, 0.16] },
+      ],
+    },
     // A clay pot with holes all around, and what comes out of them is grey
     "smoke-pot": {
       ...{ shines: true, turn: 0 },

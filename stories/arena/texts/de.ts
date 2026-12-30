@@ -88,6 +88,9 @@ export const de = {
   "obstacle.smoke-pot": "Rauchtopf",
   "obstacle.hourglass": "Sanduhr",
   "obstacle.hourglass-turned": "Umgedrehte Sanduhr",
+  "obstacle.swap-stone": "Tauschstein",
+  "obstacle.bomb": "Bombe",
+  "obstacle.bomb-lit": "Brennende Bombe",
   "obstacle.oil-keg": "Ölfass",
   "obstacle.river-dam": "Damm",
   "obstacle.turntable": "Drehscheibe",
@@ -199,6 +202,8 @@ export const de = {
   "map.war-camp": "Das Kriegslager",
   "map.smokehouse": "Die Räucherkammer",
   "map.hall-of-hours": "Die Halle der Stunden",
+  "map.swap-meet": "Die Tauschbörse",
+  "map.bomb-works": "Die Bombenwerkstatt",
   "map.coliseum": "Kolosseum",
   "ladder.tournament": "Das Turnier",
   "free.skirmish": "Geplänkel",
@@ -285,6 +290,8 @@ export const de = {
   "map.drill-lamp": "Die Lampe",
   "map.drill-smoke": "Die Rauchtöpfe",
   "map.drill-hours": "Die Sanduhr",
+  "map.drill-swap": "Über den Abgrund",
+  "map.drill-bomb": "Die brennende Lunte",
   "map.drill-cage": "Der Kerkerhof",
   "map.drill-fence": "Der Holzzaun",
   "map.drill-range": "Der Schießstand",
@@ -385,6 +392,12 @@ export const de = {
   "battle.last-come-first": "Die Letzten zuerst",
   "battle.last-come-first.lesson":
     "Die Dunkelelfen sind schneller und immer vor dir dran. Stell dich neben die Sanduhr und dreh sie um: Dann handeln die Langsamsten zuerst. Pass auf, dass niemand sie zurückdreht.",
+  "battle.fair-trade": "Guter Tausch",
+  "battle.fair-trade.lesson":
+    "Über den Abgrund führt kein Weg, und die Schützen stehen drüben. Stell dich neben einen Tauschstein, in eine Linie mit einem von ihnen, und tippe ihn an: Ihr tauscht die Plätze. Jetzt steht der Schütze mitten unter deinen Leuten.",
+  "battle.hot-potato": "Heiße Kartoffel",
+  "battle.hot-potato.lesson":
+    "Stell dich neben eine Bombe und tippe sie an: Das zündet sie und stößt sie von dir weg. Sie explodiert erst am Ende der Runde. Stoß sie also zu denen, die schon dran waren, und bleib selbst mehr als zwei Hex davon weg.",
   "battle.in-time": "Im Takt",
   "battle.in-time.lesson":
     "Nach jeder zweiten Runde kommen die Stacheln aus den Rosten, und nach zwei weiteren verschwinden sie wieder. Zähl mit: Geh hinüber, solange sie unten sind, und stoß die Gegner hinein, bevor sie kommen.",

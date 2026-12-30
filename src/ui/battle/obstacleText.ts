@@ -35,6 +35,8 @@ export function obstacleFacts(story: StoryPack, id: string, freed: string | null
     shines,
     mirrors,
     sands,
+    fuse,
+    swaps,
   } = obstacleDef(story, id);
   const nameOf = (terrain: string) => storyText(story.texts, `terrain.${terrain}`);
   const known = [
@@ -43,7 +45,7 @@ export function obstacleFacts(story: StoryPack, id: string, freed: string | null
     ...(rams
       ? [t("obstacle.rams", { attack: rams.attack + rams.gains, gains: rams.gains, hexes: rams.force })]
       : []),
-    ...(blast?.attack ? [t("obstacle.blast", { attack: blast.attack, radius: blast.radius })] : []),
+    ...(blast?.attack && !fuse ? [t("obstacle.blast", { attack: blast.attack, radius: blast.radius })] : []),
     ...(blast?.shocks ? [t("obstacle.shocks")] : []),
     ...(blast?.to
       ? [
@@ -80,6 +82,15 @@ export function obstacleFacts(story: StoryPack, id: string, freed: string | null
     ...(shines ? [t("obstacle.shines", { harm: shines.harm })] : []),
     ...(mirrors ? [t("obstacle.mirrors")] : []),
     ...(sands ? [t("obstacle.sands")] : []),
+    ...(fuse
+      ? [
+          t(fuse.lights ? "obstacle.fuse" : "obstacle.fuseLit", {
+            attack: blast?.attack ?? 0,
+            radius: blast?.radius ?? 0,
+          }),
+        ]
+      : []),
+    ...(swaps ? [t("obstacle.swaps", { hexes: swaps })] : []),
     ...(rides ? [t("obstacle.rides", { attack: rides.attack + rides.gains, gains: rides.gains })] : []),
     ...(swarms ? [t("obstacle.swarms", { harm: swarms })] : []),
     ...(holds ? [t("obstacle.holds")] : []),

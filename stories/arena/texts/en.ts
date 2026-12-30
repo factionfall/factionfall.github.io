@@ -88,6 +88,9 @@ export const en = {
   "obstacle.smoke-pot": "Smoke pot",
   "obstacle.hourglass": "Hourglass",
   "obstacle.hourglass-turned": "Turned hourglass",
+  "obstacle.swap-stone": "Trading stone",
+  "obstacle.bomb": "Bomb",
+  "obstacle.bomb-lit": "Burning bomb",
   "obstacle.oil-keg": "Oil keg",
   "obstacle.river-dam": "Dam",
   "obstacle.turntable": "Turntable",
@@ -198,6 +201,8 @@ export const en = {
   "map.war-camp": "The war camp",
   "map.smokehouse": "The smokehouse",
   "map.hall-of-hours": "The hall of hours",
+  "map.swap-meet": "The swap meet",
+  "map.bomb-works": "The bomb workshop",
   "map.coliseum": "Coliseum",
   "ladder.tournament": "The tournament",
   "free.skirmish": "Skirmish",
@@ -284,6 +289,8 @@ export const en = {
   "map.drill-lamp": "The lamp",
   "map.drill-smoke": "The smoke pots",
   "map.drill-hours": "The hourglass",
+  "map.drill-swap": "Over the abyss",
+  "map.drill-bomb": "The burning fuse",
   "map.drill-cage": "The dungeon yard",
   "map.drill-fence": "The wooden fence",
   "map.drill-range": "The shooting range",
@@ -384,6 +391,12 @@ export const en = {
   "battle.last-come-first": "Last come, first served",
   "battle.last-come-first.lesson":
     "The dark elves are quicker and always act before you. Stand beside the hourglass and turn it: then the slowest act first. See to it that nobody turns it back.",
+  "battle.fair-trade": "Fair trade",
+  "battle.fair-trade.lesson":
+    "There is no way over the abyss, and the archers stand on the other side. Stand beside a trading stone, in line with one of them, and tap it: you trade places. Now that archer stands among your people.",
+  "battle.hot-potato": "Hot potato",
+  "battle.hot-potato.lesson":
+    "Stand beside a bomb and tap it: that lights it and pushes it away from you. It only goes off when the round ends, so push it to those who have had their turn already, and stay more than two hexes away from it yourself.",
   "battle.in-time": "In time",
   "battle.in-time.lesson":
     "After every second round the spikes come up through the grates, and after two more they are gone again. Count along: cross while they are down, and push the enemies in before they rise.",

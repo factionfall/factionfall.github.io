@@ -444,6 +444,38 @@ export const maps = [
     ],
     obstacles: [{ obstacle: "hourglass", column: 2, row: 2 }],
   },
+  // No way over to the others but one
+  {
+    id: "drill-swap",
+    legend: { f: legend.f, x: "abyss" },
+    rows: [
+      "f0 f0 f0 f0 x0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 x0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 x0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 x0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 x0 f0 f0 f0 f0",
+    ],
+    obstacles: [
+      { obstacle: "swap-stone", column: 3, row: 1 },
+      { obstacle: "swap-stone", column: 3, row: 3 },
+    ],
+  },
+  // Far enough apart that a push brings them right to the others
+  {
+    id: "drill-bomb",
+    legend: { f: legend.f },
+    rows: [
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0 f0",
+    ],
+    obstacles: [
+      { obstacle: "bomb", column: 3, row: 1 },
+      { obstacle: "bomb", column: 3, row: 3 },
+    ],
+  },
   {
     id: "drill-cage",
     legend: { f: legend.f },
@@ -1924,6 +1956,40 @@ export const lessons = [
         at("darkelves.blade", 7, 3),
         at("darkelves.knifer", 8, 2),
       ],
+    },
+  },
+  {
+    ...{ id: "fair-trade", map: "drill-swap", practice: true },
+    attacker: {
+      faction: "orcs",
+      squads: [
+        at("orcs.brawler", 1, 1),
+        at("orcs.brawler", 1, 2),
+        at("orcs.brawler", 1, 3),
+        at("orcs.basher", 0, 1),
+        at("orcs.basher", 0, 3),
+      ],
+    },
+    defender: {
+      faction: "humans",
+      squads: [at("humans.crossbow", 7, 1), at("humans.crossbow", 7, 3)],
+    },
+  },
+  {
+    ...{ id: "hot-potato", map: "drill-bomb", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [
+        at("humans.swordsman", 1, 1),
+        at("humans.swordsman", 1, 2),
+        at("humans.crossbow", 0, 1),
+        at("humans.crossbow", 0, 3),
+        at("humans.swordsman", 1, 3),
+      ],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [at("orcs.brawler", 7, 1), at("orcs.brawler", 7, 2), at("orcs.brawler", 7, 3)],
     },
   },
 ] satisfies BattleDef[];

@@ -478,6 +478,10 @@ export const en = {
     "Beams of light: whoever stands in one at the end of a round is hurt, friend and foe. Whoever stands beside a mirror can turn it instead of attacking: then the beam hits everybody on its new way at once.",
   "ladder.sands":
     "Hourglasses: whoever stands beside one can turn it instead of attacking. From then on the slowest act first, and with the next turn the fastest again.",
+  "ladder.swaps":
+    "Trading stones: whoever stands beside one can trade places with the first one who stands in a straight line behind it instead of attacking, friend or foe.",
+  "ladder.fuse":
+    "Bombs with a fuse: a kick or a shot only lights one. It goes off when the round ends, and until then everybody can push it on.",
   "ladder.smokes":
     "Smoke pots: where one bursts, everybody only reaches close by, friend and foe. Good against archers.",
   "ladder.slips":
@@ -778,6 +782,14 @@ export const en = {
     "Beside you: {obstacle}. Tap to cut the ropes instead of attacking: the bridge falls, with everybody on it. Not while you stand on it yourself.",
   "battle.reflect":
     "Next to you: {obstacle}. Tap it to turn it instead of attacking: the beam hits everybody on its new way at once.",
+  "battle.swap":
+    "Next to you: {obstacle}. Tap it to trade places with the first one in a straight line behind it instead of attacking, friend or foe.",
+  "battle.fuse":
+    "Next to you: {obstacle}. Tap it to light it and push it away from you instead of attacking. It goes off when the round ends.",
+  "battle.fuseLit":
+    "Next to you: {obstacle}. It goes off when the round ends. Tap it to push it away from you instead of attacking.",
+  "battle.bombs": "When this round ends, a bomb goes off. Everybody near it is hurt, friend and foe.",
+  "battle.bombHere": "You stand next to a burning bomb: it goes off when this round ends.",
   "battle.glass":
     "Next to you: an hourglass. Tap it to turn it instead of attacking: the order is reversed at once.",
   "battle.ride":
@@ -1016,6 +1028,12 @@ export const en = {
     "Beam of light: {harm} damage to everybody who stands in it at the end of a round, past any armour. Obstacles and higher ground stop it, mirrors redirect it",
   "obstacle.mirrors":
     "Throws a beam of light to the side. Turn it from beside instead of attacking if there is light on it: the beam hits everybody on its new way at once, friend and foe",
+  "obstacle.fuse":
+    "A kick or a shot only lights it: it goes off when the round ends, at once in fire or in another blast (attack {attack}, radius {radius})",
+  "obstacle.fuseLit":
+    "The fuse burns: it goes off when the round ends (attack {attack}, radius {radius}). Until then everybody can push it on",
+  "obstacle.swaps":
+    "Use it from beside instead of attacking: you trade places with the first one in a straight line behind it, up to {hexes} hexes away, friend or foe. Whoever defends stays",
   "obstacle.sands":
     "Turn it from beside instead of attacking: from now on the slowest act first, or the fastest again",
   "obstacle.smokes": "Wraps everything within {radius} in smoke: whoever stands in it only reaches close by",
@@ -1182,6 +1200,8 @@ export const en = {
   "event.fireSpread": "{hexes} hexes burn until the end of round {round}",
   "event.steamRose": "Steam on {hexes} hexes until the end of round {round}",
   "event.smokeRose": "Smoke on {hexes} hexes until the end of round {round}",
+  "event.squadsSwapped": "{squad} and {target} trade places",
+  "event.fuseLit": "{obstacle} is lit: it goes off when the round ends",
   "event.glassTurned": "{squad} turns the hourglass: now the slowest act first",
   "event.glassBack": "{squad} turns the hourglass back: now the fastest act first again",
   "event.firesOut": "The fire on {hexes} hexes is out",

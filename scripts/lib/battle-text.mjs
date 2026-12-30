@@ -198,6 +198,10 @@ export function eventText(event) {
       return `the water comes: ${event.changed.map(({ hex, to }) => `${place(hex)} > ${to}`).join(", ")}`;
     case "lightShone":
       return "the light burns";
+    case "squadsSwapped":
+      return `${event.squad} on ${place(event.from)} and ${event.target} on ${place(event.to)} trade places`;
+    case "fuseLit":
+      return `${event.squad} lights ${event.obstacle} on ${place(event.hex)}`;
     case "glassTurned":
       return `${event.squad} turns ${event.obstacle} on ${place(event.hex)}: the ${event.backwards ? "slowest" : "fastest"} act first`;
     case "mirrorTurned":

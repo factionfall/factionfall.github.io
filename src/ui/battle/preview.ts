@@ -1,7 +1,7 @@
 // What a command does, taken from what can be foreseen: as marks for the board. Computes nothing itself.
 
+import { hexesAround } from "../../core/battle/explode.ts";
 import type { Foreseen, Span } from "../../core/battle/foresee.ts";
-import { hexesAround } from "../../core/battle/obstacles.ts";
 import type { BattleState, SquadId } from "../../core/battle/state.ts";
 import type { Hex } from "../../core/hex.ts";
 
@@ -76,6 +76,10 @@ export function previewMarks(battle: BattleState, foreseen: readonly Foreseen[])
       case "obstacleRammed":
         area.push(event.hex);
         break;
+      case "squadsSwapped":
+        paths.push({ squad: event.squad, hexes: [event.from, event.to] });
+        paths.push({ squad: event.target, hexes: [event.to, event.from] });
+        break;
       case "squadPassed":
         area.push(event.from, event.to);
         break;
@@ -118,6 +122,7 @@ export function previewMarks(battle: BattleState, foreseen: readonly Foreseen[])
       case "burdenTaken":
       case "burdenLeft":
       case "obstacleStruck":
+      case "fuseLit":
       case "obstacleBroken":
       case "terrainChanged":
       case "groundGave":

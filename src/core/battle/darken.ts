@@ -5,8 +5,8 @@ import type { AbilityDef } from "../../story/types.ts";
 import type { BattleEvent, RuleError } from "../commands.ts";
 import { type Hex, type HexKey, hexKey } from "../hex.ts";
 import { type Rules, terrainDef } from "../rules.ts";
+import { hexesAround } from "./explode.ts";
 import { withoutShades, withShades } from "./mist.ts";
-import { hexesAround } from "./obstacles.ts";
 import type { BattleState, Shade, Squad } from "./state.ts";
 
 type Step = { readonly battle: BattleState; readonly events: readonly BattleEvent[] };

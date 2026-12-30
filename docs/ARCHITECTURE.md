@@ -633,6 +633,8 @@ New decision = new line. Reversed ones stay and point to their replacement.
 | D169 | The puzzles of the day are found beforehand and come with the story as codes (`core/puzzleCode.ts`), a week after the other from easy to hard, and not drawn from the date on the device | Whether a puzzle is good shows only after trying everything, and nine of ten drawn ones are not: a phone would search for minutes, and every change of a unit would give another puzzle. A test plays the known way of each again |
 | D170 | A gate or a banner on a drawn board is put there first, and its mirrored hexes stay empty; the side that starts on the right is placed on the turned free hexes (`core/ladderGround.ts`) | Everything else on a board stays point-symmetric, so only the task is uneven. Without the turned hexes somebody would start inside the wall |
 | D171 | Whether the order is reversed is not kept anywhere: `isBackwards()` counts the hourglasses that stand the other way round. Smoke is the same shade as steam and darkness (`shades`) | No new value in a save, and the board always shows what counts |
+| D172 | A burning bomb is another obstacle than an unlit one, and all of them go off when a round ends. There is no counter | No new value in a save, one rule to explain, and everybody has the rest of the round to do something about it |
+| D173 | A blast can have nobody behind it (`squad: null` in `obstacleBurst`, then `squadHarmed` instead of `squadHit`): when a fuse has burnt down it is nobody's blow | Whoever lit it may be gone or may not have touched it last. Badges and deeds count only what somebody has done in their own turn |
 
 ## 16. Open questions for the maintainer
 

@@ -258,6 +258,12 @@ export type ObstacleDef = {
   // An hourglass: whoever stands next to it can turn it, and everybody acts in the opposite order from then on, the slowest first, or the
   // fastest again. `leaves`: the same glass the other way round, `backwards` for one of the two. Of several every turn counts
   readonly sands?: { readonly leaves: string; readonly backwards?: true };
+  // A bomb, together with `roll` and `blast`: a kick or a shot only lights it, and it becomes `lights`. The burning one has a `fuse` without
+  // that: it can be kicked on, stops in front of whoever is in its way, and goes off when the round ends. Another blast or fire does it at once
+  readonly fuse?: { readonly lights?: string };
+  // A trading stone: whoever stands next to it can trade places with the first squad in a straight line behind it, up to so many hexes from
+  // it, friend or foe. Not with whoever defends or is steady
+  readonly swaps?: number;
 };
 
 // By resource id, integers

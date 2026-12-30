@@ -63,7 +63,7 @@ export function momentsOf({ events, before, after }: Beat): Moment[] {
     ),
   );
   for (const event of events) {
-    if (blast && (event.type === "squadHit" || event.type === "squadPoisoned")) continue;
+    if (blast && ["squadHit", "squadHarmed", "squadPoisoned"].includes(event.type)) continue;
     if (lead?.type === "orderGiven" && event.type === "squadHit") {
       add("strike", IMPACT, null, findSquad(before, event.target)?.hex ?? null);
       continue;
@@ -122,7 +122,7 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
       add("burst", IMPACT, event.squad, event.target);
       return;
     case "obstacleBurst":
-      if (event.shot) shoot(event.squad, event.hex);
+      if (event.shot && event.squad) shoot(event.squad, event.hex);
       add("burst", IMPACT, null, event.hex, undefined, event.obstacle);
       // It has gone further than its own blast, and that has to be seen
       if (event.shocks)
@@ -229,6 +229,12 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
       add("cast", 0, event.squad, hexOf(event.squad));
       add("push", IMPACT / 2, null, event.path[0] ?? null, hexOf(event.squad) ?? undefined);
       return;
+    case "squadsSwapped":
+      for (const hex of [event.from, event.to]) {
+        add("cast", 0, null, hex);
+        add("shield", IMPACT, null, hex);
+      }
+      return;
     case "squadPassed":
       add("cast", 0, null, event.from);
       add("shield", IMPACT, null, event.to);
@@ -306,6 +312,7 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
     case "mirrorTurned":
       add("cast", IMPACT / 2, null, event.hexes[0] ?? null);
       return;
+    case "fuseLit":
     case "glassTurned":
       add("cast", IMPACT / 2, event.squad, event.hex);
       return;

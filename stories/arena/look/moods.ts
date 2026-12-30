@@ -368,6 +368,20 @@ const places = {
     sky: { above: "#a094d4", side: "#f4dcac", below: "#584a40", strength: 110 },
     air: [pollen],
   },
+  // Violet dusk, and the stones hum
+  "swap-meet": {
+    ...{ background: "#201c38", haze: "#b8a4e0" },
+    sun: { colour: "#ffdcc0", from: [14, 17, 9], strength: 108 },
+    sky: { above: "#8c8cdc", side: "#dcc4ec", below: "#4c4460", strength: 114 },
+    air: [pollen],
+  },
+  // Lamps far away from everything that burns, as they should be
+  "bomb-works": {
+    ...{ background: "#1e2028", haze: "#c89c74" },
+    sun: { colour: "#ffd4a0", from: [-15, 15, 9], strength: 104 },
+    sky: { above: "#848ca8", side: "#e0bc98", below: "#4c4440", strength: 112 },
+    air: [mist],
+  },
   // Low clouds that race over a bare ridge
   "storm-ridge": {
     ...{ background: "#1e2a30", haze: "#b8ccd4" },
@@ -446,6 +460,7 @@ const lent = {
   },
   ...{ "drill-ferry": places["raft-lake"], "drill-lamp": places["mirror-hall"] },
   ...{ "drill-smoke": places.smokehouse, "drill-hours": places["hall-of-hours"] },
+  ...{ "drill-swap": places["swap-meet"], "drill-bomb": places["bomb-works"] },
   ...{ "drill-cage": places.dungeon, "drill-fence": places.moor },
   ...{ "drill-range": places.arsenal, "drill-thorns": places.garden },
   ...{ "drill-murk": places.moor, "drill-boards": places.walkways },
