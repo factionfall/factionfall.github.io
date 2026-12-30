@@ -1,4 +1,4 @@
-// Some puzzles are about one thing on the board: a way round it would spoil them.
+// Some puzzles are about one thing on the board: a way round it would spoil them. Shared by several test files, see arenaPuzzles.mjs.
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -20,11 +20,16 @@ const needs = {
   squadTossed: ["riddle-counterweight", "riddle-launch", "riddle-ups-and-downs"],
 };
 
-test("puzzles about mushrooms, columns, turntables, oil, dams, carts, seesaws, bridges, snow, mirrors and quicksand cannot be solved without them", async () => {
-  const arena = await readPack(join(storiesRoot, "arena"));
-  for (const [without, ids] of Object.entries(needs))
-    for (const id of ids) {
+const SHARES = 3;
+
+/** `share`: from 0. Together the files test every one of them. */
+export function testNeeds(share) {
+  test(`puzzles about one thing cannot be solved without it (${share + 1} of ${SHARES})`, async () => {
+    const arena = await readPack(join(storiesRoot, "arena"));
+    const all = Object.entries(needs).flatMap(([without, ids]) => ids.map((id) => ({ without, id })));
+    for (const { without, id } of all.filter((_, at) => at % SHARES === share)) {
       const def = arena.battles.find((one) => one.id === id);
       assert.equal(solve(arena, startOf(arena, def), { without }).lines, 0, id);
     }
-});
+  });
+}
