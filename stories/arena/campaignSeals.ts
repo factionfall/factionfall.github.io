@@ -65,6 +65,29 @@ export const sealMaps = [
       { obstacle: "barrel", column: 7, row: 5 },
     ],
   },
+  // Time is short, so the ground has to help: one of the two in each pair boils, and in front of each lies a hole
+  {
+    id: "contract-field",
+    legend: {
+      m: "moss",
+      e: "geyser-east",
+      h: "geyser-east-hot",
+      w: "geyser-west",
+      v: "geyser-west-hot",
+      x: "abyss",
+      a: "shallows",
+    },
+    rows: [
+      "m0 m0 m0 m0 m0 m0 m0 m0 m0 m0 m0 m0",
+      "m0 m0 m0 m0 m0 h0 x0 m0 m0 m0 m0 m0",
+      "m0 m0 m0 a0 m0 m0 m0 m0 w0 m0 m0 m0",
+      "m0 m0 m0 m0 m0 m0 m0 m0 m0 m0 m0 m0",
+      "m0 m0 m0 e0 m0 m0 m0 m0 a0 m0 m0 m0",
+      "m0 m0 m0 m0 m0 x0 v0 m0 m0 m0 m0 m0",
+      "m0 m0 m0 m0 m0 m0 m0 m0 m0 m0 m0 m0",
+    ],
+    obstacles: [{ obstacle: "barrel", column: 7, row: 3 }],
+  },
 ] satisfies MapDef[];
 
 export const sealPeople = [
@@ -72,11 +95,12 @@ export const sealPeople = [
   { id: "runelord", faction: "dwarves", unit: "dwarves.runelord" },
   { id: "queen", faction: "darkelves", unit: "darkelves.queen" },
   { id: "scribe", faction: "humans", unit: "humans.priest" },
+  { id: "overlord", faction: "demons", unit: "demons.overlord" },
 ] satisfies PersonDef[];
 
 export const sixSeals = {
   id: "six-seals",
-  visits: 3,
+  visits: 4,
   turn: { after: 2, tallies: true, talk: said("clause", "dagna", "clause", null, "ossip", "tarka", "hedda") },
   chapters: [
     {
@@ -216,6 +240,54 @@ export const sixSeals = {
         },
       },
       more: [at("darkelves.witch", 11, 4), at("darkelves.knifer", 10, 5), at("darkelves.archer", 11, 5)],
+    },
+    // The only visit that has to be won by routing everybody, and in time: that is what the contract wants
+    {
+      id: "small-print",
+      before: said(null, "overlord", "clause", "overlord", "clause", "tarka"),
+      after: {
+        ...said("overlord", "clause", "overlord", "clause", "ossip"),
+        choice: { id: "contract", options: ["signed", "torn"] },
+      },
+      fire: said(
+        "clause",
+        only(chose("contract", "signed"), "dagna"),
+        only(chose("contract", "signed"), "clause"),
+        only(chose("contract", "torn"), "dagna"),
+        only(chose("contract", "torn"), "clause"),
+        "hedda",
+      ),
+      remarks: [
+        { round: 3, who: "clause" },
+        { round: 7, who: "overlord" },
+      ],
+      rises: ["clause", "tarka"],
+      battle: {
+        map: "contract-field",
+        task: { kind: "hold", side: "defender", rounds: 9 },
+        attacker: {
+          faction: outcasts,
+          squads: [
+            by("hedda", "humans.guard", 2, 3),
+            by("tarka", "orcs.basher", 2, 4),
+            by("clause", "demons.imp", 2, 2),
+            by("vesh", "darkelves.assassin", 1, 1),
+            by("ossip", "necromancers.caller", 1, 3),
+            by("dagna", "dwarves.runesmith", 1, 4),
+          ],
+        },
+        defender: {
+          faction: "demons",
+          squads: [
+            at("demons.horned", 8, 3),
+            at("demons.imp", 9, 1),
+            at("demons.imp", 9, 5),
+            at("demons.spitter", 10, 2),
+            at("demons.tormentor", 10, 4),
+          ],
+        },
+      },
+      more: [at("demons.lasher", 10, 5), at("demons.imp", 9, 2)],
     },
   ],
 } satisfies ActDef;
