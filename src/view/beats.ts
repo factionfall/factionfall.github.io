@@ -206,6 +206,7 @@ function belongsTo(lead: BattleEvent, next: BattleEvent | undefined): boolean {
     lead.type === "groundGrew"
   )
     return next?.type === "squadHarmed";
+  if (lead.type === "obstacleStruck") return next?.type === "obstacleBroken";
   if (lead.type === "bridgeFell") return next?.type === "squadFell" || next?.type === "obstacleBroken";
   if (lead.type === "groundBroke")
     return (
@@ -466,6 +467,10 @@ export function frameOf(beat: Beat, time: number): Frame {
       case "mirrorTurned":
         area.push(...event.hexes);
         acts.set(event.squad, { clip: "kick", time, towards: placeOf(event.hex) });
+        break;
+      case "obstacleStruck":
+        area.push(event.hex);
+        acts.set(event.squad, { clip: "strike", time, towards: placeOf(event.hex) });
         break;
       case "leverPulled":
         area.push(...event.changed.map(({ hex }) => hex));

@@ -71,6 +71,9 @@ export const de = {
   "obstacle.wall": "Mauer",
   "obstacle.palisade": "Palisade",
   "obstacle.crates": "Kisten",
+  "obstacle.oak-gate": "Tor",
+  "obstacle.oak-gate-cracked": "Angeschlagenes Tor",
+  "obstacle.oak-gate-splintered": "Zersplittertes Tor",
   "obstacle.pillar": "Säule",
   "obstacle.rocks": "Felswand",
   "obstacle.thorn-post": "Stachelpfahl",
@@ -294,6 +297,7 @@ export const de = {
   "map.drill-orchard": "Der Heilbaum",
   "map.drill-escort": "Der Weg um den Hügel",
   "map.drill-pass": "Die Lücke in der Mauer",
+  "map.drill-gate": "Das verschlossene Tor",
   "map.drill-pond": "Der Teich",
   "map.drill-frost": "Zwei Frosttöpfe",
   "map.drill-icicles": "Pfähle hinter dem Topf",
@@ -349,6 +353,9 @@ export const de = {
   "battle.not-one-step": "Keinen Schritt zurück",
   "battle.not-one-step.lesson":
     "Sechs Orks gegen drei Zwerge: Das kann man nicht gewinnen, aber fünf Runden aushalten. Durch die Lücke kommen immer nur zwei auf einmal. Halte sie dicht, verteidige dich und gib dem Schild, der als Nächster getroffen wird.",
+  "battle.knock-knock": "Klopf, klopf",
+  "battle.knock-knock.lesson":
+    "Das Tor muss fallen, mehr nicht. Wer daneben steht, kann darauf einschlagen statt auf einen Gegner: Nach drei Hieben ist es offen, und der Kampf ist gewonnen. Ein Pulverfass schafft es auf einmal, wenn es daneben hochgeht. Dafür muss der Weg dorthin frei sein.",
   "battle.going-up": "Aufwärts",
   "battle.going-up.lesson":
     "Zu Fuß kommt niemand auf das Plateau. Die Geysire davor sind eine Runde lang still und brodeln in der nächsten (orange). Wer am Ende dieser Runde darauf steht, fliegt in Pfeilrichtung, hier nach oben. Stell deine Zwerge rechtzeitig darauf.",

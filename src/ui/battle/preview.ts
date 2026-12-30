@@ -115,6 +115,7 @@ export function previewMarks(battle: BattleState, foreseen: readonly Foreseen[])
       case "snowSlid":
         area.push(...event.changed.map(({ hex }) => hex));
         break;
+      case "obstacleStruck":
       case "obstacleBroken":
       case "terrainChanged":
       case "groundGave":

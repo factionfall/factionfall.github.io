@@ -2,6 +2,7 @@
 // courage a side has gathered. Always in sight, because with it
 // a battle can be over although everybody still stands.
 import { circlesOf } from "../../core/battle/goal.ts";
+import { blowsLeft } from "../../core/battle/hew.ts";
 import { moraleOf } from "../../core/battle/morale.ts";
 import { type BattleState, findSquad, type Side, type SquadId } from "../../core/battle/state.ts";
 import { storyText, t } from "../../i18n/i18n.ts";
@@ -45,9 +46,21 @@ export function circleBar(story: StoryPack & Names): {
     if (!battle.task) return [];
     if (battle.task.kind === "escort")
       return [el("strong", {}, t("battle.escort")), vital(battle, battle.task.squad, "⚑")];
-    const { side, rounds } = battle.task;
+    const { side } = battle.task;
     const colour = story.look.theme.factions[battle.sides[side]]?.colour;
-    const values = { side: storyText(story.texts, `faction.${battle.sides[side]}`), rounds };
+    const name = storyText(story.texts, `faction.${battle.sides[side]}`);
+    if (battle.task.kind === "raze") {
+      const left = battle.task.at.map((key) => {
+        const id = battle.obstacles[key];
+        return id === undefined ? 0 : blowsLeft(story, id);
+      });
+      return [
+        el("strong", { vars: colour ? { "--faction": colour } : {} }, t("battle.raze", { side: name })),
+        el("span", {}, t("battle.razeLeft", { blows: Math.min(...left) })),
+      ];
+    }
+    const { rounds } = battle.task;
+    const values = { side: name, rounds };
     return [
       el("strong", { vars: colour ? { "--faction": colour } : {} }, t("battle.hold", values)),
       el("span", {}, t("battle.holdRound", { round: Math.min(battle.round, rounds), rounds })),

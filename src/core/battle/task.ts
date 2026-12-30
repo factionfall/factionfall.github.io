@@ -26,5 +26,7 @@ export function taskWinner(battle: BattleState): Side | null {
     }
     case "hold":
       return round > task.rounds ? task.side : null;
+    case "raze":
+      return task.at.some((key) => battle.obstacles[key] === undefined) ? task.side : null;
   }
 }

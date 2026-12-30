@@ -773,6 +773,8 @@ export const de = {
   "battle.spoils": "Aus Truhen erbeutet: {loot}. Sie gehören dir, sobald du siegst.",
   "battle.reserves": "Kommt in Runde {round} für {side}: {squads}",
   "battle.captains": "Fällt ein Hauptmann, ist der Kampf entschieden.",
+  "battle.raze": "{side} müssen das Tor aufbrechen.",
+  "battle.razeLeft": "Hiebe bis dahin: {blows}",
   "battle.escort": "Kommt der Schützling ans Ziel, ist der Kampf entschieden.",
   "battle.hold": "{side}: {rounds} Runden standhalten!",
   "battle.holdRound": "Runde {round} von {rounds}",
@@ -935,6 +937,7 @@ export const de = {
     "Kreis: Er gehört dem, der mehr Figuren darin hat. Wer am Ende einer Runde mehr Kreise hält, bekommt einen Punkt. {needed} Punkte sind der Sieg.",
   "field.circle":
     "Kreis: Wer am Ende einer Runde mehr Figuren darin hat, bekommt einen Punkt. {needed} Punkte sind der Sieg.",
+  "field.raze": "Ziel: Ist das hier zerstört, gewinnt {side} sofort.",
   "field.arrival": "Ziel: Kommt der Schützling hier an, gewinnt {side} sofort.",
   "field.gives":
     "Hält einmal: Wer hier den Zug beendet oder hierher gestoßen wird, bringt ihn zum Reißen. Der Nächste stürzt ab.",
@@ -964,6 +967,7 @@ export const de = {
   "obstacle.blast": "Explodiert bei Treffern: Angriff {attack}, Radius {radius}",
   "obstacle.burns":
     "Aus Holz: Erreicht es Feuer, brennt es nieder, und die Felder ringsum brennen mit ({harm} Leben am Ende eines Zugs)",
+  "obstacle.yields": "Hält noch {blows} Hiebe von nebenan aus, eine Explosion zerstört es sofort",
   "obstacle.breaks": "Eine Explosion zerstört es",
   "obstacle.bounces":
     "Wer dagegen gestoßen oder gezogen wird, fliegt bis zu {hexes} Hex zurück, über alles hinweg, auch wenn er schon daneben steht. Landet er im Abgrund, ist er verloren",
@@ -1119,6 +1123,7 @@ export const de = {
   "event.groundBroke": "{squad}: Der Boden bricht auf. {hexes} Hex werden zu: {terrain}",
   "event.groundBurns": "{squad}: Der Boden bricht auf und brennt, {hexes} Hex",
   "event.obstacleBurnt": "{obstacle} brennt nieder",
+  "event.obstacleStruck": "{squad} schlägt zu: {obstacle}",
   "event.obstacleBroken": "{obstacle} zerbricht",
   "event.leverPulled": "{squad}: legt um: {obstacle}, {hexes} Hex ändern sich",
   "event.floodCame": "Das Wasser kommt: {hexes} Hex laufen voll",
@@ -1179,6 +1184,7 @@ export const de = {
   "event.squadsTurned": "Die Seite gewechselt: {squads}. Jetzt für {side}.",
   "event.arrived": "{squad} ist am Ziel.",
   "event.guestLost": "{squad} ist gefallen und kommt nicht mehr ans Ziel.",
+  "event.razed": "{side}: Der Weg ist offen.",
   "event.held": "{side} hat standgehalten.",
   "event.battleEnded": "Sieg: {side}",
   "reason.notYourTurn": "Du bist gerade nicht am Zug.",

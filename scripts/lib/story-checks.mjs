@@ -426,6 +426,7 @@ function checkObstacle(
     spins,
     holds,
     tethers,
+    yields,
     rides,
     swarms,
     rallies = 0,
@@ -562,7 +563,21 @@ function checkObstacle(
     spins,
     holds,
     tethers,
+    yields,
   ];
+  if (yields) {
+    const others = uses.filter((one) => one !== undefined && one !== yields);
+    if (others.length > 0) problems.push(`${at}: a gate only gives way`);
+    const seen = new Set([id]);
+    for (let next = yields; next?.leaves !== undefined; ) {
+      const after = obstacles.find((one) => one.id === next.leaves);
+      if (!after?.yields) problems.push(`${at}: leaves "${next.leaves}", which is no gate`);
+      if (seen.has(next.leaves)) problems.push(`${at}: a gate that never breaks`);
+      if (!after?.yields || seen.has(next.leaves)) break;
+      seen.add(next.leaves);
+      next = after.yields;
+    }
+  }
   if ((shines || mirrors) && [...uses, rides, swarms, bounces].some((one) => one !== undefined))
     problems.push(`${at}: lamps and mirrors do nothing else`);
   if (shines && mirrors) problems.push(`${at}: a lamp is no mirror`);
@@ -1194,6 +1209,12 @@ function checkTask({ id, captains, task }, battle, pack) {
     return Number.isSafeInteger(task.rounds) && task.rounds > 0
       ? problems
       : [...problems, `battle.${id}: hold for ${task.rounds} rounds`];
+  if (task.kind === "raze") {
+    const gives = (key) => pack.obstacles?.some((one) => one.id === battle.obstacles[key] && one.yields);
+    return battle.task.at.length > 0 && battle.task.at.every(gives)
+      ? problems
+      : [...problems, `battle.${id}: a gate that nobody can break`];
+  }
   const { unit } = battle.squads.find((squad) => squad.id === battle.task.squad);
   const wrong = battle.task.to.filter((key) => {
     const field = battle.board[key];

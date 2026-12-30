@@ -44,7 +44,7 @@ later in the camp under "More". How it is meant to go on: [the concept](docs/sto
 | **Free battle** | Any faction, any place, an army of your own, or two armies chosen in turn |
 | **Onslaught** | Eight waves, one army. How far do you get? |
 | **Puzzles** | 105 positions to win with one turn for each fighter. Or build your own and send the link |
-| **Practice** | 65 short battles, each about one trick, and a tutorial for whoever wants one |
+| **Practice** | 66 short battles, each about one trick, and a tutorial for whoever wants one |
 | **Watch** | Keep a battle as a file, watch it again, and take over in the middle |
 
 ## Alone or together

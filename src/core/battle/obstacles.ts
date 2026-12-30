@@ -13,6 +13,7 @@ import { giveWayAt, isSlippery, poisoned, routed, struck } from "./effects.ts";
 import { afterFiring, boltPath, type EngineDef } from "./engine.ts";
 import { ignite } from "./fire.ts";
 import { coverGround } from "./freeze.ts";
+import { hew } from "./hew.ts";
 import { loose } from "./hive.ts";
 import { pullLever } from "./lever.ts";
 import { turnMirror } from "./light.ts";
@@ -60,6 +61,7 @@ export function hitObstacle(
     swarms,
     tethers,
     mirrors,
+    yields,
   } = def;
   const away = distance(squad.hex, hex);
   if (lever) return away === 1 ? pullLever(rules, battle, squad, { obstacle: id, hex, lever }) : "outOfRange";
@@ -74,6 +76,8 @@ export function hitObstacle(
     return away === 1
       ? turnMirror(rules, battle, squad, { obstacle: id, hex, leaves: mirrors.next })
       : "outOfRange";
+  if (yields)
+    return away === 1 ? hew(battle, squad, { obstacle: id, hex, leaves: yields.leaves }) : "outOfRange";
   if (rides) {
     if (away !== 1) return "outOfRange";
     return ride(rules, battle, squad, { obstacle: id, hex, rides }, (now, on, way, attack) => {
@@ -299,7 +303,7 @@ export function explode(rules: Rules, before: BattleState, squad: Squad, first: 
     for (const hex of hexes) {
       const obstacle = obstacles[hexKey(hex)];
       if (!obstacle) continue;
-      const { blast, breaks, topples, holds, swarms, tethers } = obstacleDef(rules, obstacle);
+      const { blast, breaks, yields, topples, holds, swarms, tethers } = obstacleDef(rules, obstacle);
       if (topples) {
         const on = way ?? awayFrom(middle, hex);
         const fallen = on ? fallOf(before, hex, on, topples.reach) : [];
@@ -310,7 +314,7 @@ export function explode(rules: Rules, before: BattleState, squad: Squad, first: 
         events.push({ type: "obstacleToppled", squad: squad.id, obstacle, hex, hexes: fallen });
         continue;
       }
-      if (!blast && !breaks && !holds && !swarms && !tethers) continue;
+      if (!blast && !breaks && !yields && !holds && !swarms && !tethers) continue;
       if (tethers) cut.push(...heldBy(rules, before, hex));
       if (swarms) hives.push({ hex, swarms });
       if (holds) broken = true;

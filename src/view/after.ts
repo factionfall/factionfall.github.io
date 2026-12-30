@@ -20,7 +20,14 @@ import type { Changed } from "../core/battle/rhythm.ts";
 import { afterRescue, afterSinking } from "../core/battle/sink.ts";
 import { afterSpin } from "../core/battle/spin.ts";
 import { afterSpouts } from "../core/battle/spout.ts";
-import { type BattleState, changeSquad, findSquad, type Side, type SquadId } from "../core/battle/state.ts";
+import {
+  type BattleState,
+  changeSquad,
+  findSquad,
+  otherSide,
+  type Side,
+  type SquadId,
+} from "../core/battle/state.ts";
 import { afterLosing } from "../core/battle/stun.ts";
 import { faded, withSummoned } from "../core/battle/summon.ts";
 import { afterTurning } from "../core/battle/turncoats.ts";
@@ -140,6 +147,9 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
       return afterFlood(battle, event);
     case "raftsDrifted":
       return afterDrift(battle, event);
+    case "obstacleStruck":
+      if (event.leaves === null) return battle;
+      return { ...battle, obstacles: { ...battle.obstacles, [hexKey(event.hex)]: event.leaves } };
     case "mirrorTurned":
       return { ...battle, obstacles: { ...battle.obstacles, [hexKey(event.hex)]: event.leaves } };
     case "spoutsBlew":
@@ -249,6 +259,8 @@ export function circlePlaces(battle: BattleState): { hexes: Hex[]; holder: Side 
   return [
     ...circlesOf(battle).map(({ hexes, lead }) => ({ hexes: placesOf(hexes), holder: leaderOf(lead) })),
     ...(task?.kind === "escort" ? [{ hexes: placesOf(task.to), holder: task.side }] : []),
+    // Belongs to those who guard it
+    ...(task?.kind === "raze" ? [{ hexes: placesOf(task.at), holder: otherSide(task.side) }] : []),
   ];
 }
 

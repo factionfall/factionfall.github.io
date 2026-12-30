@@ -196,6 +196,9 @@ export type ObstacleDef = {
   };
   // A blast sweeps it away
   readonly breaks?: true;
+  // Whoever stands next to it can strike it: then it is the obstacle `leaves`, or gone if that is missing. A blast breaks it at once,
+  // however many blows are left
+  readonly yields?: { readonly leaves?: string };
   // Made of wood: as soon as fire reaches its hex it burns down, and that hex and all around it are on fire like this
   readonly burns?: BurnDef;
   // Health that it costs whoever is shoved against it, also from right beside it. A shield helps, armour does not
@@ -819,7 +822,13 @@ export type BattleTaskDef =
       readonly to: readonly { readonly column: number; readonly row: number }[];
     }
   // This side wins as soon as so many rounds are over and one of its squads still stands
-  | { readonly kind: "hold"; readonly side: "attacker" | "defender"; readonly rounds: number };
+  | { readonly kind: "hold"; readonly side: "attacker" | "defender"; readonly rounds: number }
+  // This side wins as soon as one of the obstacles that stand here is gone, whoever has done it
+  | {
+      readonly kind: "raze";
+      readonly side: "attacker" | "defender";
+      readonly at: readonly { readonly column: number; readonly row: number }[];
+    };
 // Needs the text "battle.<battle>.step.<id>"
 export type GuideStepDef = {
   readonly id: string;

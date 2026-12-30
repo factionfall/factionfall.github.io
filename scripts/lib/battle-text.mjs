@@ -208,6 +208,8 @@ export function eventText(event) {
       return `${event.squad} fires ${event.obstacle} on ${place(event.hex)}: ${event.hexes.map(place).join(" > ")}`;
     case "groundBroke":
       return `the ground breaks around ${event.squad}: ${event.hexes.map(place).join(" ")} > ${event.to ?? "fire"}`;
+    case "obstacleStruck":
+      return `${event.squad} strikes ${event.obstacle} on ${place(event.hex)}, leaves ${event.leaves ?? "nothing"}`;
     case "obstacleBroken":
       return `${event.obstacle} on ${place(event.hex)} ${event.burnt ? "burns down" : "breaks"}`;
     case "fireSpread":

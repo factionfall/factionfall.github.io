@@ -71,6 +71,9 @@ export const en = {
   "obstacle.wall": "Wall",
   "obstacle.palisade": "Palisade",
   "obstacle.crates": "Crates",
+  "obstacle.oak-gate": "Gate",
+  "obstacle.oak-gate-cracked": "Battered gate",
+  "obstacle.oak-gate-splintered": "Splintered gate",
   "obstacle.pillar": "Pillar",
   "obstacle.rocks": "Rock wall",
   "obstacle.thorn-post": "Spiked post",
@@ -293,6 +296,7 @@ export const en = {
   "map.drill-orchard": "The healing tree",
   "map.drill-escort": "The way around the hill",
   "map.drill-pass": "The gap in the wall",
+  "map.drill-gate": "The locked gate",
   "map.drill-pond": "The pond",
   "map.drill-frost": "Two frost pots",
   "map.drill-icicles": "Posts behind the pot",
@@ -348,6 +352,9 @@ export const en = {
   "battle.not-one-step": "Not one step back",
   "battle.not-one-step.lesson":
     "Six orcs against three dwarves: you cannot rout them, but you can hold out for five rounds. Only two at a time fit through the gap. Keep it shut, defend yourselves, and give a shield to whoever is hit next.",
+  "battle.knock-knock": "Knock, knock",
+  "battle.knock-knock.lesson":
+    "The gate has to fall, and nothing else. Whoever stands beside it can strike it instead of an enemy: after three blows it is open, and the battle is won. A powder keg does it at once if it goes off beside it. For that its way has to be clear.",
   "battle.going-up": "Going up",
   "battle.going-up.lesson":
     "Nobody gets up to the plateau on foot. The geysers in front of it are still for a round and boil in the next one (orange). Whoever is on one when that round ends flies the way its arrow points, which is up here. Put your dwarves on them in time.",

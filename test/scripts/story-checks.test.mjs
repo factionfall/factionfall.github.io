@@ -35,7 +35,20 @@ const first = (change) => (p) => change(p.campaigns[0].acts[0].chapters[0], p.ca
 const second = (change) => (p) => change(p.campaigns[0].acts[0].chapters[1]);
 const task = (it) => (p) => (p.battles[0].task = it);
 const boardTask = (it) => (p) => (p.boards[1].task = it);
+const obstacle = (it) => (p) => p.obstacles.push(it);
 const broken = {
+  "gate that never breaks": [
+    obstacle({ id: "door", yields: { leaves: "door" } }),
+    /obstacle\.door: a gate that never breaks/,
+  ],
+  "gate that leaves no gate": [
+    obstacle({ id: "door", yields: { leaves: "slab" } }),
+    /obstacle\.door: leaves "slab", which is no gate/,
+  ],
+  "battle with a gate that is none": [
+    task({ kind: "raze", side: "attacker", at: [{ column: 1, row: 1 }] }),
+    /battle\.drill: a gate that nobody can break/,
+  ],
   "board with a circle and a task": [
     boardTask({ kind: "hold", side: "attacker", rounds: 6 }),
     /map\.airlock: a task and another way to win/,

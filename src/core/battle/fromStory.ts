@@ -18,9 +18,12 @@ const PREFIX: Readonly<Record<Side, string>> = { attacker: "a", defender: "d" };
 
 function taskOf(def: BattleDef, task: BattleTaskDef): Task {
   if (task.kind === "hold") return task;
+  const keysOf = (places: readonly { readonly column: number; readonly row: number }[]) =>
+    places.map(({ column, row }) => hexKey(fromOffset(column, row)));
+  if (task.kind === "raze") return { ...task, at: keysOf(task.at) };
   const { kind, side, to } = task;
   const squad = `${PREFIX[side]}${def[side].squads.length}`;
-  return { kind, side, squad, to: to.map(({ column, row }) => hexKey(fromOffset(column, row))) };
+  return { kind, side, squad, to: keysOf(to) };
 }
 
 /** Attackers get the ids a1, a2, …, defenders d1, d2, … Throws if the story does not fit together. */

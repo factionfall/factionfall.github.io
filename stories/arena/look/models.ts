@@ -559,6 +559,35 @@ function gong(strokes: number): ThingDef {
   };
 }
 
+/** Two wings of boards with iron bands between stone posts, across the way. With each blow boards are missing, and it leans. */
+function gate(blows: number): ThingDef {
+  const limb = (paint: Colour, from: Vec, to: Vec, wide: number) =>
+    ({ shape: "limb", bone: "", paint, from, to, width: [wide, wide] }) as const;
+  // The outer ones hold on longest
+  const lost = blows > 2 ? [] : blows > 1 ? [3] : [2, 3, 5];
+  const boards = [-0.6, -0.36, -0.12, 0.12, 0.36, 0.6].flatMap((z, index) => {
+    const paint = index % 2 === 0 ? ("#8c5c34" as const) : ("#74492a" as const);
+    if (lost.includes(index)) return [limb(paint, [0, 0, z], [0.05, 0.42 + 0.08 * index, z], 0.13)];
+    const lean = blows > 2 ? 0 : (3 - blows) * 0.05 * (index % 2 === 0 ? 1 : -1);
+    return [limb(paint, [0, 0, z], [lean, 1.62, z], 0.13)];
+  });
+  return {
+    ...{ shines: true, turn: 0 },
+    extra: [
+      ...boards,
+      ...[-0.84, 0.84].flatMap((z) => [
+        limb("#7d7a84", [0, 0, z], [0, 1.9, z], 0.2),
+        limb("#625f68", [0, 1.86, z], [0, 2, z], 0.25),
+      ]),
+      limb("#5a3a2c", [0, 1.78, -0.84], [0, 1.78, 0.84], 0.12),
+      limb("#4a4d55", [-0.13, 0.42, -0.74], [-0.13, 0.42, blows > 1 ? 0.74 : -0.1], 0.05),
+      limb("#4a4d55", [0.13, 0.42, -0.74], [0.13, 0.42, blows > 1 ? 0.74 : -0.1], 0.05),
+      limb("#4a4d55", [-0.13, 1.24, blows > 2 ? -0.74 : 0.2], [-0.13, 1.24, 0.74], 0.05),
+      limb("#4a4d55", [0.13, 1.24, blows > 2 ? -0.74 : 0.2], [0.13, 1.24, 0.74], 0.05),
+    ],
+  };
+}
+
 /** A leaning rock of iron, with a ring of light around it for each time it still answers. */
 /** A box of boards with iron around it, on four wheels and full of ore. The right side goes ahead. */
 function mineCart(): ThingDef {
@@ -796,6 +825,9 @@ export const models: ModelsLook = {
         },
       ],
     },
+    "oak-gate": gate(3),
+    "oak-gate-cracked": gate(2),
+    "oak-gate-splintered": gate(1),
     pillar: { thing: "pillar", size: [0.72, 0.6] },
     // Broken out of the ground, too close to squeeze through, and low enough to see who stands behind it
     rocks: { thing: "rubble_large", size: [0.5, 0.42] },

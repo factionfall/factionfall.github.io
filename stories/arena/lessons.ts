@@ -818,6 +818,23 @@ export const maps = [
     ],
     obstacles: [0, 1, 4, 5].map((row) => ({ obstacle: "rocks", column: 4, row })),
   },
+  // A gate in a wall, and a keg whose way to it is not free
+  {
+    id: "drill-gate",
+    legend: { f: legend.f },
+    rows: [
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0 f0",
+    ],
+    obstacles: [
+      ...[0, 1, 3, 4].map((row) => ({ obstacle: "wall", column: 6, row })),
+      { obstacle: "oak-gate", column: 6, row: 2 },
+      { obstacle: "barrel", column: 1, row: 1 },
+    ],
+  },
 ] satisfies MapDef[];
 
 const at = (unit: string, column: number, row: number) => ({ unit, column, row });
@@ -1764,6 +1781,30 @@ export const lessons = [
         at("orcs.brawler", 7, 4),
         at("orcs.brawler", 8, 2),
         at("orcs.brawler", 8, 3),
+      ],
+    },
+  },
+  {
+    ...{ id: "knock-knock", map: "drill-gate", practice: true },
+    task: { kind: "raze", side: "attacker", at: [{ column: 6, row: 2 }] },
+    attacker: {
+      faction: "dwarves",
+      squads: [
+        at("dwarves.axeman", 1, 2),
+        at("dwarves.axeman", 1, 3),
+        at("dwarves.shieldbearer", 0, 2),
+        at("dwarves.runesmith", 0, 3),
+      ],
+    },
+    defender: {
+      faction: "humans",
+      squads: [
+        at("humans.swordsman", 4, 1),
+        at("humans.guard", 5, 2),
+        at("humans.swordsman", 4, 3),
+        at("humans.crossbow", 7, 1),
+        at("humans.crossbow", 7, 3),
+        at("humans.champion", 7, 2),
       ],
     },
   },

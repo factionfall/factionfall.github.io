@@ -96,7 +96,7 @@ export function rate(rules: Rules, distances: Distances, battle: BattleState, si
   const standing = battle.squads.filter(isStanding);
   const circles = circlesOf(battle);
   const wanted = wantedBy(battle, circles, side);
-  let rating = (battle.goal ? chances(battle, circles, side) : 0) + errand(distances, battle, side);
+  let rating = (battle.goal ? chances(battle, circles, side) : 0) + errand(rules, distances, battle, side);
   const patience = isPressed(battle, side) ? PRESSED : 1;
   rating += LOOT * (piecesOf(battle.spoils[side]) - piecesOf(battle.spoils[otherSide(side)]));
   rating += courageOf(rules, battle, side) - courageOf(rules, battle, otherSide(side));

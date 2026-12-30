@@ -6,6 +6,7 @@ import { givesUp } from "../../../src/ai/battle/giveUp.ts";
 import { SKILLS } from "../../../src/ai/battle/skill.ts";
 import { applyBattle } from "../../../src/core/battle/apply.ts";
 import { battleGame } from "../../../src/core/battle/fromStory.ts";
+import { blowsLeft } from "../../../src/core/battle/hew.ts";
 import type { BattleState, Side, Task } from "../../../src/core/battle/state.ts";
 import { isVital } from "../../../src/core/battle/task.ts";
 import { fromOffset, hexKey } from "../../../src/core/hex.ts";
@@ -136,4 +137,54 @@ test("the AI comes sooner when the others win by waiting", () => {
   const battle = played(withTask(apart, hold("defender", 8)), 3);
   const [mine, theirs] = battle.squads;
   assert.ok(mine && theirs && mine.health + theirs.health < 40, "a blow has fallen within three rounds");
+});
+
+const hatch = fromOffset(4, 2);
+const raze = (side: Side = "attacker"): Task => ({ kind: "raze", side, at: [hexKey(hatch)] });
+const gated = (state: GameState, change: Partial<BattleState> = {}) =>
+  withTask(state, raze(), { obstacles: { [hexKey(hatch)]: "grille" }, ...change });
+
+test("a gate takes one blow after the other, only from beside it, and then the battle is won", () => {
+  const state = gated(battleOf([at("welder", 3, 2)], [at("welder", 0, 0)]), { active: "a1" });
+  const blow = { type: "hitObstacle", squad: "a1", target: hatch } as const;
+  const first = play(state, blow, end("d1"));
+  assert.equal(first.battle.winner, null);
+  assert.equal(first.battle.obstacles[hexKey(hatch)], "grille-bent");
+  assert.equal(blowsLeft(rules, "grille"), 2);
+  const second = play(first.state, blow);
+  assert.equal(second.battle.winner, "attacker");
+  assert.deepEqual(second.events, [
+    { type: "obstacleStruck", squad: "a1", obstacle: "grille-bent", hex: hatch, leaves: null },
+    { type: "obstacleBroken", obstacle: "grille-bent", hex: hatch },
+    { type: "taskDone", side: "attacker", kind: "raze" },
+    { type: "battleEnded", winner: "attacker" },
+  ]);
+  const far = gated(battleOf([at("slinger", 2, 2)], [at("welder", 0, 0)]), { active: "a1" });
+  const refused = applyBattle(rules, far.battle ?? assert.fail(), blow);
+  assert.ok(!refused.ok && refused.reason === "outOfRange");
+});
+
+test("a blast breaks a gate at once, whoever has set it off", () => {
+  const start = battleOf([at("welder", 0, 0)], [at("slinger", 0, 2)]);
+  const drum = fromOffset(3, 2);
+  const obstacles = { [hexKey(hatch)]: "grille", [hexKey(drum)]: "drum" };
+  const state = gated(start, { active: "d1", obstacles });
+  const { battle } = play(state, { type: "hitObstacle", squad: "d1", target: drum });
+  assert.equal(battle.winner, "attacker");
+});
+
+test("the AI goes for the gate instead of routing everybody first", () => {
+  const start = battleOf([at("welder", 1, 2), at("welder", 0, 4)], [at("welder", 2, 0), at("welder", 1, 0)]);
+  const battle = played(gated(start), 6);
+  assert.equal(battle.winner, "attacker");
+  assert.equal(battle.obstacles[hexKey(hatch)], undefined);
+});
+
+test("a battle of a story knows where its gate stands", () => {
+  const [def] = rules.battles;
+  assert.ok(def);
+  const task = { kind: "raze", side: "attacker", at: [{ column: 4, row: 2 }] } as const;
+  const options = { controllers: {}, difficulty: "easy", seed: 1 } as const;
+  // Nothing stands there on this map, which the checks of a pack would refuse
+  assert.deepEqual(battleGame(rules, { ...def, task }, options).battle?.task, raze());
 });

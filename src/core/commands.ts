@@ -354,6 +354,14 @@ export type BattleEvent =
       readonly melted?: true;
       readonly covered?: true;
     }
+  /** With a blow, as something that `yields`. `leaves`: the obstacle that it is now. Null: an `obstacleBroken` follows. */
+  | {
+      readonly type: "obstacleStruck";
+      readonly squad: SquadId;
+      readonly obstacle: string;
+      readonly hex: Hex;
+      readonly leaves: string | null;
+    }
   /** Swept away by a blast. */
   | {
       readonly type: "obstacleBroken";

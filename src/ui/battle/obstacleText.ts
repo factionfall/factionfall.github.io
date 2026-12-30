@@ -1,4 +1,5 @@
 // What an obstacle is good for, in words: beside the board and in the book of rules.
+import { blowsLeft } from "../../core/battle/hew.ts";
 import { obstacleDef, terrainDef } from "../../core/rules.ts";
 import { storyText, t } from "../../i18n/i18n.ts";
 import type { StoryPack } from "../../story/types.ts";
@@ -14,6 +15,7 @@ export function obstacleFacts(story: StoryPack, id: string, freed: string | null
     blast,
     burns,
     breaks,
+    yields,
     crash,
     bounces,
     topples,
@@ -67,6 +69,7 @@ export function obstacleFacts(story: StoryPack, id: string, freed: string | null
       : []),
     ...(burns ? [t("obstacle.burns", { ...burns })] : []),
     ...(breaks ? [t("obstacle.breaks")] : []),
+    ...(yields ? [t("obstacle.yields", { blows: blowsLeft(story, id) })] : []),
     ...(bounces ? [t("obstacle.bounces", { hexes: bounces })] : []),
     ...(topples ? [t("obstacle.topples", { hexes: topples.reach, attack: topples.attack })] : []),
     ...(spins ? [t("obstacle.spins")] : []),

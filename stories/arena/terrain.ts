@@ -111,6 +111,10 @@ export const obstacles = [
   // All that is made of wood burns down, and whoever stands beside it has to leave
   { id: "palisade", shelter: 50, burns: { harm: 5, rounds: 1 } },
   { id: "crates", breaks: true, burns: { harm: 5, rounds: 1 } },
+  // Three blows, or one keg. Only where a battle is about it
+  { id: "oak-gate", yields: { leaves: "oak-gate-cracked" } },
+  { id: "oak-gate-cracked", yields: { leaves: "oak-gate-splintered" } },
+  { id: "oak-gate-splintered", yields: {} },
   { id: "pillar", shelter: 25 },
   // Not on any board: dwarves raise it between enemies and their friends (factions/units.ts), and a round later it crumbles
   { id: "rocks", shelter: 50, breaks: true },

@@ -87,7 +87,9 @@ export type Task =
   /** `side` wins as soon as the squad stands on one of the hexes, and has lost when it falls. */
   | { readonly kind: "escort"; readonly side: Side; readonly squad: SquadId; readonly to: readonly HexKey[] }
   /** `side` wins as soon as so many rounds are over. */
-  | { readonly kind: "hold"; readonly side: Side; readonly rounds: number };
+  | { readonly kind: "hold"; readonly side: Side; readonly rounds: number }
+  /** `side` wins as soon as nothing stands on one of the hexes any more. */
+  | { readonly kind: "raze"; readonly side: Side; readonly at: readonly HexKey[] };
 
 /** See turncoats.ts. */
 export type Turncoats = { readonly round: number; readonly squads: readonly SquadId[] };
