@@ -618,6 +618,7 @@ New decision = new line. Reversed ones stay and point to their replacement.
 | D155 | Pictures that the game draws for the graphics card remember how they were drawn (`src/view3d/drawings.ts`); when a phone gives a lost graphics context back, they and the light from the surroundings are made anew | three.js restores only what it was given, and phones also throw away the canvases behind it: the ground stayed black. `npm run offline` takes the context away and compares |
 | D156 | A geyser is ground that becomes other ground after each round (`spouts: { to, next, blows }`), and the story closes the circle: how long it is still is the number of kinds. All of them fly in one event, worked out until nobody can go any more | Nothing new to save, and AI, marks and preview read the terrain. Defending does not help, as in a current: ending a turn is defending, so nobody could use one as a lift otherwise |
 | D157 | How deep somebody has sunk is a number of their squad (`sunk`, save version 23), and pulling somebody out is a command of its own (`rescueSquad`), not an ability | It counts turns, so the ground alone cannot tell it. Everybody can pull, or a place with quicksand would need an army made for it. The two of them agree on one place by a fixed rule, so there is one target and one tap |
+| D158 | A seesaw also throws whoever defends; only the `steady` stay (reverses that part of D148) | Ending a turn is defending, so whoever waited on their end never flew, and nothing at all happened. The same as D156 |
 
 ## 16. Open questions for the maintainer
 

@@ -74,11 +74,15 @@ test("over a hole they are lost, and with the last one the battle is over", () =
   assert.equal(battle.winner, "attacker");
 });
 
-test("whoever defends stays", () => {
+test("whoever has waited there flies as well, though ending a turn is defending", () => {
   const state = start(at("welder", 4, 2));
   assert.ok(state.battle);
   const squads = state.battle.squads.map((one) => (one.id === "d1" ? { ...one, defending: true } : one));
-  assert.equal(checked(changed(state, {}, { squads }), step).placeOf("d1"), key(4, 2));
+  assert.equal(checked(changed(state, {}, { squads }), step).placeOf("d1"), key(7, 2));
+});
+
+test("only whoever is steady stays", () => {
+  assert.equal(checked(start(at("hulk", 4, 2)), step).placeOf("d1"), key(4, 2));
 });
 
 test("with nobody on the other end nothing happens, and passing by does nothing", () => {

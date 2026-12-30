@@ -3,10 +3,9 @@
 import type { BattleEvent } from "../commands.ts";
 import { CLIFF } from "../ground.ts";
 import { type Hex, hexKey, neighbours, sameHex } from "../hex.ts";
-import { moveCostOf, type Rules, terrainDef } from "../rules.ts";
+import { moveCostOf, type Rules, terrainDef, unitDef } from "../rules.ts";
 import { canLand, landed, plunge } from "./shove.ts";
 import { type BattleState, changeSquad, heightAt, isStanding, type SquadId } from "./state.ts";
-import { holdsOut } from "./wind.ts";
 
 type Step = { readonly battle: BattleState; readonly events: readonly BattleEvent[] };
 
@@ -23,7 +22,8 @@ export function toss(rules: Rules, before: BattleState, by: SquadId, hex: Hex): 
   const from = otherEnd(rules, before, hex);
   const far = terrainDef(rules, before.board[hexKey(hex)]?.terrain ?? "").tosses ?? 0;
   const target = from && before.squads.find((one) => isStanding(one) && sameHex(one.hex, from));
-  if (!target || target.id === by || holdsOut(rules, target)) return none;
+  // To defend does not help, as with a geyser: whoever waits there for somebody has always defended, and nothing would ever happen
+  if (!target || target.id === by || unitDef(rules, target.unit).steady) return none;
   for (let steps = far; steps > 0; steps--) {
     const to = { q: from.q + (from.q - hex.q) * steps, r: from.r + (from.r - hex.r) * steps };
     const field = before.board[hexKey(to)];
