@@ -456,6 +456,8 @@ export const en = {
     "Avalanches: if something blows up beside a snowy slope, or a gong is struck there, it comes down. The snow hurts everybody in the direction of the arrows and takes them along, your own as well. Whoever defends stays.",
   "ladder.floats":
     "Rafts: after each round they drift a little over the deep water in the direction of the arrows, with everybody and everything on them, and turn around at the shore. Whoever is shoved into the water is lost.",
+  "ladder.spouts":
+    "Geysers: they are still for a round and boil in the next one, and when that ends they throw whoever is on them onto the next hex, the way the arrow points, up a cliff or over an edge as well. Defending does not help.",
   "ladder.rides":
     "Carts: whoever stands beside one can push it away instead of attacking. It follows the rails, hits everybody on them and shoves them before it, your own as well. Whoever defends stops it.",
   "ladder.swarms":
@@ -867,6 +869,10 @@ export const en = {
     "Snowy slope: a blast or a gong nearby, and it comes down, up to {hexes} hexes far in the direction of the arrows. Everybody on it and below it loses {harm} health and is taken along, unless they defend. It leaves: {terrain}.",
   "field.floats":
     "Raft: after each round it drifts up to {hexes} hexes in the direction of the arrow and takes along whoever stands on it. At the shore it turns around.",
+  "field.spouts":
+    "Geyser: still quiet. It boils in the next round, and when that ends it throws whoever is on it onto the next hex, the way the arrow points.",
+  "field.spoutsNow":
+    "Geyser: it is boiling. When this round ends it throws whoever is on it onto the next hex, the way the arrow points, up a cliff or over an edge as well. Defending does not help.",
   "field.burns": "It burns: fire destroys all of it that hangs together, and all around it burns too.",
   "field.omen": "Target of {squad}: a blow comes down here when their next turn begins (attack {attack}).",
   "field.wet": "Water: nothing burns here, and lightning runs through all of it.",
@@ -1070,6 +1076,8 @@ export const en = {
   "event.lightShone": "The beam of light burns",
   "event.snowSlid": "An avalanche comes down, {hexes} hexes",
   "event.raftsDrifted": "The rafts drift on",
+  "event.spoutsBlew": "The geysers blow",
+  "event.spoutsBoil": "The geysers begin to boil",
   "event.ringSpun": "{squad} turns: {obstacle}",
   "event.boomSounded": "{squad} strikes: {obstacle}",
   "event.boomPulled": "{squad} wakes: {obstacle}",

@@ -2,6 +2,11 @@
 
 What changes for players, newest version first.
 
+## Unreleased
+
+- **Geysers:** they are still for a round and boil in the next one, and when that ends they throw whoever is on them onto the next hex, the way the arrow points: up a cliff, or over an edge. Defending does not help.
+- **The geyser field**, a new place in free battles and in some battles of the league, and a lesson, "Going up".
+
 ## 1.13.1 – 2026-12-30
 
 - **Back from another app:** the ground is no longer black when you return to the game after a while.

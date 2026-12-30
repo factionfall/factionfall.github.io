@@ -18,6 +18,7 @@ import { withoutWall, withWall } from "../core/battle/raise.ts";
 import { afterReserves } from "../core/battle/reserves.ts";
 import type { Changed } from "../core/battle/rhythm.ts";
 import { afterSpin } from "../core/battle/spin.ts";
+import { afterSpouts } from "../core/battle/spout.ts";
 import { type BattleState, changeSquad, findSquad, type Side, type SquadId } from "../core/battle/state.ts";
 import { afterLosing } from "../core/battle/stun.ts";
 import { faded, withSummoned } from "../core/battle/summon.ts";
@@ -133,6 +134,8 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
       return afterDrift(battle, event);
     case "mirrorTurned":
       return { ...battle, obstacles: { ...battle.obstacles, [hexKey(event.hex)]: event.leaves } };
+    case "spoutsBlew":
+      return afterSpouts(battle, event);
     case "ringSpun":
       return afterSpin(battle, event);
     case "boomSounded":

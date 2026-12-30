@@ -28,6 +28,7 @@ import { awaits, callReserves } from "./reserves.ts";
 import { retreat, retreatRefusal } from "./retreat.ts";
 import { turnGround } from "./rhythm.ts";
 import { castSpell, spellTargets } from "./spells.ts";
+import { blowSpouts } from "./spout.ts";
 import { growGround } from "./spreading.ts";
 import {
   type BattleState,
@@ -244,7 +245,16 @@ function nextTurn(
         return { ok: true, battle: { ...battle, winner: "defender" }, events };
       }
       // Before points are counted: whoever is gone holds nothing
-      for (const happens of [fallStones, shine, turnGround, growGround, driftRafts, blow, rollIn]) {
+      for (const happens of [
+        fallStones,
+        shine,
+        turnGround,
+        growGround,
+        driftRafts,
+        blowSpouts,
+        blow,
+        rollIn,
+      ]) {
         const done = happens(rules, battle);
         if (done.events.length === 0) continue;
         const cracked = settle(rules, battle, done.battle);

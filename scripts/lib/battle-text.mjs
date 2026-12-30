@@ -182,6 +182,8 @@ export function eventText(event) {
       return `${event.squad} opens ${event.obstacle} on ${place(event.hex)}: ${JSON.stringify(event.loot)}`;
     case "captiveFreed":
       return `${event.squad} frees ${event.freed.unit} from ${event.obstacle} on ${place(event.hex)}`;
+    case "spoutsBlew":
+      return `geysers: ${event.hexes.map(place).join(" ") || "none"}${event.moves.map(({ id, from, to }) => `, ${id} ${place(from)} > ${place(to)}`).join("")}`;
     case "raftsDrifted":
       return `rafts drift: ${event.moves.map(({ from, to }) => `${place(from)} > ${place(to)}`).join(", ")}`;
     case "snowSlid":

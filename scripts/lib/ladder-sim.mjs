@@ -301,10 +301,11 @@ export function boardText(rules, { board, obstacles, squads, goal }) {
     hangs,
     slips,
     floats,
+    spouts,
   }) =>
     moveCost === null
       ? "x"
-      : flows || slips || floats
+      : flows || slips || floats || spouts
         ? ">"
         : tosses || hangs
           ? "_"

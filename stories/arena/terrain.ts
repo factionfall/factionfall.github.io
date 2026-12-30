@@ -75,6 +75,11 @@ export const terrain = [
   },
   // Over a chasm, and only two ropes hold it: a short cut for whoever trusts everybody near its posts
   { id: "rope-bridge", moveCost: 1, hangs: "abyss" },
+  // One round still, one round boiling, then it throws. Only one hex, but nobody can defend against it, and the round is theirs to use
+  { id: "geyser-east", moveCost: 1, spouts: { to: 0, next: "geyser-east-hot" } },
+  { id: "geyser-east-hot", moveCost: 1, spouts: { to: 0, next: "geyser-east", blows: true } },
+  { id: "geyser-west", moveCost: 1, spouts: { to: 3, next: "geyser-west-hot" } },
+  { id: "geyser-west-hot", moveCost: 1, spouts: { to: 3, next: "geyser-west", blows: true } },
   // Where a stone has come down: slow, but whoever crouches in it is harder to hit
   { id: "crater", moveCost: 2, cover: 25 },
   // Where the arena closes in (`closing` in arenas.ts)

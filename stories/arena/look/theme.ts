@@ -121,6 +121,11 @@ export const theme = {
     graves: { fill: "#4f6b5c", line: "#a9d8c4", texture: "stones", surface: "clumps" },
     abyss: { fill: "#0c111c", line: "#05070c" },
     "deep-water": { fill: "#16466e", line: "#5aa6d0", texture: "ripples", shiny: true },
+    "geyser-east": { fill: "#8fb8b4", line: "#f4ffff", texture: "stones", other: "#d8c8a8" },
+    "geyser-west": { fill: "#8fb8b4", line: "#f4ffff", texture: "stones", other: "#d8c8a8" },
+    // Everybody has to see which ones are next
+    "geyser-east-hot": { fill: "#e88a4a", line: "#c81e1e", texture: "cracks", other: "#f4d8a0" },
+    "geyser-west-hot": { fill: "#e88a4a", line: "#c81e1e", texture: "cracks", other: "#f4d8a0" },
     "raft-east": { fill: "#b07c44", line: "#fff4c8", other: "#96683a" },
     "raft-west": { fill: "#b07c44", line: "#fff4c8", other: "#96683a" },
   },

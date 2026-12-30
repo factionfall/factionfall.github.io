@@ -469,6 +469,8 @@ export const de = {
     "Lawinen: Explodiert neben einem Schneehang etwas oder schlägt dort ein Gong, geht er ab. Der Schnee verletzt alle in Pfeilrichtung und reißt sie mit, auch eigene. Wer verteidigt, bleibt stehen.",
   "ladder.floats":
     "Flöße: Nach jeder Runde treiben sie ein Stück in Pfeilrichtung über das tiefe Wasser, mit allen und allem darauf, und am Ufer kehren sie um. Wer ins Wasser gestoßen wird, ist verloren.",
+  "ladder.spouts":
+    "Geysire: Eine Runde lang sind sie still, in der nächsten brodeln sie, und wenn die endet, werfen sie jeden darauf in Pfeilrichtung aufs nächste Hex, auch eine Klippe hinauf oder in den Abgrund. Verteidigen hilft nicht.",
   "ladder.rides":
     "Loren: Wer daneben steht, kann eine von sich weg anschieben, statt anzugreifen. Sie folgt den Schienen, trifft alle darauf und schiebt sie vor sich her, auch eigene. Wer verteidigt, hält sie auf.",
   "ladder.swarms":
@@ -882,6 +884,10 @@ export const de = {
     "Schneehang: Eine Explosion oder ein Gong in der Nähe, und er geht bis zu {hexes} Hex weit in Pfeilrichtung ab. Alle darauf und darunter verlieren {harm} Leben und werden mitgerissen, außer wer verteidigt. Zurück bleibt: {terrain}.",
   "field.floats":
     "Floß: Treibt nach jeder Runde bis zu {hexes} Hex weit in Pfeilrichtung und nimmt alle mit, die darauf stehen. Am Ufer kehrt es um.",
+  "field.spouts":
+    "Geysir: Noch still. In der nächsten Runde brodelt er, und wenn die endet, wirft er jeden darauf in Pfeilrichtung aufs nächste Hex.",
+  "field.spoutsNow":
+    "Geysir: Er brodelt. Endet diese Runde, wirft er jeden darauf in Pfeilrichtung aufs nächste Hex, auch eine Klippe hinauf oder in den Abgrund. Verteidigen hilft nicht.",
   "field.burns": "Brennt: Feuer vernichtet alles, was zusammenhängt, und ringsum brennt es mit.",
   "field.omen": "Ziel von {squad}: Mit dessen nächstem Zug schlägt es hier ein (Angriff {attack}).",
   "field.wet": "Wasser: Hier brennt nichts, und ein Blitz läuft durch die ganze Wasserfläche.",
@@ -1091,6 +1097,8 @@ export const de = {
   "event.lightShone": "Der Lichtstrahl brennt",
   "event.snowSlid": "Eine Lawine geht ab, {hexes} Hex",
   "event.raftsDrifted": "Die Flöße treiben weiter",
+  "event.spoutsBlew": "Die Geysire brechen aus",
+  "event.spoutsBoil": "Die Geysire brodeln",
   "event.ringSpun": "{squad} dreht: {obstacle}",
   "event.boomSounded": "{squad} schlägt: {obstacle}",
   "event.boomPulled": "{squad} weckt: {obstacle}",

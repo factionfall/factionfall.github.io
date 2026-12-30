@@ -1,8 +1,9 @@
 // What the ground may do to whoever stays there until the enemy's next turn: bridges that are cut loose, snow that comes down
-// (ARCHITECTURE §6), and where rafts take somebody. The search sees only the next enemy, and any of them can get to the post or the gong.
+// (ARCHITECTURE §6), geysers that blow, and where those and rafts take somebody. The search sees only the next enemy, and any of them can get to the post or the gong.
 import { letGo } from "../../core/battle/avalanche.ts";
 import { heldBy } from "../../core/battle/bridge.ts";
 import { driftOn } from "../../core/battle/raft.ts";
+import { blowSpouts, spoutingAt } from "../../core/battle/spout.ts";
 import {
   type BattleState,
   findSquad,
@@ -16,7 +17,12 @@ import { obstacleDef, type Rules, terrainDef } from "../../core/rules.ts";
 
 type Speed = (unit: string) => number;
 
-type Kinds = { readonly hangs: boolean; readonly slips: boolean; readonly floats: boolean };
+type Kinds = {
+  readonly hangs: boolean;
+  readonly slips: boolean;
+  readonly floats: boolean;
+  readonly blows: boolean;
+};
 /** Asked for every state that is looked at, and most boards have none of them. */
 const known = new WeakMap<BattleState["board"], Kinds>();
 function kindsOn(rules: Rules, board: BattleState["board"]) {
@@ -29,6 +35,7 @@ function kindsOn(rules: Rules, board: BattleState["board"]) {
     hangs: ground.some(({ hangs }) => hangs !== undefined),
     slips: ground.some(({ slips }) => slips !== undefined),
     floats: ground.some(({ floats }) => floats !== undefined),
+    blows: ground.some(({ spouts }) => spouts?.blows),
   };
   known.set(board, kinds);
   return kinds;
@@ -37,8 +44,8 @@ function kindsOn(rules: Rules, board: BattleState["board"]) {
 /** Health and shield that squads would lose if an enemy went and did it. Who is not in here has nothing to fear. */
 export function perils(rules: Rules, battle: BattleState, speedOf: Speed): ReadonlyMap<SquadId, number> {
   const harms = new Map<SquadId, number>();
-  const { hangs, slips } = kindsOn(rules, battle.board);
-  if (!hangs && !slips) return harms;
+  const { hangs, slips, blows } = kindsOn(rules, battle.board);
+  if (!hangs && !slips && !blows) return harms;
   const standing = battle.squads.filter(isStanding);
   // As the crow flies, which is good enough for a risk
   const comers = (hex: Hex): readonly Side[] => [
@@ -74,17 +81,35 @@ export function perils(rules: Rules, battle: BattleState, speedOf: Speed): Reado
       });
     }
   }
+  // Nobody has to come for it
+  if (blows && isOnSpout(rules, battle)) {
+    const after = blowSpouts(rules, battle).battle;
+    for (const { id, health, shield } of standing) {
+      const then = findSquad(after, id);
+      const loss = health + shield - (then ? then.health + then.shield : 0);
+      if (loss > 0) harms.set(id, Math.max(harms.get(id) ?? 0, loss));
+    }
+  }
   return harms;
 }
 
-/** Where rafts carry everybody on them at the end of the round. */
+function isOnSpout(rules: Rules, battle: BattleState): boolean {
+  const places = new Set(spoutingAt(rules, battle).map(hexKey));
+  return battle.squads.some((squad) => isStanding(squad) && places.has(hexKey(squad.hex)));
+}
+
+/** Where rafts carry and geysers throw everybody on them at the end of the round. */
 export function landings(rules: Rules, battle: BattleState): ReadonlyMap<HexKey, Hex> | null {
-  if (!kindsOn(rules, battle.board).floats) return null;
-  const drift = driftOn(rules, battle);
+  const { floats, blows } = kindsOn(rules, battle.board);
+  if (blows && isOnSpout(rules, battle)) {
+    const [blown] = blowSpouts(rules, battle).events;
+    if (blown?.type === "spoutsBlew") return new Map(blown.moves.map(({ from, to }) => [hexKey(from), to]));
+  }
+  const drift = floats ? driftOn(rules, battle) : null;
   return drift && new Map(drift.moves.map(({ from, to }) => [hexKey(from), to]));
 }
 
-/** How much closer to the enemies a raft brings a squad that stays on it. Never less than 0: it comes back. */
+/** How much closer to the enemies a raft or a geyser brings a squad that stays on it. Never less than 0: a raft comes back. */
 export function nearer(standing: readonly Squad[], { hex, side }: Squad, to: Hex | undefined): number {
   if (!to) return 0;
   const from = (place: Hex) =>

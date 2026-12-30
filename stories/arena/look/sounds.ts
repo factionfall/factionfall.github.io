@@ -80,6 +80,8 @@ const leaders: Readonly<Record<string, SoundDefs>> = {
   "demons.ember": beast,
 };
 
+const gush = takes("poison", 2, 120);
+
 export const sounds = {
   cues: {
     step: takes("step", 4, 28),
@@ -113,5 +115,7 @@ export const sounds = {
     ),
     ...asBefore(kinds),
     ...leaders,
+    // Hot water and no powder
+    ...{ "geyser-east-hot": { burst: gush }, "geyser-west-hot": { burst: gush } },
   },
 } satisfies SoundsLook;

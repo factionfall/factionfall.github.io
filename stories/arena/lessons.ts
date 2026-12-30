@@ -373,6 +373,18 @@ export const maps = [
       "g0 g0 g0 y0 y0 y0 y0 g0 g0 g0",
     ],
   },
+  // Nobody climbs up there. Those at the foot of it take turns: one boils while the others are still
+  {
+    id: "drill-geyser",
+    legend: { g: legend.g, v: "geyser-east", h: "geyser-east-hot" },
+    rows: [
+      "g0 g0 g0 g0 g2 g2 g2 g2 g2",
+      "g0 g0 g0 v0 g2 g2 g2 g2 g2",
+      "g0 g0 g0 h0 g2 g2 g2 g2 g2",
+      "g0 g0 g0 v0 g2 g2 g2 g2 g2",
+      "g0 g0 g0 g0 g2 g2 g2 g2 g2",
+    ],
+  },
   // The light goes up and away, until somebody turns the mirror
   {
     id: "drill-lamp",
@@ -1635,6 +1647,22 @@ export const lessons = [
     defender: {
       faction: "orcs",
       squads: [at("orcs.brawler", 8, 1), at("orcs.brawler", 8, 2), at("orcs.brawler", 8, 3)],
+    },
+  },
+  {
+    ...{ id: "going-up", map: "drill-geyser", practice: true },
+    attacker: {
+      faction: "dwarves",
+      squads: [
+        at("dwarves.axeman", 2, 1),
+        at("dwarves.axeman", 2, 2),
+        at("dwarves.axeman", 2, 3),
+        at("dwarves.axeman", 1, 2),
+      ],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [at("orcs.brawler", 7, 1), at("orcs.brawler", 7, 2), at("orcs.brawler", 7, 3)],
     },
   },
   {

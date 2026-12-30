@@ -283,6 +283,22 @@ function checkValues(pack) {
     if (moveCost === null || Object.keys(more).length > 0)
       problems.push(`terrain.${id}: a raft does nothing else, and everybody can enter it`);
   }
+  for (const { id, moveCost, spouts, cover: _, ...more } of terrain) {
+    if (!spouts) continue;
+    const { to, next } = spouts;
+    if (!(to >= 0 && to < 6) || !Number.isSafeInteger(to)) problems.push(`terrain.${id}: throws to ${to}`);
+    // Round and round, and the arrow stays as it is
+    const cycle = [id];
+    for (let one = next; one !== id && cycle.length <= terrain.length; ) {
+      cycle.push(one);
+      one = terrain.find((other) => other.id === one)?.spouts?.next;
+    }
+    const kinds = cycle.map((one) => terrain.find((other) => other.id === one)?.spouts);
+    if (cycle.length < 2 || kinds.some((one) => one?.to !== to) || !kinds.some((one) => one?.blows))
+      problems.push(`terrain.${id}: "${next}" does not lead back to it, never blows or points elsewhere`);
+    if (moveCost === null || Object.keys(more).length > 0)
+      problems.push(`terrain.${id}: a geyser does nothing else, and everybody can enter it`);
+  }
   for (const { id, moveCost, chasm } of terrain) {
     if (chasm && moveCost !== null) problems.push(`terrain.${id}: a chasm needs the moveCost null`);
   }
@@ -1032,7 +1048,8 @@ function checkBoard(board, pack) {
   if (!cost(ground)) problems.push(`${at}: nobody can stand on "${ground}"`);
   // A dry bed is as good as the current that it will be
   const groundOf = (id) => pack.terrain.find((terrain) => terrain.id === id);
-  const flowsOf = (id) => groundOf(id)?.slips ?? groundOf(groundOf(id)?.fills ?? id)?.flows;
+  const flowsOf = (id) =>
+    groundOf(id)?.slips ?? groundOf(id)?.spouts ?? groundOf(groundOf(id)?.fills ?? id)?.flows;
   for (const feature of features) {
     const { terrain, obstacle, height, turned, carries, count, size = [1, 1], columns: where } = feature;
     if (feature.stamp) {
@@ -1943,7 +1960,7 @@ function checkEffects(pack, kit) {
   } = effects;
   const known = [...pack.units, ...pack.heroes].map(({ id }) => id);
   // What bursts by itself may look different, too
-  const bursting = (pack.obstacles ?? []).filter(({ blast }) => blast).map(({ id }) => id);
+  const bursting = burstingIn(pack);
   for (const id of [...Object.keys(units), ...Object.keys(shots)]) {
     if (!known.includes(id) && !(units[id] && bursting.includes(id)))
       problems.push(`effects: "${id}" is no unit`);
@@ -1969,6 +1986,12 @@ function checkEffects(pack, kit) {
   return problems;
 }
 
+/** Things and ground that go off by themselves. */
+const burstingIn = ({ obstacles = [], terrain }) =>
+  [...obstacles.filter(({ blast }) => blast), ...terrain.filter(({ spouts }) => spouts?.blows)].map(
+    ({ id }) => id,
+  );
+
 function checkSounds(pack, dir) {
   const { sounds = { cues: {} }, music = {} } = pack.look;
   const problems = [];
@@ -1979,7 +2002,8 @@ function checkSounds(pack, dir) {
   }
   const units = [...pack.units, ...pack.heroes].map(({ id }) => id);
   for (const id of Object.keys(sounds.units ?? {})) {
-    if (!units.includes(id)) problems.push(`sounds.units: "${id}" is no unit`);
+    if (!units.includes(id) && !burstingIn(pack).includes(id))
+      problems.push(`sounds.units: "${id}" is no unit`);
   }
   const groups = { cues: sounds.cues, ...sounds.units };
   for (const [group, defs] of Object.entries(groups)) {

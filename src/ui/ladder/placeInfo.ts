@@ -76,6 +76,7 @@ export function placeInfo(
     ...THINGS.flatMap(([key, is]) => (thing(is) ? [t(key)] : [])),
     ...(ground(({ tosses }) => tosses) ? [t("ladder.tosses")] : []),
     ...(ground(({ slips }) => slips) ? [t("ladder.slips")] : []),
+    ...(ground(({ spouts }) => spouts) ? [t("ladder.spouts")] : []),
     ...(ground(({ floats }) => floats) ? [t("ladder.floats")] : []),
     ...(ground(({ grants }) => grants) ? [t("ladder.grants")] : []),
     ...(fierce?.fierce

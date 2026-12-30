@@ -99,7 +99,12 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
         const wet = name === "raft" && column > 1 && column < 7 && row > 0;
         const raft = wet && pack.terrain.find(({ floats }) => floats?.to === 0);
         const afloat = wet && (column < 4 && row < 3 ? raft.id : raft.floats.over);
+        const onGeyser = name === "geyser" && row === 2 && (column === 2 || column === 3);
+        const geyser =
+          onGeyser &&
+          pack.terrain.find(({ spouts }) => spouts?.to === 0 && !spouts.blows === (column === 2)).id;
         const special =
+          geyser ||
           afloat ||
           seesaw ||
           (snowy && pack.terrain.find((one) => one[snowy]).id) ||
@@ -319,6 +324,17 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
             leaves: glass?.mirrors.next,
           },
           hexes: [fromOffset(3, 3)],
+        },
+      ],
+      geyser: [
+        {
+          type: "spoutsBlew",
+          hexes: [fromOffset(3, 2)],
+          changed: [2, 3].map((column) => ({
+            hex: fromOffset(column, 2),
+            to: pack.terrain.find(({ spouts }) => spouts?.to === 0 && !spouts.blows === (column === 3)).id,
+          })),
+          moves: [{ id: "d1", from: goal, to: fromOffset(4, 2) }],
         },
       ],
       raft: [

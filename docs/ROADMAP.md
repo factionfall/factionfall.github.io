@@ -348,7 +348,10 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] The AI knows what bridges and slopes can cost and where rafts go, and all six factions once more: nothing to change
 - [x] Black ground after the game was in the background for a while, reported by the maintainer (D155)
 - [x] Room in the code: 324 of 350 KB, 345 before (D154). A new rule now counts once instead of twice
-- [ ] Dark elves in the misty moor: they win 20 % there. Ask first: does a place have to be fair for everybody?
+- [x] Dark elves in the misty moor win 20 % there. Decided by the maintainer on 2026-12-30: it stays, a place need not suit everybody
+- [x] Geysers (D156), the geyser field and a lesson. Chosen by the maintainer on 2026-12-30. No puzzle: they blow once a round is over, which a puzzle does not have
+- [ ] Quicksand: whoever ends a turn in it sinks, slower at first, then stuck, then lost, and a friend beside them can pull them out. With a place and a lesson. Chosen by the maintainer on 2026-12-30
+- [ ] Plans and laws with geysers and quicksand
 
 **Exit:** does the maintainer want to play one more battle after each battle?
 

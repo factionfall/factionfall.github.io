@@ -57,6 +57,10 @@ export const de = {
   "terrain.deep-water": "Tiefes Wasser",
   "terrain.raft-east": "Floß",
   "terrain.raft-west": "Floß",
+  "terrain.geyser-east": "Geysir",
+  "terrain.geyser-east-hot": "Brodelnder Geysir",
+  "terrain.geyser-west": "Geysir",
+  "terrain.geyser-west-hot": "Brodelnder Geysir",
   "obstacle.boulder": "Rollstein",
   "obstacle.storm-jar": "Blitzkrug",
   "obstacle.cauldron": "Giftkessel",
@@ -170,6 +174,7 @@ export const de = {
   "map.gorge": "Die Schlucht",
   "map.snow-slope": "Der Schneehang",
   "map.raft-lake": "Der See mit den Flößen",
+  "map.geyser-field": "Das Geysirfeld",
   "map.mirror-hall": "Der Spiegelsaal",
   "map.runes": "Das Runenfeld",
   "map.quarry": "Der Steinbruch",
@@ -258,6 +263,7 @@ export const de = {
   "map.drill-ropes": "Der Steg",
   "map.drill-slope": "Unter dem Hang",
   "map.drill-ferry": "Das Floß",
+  "map.drill-geyser": "Der Geysir",
   "map.drill-lamp": "Die Lampe",
   "map.drill-cage": "Der Kerkerhof",
   "map.drill-fence": "Der Holzzaun",
@@ -325,6 +331,9 @@ export const de = {
   "battle.snowed-under": "Unter Schnee",
   "battle.snowed-under.lesson":
     "Über dem Weg liegt loser Schnee, die Pfeile zeigen, wohin er rutscht. Schlag den Gong, wenn die Orks darunter sind: Die Lawine reißt sie mit, bis über die Kante.",
+  "battle.going-up": "Aufwärts",
+  "battle.going-up.lesson":
+    "Zu Fuß kommt niemand auf das Plateau. Die Geysire davor sind eine Runde lang still und brodeln in der nächsten (orange). Wer am Ende dieser Runde darauf steht, fliegt in Pfeilrichtung, hier nach oben. Stell deine Zwerge rechtzeitig darauf.",
   "battle.all-ashore": "Alle an Land",
   "battle.all-ashore.lesson":
     "Auf die andere Seite kommt nur das Floß. Stell dich darauf und beende den Zug: Nach jeder Runde treibt es zwei Hex weiter, mit allen darauf. Wer ins Wasser gestoßen wird, ist verloren.",

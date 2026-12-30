@@ -225,6 +225,8 @@ export function eventText(
           terrain: terrain(event.to),
         },
       );
+    case "spoutsBlew":
+      return t(event.hexes.length > 0 ? "event.spoutsBlew" : "event.spoutsBoil");
     case "raftsDrifted":
       return t("event.raftsDrifted");
     case "snowSlid":

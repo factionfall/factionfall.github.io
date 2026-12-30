@@ -14,6 +14,7 @@ import { omensOf } from "./core/battle/omen.ts";
 import { reachOf } from "./core/battle/reach.ts";
 import { everybody, landingsOf } from "./core/battle/reserves.ts";
 import { turningAt } from "./core/battle/rhythm.ts";
+import { spoutingAt } from "./core/battle/spout.ts";
 import { growingAt } from "./core/battle/spreading.ts";
 import { findSquad, isStanding, type Side } from "./core/battle/state.ts";
 import { strikesAt } from "./core/battle/strikes.ts";
@@ -216,6 +217,7 @@ export function openBattle(
         : [
             ...ringAt(story, battle, battle.round + 1),
             ...strikesAt(battle, battle.round),
+            ...spoutingAt(story, battle),
             ...raysOf(story, battle).flatMap(({ way }) => way),
             ...omensOf(story, battle).flatMap(({ hexes }) => hexes),
             ...turningAt(story, battle, battle.round).map(({ hex: turning }) => turning),

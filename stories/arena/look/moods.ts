@@ -270,6 +270,13 @@ const places = {
     sky: { above: "#9ccbe4", side: "#f0e4d0", below: "#4a5c4c", strength: 114 },
     air: [{ ...pollen, colours: ["#ffffff", "#e8f6d8"] }],
   },
+  // Cold air over warm ground, and everything steams
+  "geyser-field": {
+    ...{ background: "#26384a", haze: "#d8e8ec" },
+    sun: { colour: "#ffe8c8", from: [-14, 22, -10], strength: 106 },
+    sky: { above: "#a0c4dc", side: "#f0e0d0", below: "#5c5a4c", strength: 114 },
+    air: [{ ...pollen, colours: ["#ffffff", "#e0ecf0"] }],
+  },
   // High up in the wind, and clouds below the bridges
   gorge: {
     ...{ background: "#22304a", haze: "#c8d8f0" },
@@ -373,6 +380,7 @@ const lent = {
     "drill-hives": places["bee-garden"],
   },
   ...{ "drill-ropes": places.gorge, "drill-slope": places["snow-slope"] },
+  "drill-geyser": places["geyser-field"],
   ...{ "drill-ferry": places["raft-lake"], "drill-lamp": places["mirror-hall"] },
   ...{ "drill-cage": places.dungeon, "drill-fence": places.moor },
   ...{ "drill-range": places.arsenal, "drill-thorns": places.garden },

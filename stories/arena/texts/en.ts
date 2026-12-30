@@ -57,6 +57,10 @@ export const en = {
   "terrain.deep-water": "Deep water",
   "terrain.raft-east": "Raft",
   "terrain.raft-west": "Raft",
+  "terrain.geyser-east": "Geyser",
+  "terrain.geyser-east-hot": "Boiling geyser",
+  "terrain.geyser-west": "Geyser",
+  "terrain.geyser-west-hot": "Boiling geyser",
   "obstacle.boulder": "Boulder",
   "obstacle.storm-jar": "Storm jar",
   "obstacle.cauldron": "Poison cauldron",
@@ -169,6 +173,7 @@ export const en = {
   "map.gorge": "The gorge",
   "map.snow-slope": "The snowy slope",
   "map.raft-lake": "The lake with the rafts",
+  "map.geyser-field": "The geyser field",
   "map.mirror-hall": "The hall of mirrors",
   "map.runes": "The field of runes",
   "map.quarry": "The quarry",
@@ -257,6 +262,7 @@ export const en = {
   "map.drill-ropes": "The footbridge",
   "map.drill-slope": "Below the slope",
   "map.drill-ferry": "The raft",
+  "map.drill-geyser": "The geyser",
   "map.drill-lamp": "The lamp",
   "map.drill-cage": "The dungeon yard",
   "map.drill-fence": "The wooden fence",
@@ -324,6 +330,9 @@ export const en = {
   "battle.snowed-under": "Snowed under",
   "battle.snowed-under.lesson":
     "Above the way lies loose snow, and the arrows show where it will slide. Strike the gong when the orcs are below it: the avalanche takes them along, over the edge.",
+  "battle.going-up": "Going up",
+  "battle.going-up.lesson":
+    "Nobody gets up to the plateau on foot. The geysers in front of it are still for a round and boil in the next one (orange). Whoever is on one when that round ends flies the way its arrow points, which is up here. Put your dwarves on them in time.",
   "battle.all-ashore": "All ashore",
   "battle.all-ashore.lesson":
     "Only the raft gets to the other side. Stand on it and end the turn: after each round it drifts two hexes further, with everybody on it. Whoever is shoved into the water is lost.",

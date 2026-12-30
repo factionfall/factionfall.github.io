@@ -270,6 +270,11 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
       ))
         add("block", IMPACT, null, hex);
       return;
+    case "spoutsBlew":
+      for (const hex of event.hexes)
+        add("burst", 0, null, hex, undefined, before.board[hexKey(hex)]?.terrain);
+      for (const { to } of event.moves) add("step", 0.95, null, to);
+      return;
     case "raftsDrifted":
       for (const { from } of event.moves.slice(0, 2)) add("roll", 0, null, from);
       return;

@@ -110,6 +110,10 @@ export type TerrainDef = {
     readonly over: string;
     readonly back: string;
   };
+  // A geyser: after each round it becomes `next`, so a few kinds of ground make a rhythm that everybody can count. What `blows` throws whoever
+  // stands on it at that moment onto the next hex to one side (`to` as for `flows`), up a cliff as well. Over a chasm they are lost. Whoever
+  // is `steady` or has no room there stays, but not whoever only defends. It does nothing else, and not with moveCost null
+  readonly spouts?: { readonly to: number; readonly next: string; readonly blows?: true };
   // Rails: whatever `rides` follows them, as long as the next hex of them lies ahead, straight on or half a turn of 60 degrees
   // to either side. Everybody can stand on them, and they do nothing else
   readonly guides?: true;

@@ -249,6 +249,7 @@ function durationOf(event: BattleEvent): number {
     case "lightShone":
     case "mirrorTurned":
     case "raftsDrifted":
+    case "spoutsBlew":
     case "snowSlid":
     case "omenFell":
     case "orderGiven":
@@ -457,6 +458,17 @@ export function frameOf(beat: Beat, time: number): Frame {
         for (const { id, hex } of before.squads.filter(isStanding)) {
           const move = event.moves.find(({ from }) => sameHex(from, hex));
           if (move) squads.set(id, { at: between(placeOf(hex), placeOf(move.to), eased(time)), alpha: 1 });
+        }
+        break;
+      case "spoutsBlew":
+        area.push(...event.hexes);
+        for (const { id, from, to } of event.moves) {
+          const way = between(placeOf(from), placeOf(to), eased(time));
+          squads.set(id, {
+            at: { ...way, height: way.height + 1.5 * ARC * 4 * time * (1 - time) },
+            alpha: 1,
+          });
+          acts.set(id, { clip: "hurt", time, towards: null });
         }
         break;
       case "ringSpun":

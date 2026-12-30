@@ -301,6 +301,13 @@ export type BattleEvent =
       readonly moves: readonly { readonly from: Hex; readonly to: Hex; readonly terrain: string }[];
       readonly left: readonly { readonly hex: Hex; readonly to: string }[];
     }
+  /** Geysers go on to what they are next (`changed`), and those that have boiled (`hexes`, maybe none) throw everybody in `moves` at once. */
+  | {
+      readonly type: "spoutsBlew";
+      readonly hexes: readonly Hex[];
+      readonly changed: readonly { readonly hex: Hex; readonly to: string }[];
+      readonly moves: readonly { readonly id: SquadId; readonly from: Hex; readonly to: Hex }[];
+    }
   /** Snow has come down: what the slope and the hexes below it are now. */
   | { readonly type: "snowSlid"; readonly changed: readonly { readonly hex: Hex; readonly to: string }[] }
   /** Bridges that hang no longer. Whoever was on them has fallen, which is told after it. */

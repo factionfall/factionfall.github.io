@@ -25,6 +25,33 @@ const foam: PuffDef[] = [
     ...{ from: [0.75, 0.08], along: 1.5 },
   },
 ];
+// What is still in a geyser, and what is about to come out of it
+const bubbles: PuffDef[] = [
+  {
+    ...{ many: 12, colours: ["#ffffff", "#e8f6ff", "#c8dce8"], size: [0.4, 1.1], lasts: 1100, thick: 50 },
+    ...{ from: [0.45, 0.1], out: 0.15, up: 1.3 },
+  },
+  {
+    ...{ many: 8, colours: ["#ffffff", "#a8e4f4"], size: [0.2, 0.12], lasts: 480 },
+    ...{ from: [0.4, 0.1], out: 0.4, up: 0.7, falls: 0.8 },
+  },
+];
+const wisps: PuffDef[] = [
+  {
+    ...{ many: 3, colours: ["#ffffff", "#dcecf0"], size: [0.25, 0.7], lasts: 2200, thick: 25 },
+    ...{ from: [0.3, 0.1], up: 0.9 },
+  },
+];
+const spout: PuffDef[] = [
+  {
+    ...{ many: 46, colours: ["#ffffff", "#c4ecfa", "#7cc4e0"], size: [0.55, 0.3], lasts: 460, during: 200 },
+    ...{ from: [0.3, 0.2], out: 0.7, up: 4.4, falls: 2.4 },
+  },
+  {
+    ...{ many: 14, colours: ["#ffffff", "#e4f0f4"], size: [0.7, 2], lasts: 640, thick: 45 },
+    ...{ from: [0.4, 0.2], out: 0.8, up: 2.6 },
+  },
+];
 const gate = (colours: readonly Colour[]): PuffDef[] => [
   {
     ...{ many: 16, colours, size: [0.32, 0.08], lasts: 1500, glows: true },
@@ -266,6 +293,7 @@ export const effects: EffectsLook = {
     ...asBefore(kinds),
     ...leaders,
     cauldron: { burst: venom },
+    ...{ "geyser-east-hot": { burst: spout }, "geyser-west-hot": { burst: spout } },
     "storm-jar": { burst: lightning },
     "frost-pot": { burst: frost },
     "oil-keg": { burst: oil },
@@ -355,6 +383,7 @@ export const effects: EffectsLook = {
   ],
   // Light that rises from the ring and turns: seen from every side that this is a way
   grounds: {
+    ...{ "geyser-east": wisps, "geyser-west": wisps, "geyser-east-hot": bubbles, "geyser-west-hot": bubbles },
     ...{ "stream-east": foam, "stream-west": foam, "stream-up": foam, "stream-down": foam },
     "moon-gate": gate(["#efe6ff", "#a184ff", "#5a3fd0"]),
     "sun-gate": gate(["#fff6d8", "#ffc04a", "#e0701e"]),

@@ -3,6 +3,7 @@ import type { Group, Object3D } from "three";
 import type { FieldMap } from "../core/map.ts";
 import type { TerrainDef } from "../story/types.ts";
 import { arrowsOf, type Flows, gustArrows } from "./currents.ts";
+import { geysersOf } from "./geysers.ts";
 import { groundOf, type Look } from "./ground.ts";
 import { bridgesOf } from "./hanging.ts";
 import { type Rafts, raftsOf } from "./rafts.ts";
@@ -22,6 +23,8 @@ export type Kinds = {
   readonly seesaws: ReadonlySet<string>;
   /** Snow that can come down, and which way. */
   readonly slopes: Flows;
+  /** Where they throw somebody. */
+  readonly geysers: Flows;
   /** Planks and ropes over a chasm. */
   readonly hanging: ReadonlySet<string>;
   /** Logs on deep water. */
@@ -45,6 +48,7 @@ export function kindsOf(terrain: readonly TerrainDef[]): Kinds {
     rails: idsOf(({ guides }) => guides),
     seesaws: idsOf(({ tosses }) => tosses),
     slopes: new Map(terrain.flatMap(({ id, slips }) => (slips ? [[id, slips.to]] : []))),
+    geysers: new Map(terrain.flatMap(({ id, spouts }) => (spouts ? [[id, spouts.to]] : []))),
     hanging: idsOf(({ hangs }) => hangs),
     rafts: new Map(terrain.flatMap(({ id, floats }) => (floats ? [[id, floats]] : []))),
   };
@@ -57,7 +61,7 @@ export const AFLOAT = "afloat";
 
 /** `gust`: where the wind blows to at the end of the round. Null: it is calm. */
 export function floorOf(fields: FieldMap, look: Look, kinds: Kinds, gust: number | null): Group {
-  const { chasms, flows, rails, seesaws, slopes, hanging, rafts } = kinds;
+  const { chasms, flows, rails, seesaws, slopes, geysers, hanging, rafts } = kinds;
   // Whoever falls in is lost there too, but water can be seen
   const isWater = (terrain: string) => chasms.has(terrain) && look.terrain[terrain]?.shiny === true;
   const below: FieldMap = new Map(
@@ -74,7 +78,8 @@ export function floorOf(fields: FieldMap, look: Look, kinds: Kinds, gust: number
   const afloat = raftsOf(fields, look, rafts);
   if (afloat) afloat.name = AFLOAT;
   const above: readonly (Object3D | null)[] = [
-    arrowsOf(fields, look, new Map([...flows, ...slopes])),
+    arrowsOf(fields, look, new Map([...flows, ...slopes, ...geysers])),
+    geysersOf(fields, look, geysers),
     railsOf(fields, rails),
     seesawsOf(fields, look, seesaws),
     bridgesOf(fields, look, hanging),

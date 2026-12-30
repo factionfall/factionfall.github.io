@@ -12,7 +12,7 @@ const ground = (...rows: string[]): Ground => ({
   rules,
   board: readMap({
     id: "ground",
-    legend: { d: "deck", g: "gangway", s: "shaft", h: "heap", b: "barge" },
+    legend: { d: "deck", g: "gangway", s: "shaft", h: "heap", b: "barge", v: "vent", f: "vent-hot" },
     rows: ["d0 d0 d0 d0 d0 d0 d0 d0 d0", ...rows, "d0 d0 d0 d0 d0 d0 d0 d0 d0"],
   }),
   attacker: "amber",
@@ -58,4 +58,14 @@ test("a raft that brings somebody closer to the enemy counts as a part of the wa
   assert.equal(nearer(battle.squads.filter(isStanding), own, to), 2);
   const dry = battleAt(ground("d0 d0 d0 d0 d0 d0 d0 d0 d0"), at("welder", 0, 0), at("welder", 8, 0));
   assert.equal(landings(rules, dry), null);
+});
+
+test("a geyser that boils is a risk for whoever ends up in a hole, and a way for whoever does not", () => {
+  const over = battleAt(ground("d0 d0 d0 f0 s0 d0 d0 d0 d0"), at("welder", 3, 1), at("welder", 8, 1));
+  assert.equal(harmOf(over), unitDef(rules, "welder").health);
+  const free = battleAt(ground("d0 d0 d0 f0 d0 d0 d0 d0 d0"), at("welder", 3, 1), at("welder", 8, 1));
+  assert.equal(harmOf(free), 0);
+  assert.deepEqual(landings(rules, free)?.get(key(3, 1)), fromOffset(4, 1));
+  const still = battleAt(ground("d0 d0 d0 v0 s0 d0 d0 d0 d0"), at("welder", 3, 1), at("welder", 8, 1));
+  assert.equal(harmOf(still), 0);
 });

@@ -17,6 +17,13 @@ const gorge: readonly StampDef[] = [
   { at: [3, -1], obstacle: "bridge-post" },
 ];
 
+/** They take turns: while one is still, the other one boils. */
+const springs: readonly StampDef[] = [
+  { at: [0, 0], terrain: "geyser-east", turned: { terrain: "geyser-west" } },
+  { at: [1, 0], terrain: "abyss" },
+  { at: [-1, 2], terrain: "geyser-east-hot", turned: { terrain: "geyser-west-hot" } },
+];
+
 /** The raft starts at the shore of its own side and needs two rounds to the other one. What stands on it comes along. */
 const pond: readonly StampDef[] = [
   ...[0, 1, 2, 3].map((q) => ({ at: [q + 1, -1] as const, terrain: "deep-water" })),
@@ -567,6 +574,18 @@ export const boards = [
       { stamp: lamps, count: [1, 1], columns: [3, 5] },
       { obstacle: "crates", count: [1, 1], columns: [4, 6] },
       { terrain: "flagstone", height: 1, count: [0, 1], size: [1, 2], columns: [3, 6] },
+    ],
+  },
+  // Which one boils, and who stands on it when the round ends? One leads into a hole, the other one a hex closer to the enemy
+  {
+    id: "geyser-field",
+    ...{ columns: 14, rows: 10, ground: "moss" },
+    features: [
+      { stamp: springs, count: [1, 1], columns: [4, 5] },
+      { obstacle: "gong", count: [1, 1], columns: [4, 6] },
+      { terrain: "shallows", count: [1, 1], size: [1, 2], columns: [3, 6] },
+      { obstacle: "thorn-post", count: [0, 1], columns: [4, 6] },
+      { terrain: "thicket", count: [0, 1], size: [1, 2], columns: [3, 5] },
     ],
   },
   // Two ponds with a raft each, and a keg on it: who rides along, and who shoots first?
@@ -1309,6 +1328,7 @@ export const ladder = {
       "gorge",
       "snow-slope",
       "raft-lake",
+      "geyser-field",
       "mirror-hall",
     ],
   },
@@ -1418,6 +1438,7 @@ export const ladder = {
           "gorge",
           "snow-slope",
           "raft-lake",
+          "geyser-field",
           "mirror-hall",
         ],
         joins: [],
@@ -1512,6 +1533,7 @@ export const ladder = {
         "gorge",
         "snow-slope",
         "raft-lake",
+        "geyser-field",
         "mirror-hall",
       ],
       joins: [],
@@ -1594,6 +1616,7 @@ export const ladder = {
         "gorge",
         "snow-slope",
         "raft-lake",
+        "geyser-field",
         "mirror-hall",
       ],
       joins: [],
