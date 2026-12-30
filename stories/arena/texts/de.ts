@@ -768,6 +768,10 @@ export const de = {
   "map.riddle-nick-of-time-place": "In letzter Sekunde",
   "map.riddle-cold-delivery-place": "Kalte Lieferung",
   "map.riddle-relay-place": "Staffellauf",
+  "map.riddle-changing-places-place": "Platz da!",
+  "map.riddle-one-each-place": "Für jeden etwas",
+  "map.riddle-fetched-out-place": "Herausgeholt",
+  "map.riddle-frying-pan-place": "Vom Regen ins Feuer",
   "map.riddle-kind-regards-place": "Mit besten Grüßen",
   "battle.riddle-one-stone": "Ein Stein, drei Dämonen",
   "battle.riddle-one-stone.lesson":
@@ -871,6 +875,16 @@ export const de = {
   "battle.riddle-kind-regards": "Mit besten Grüßen",
   "battle.riddle-kind-regards.lesson":
     "Das Tor steht in der Ecke, das Fass liegt in der Mitte. Wer stößt zuerst, und von wo?",
+  "battle.riddle-changing-places": "Platz da!",
+  "battle.riddle-changing-places.lesson":
+    "Der Knochenwächter wäre stark genug, nur steht er viel zu weit hinten. Der Stein fragt nicht, wer Freund ist und wer Feind.",
+  "battle.riddle-one-each": "Für jeden etwas",
+  "battle.riddle-one-each.lesson": "Zwei Gegner, zwei Steine und ein Abgrund. Der Stein ist nicht für beide.",
+  "battle.riddle-fetched-out": "Herausgeholt",
+  "battle.riddle-fetched-out.lesson": "Der Blutpriester steht gern hinten. Muss er dort bleiben?",
+  "battle.riddle-frying-pan": "Vom Regen ins Feuer",
+  "battle.riddle-frying-pan.lesson":
+    "Einer der Steine holt den Erzmagier her. Vorher darf es ruhig heiß werden.",
   "doctrine.trappers": "Fallensteller",
   "doctrine.trappers.info":
     "Sie bringen Stacheln mit und wollen dich hineinstoßen. Halte Abstand, oder stoß zuerst.",

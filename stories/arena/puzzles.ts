@@ -863,6 +863,27 @@ export const puzzleMaps = [
     ...grounds.gallery,
     obstacles: [obstacle("barrel", 4, 4), obstacle("oak-gate", 7, 5)],
   },
+  // Trading stones: somebody is in the wrong place, and it is not always an enemy
+  {
+    id: "riddle-changing-places-place",
+    ...grounds.gates,
+    obstacles: [obstacle("swap-stone", 3, 3), obstacle("barrel", 6, 3)],
+  },
+  {
+    id: "riddle-one-each-place",
+    ...grounds.edge,
+    obstacles: [obstacle("swap-stone", 2, 0), obstacle("swap-stone", 3, 1)],
+  },
+  {
+    id: "riddle-fetched-out-place",
+    ...grounds.pit,
+    obstacles: [obstacle("swap-stone", 4, 2), obstacle("swap-stone", 3, 3)],
+  },
+  {
+    id: "riddle-frying-pan-place",
+    ...grounds.den,
+    obstacles: [obstacle("swap-stone", 5, 1), obstacle("swap-stone", 3, 4)],
+  },
 ] satisfies MapDef[];
 
 export const puzzles = [
@@ -2035,6 +2056,54 @@ export const puzzles = [
     defender: {
       faction: "orcs",
       squads: [at("orcs.hurler", 4, 2), at("orcs.brewer", 5, 0), at("orcs.berserker", 7, 2)],
+    },
+  },
+  {
+    ...{ id: "riddle-changing-places", map: "riddle-changing-places-place", puzzle: true },
+    attacker: {
+      faction: "necromancers",
+      squads: [
+        at("necromancers.plague", 2, 4),
+        at("necromancers.plague", 3, 0),
+        at("necromancers.boneguard", 2, 0),
+      ],
+    },
+    defender: {
+      faction: "humans",
+      squads: [hurt("humans.champion", 7, 4, 35), hurt("humans.grenadier", 5, 0, 7)],
+    },
+  },
+  {
+    ...{ id: "riddle-one-each", map: "riddle-one-each-place", puzzle: true },
+    attacker: {
+      faction: "demons",
+      squads: [at("demons.tormentor", 1, 3), at("demons.bloodpriest", 1, 0), at("demons.horned", 0, 4)],
+    },
+    defender: {
+      faction: "darkelves",
+      squads: [hurt("darkelves.weaver", 7, 1, 8), hurt("darkelves.assassin", 5, 1, 34)],
+    },
+  },
+  {
+    ...{ id: "riddle-fetched-out", map: "riddle-fetched-out-place", puzzle: true },
+    attacker: {
+      faction: "orcs",
+      squads: [at("orcs.basher", 1, 0), at("orcs.shaman", 2, 3), at("orcs.basher", 0, 0)],
+    },
+    defender: {
+      faction: "demons",
+      squads: [hurt("demons.tormentor", 4, 3, 12), hurt("demons.bloodpriest", 5, 2, 7)],
+    },
+  },
+  {
+    ...{ id: "riddle-frying-pan", map: "riddle-frying-pan-place", puzzle: true },
+    attacker: {
+      faction: "demons",
+      squads: [at("demons.bloodpriest", 1, 4), at("demons.horned", 0, 2), at("demons.spitter", 1, 3)],
+    },
+    defender: {
+      faction: "humans",
+      squads: [hurt("humans.archmage", 6, 4, 17), hurt("humans.grenadier", 6, 2, 8)],
     },
   },
 ] satisfies BattleDef[];

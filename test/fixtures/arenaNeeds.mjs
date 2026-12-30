@@ -17,6 +17,7 @@ const needs = {
   snowSlid: ["riddle-quiet-please", "riddle-black-run", "riddle-snowball"],
   mirrorTurned: ["riddle-bright-idea", "riddle-spotlight", "riddle-hall-of-lights"],
   squadRescued: ["riddle-pull-me-out", "riddle-all-for-one", "riddle-nick-of-time"],
+  squadsSwapped: ["riddle-changing-places", "riddle-one-each", "riddle-fetched-out", "riddle-frying-pan"],
   squadTossed: ["riddle-counterweight", "riddle-launch", "riddle-ups-and-downs"],
 };
 

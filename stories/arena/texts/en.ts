@@ -765,6 +765,10 @@ export const en = {
   "map.riddle-nick-of-time-place": "In the nick of time",
   "map.riddle-cold-delivery-place": "Cold delivery",
   "map.riddle-relay-place": "Relay",
+  "map.riddle-changing-places-place": "Make room!",
+  "map.riddle-one-each-place": "Something for each",
+  "map.riddle-fetched-out-place": "Fetched out",
+  "map.riddle-frying-pan-place": "Out of the frying pan",
   "map.riddle-kind-regards-place": "Kind regards",
   "battle.riddle-one-stone": "One stone, three demons",
   "battle.riddle-one-stone.lesson":
@@ -869,6 +873,17 @@ export const en = {
   "battle.riddle-kind-regards": "Kind regards",
   "battle.riddle-kind-regards.lesson":
     "The gate is in the corner, the keg in the middle. Who pushes first, and from where?",
+  "battle.riddle-changing-places": "Make room!",
+  "battle.riddle-changing-places.lesson":
+    "The bone guard would be strong enough, but stands much too far back. The stone does not ask who is friend and who is foe.",
+  "battle.riddle-one-each": "Something for each",
+  "battle.riddle-one-each.lesson": "Two enemies, two stones and an abyss. The stone is not for both.",
+  "battle.riddle-fetched-out": "Fetched out",
+  "battle.riddle-fetched-out.lesson":
+    "The blood priest likes to stand at the back. Does he have to stay there?",
+  "battle.riddle-frying-pan": "Out of the frying pan",
+  "battle.riddle-frying-pan.lesson":
+    "One of the stones fetches the archmage. It may well get hot before that.",
   "doctrine.trappers": "Trappers",
   "doctrine.trappers.info": "They bring spikes and want to push you in. Keep away, or push first.",
   "doctrine.lookout": "Lookout",
