@@ -3,6 +3,14 @@
 Was sich für Spieler ändert, die neueste Version zuerst. Seit 1.17.0 auf Deutsch, vorher nur [auf Englisch](CHANGELOG.md). Das Spiel zeigt beides auf dem Titelbild, bevor man aktualisiert:
 gleiche Versionen, gleich viele Punkte.
 
+## 1.19.0 – 2026-12-30
+
+Die Geschichte hat ein Ende. Drei sogar.
+
+- **Die Kampagne „Factionfall“, dritter Akt:** das große Turnier, die letzte Mauer, der König und das, was unter der Arena liegt. Die ganze Geschichte ist jetzt spielbar, zwölf Kämpfe in einem Durchgang.
+- **Was ihr getan habt, kommt zurück:** Ein Volk, bei dem ihr nicht wart, ist euer Gegner im Turnier, alle anderen schicken Hilfe, und je mehr ihr in den Staub geschickt habt, desto mehr warten am Ende auf euch.
+- **Drei Enden:** Welche davon offen sind, hängt von euren Entscheidungen ab. Danach könnt ihr euch anders entscheiden, ohne noch einmal zu kämpfen.
+
 ## 1.18.0 – 2026-12-30
 
 Die Geschichte geht weiter: sechs Völker, sechs Siegel, und nicht genug Zeit für alle.

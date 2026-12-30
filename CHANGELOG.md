@@ -2,6 +2,14 @@
 
 What changes for players, newest version first.
 
+## 1.19.0 – 2026-12-30
+
+The story has an end. Three of them.
+
+- **The campaign "Factionfall", act three:** the great tournament, the last wall, the king, and what lies under the Arena. The whole story can now be played, twelve battles in one go.
+- **What you did comes back:** a people you did not visit is your opponent in the tournament, everybody you did visit sends help, and the more you have sent into the dust, the more wait for you at the end.
+- **Three endings:** which of them are open depends on your decisions. Afterwards you can choose differently without fighting again.
+
 ## 1.18.0 – 2026-12-30
 
 The story goes on: six peoples, six seals, and not enough time for all of them.
