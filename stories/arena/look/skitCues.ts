@@ -27,3 +27,22 @@ export const drops = (who: string, at: number, shakes = 0.3): SkitCue[] =>
 export const falls: Rest = { clip: "Death_A", stays: true };
 export const getsUp: Rest = { clip: "Death_A", part: [1, 0] };
 export const cheers: Rest = { clip: "Cheer" };
+/** On four legs or two short ones: a way in so many jumps. */
+export const bounds = (
+  who: string,
+  at: number,
+  to: number,
+  lasts: number,
+  jumps: number,
+  hop: number,
+): SkitCue[] => [
+  { at, who, to, lasts },
+  ...Array.from({ length: jumps }, (_, index) => ({
+    ...{ at: at + (index * lasts) / jumps, who, hop, lasts: lasts / jumps },
+  })),
+];
+/** One takes the place of the other, as if it had moved. */
+export const becomes = (at: number, before: string, after: string): SkitCue[] => [
+  { at, who: before, leaves: true },
+  { at, who: after, enters: true },
+];

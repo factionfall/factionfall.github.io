@@ -502,7 +502,8 @@ tap it falls over. When somebody heavy stamps, the letters of the name hop. Look
 
 **Before a battle** (`look/preludes.ts`, animals and things in `look/animals.ts`, since 1.7.0): about once in ten battles somebody is on the field who has nothing to do with it, until
 the armies march in. The deer (the fawn hears it last), the skeleton in the sun (comes back for its parasol), three orcs and the duck they run from, the archmage with a map, the dwarf who counts
-sheep (and falls asleep), the orc who has just swept the field, the ducklings (nobody is left behind) and the dwarf with the horn (it was not him). Only peoples that do not fight. Any tap ends it;
+sheep (and falls asleep), the orc who has just swept the field, the ducklings (nobody is left behind) and the dwarf with the horn (it was not him);
+since 1.20.0 (`look/preludesMore.ts`) the dwarf with the hourglass (and an egg on the fire), the witch who opens a smoke pot, the guard who only turns his back to the banner once, and the skeleton that lets go of a boulder. Only peoples that do not fight. Any tap ends it;
 none in puzzles, lessons, the tutorial, online, with the speed "off" or with reduced motion, and none on boards without a free, level row. Look at them: `npm run skits -- deer`, without the armies.
 
 ## 5. Ideas

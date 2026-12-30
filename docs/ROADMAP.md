@@ -364,7 +364,7 @@ A mixed ten, chosen by the maintainer on 2026-12-30:
 - [x] Another one, with a place and a lesson: the hourglass, which reverses the order (D171)
 - [ ] Plans and laws with them
 - [ ] New puzzles
-- [ ] New scenes before a battle
+- [x] New scenes before a battle: four, with hourglass, smoke pot, banner and boulder
 - [ ] The AI and the balance of all six factions once more
 
 **Exit:** does the maintainer want to play one more battle after each battle?

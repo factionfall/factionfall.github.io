@@ -17,27 +17,8 @@ import {
   sheep,
   towel,
 } from "./animals.ts";
-import { cheers, does, falls, getsUp, OUT, run, unit, walk } from "./skitCues.ts";
-
-/** On four legs or two short ones: a way in so many jumps. */
-const bounds = (
-  who: string,
-  at: number,
-  to: number,
-  lasts: number,
-  jumps: number,
-  hop: number,
-): SkitCue[] => [
-  { at, who, to, lasts },
-  ...Array.from({ length: jumps }, (_, index) => ({
-    ...{ at: at + (index * lasts) / jumps, who, hop, lasts: lasts / jumps },
-  })),
-];
-/** One takes the place of the other, as if it had moved. */
-const becomes = (at: number, before: string, after: string): SkitCue[] => [
-  { at, who: before, leaves: true },
-  { at, who: after, enters: true },
-];
+import { morePreludes } from "./preludesMore.ts";
+import { becomes, bounds, cheers, does, falls, getsUp, OUT, run, unit, walk } from "./skitCues.ts";
 
 // They hear it first, and the smallest one last
 const deer: PreludeDef = {
@@ -307,4 +288,5 @@ const hornblower: PreludeDef = {
 export const preludes: readonly PreludeDef[] = [
   ...[deer, sunbather, duckHunt, wayfarer],
   ...[counting, sweeper, ducklings, hornblower],
+  ...morePreludes,
 ];
