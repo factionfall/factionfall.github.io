@@ -7,6 +7,7 @@ import { moraleOf } from "../../core/battle/morale.ts";
 import { omenHarm } from "../../core/battle/omen.ts";
 import { rallyAt } from "../../core/battle/rally.ts";
 import { turningAt } from "../../core/battle/rhythm.ts";
+import { paceOf } from "../../core/battle/sink.ts";
 import { growingAt } from "../../core/battle/spreading.ts";
 import {
   type BattleState,
@@ -23,6 +24,7 @@ import { distance, type Hex, type HexKey, hexKey } from "../../core/hex.ts";
 import { type Rules, terrainDef } from "../../core/rules.ts";
 import type { Distances, Profile } from "./distances.ts";
 import { landings, nearer, perils } from "./perils.ts";
+import { sinkingAway } from "./quicksand.ts";
 import { tossHarm } from "./seesaws.ts";
 
 /** More than everything else together. */
@@ -114,11 +116,23 @@ export function rate(rules: Rules, distances: Distances, battle: BattleState, si
       worth(rules, distances, battle, squad) +
       threat -
       announced(squad, Math.max(tossHarm(rules, battle, squad, speedOf), feared.get(squad.id) ?? 0)) -
-      announced(squad, (harms.get(hexKey(squad.hex)) ?? 0) + blownBy(gust, squad) + aimedAt(squad)) +
+      announced(squad, (harms.get(hexKey(squad.hex)) ?? 0) + blownBy(gust, squad) + aimedAt(squad)) -
+      sinking(squad) +
       (isCaptain(battle, squad) ? CAPTAIN * (squad.health + squad.shield) : 0);
     // Patience ends: otherwise two careful sides could wait for each other forever
     if (squad.side === side) rating += value - way * APPROACH * battle.round;
     else rating -= value;
+  }
+  /** Whoever counts for the whole battle is not risked for anything. */
+  function sinking(squad: Squad): number {
+    if (squad.sunk === 0) return 0;
+    const { health, shield, unit } = squad;
+    const whole =
+      HEALTH * (health + shield) +
+      PRESENCE +
+      PRESENCE_ATTACK * distances.profile(unit).attack +
+      (isCaptain(battle, squad) ? CAPTAIN * (health + shield) : 0);
+    return Math.floor((whole * sinkingAway(rules, battle, standing, squad, speedOf)) / 100);
   }
   function speedOf(unit: string): number {
     return distances.profile(unit).speed;
@@ -242,7 +256,7 @@ function outlook(
   standing: readonly Squad[],
   squad: Squad,
 ): { threat: number; way: number } {
-  const { attack: usual, speed, charge, drains, fervour, full } = distances.profile(squad.unit);
+  const { attack: usual, speed: usually, charge, drains, fervour, full } = distances.profile(squad.unit);
   const missing = full - squad.health;
   const gathered = charge && squad.charge >= charge.turns ? charge.percent : 0;
   const force = squad.boost + gathered + (fervour ? fervourOf(rules, battle, squad) : 0);
@@ -250,6 +264,7 @@ function outlook(
   const wayTo = distances.on(battle, squad.side)(squad.unit);
   const from = distances.numberOf(squad.hex);
   const idle = squad.stun === "coming";
+  const speed = squad.sunk > 0 ? paceOf(rules, battle, squad) : usually;
   let threat = 0;
   let way = Number.MAX_SAFE_INTEGER;
   for (const target of standing) {
