@@ -664,7 +664,8 @@
 }
 
 .hud-card:not(.open) .battle-text {
-  max-height: 34vh;
+  /* On its side a phone is so low that the explanation of a hex would be cut off */
+  max-height: max(34vh, 9.5rem);
   overflow: hidden;
 }
 

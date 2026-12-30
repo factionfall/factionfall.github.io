@@ -33,7 +33,7 @@ export const terrain = [
   { id: "rune-shield", moveCost: 1, grants: { use: "shield", amount: 12, to: "dead-rune" } },
   { id: "rune-might", moveCost: 1, grants: { use: "rouse", percent: 100, to: "dead-rune" } },
   { id: "rune-ward", moveCost: 1, grants: { use: "ward", hits: 1, to: "dead-rune" } },
-  { id: "dead-rune", moveCost: 1 },
+  { id: "dead-rune", moveCost: 1, spent: true },
   // Where every blow counts for more, on either side: strike from it, or wait until somebody has to stand in it
   { id: "red-sand", moveCost: 1, fierce: 30 },
   // On the hills

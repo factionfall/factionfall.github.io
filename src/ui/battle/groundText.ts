@@ -73,7 +73,7 @@ const standingNotes = ({
 
 const changingNotes = (
   { texts }: StoryPack,
-  { spreads, burns, wet, melts, steams, fills, slips }: TerrainDef,
+  { spreads, burns, wet, melts, steams, fills, slips, spent }: TerrainDef,
 ): string[] => [
   ...(spreads
     ? [
@@ -97,6 +97,7 @@ const changingNotes = (
   ...(wet ? [t("field.wet")] : []),
   ...(steams ? [t("field.steams")] : []),
   ...(melts ? [t("field.melts")] : []),
+  ...(spent ? [t("field.spent")] : []),
 ];
 
 /** Everything about a kind of ground that holds in every battle. */

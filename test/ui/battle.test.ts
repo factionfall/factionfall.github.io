@@ -9,6 +9,7 @@ import type { GameState } from "../../src/core/state.ts";
 import { BASIC, commandAt, commandsOf, onlyEnd, targetHex, wishAt } from "../../src/ui/battle/choice.ts";
 import { eventText, foreseenText } from "../../src/ui/battle/eventText.ts";
 import { groundAt } from "../../src/ui/battle/groundText.ts";
+import { goalNotes } from "../../src/ui/battle/hexText.ts";
 import { unitLetters } from "../../src/ui/battle/names.ts";
 import { previewMarks } from "../../src/ui/battle/preview.ts";
 import { squadFacts } from "../../src/ui/battle/squadText.ts";
@@ -242,4 +243,23 @@ test("a free hex tells what its ground is like, and on the way there only what t
   assert.match(notes[2] ?? "", /^Fire: costs 5/);
   assert.equal(groundAt(rules, wild, hex, true)?.notes.length, 2);
   assert.equal(groundAt(rules, battle, fromOffset(9, 9)), null);
+});
+
+test("what a place gives is told even to whoever has no use for it now", () => {
+  const { battle } = battleOf([at("welder", 0, 2)], [at("welder", 4, 2)]);
+  assert.ok(battle);
+  const hex = fromOffset(0, 0);
+  const placed = (terrain: string) => ({
+    ...battle,
+    board: { ...battle.board, [hexKey(hex)]: { hex, terrain, height: 0 } },
+  });
+  const nothing = { mends: 0, grants: null };
+  assert.equal(goalNotes(rules, placed("deck"), hex, nothing).length, 0);
+  const [gift] = goalNotes(rules, placed("charger"), hex, nothing);
+  assert.ok(gift);
+  // Said by the preview itself, so not twice
+  const grants = { use: "shield", amount: 6 } as const;
+  assert.equal(goalNotes(rules, placed("charger"), hex, { mends: 0, grants }).length, 0);
+  assert.equal(goalNotes(rules, placed("pad"), hex, nothing).length, 1);
+  assert.equal(goalNotes(rules, placed("pad"), hex, { mends: 6, grants: null }).length, 0);
 });

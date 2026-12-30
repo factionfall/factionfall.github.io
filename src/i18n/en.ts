@@ -439,7 +439,7 @@ export const en = {
   "ladder.bounces":
     "Bouncy mushrooms: whoever is shoved against one flies back in a high arc, over everybody’s head. So what lies behind you counts.",
   "ladder.tosses":
-    "Seesaws: whoever steps or is shoved onto one end throws off whoever stands on the other in a high arc, your own as well. Whoever defends stays.",
+    "Seesaws: whoever steps or is shoved onto one end throws off whoever stands on the other in a high arc, your own as well. Defending does not help.",
   "ladder.topples":
     "Columns: push one over instead of attacking. It falls away from you, hits everybody there, your own as well, and takes the next one along.",
   "ladder.rams":
@@ -887,6 +887,7 @@ export const en = {
   "field.wet": "Water: nothing burns here, and lightning runs through all of it.",
   "field.steams": "Fire turns it into steam: whoever stands in it reaches only their neighbours.",
   "field.melts": "Melts as soon as fire reaches it.",
+  "field.spent": "Used up: there is nothing more to get here.",
   "field.sheltered": "Out of the wind: the next gust moves nobody from here.",
   "field.gust": "Dangerous: from here the next gust blows into a chasm or against something sharp.",
   "field.fire": "Fire: costs {harm} health to end a turn here, until the end of round {round}",
@@ -910,7 +911,7 @@ export const en = {
   "field.leads":
     "Gate: whoever stops here or is pushed here comes out of the other one at once, if it is free. After that one can still attack.",
   "field.tosses":
-    "Seesaw: whoever comes to the other end throws you up to {hexes} hexes through the air. It works the other way round too. Whoever defends stays.",
+    "Seesaw: whoever comes to the other end throws you up to {hexes} hexes through the air. It works the other way round too. Defending does not help.",
   "field.guides": "Rails: a cart that somebody pushes hits you here and shoves you before it",
   "field.slippery":
     "Slippery: whoever is pushed here slides on until the ground changes or something is in the way.",

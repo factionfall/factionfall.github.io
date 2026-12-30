@@ -1,10 +1,8 @@
-// What the panel beside the board explains: the preview, a hex with its squad, or what to do next.
-import { isCaptain } from "../../core/battle/captain.ts";
-import { captiveFor } from "../../core/battle/captive.ts";
 import { rageOf, ringAt } from "../../core/battle/closing.ts";
 import { driftOf } from "../../core/battle/current.ts";
 import { dropsAt, harmAt, mendAt } from "../../core/battle/effects.ts";
 import type { Foreseen } from "../../core/battle/foresee.ts";
+import { grantAt } from "../../core/battle/grant.ts";
 import { mistTurnsIn, sightNow } from "../../core/battle/mist.ts";
 import { omensOf } from "../../core/battle/omen.ts";
 import { orderOf } from "../../core/battle/orders.ts";
@@ -12,11 +10,11 @@ import { awaits } from "../../core/battle/reserves.ts";
 import { turningAt } from "../../core/battle/rhythm.ts";
 import { LOST, STUCK, sinkingNow } from "../../core/battle/sink.ts";
 import { growingAt } from "../../core/battle/spreading.ts";
-import { type BattleState, findSquad, isStanding, type Squad } from "../../core/battle/state.ts";
+import { type BattleState, findSquad, type Squad } from "../../core/battle/state.ts";
 import { strikesAt } from "../../core/battle/strikes.ts";
 import { gustAt, gustHarm, isSheltered } from "../../core/battle/wind.ts";
-import { type Hex, hexKey, sameHex } from "../../core/hex.ts";
-import { obstacleDef, spellDef, unitDef } from "../../core/rules.ts";
+import { type Hex, sameHex } from "../../core/hex.ts";
+import { spellDef, unitDef } from "../../core/rules.ts";
 import { storyText, t } from "../../i18n/i18n.ts";
 import type { Refusal } from "../../session/session.ts";
 import type { AbilityDef, GrantDef, StoryPack } from "../../story/types.ts";
@@ -25,11 +23,11 @@ import { MORE } from "../hudCard.ts";
 import { besideText } from "./besideText.ts";
 import { type Action, healingOf } from "./choice.ts";
 import { foreseenText } from "./eventText.ts";
-import { grantText, groundAt, isStruck } from "./groundText.ts";
-import { fullName, type Names } from "./names.ts";
-import { obstacleFacts } from "./obstacleText.ts";
+import { grantText, isStruck } from "./groundText.ts";
+import { goalFacts, goalNotes, hexInfo, isBare, lines, paragraphs, squadInfo, type Told } from "./hexText.ts";
+import { fullName } from "./names.ts";
 import { type ReportEntry, reportText } from "./reportText.ts";
-import { abilityText, orderText, skillTexts, squadFacts } from "./squadText.ts";
+import { abilityText, orderText } from "./squadText.ts";
 
 /** With a second tap, by letting go of the figure, or with a click of the mouse that points there already. */
 export type Confirming = "tap" | "drop" | "click" | "press";
@@ -79,9 +77,6 @@ export type Info =
   | { readonly kind: "advising" | "adviseEnd" | "adviseDefend" | "adviseWait" }
   | { readonly kind: "hex"; readonly hex: Hex; readonly refusal: Refusal | null };
 
-/** A story in which some squads have a name of their own. */
-export type Told = StoryPack & Names;
-
 export function infoOf(story: Told, battle: BattleState, action: Action, shown: Info): Node[] {
   if (battle.winner) {
     const side = storyText(story.texts, `faction.${battle.sides[battle.winner]}`);
@@ -106,16 +101,21 @@ export function infoOf(story: Told, battle: BattleState, action: Action, shown: 
       ...sinking(sinks),
       ...current(story, battle, flow),
       ...promise(mends),
-      ...(grants ? [el("p", {}, el("strong", {}, grantText(grants)))] : []),
+      ...gift(grants),
+      // Before anything else that can wait: the folded card has room for a few lines only
+      ...paragraphs(goalNotes(story, battle, to, { mends, grants })),
       ...(followUp && followUp.length > 0 ? [el("p", {}, t("battle.then")), told(followUp)] : []),
       ...(ends === "now" ? [] : [el("p", { class: "muted" }, t(`battle.by.${by}`))]),
-      ...goalInfo(story, battle, to),
+      ...goalFacts(story, battle, to),
       ...(target ? [el("div", { class: MORE }, ...squadInfo(story, battle, target))] : []),
     ];
   }
   if (shown.kind === "hex") {
     const reason = shown.refusal ? [el("p", {}, t(`reason.${shown.refusal}`))] : [];
-    return [...reason, ...hexInfo(story, battle, shown.hex)];
+    // Whoever taps bare ground that is too far away wants to know what it is
+    return isBare(battle, shown.hex)
+      ? [...hexInfo(story, battle, shown.hex), ...reason]
+      : [...reason, ...hexInfo(story, battle, shown.hex)];
   }
   if (shown.kind === "automatic") return [el("p", { class: "muted" }, t("battle.automaticOn"))];
   if (shown.kind === "playing") return [el("p", { class: "muted" }, t("battle.playing"))];
@@ -157,6 +157,11 @@ export function infoOf(story: Told, battle: BattleState, action: Action, shown: 
     ...sinking(active ? sinkingNow(story, battle, active) : 0),
     ...current(story, battle, driftOf(story, battle)),
     ...promise(active ? mendAt(story, battle, active.hex, active) : 0),
+    ...gift(
+      active && harmAt(story, battle, active.hex, active.unit) === 0
+        ? grantAt(story, battle, active.hex, active)
+        : null,
+    ),
     // A healer comes up now and then: said every time
     ...(healingOf(story, battle) === null ? [] : [el("p", {}, t("battle.hintHeal"))]),
     el(
@@ -172,6 +177,10 @@ const warning = (harm: number): HTMLElement[] =>
 
 const drop = (drops: boolean): HTMLElement[] =>
   drops ? [el("p", {}, el("strong", {}, t("battle.drops")))] : [];
+
+/** What there is to get for whoever ends the turn there. */
+const gift = (grants: GrantDef | null): HTMLElement[] =>
+  grants ? [el("p", {}, el("strong", {}, grantText(grants)))] : [];
 
 const sinking = (turn: number): HTMLElement[] =>
   turn > 0
@@ -289,9 +298,6 @@ function windText(story: Told, battle: BattleState, active: Squad | undefined): 
 const promise = (mends: number): HTMLElement[] =>
   mends > 0 ? [el("p", {}, el("strong", {}, t("battle.mends", { amount: mends })))] : [];
 
-const lines = (texts: readonly string[]): HTMLElement =>
-  el("ul", {}, ...texts.map((text) => el("li", {}, text)));
-
 type Chosen = { readonly def: AbilityDef; readonly cost: number; readonly text: string };
 
 /** The ability or spell behind the pressed button. */
@@ -309,55 +315,4 @@ function whyNoTarget(battle: BattleState, action: Action, { def, cost }: Chosen)
   if (action.kind === "ability" && squad?.reload[action.ability]) return "reason.reloading";
   if (squad && squad.power < cost) return "reason.noPower";
   return def.use === "heal" ? "battle.nobodyHurt" : "battle.noTarget";
-}
-
-const facts = (list: readonly string[]): HTMLElement =>
-  el("ul", { class: "facts" }, ...list.map((fact) => el("li", {}, fact)));
-
-/** Values, what it can do, and what the marks on the board mean. */
-function squadInfo(story: Told, battle: BattleState, squad: Squad): Node[] {
-  return [
-    el("p", {}, el("strong", {}, fullName(story, squad))),
-    ...(isCaptain(battle, squad) ? [el("p", {}, t("squad.captainInfo"))] : []),
-    facts(squadFacts(story, squad, battle)),
-    lines(skillTexts(story, squad.unit)),
-    el("p", { class: `muted ${MORE}` }, t("squad.reach")),
-  ];
-}
-
-function obstacleInfo(story: StoryPack, battle: BattleState, id: string, hex: Hex): Node[] {
-  const side = findSquad(battle, battle.active)?.side ?? "attacker";
-  const { captive } = obstacleDef(story, id);
-  const crumbles = battle.crumbles[hexKey(hex)];
-  return [
-    el("p", {}, el("strong", {}, storyText(story.texts, `obstacle.${id}`))),
-    facts(obstacleFacts(story, id, captive ? captiveFor(battle, side, captive) : null)),
-    ...(crumbles?.obstacle === id ? paragraphs([t("field.crumbles", { round: crumbles.until })]) : []),
-  ];
-}
-
-const paragraphs = (texts: readonly string[]): HTMLElement[] => texts.map((text) => el("p", {}, text));
-
-function hexInfo(story: Told, battle: BattleState, hex: Hex): Node[] {
-  const ground = groundAt(story, battle, hex);
-  if (!ground) return [];
-  const squad = battle.squads.find((candidate) => isStanding(candidate) && sameHex(candidate.hex, hex));
-  const obstacle = battle.obstacles[hexKey(hex)];
-  // Beside a squad the ground is a minor matter
-  const minor = Boolean(squad || obstacle);
-  return [
-    ...(squad ? squadInfo(story, battle, squad) : []),
-    ...(obstacle ? obstacleInfo(story, battle, obstacle, hex) : []),
-    ...(minor ? paragraphs(ground.notes) : []),
-    el("div", { class: minor ? MORE : "" }, el("p", {}, el("strong", {}, ground.name)), facts(ground.facts)),
-    // The name first: what follows is about it
-    ...(minor ? [] : paragraphs(ground.notes)),
-  ];
-}
-
-/** Where the squad would go. What happens to it there is part of the preview. */
-function goalInfo(story: Told, battle: BattleState, hex: Hex | null): Node[] {
-  const ground = hex && groundAt(story, battle, hex, true);
-  if (!ground) return [];
-  return [facts([ground.name, ...ground.facts]), ...paragraphs(ground.notes)];
 }

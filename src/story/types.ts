@@ -83,7 +83,7 @@ export type TerrainDef = {
   readonly leads?: true;
   // One end of a seesaw: the other one is the hex of the same ground beside it. As soon as somebody comes to rest on one end, by themselves
   // or not, whoever stands on the other flies away from them, up to so many hexes and over everything that is there, or lands nearer if
-  // nobody can stand there. Over a chasm they are lost. Whoever defends or is `steady` stays. It does nothing else, and not with moveCost null
+  // nobody can stand there. Over a chasm they are lost. Whoever is `steady` stays, but not whoever only defends. It does nothing else, and not with moveCost null
   readonly tosses?: number;
   // A current: whoever ends a turn here or is shoved here is taken along, so many hexes. `to`: 0 = east, then counter-clockwise
   // in steps of 60 degrees. It does nothing else, and not with moveCost null. To be seen only in three dimensions so far
@@ -131,6 +131,8 @@ export type TerrainDef = {
   readonly steams?: true;
   // As soon as fire reaches it, it turns into this terrain, on which everybody can stand. Only the hexes that the fire reaches
   readonly melts?: string;
+  // Looks like a place that gives something, but has given it already: only for the explanation
+  readonly spent?: true;
 };
 
 export type GrantDef =

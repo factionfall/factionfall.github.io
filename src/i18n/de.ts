@@ -452,7 +452,7 @@ export const de = {
   "ladder.bounces":
     "Sprungpilze: Wer dagegen gestoßen wird, fliegt in hohem Bogen zurück, über alle Köpfe hinweg. Also zählt, was hinter dir liegt.",
   "ladder.tosses":
-    "Wippen: Wer auf das eine Ende tritt oder gestoßen wird, wirft den vom anderen Ende in hohem Bogen davon, auch eigene. Wer verteidigt, bleibt stehen.",
+    "Wippen: Wer auf das eine Ende tritt oder gestoßen wird, wirft den vom anderen Ende in hohem Bogen davon, auch eigene. Verteidigen hilft nicht.",
   "ladder.topples":
     "Säulen: Stoß eine um, statt anzugreifen. Sie fällt von dir weg, trifft jeden, der dort steht, auch eigene, und reißt die nächste mit.",
   "ladder.rams":
@@ -903,6 +903,7 @@ export const de = {
   "field.wet": "Wasser: Hier brennt nichts, und ein Blitz läuft durch die ganze Wasserfläche.",
   "field.steams": "Feuer verwandelt es in Dampf: Wer darin steht, reicht nur bis zum Nachbarhex.",
   "field.melts": "Schmilzt, sobald Feuer es erreicht.",
+  "field.spent": "Verbraucht: Hier gibt es nichts mehr zu holen.",
   "field.sheltered": "Windschatten: Die nächste Böe weht hier niemanden weg.",
   "field.gust": "Gefährlich: Die nächste Böe weht von hier in einen Abgrund oder gegen etwas Spitzes.",
   "field.fire": "Feuer: kostet {harm} Leben, wer hier den Zug beendet, bis Ende von Runde {round}",
@@ -929,7 +930,7 @@ export const de = {
   "field.leads":
     "Tor: Wer hier stehen bleibt oder hierher gestoßen wird, kommt sofort aus dem anderen heraus, wenn es frei ist. Danach kann man noch angreifen.",
   "field.tosses":
-    "Wippe: Kommt jemand auf das andere Ende, wirft er dich bis zu {hexes} Hex weit durch die Luft. Umgekehrt genauso. Wer verteidigt, bleibt stehen.",
+    "Wippe: Kommt jemand auf das andere Ende, wirft er dich bis zu {hexes} Hex weit durch die Luft. Umgekehrt genauso. Verteidigen hilft nicht.",
   "field.guides": "Schienen: Wird hier eine Lore angeschoben, trifft sie dich und schiebt dich vor sich her",
   "field.slippery":
     "Glatt: Wer hierher gestoßen wird, rutscht weiter, bis der Boden wechselt oder etwas im Weg ist.",
