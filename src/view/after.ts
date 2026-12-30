@@ -17,6 +17,7 @@ import { afterDrift } from "../core/battle/raft.ts";
 import { withoutWall, withWall } from "../core/battle/raise.ts";
 import { afterReserves } from "../core/battle/reserves.ts";
 import type { Changed } from "../core/battle/rhythm.ts";
+import { afterRescue, afterSinking } from "../core/battle/sink.ts";
 import { afterSpin } from "../core/battle/spin.ts";
 import { afterSpouts } from "../core/battle/spout.ts";
 import { type BattleState, changeSquad, findSquad, type Side, type SquadId } from "../core/battle/state.ts";
@@ -64,6 +65,12 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
       const left = event.left === null ? battle : driven(battle, event.left);
       return changeSquad(left, event.squad, { swarm: event.harm });
     }
+    case "squadSank":
+      return afterSinking(battle, event);
+    case "squadSurfaced":
+      return changeSquad(battle, event.squad, { sunk: 0 });
+    case "squadRescued":
+      return afterRescue(battle, event);
     case "swarmLeft":
       return driven(battle, event.squad);
     case "swarmStung":

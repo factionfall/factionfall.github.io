@@ -35,6 +35,9 @@ export function previewMarks(battle: BattleState, foreseen: readonly Foreseen[])
       case "squadTossed":
         paths.push({ squad: event.squad, hexes: [event.from, event.to] });
         break;
+      case "squadRescued":
+        paths.push({ squad: event.target, hexes: [event.from, event.to] });
+        break;
       case "squadShoved":
       case "squadScared":
         paths.push({ squad: event.target, hexes: event.path });

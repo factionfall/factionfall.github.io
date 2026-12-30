@@ -27,6 +27,7 @@ import { endWalls } from "./raise.ts";
 import { awaits, callReserves } from "./reserves.ts";
 import { retreat, retreatRefusal } from "./retreat.ts";
 import { turnGround } from "./rhythm.ts";
+import { rescue, rescueTargets, STUCK, surface, surfaces } from "./sink.ts";
 import { castSpell, spellTargets } from "./spells.ts";
 import { blowSpouts } from "./spout.ts";
 import { growGround } from "./spreading.ts";
@@ -74,11 +75,16 @@ function carryOut(rules: Rules, battle: BattleState, command: BattleCommand, luc
       const path = movePath(rules, battle, squad, command.to);
       const leap = path ? null : throughFire(rules, battle, squad, command.to);
       const walked = path?.hexes ?? leap?.path;
-      if (!walked) return illegal("unreachable");
+      if (!walked) return illegal(squad.sunk >= STUCK ? "stuck" : "unreachable");
       // The hex from the path, not from the command: commands may come from another device
       const hex = leap?.to ?? walked.at(-1) ?? squad.hex;
       const shaken = squad.swarm > 0 && walked.some((one) => drivesOff(rules, battle, one));
-      const there = changeSquad(battle, squad.id, { hex, ...(shaken && { swarm: 0 }) });
+      const surfaced = surfaces(rules, battle, squad, [...walked, hex]);
+      const there = changeSquad(battle, squad.id, {
+        hex,
+        ...(shaken && { swarm: 0 }),
+        ...(surfaced && { sunk: 0 }),
+      });
       const caught = arrive(rules, { ...there, moved: true }, squad.id);
       const events: BattleEvent[] = [
         ...(walked.length > 1 ? [{ type: "squadMoved", squad: squad.id, path: walked } as const] : []),
@@ -86,6 +92,7 @@ function carryOut(rules: Rules, battle: BattleState, command: BattleCommand, luc
           ? [{ type: "squadPassed", squad: squad.id, from: walked.at(-1) ?? hex, to: hex } as const]
           : []),
         ...(shaken ? [{ type: "swarmLeft", squad: squad.id } as const] : []),
+        ...(surfaced ? [{ type: "squadSurfaced", squad: squad.id } as const] : []),
         ...caught.events,
       ];
       if (!findSquad(caught.battle, squad.id)?.health) return nextTurn(rules, battle, caught.battle, events);
@@ -109,6 +116,13 @@ function carryOut(rules: Rules, battle: BattleState, command: BattleCommand, luc
     }
     case "hitObstacle": {
       const result = hitObstacle(rules, battle, squad, command.target, luck);
+      return typeof result === "string"
+        ? illegal(result)
+        : nextTurn(rules, battle, result.battle, result.events);
+    }
+    case "rescueSquad": {
+      const target = findSquad(battle, command.target);
+      const result = target ? rescue(rules, battle, squad, target) : "noTarget";
       return typeof result === "string"
         ? illegal(result)
         : nextTurn(rules, battle, result.battle, result.events);
@@ -174,6 +188,9 @@ export function legalBattleCommands(rules: Rules, battle: BattleState): BattleCo
     ...moves.map((to): BattleCommand => ({ type: "moveSquad", squad: squad.id, to })),
     ...attackTargets(rules, battle, squad).map(
       (target): BattleCommand => ({ type: "attack", squad: squad.id, target: target.id }),
+    ),
+    ...rescueTargets(rules, battle, squad).map(
+      (target): BattleCommand => ({ type: "rescueSquad", squad: squad.id, target: target.id }),
     ),
     ...obstacleTargets(rules, battle, squad).map(
       (target): BattleCommand => ({ type: "hitObstacle", squad: squad.id, target }),
@@ -327,7 +344,11 @@ function settle(rules: Rules, start: BattleState, now: BattleState) {
   const broken = breakGround(rules, start, now);
   const faded = fadeCalled(broken.battle);
   const chased = swarmOn(rules, faded.battle);
-  return { battle: chased.battle, events: [...broken.events, ...faded.events, ...chased.events] };
+  const out = surface(rules, chased.battle);
+  return {
+    battle: out.battle,
+    events: [...broken.events, ...faded.events, ...chased.events, ...out.events],
+  };
 }
 
 function winnerOf(battle: BattleState): Side | null {

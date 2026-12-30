@@ -272,6 +272,7 @@ function durationOf(event: BattleEvent): number {
     case "squadRouted":
     case "squadWaited":
     case "squadDefended":
+    case "squadSurfaced":
       return 0;
     default:
       return DEED;
@@ -284,7 +285,16 @@ export function frameOf(beat: Beat, time: number): Frame {
   const landed = time >= IMPACT;
   const squads = new Map<SquadId, { at: Spot; alpha: number }>();
   const placeOf = (hex: Hex) => spotOf(hex, before.board[hexKey(hex)]?.height ?? 0);
-  const centreOf = (id: SquadId) => placeOf(hexOf(before, id));
+  const depthAt = (battle: BattleState, id: SquadId) => depthOf(findSquad(battle, id));
+  const centreOf = (id: SquadId) => lowered(placeOf(hexOf(before, id)), depthAt(before, id));
+  /** From as deep as somebody is to as deep as they will be. */
+  const wayOf = (id: SquadId, path: readonly Hex[]) =>
+    path.map((hex, index) =>
+      lowered(
+        placeOf(hex),
+        index === 0 ? depthAt(before, id) : index === path.length - 1 ? depthAt(after, id) : 0,
+      ),
+    );
   const acts = new Map<SquadId, Act>();
   let shot: Spot | null = null;
   const area: Hex[] = [];
@@ -334,14 +344,35 @@ export function frameOf(beat: Beat, time: number): Frame {
         break;
       }
       case "squadMoved":
-        squads.set(event.squad, { at: along(event.path.map(placeOf), time), alpha: 1 });
+        squads.set(event.squad, { at: along(wayOf(event.squad, event.path), time), alpha: 1 });
         acts.set(event.squad, { clip: "move", time: time * (event.path.length - 1), towards: null });
         break;
       case "squadShoved":
-        squads.set(event.target, { at: along(event.path.map(placeOf), 1 - (1 - time) ** 2), alpha: 1 });
+        squads.set(event.target, {
+          at: along(wayOf(event.target, event.path), 1 - (1 - time) ** 2),
+          alpha: 1,
+        });
         cast(event.squad, hexOf(before, event.target));
         acts.set(event.target, { clip: "hurt", time, towards: null });
         break;
+      case "squadSank": {
+        const [from, to] = [depthAt(before, event.squad), depthAt(after, event.squad)];
+        const at = lowered(placeOf(hexOf(before, event.squad)), from + (to - from) * eased(time));
+        squads.set(event.squad, { at, alpha: 1 });
+        acts.set(event.squad, { clip: "hurt", time, towards: null });
+        break;
+      }
+      case "squadRescued": {
+        const [from, to] = [centreOf(event.target), placeOf(event.to)];
+        const way = between(from, to, eased(time));
+        squads.set(event.target, {
+          at: { ...way, height: way.height + ARC * 4 * time * (1 - time) },
+          alpha: 1,
+        });
+        acts.set(event.target, { clip: "hurt", time, towards: null });
+        acts.set(event.squad, { clip: "kick", time, towards: placeOf(event.from) });
+        break;
+      }
       case "squadScared":
         squads.set(event.target, { at: along(event.path.map(placeOf), time), alpha: 1 });
         cast(event.squad, hexOf(before, event.target));
@@ -592,7 +623,8 @@ export function frameOf(beat: Beat, time: number): Frame {
         break;
       case "squadRouted": {
         // Already on its way down
-        if (events.some((other) => other.type === "squadFell" && other.deep)) break;
+        if (events.some((other) => (other.type === "squadFell" && other.deep) || other.type === "squadSank"))
+          break;
         const at = squads.get(event.squad)?.at ?? centreOf(event.squad);
         const alpha = 1 - Math.max(0, time - FADE_FROM) / (1 - FADE_FROM);
         // Without health it would no longer be drawn: the entry keeps it on the board until it has faded
@@ -638,9 +670,12 @@ function between(from: Spot, to: Spot, part: number): Spot {
 export const eased = (time: number): number => time * time * (3 - 2 * time);
 
 /** Falling out of sight. */
-function sunk(spot: Spot, time: number): Spot {
-  return { ...spot, height: spot.height - 16 * Math.max(0, time) ** 2 };
-}
+const sunk = (spot: Spot, time: number): Spot => lowered(spot, 16 * Math.max(0, time) ** 2);
+
+/** How far below the ground somebody stands after so many turns in quicksand, in levels: to the ankles, to the waist, and gone. */
+const DEPTHS = [0, 0.5, 1.25, 3.6];
+export const lowered = (spot: Spot, levels: number): Spot => ({ ...spot, height: spot.height - levels });
+export const depthOf = (squad: Pick<Squad, "sunk"> | undefined): number => DEPTHS[squad?.sunk ?? 0] ?? 0;
 
 export function along(path: readonly Spot[], time: number): Spot {
   const way = time * (path.length - 1);

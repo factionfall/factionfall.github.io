@@ -39,12 +39,16 @@ export function grantText(grants: GrantDef): string {
 }
 
 /** What happens to whoever comes to rest on ground of this kind. */
-const restingNotes = (story: StoryPack, { harm, mends, grants, gives, flows }: TerrainDef): string[] => [
+const restingNotes = (
+  story: StoryPack,
+  { harm, mends, grants, gives, flows, sinks }: TerrainDef,
+): string[] => [
   ...(harm ? [t("field.harm", { harm })] : []),
   ...(mends ? [t("field.mends", { amount: mends.amount })] : []),
   ...(grants ? [grantText(grants)] : []),
   ...(gives ? [t(terrainDef(story, gives).chasm ? "field.drops" : "field.gives")] : []),
   ...(flows ? [t("field.flows", { hexes: flows.distance })] : []),
+  ...(sinks ? [t("field.sinks", { points: sinks })] : []),
 ];
 
 const standingNotes = ({

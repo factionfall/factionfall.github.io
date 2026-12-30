@@ -89,6 +89,7 @@ function keyOf(event: BattleEvent): string {
     case "weaponImbued":
     case "squadWarded":
     case "squadStunned":
+    case "squadRescued":
       return `${event.type} ${event.target}`;
     case "squadFell":
     case "squadHarmed":
@@ -102,6 +103,8 @@ function keyOf(event: BattleEvent): string {
     case "squadTossed":
     case "swarmCame":
     case "swarmLeft":
+    case "squadSank":
+    case "squadSurfaced":
       return `${event.type} ${event.squad}`;
     case "obstacleBurst":
     case "obstacleToppled":

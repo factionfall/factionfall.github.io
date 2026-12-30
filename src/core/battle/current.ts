@@ -7,6 +7,7 @@ import { type Rules, terrainDef, unitDef } from "../rules.ts";
 import { restOnGround } from "./effects.ts";
 import type { Foreseen } from "./foresee.ts";
 import { moveAlong, type Shove, SLIDE, shove } from "./shove.ts";
+import { sink } from "./sink.ts";
 import { type BattleState, findSquad, isStanding, type Squad, type SquadId } from "./state.ts";
 
 type Step = { readonly battle: BattleState; readonly events: readonly BattleEvent[] };
@@ -51,6 +52,11 @@ export function shoveOn(
 export const driftOf = (rules: Rules, battle: BattleState): Foreseen[] =>
   (carry(rules, battle, battle.active)?.events ?? []).map((event) => ({ event, certain: true, span: null }));
 
-/** A squad ends its turn where it stands. Whoever is taken along has no time to rest. */
-export const endOnGround = (rules: Rules, battle: BattleState, id: SquadId): Step =>
-  carry(rules, battle, id) ?? restOnGround(rules, battle, id);
+/** A squad ends its turn where it stands. Whoever is taken along has no time to rest, and none to sink. */
+export function endOnGround(rules: Rules, battle: BattleState, id: SquadId): Step {
+  const carried = carry(rules, battle, id);
+  if (carried) return carried;
+  const rested = restOnGround(rules, battle, id);
+  const sunk = sink(rules, rested.battle, id);
+  return { battle: sunk.battle, events: [...rested.events, ...sunk.events] };
+}

@@ -17,6 +17,8 @@ export type BattleCommand =
     }
   /** Kicks away what stands next to the squad, or shoots at what stands further off. */
   | { readonly type: "hitObstacle"; readonly squad: SquadId; readonly target: Hex }
+  /** Pulls a friend beside it out of ground that `sinks`. */
+  | { readonly type: "rescueSquad"; readonly squad: SquadId; readonly target: SquadId }
   /** `spell` is an id, `target` a hex as with abilities. */
   | {
       readonly type: "castSpell";
@@ -382,6 +384,23 @@ export type BattleEvent =
       readonly absorbed: number;
       readonly health: number;
     }
+  /** At the end of a turn on ground that `sinks`: so many turns so far, and with the last one it is `lost`. */
+  | {
+      readonly type: "squadSank";
+      readonly squad: SquadId;
+      readonly sunk: number;
+      readonly lost: boolean;
+    }
+  /** It has got onto firm ground without help. */
+  | { readonly type: "squadSurfaced"; readonly squad: SquadId }
+  /** Pulled out by a friend, onto firm ground beside them. */
+  | {
+      readonly type: "squadRescued";
+      readonly squad: SquadId;
+      readonly target: SquadId;
+      readonly from: Hex;
+      readonly to: Hex;
+    }
   /** Water or fire has driven them off. */
   | { readonly type: "swarmLeft"; readonly squad: SquadId }
   /** A blast leaves the ground on fire until the round `until` is over. Comes after the hits. */
@@ -565,6 +584,7 @@ export type RuleError =
   | "noPower"
   | "noEffect"
   | "steady"
+  | "stuck"
   | "occupied"
   // World map
   | "noWorld"

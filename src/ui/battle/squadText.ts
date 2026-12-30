@@ -3,6 +3,7 @@
 import { fervourOf } from "../../core/battle/fervour.ts";
 import { forceOf } from "../../core/battle/force.ts";
 import { strikeRange } from "../../core/battle/reach.ts";
+import { STUCK } from "../../core/battle/sink.ts";
 import type { BattleState, Squad } from "../../core/battle/state.ts";
 import { heroDef, itemOf, type Rules, spellDef, unitDef } from "../../core/rules.ts";
 import { language, storyText, t } from "../../i18n/i18n.ts";
@@ -35,6 +36,7 @@ export function squadFacts(story: StoryPack, squad: Squad, battle: Pick<BattleSt
   if (fervour > 0) facts.push(t("squad.fervourNow", { percent: fervour }));
   if (squad.poison) facts.push(t("squad.poison", squad.poison));
   if (squad.swarm > 0) facts.push(t("squad.chased", { damage: squad.swarm }));
+  if (squad.sunk > 0) facts.push(t(squad.sunk >= STUCK ? "squad.stuck" : "squad.sinking"));
   if (squad.stun) facts.push(t(squad.stun === "coming" ? "squad.stunned" : "squad.awake"));
   if (squad.defending) facts.push(t("squad.defending"));
   return facts;

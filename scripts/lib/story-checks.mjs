@@ -299,6 +299,12 @@ function checkValues(pack) {
     if (moveCost === null || Object.keys(more).length > 0)
       problems.push(`terrain.${id}: a geyser does nothing else, and everybody can enter it`);
   }
+  for (const { id, moveCost, sinks, cover: _, ...more } of terrain) {
+    if (sinks === undefined) continue;
+    if (!(sinks > 0) || !Number.isSafeInteger(sinks)) problems.push(`terrain.${id}: sinks ${sinks}`);
+    if (moveCost === null || Object.keys(more).length > 0)
+      problems.push(`terrain.${id}: quicksand does nothing else, and everybody can enter it`);
+  }
   for (const { id, moveCost, chasm } of terrain) {
     if (chasm && moveCost !== null) problems.push(`terrain.${id}: a chasm needs the moveCost null`);
   }

@@ -36,6 +36,7 @@ export function targetHex(battle: BattleState, command: BattleCommand): Hex | nu
     case "moveSquad":
       return command.to;
     case "attack":
+    case "rescueSquad":
       return battle.squads.find(({ id }) => id === command.target)?.hex ?? null;
     case "useAbility":
     case "castSpell":
@@ -103,6 +104,8 @@ export function commandsOf(
   if (action.kind === "order") return legal.filter((command) => command.type === "giveOrder");
   return [
     ...legal.filter((command) => command.type === "attack"),
+    // Before healing: that has a button of its own as well
+    ...legal.filter((command) => command.type === "rescueSquad"),
     ...healsOf(rules, battle, legal),
     ...legal.filter((command) => command.type === "hitObstacle"),
     ...legal.filter((command) => command.type === "moveSquad"),
@@ -155,6 +158,7 @@ export function wishAt(rules: Rules, battle: BattleState, action: Action, hex: H
   if (battle.obstacles[hexKey(hex)]) return { type: "hitObstacle", squad, target: hex };
   if (!other) return { type: "moveSquad", squad, to: hex };
   if (other.side !== active.side) return { type: "attack", squad, target: other.id };
+  if (other.sunk > 0 && other.id !== squad) return { type: "rescueSquad", squad, target: other.id };
   // Tapping an own squad asks about it, unless it is wounded and a healer is looking at it
   const healing = healingOf(rules, battle);
   const wounded = other.id !== squad && other.health < unitDef(rules, other.unit).health;

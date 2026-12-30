@@ -14,6 +14,7 @@ import { omensOf } from "./core/battle/omen.ts";
 import { reachOf } from "./core/battle/reach.ts";
 import { everybody, landingsOf } from "./core/battle/reserves.ts";
 import { turningAt } from "./core/battle/rhythm.ts";
+import { sinkingNow } from "./core/battle/sink.ts";
 import { spoutingAt } from "./core/battle/spout.ts";
 import { growingAt } from "./core/battle/spreading.ts";
 import { findSquad, isStanding, type Side } from "./core/battle/state.ts";
@@ -274,6 +275,7 @@ export function openBattle(
             ? grantAt(story, battle, goes.to, goes.squad)
             : null,
         drops: goes !== null && dropsAt(story, battle, goes.to),
+        sinks: goes && rests && result.state.battle ? sinkingNow(story, result.state.battle, rests) : 0,
         flow,
         by: command.type === "giveOrder" ? "press" : carried ? "drop" : passing ? "click" : "tap",
       },

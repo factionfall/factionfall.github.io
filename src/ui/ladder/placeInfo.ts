@@ -77,6 +77,7 @@ export function placeInfo(
     ...(ground(({ tosses }) => tosses) ? [t("ladder.tosses")] : []),
     ...(ground(({ slips }) => slips) ? [t("ladder.slips")] : []),
     ...(ground(({ spouts }) => spouts) ? [t("ladder.spouts")] : []),
+    ...(ground(({ sinks }) => sinks) ? [t("ladder.sinks")] : []),
     ...(ground(({ floats }) => floats) ? [t("ladder.floats")] : []),
     ...(ground(({ grants }) => grants) ? [t("ladder.grants")] : []),
     ...(fierce?.fierce

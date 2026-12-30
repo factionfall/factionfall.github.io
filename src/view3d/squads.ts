@@ -7,7 +7,7 @@ import type { ClipName } from "../story/figure.ts";
 import type { ModelsLook, MoveDef } from "../story/model.ts";
 import type { Colour, Theme } from "../story/types.ts";
 import type { BattlePicture } from "../view/BattleScene.ts";
-import { type Act, flagOf, IMPACT } from "../view/beats.ts";
+import { type Act, depthOf, flagOf, IMPACT, lowered } from "../view/beats.ts";
 import { headingTo, headingToNearest, turnTowards } from "../view/figures/facing.ts";
 import { type Point, type Spot, spotOf } from "../view/hexLayout.ts";
 import type { UnitLooks } from "../view/tokens.ts";
@@ -19,7 +19,7 @@ import type { Kit, KitClip } from "./kit.ts";
 import type { Labels } from "./labels.ts";
 import { contactOf } from "./light.ts";
 import { chance } from "./paint.ts";
-import { spaceOf } from "./space.ts";
+import { STEP, spaceOf } from "./space.ts";
 import { tagText } from "./tags.ts";
 import { type Edge, TRACES, Trail } from "./trail.ts";
 
@@ -90,7 +90,8 @@ export class Squads {
       one.figure.body.position.copy(place);
       this.flags.show(squad.id, place, flagOf(battle, motion, squad), this.options.angle());
       one.foot.visible = squad.health > 0 || act?.clip !== "fall";
-      one.foot.position.copy(place).setY(place.y + 0.05);
+      // On the ground, however deep somebody has sunk into it
+      one.foot.position.copy(place).setY(place.y + depthOf(squad) * STEP + 0.05);
       const goal = act?.towards
         ? headingTo(spot, act.towards)
         : act?.clip === "move" && motion
@@ -234,8 +235,9 @@ export class Squads {
     return one;
   }
 
-  private spotNow({ motion }: Pick<BattlePicture, "motion">, { id, hex }: Squad): Spot {
-    return motion?.squads.get(id)?.at ?? spotOf(hex, this.options.heightOf(hex));
+  private spotNow({ motion }: Pick<BattlePicture, "motion">, squad: Squad): Spot {
+    const { id, hex } = squad;
+    return motion?.squads.get(id)?.at ?? lowered(spotOf(hex, this.options.heightOf(hex)), depthOf(squad));
   }
 
   /** Whoever walks looks where it is going. */

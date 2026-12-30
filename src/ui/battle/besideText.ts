@@ -1,5 +1,6 @@
 // What the obstacles beside the squad whose turn it is are good for: said without being asked, or nobody would find out in time.
 import { captiveFor } from "../../core/battle/captive.ts";
+import { rescueTargets } from "../../core/battle/sink.ts";
 import type { BattleState, Squad } from "../../core/battle/state.ts";
 import { hexKey, neighbours } from "../../core/hex.ts";
 import { obstacleDef } from "../../core/rules.ts";
@@ -43,9 +44,11 @@ export function besideText(story: StoryPack, battle: BattleState, active: Squad 
     const unit = captive && captiveFor(battle, active.side, captive);
     return captive && unit ? [{ obstacle, unit, percent: captive.health }] : [];
   });
+  const [sinking] = rescueTargets(story, battle, active);
   const taken = amountsText(story, battle.spoils[active.side]);
   const line = (text: string) => el("p", {}, el("strong", {}, text));
   return [
+    ...(sinking ? [line(t("battle.rescue", { squad: unitName(story, sinking.unit) }))] : []),
     ...captives
       .slice(0, 1)
       .map(({ unit, ...values }) => line(t("battle.captive", { ...values, unit: unitName(story, unit) }))),

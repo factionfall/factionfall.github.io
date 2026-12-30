@@ -114,6 +114,10 @@ export type TerrainDef = {
   // stands on it at that moment onto the next hex to one side (`to` as for `flows`), up a cliff as well. Over a chasm they are lost. Whoever
   // is `steady` or has no room there stays, but not whoever only defends. It does nothing else, and not with moveCost null
   readonly spouts?: { readonly to: number; readonly next: string; readonly blows?: true };
+  // Quicksand: whoever ends a turn here sinks. After the first one they have so many movement points less, though never less than 1, after the
+  // second they cannot walk any more, and after the third they are lost. A friend beside them can pull them out instead of striking, and
+  // whoever gets onto other ground, by themselves or not, has it behind them. It does nothing else, and not with moveCost null
+  readonly sinks?: number;
   // Rails: whatever `rides` follows them, as long as the next hex of them lies ahead, straight on or half a turn of 60 degrees
   // to either side. Everybody can stand on them, and they do nothing else
   readonly guides?: true;

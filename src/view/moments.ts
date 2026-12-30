@@ -58,7 +58,9 @@ export function momentsOf({ events, before, after }: Beat): Moment[] {
   const blast = isBlast(lead);
   // Into a chasm: nobody hears it land
   const gone = new Set(
-    events.flatMap((event) => (event.type === "squadFell" && event.deep ? event.squad : [])),
+    events.flatMap((event) =>
+      (event.type === "squadFell" && event.deep) || event.type === "squadSank" ? event.squad : [],
+    ),
   );
   for (const event of events) {
     if (blast && (event.type === "squadHit" || event.type === "squadPoisoned")) continue;
@@ -324,6 +326,14 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
     case "squadStunned":
       add("strike", IMPACT, event.squad, hexOf(event.target), hexOf(event.squad) ?? undefined);
       return;
+    case "squadSank":
+      add(event.lost ? "drop" : "step", IMPACT / 2, event.lost ? null : event.squad, hexOf(event.squad));
+      return;
+    case "squadRescued":
+      add("kick", 0, event.squad, hexOf(event.squad));
+      add("push", 0.1, null, event.from);
+      add("step", 0.95, null, event.to);
+      return;
     case "swarmCame":
       add("fly", 0, null, event.from);
       add("sting", 0.1, null, hexOf(event.squad));
@@ -351,6 +361,7 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
     case "darknessLifted":
     case "moraleFull":
     case "squadWaited":
+    case "squadSurfaced":
     case "squadDefended":
     case "battleEnded":
       return;

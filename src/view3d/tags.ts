@@ -1,5 +1,6 @@
 // What stands above the head of a squad: health, signs, and what the chosen command would do to it.
 import { isCaptain } from "../core/battle/captain.ts";
+import { LOST } from "../core/battle/sink.ts";
 import type { Squad } from "../core/battle/state.ts";
 import type { Theme } from "../story/types.ts";
 import type { BattlePicture } from "../view/BattleScene.ts";
@@ -22,6 +23,7 @@ export function tagText(
     forceText(squad, units.get(squad.unit)),
     squad.poison ? "☠" : "",
     squad.swarm > 0 ? "🐝" : "",
+    squad.sunk > 0 ? `⤓${squad.sunk}/${LOST}` : "",
     squad.weapon ? `${squad.weapon.harm > 0 ? "♨" : "❄"}${squad.weapon.attacks}` : "",
     squad.stun === "coming" ? "✷" : "",
     squad.defending ? "⛊" : "",

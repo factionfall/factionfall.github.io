@@ -458,6 +458,8 @@ export const en = {
     "Rafts: after each round they drift a little over the deep water in the direction of the arrows, with everybody and everything on them, and turn around at the shore. Whoever is shoved into the water is lost.",
   "ladder.spouts":
     "Geysers: they are still for a round and boil in the next one, and when that ends they throw whoever is on them onto the next hex, the way the arrow points, up a cliff or over an edge as well. Defending does not help.",
+  "ladder.sinks":
+    "Quicksand: whoever ends a turn in it sinks. After the first turn they walk more slowly, after the second they are stuck, after the third they are lost. Whoever stands beside a friend can pull them out instead of attacking.",
   "ladder.rides":
     "Carts: whoever stands beside one can push it away instead of attacking. It follows the rails, hits everybody on them and shoves them before it, your own as well. Whoever defends stops it.",
   "ladder.swarms":
@@ -736,6 +738,7 @@ export const en = {
     "Beside you: {obstacle}. Tap to push it away from you instead of attacking: it follows the rails and shoves before it whoever is in its way.",
   "battle.hive":
     "Beside you: {obstacle}. Tap to break it instead of attacking: the bees go for whoever is nearest to it. Of several who are equally near it is an enemy.",
+  "battle.rescue": "Somebody beside you is sinking: {squad}. Tap to pull them out instead of attacking.",
   "battle.spin":
     "Beside you: {obstacle}. Tap to turn it instead of attacking: everybody around it moves on by one hex, clockwise, and so do you.",
   "battle.boom":
@@ -752,6 +755,10 @@ export const en = {
   "battle.harm": "Careful: ending the turn here costs {harm} health.",
   "battle.carried": "At the end of the turn, in the current:",
   "battle.drops": "Careful: this ground will not hold again. Whoever ends the turn here falls.",
+  "battle.sinksFirst": "Quicksand: whoever ends the turn here sinks and is slower afterwards.",
+  "battle.sinksSecond":
+    "Careful, quicksand: whoever ends one more turn here is stuck. Then only a friend can help.",
+  "battle.sinksLast": "Careful, quicksand: whoever ends one more turn here is swallowed and lost.",
   "battle.hintHeal": "To heal: drag the figure onto a wounded squad (+), or tap that squad twice.",
   "battle.pickTarget": "Tap a marked target twice.",
   "battle.noTarget": "No target is in reach right now.",
@@ -833,6 +840,8 @@ export const en = {
     "Gathers force: from its own turn {turns} on the next attack does {times} times the damage. Then it begins anew. Striking back uses nothing up.",
   "squad.poison": "Poison {damage}, turns: {turns}",
   "squad.chased": "Bees {damage} each turn, until they walk through water or fire",
+  "squad.sinking": "sinking: slower until they reach firm ground",
+  "squad.stuck": "stuck: lost after the next turn unless somebody pulls them out",
   "squad.stunned": "stunned: loses the next turn",
   "squad.awake": "was stunned just now: not again before the next turn",
   "squad.defending": "defends: −25 % damage",
@@ -896,6 +905,8 @@ export const en = {
   "field.drops": "Cracked: whoever ends a turn here or is pushed here falls and is lost.",
   "field.flows":
     "Current: whoever ends a turn here or is pushed here drifts {hexes} hexes the way the arrows point. Before that one can still attack.",
+  "field.sinks":
+    "Quicksand: whoever ends a turn here sinks. Then they have {points} steps less, after the second turn they are stuck, after the third they are lost. A friend beside them can pull them out.",
   "field.leads":
     "Gate: whoever stops here or is pushed here comes out of the other one at once, if it is free. After that one can still attack.",
   "field.tosses":
@@ -1089,6 +1100,11 @@ export const en = {
   "event.boonTaken": "{squad} takes the boon: {boon}",
   "event.reservesCame": "Reserves for {side}: {squads}",
   "event.squadCarried": "{squad} drifts {steps} hexes",
+  "event.squadSank": "{squad} begins to sink",
+  "event.squadStuck": "{squad} is stuck",
+  "event.squadSwallowed": "The quicksand swallows {squad}",
+  "event.squadSurfaced": "{squad} is on firm ground again",
+  "event.squadRescued": "{squad} pulls {target} out",
   "event.squadPassed": "{squad} passes through the gate",
   "event.fireSpread": "{hexes} hexes burn until the end of round {round}",
   "event.steamRose": "Steam on {hexes} hexes until the end of round {round}",
@@ -1144,6 +1160,7 @@ export const en = {
   "reason.alreadyCalled": "The last one it has called still stands.",
   "reason.noEffect": "That would have no effect here.",
   "reason.steady": "This figure is steady: it can be neither moved nor stunned.",
+  "reason.stuck": "This figure is stuck in the quicksand. A friend beside it can pull it out.",
   "reason.occupied": "The hex is occupied.",
   "reason.noWorld": "There is no world map here.",
   "reason.battleRuns": "A battle is running.",

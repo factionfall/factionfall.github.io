@@ -1,6 +1,7 @@
 // Events of a battle as lines of text, for the preview and the log.
 import type { Foreseen, Span } from "../../core/battle/foresee.ts";
 import { orderOf } from "../../core/battle/orders.ts";
+import { STUCK } from "../../core/battle/sink.ts";
 import type { BattleState } from "../../core/battle/state.ts";
 import type { BattleEvent } from "../../core/commands.ts";
 import { distance } from "../../core/hex.ts";
@@ -279,6 +280,15 @@ export function eventText(
     }
     case "swarmCame":
       return t("event.swarmCame", { squad: name(event.squad) });
+    case "squadSank":
+      return t(
+        event.lost ? "event.squadSwallowed" : event.sunk >= STUCK ? "event.squadStuck" : "event.squadSank",
+        { squad: name(event.squad) },
+      );
+    case "squadSurfaced":
+      return t("event.squadSurfaced", { squad: name(event.squad) });
+    case "squadRescued":
+      return t("event.squadRescued", { squad: name(event.squad), target: name(event.target) });
     case "swarmLeft":
       return t("event.swarmLeft", { squad: name(event.squad) });
     case "swarmStung": {

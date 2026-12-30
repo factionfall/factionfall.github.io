@@ -31,6 +31,7 @@ export const theme = {
     "barge-back": { fill: "#5a6478", line: "#c8d4e8" },
     vent: { fill: "#4a4e58", line: "#c8e8f0" },
     "vent-hot": { fill: "#6a5650", line: "#ffb080" },
+    sludge: { fill: "#6a5a38", line: "#c0a870" },
     heap: { fill: "#8a8478", line: "#d0c8b8" },
     gangway: { fill: "#6a5a48", line: "#c8b088" },
     rocker: { fill: "#7a6a58", line: "#e0c090" },

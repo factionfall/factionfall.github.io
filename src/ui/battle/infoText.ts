@@ -10,6 +10,7 @@ import { omensOf } from "../../core/battle/omen.ts";
 import { orderOf } from "../../core/battle/orders.ts";
 import { awaits } from "../../core/battle/reserves.ts";
 import { turningAt } from "../../core/battle/rhythm.ts";
+import { LOST, STUCK, sinkingNow } from "../../core/battle/sink.ts";
 import { growingAt } from "../../core/battle/spreading.ts";
 import { type BattleState, findSquad, isStanding, type Squad } from "../../core/battle/state.ts";
 import { strikesAt } from "../../core/battle/strikes.ts";
@@ -67,6 +68,8 @@ export type Info =
       readonly grants: GrantDef | null;
       /** The ground there does not hold any more: whoever ends the turn on it is lost. */
       readonly drops: boolean;
+      /** Which turn in quicksand it would be if it ended there, 0 for none. */
+      readonly sinks: number;
       /** Where a current takes the squad at the end of the turn, and what happens there. */
       readonly flow: readonly Foreseen[];
       /** How the player gets it done from here. */
@@ -90,7 +93,7 @@ export function infoOf(story: Told, battle: BattleState, action: Action, shown: 
   }
   if (shown.kind === "preview") {
     const told = (events: readonly Foreseen[]) => foretold(story, battle, events);
-    const { events, followUp, target, to, ends, harm, mends, grants, drops, flow, by } = shown;
+    const { events, followUp, target, to, ends, harm, mends, grants, drops, sinks, flow, by } = shown;
     const order =
       by === "press" && orderOf(story, battle, findSquad(battle, battle.active)?.side ?? "attacker");
     return [
@@ -100,6 +103,7 @@ export function infoOf(story: Told, battle: BattleState, action: Action, shown: 
       ...(ends ? [el("p", {}, el("strong", {}, t(`battle.ends.${ends}`)))] : []),
       ...warning(harm),
       ...drop(drops),
+      ...sinking(sinks),
       ...current(story, battle, flow),
       ...promise(mends),
       ...(grants ? [el("p", {}, el("strong", {}, grantText(grants)))] : []),
@@ -150,6 +154,7 @@ export function infoOf(story: Told, battle: BattleState, action: Action, shown: 
     ...mistText(battle),
     ...warning(active ? harmAt(story, battle, active.hex, active.unit) : 0),
     ...drop(active !== undefined && dropsAt(story, battle, active.hex)),
+    ...sinking(active ? sinkingNow(story, battle, active) : 0),
     ...current(story, battle, driftOf(story, battle)),
     ...promise(active ? mendAt(story, battle, active.hex, active) : 0),
     // A healer comes up now and then: said every time
@@ -167,6 +172,21 @@ const warning = (harm: number): HTMLElement[] =>
 
 const drop = (drops: boolean): HTMLElement[] =>
   drops ? [el("p", {}, el("strong", {}, t("battle.drops")))] : [];
+
+const sinking = (turn: number): HTMLElement[] =>
+  turn > 0
+    ? [
+        el(
+          "p",
+          {},
+          el(
+            "strong",
+            {},
+            t(turn >= LOST ? "battle.sinksLast" : turn >= STUCK ? "battle.sinksSecond" : "battle.sinksFirst"),
+          ),
+        ),
+      ]
+    : [];
 
 const foretold = (story: Told, battle: BattleState, events: readonly Foreseen[]): HTMLElement =>
   lines(events.map((event) => foreseenText(story, battle, event)));

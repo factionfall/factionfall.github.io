@@ -49,6 +49,7 @@ const HARMLESS: ReadonlySet<GameEvent["type"]> = new Set([
   "squadMoved",
   "squadPassed",
   "swarmLeft",
+  "squadSurfaced",
   "outpostTaken",
   "buildingBegun",
   "squadRecruited",

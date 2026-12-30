@@ -471,6 +471,8 @@ export const de = {
     "Flöße: Nach jeder Runde treiben sie ein Stück in Pfeilrichtung über das tiefe Wasser, mit allen und allem darauf, und am Ufer kehren sie um. Wer ins Wasser gestoßen wird, ist verloren.",
   "ladder.spouts":
     "Geysire: Eine Runde lang sind sie still, in der nächsten brodeln sie, und wenn die endet, werfen sie jeden darauf in Pfeilrichtung aufs nächste Hex, auch eine Klippe hinauf oder in den Abgrund. Verteidigen hilft nicht.",
+  "ladder.sinks":
+    "Treibsand: Wer darin seinen Zug beendet, sinkt ein. Nach dem ersten Zug geht man langsamer, nach dem zweiten steckt man fest, nach dem dritten ist man verloren. Wer daneben steht, kann einen Verbündeten herausziehen, statt anzugreifen.",
   "ladder.rides":
     "Loren: Wer daneben steht, kann eine von sich weg anschieben, statt anzugreifen. Sie folgt den Schienen, trifft alle darauf und schiebt sie vor sich her, auch eigene. Wer verteidigt, hält sie auf.",
   "ladder.swarms":
@@ -749,6 +751,8 @@ export const de = {
     "Neben dir: {obstacle}. Antippen, um sie statt eines Angriffs von dir weg anzuschieben: Sie folgt den Schienen und schiebt vor sich her, wer im Weg steht.",
   "battle.hive":
     "Neben dir: {obstacle}. Antippen, um ihn statt eines Angriffs aufzuschlagen: Die Bienen verfolgen, wer ihm am nächsten steht. Sind mehrere gleich nah, trifft es einen Gegner.",
+  "battle.rescue":
+    "Neben dir sinkt jemand ein: {squad}. Antippen, um ihn statt eines Angriffs herauszuziehen.",
   "battle.spin":
     "Neben dir: {obstacle}. Antippen, um sie statt eines Angriffs zu drehen: Alle ringsum rücken im Uhrzeigersinn ein Hex weiter, auch du.",
   "battle.boom":
@@ -765,6 +769,10 @@ export const de = {
   "battle.harm": "Achtung: Wer hier den Zug beendet, verliert {harm} Leben.",
   "battle.carried": "Am Ende des Zuges, in der Strömung:",
   "battle.drops": "Achtung: Dieser Boden hält nicht noch einmal. Wer hier den Zug beendet, stürzt ab.",
+  "battle.sinksFirst": "Treibsand: Wer hier den Zug beendet, sinkt ein und geht danach langsamer.",
+  "battle.sinksSecond":
+    "Achtung, Treibsand: Wer hier noch einen Zug beendet, steckt fest. Dann hilft nur noch ein Verbündeter.",
+  "battle.sinksLast": "Achtung, Treibsand: Wer hier noch einen Zug beendet, versinkt und ist verloren.",
   "battle.hintHeal": "Heilen: Zieh die Figur auf einen verletzten Trupp (+), oder tippe ihn zweimal an.",
   "battle.pickTarget": "Tippe ein markiertes Ziel zweimal an.",
   "battle.noTarget": "Gerade ist kein Ziel in Reichweite.",
@@ -847,6 +855,8 @@ export const de = {
     "Aufladen: Ab dem {turns}. eigenen Zug macht der nächste Angriff {times}-fachen Schaden. Danach lädt er neu auf. Gegenschläge verbrauchen nichts.",
   "squad.poison": "Gift {damage}, Züge: {turns}",
   "squad.chased": "Bienen {damage} je Zug, bis er durch Wasser oder Feuer geht",
+  "squad.sinking": "sinkt ein: geht langsamer, bis er festen Boden erreicht",
+  "squad.stuck": "steckt fest: Nach dem nächsten Zug ist er verloren, wenn ihn niemand herauszieht",
   "squad.stunned": "betäubt: Der nächste Zug fällt aus",
   "squad.awake": "war eben betäubt: bis zum nächsten Zug nicht wieder",
   "squad.defending": "verteidigt sich: −25 % Schaden",
@@ -914,6 +924,8 @@ export const de = {
   "field.drops": "Rissig: Wer hier den Zug beendet oder hierher gestoßen wird, stürzt ab und ist verloren.",
   "field.flows":
     "Strömung: Wer hier seinen Zug beendet oder hierher gestoßen wird, treibt {hexes} Hex in Richtung der Pfeile. Vorher kann man noch angreifen.",
+  "field.sinks":
+    "Treibsand: Wer hier den Zug beendet, sinkt ein. Danach hat er {points} Schritte weniger, nach dem zweiten Zug steckt er fest, nach dem dritten ist er verloren. Ein Verbündeter daneben kann ihn herausziehen.",
   "field.leads":
     "Tor: Wer hier stehen bleibt oder hierher gestoßen wird, kommt sofort aus dem anderen heraus, wenn es frei ist. Danach kann man noch angreifen.",
   "field.tosses":
@@ -1110,6 +1122,11 @@ export const de = {
   "event.boonTaken": "{squad} nimmt die Gabe: {boon}",
   "event.reservesCame": "Verstärkung für {side}: {squads}",
   "event.squadCarried": "{squad} treibt {steps} Hex weit",
+  "event.squadSank": "{squad} sinkt ein",
+  "event.squadStuck": "{squad} steckt fest",
+  "event.squadSwallowed": "{squad} versinkt im Treibsand",
+  "event.squadSurfaced": "{squad} hat wieder festen Boden unter den Füßen",
+  "event.squadRescued": "{squad} zieht {target} heraus",
   "event.squadPassed": "{squad} geht durch das Tor",
   "event.fireSpread": "{hexes} Hex brennen bis Ende von Runde {round}",
   "event.steamRose": "Dampf auf {hexes} Hex bis Ende von Runde {round}",
@@ -1165,6 +1182,7 @@ export const de = {
   "reason.alreadyCalled": "Der Letzte, den er gerufen hat, steht noch.",
   "reason.noEffect": "Das hätte hier keine Wirkung.",
   "reason.steady": "Diese Figur ist standfest: Sie lässt sich weder verschieben noch betäuben.",
+  "reason.stuck": "Diese Figur steckt im Treibsand fest. Ein Verbündeter daneben kann sie herausziehen.",
   "reason.occupied": "Das Feld ist besetzt.",
   "reason.noWorld": "Hier gibt es keine Weltkarte.",
   "reason.battleRuns": "Gerade läuft ein Kampf.",

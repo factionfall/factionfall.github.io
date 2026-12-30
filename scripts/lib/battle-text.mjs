@@ -23,6 +23,8 @@ export function readStep(rules, battle, step) {
   // "kick@3,2" = kick or shoot at what stands there
   const kick = /^kick@(\d+),(\d+)$/.exec(step);
   if (kick) return { type: "hitObstacle", squad, target: fromOffset(Number(kick[1]), Number(kick[2])) };
+  // "rescue@a2" = pull a2 out of quicksand
+  if (step.startsWith("rescue@")) return { type: "rescueSquad", squad, target: step.slice(7) };
   const use = /^([\w-]+)@(\d+),(\d+)$/.exec(step);
   if (use) {
     // -1 = the unit does not have it: the rules refuse that themselves
@@ -66,6 +68,8 @@ function writeStep(rules, battle, command) {
     }
     case "hitObstacle":
       return `kick@${place(command.target)}`;
+    case "rescueSquad":
+      return `rescue@${command.target}`;
     case "castSpell":
       return `${command.spell.split(".").at(-1)}@${place(command.target)}`;
     case "wait":
@@ -242,6 +246,12 @@ export function eventText(event) {
       return `bees from ${place(event.from)} go for ${event.squad}`;
     case "swarmLeft":
       return `the bees leave ${event.squad}`;
+    case "squadSank":
+      return `${event.squad} sinks, turn ${event.sunk}${event.lost ? ": lost" : ""}`;
+    case "squadSurfaced":
+      return `${event.squad} is on firm ground again`;
+    case "squadRescued":
+      return `${event.squad} pulls ${event.target} out: ${place(event.from)} > ${place(event.to)}`;
     case "swarmStung":
       return `${event.squad} is stung: ${lossText(event)}`;
     case "poisonHurt":
@@ -328,6 +338,7 @@ function squadText(rules, battle, squad) {
         squad.charge > 0 && `charge ${squad.charge}`,
         squad.reload.some(Boolean) && `reload ${squad.reload.join("/")}`,
         squad.swarm > 0 && `bees ${squad.swarm}`,
+        squad.sunk > 0 && `sunk ${squad.sunk}`,
         squad.poison && `poison ${squad.poison.damage} for ${squad.poison.turns}`,
       ]
     : ["routed"];

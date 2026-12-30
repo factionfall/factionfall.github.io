@@ -13,6 +13,7 @@ import {
   sameHex,
 } from "../hex.ts";
 import { type Rules, unitDef } from "../rules.ts";
+import { paceOf } from "./sink.ts";
 import { type BattleState, isBarred, isStanding, type Squad } from "./state.ts";
 import { isTrapped } from "./trap.ts";
 
@@ -88,8 +89,11 @@ function reachOf(rules: Rules, battle: BattleState, squad: Squad): Reach {
   known.set(battle, squads);
   const before = squads.get(squad);
   if (before?.rules === rules) return before.reach;
-  const { speed } = unitDef(rules, squad.unit);
-  const reach = reachable(squad.hex, speed, stepCost(rules, battle, squad, occupants(battle)));
+  const reach = reachable(
+    squad.hex,
+    paceOf(rules, battle, squad),
+    stepCost(rules, battle, squad, occupants(battle)),
+  );
   squads.set(squad, { rules, reach });
   return reach;
 }

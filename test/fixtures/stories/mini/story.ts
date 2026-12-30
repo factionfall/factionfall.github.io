@@ -42,6 +42,7 @@ export default {
     { id: "barge-back", moveCost: 1, floats: { to: 3, distance: 2, over: "shaft", back: "barge" } },
     { id: "vent", moveCost: 1, spouts: { to: 0, next: "vent-hot" } },
     { id: "vent-hot", moveCost: 1, spouts: { to: 0, next: "vent", blows: true } },
+    { id: "sludge", moveCost: 1, sinks: 1 },
     { id: "heap", moveCost: 1, slips: { to: 0, distance: 3, harm: 4, leaves: "deck", buries: "rubble" } },
   ],
   // One for each value of the catalogue
@@ -520,6 +521,7 @@ export default {
       "terrain.rocker": "Rocker",
       "terrain.gangway": "Gangway",
       "terrain.heap": "Heap of scrap",
+      "terrain.sludge": "Sludge",
       "terrain.vent": "Vent",
       "terrain.vent-hot": "Hot vent",
       "terrain.barge": "Barge",
@@ -653,6 +655,7 @@ export default {
       "terrain.rocker": "Wippbrett",
       "terrain.gangway": "Hängesteg",
       "terrain.heap": "Schrotthaufen",
+      "terrain.sludge": "Klärschlamm",
       "terrain.vent": "Ventil",
       "terrain.vent-hot": "Heißes Ventil",
       "terrain.barge": "Lastkahn",
