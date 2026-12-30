@@ -976,6 +976,12 @@ export const en = {
   "doctrine.clockmakers": "Clockmakers",
   "doctrine.clockmakers.info":
     "They are slow, and turn the hourglass so that the slow act first. Turn it back, or stand in front of it.",
+  "doctrine.traders": "Traders",
+  "doctrine.traders.info":
+    "They bring trading stones and strong fighters. Don't line your shooters up with a stone, or a champion stands there all of a sudden.",
+  "doctrine.fuse-lighters": "Fuse lighters",
+  "doctrine.fuse-lighters.info":
+    "They bring bombs with a fuse. Save somebody for the end of the round: whoever acts last pushes the bomb back.",
   "doctrine.mirror": "Mirror image",
   "doctrine.mirror.info": "They come with the same roles as you. What would work best against your own army?",
   "doctrine.swarm": "Swarm",
@@ -1129,6 +1135,12 @@ export const en = {
   "law.borrowed-time": "Borrowed time",
   "law.borrowed-time.info":
     "There are two hourglasses on every battlefield. Whoever turns one reverses the order: the slow act first.",
+  "law.open-market": "Open market",
+  "law.open-market.info":
+    "There are trading stones on every battlefield. Whoever stands beside one trades places with the first one in line behind it.",
+  "law.short-fuse": "Short fuse",
+  "law.short-fuse.info":
+    "There are bombs on every battlefield. A kick or a shot lights one, and it goes off when the round ends.",
   "law.field-hospital": "Field hospital",
   "law.field-hospital.info":
     "Everybody begins each battle with a quarter less health, but there are healing trees and springs everywhere.",

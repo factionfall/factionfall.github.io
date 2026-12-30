@@ -374,7 +374,7 @@ The next mixed ten (2026-12-30):
 - [x] Puzzles of the day that were missed can be made up for, a week long
 - [x] A new thing on the board, with a place and a lesson: the trading stone
 - [x] Another one, with a place and a lesson: the bomb with a fuse (D172, D173)
-- [ ] Plans and laws with them
+- [x] Plans and laws with them: traders and fuse lighters, open market and short fuse
 - [ ] Puzzles with them
 - [ ] Sounds for the new things
 - [ ] New scenes on the title screen

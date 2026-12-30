@@ -92,6 +92,8 @@ Since 0.45.0 deep freeze (one or two frost pots for each army), magnetism (a lod
   The laws under pressure and soft ground, battles 3 and 5 in the first division: 6 of 7 and 5 of 6 won (soft ground: only battle 5); 6.7 eruptions, or 6.3 sinks and 1.2 rescues.
 - **Smoke and hourglasses as plans and laws** (2026-12-30): the plans smokers and clockmakers, both sides "normal", everything unlocked: battle 7 8 of 16 and 12 of 24 won, battle 9 10 of 11 and 16 of 18 (clockmakers in another order); 3.1 pots burst, a glass is
   turned 5.9 times. Two older plans for comparison, battle 7: 10 of 16 and 9 of 15. With two far shooters and a colossus the clockmakers let 1 of 16 through. The laws thick air and borrowed time, battles 3 and 5 in the first division: 9 of 11 won each.
+- **Trading stones and bombs as plans and laws** (2026-12-30): the plans traders and fuse lighters, battles 7 and 9, both sides "normal", everything unlocked: 18 of 24 won each; 6.1 trades, or 1.8 bombs lit per battle.
+  The laws open market and short fuse, battles 3 and 5 in the first division: 10 and 9 of 12 won; 10.1 trades, or 10.3 hurt by blasts.
 - **A law for one battle** (`twists`): from battle 4 on in 35 of 100 battles, one of the laws of the leagues. Plans and laws together, battles 5, 7, 9, 10 and 11, both sides "normal": 17 of 30 won.
 - **Another way to win**: circles, altars, and captains (§2).
 

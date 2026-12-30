@@ -1068,6 +1068,8 @@ export const ladder = {
     // For whoever has few archers, and for whoever is slow
     { id: "thick-air", features: [{ obstacle: "smoke-pot", count: [1, 2], columns: [4, 6] }] },
     { id: "borrowed-time", features: [{ obstacle: "hourglass", count: [1, 1], columns: [4, 6] }] },
+    { id: "open-market", features: [{ obstacle: "swap-stone", count: [1, 2], columns: [4, 6] }] },
+    { id: "short-fuse", features: [{ obstacle: "bomb", count: [1, 2], columns: [4, 6] }] },
     // Everybody comes hurt, and there is something to be done about it everywhere
     {
       ...{ id: "field-hospital", wounds: 25 },
@@ -1372,6 +1374,17 @@ export const ladder = {
         id: "clockmakers",
         roles: [GUARD, FIGHTER, CASTER, SHOOTER, GUARD, SPECIALIST, FAR_SHOOTER],
         features: [{ obstacle: "hourglass", count: [1, 1], columns: [4, 6] }],
+      },
+      // One stands among the others all of a sudden, the other one makes them run
+      {
+        id: "traders",
+        roles: [CHAMPION, FIGHTER, GUARD, CHAMPION, SKIRMISHER, CASTER, FIGHTER],
+        features: [{ obstacle: "swap-stone", count: [2, 2], columns: [4, 6] }],
+      },
+      {
+        id: "fuse-lighters",
+        roles: [SKIRMISHER, GUARD, SPECIALIST, SHOOTER, FIGHTER, FAR_SHOOTER, GUARD],
+        features: [{ obstacle: "bomb", count: [2, 2], columns: [4, 6] }],
       },
       // Whatever somebody has built up, now they have to find its weakness
       { id: "mirror", roles: [FIGHTER, SHOOTER, GUARD, CASTER, CHAMPION], mirror: true },

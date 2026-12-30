@@ -979,6 +979,12 @@ export const de = {
   "doctrine.clockmakers": "Uhrmacher",
   "doctrine.clockmakers.info":
     "Sie sind langsam und drehen die Sanduhr um, damit die Langsamen zuerst handeln. Dreh sie zurück oder stell dich davor.",
+  "doctrine.traders": "Tauschhändler",
+  "doctrine.traders.info":
+    "Sie bringen Tauschsteine und starke Kämpfer mit. Stell deine Schützen nicht in eine Linie mit einem Stein: Sonst steht dort plötzlich ein Champion.",
+  "doctrine.fuse-lighters": "Zündler",
+  "doctrine.fuse-lighters.info":
+    "Sie bringen Bomben mit Lunte mit. Heb dir jemanden für das Ende der Runde auf: Wer zuletzt dran ist, schiebt die Bombe zurück.",
   "doctrine.mirror": "Spiegelbild",
   "doctrine.mirror.info":
     "Sie kommen mit denselben Rollen wie du. Was wäre gegen deine eigene Armee das beste Mittel?",
@@ -1136,6 +1142,12 @@ export const de = {
   "law.borrowed-time": "Geborgte Zeit",
   "law.borrowed-time.info":
     "Auf jedem Kampfplatz stehen zwei Sanduhren. Wer eine umdreht, kehrt die Reihenfolge um: die Langsamen zuerst.",
+  "law.open-market": "Offener Markt",
+  "law.open-market.info":
+    "Auf jedem Kampfplatz stehen Tauschsteine. Wer daneben steht, tauscht den Platz mit dem Ersten in gerader Linie dahinter.",
+  "law.short-fuse": "Kurze Lunte",
+  "law.short-fuse.info":
+    "Auf jedem Kampfplatz liegen Bomben. Ein Stoß oder Schuss zündet sie an, und am Ende der Runde explodieren sie.",
   "law.field-hospital": "Feldlazarett",
   "law.field-hospital.info":
     "Alle beginnen jeden Kampf mit einem Viertel weniger Leben, aber überall gibt es Heilbäume und Quellen.",
