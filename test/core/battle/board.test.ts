@@ -3,10 +3,10 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { drawBoard, turned } from "../../../src/core/battle/board.ts";
 import { DIRECTIONS, findPath, fromOffset, type Hex, hexKey, toOffset } from "../../../src/core/hex.ts";
-import { startLadder } from "../../../src/core/ladder.ts";
+import { afterBattle, startLadder } from "../../../src/core/ladder.ts";
 import { ladderBattle } from "../../../src/core/ladderBattle.ts";
 import { ZONE } from "../../../src/core/world/deploy.ts";
-import type { BoardDef, LadderDef } from "../../../src/story/types.ts";
+import type { BoardDef, LadderDef, TaskDef } from "../../../src/story/types.ts";
 import mini from "../../fixtures/stories/mini/story.ts";
 
 const arcade: BoardDef = mini.boards[0] ?? assert.fail();
@@ -114,4 +114,48 @@ test("what is spaced stands in a straight line, with a hex between each two", ()
     );
     assert.ok(middles.length >= 2, `seed ${seed}`);
   }
+});
+
+/** The first battle of a ladder, against as many, on the arcade with a task. */
+function tasked(task: TaskDef) {
+  const rules = { ...mini, boards: [{ ...arcade, task }] };
+  const def: LadderDef = {
+    ...(mini.ladders[0] as LadderDef),
+    armies: { amber: ["welder", "slinger"], violet: ["welder", "slinger"] },
+    steps: [{ map: "arcade", joins: [0], reward: {}, foes: [{ role: 0, rank: 1 }] }],
+  };
+  const squads = [{ id: "a1", unit: "welder", experience: 0 }];
+  const state = { ...startLadder(def, { faction: "amber", difficulty: "normal", seed: 5 }), squads };
+  return { rules, def, state, battle: ladderBattle(rules, def, state).battle ?? assert.fail() };
+}
+
+test("a guest comes with one army, has to get to the other edge, and is gone after the battle", () => {
+  for (const side of ["attacker", "defender"] as const) {
+    const { rules, def, state, battle } = tasked({ kind: "escort", side, unit: "medic" });
+    const { task } = battle;
+    assert.ok(task?.kind === "escort" && task.side === side);
+    const guests = battle.squads.filter(({ unit }) => unit === "medic");
+    assert.deepEqual(
+      guests.map((one) => [one.id, one.side]),
+      [[task.squad, side]],
+    );
+    const columns = task.to.map((key) => toOffset(battle.board[key]?.hex ?? assert.fail()).column);
+    assert.deepEqual(
+      columns,
+      columns.map(() => (side === "attacker" ? arcade.columns - 1 : 0)),
+    );
+    assert.ok(columns.length > 0);
+    const after = afterBattle(rules, def, state, { ...battle, winner: "attacker" });
+    assert.deepEqual(
+      after.state.squads.map(({ id }) => id),
+      ["a1"],
+    );
+  }
+});
+
+test("a side that only has to hold out has nobody with it", () => {
+  const task = { kind: "hold", side: "attacker", rounds: 6 } as const;
+  const { battle } = tasked(task);
+  assert.deepEqual(battle.task, task);
+  assert.equal(battle.squads.length, 2);
 });

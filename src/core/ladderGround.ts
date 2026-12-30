@@ -25,6 +25,8 @@ const PLAIN = {
   mist: undefined,
   reserves: undefined,
   captains: undefined,
+  task: undefined,
+  guest: undefined,
 };
 
 /** `facing`: where the enemies stand. */
@@ -43,8 +45,8 @@ export function groundOf(
     const features = [...found.features, ...more];
     const rhythm = found.rhythm ?? beat;
     // One way to win besides the usual one is enough. And the captain could be among those who come later
-    const captains = found.captains ?? (found.circle || found.reserves ? undefined : chiefs);
-    const reserves = found.reserves ?? (captains ? undefined : riders);
+    const captains = found.captains ?? (found.circle || found.reserves || found.task ? undefined : chiefs);
+    const reserves = found.reserves ?? (captains || found.task ? undefined : riders);
     const def = {
       ...{ ...found, features },
       ...(strikes && { strikes }),

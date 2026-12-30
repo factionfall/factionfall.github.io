@@ -93,7 +93,7 @@ or everybody takes back their own dead, the Arena closes, and peace has to do wi
 | Block | State |
 |---|---|
 | Mixed company | Works without any change: units of all six factions fought 36 battles to the end, AI against AI (25 won) |
-| Goals: escort, hold out, gate, banners | Escort half done on the local branch `wip/battle-tasks`. Useful in the tournament and in free battles as well |
+| Goals: escort, hold out, gate, banners | Escort and hold out are there, in the tournament and in free battles as well. Gate and banners are missing |
 | `campaign` in the pack: battles, conversations, decisions, what they lead to | New, as data; the engine knows no name of it. Saved like the ladder, as a setting, not in the format of saved games |
 | Conversations and camp | New screens, HTML |
 | Something said in the middle of a battle, somebody who changes sides (battle 3) | New, small |

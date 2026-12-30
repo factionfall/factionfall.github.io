@@ -2,6 +2,10 @@
 
 What changes for players, newest version first.
 
+## Unreleased
+
+- **Two new places with a goal of their own:** on the trade road a priest comes with you and has to get to the other edge, at the old watchtower it is enough to hold out for eight rounds. In the tournament, in the leagues and in free battles against the AI.
+
 ## 1.16.0 – 2026-12-30
 
 A story of its own: a well, a cell, and people who should not get along.

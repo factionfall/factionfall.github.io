@@ -215,13 +215,13 @@ function showWaiting(around: Around, game: GameInfo, setup: Setup): void {
 let chosen: unknown = null;
 let called: string | null = null;
 
-function remembered(): unknown {
+function remembered(): object {
   try {
     chosen ??= JSON.parse(readSetting("versus") ?? "null");
   } catch {
     // Begins with the first of everything
   }
-  return chosen;
+  return typeof chosen === "object" && chosen !== null ? chosen : {};
 }
 
 /** `guest`: into the game of somebody else, on their terms. */
@@ -233,7 +233,7 @@ function showSetup(
   const { story, def, models, stage } = around;
   const host = guest && hostOf(guest.setup, guest.name);
   called ??= readSetting("playerName") ?? "";
-  const usual = readFreeChoice(story, def, remembered());
+  const usual = readFreeChoice(story, def, { ...remembered(), opponent: "human" });
   let choice: FreeChoice = usual;
   if (guest && host) {
     // Nobody fights their own faction

@@ -91,7 +91,7 @@ export function versusSetup(
     ...(host
       ? []
       : [
-          placeCards(story, def, choice.place, (place) => onChange({ ...choice, place })),
+          placeCards(story, def, choice, (place) => onChange({ ...choice, place })),
           ...lawCards(story, def, choice.law, (law) => {
             const { law: _, ...rest } = choice;
             onChange(law ? { ...rest, law } : rest);

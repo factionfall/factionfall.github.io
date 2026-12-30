@@ -1,5 +1,5 @@
 // The questions before a battle outside of a ladder that both one alone and two over the network have to answer.
-import { type FreeChoice, freeLaws, freePlaces, sizeOf, unitsOf } from "../../core/ladderFree.ts";
+import { type FreeChoice, freeLaws, placesFor, sizeOf, unitsOf } from "../../core/ladderFree.ts";
 import { storyText, t } from "../../i18n/i18n.ts";
 import type { LadderDef, StoryPack } from "../../story/types.ts";
 import { type Card, choiceCards } from "../choiceCards.ts";
@@ -58,13 +58,13 @@ export function sizeCards(
 export const placeCards = (
   story: StoryPack,
   def: LadderDef,
-  chosen: string,
+  { place: chosen, opponent }: Pick<FreeChoice, "place" | "opponent">,
   onChoose: (place: string) => void,
 ): HTMLElement =>
   choiceCards(
     "place",
     t("free.place"),
-    freePlaces(def).map((place) => ({
+    placesFor(story, def, opponent).map((place) => ({
       value: place,
       title: storyText(story.texts, `map.${place}`),
       text: [

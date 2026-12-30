@@ -209,6 +209,8 @@ Look at some: `npm run ladder -- --boards --faction orcs --steps 5 --games 3`.
 | The quicksand | 14 × 10 | Through it, or around? And who stands beside you when you are stuck? |
 | The hall of mirrors | 14 × 10 | Who gets to the mirror first, and who is in the light then? |
 | Coliseum | 17 × 10 | Everything at once |
+| The trade road | 14 × 10 | Open a way for the priest, or clear the road first? |
+| The old watchtower | 14 × 10 | Where do eight rounds pass more slowly: behind the walls, or in front of them? |
 
 **Spikes** on the ramparts, in the field of pillars and in the coliseum: 8 health for whoever is pushed in or ends a turn there, as much as a blow. Slow to cross.
 
@@ -281,6 +283,10 @@ together into ash. Measured on 2026-12-26, battles 5, 7, 9 and 10, both sides "n
 
 **The witch's kitchen** (in place of others in battles 7 and 11, in one battle of each league, and in free battles): three cauldrons for each side, a spring, webs, and little cover. Measured on 2026-12-27, battles 5, 7 and 11, both sides "normal":
 31 of 41 won, all six cauldrons boil over in each battle, 4.6 times somebody is poisoned.
+
+**The trade road and the old watchtower** (in place of others in battles 9 and 10, in one battle of each league, on the other way, and in free battles against the AI): on the road a priest comes along and has to get to the other edge
+(`escort`), at the watchtower it is enough to hold out for eight rounds (`hold`). Measured on 2026-12-30, battles 7 and 10, both sides "normal", 48 battles each (±13 %): road 32 won after 7.1 rounds, watchtower 38 after 7.8, and the springs for
+comparison 35 after 8.1. In 4 of 10 battles the task decides, in the others a rout as ever.
 
 **The quarry** (in place of others in battles 7, 10 and 11, in one battle of each league, and in free battles): three boulders for each side, a hole, a wall and room to roll. Measured on 2026-12-27, battles 5, 7, 9, 10 and 11, both sides
 "normal", everything unlocked: 26 of 33 won after 7.6 rounds, boulders are kicked 8 times in each battle and hit something 4 times. Battle 9 is too easy there (9 of 9) and does not have it.

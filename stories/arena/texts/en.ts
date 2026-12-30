@@ -185,6 +185,8 @@ export const en = {
   "map.dungeon": "The dungeons",
   "map.storm-ridge": "The windy ridge",
   "map.crossroads": "The crossroads",
+  "map.trade-road": "The trade road",
+  "map.old-watch": "The old watchtower",
   "map.coliseum": "Coliseum",
   "ladder.tournament": "The tournament",
   "free.skirmish": "Skirmish",

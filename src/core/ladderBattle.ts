@@ -7,7 +7,8 @@ import type {
   LadderLawDef,
   LadderStepDef,
 } from "../story/types.ts";
-import { type Placement, startBattle, type Waves } from "./battle/state.ts";
+import { type Placement, type Side, startBattle, type Waves } from "./battle/state.ts";
+import { GUEST } from "./battle/task.ts";
 import { challengeOf, type LadderState, stepOf, takeBack, usual } from "./ladder.ts";
 import { doctrineOf, lawsOf, rolesOf, withMerged } from "./ladderChance.ts";
 import { armedUnit } from "./ladderGear.ts";
@@ -179,7 +180,7 @@ export function battleOn(
   const more = [...laws.flatMap(({ features = [] }) => features), ...planned, ...treasure];
   // Of two laws with the same thing the first one counts
   const weather = Object.assign({}, ...laws.toReversed()) as Partial<LadderLawDef>;
-  const { facing, ...ground } = groundOf(rules, place, drawn, more, weather);
+  const { facing, guest, ...ground } = groundOf(rules, place, drawn, more, weather);
   const { board, obstacles } = ground;
   // The earliest counts
   const [closing] = [ordinary, ...laws.map((law) => law.closing)]
@@ -201,11 +202,13 @@ export function battleOn(
     });
     return { faction, squads: placed, order };
   };
+  const withGuest = (side: Side, army: Army): Army =>
+    guest?.side === side ? { ...army, squads: [...army.squads, { id: GUEST, unit: guest.unit }] } : army;
   const battle = startBattle(rules, {
     ...{ ...ground, closing, waves, orders: orders > 0 ? orders + sum("orders") : 0 },
     sides: {
-      attacker: stand(attacker, (army) => deploy(rules, free, "attacker", army)),
-      defender: stand(defender, (army) => facing(free, army)),
+      attacker: stand(withGuest("attacker", attacker), (army) => deploy(rules, free, "attacker", army)),
+      defender: stand(withGuest("defender", defender), (army) => facing(free, army)),
     },
   });
   const seed = createRng(seedRng(drawn.seed, `battle ${drawn.fought}`)).int(2 ** 32);

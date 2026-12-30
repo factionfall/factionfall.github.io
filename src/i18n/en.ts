@@ -491,6 +491,13 @@ export const en = {
     "A storm is blowing: after every {rounds} rounds a gust moves everybody up to {hexes} hexes. Arrows show beforehand which way. Whoever defends or stands behind something stays.",
   "ladder.reserves":
     "The fastest of both sides ride around the field: they are missing at first and come from the flank in round {round}. Marks show where.",
+  "ladder.escort":
+    "Escort: somebody under your protection ({unit}) comes with you. Once they reach a marked field at the other edge, you have won. If they fall, you have lost.",
+  "ladder.escortTheirs":
+    "Escort: somebody under their protection ({unit}) comes with the enemies. Once they reach a marked field at your edge, the enemies have won. If they fall, you win.",
+  "ladder.hold": "Hold out: if anybody of yours still stands after {rounds} rounds, you have won.",
+  "ladder.holdTheirs":
+    "The enemies only have to hold out: if anybody of theirs still stands after {rounds} rounds, they have won.",
   "ladder.captains":
     "Each side has a captain with {shield} more shield. If they fall, the battle is decided at once.",
   "ladder.treasure":

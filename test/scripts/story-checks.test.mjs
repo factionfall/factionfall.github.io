@@ -34,7 +34,16 @@ const ladder = (change) => (p) => change(p.ladders[0]);
 const first = (change) => (p) => change(p.campaigns[0].acts[0].chapters[0], p.campaigns[0]);
 const second = (change) => (p) => change(p.campaigns[0].acts[0].chapters[1]);
 const task = (it) => (p) => (p.battles[0].task = it);
+const boardTask = (it) => (p) => (p.boards[1].task = it);
 const broken = {
+  "board with a circle and a task": [
+    boardTask({ kind: "hold", side: "attacker", rounds: 6 }),
+    /map\.airlock: a task and another way to win/,
+  ],
+  "board with a guest nobody knows": [
+    boardTask({ kind: "escort", side: "attacker", unit: "nobody" }),
+    /map\.airlock: the unknown guest "nobody"/,
+  ],
   "battle with a way to nowhere": [
     task({ kind: "escort", side: "attacker", to: [{ column: 1, row: 1 }] }),
     /battle\.drill: slinger cannot arrive anywhere/,

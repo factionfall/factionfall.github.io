@@ -1,7 +1,8 @@
 // What a place asks for besides routing everybody, before the battle: whoever knows it brings the right ones.
 import { HIGH_GROUND, HIGH_RANGE } from "../../core/battle/attack.ts";
 import { storyText, t } from "../../i18n/i18n.ts";
-import type { ObstacleDef, StoryPack, TerrainDef } from "../../story/types.ts";
+import type { ObstacleDef, StoryPack, TaskDef, TerrainDef } from "../../story/types.ts";
+import { unitName } from "../battle/names.ts";
 
 /** What somebody can do there with what stands around, one line for each. */
 const THINGS = [
@@ -26,7 +27,7 @@ export const lawText = ({ texts }: StoryPack, id: string): string =>
 
 /** One line for each thing, none if the place is like any other. */
 export function placeInfo(
-  { boards = [], terrain, texts, obstacles = [] }: StoryPack,
+  { boards = [], terrain, texts, heroes, obstacles = [] }: StoryPack,
   place: string,
 ): string[] {
   const board = boards.find(({ id }) => id === place);
@@ -52,6 +53,7 @@ export function placeInfo(
     ...(board?.circle
       ? [t(board.circle.apart ? "ladder.circles" : "ladder.circle", { needed: board.circle.points })]
       : []),
+    ...(board?.task ? [taskText({ texts, heroes }, board.task)] : []),
     ...(board?.captains ? [t("ladder.captains", { shield: board.captains.shield })] : []),
     ...(board?.strikes ? [t("ladder.strikes", { harm: board.strikes.harm })] : []),
     ...(board?.rhythm
@@ -108,4 +110,11 @@ export function placeInfo(
     ...(ground(({ leads }) => leads) ? [t("ladder.gates")] : []),
     ...(ground(({ flows }) => flows) ? [t("ladder.currents")] : []),
   ];
+}
+
+/** Whoever has a task in a ladder is not told which side they are: the player comes from the left. */
+function taskText(story: Pick<StoryPack, "texts" | "heroes">, task: TaskDef): string {
+  const own = task.side === "attacker";
+  if (task.kind === "hold") return t(own ? "ladder.hold" : "ladder.holdTheirs", { rounds: task.rounds });
+  return t(own ? "ladder.escort" : "ladder.escortTheirs", { unit: unitName(story, task.unit) });
 }

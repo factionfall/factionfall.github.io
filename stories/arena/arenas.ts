@@ -679,6 +679,32 @@ export const boards = [
       { obstacle: "barrel", count: [0, 1], columns: [4, 6] },
     ],
   },
+  // Somebody who does not fight well has to get across, past an army: open a way, or clear the road first?
+  {
+    id: "trade-road",
+    ...{ columns: 14, rows: 10, ground: "sand" },
+    task: { kind: "escort", side: "attacker", unit: "humans.priest" },
+    features: [
+      { terrain: "moss", height: 1, count: [1, 1], size: [3, 4], columns: [4, 6] },
+      { obstacle: "wall", count: [1, 1], size: [2, 2], columns: [4, 6], upright: true },
+      { obstacle: "crates", count: [1, 2], columns: [3, 6] },
+      { terrain: "thicket", count: [1, 2], size: [2, 3], columns: [3, 6] },
+      { terrain: "abyss", count: [0, 1], size: [1, 2], columns: [4, 6] },
+    ],
+  },
+  // Time is on one side: whoever holds out has won, and the others have to come
+  {
+    id: "old-watch",
+    ...{ columns: 14, rows: 10, ground: "heath" },
+    task: { kind: "hold", side: "attacker", rounds: 8 },
+    features: [
+      { obstacle: "wall", count: [2, 2], size: [2, 3], columns: [3, 5], upright: true },
+      { terrain: "moss", height: 1, count: [1, 1], size: [3, 4], columns: [4, 6] },
+      { obstacle: "barrel", count: [1, 2], columns: [4, 6] },
+      { terrain: "spikes", count: [0, 1], size: [2, 2], columns: [4, 6] },
+      { terrain: "rubble", count: [1, 1], size: [2, 3], columns: [4, 6] },
+    ],
+  },
   // Everything at once
   {
     id: "coliseum",
@@ -1340,6 +1366,8 @@ export const ladder = {
       "ice-river",
       "storm-ridge",
       "crossroads",
+      "trade-road",
+      "old-watch",
       "dungeon",
       "moor",
       "arsenal",
@@ -1451,6 +1479,8 @@ export const ladder = {
         map: "columns",
         others: [
           "bridges",
+          "trade-road",
+          "old-watch",
           "portals",
           "rapids",
           "clockwork",
@@ -1596,6 +1626,8 @@ export const ladder = {
     {
       map: "springs",
       others: [
+        "trade-road",
+        "old-watch",
         "columns",
         "heights",
         "throne-court",
@@ -1620,7 +1652,18 @@ export const ladder = {
     },
     {
       map: "walkways",
-      others: ["powder", "portals", "starfall", "storm-ridge", "crossroads", "arsenal", "temple", "quarry"],
+      others: [
+        "powder",
+        "portals",
+        "starfall",
+        "storm-ridge",
+        "crossroads",
+        "arsenal",
+        "temple",
+        "trade-road",
+        "old-watch",
+        "quarry",
+      ],
       joins: [],
       reward: gems(12),
       foes: [

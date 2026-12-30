@@ -3,6 +3,9 @@ import { hexKey } from "../hex.ts";
 import { isCaptain } from "./captain.ts";
 import { type BattleState, findSquad, isStanding, otherSide, type Side, type Squad } from "./state.ts";
 
+/** The id of whoever is escorted where they come with an army that has ids of its own (boards). */
+export const GUEST = "guest";
+
 export const isEscorted = ({ task }: Pick<BattleState, "task">, { id }: Pick<Squad, "id">): boolean =>
   task?.kind === "escort" && task.squad === id;
 

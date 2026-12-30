@@ -7,6 +7,7 @@ import type {
   ReservesDef,
   RhythmDef,
   StrikesDef,
+  TaskDef,
   WindDef,
 } from "../../story/types.ts";
 import {
@@ -24,8 +25,9 @@ import type { Field, FieldMap } from "../map.ts";
 import { createRng, type Rng, seedRng } from "../rng.ts";
 import { isAfloat, type Rules, terrainDef } from "../rules.ts";
 import { ZONE } from "../world/deploy.ts";
-import type { Strikes } from "./state.ts";
+import type { Side, Strikes, Task } from "./state.ts";
 import { drawStrikes } from "./strikes.ts";
+import { GUEST } from "./task.ts";
 
 /** So many places are tried for each pair before the board goes without it. */
 const TRIES = 60;
@@ -40,6 +42,9 @@ export type DrawnBoard = {
   readonly reserves?: ReservesDef;
   readonly captains?: { readonly shield: number };
   readonly goal?: { readonly hexes: readonly HexKey[]; readonly needed: number };
+  readonly task?: Task;
+  /** Comes with one of the armies, under the id `GUEST`. */
+  readonly guest?: { readonly side: Side; readonly unit: string };
 };
 /** What was put on the ground, by hex. */
 type Features = ReadonlyMap<HexKey, Put>;
@@ -79,8 +84,22 @@ export function drawBoard(rules: Rules, def: BoardDef, seed: number): DrawnBoard
     ...(def.wind && { wind: windOn(def.wind, seed) }),
     ...(def.mist && { mist: def.mist }),
     ...(def.reserves && { reserves: def.reserves }),
+    ...(def.task && tasked(def, def.task)),
     ...(def.circle && { goal: { hexes: circleOf(def).map(hexKey), needed: def.circle.points } }),
   };
+}
+
+/** Rows in the middle of the edge where whoever is escorted has arrived. */
+const ARRIVAL = 4;
+
+function tasked(def: BoardDef, wanted: TaskDef): Pick<DrawnBoard, "task" | "guest"> {
+  if (wanted.kind === "hold") return { task: wanted };
+  const { side, unit } = wanted;
+  const top = (def.rows - Math.min(ARRIVAL, def.rows)) / 2;
+  const own = Array.from({ length: def.rows - 2 * top }, (_, index) => fromOffset(0, top + index));
+  // The own edge, seen from the other side, is the one to get to
+  const to = own.map((hex) => hexKey(side === "defender" ? hex : turned(def, hex)));
+  return { task: { kind: "escort", side, squad: GUEST, to }, guest: { side, unit } };
 }
 
 /** Only where nothing was put: a stone shall not take away what a place is about. Its own numbers, so that the board stays the same. */

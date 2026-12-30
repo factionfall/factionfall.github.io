@@ -999,6 +999,18 @@ function checkCaptains(captains) {
     : [`captains with shield ${captains.shield}`];
 }
 
+// One way to win besides the usual one, and a guest whom the pack knows
+function checkBoardTask({ task, circle, captains, reserves }, { units }) {
+  if (!task) return [];
+  const problems = circle || captains || reserves ? ["a task and another way to win, or reserves"] : [];
+  if (!["attacker", "defender"].includes(task.side)) problems.push(`a task for "${task.side}"`);
+  if (task.kind === "escort" && !units.some(({ id }) => id === task.unit))
+    problems.push(`the unknown guest "${task.unit}"`);
+  if (task.kind === "hold" && !(Number.isSafeInteger(task.rounds) && task.rounds > 0))
+    problems.push(`hold for ${task.rounds} rounds`);
+  return problems;
+}
+
 function checkReserves(reserves) {
   if (!reserves) return [];
   const { from, part } = reserves;
@@ -1054,6 +1066,7 @@ function checkBoard(board, pack) {
   problems.push(...checkRhythm(board, pack).map((problem) => `${at}: ${problem}`));
   problems.push(...checkReserves(board.reserves).map((problem) => `${at}: ${problem}`));
   if (board.reserves && board.captains) problems.push(`${at}: captains could be among the reserves`);
+  problems.push(...checkBoardTask(board, pack).map((problem) => `${at}: ${problem}`));
   problems.push(...checkWind(board.wind).map((problem) => `${at}: ${problem}`));
   problems.push(...checkMist(board.mist).map((problem) => `${at}: ${problem}`));
   if (!cost(ground)) problems.push(`${at}: nobody can stand on "${ground}"`);

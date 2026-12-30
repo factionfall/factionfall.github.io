@@ -186,6 +186,8 @@ export const de = {
   "map.dungeon": "Die Kerker",
   "map.storm-ridge": "Der Sturmgrat",
   "map.crossroads": "Die Wegkreuzung",
+  "map.trade-road": "Die Handelsstraße",
+  "map.old-watch": "Der alte Wachturm",
   "map.coliseum": "Kolosseum",
   "ladder.tournament": "Das Turnier",
   "free.skirmish": "Geplänkel",

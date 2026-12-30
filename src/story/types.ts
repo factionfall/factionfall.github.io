@@ -509,7 +509,17 @@ export type BoardDef = {
   // The battle is lost as soon as the captain falls: the strongest of each side.
   // They begin with so much more shield. To be seen on the board only in three dimensions so far
   readonly captains?: { readonly shield: number };
+  // Not together with a circle, captains or reserves: one way to win besides the usual one is enough. Such a place is not the same for
+  // both sides any more, so it is not on offer where two people fight each other
+  readonly task?: TaskDef;
 };
+// What else decides a battle on a drawn board, besides routing everybody (core/battle/task.ts)
+export type TaskDef =
+  // A guest comes with this side, and wins the battle for it on one of the hexes in the middle of the other edge. If the guest falls,
+  // the battle is lost
+  | { readonly kind: "escort"; readonly side: "attacker" | "defender"; readonly unit: string }
+  // This side wins as soon as so many rounds are over and one of its squads still stands
+  | { readonly kind: "hold"; readonly side: "attacker" | "defender"; readonly rounds: number };
 // After every so many rounds one terrain becomes the other everywhere on the board, and the other way round. Both have to be ground
 // that everybody can stand on. Whoever stands where it hurts then pays at once
 export type RhythmDef = { readonly every: number; readonly swap: readonly [string, string] };

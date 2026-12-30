@@ -3,7 +3,7 @@
 import type { LadderDef } from "../story/types.ts";
 import { battleOn } from "./ladderBattle.ts";
 import { type Army, readArmy, sameRoles } from "./ladderCustom.ts";
-import { freeLaws, freePlaces, sizeOf, unitsOf } from "./ladderFree.ts";
+import { freeLaws, placesFor, sizeOf, unitsOf } from "./ladderFree.ts";
 import { ordersOf } from "./ladderOrders.ts";
 import type { Rules } from "./rules.ts";
 import type { FactionId, GameState } from "./state.ts";
@@ -63,7 +63,7 @@ const fieldsOf = (value: unknown): Record<string, unknown> =>
 /** Null if anything in it is unknown here. */
 export function readTerms(rules: Rules, def: LadderDef, value: unknown): Terms | null {
   const { place, size, law } = fieldsOf(value);
-  const known = freePlaces(def).find((id) => id === place);
+  const known = placesFor(rules, def, "human").find((id) => id === place);
   const sizes = [...(def.free ?? []), ...(def.custom ? [def.custom] : [])].map(({ id }) => id);
   const among = sizes.find((id) => id === size);
   if (known === undefined || among === undefined) return null;

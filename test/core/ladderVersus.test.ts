@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { findLadder } from "../../src/core/ladder.ts";
+import { readFreeChoice } from "../../src/core/ladderFree.ts";
 import { readParty, readTerms, type Terms, versusBattle } from "../../src/core/ladderVersus.ts";
 import type { LadderDef, StoryPack } from "../../src/story/types.ts";
 import story from "../fixtures/stories/mini/story.ts";
@@ -58,4 +59,15 @@ test("an army from elsewhere must fit the terms", () => {
   const horde = Array.from({ length: 99 }, () => ({ role: 0, rank: 1 }));
   for (const army of [undefined, [], horde, [{ role: 0, rank: 99 }]])
     assert.equal(readParty(mini, def, own, { faction: "violet", army }), null);
+});
+
+test("where only one side has a task, two people do not fight, but one can against the AI", () => {
+  const task = { kind: "hold", side: "attacker", rounds: 6 } as const;
+  const boards = mini.boards?.map((board) => (board.id === "arcade" ? { ...board, task } : board));
+  const there: StoryPack = { ...mini, ...(boards && { boards }) };
+  const wish = { place: "arcade", size: "pair" };
+  assert.ok(readTerms(mini, def, wish));
+  assert.equal(readTerms(there, def, wish), null);
+  assert.equal(readFreeChoice(there, def, { ...wish, opponent: "normal" }).place, "arcade");
+  assert.equal(readFreeChoice(there, def, { ...wish, opponent: "human" }).place, "hangar");
 });

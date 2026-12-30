@@ -504,6 +504,13 @@ export const de = {
     "Es stürmt: Nach jeder {rounds}. Runde schiebt eine Böe alle bis zu {hexes} Hex weit. Pfeile zeigen vorher, wohin. Wer verteidigt oder im Windschatten steht, bleibt stehen.",
   "ladder.reserves":
     "Die Schnellsten beider Seiten reiten außen herum: Sie fehlen am Anfang und kommen in Runde {round} von der Flanke. Wo, ist markiert.",
+  "ladder.escort":
+    "Eskorte: Ein Schützling ({unit}) zieht mit euch. Erreicht er ein markiertes Feld am anderen Rand, habt ihr gewonnen. Fällt er, habt ihr verloren.",
+  "ladder.escortTheirs":
+    "Eskorte: Ein Schützling ({unit}) zieht mit den Gegnern. Erreicht er ein markiertes Feld an eurem Rand, haben sie gewonnen. Fällt er, gewinnt ihr.",
+  "ladder.hold": "Standhalten: Steht nach {rounds} Runden noch jemand von euch, habt ihr gewonnen.",
+  "ladder.holdTheirs":
+    "Die Gegner müssen nur standhalten: Steht nach {rounds} Runden noch jemand von ihnen, haben sie gewonnen.",
   "ladder.captains":
     "Jede Seite hat einen Hauptmann mit {shield} Schild mehr. Fällt er, ist der Kampf sofort entschieden.",
   "ladder.treasure":

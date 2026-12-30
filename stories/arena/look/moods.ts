@@ -326,6 +326,20 @@ const places = {
     sky: { above: "#a0a8dc", side: "#ffd0a0", below: "#5c5038", strength: 108 },
     air: [pollen],
   },
+  // Early in the morning, before it gets hot: whoever has far to go sets out now
+  "trade-road": {
+    ...{ background: "#2a3038", haze: "#f8e0b0" },
+    sun: { colour: "#ffecc0", from: [20, 12, 8], strength: 112 },
+    sky: { above: "#a8c4e8", side: "#ffe4b8", below: "#60543c", strength: 112 },
+    air: [pollen],
+  },
+  // The last light behind the walls: it will be a long evening
+  "old-watch": {
+    ...{ background: "#241e30", haze: "#d89080" },
+    sun: { colour: "#ffb890", from: [-22, 9, -6], strength: 108 },
+    sky: { above: "#8c84c0", side: "#f0a890", below: "#4c4440", strength: 112 },
+    air: [mist],
+  },
   // Low clouds that race over a bare ridge
   "storm-ridge": {
     ...{ background: "#1e2a30", haze: "#b8ccd4" },

@@ -36,6 +36,14 @@ export const freePlaces = ({ steps, division }: LadderDef): readonly string[] =>
   ...new Set([...steps, ...(division?.steps ?? [])].flatMap(({ map, others = [] }) => [map, ...others])),
 ];
 
+/** Between two people without those where only one side has a task: that would not be fair. */
+export const placesFor = (
+  { boards = [] }: Pick<Rules, "boards">,
+  def: LadderDef,
+  opponent: FreeChoice["opponent"],
+): readonly string[] =>
+  freePlaces(def).filter((place) => opponent !== "human" || !boards.find(({ id }) => id === place)?.task);
+
 /** Without those that only bring something to win: nothing can be won here, and nobody would know what it is good for. */
 export const freeLaws = (rules: Rules, { laws = [] }: LadderDef): readonly LadderLawDef[] =>
   laws.filter(
@@ -100,18 +108,19 @@ export function readFreeChoice(rules: Rules, def: LadderDef, stored: unknown): F
   const own = among(factions, wish.own);
   const law = freeLaws(rules, def).find(({ id }) => id === wish.law)?.id;
   const order = def.orders && ordersOf(rules, own).find(({ id }) => id === wish.order)?.id;
+  const opponent = among<FreeChoice["opponent"]>([...DIFFICULTIES, "human"], wish.opponent, "normal");
   return {
     own,
     other: among(
       factions.filter((faction) => faction !== own),
       wish.other,
     ),
-    place: among(freePlaces(def), wish.place),
+    place: among(placesFor(rules, def, opponent), wish.place),
     size: among(
       [...(def.free ?? []), ...(def.custom ? [def.custom] : [])].map(({ id }) => id),
       wish.size,
     ),
-    opponent: among<FreeChoice["opponent"]>([...DIFFICULTIES, "human"], wish.opponent, "normal"),
+    opponent,
     ...(law !== undefined && { law }),
     ...(order !== undefined && { order }),
     ...(def.custom && { army: readArmy(rules, def, own, wish.army) ?? def.custom.squads }),
