@@ -88,6 +88,48 @@ export const sealMaps = [
     ],
     obstacles: [{ obstacle: "barrel", column: 7, row: 3 }],
   },
+  // Three circles of stones, each with something of its own: a tree that heals, a hill, and a keg close by
+  {
+    id: "quiet-grove",
+    legend: { m: "moss", t: "thicket", o: "mud", x: "abyss" },
+    rows: [
+      "m0 m0 m0 m0 m0 m0 m0 m0 m0 m0 m0 m0 m0",
+      "m0 m0 m0 t0 m0 m0 m0 m0 m0 t0 m0 m0 m0",
+      "m0 m0 m0 m0 m0 m0 m0 m0 m0 m0 m0 m0 m0",
+      "m0 m0 o0 m0 x0 m1 m1 m1 x0 m0 o0 m0 m0",
+      "m0 m0 m0 m0 m0 m0 m0 m0 m0 m0 m0 m0 m0",
+      "m0 m0 m0 t0 m0 m0 m0 m0 m0 t0 m0 m0 m0",
+      "m0 m0 m0 m0 m0 m0 m0 m0 m0 m0 m0 m0 m0",
+    ],
+    obstacles: [
+      { obstacle: "heal-tree", column: 4, row: 1 },
+      { obstacle: "heal-tree", column: 8, row: 5 },
+      { obstacle: "barrel", column: 8, row: 1 },
+      { obstacle: "barrel", column: 4, row: 5 },
+    ],
+  },
+  // The king is not at home, his guard is. A keg on each side of the hall
+  {
+    id: "empty-throne",
+    legend: { f: "flagstone", r: "rubble", x: "abyss" },
+    rows: [
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 r0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 x0 x0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 r0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0 f0 f0 f0",
+    ],
+    obstacles: [
+      { obstacle: "pillar", column: 4, row: 2 },
+      { obstacle: "pillar", column: 4, row: 4 },
+      { obstacle: "pillar", column: 7, row: 2 },
+      { obstacle: "pillar", column: 7, row: 4 },
+      { obstacle: "barrel", column: 5, row: 1 },
+      { obstacle: "barrel", column: 6, row: 5 },
+    ],
+  },
 ] satisfies MapDef[];
 
 export const sealPeople = [
@@ -96,6 +138,9 @@ export const sealPeople = [
   { id: "queen", faction: "darkelves", unit: "darkelves.queen" },
   { id: "scribe", faction: "humans", unit: "humans.priest" },
   { id: "overlord", faction: "demons", unit: "demons.overlord" },
+  { id: "deathking", faction: "necromancers", unit: "necromancers.deathking" },
+  { id: "eldest", faction: "necromancers", unit: "necromancers.archer" },
+  { id: "reik", faction: "humans", unit: "humans.champion" },
 ] satisfies PersonDef[];
 
 export const sixSeals = {
@@ -145,7 +190,7 @@ export const sixSeals = {
           ],
         },
       },
-      more: [at("orcs.shaman", 11, 4), at("orcs.thrower", 11, 3), at("orcs.brawler", 9, 2)],
+      more: [at("orcs.shaman", 11, 4)],
     },
     // Dagna is at work meanwhile, so she does not fight
     {
@@ -192,7 +237,7 @@ export const sixSeals = {
           ],
         },
       },
-      more: [at("dwarves.hammerer", 10, 3), at("dwarves.axeman", 9, 4), at("dwarves.bombardier", 10, 5)],
+      more: [at("dwarves.hammerer", 10, 3)],
     },
     {
       id: "last-witness",
@@ -239,7 +284,7 @@ export const sixSeals = {
           ],
         },
       },
-      more: [at("darkelves.witch", 11, 4), at("darkelves.knifer", 10, 5), at("darkelves.archer", 11, 5)],
+      more: [at("darkelves.witch", 11, 4)],
     },
     // The only visit that has to be won by routing everybody, and in time: that is what the contract wants
     {
@@ -288,6 +333,103 @@ export const sixSeals = {
         },
       },
       more: [at("demons.lasher", 10, 5), at("demons.imp", 9, 2)],
+    },
+    {
+      id: "three-rings",
+      before: said(null, "deathking", "ossip", "deathking", "clause", "ossip"),
+      after: {
+        ...said("eldest", "hedda", "eldest", "deathking", "eldest"),
+        choice: { id: "oldest-dead", options: ["asked", "freed"] },
+      },
+      fire: said(
+        "tarka",
+        only(chose("oldest-dead", "asked"), "ossip"),
+        only(chose("oldest-dead", "freed"), "ossip"),
+        "tarka",
+        "ossip",
+      ),
+      remarks: [{ round: 2, who: "deathking" }],
+      rises: ["ossip", "dagna"],
+      battle: {
+        map: "quiet-grove",
+        circle: {
+          points: 4,
+          at: [
+            { column: 6, row: 1 },
+            { column: 6, row: 3 },
+            { column: 6, row: 5 },
+          ],
+        },
+        attacker: {
+          faction: outcasts,
+          squads: [
+            by("hedda", "humans.guard", 2, 2),
+            by("tarka", "orcs.basher", 2, 4),
+            by("clause", "demons.imp", 1, 1),
+            by("vesh", "darkelves.assassin", 1, 5),
+            by("ossip", "necromancers.caller", 1, 3),
+            by("dagna", "dwarves.runesmith", 1, 4),
+          ],
+        },
+        defender: {
+          faction: "necromancers",
+          squads: [
+            by("deathking", "necromancers.deathking", 10, 3),
+            at("necromancers.skeleton", 10, 2),
+            at("necromancers.skeleton", 10, 4),
+            at("necromancers.boneguard", 11, 1),
+            at("necromancers.archer", 11, 4),
+            at("necromancers.plague", 11, 2),
+            at("necromancers.skeleton", 11, 5),
+          ],
+        },
+      },
+      more: [at("necromancers.reaper", 11, 3)],
+    },
+    // Whoever strikes at the captains alone leaves everybody else standing
+    {
+      id: "empty-chair",
+      before: said(null, "wido", "hedda", "wido", "reik", "hedda"),
+      after: {
+        ...said("reik", "wido", "wido", "reik", "wido"),
+        choice: { id: "crowd", options: ["spared", "told"] },
+      },
+      fire: said(
+        "hedda",
+        only(chose("crowd", "spared"), "ossip"),
+        only(chose("crowd", "told"), "ossip"),
+        "tarka",
+        "hedda",
+      ),
+      remarks: [{ round: 2, who: "wido" }],
+      rises: ["hedda", "clause"],
+      battle: {
+        map: "empty-throne",
+        captains: { shield: 24 },
+        attacker: {
+          faction: outcasts,
+          squads: [
+            by("hedda", "humans.guard", 2, 3),
+            by("tarka", "orcs.basher", 2, 4),
+            by("clause", "demons.imp", 2, 2),
+            by("vesh", "darkelves.assassin", 1, 1),
+            by("ossip", "necromancers.caller", 1, 3),
+            by("dagna", "dwarves.runesmith", 1, 4),
+          ],
+        },
+        defender: {
+          faction: "humans",
+          squads: [
+            by("reik", "humans.champion.2", 10, 3),
+            at("humans.swordsman", 9, 2),
+            at("humans.swordsman", 9, 4),
+            at("humans.guard", 9, 3),
+            at("humans.crossbow", 10, 1),
+            at("humans.priest", 11, 4),
+          ],
+        },
+      },
+      more: [at("humans.lancer", 10, 5)],
     },
   ],
 } satisfies ActDef;
