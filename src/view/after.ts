@@ -23,6 +23,7 @@ import { afterSpouts } from "../core/battle/spout.ts";
 import { type BattleState, changeSquad, findSquad, type Side, type SquadId } from "../core/battle/state.ts";
 import { afterLosing } from "../core/battle/stun.ts";
 import { faded, withSummoned } from "../core/battle/summon.ts";
+import { afterTurning } from "../core/battle/turncoats.ts";
 import { afterWave } from "../core/battle/waves.ts";
 import type { BattleEvent } from "../core/commands.ts";
 import { distance, type Hex, type HexKey, hexKey } from "../core/hex.ts";
@@ -229,6 +230,8 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
       const { [hexKey(event.hex)]: _, ...traps } = battle.traps;
       return lose({ ...battle, traps }, event.squad, event);
     }
+    case "squadsTurned":
+      return afterTurning(battle, event);
     case "taskDone":
     case "areaStruck":
     case "windBlew":

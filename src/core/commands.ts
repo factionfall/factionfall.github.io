@@ -442,6 +442,8 @@ export type BattleEvent =
       readonly points: number;
       readonly needed: number;
     }
+  /** They fight for `side` from now on. */
+  | { readonly type: "squadsTurned"; readonly squads: readonly SquadId[]; readonly side: Side }
   /** Comes right before `battleEnded` if this has decided it. */
   | { readonly type: "taskDone"; readonly side: Side; readonly kind: Task["kind"] }
   /** By the ground it was shoved to or has ended its turn on. */

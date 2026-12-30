@@ -794,6 +794,8 @@ export type BattleDef = {
   readonly mist?: MistDef;
   // Not together with captains: one way to win besides the usual one is enough
   readonly task?: BattleTaskDef;
+  // Of the defenders, by position from 0: they fight for the attackers as soon as this round begins, from the second on
+  readonly turncoats?: { readonly round: number; readonly squads: readonly number[] };
   readonly attacker: BattleSideDef;
   readonly defender: BattleSideDef;
 };

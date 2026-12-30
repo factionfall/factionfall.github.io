@@ -50,6 +50,10 @@ export function battleGame(
     puzzle: def.puzzle,
     captains: def.captains,
     task: def.task && taskOf(def, def.task),
+    turncoats: def.turncoats && {
+      round: def.turncoats.round,
+      squads: def.turncoats.squads.map((position) => `${PREFIX.defender}${position + 1}`),
+    },
     rhythm: def.rhythm,
     wind: def.wind,
     mist: def.mist,

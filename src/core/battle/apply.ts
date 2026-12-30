@@ -44,6 +44,7 @@ import { fallStones } from "./strikes.ts";
 import { loseTurn } from "./stun.ts";
 import { fadeCalled } from "./summon.ts";
 import { taskWinner } from "./task.ts";
+import { turnCoats } from "./turncoats.ts";
 import { breakGround } from "./upheaval.ts";
 import { nextWave } from "./waves.ts";
 import { blow } from "./wind.ts";
@@ -267,6 +268,14 @@ function nextTurn(
       if (held) {
         events.push(...overBy(battle, held));
         return { ok: true, battle: { ...battle, winner: held }, events };
+      }
+      const turned = turnCoats(battle);
+      battle = turned.battle;
+      events.push(...turned.events);
+      const left = winnerOf(battle);
+      if (left) {
+        events.push(...overBy(battle, left));
+        return { ok: true, battle: { ...battle, winner: left }, events };
       }
       // Before points are counted: whoever is gone holds nothing
       for (const happens of [

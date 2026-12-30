@@ -1146,6 +1146,7 @@ export const en = {
   "event.sideRetreated": "White flag: {side} gives up. {squad} pay for it: −{damage}",
   "event.roundStarted": "Round {round}",
   "event.turnStarted": "Turn: {squad}",
+  "event.squadsTurned": "Changed sides: {squads}. Now for {side}.",
   "event.arrived": "{squad} has arrived.",
   "event.guestLost": "{squad} has fallen and will not arrive.",
   "event.held": "{side} has held out.",

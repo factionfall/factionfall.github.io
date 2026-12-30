@@ -39,6 +39,7 @@ type Standing = {
   readonly figure: Figure;
   readonly foot: Group;
   readonly model: string;
+  readonly side: Squad["side"];
   heading: number | null;
 };
 
@@ -224,7 +225,12 @@ export class Squads {
   private figureOf(battle: BattleState, squad: Squad, among: Map<SquadId, Standing>): Standing {
     const model = `unit.${kindOf(squad.unit)}`;
     const before = among.get(squad.id);
-    if (before?.model === model) return before;
+    if (before?.model === model && before.side === squad.side) return before;
+    // Somebody has changed sides, and wears other colours now
+    if (before) {
+      this.group.remove(before.figure.body, before.foot);
+      before.figure.close();
+    }
     const { kit, look, theme } = this.options;
     const colour = theme.factions[battle.sides[squad.side]]?.colour ?? theme.colours.muted;
     const def = look.figures[model];
@@ -232,7 +238,7 @@ export class Squads {
     const figure = new Figure(kit, this.geometries.of(model, colour), def);
     const foot = footOf(colour, squad.side === "attacker", theme.colours.text, def.size?.[0] ?? 1);
     this.group.add(figure.body, foot);
-    const one = { figure, foot, model, heading: null };
+    const one = { figure, foot, model, side: squad.side, heading: before?.heading ?? null };
     among.set(squad.id, one);
     return one;
   }

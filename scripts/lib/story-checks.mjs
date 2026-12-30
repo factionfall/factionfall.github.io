@@ -1146,6 +1146,7 @@ function checkBattle(battle, pack) {
     const { battle: begun } = battleGame(pack, battle, { controllers: {}, difficulty: "normal", seed: 0 });
     return [
       ...checkSunk(battle, begun, pack),
+      ...checkTurncoats(battle),
       ...checkTask(battle, begun, pack),
       ...checkGuide(battle, pack),
     ];
@@ -1162,6 +1163,15 @@ const checkSunk = ({ id }, battle, pack) =>
         sunk !== 0 && !(Number.isSafeInteger(sunk) && sunk > 0 && sunk < LOST && sinksAt(pack, battle, hex)),
     )
     .map(({ unit, sunk }) => `battle.${id}: ${unit} cannot begin with sunk ${sunk} there`);
+
+function checkTurncoats({ id, turncoats, defender }) {
+  if (!turncoats) return [];
+  const { round, squads } = turncoats;
+  const known = squads.length > 0 && squads.every((position) => defender.squads[position]);
+  return round > 1 && Number.isSafeInteger(round) && known && new Set(squads).size < defender.squads.length
+    ? []
+    : [`battle.${id}: turncoats ${squads.join(", ")} in round ${round}`];
+}
 
 // Nobody can win by arriving where nobody can stand
 function checkTask({ id, captains, task }, battle, pack) {

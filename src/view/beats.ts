@@ -475,6 +475,9 @@ export function frameOf(beat: Beat, time: number): Frame {
         area.push(event.hex);
         acts.set(event.squad, { clip: "kick", time, towards: placeOf(event.hex) });
         break;
+      case "squadsTurned":
+        for (const id of event.squads) acts.set(id, { clip: "cast", time, towards: null });
+        break;
       case "captiveFreed":
         area.push(event.hex);
         acts.set(event.squad, { clip: "kick", time, towards: placeOf(event.hex) });

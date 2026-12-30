@@ -331,10 +331,10 @@ function withSunk(state: Json): Json {
   };
 }
 
-/** 23 → 24: a battle can have a task. */
+/** 23 → 24: a battle can have a task, and somebody in it who changes sides. */
 function withTask(state: Json): Json {
   const battle = state.battle as Json | null;
-  return battle ? { ...state, battle: { ...battle, task: null } } : state;
+  return battle ? { ...state, battle: { ...battle, task: null, turncoats: null } } : state;
 }
 
 const isObject = (value: unknown): value is Json =>

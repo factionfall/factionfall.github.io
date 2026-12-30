@@ -1169,6 +1169,7 @@ export const de = {
   "event.sideRetreated": "Weiße Fahne: {side} gibt auf. {squad} zahlen dafür: −{damage}",
   "event.roundStarted": "Runde {round}",
   "event.turnStarted": "Am Zug: {squad}",
+  "event.squadsTurned": "Die Seite gewechselt: {squads}. Jetzt für {side}.",
   "event.arrived": "{squad} ist am Ziel.",
   "event.guestLost": "{squad} ist gefallen und kommt nicht mehr ans Ziel.",
   "event.held": "{side} hat standgehalten.",

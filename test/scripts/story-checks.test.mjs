@@ -43,6 +43,10 @@ const broken = {
     task({ kind: "hold", side: "attacker", rounds: 0 }),
     /battle\.drill: hold for 0 rounds/,
   ],
+  "battle in which everybody changes sides": [
+    (p) => (p.battles[0].turncoats = { round: 2, squads: [0, 1] }),
+    /battle\.drill: turncoats 0, 1 in round 2/,
+  ],
   "campaign with a stranger": [
     first((c) => (c.battle.attacker.squads[0].who = "eve")),
     /chapter\.dock: nobody is called "eve"/,

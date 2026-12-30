@@ -317,6 +317,11 @@ export function eventText(
       return t("event.roundStarted", { round: event.round });
     case "turnStarted":
       return t("event.turnStarted", { squad: name(event.squad) });
+    case "squadsTurned":
+      return t("event.squadsTurned", {
+        squads: event.squads.map(name).join(", "),
+        side: storyText(story.texts, `faction.${battle.sides[event.side]}`),
+      });
     case "taskDone": {
       const side = storyText(story.texts, `faction.${battle.sides[event.side]}`);
       const { task } = battle;

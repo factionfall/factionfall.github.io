@@ -268,6 +268,8 @@ export function eventText(event) {
       return `== round ${event.round} ==`;
     case "turnStarted":
       return `-- ${event.squad}`;
+    case "squadsTurned":
+      return `${event.squads.join(", ")} fight for ${event.side} now`;
     case "taskDone":
       return `${event.side} has done it: ${event.kind}`;
     case "battleEnded":

@@ -189,6 +189,9 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
       add("kick", 0, event.squad, event.hex);
       add("heal", IMPACT / 2, null, event.hex);
       return;
+    case "squadsTurned":
+      for (const id of event.squads) add("cast", IMPACT / 2, id, hexOf(id));
+      return;
     case "captiveFreed":
       add("kick", 0, event.squad, event.hex);
       add("break", IMPACT / 2, null, event.hex);

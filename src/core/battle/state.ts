@@ -89,6 +89,9 @@ export type Task =
   /** `side` wins as soon as so many rounds are over. */
   | { readonly kind: "hold"; readonly side: Side; readonly rounds: number };
 
+/** See turncoats.ts. */
+export type Turncoats = { readonly round: number; readonly squads: readonly SquadId[] };
+
 /** What falls from the sky, see strikes.ts. `plan`: the hexes for each round, the first one first. */
 export type Strikes = {
   readonly harm: number;
@@ -142,6 +145,8 @@ export type BattleState = {
   readonly captains: Captains | null;
   /** Null: there is nothing else to do than to rout the others. */
   readonly task: Task | null;
+  /** Who changes sides, all of one side, as soon as this round begins. Null: nobody. */
+  readonly turncoats: Turncoats | null;
   /** Null: nothing falls from the sky. */
   readonly strikes: Strikes | null;
   /** Blows that are announced, one for each squad at most, see omen.ts. */
@@ -214,6 +219,7 @@ export type BattleSetup = {
   readonly captains?: { readonly shield: number } | undefined;
   /** Missing = none. */
   readonly task?: Task | undefined;
+  readonly turncoats?: Turncoats | undefined;
   /** For each side. Missing = none. */
   readonly orders?: number;
   /** Missing = nobody else comes. */
@@ -306,6 +312,7 @@ export function startBattle(rules: Rules, setup: BattleSetup): BattleState {
     closing: setup.closing ?? null,
     captains: captains ?? null,
     task: setup.task ?? null,
+    turncoats: setup.turncoats ?? null,
     strikes: setup.strikes ?? null,
     omens: [],
     rhythm: setup.rhythm ?? null,
