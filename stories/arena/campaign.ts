@@ -1,14 +1,10 @@
-// The campaign "Factionfall": who, why and how it goes on is in docs/stories/arena-campaign.md. So far the first act.
+// The campaign "Factionfall": who, why and how it goes on is in docs/stories/arena-campaign.md. The first act
+// is here, the others have files of their own.
 // Measured with `npm run lessons -- --campaign`.
-import type { CampaignDef, LineDef } from "../../src/story/campaign.ts";
+import type { CampaignDef } from "../../src/story/campaign.ts";
 import type { MapDef } from "../../src/story/types.ts";
-
-/** Who says the lines, one after the other. Null: it is told. */
-const said = (...who: readonly (string | null)[]) => ({ lines: who.map((one): LineDef => ({ who: one })) });
-const at = (unit: string, column: number, row: number) => ({ unit, column, row });
-const by = (who: string, unit: string, column: number, row: number) => ({ who, unit, column, row });
-const rowsOf = (obstacle: string, column: number, rows: readonly number[]) =>
-  rows.map((row) => ({ obstacle, column, row }));
+import { at, by, outcasts, rowsOf, said } from "./campaignParts.ts";
+import { sealMaps, sealPeople, sixSeals } from "./campaignSeals.ts";
 
 export const campaignMaps = [
   // The well itself heals whoever ends a turn in it, once
@@ -84,9 +80,8 @@ export const campaignMaps = [
       { obstacle: "barrel", column: 7, row: 3 },
     ],
   },
+  ...sealMaps,
 ] satisfies MapDef[];
-
-const outcasts = "outcasts";
 
 export const factionfall = {
   id: "old-treaty",
@@ -101,6 +96,7 @@ export const factionfall = {
     { id: "poet", faction: "necromancers", unit: "necromancers.skeleton" },
     { id: "wido", faction: "humans", unit: "humans.swordsman" },
     { id: "brogh", faction: "orcs", unit: "orcs.brawler" },
+    ...sealPeople,
   ],
   company: ["hedda"],
   acts: [
@@ -230,5 +226,6 @@ export const factionfall = {
         },
       ],
     },
+    sixSeals,
   ],
 } satisfies CampaignDef;

@@ -1,10 +1,9 @@
 import type { TextTable } from "../../../../src/story/types.ts";
-
-/** Lines of a conversation, or of what is said during a battle, one after the other. */
-export const numbered = (start: string, ...lines: readonly string[]): TextTable =>
-  Object.fromEntries(lines.map((line, index) => [`${start}.${index + 1}`, line]));
+import { deSeals } from "./deSeals.ts";
+import { numbered } from "./numbered.ts";
 
 export const de: TextTable = {
+  ...deSeals,
   "campaign.old-treaty": "Factionfall",
   "campaign.old-treaty.intro":
     "Seit dreihundert Jahren führen die sechs Völker keinen Krieg mehr. Wer sich streitet, trägt es in der Arena aus, und wer dort fällt, steht danach wieder auf. So war es immer.\nBis heute.",
