@@ -357,7 +357,7 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 A mixed ten, chosen by the maintainer on 2026-12-30:
 
 - [x] Room in the code: 331 of 350 KB, 338 before (D168)
-- [x] Puzzle of the day, easy on Mondays to tricky on Sundays, found and proven by a program (D169)
+- [x] Puzzle of the day, easy on Mondays to tricky on Sundays, found and proven by a program, a whole year of them (D169)
 - [x] A gate as goal in tournament, leagues and free battles, with a place: the castle gate (D170)
 - [x] A banner as goal there, with a place: the war camp (D170)
 - [x] A new thing on the board, with a place and a lesson: the smoke pot
