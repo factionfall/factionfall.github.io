@@ -119,6 +119,8 @@ function keyOf(event: BattleEvent): string {
     case "steamRose":
     case "groundBurnt":
       return `${event.type} ${event.hexes.map(hexKey).join(" ")}`;
+    case "taskDone":
+      return `${event.type} ${event.side}`;
     case "battleEnded":
       return `${event.type} ${event.winner}`;
     default:

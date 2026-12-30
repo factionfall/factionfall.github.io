@@ -222,6 +222,14 @@ test("nobody has sunk into the ground in a battle of an older save", () => {
   assert.deepEqual(read.save.state.battle?.squads, save.state.battle.squads);
 });
 
+test("a save from before battles had tasks has none", () => {
+  const save = stored(act(yard(), go(yard(), 0, 5)).state) as { state: { battle: object } };
+  const { task: _, ...battle } = save.state.battle as Record<string, unknown>;
+  const read = readSave(mini, { ...save, saveVersion: 23, state: { ...save.state, battle } });
+  assert.ok(read.ok);
+  assert.equal(read.save.state.battle?.task, null);
+});
+
 test("the newest stored save has the shape of today: a change of it needs a new version", () => {
   const today = shapeOf(old(`v${SAVE_VERSION}`));
   const { state } = old(`v${SAVE_VERSION}`) as Save;

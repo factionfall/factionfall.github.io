@@ -1,6 +1,6 @@
 // Everything that can be asked of the game and everything it can answer (ARCHITECTURE §5).
 import type { Amounts } from "../story/types.ts";
-import type { Side, Squad, SquadId } from "./battle/state.ts";
+import type { Side, Squad, SquadId, Task } from "./battle/state.ts";
 import type { Hex } from "./hex.ts";
 import type { GameState } from "./state.ts";
 import type { WorldCommand, WorldEvent } from "./world/commands.ts";
@@ -442,6 +442,8 @@ export type BattleEvent =
       readonly points: number;
       readonly needed: number;
     }
+  /** Comes right before `battleEnded` if this has decided it. */
+  | { readonly type: "taskDone"; readonly side: Side; readonly kind: Task["kind"] }
   /** By the ground it was shoved to or has ended its turn on. */
   | {
       readonly type: "squadHarmed";

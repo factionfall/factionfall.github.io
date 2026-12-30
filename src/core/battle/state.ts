@@ -82,6 +82,13 @@ export type Goal = {
 /** Whose fall decides the battle, see captain.ts. `shield`: with which they began, on top of their own. */
 export type Captains = { readonly shield: number; readonly ids: Readonly<Record<Side, SquadId>> };
 
+/** What else decides the battle, see task.ts. */
+export type Task =
+  /** `side` wins as soon as the squad stands on one of the hexes, and has lost when it falls. */
+  | { readonly kind: "escort"; readonly side: Side; readonly squad: SquadId; readonly to: readonly HexKey[] }
+  /** `side` wins as soon as so many rounds are over. */
+  | { readonly kind: "hold"; readonly side: Side; readonly rounds: number };
+
 /** What falls from the sky, see strikes.ts. `plan`: the hexes for each round, the first one first. */
 export type Strikes = {
   readonly harm: number;
@@ -133,6 +140,8 @@ export type BattleState = {
   readonly closing: ClosingDef | null;
   /** Null: nobody counts more than the others. */
   readonly captains: Captains | null;
+  /** Null: there is nothing else to do than to rout the others. */
+  readonly task: Task | null;
   /** Null: nothing falls from the sky. */
   readonly strikes: Strikes | null;
   /** Blows that are announced, one for each squad at most, see omen.ts. */
@@ -203,6 +212,8 @@ export type BattleSetup = {
   readonly reserves?: ReservesDef | undefined;
   /** The strongest of each side begins as captain, with so much more shield. Missing = there are none. */
   readonly captains?: { readonly shield: number } | undefined;
+  /** Missing = none. */
+  readonly task?: Task | undefined;
   /** For each side. Missing = none. */
   readonly orders?: number;
   /** Missing = nobody else comes. */
@@ -294,6 +305,7 @@ export function startBattle(rules: Rules, setup: BattleSetup): BattleState {
     goal: setup.goal ? { ...setup.goal, points: { attacker: 0, defender: 0 } } : null,
     closing: setup.closing ?? null,
     captains: captains ?? null,
+    task: setup.task ?? null,
     strikes: setup.strikes ?? null,
     omens: [],
     rhythm: setup.rhythm ?? null,

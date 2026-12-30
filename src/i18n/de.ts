@@ -766,6 +766,9 @@ export const de = {
   "battle.spoils": "Aus Truhen erbeutet: {loot}. Sie gehören dir, sobald du siegst.",
   "battle.reserves": "Kommt in Runde {round} für {side}: {squads}",
   "battle.captains": "Fällt ein Hauptmann, ist der Kampf entschieden.",
+  "battle.escort": "Kommt der Schützling ans Ziel, ist der Kampf entschieden.",
+  "battle.hold": "{side}: {rounds} Runden standhalten!",
+  "battle.holdRound": "Runde {round} von {rounds}",
   "battle.harm": "Achtung: Wer hier den Zug beendet, verliert {harm} Leben.",
   "battle.carried": "Am Ende des Zuges, in der Strömung:",
   "battle.drops": "Achtung: Dieser Boden hält nicht noch einmal. Wer hier den Zug beendet, stürzt ab.",
@@ -835,6 +838,9 @@ export const de = {
   "report.instead": "Besser wäre gewesen:",
   "squad.captain": "Hauptmann",
   "squad.captainInfo": "♛ Hauptmann: Fällt er, hat seine Seite sofort verloren.",
+  "squad.guest": "Schützling",
+  "squad.guestInfo":
+    "⚑ Schützling: Erreicht er ein markiertes Feld, gewinnt seine Seite sofort. Fällt er, hat sie verloren.",
   "squad.reach": "Gefärbte Felder: Dorthin kann er im nächsten Zug. Linie: So weit trifft er dann.",
   "squad.ranged": "Fernkämpfer",
   "squad.melee": "Nahkämpfer",
@@ -922,6 +928,7 @@ export const de = {
     "Kreis: Er gehört dem, der mehr Figuren darin hat. Wer am Ende einer Runde mehr Kreise hält, bekommt einen Punkt. {needed} Punkte sind der Sieg.",
   "field.circle":
     "Kreis: Wer am Ende einer Runde mehr Figuren darin hat, bekommt einen Punkt. {needed} Punkte sind der Sieg.",
+  "field.arrival": "Ziel: Kommt der Schützling hier an, gewinnt {side} sofort.",
   "field.gives":
     "Hält einmal: Wer hier den Zug beendet oder hierher gestoßen wird, bringt ihn zum Reißen. Der Nächste stürzt ab.",
   "field.drops": "Rissig: Wer hier den Zug beendet oder hierher gestoßen wird, stürzt ab und ist verloren.",
@@ -1162,6 +1169,9 @@ export const de = {
   "event.sideRetreated": "Weiße Fahne: {side} gibt auf. {squad} zahlen dafür: −{damage}",
   "event.roundStarted": "Runde {round}",
   "event.turnStarted": "Am Zug: {squad}",
+  "event.arrived": "{squad} ist am Ziel.",
+  "event.guestLost": "{squad} ist gefallen und kommt nicht mehr ans Ziel.",
+  "event.held": "{side} hat standgehalten.",
   "event.battleEnded": "Sieg: {side}",
   "reason.notYourTurn": "Du bist gerade nicht am Zug.",
   "reason.noBattle": "Hier läuft kein Kampf.",

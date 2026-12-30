@@ -789,9 +789,22 @@ export type BattleDef = {
   readonly rhythm?: RhythmDef;
   readonly wind?: WindDef;
   readonly mist?: MistDef;
+  // Not together with captains: one way to win besides the usual one is enough
+  readonly task?: BattleTaskDef;
   readonly attacker: BattleSideDef;
   readonly defender: BattleSideDef;
 };
+// What else decides a battle, besides routing everybody (core/battle/task.ts). Of either side
+export type BattleTaskDef =
+  // A guest comes with this side, as the last of its squads, and wins the battle for it on one of these hexes. If the guest falls, the
+  // battle is lost
+  | {
+      readonly kind: "escort";
+      readonly side: "attacker" | "defender";
+      readonly to: readonly { readonly column: number; readonly row: number }[];
+    }
+  // This side wins as soon as so many rounds are over and one of its squads still stands
+  | { readonly kind: "hold"; readonly side: "attacker" | "defender"; readonly rounds: number };
 // Needs the text "battle.<battle>.step.<id>"
 export type GuideStepDef = {
   readonly id: string;

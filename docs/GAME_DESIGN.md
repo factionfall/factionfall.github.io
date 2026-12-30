@@ -378,6 +378,10 @@ Each faction is played by a person or by the AI, in any mix. Two ways to play to
   The board is always free there. The score is always in sight. The AI does not give up while it holds the circle or leads by points.
   Instead of one there can be three smaller ones (`apart`), in a line between the two sides: each belongs to whoever has more squads in it, and the point goes to whoever holds more of them. So the
   question is how to share out an army, and one squad in the right place outweighs a crowd in the wrong one.
+- **Tasks** (`task` of a battle, `core/battle/task.ts`): something else than routing everybody decides the battle. Both sides know it, it always stands above the board, and routing everybody still wins as well.
+  - **Escort**: a guest comes with one side. Once the guest stands on one of the marked fields, that side has won, however many enemies are left; if the guest falls, it has lost. A flag marks the guest, a border the fields.
+  - **Hold out**: a side wins as soon as a number of rounds is over and somebody of theirs still stands. What falls or breaks at the end of the last round does not count any more.
+  - The AI plays both sides of it: it keeps whoever is escorted out of reach of too many at once and goes for the guest of the others, and it comes at once where the others win by waiting. It gives up neither an escort nor a place that only has to be held.
 - **Captains** (`captains` of a board, `core/battle/captain.ts`): each side has one, and the battle is over as soon as one of them falls, whoever still stands. It is the strongest squad, with more shield than usual. A crown marks both, and their health is always in sight. The AI guards its own and goes for the other, and does not give up while one blow can decide it.
 - **Stones from the sky** (`strikes` of a board or a law, `core/battle/strikes.ts`): when a round ends, stones fall on some hexes, hurt whoever stands there and leave other ground. The hexes are marked a round before, so
   that everybody can leave, or shove somebody in. What falls later is drawn when the battle begins, and neither the player nor the AI can see it.

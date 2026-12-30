@@ -360,8 +360,8 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 
 Asked for on 2026-12-30, with the six factions as they are. Concept: `docs/stories/arena-campaign.md`. It replaces the first act of the Great Ebb that was planned here.
 
-- [ ] Maintainer: scenario, and a mixed company or one people (§8 there)
-- [ ] Goals of a battle: escort (half done, local branch `wip/battle-tasks`) and hold out, with AI and a lesson each
+- [x] Maintainer: scenario *Factionfall*, and a mixed company (2026-12-30)
+- [x] Goals of a battle: escort and hold out, with AI and a lesson each (D159). Places of the tournament do not have them yet: half of that is on the local branch `wip/battle-tasks`
 - [ ] Campaign as data: battles, conversations, decisions, course and saving
 - [ ] Conversations and camp
 - [ ] Act I, four battles, in German and English, then a release

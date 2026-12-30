@@ -1,6 +1,6 @@
 # The campaign of the Arena (*Factionfall*)
 
-Status: **proposal, 2026-12-30**, waits for the maintainer (§8). Nothing of it is built. Contains spoilers, from the first line on.
+Status: **decided on 2026-12-30** (§8): this scenario, with a mixed company. Being built, see ROADMAP, Phase 6. Contains spoilers, from the first line on.
 It replaces the campaign of the Great Ebb, which needs the world map (switched off, D83) and other peoples. The six factions, their units, leaders and places stay as they are.
 
 ## 1. The idea in five sentences
@@ -108,7 +108,7 @@ Room: 328 of 350 KB of code are used. Engine and screens together should stay be
 | **The stolen crown**: before the great tournament the trophy disappears, a merry chase through all six peoples | Fits the scenes on the title screen, light, quickest to write | Nothing is at stake, so little pulls anybody into the next battle. Its tone lives on in Clause and in the camp |
 | **The Great Ebb** | Worked out already | Other peoples, needs the world map |
 
-## 8. To be decided by the maintainer
+## 8. Decided by the maintainer on 2026-12-30
 
-1. The scenario: Factionfall (recommended), Shards, or the stolen crown.
-2. A mixed company (recommended), or one people of the player's choice. The second would need every conversation six times, or none with character.
+1. The scenario: Factionfall, not Shards or the stolen crown.
+2. A mixed company, not one people of the player's choice: that would need every conversation six times, or none with character.

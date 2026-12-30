@@ -1,4 +1,4 @@
-// Where a battle is about a circle, or about the captains: what it is about, and how many points each side has or how its captain is. Also how much
+// Where a battle is about a circle, about the captains or a task: what it is about, and how many points each side has or how its captain is. Also how much
 // courage a side has gathered. Always in sight, because with it
 // a battle can be over although everybody still stands.
 import { circlesOf } from "../../core/battle/goal.ts";
@@ -35,24 +35,37 @@ export function circleBar(story: StoryPack & Names): {
       el("span", { vars: colour ? { "--faction": colour } : {} }, full ? el("strong", {}, text) : text),
     ];
   };
-  const captain = (battle: BattleState, id: SquadId) => {
+  const vital = (battle: BattleState, id: SquadId, sign: string) => {
     const squad = findSquad(battle, id);
     const colour = squad && story.look.theme.factions[battle.sides[squad.side]]?.colour;
-    const text = squad ? `♛ ${fullName(story, squad)} ${squad.health}` : "";
+    const text = squad ? `${sign} ${fullName(story, squad)} ${squad.health}` : "";
     return el("span", { vars: colour ? { "--faction": colour } : {} }, text);
+  };
+  const task = (battle: BattleState): Node[] => {
+    if (!battle.task) return [];
+    if (battle.task.kind === "escort")
+      return [el("strong", {}, t("battle.escort")), vital(battle, battle.task.squad, "⚑")];
+    const { side, rounds } = battle.task;
+    const colour = story.look.theme.factions[battle.sides[side]]?.colour;
+    const values = { side: storyText(story.texts, `faction.${battle.sides[side]}`), rounds };
+    return [
+      el("strong", { vars: colour ? { "--faction": colour } : {} }, t("battle.hold", values)),
+      el("span", {}, t("battle.holdRound", { round: Math.min(battle.round, rounds), rounds })),
+    ];
   };
   return {
     element,
     update(battle) {
       const { captains } = battle;
+      const now = task(battle);
       const spirits = [...courage(battle, "attacker"), ...courage(battle, "defender")];
-      element.hidden = !battle.goal && !captains && spirits.length === 0;
-      element.replaceChildren(...spirits);
+      element.hidden = !battle.goal && !captains && now.length === 0 && spirits.length === 0;
+      element.replaceChildren(...now, ...spirits);
       if (captains)
         element.prepend(
           el("strong", {}, t("battle.captains")),
-          captain(battle, captains.ids.attacker),
-          captain(battle, captains.ids.defender),
+          vital(battle, captains.ids.attacker, "♛"),
+          vital(battle, captains.ids.defender, "♛"),
         );
       if (!battle.goal) return;
       element.prepend(

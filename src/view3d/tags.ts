@@ -2,6 +2,7 @@
 import { isCaptain } from "../core/battle/captain.ts";
 import { LOST } from "../core/battle/sink.ts";
 import type { Squad } from "../core/battle/state.ts";
+import { isEscorted } from "../core/battle/task.ts";
 import type { Theme } from "../story/types.ts";
 import type { BattlePicture, BattleSceneOptions } from "../view/BattleScene.ts";
 import type { UnitLook, UnitLooks } from "../view/tokens.ts";
@@ -22,6 +23,7 @@ export function tagText(
   const most = units.get(squad.unit)?.health ?? squad.health;
   const signs = [
     isCaptain(battle, squad) ? "♛" : "",
+    isEscorted(battle, squad) ? "⚑" : "",
     squad.shield > 0 ? `⛨${squad.shield}` : "",
     squad.ward > 0 ? `❖${squad.ward}` : "",
     gatheringText(squad, units.get(squad.unit)),

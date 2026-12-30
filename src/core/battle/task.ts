@@ -1,0 +1,27 @@
+// What else decides a battle, besides routing everybody (GAME_DESIGN §6): each battle has one task at most, and both sides know it.
+import { hexKey } from "../hex.ts";
+import { isCaptain } from "./captain.ts";
+import { type BattleState, findSquad, isStanding, otherSide, type Side, type Squad } from "./state.ts";
+
+export const isEscorted = ({ task }: Pick<BattleState, "task">, { id }: Pick<Squad, "id">): boolean =>
+  task?.kind === "escort" && task.squad === id;
+
+/** Whether the battle is lost as soon as this squad falls. */
+export const isVital = (battle: Pick<BattleState, "task" | "captains">, squad: Squad): boolean =>
+  isCaptain(battle, squad) || isEscorted(battle, squad);
+
+/** Who has fulfilled the task, or gained from its failure. Null while it is open. */
+export function taskWinner(battle: BattleState): Side | null {
+  const { task, round } = battle;
+  switch (task?.kind) {
+    case undefined:
+      return null;
+    case "escort": {
+      const guest = findSquad(battle, task.squad);
+      if (!guest || !isStanding(guest)) return otherSide(task.side);
+      return task.to.includes(hexKey(guest.hex)) ? task.side : null;
+    }
+    case "hold":
+      return round > task.rounds ? task.side : null;
+  }
+}

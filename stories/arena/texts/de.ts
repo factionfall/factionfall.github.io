@@ -288,6 +288,8 @@ export const de = {
   "map.drill-craters": "Das Kraterfeld",
   "map.drill-red-sand": "Ein Streifen roter Sand",
   "map.drill-orchard": "Der Heilbaum",
+  "map.drill-escort": "Der Weg um den Hügel",
+  "map.drill-pass": "Die Lücke in der Mauer",
   "map.drill-pond": "Der Teich",
   "map.drill-frost": "Zwei Frosttöpfe",
   "map.drill-icicles": "Pfähle hinter dem Topf",
@@ -337,6 +339,12 @@ export const de = {
   "battle.lend-a-hand": "Reich mir die Hand",
   "battle.lend-a-hand.lesson":
     "Der dunkle Sand trägt nicht. Wer darin einen Zug beendet, sinkt ein und geht danach langsamer, nach dem zweiten Zug steckt er fest, nach dem dritten ist er weg. Wer an festem Boden steht, kann einen Verbündeten neben sich herausziehen: einfach antippen. Du kannst auch warten, bis die Orks darin stecken.",
+  "battle.safe-passage": "Sicheres Geleit",
+  "battle.safe-passage.lesson":
+    "Die Orks sind stärker, aber du musst sie nicht besiegen. Bring den Priester auf eines der markierten Felder am anderen Rand, dann ist der Kampf sofort gewonnen. Fällt er, ist er verloren. Halte ihm mit den anderen den Weg frei: An wem ein Ork hängen bleibt, der kommt ihm nicht mehr nach.",
+  "battle.not-one-step": "Keinen Schritt zurück",
+  "battle.not-one-step.lesson":
+    "Sechs Orks gegen drei Zwerge: Das kann man nicht gewinnen, aber fünf Runden aushalten. Durch die Lücke kommen immer nur zwei auf einmal. Halte sie dicht, verteidige dich und gib dem Schild, der als Nächster getroffen wird.",
   "battle.going-up": "Aufwärts",
   "battle.going-up.lesson":
     "Zu Fuß kommt niemand auf das Plateau. Die Geysire davor sind eine Runde lang still und brodeln in der nächsten (orange). Wer am Ende dieser Runde darauf steht, fliegt in Pfeilrichtung, hier nach oben. Stell deine Zwerge rechtzeitig darauf.",

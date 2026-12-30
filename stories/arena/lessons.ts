@@ -791,6 +791,33 @@ export const maps = [
       { obstacle: "crates", column: 7, row: 3 },
     ],
   },
+  // Two ways around a hill, and those who are in the way in front of it
+  {
+    id: "drill-escort",
+    legend: { g: legend.g, h: legend.h, t: latest.t },
+    rows: [
+      "g0 g0 g0 g0 g0 t0 g0 g0 g0 g0 g0",
+      "g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0",
+      "g0 g0 g0 g0 h1 h2 h1 g0 g0 g0 g0",
+      "g0 g0 g0 g0 h1 h2 h1 g0 g0 g0 g0",
+      "g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0",
+      "g0 g0 g0 g0 g0 t0 g0 g0 g0 g0 g0",
+    ],
+  },
+  // One gap in a wall, just wide enough for two
+  {
+    id: "drill-pass",
+    legend: { f: legend.f },
+    rows: [
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+    ],
+    obstacles: [0, 1, 4, 5].map((row) => ({ obstacle: "rocks", column: 4, row })),
+  },
 ] satisfies MapDef[];
 
 const at = (unit: string, column: number, row: number) => ({ unit, column, row });
@@ -1691,6 +1718,53 @@ export const lessons = [
     defender: {
       faction: "orcs",
       squads: [at("orcs.brawler", 8, 1), at("orcs.thrower", 9, 2), at("orcs.brawler", 8, 3)],
+    },
+  },
+  {
+    ...{ id: "safe-passage", map: "drill-escort", practice: true },
+    task: { kind: "escort", side: "attacker", to: [1, 2, 3, 4].map((row) => ({ column: 10, row })) },
+    attacker: {
+      faction: "humans",
+      squads: [
+        at("humans.guard", 4, 3),
+        at("humans.swordsman", 4, 2),
+        at("humans.swordsman", 4, 4),
+        at("humans.crossbow", 2, 3),
+        at("humans.priest", 1, 1),
+      ],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [
+        at("orcs.brawler", 7, 2),
+        at("orcs.brawler", 7, 3),
+        at("orcs.brawler", 7, 4),
+        at("orcs.brawler", 7, 5),
+        { ...at("orcs.brawler", 9, 5), health: 20 },
+      ],
+    },
+  },
+  {
+    ...{ id: "not-one-step", map: "drill-pass", practice: true },
+    task: { kind: "hold", side: "attacker", rounds: 5 },
+    attacker: {
+      faction: "dwarves",
+      squads: [
+        at("dwarves.shieldbearer", 3, 2),
+        at("dwarves.shieldbearer", 3, 3),
+        at("dwarves.runesmith", 1, 2),
+      ],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [
+        at("orcs.brawler", 7, 1),
+        at("orcs.brawler", 7, 2),
+        at("orcs.brawler", 7, 3),
+        at("orcs.brawler", 7, 4),
+        at("orcs.brawler", 8, 2),
+        at("orcs.brawler", 8, 3),
+      ],
     },
   },
   {

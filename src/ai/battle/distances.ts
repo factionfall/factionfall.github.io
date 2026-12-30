@@ -47,13 +47,19 @@ export type Distances = {
   readonly numberOf: (hex: Hex) => number;
   /** For units of `side`: the barriers of the other one stand in their way. */
   readonly on: (ground: Ground, side: Side) => (unit: string) => Way;
+  /** The same until the unit stands on that hex itself. */
+  readonly walk: (ground: Ground, side: Side) => (unit: string) => Way;
   /** From a squad to the nearest enemy it could hit, 0 also once it is gone or has won. */
   readonly wayOf: (battle: BattleState, squad: SquadId) => number;
 };
 
+/** As if it had to touch the hex: `thrown`, so that a height does not add to it. */
+const THERE = { range: 0, nearest: 0, thrown: true } as const;
 /** For whoever cannot get there at all. Still less when closer, so that it does not wander about. */
 const NO_WAY = 50;
 const UNKNOWN = 32_767;
+
+type Ways = Readonly<Record<"hit" | "walk", (unit: string) => Way>>;
 
 /** Hexes and heights stay the same during a battle, only the terrain changes. */
 type Layout = {
@@ -72,9 +78,9 @@ export function createDistances(rules: Rules, start: Board): Distances {
   const profile = remember((unit: string) => profileOf(rules, unit));
 
   // The search changes the same few hexes again and again, each time in a new board
-  const byChange = new Map<string, (unit: string) => Way>();
+  const byChange = new Map<string, Ways>();
   /** By side and by how far one can see. */
-  type BySide = Map<string, (unit: string) => Way>;
+  type BySide = Map<string, Ways>;
   const byBoard = new WeakMap<Board, WeakMap<Barriers, WeakMap<Obstacles, BySide>>>();
   const numberOf = (hex: Hex) => numbers.get(placeOf(hex)) ?? 0;
   const distances: Distances = {
@@ -89,37 +95,42 @@ export function createDistances(rules: Rules, start: Board): Distances {
         .map(({ hex }) => way(numberOf(squad.hex), numberOf(hex)));
       return ways.length > 0 ? Math.min(...ways) : 0;
     },
-    on(ground, side) {
-      const { board, barriers, obstacles } = ground;
-      const byBarriers = byBoard.get(board) ?? new WeakMap<Barriers, WeakMap<Obstacles, BySide>>();
-      byBoard.set(board, byBarriers);
-      const byObstacles = byBarriers.get(barriers) ?? new WeakMap<Obstacles, BySide>();
-      byBarriers.set(barriers, byObstacles);
-      const bySide: BySide = byObstacles.get(obstacles) ?? new Map();
-      byObstacles.set(obstacles, bySide);
-      const sight = sightNow(ground);
-      const dark = layout.keys.filter((key) => {
-        const hex = ground.shades[key] && board[key]?.hex;
-        return hex && sightAt(ground, hex) === DARK;
-      });
-      const view = `${side} ${sight} ${dark.join(" ")}`;
-      const known = bySide.get(view);
-      if (known) return known;
-      const barred = layout.keys.filter((key) => obstacles[key] || isBarred(ground, side, key));
-      let change = `${sight} ${barred.join(" ")} / ${dark.join(" ")}`;
-      for (const key of layout.keys) {
-        if (board[key] !== start[key]) change += ` ${key}:${board[key]?.terrain}`;
-      }
-      const sights = layout.keys.map((key) => (dark.includes(key) ? DARK : sight));
-      const ways =
-        byChange.get(change) ??
-        remember((unit) => wayOf(layout, costsOf(rules, layout, board, barred, unit), profile(unit), sights));
-      byChange.set(change, ways);
-      bySide.set(view, ways);
-      return ways;
-    },
+    on: (ground, side) => waysOn(ground, side).hit,
+    walk: (ground, side) => waysOn(ground, side).walk,
   };
   return distances;
+
+  function waysOn(ground: Ground, side: Side): Ways {
+    const { board, barriers, obstacles } = ground;
+    const byBarriers = byBoard.get(board) ?? new WeakMap<Barriers, WeakMap<Obstacles, BySide>>();
+    byBoard.set(board, byBarriers);
+    const byObstacles = byBarriers.get(barriers) ?? new WeakMap<Obstacles, BySide>();
+    byBarriers.set(barriers, byObstacles);
+    const bySide: BySide = byObstacles.get(obstacles) ?? new Map();
+    byObstacles.set(obstacles, bySide);
+    const sight = sightNow(ground);
+    const dark = layout.keys.filter((key) => {
+      const hex = ground.shades[key] && board[key]?.hex;
+      return hex && sightAt(ground, hex) === DARK;
+    });
+    const view = `${side} ${sight} ${dark.join(" ")}`;
+    const known = bySide.get(view);
+    if (known) return known;
+    const barred = layout.keys.filter((key) => obstacles[key] || isBarred(ground, side, key));
+    let change = `${sight} ${barred.join(" ")} / ${dark.join(" ")}`;
+    for (const key of layout.keys) {
+      if (board[key] !== start[key]) change += ` ${key}:${board[key]?.terrain}`;
+    }
+    const sights = layout.keys.map((key) => (dark.includes(key) ? DARK : sight));
+    const costs = (unit: string) => costsOf(rules, layout, board, barred, unit);
+    const ways = byChange.get(change) ?? {
+      hit: remember((unit) => wayOf(layout, costs(unit), profile(unit), sights)),
+      walk: remember((unit) => wayOf(layout, costs(unit), { ...profile(unit), ...THERE }, sights)),
+    };
+    byChange.set(change, ways);
+    bySide.set(view, ways);
+    return ways;
+  }
 }
 
 function remember<T>(make: (key: string) => T): (key: string) => T {

@@ -271,6 +271,7 @@ function durationOf(event: BattleEvent): number {
     case "darknessLifted":
     case "moraleFull":
     case "turnStarted":
+    case "taskDone":
     case "battleEnded":
     case "squadRouted":
     case "squadWaited":

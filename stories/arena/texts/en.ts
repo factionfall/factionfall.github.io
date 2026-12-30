@@ -287,6 +287,8 @@ export const en = {
   "map.drill-craters": "The field of craters",
   "map.drill-red-sand": "A strip of red sand",
   "map.drill-orchard": "The healing tree",
+  "map.drill-escort": "The way around the hill",
+  "map.drill-pass": "The gap in the wall",
   "map.drill-pond": "The pond",
   "map.drill-frost": "Two frost pots",
   "map.drill-icicles": "Posts behind the pot",
@@ -336,6 +338,12 @@ export const en = {
   "battle.lend-a-hand": "Lend a hand",
   "battle.lend-a-hand.lesson":
     "The dark sand does not hold. Whoever ends a turn in it sinks and is slower afterwards, after the second turn they are stuck, after the third they are gone. Whoever stands beside a friend with firm ground next to them can pull them out: just tap them. You can also wait until the orcs are stuck in it.",
+  "battle.safe-passage": "Safe passage",
+  "battle.safe-passage.lesson":
+    "The orcs are stronger than you, but you do not have to beat them. Get the priest to one of the marked fields at the other edge, and the battle is won at once. If the priest falls, it is lost. Keep the way clear with the others: an orc who is busy with them cannot follow.",
+  "battle.not-one-step": "Not one step back",
+  "battle.not-one-step.lesson":
+    "Six orcs against three dwarves: you cannot rout them, but you can hold out for five rounds. Only two at a time fit through the gap. Keep it shut, defend yourselves, and give a shield to whoever is hit next.",
   "battle.going-up": "Going up",
   "battle.going-up.lesson":
     "Nobody gets up to the plateau on foot. The geysers in front of it are still for a round and boil in the next one (orange). Whoever is on one when that round ends flies the way its arrow points, which is up here. Put your dwarves on them in time.",

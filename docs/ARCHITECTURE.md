@@ -619,6 +619,7 @@ New decision = new line. Reversed ones stay and point to their replacement.
 | D156 | A geyser is ground that becomes other ground after each round (`spouts: { to, next, blows }`), and the story closes the circle: how long it is still is the number of kinds. All of them fly in one event, worked out until nobody can go any more | Nothing new to save, and AI, marks and preview read the terrain. Defending does not help, as in a current: ending a turn is defending, so nobody could use one as a lift otherwise |
 | D157 | How deep somebody has sunk is a number of their squad (`sunk`, save version 23), and pulling somebody out is a command of its own (`rescueSquad`), not an ability | It counts turns, so the ground alone cannot tell it. Everybody can pull, or a place with quicksand would need an army made for it. The two of them agree on one place by a fixed rule, so there is one target and one tap |
 | D158 | A seesaw also throws whoever defends; only the `steady` stay (reverses that part of D148) | Ending a turn is defending, so whoever waited on their end never flew, and nothing at all happened. The same as D156 |
+| D159 | What decides a battle besides a rout is its `task`, a union in the state (save version 24) with a fixed number of kinds, and only battles with a map of their own have one | The rules ask one function (`taskWinner()`) wherever a battle can end. Boards that are drawn would need a balance for both sides first: half of that is on the local branch `wip/battle-tasks` |
 
 ## 16. Open questions for the maintainer
 

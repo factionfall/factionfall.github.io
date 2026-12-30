@@ -8,6 +8,7 @@ import { createRng, type Rng, type RngState } from "../../core/rng.ts";
 import { obstacleDef, type Rules, unitDef } from "../../core/rules.ts";
 import { boonNow } from "./boon.ts";
 import { distancesOf } from "./distances.ts";
+import { hasTime, isPressed } from "./errand.ts";
 import { ordersNow } from "./order.ts";
 import { rate } from "./rate.ts";
 import type { Skill } from "./skill.ts";
@@ -96,7 +97,9 @@ export function chooseBattleCommand(
   const side = activeSide(battle);
   // The search expects the enemy to come and to attack, and then waiting is often better: the counterattack is free.
   // Whoever meets an enemy that only defends itself would wait forever
-  const late = Math.max(0, battle.round - PATIENT_ROUNDS);
+  const late = hasTime(battle, battle.active, side)
+    ? 0
+    : Math.max(0, battle.round - (isPressed(battle, side) ? 0 : PATIENT_ROUNDS));
   const enough = toughness(battle, side);
   const { active } = battle;
   const far = distances.wayOf(battle, active);

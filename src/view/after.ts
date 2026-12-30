@@ -25,7 +25,7 @@ import { afterLosing } from "../core/battle/stun.ts";
 import { faded, withSummoned } from "../core/battle/summon.ts";
 import { afterWave } from "../core/battle/waves.ts";
 import type { BattleEvent } from "../core/commands.ts";
-import { distance, type Hex, hexKey } from "../core/hex.ts";
+import { distance, type Hex, type HexKey, hexKey } from "../core/hex.ts";
 import type { Amounts } from "../story/types.ts";
 
 /** `loot`: what the number counts, if it is not health. Only the story has a word for it. */
@@ -229,6 +229,7 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
       const { [hexKey(event.hex)]: _, ...traps } = battle.traps;
       return lose({ ...battle, traps }, event.squad, event);
     }
+    case "taskDone":
     case "areaStruck":
     case "windBlew":
     case "mistMoved":
@@ -238,12 +239,15 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
   }
 }
 
-/** Each circle, and who has more squads in it. */
-export const circlePlaces = (battle: BattleState): { hexes: Hex[]; holder: Side | null }[] =>
-  circlesOf(battle).map(({ hexes, lead }) => ({
-    hexes: [...hexes].flatMap((key) => battle.board[key]?.hex ?? []),
-    holder: leaderOf(lead),
-  }));
+/** Each circle, and who has more squads in it. Also where somebody has to arrive, which belongs to those they come with. */
+export function circlePlaces(battle: BattleState): { hexes: Hex[]; holder: Side | null }[] {
+  const { board, task } = battle;
+  const placesOf = (keys: Iterable<HexKey>) => [...keys].flatMap((key) => board[key]?.hex ?? []);
+  return [
+    ...circlesOf(battle).map(({ hexes, lead }) => ({ hexes: placesOf(hexes), holder: leaderOf(lead) })),
+    ...(task?.kind === "escort" ? [{ hexes: placesOf(task.to), holder: task.side }] : []),
+  ];
+}
 
 /** Everything that brings points, the middle first. */
 export function goalHexes({ goal, board }: BattleState): Hex[] {

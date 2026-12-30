@@ -148,6 +148,9 @@ export function groundAt(story: StoryPack, battle: BattleState, hex: Hex, going 
           }),
         ]
       : []),
+    ...(battle.task?.kind === "escort" && battle.task.to.includes(key)
+      ? [t("field.arrival", { side: nameOf(battle.task.side) })]
+      : []),
     ...fallenNote(story, battle, hex),
     ...standingNotes(def),
     ...(field.height > 0 ? [t("field.high", { percent: HIGH_GROUND, hexes: HIGH_RANGE })] : []),

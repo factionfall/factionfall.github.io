@@ -3,6 +3,7 @@
 import { isCaptain } from "../../core/battle/captain.ts";
 import { captiveFor } from "../../core/battle/captive.ts";
 import { type BattleState, findSquad, isStanding, type Squad } from "../../core/battle/state.ts";
+import { isEscorted } from "../../core/battle/task.ts";
 import { type Hex, hexKey, sameHex } from "../../core/hex.ts";
 import { obstacleDef, terrainDef } from "../../core/rules.ts";
 import { storyText, t } from "../../i18n/i18n.ts";
@@ -28,6 +29,7 @@ export function squadInfo(story: Told, battle: BattleState, squad: Squad): Node[
   return [
     el("p", {}, el("strong", {}, fullName(story, squad))),
     ...(isCaptain(battle, squad) ? [el("p", {}, t("squad.captainInfo"))] : []),
+    ...(isEscorted(battle, squad) ? [el("p", {}, t("squad.guestInfo"))] : []),
     facts(squadFacts(story, squad, battle)),
     lines(skillTexts(story, squad.unit)),
     el("p", { class: `muted ${MORE}` }, t("squad.reach")),

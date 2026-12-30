@@ -12,6 +12,7 @@ import { freeBattle, freePlaces, readFreeChoice } from "../../src/core/ladderFre
 import { formsOf, recruitRoles } from "../../src/core/ladderMerge.ts";
 import { stepsOf } from "../../src/core/ladderWays.ts";
 import { readMap } from "../../src/core/map.ts";
+import { moveCostOf } from "../../src/core/rules.ts";
 import { DIFFICULTIES } from "../../src/core/state.ts";
 import { DEFENDERS } from "../../src/core/world/city.ts";
 import { clashBattle } from "../../src/core/world/clash.ts";
@@ -1140,7 +1141,11 @@ function checkStamp({ stamp }, { terrain, obstacles = [] }) {
 function checkBattle(battle, pack) {
   try {
     const { battle: begun } = battleGame(pack, battle, { controllers: {}, difficulty: "normal", seed: 0 });
-    return [...checkSunk(battle, begun, pack), ...checkGuide(battle, pack)];
+    return [
+      ...checkSunk(battle, begun, pack),
+      ...checkTask(battle, begun, pack),
+      ...checkGuide(battle, pack),
+    ];
   } catch (error) {
     return [`battle.${battle.id}: ${error.message}`];
   }
@@ -1154,6 +1159,25 @@ const checkSunk = ({ id }, battle, pack) =>
         sunk !== 0 && !(Number.isSafeInteger(sunk) && sunk > 0 && sunk < LOST && sinksAt(pack, battle, hex)),
     )
     .map(({ unit, sunk }) => `battle.${id}: ${unit} cannot begin with sunk ${sunk} there`);
+
+// Nobody can win by arriving where nobody can stand
+function checkTask({ id, captains, task }, battle, pack) {
+  if (!task) return [];
+  const problems = captains ? [`battle.${id}: a task and captains`] : [];
+  if (task.kind === "hold")
+    return Number.isSafeInteger(task.rounds) && task.rounds > 0
+      ? problems
+      : [...problems, `battle.${id}: hold for ${task.rounds} rounds`];
+  const { unit } = battle.squads.find((squad) => squad.id === battle.task.squad);
+  const wrong = battle.task.to.filter((key) => {
+    const field = battle.board[key];
+    return !field || battle.obstacles[key] || !moveCostOf(pack, unit, field.terrain);
+  });
+  if (task.to.length === 0 || wrong.length === task.to.length)
+    problems.push(`battle.${id}: ${unit} cannot arrive anywhere`);
+  if (wrong.some((key) => !battle.board[key])) problems.push(`battle.${id}: the way leads past the board`);
+  return problems;
+}
 
 // A tutorial that points past the board would confuse exactly those who know nothing yet
 function checkGuide({ id, map, guide = [], practice, puzzle }, { maps }) {

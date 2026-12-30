@@ -363,6 +363,7 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
     case "squadWaited":
     case "squadSurfaced":
     case "squadDefended":
+    case "taskDone":
     case "battleEnded":
       return;
   }

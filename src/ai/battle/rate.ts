@@ -1,5 +1,4 @@
 // How good a battle looks for one side: health, threat, position (ARCHITECTURE §6). Integers only.
-import { isCaptain } from "../../core/battle/captain.ts";
 import { fervourOf } from "../../core/battle/fervour.ts";
 import { balanceOf, type Circle, circlesOf, leaderOf } from "../../core/battle/goal.ts";
 import { raysOf } from "../../core/battle/light.ts";
@@ -18,11 +17,13 @@ import {
   type Squad,
 } from "../../core/battle/state.ts";
 import { strikesAt } from "../../core/battle/strikes.ts";
+import { isVital } from "../../core/battle/task.ts";
 import { burnsWith } from "../../core/battle/weapon.ts";
 import { gustAt, gustHarm, holdsOut } from "../../core/battle/wind.ts";
 import { distance, type Hex, type HexKey, hexKey } from "../../core/hex.ts";
 import { type Rules, terrainDef } from "../../core/rules.ts";
 import type { Distances, Profile } from "./distances.ts";
+import { errand, hasTime, isPressed } from "./errand.ts";
 import { landings, nearer, perils } from "./perils.ts";
 import { tossHarm } from "./seesaws.ts";
 import { sinkingAway } from "./sinking.ts";
@@ -71,13 +72,15 @@ const INSPIRED = 30;
 const LOOT = 25;
 /** One movement point between a squad and the nearest enemy, for each round so far. */
 const APPROACH = 2;
+/** So many times as much where the others win by waiting. */
+const PRESSED = 4;
 /** Each point for the circle is worth so much more than the one before: the last one wins. */
 const POINT = 500;
 /** Percent of the harm that is about to come at the end of the round, for whoever can still get away from it. */
 const ESCAPES = 40;
-/** One point of health or shield of a captain, on top of what it is worth anyway. */
+/** One point of health or shield of a captain, or of whoever is escorted, on top of what it is worth anyway. */
 const CAPTAIN = 15;
-/** Could rout a captain with its next turn. */
+/** Could rout one of them with its next turn. */
 const THREAT_CAPTAIN = 400;
 /** To have more squads in it now. Less than a point: the round is not over yet. */
 const HOLDS = 300;
@@ -93,7 +96,8 @@ export function rate(rules: Rules, distances: Distances, battle: BattleState, si
   const standing = battle.squads.filter(isStanding);
   const circles = circlesOf(battle);
   const wanted = wantedBy(battle, circles, side);
-  let rating = battle.goal ? chances(battle, circles, side) : 0;
+  let rating = (battle.goal ? chances(battle, circles, side) : 0) + errand(distances, battle, side);
+  const patience = isPressed(battle, side) ? PRESSED : 1;
   rating += LOOT * (piecesOf(battle.spoils[side]) - piecesOf(battle.spoils[otherSide(side)]));
   rating += courageOf(rules, battle, side) - courageOf(rules, battle, otherSide(side));
   const harms = new Map(
@@ -118,9 +122,10 @@ export function rate(rules: Rules, distances: Distances, battle: BattleState, si
       announced(squad, Math.max(tossHarm(rules, battle, squad, speedOf), feared.get(squad.id) ?? 0)) -
       announced(squad, (harms.get(hexKey(squad.hex)) ?? 0) + blownBy(gust, squad) + aimedAt(squad)) -
       sinking(squad) +
-      (isCaptain(battle, squad) ? CAPTAIN * (squad.health + squad.shield) : 0);
+      (isVital(battle, squad) ? CAPTAIN * (squad.health + squad.shield) : 0);
     // Patience ends: otherwise two careful sides could wait for each other forever
-    if (squad.side === side) rating += value - way * APPROACH * battle.round;
+    if (squad.side === side)
+      rating += value - (hasTime(battle, squad.id, side) ? 0 : way * APPROACH * patience * battle.round);
     else rating -= value;
   }
   /** Whoever counts for the whole battle is not risked for anything. */
@@ -131,7 +136,7 @@ export function rate(rules: Rules, distances: Distances, battle: BattleState, si
       HEALTH * (health + shield) +
       PRESENCE +
       PRESENCE_ATTACK * distances.profile(unit).attack +
-      (isCaptain(battle, squad) ? CAPTAIN * (health + shield) : 0);
+      (isVital(battle, squad) ? CAPTAIN * (health + shield) : 0);
     return Math.floor((whole * sinkingAway(rules, battle, standing, squad, speedOf)) / 100);
   }
   function speedOf(unit: string): number {
@@ -265,16 +270,18 @@ function outlook(
   const from = distances.numberOf(squad.hex);
   const idle = squad.stun === "coming";
   const speed = squad.sunk > 0 ? paceOf(rules, battle, squad) : usually;
+  // Whoever is escorted is the only one whom it helps to catch
+  const hunted = battle.task?.kind === "escort" && battle.task.side !== squad.side;
   let threat = 0;
   let way = Number.MAX_SAFE_INTEGER;
   for (const target of standing) {
     if (target.side === squad.side) continue;
     const cost = wayTo(from, distances.numberOf(target.hex));
-    way = Math.min(way, cost);
+    if (!hunted || isVital(battle, target)) way = Math.min(way, cost);
     if (idle || cost > speed || target.ward > 0) continue;
     const left = target.health + target.shield;
     const damage = Math.max(1, attack - distances.profile(target.unit).armour) + burnsWith(squad);
-    const rout = isCaptain(battle, target) ? THREAT_CAPTAIN : THREAT_ROUT;
+    const rout = isVital(battle, target) ? THREAT_CAPTAIN : THREAT_ROUT;
     // Whoever drains gets something back as well: worth staying close to somebody
     const back =
       drains > 0 ? Math.min(missing, Math.ceil((Math.min(damage, target.health) * drains) / 100)) : 0;

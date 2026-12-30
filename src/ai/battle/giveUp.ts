@@ -15,7 +15,9 @@ export function givesUp(rules: Rules, battle: BattleState): boolean {
   // Help is on the way
   if (side === "defender" && battle.waves?.coming.length) return false;
   // One good blow can still decide it
-  if (battle.captains) return false;
+  if (battle.captains || battle.task?.kind === "escort") return false;
+  // And whoever only has to hold out may still do so
+  if (battle.task?.side === side) return false;
   // A few can still win by points
   const { goal } = battle;
   if (goal && (holderOf(battle) === side || goal.points[side] > goal.points[otherSide(side)])) return false;

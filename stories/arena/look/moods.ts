@@ -389,6 +389,7 @@ const lent = {
   ...{ "drill-ropes": places.gorge, "drill-slope": places["snow-slope"] },
   "drill-geyser": places["geyser-field"],
   "drill-quicksand": places.quicksands,
+  ...{ "drill-escort": places.crossroads, "drill-pass": places.ramparts },
   ...{ "drill-ferry": places["raft-lake"], "drill-lamp": places["mirror-hall"] },
   ...{ "drill-cage": places.dungeon, "drill-fence": places.moor },
   ...{ "drill-range": places.arsenal, "drill-thorns": places.garden },

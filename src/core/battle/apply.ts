@@ -43,6 +43,7 @@ import {
 import { fallStones } from "./strikes.ts";
 import { loseTurn } from "./stun.ts";
 import { fadeCalled } from "./summon.ts";
+import { taskWinner } from "./task.ts";
 import { breakGround } from "./upheaval.ts";
 import { nextWave } from "./waves.ts";
 import { blow } from "./wind.ts";
@@ -146,7 +147,7 @@ function carryOut(rules: Rules, battle: BattleState, command: BattleCommand, luc
         return {
           ok: true,
           battle: { ...after, winner },
-          events: [...events, { type: "battleEnded", winner }],
+          events: [...events, ...overBy(after, winner)],
         };
       // What breaks around a leader can take whoever has given it
       if (!findSquad(after, squad.id)?.health) return nextTurn(rules, after, after, events);
@@ -247,7 +248,7 @@ function nextTurn(
     events.push(...called.events);
     const winner = winnerOf(battle);
     if (winner) {
-      events.push({ type: "battleEnded", winner });
+      events.push(...overBy(battle, winner));
       return { ok: true, battle: { ...battle, winner }, events };
     }
 
@@ -260,6 +261,12 @@ function nextTurn(
       if (battle.deadline !== null && battle.round > battle.deadline) {
         events.push({ type: "battleEnded", winner: "defender" });
         return { ok: true, battle: { ...battle, winner: "defender" }, events };
+      }
+      // Before anything falls or breaks: the round in which that happens does not count any more
+      const held = taskWinner(battle);
+      if (held) {
+        events.push(...overBy(battle, held));
+        return { ok: true, battle: { ...battle, winner: held }, events };
       }
       // Before points are counted: whoever is gone holds nothing
       for (const happens of [
@@ -280,7 +287,7 @@ function nextTurn(
         const last = winnerOf(battle);
         // Whoever has beaten a wave is not done with the others
         if (last && !(last === "attacker" && battle.waves?.coming.length)) {
-          events.push({ type: "battleEnded", winner: last });
+          events.push(...overBy(battle, last));
           return { ok: true, battle: { ...battle, winner: last }, events };
         }
       }
@@ -351,7 +358,17 @@ function settle(rules: Rules, start: BattleState, now: BattleState) {
   };
 }
 
+/** Also says why, if there is still somebody left on both sides. */
+const overBy = (battle: BattleState, winner: Side): BattleEvent[] => [
+  ...(battle.task && taskWinner(battle) === winner
+    ? [{ type: "taskDone", side: winner, kind: battle.task.kind } as const]
+    : []),
+  { type: "battleEnded", winner },
+];
+
 function winnerOf(battle: BattleState): Side | null {
+  const done = taskWinner(battle);
+  if (done) return done;
   const { captains } = battle;
   const counts = ({ id, side }: Squad) => !captains || captains.ids[side] === id;
   const stands = (side: Side) =>

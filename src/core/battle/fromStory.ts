@@ -1,11 +1,11 @@
 // A battle as the story describes it, ready to be played.
-import type { BattleDef, BattleSideDef } from "../../story/types.ts";
-import { fromOffset } from "../hex.ts";
+import type { BattleDef, BattleSideDef, BattleTaskDef } from "../../story/types.ts";
+import { fromOffset, hexKey } from "../hex.ts";
 import { readMap, readObstacles } from "../map.ts";
 import { seedRng } from "../rng.ts";
 import type { Rules } from "../rules.ts";
 import type { Controller, Difficulty, FactionId, GameState } from "../state.ts";
-import { startBattle } from "./state.ts";
+import { type Side, startBattle, type Task } from "./state.ts";
 
 export type BattleOptions = {
   readonly controllers: Readonly<Record<FactionId, Controller>>;
@@ -13,6 +13,15 @@ export type BattleOptions = {
   /** Unsigned 32-bit integer. */
   readonly seed: number;
 };
+
+const PREFIX: Readonly<Record<Side, string>> = { attacker: "a", defender: "d" };
+
+function taskOf(def: BattleDef, task: BattleTaskDef): Task {
+  if (task.kind === "hold") return task;
+  const { kind, side, to } = task;
+  const squad = `${PREFIX[side]}${def[side].squads.length}`;
+  return { kind, side, squad, to: to.map(({ column, row }) => hexKey(fromOffset(column, row))) };
+}
 
 /** Attackers get the ids a1, a2, …, defenders d1, d2, … Throws if the story does not fit together. */
 export function battleGame(
@@ -40,10 +49,11 @@ export function battleGame(
     obstacles: readObstacles(map),
     puzzle: def.puzzle,
     captains: def.captains,
+    task: def.task && taskOf(def, def.task),
     rhythm: def.rhythm,
     wind: def.wind,
     mist: def.mist,
-    sides: { attacker: side(def.attacker, "a"), defender: side(def.defender, "d") },
+    sides: { attacker: side(def.attacker, PREFIX.attacker), defender: side(def.defender, PREFIX.defender) },
   });
   return {
     story: rules.id,
