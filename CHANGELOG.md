@@ -2,6 +2,17 @@
 
 What changes for players, newest version first.
 
+## 1.21.0 – 2026-12-30
+
+Two new things on the board: one fetches anybody, and the other one nobody wants to have.
+
+- **The trading stone:** whoever stands beside it trades places with the first one who stands in a straight line behind it, friend or foe. So an archer from the last row suddenly stands among your people. It stands in the swap meet, and there is a practice battle for it.
+- **The bomb with a fuse:** a kick or a shot only lights it. It goes off when the round ends, and until then everybody can push it on. It lies in the bomb workshop, with a practice battle as well.
+- **Make up for a puzzle of the day:** if you have missed one, you can still solve it for a week.
+- **More variety:** two new plans of your enemies, two new laws, and four puzzles about the trading stone.
+- **More to see and hear:** four new scenes on the title screen, and hourglass and smoke pot now have sounds of their own.
+- **The AI turns the hourglass less often:** only when it is worth it.
+
 ## 1.20.0 – 2026-12-30
 
 A puzzle for every day, and two new things that turn a battle around.

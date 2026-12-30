@@ -3,6 +3,17 @@
 Was sich für Spieler ändert, die neueste Version zuerst. Seit 1.17.0 auf Deutsch, vorher nur [auf Englisch](CHANGELOG.md). Das Spiel zeigt beides auf dem Titelbild, bevor man aktualisiert:
 gleiche Versionen, gleich viele Punkte.
 
+## 1.21.0 – 2026-12-30
+
+Zwei neue Dinge auf dem Brett: Eines holt jeden her, das andere will keiner haben.
+
+- **Der Tauschstein:** Wer daneben steht, tauscht den Platz mit dem Ersten, der in gerader Linie dahinter steht, Freund oder Feind. So steht ein Schütze aus der letzten Reihe plötzlich mitten unter euren Leuten. Er steht in der Tauschbörse, und es gibt eine Übung dazu.
+- **Die Bombe mit Lunte:** Ein Stoß oder Schuss zündet sie nur an. Sie explodiert erst am Ende der Runde, und bis dahin kann jeder sie weiterschieben. Sie liegt in der Bombenwerkstatt, auch mit einer Übung.
+- **Rätsel des Tages nachholen:** Habt ihr eines verpasst, könnt ihr es noch eine Woche lang lösen.
+- **Mehr Abwechslung:** zwei neue Pläne der Gegner, zwei neue Gesetze und vier Rätsel um den Tauschstein.
+- **Mehr zu sehen und zu hören:** vier neue Szenen auf dem Titelbild, und Sanduhr und Rauchtopf klingen jetzt nach sich selbst.
+- **Die KI dreht die Sanduhr seltener:** nur noch, wenn es sich lohnt.
+
 ## 1.20.0 – 2026-12-30
 
 Ein Rätsel für jeden Tag, und zwei neue Dinge, die einen Kampf umdrehen.
