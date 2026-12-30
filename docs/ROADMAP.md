@@ -356,12 +356,18 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 
 **Exit:** does the maintainer want to play one more battle after each battle?
 
-## Phase 6 – Story → v0.9
+## Phase 6 – Story: a campaign for the Arena
 
-- [ ] Script for events, dialogue and mission goals as data
-- [ ] World map tutorial as the first mission
-- [ ] Campaign Act 1 (Harbour League, 4–5 missions, Ebb §1)
-- [ ] Event texts in German and English
+Asked for on 2026-12-30, with the six factions as they are. Concept: `docs/stories/arena-campaign.md`. It replaces the first act of the Great Ebb that was planned here.
+
+- [ ] Maintainer: scenario, and a mixed company or one people (§8 there)
+- [ ] Goals of a battle: escort (half done, local branch `wip/battle-tasks`) and hold out, with AI and a lesson each
+- [ ] Campaign as data: battles, conversations, decisions, course and saving
+- [ ] Conversations and camp
+- [ ] Act I, four battles, in German and English, then a release
+- [ ] Goals gate and banners
+- [ ] Act II, six visits
+- [ ] Act III and three endings
 
 **Exit:** does someone who has never played such a game understand the first mission without help?
 

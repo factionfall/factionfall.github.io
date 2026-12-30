@@ -1,0 +1,114 @@
+# The campaign of the Arena (*Factionfall*)
+
+Status: **proposal, 2026-12-30**, waits for the maintainer (§8). Nothing of it is built. Contains spoilers, from the first line on.
+It replaces the campaign of the Great Ebb, which needs the world map (switched off, D83) and other peoples. The six factions, their units, leaders and places stay as they are.
+
+## 1. The idea in five sentences
+
+For three hundred years the six peoples have waged no war: whoever quarrels over a well or a border settles it in the Arena, and whoever falls there gets up again afterwards.
+One day, in a fight over a well, somebody falls and does not get up.
+Every people suspects another, and you are the one who struck the blow.
+What nobody wants to hear: those deaths were never prevented, only put off, all of them, for three hundred years, and the six seals that hold them back are full.
+And the founders knew it: the last clause of their treaty, the *Factionfall*, says that one people shall fall for all the others.
+
+**Why this one.** It explains what the game already shows instead of adding to it: why there are only battles, why the fallen are back in the next one, why leaders bring *seals*, and what the name
+of the game means. Nobody is evil, and yet somebody has to be stopped. And the question of the story, "what does a victory cost?", can be asked by the rules (§4), not only by the texts.
+
+## 2. Who
+
+**Your company** is mixed: one of each people, outcasts by the end of the first act. No other mode has that: a priest of one people heals the ram of another. Each is a kind of unit that exists,
+with a name of their own, and never leaves for good. Names are provisional.
+
+| Who | Unit | Wants | What stands in the way |
+|---|---|---|---|
+| **Hedda**, human | Shield guard | To know why he did not get up. She struck the blow | Her own king knows the answer |
+| **Tarka**, orc | Battering ram | Revenge for Brogh, her brother, the first of the dead | It was not Hedda's fault, and she sees that before she admits it |
+| **Dagna**, dwarf | Runesmith | To repair the seals: her forebears made them | They were never meant to last |
+| **Vesh**, dark elf | Assassin | Nothing, he says. He reports to the Shadow Queen | He begins to leave things out of his reports |
+| **Clause** (*Klausel*), demon | Imp | That treaties are kept, to the letter. The comic one | He is the first to have read the last clause, and is ashamed of it |
+| **Ossip**, necromancer | Caller of the dead | To let the dead rest at last | He has lived on their not doing so |
+
+**The opponent** is the Iron King. He has known for years, has done the sums, and wants to save five peoples by the fall of one. He calls the great tournament, and whoever comes last
+in it pays for everybody. He is right about the sums. The other five leaders are neither friends nor enemies: each has a seal, a fear and a price.
+
+## 3. How it goes
+
+Three acts, 14 battles written, 12 of them played in one go. Battles between equal companies of six take about 8 rounds (measured, 36 battles).
+Every battle has a situation that is made by hand, most on boards that exist, and most a goal other than routing everybody.
+
+**Act I, The well.** Four battles, one after the other. Teaches the company and the goals.
+
+| # | Battle | Place | Goal | What happens |
+|---|---|---|---|---|
+| 1 | The quarrel over the well | First yard | Rout, two against two | Brogh falls and does not get up |
+| 2 | Out of here | Dungeon | Get Hedda to the gate (escort) | Ossip opens her cell: he has never seen a dead man here before |
+| 3 | Blood for blood | Crossroads | Hold out for six rounds | Tarka comes for Hedda. When the king's men attack both, she changes sides |
+| 4 | The archive | Arsenal | Break the gate | Dagna and Clause find the treaty. Its last page is torn out |
+
+**Act II, Six seals.** Four of six visits, in any order, so a second time is different. Each people at home, with its leader, a goal and a decision without a right answer.
+The leader becomes an ally, or only loses the seal. Halfway, after two visits, Clause reads out the last page: from here on everybody knows what the fallen cost (§4).
+
+| People | Place | Goal | Decision |
+|---|---|---|---|
+| Orcs | Red pit | Take the banner | Does Tarka tell them who struck the blow? |
+| Dwarves | Old mine | Hold out while Dagna works | Mend their seal for a while, or tell them that it cannot be mended |
+| Dark elves | Misty moor | Bring a witness across | Expose Vesh, or let him go on reporting, but what you want |
+| Demons | Geyser field | Win by a given round, as the contract says | Sign, or tear up the contract |
+| Necromancers | Heal grove | The three circles | Let the oldest of the dead go, who knows the most |
+| Humans | Throne court | Captains | Tell the people, or spare them the truth |
+
+**Act III, Factionfall.** Four battles.
+
+| # | Battle | Place | Goal | What happens |
+|---|---|---|---|---|
+| 11 | The great tournament | Coliseum | Rout, against the people you have not visited | The king names the price: this people is to fall |
+| 12 | Not one | Ramparts | Hold out. Your allies come as reserves | You stand in front of those who are to pay |
+| 13 | The king | Throne court | The Iron King as leader | He does not give up, he hands over: "Then do the sums yourself" |
+| 14 | Under the Arena | Columns, broken | Get Ossip to the middle and hold it | Those who come up are those whom *you* have routed, with Brogh in front |
+
+**Three endings**, open according to who is your ally: the seals are renewed and everybody is safe, until the next three hundred years are over; one people falls, as it was agreed;
+or everybody takes back their own dead, the Arena closes, and peace has to do without it. An epilogue of one picture and one line for each of the company.
+
+## 4. What the rules tell
+
+- **What a victory costs.** From the middle of Act II a number stands in the camp: how many you have routed since. They are the army of battle 14, at least five and at most nine.
+  So holding, carrying, breaking a gate or letting somebody give up is worth something, without forbidding anybody to fight. It is announced, never a trap.
+- **Whoever falls gets up again, but not at once.** One of the company who falls is hurt and misses the next battle, unless there would be fewer than three. Nobody is lost for good, and nothing has to be loaded again.
+- **No shop.** The tournament has gems and recruiting; here everybody rises through the story, with one of two talents each time. Those are there already.
+- **A defeat** repeats the battle, with an offer to make it easier. Nobody should miss the end of a story because of battle 9.
+
+## 5. How it is told
+
+- Before and after a battle: a conversation of at most six lines, faces from the figures (`view3d/portraits.ts`), one tap for each, "skip" always there. During a battle one line at most, when something happens.
+- Now and then a scene on the board itself, as before battles today (D139): Brogh who does not get up is one of them.
+- Tone: warm and dry, humour in the characters and never about the dead. About 14 × 14 lines in each language.
+- Camp between battles: a fire, the company around it, one conversation for whoever wants it.
+
+## 6. What has to be built
+
+| Block | State |
+|---|---|
+| Mixed company | Works without any change: units of all six factions fought 36 battles to the end, AI against AI (25 won) |
+| Goals: escort, hold out, gate, banners | Escort half done on the local branch `wip/battle-tasks`. Useful in the tournament and in free battles as well |
+| `campaign` in the pack: battles, conversations, decisions, what they lead to | New, as data; the engine knows no name of it. Saved like the ladder, as a setting, not in the format of saved games |
+| Conversations and camp | New screens, HTML |
+| Something said in the middle of a battle, somebody who changes sides (battle 3) | New, small |
+| Figures, places, leaders, sounds | There |
+
+Room: 328 of 350 KB of code are used. Engine and screens together should stay below 12 KB; texts belong to the pack, where there is room.
+
+**Order**, and after the fourth package a release, because only then can anybody say whether it is any good:
+1. Goals escort and hold out, with AI and a lesson each. 2. Campaign as data, course and saving. 3. Conversations and camp. 4. Act I complete. — 5. Gate and banners. 6. and 7. Act II. 8. Act III and the endings.
+
+## 7. Other scenarios that were considered
+
+| Scenario | For it | Against it |
+|---|---|---|
+| **Shards** (*Scherben*): the world has broken into floating islands that go on crumbling, six peoples and too few anchors | Also explains the name, the chasms, the edge that closes | Boards would need a new look to be believed. "The world is ending" is told often, and is about places more than about people |
+| **The stolen crown**: before the great tournament the trophy disappears, a merry chase through all six peoples | Fits the scenes on the title screen, light, quickest to write | Nothing is at stake, so little pulls anybody into the next battle. Its tone lives on in Clause and in the camp |
+| **The Great Ebb** | Worked out already | Other peoples, needs the world map |
+
+## 8. To be decided by the maintainer
+
+1. The scenario: Factionfall (recommended), Shards, or the stolen crown.
+2. A mixed company (recommended), or one people of the player's choice. The second would need every conversation six times, or none with character.
