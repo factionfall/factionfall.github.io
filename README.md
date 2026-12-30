@@ -26,6 +26,16 @@ the spikes and pull the lever, or let lightning run through the pond they stand 
 |:---:|:---:|:---:|
 | **Healing trees:** rest beside one | **Thunder ponds:** keep your feet dry | **The red pit:** every blow counts for more |
 
+## The campaign: Factionfall
+
+> For three hundred years nobody who fell in the Arena has stayed dead. Then somebody does not get up again.
+
+A story in battles, for a small company from several peoples who would never have chosen each other. They talk before and after each battle and at the
+fire of their camp, and it is not always enough to beat everybody: get somebody out alive, or hold out for six rounds.
+
+**Act one, "The well", is here:** four battles. Acts two and three are being written. You find the campaign where you choose your people for the tournament, and
+later in the camp under "More". How it is meant to go on: [the concept](docs/stories/arena-campaign.md), which gives away the whole story.
+
 ## What else you can play
 
 | | |
@@ -33,8 +43,8 @@ the spikes and pull the lever, or let lightning run through the pond they stand 
 | **Battle of the day** | The same for everybody. Challenge your friends to beat your result |
 | **Free battle** | Any faction, any place, an army of your own, or two armies chosen in turn |
 | **Onslaught** | Eight waves, one army. How far do you get? |
-| **Puzzles** | 87 positions to win with one turn for each fighter. Or build your own and send the link |
-| **Practice** | 54 short battles, each about one trick, and a tutorial for whoever wants one |
+| **Puzzles** | 105 positions to win with one turn for each fighter. Or build your own and send the link |
+| **Practice** | 65 short battles, each about one trick, and a tutorial for whoever wants one |
 | **Watch** | Keep a battle as a file, watch it again, and take over in the middle |
 
 ## Alone or together
@@ -60,6 +70,7 @@ The program is an engine, and every story is a data pack with its own world, fac
 |---|---|
 | [Game design](docs/GAME_DESIGN.md) | Rules for all stories |
 | [The Arena](docs/stories/arena.md) | Factions, roles, boards, and how they were measured |
+| [The campaign](docs/stories/arena-campaign.md) | Story, characters, battles and decisions. Spoilers! |
 | [Who becomes whom](docs/stories/arena-units.md) ([deutsch](docs/stories/arena-units.de.md)) | All fighters, and what two of them become together |
 | [Architecture](docs/ARCHITECTURE.md) | Technology and why it was chosen |
 | [Server](docs/SERVER.md) | Playing with friends over the network |
