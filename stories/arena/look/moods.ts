@@ -409,6 +409,7 @@ const lent = {
   ...{ "contract-field": places["geyser-field"], "quiet-grove": places["heal-grove"] },
   "empty-throne": places["throne-court"],
   ...{ "great-arena": places.coliseum, "last-wall": places.ramparts },
+  ...{ "open-floor": places["throne-court"], "under-arena": places.ruins },
   ...{
     "drill-escort": places.crossroads,
     "drill-pass": places.ramparts,

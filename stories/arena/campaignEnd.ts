@@ -45,6 +45,47 @@ export const endMaps = [
       { obstacle: "barrel", column: 8, row: 6 },
     ],
   },
+  // The same hall as before, with the floor that the king has had made for this evening
+  {
+    id: "open-floor",
+    legend: { f: "flagstone", r: "rubble", x: "abyss", i: "grate" },
+    rows: [
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 i0 i0 f0 f0 r0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 i0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 x0 x0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 i0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 i0 i0 f0 f0 r0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0 f0 f0 f0",
+    ],
+    obstacles: [
+      { obstacle: "spike-lever", column: 3, row: 1 },
+      { obstacle: "spike-lever", column: 8, row: 5 },
+      { obstacle: "pillar", column: 4, row: 3 },
+      { obstacle: "barrel", column: 7, row: 1 },
+      { obstacle: "barrel", column: 7, row: 5 },
+    ],
+  },
+  // The stone in the middle, and columns that have been waiting for a push for three hundred years
+  {
+    id: "under-arena",
+    legend: { a: "ash", g: "graves", r: "rubble", m: "rune-shield", x: "abyss" },
+    rows: [
+      "x0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 x0",
+      "a0 a0 a0 a0 a0 a0 g0 a0 a0 a0 a0 a0 a0",
+      "a0 a0 a0 r0 a0 a0 a0 a0 a0 r0 a0 a0 a0",
+      "a0 a0 a0 a0 a0 a0 a1 a0 a0 a0 a0 a0 a0",
+      "a0 a0 a0 m0 a0 a0 a0 a0 a0 a0 a0 a0 a0",
+      "a0 a0 a0 a0 a0 a0 g0 a0 a0 a0 a0 a0 a0",
+      "x0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 x0",
+    ],
+    obstacles: [
+      { obstacle: "loose-column", column: 5, row: 1 },
+      { obstacle: "loose-column", column: 8, row: 1 },
+      { obstacle: "loose-column", column: 4, row: 5 },
+      { obstacle: "loose-column", column: 8, row: 5 },
+    ],
+  },
 ] satisfies MapDef[];
 
 export const endPeople = [{ id: "king", faction: "humans", unit: "humans.king" }] satisfies PersonDef[];
@@ -185,6 +226,109 @@ export const factionfallAct = {
             at("humans.priest.2", 12, 4),
             at("humans.grenadier.2", 12, 3),
             at("humans.goliath.2", 11, 5),
+          ],
+        },
+      },
+    },
+    {
+      id: "iron-sums",
+      before: said(null, "king", "hedda", "king", "tarka", "king"),
+      after: said("king", "hedda", "king", "clause", "ossip"),
+      fire: said("vesh", "clause", "dagna", "hedda"),
+      remarks: [{ round: 3, who: "king" }],
+      battle: {
+        map: "open-floor",
+        captains: { shield: 12 },
+        attacker: {
+          faction: outcasts,
+          squads: [
+            by("hedda", "humans.guard", 2, 3),
+            by("tarka", "orcs.basher", 2, 4),
+            by("clause", "demons.imp", 2, 2),
+            by("vesh", "darkelves.assassin", 1, 5),
+            by("ossip", "necromancers.caller", 1, 3),
+            by("dagna", "dwarves.runesmith", 1, 4),
+          ],
+        },
+        defender: {
+          faction: "humans",
+          squads: [
+            by("king", "humans.king", 10, 3),
+            at("humans.guard", 9, 3),
+            at("humans.swordsman.2", 9, 2),
+            at("humans.swordsman", 9, 4),
+            at("humans.crossbow", 11, 2),
+          ],
+        },
+      },
+    },
+    // Whom the company has sent into the dust: units of every people, and the first of them is the first who fell
+    {
+      id: "under-the-sand",
+      before: said(null, "ossip", "brogh", "tarka", "dagna", "ossip"),
+      after: {
+        ...said(null, "brogh", "tarka", "brogh", "clause", "king", "hedda"),
+        choice: {
+          id: "last-clause",
+          options: ["renewed", "seventh", "released"],
+          needs: {
+            renewed: {
+              least: 2,
+              of: [
+                chose("who-struck", "silent"),
+                chose("cracked-seal", "mended"),
+                chose("double-game", "kept"),
+                chose("contract", "signed"),
+                chose("oldest-dead", "asked"),
+                chose("crowd", "spared"),
+              ],
+            },
+            released: {
+              least: 2,
+              of: [
+                chose("who-struck", "told"),
+                chose("cracked-seal", "told"),
+                chose("double-game", "exposed"),
+                chose("contract", "torn"),
+                chose("oldest-dead", "freed"),
+                chose("crowd", "told"),
+              ],
+            },
+          },
+        },
+      },
+      remarks: [
+        { round: 2, who: "ossip" },
+        { round: 4, who: "brogh" },
+      ],
+      needs: ["ossip"],
+      tallied: { least: 7, every: 4 },
+      battle: {
+        map: "under-arena",
+        circle: { points: 4, at: [{ column: 6, row: 3 }] },
+        attacker: {
+          faction: outcasts,
+          squads: [
+            by("hedda", "humans.guard", 2, 3),
+            by("tarka", "orcs.basher", 2, 4),
+            by("clause", "demons.imp", 2, 2),
+            by("vesh", "darkelves.assassin", 1, 5),
+            by("ossip", "necromancers.caller", 1, 3),
+            by("dagna", "dwarves.runesmith", 1, 4),
+          ],
+        },
+        defender: {
+          faction: "necromancers",
+          squads: [
+            by("brogh", "orcs.brawler.2", 10, 3),
+            at("humans.swordsman.2", 10, 2),
+            at("dwarves.axeman.2", 10, 4),
+            at("darkelves.archer.2", 11, 2),
+            at("demons.imp", 10, 5),
+            at("humans.guard", 10, 1),
+            at("orcs.thrower", 11, 4),
+            at("necromancers.skeleton", 11, 3),
+            at("darkelves.blade", 11, 5),
           ],
         },
       },

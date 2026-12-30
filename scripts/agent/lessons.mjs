@@ -2,9 +2,10 @@
 // lessons – AI against AI in the practice battles of a story: can each be won, and does what it teaches happen?
 //
 // Usage:   npm run lessons -- [--story arena] [--games 20] [--level easy] [--player hard] [--only hill,hook]
-//                            [--campaign [--visits 2] [--seconds 50]]
+//                            [--campaign [--visits 2] [--tally 30]] [--seconds 50]
 //          --campaign: the battles of the campaigns instead, with everybody as far as they can have come by then
 //          --visits: so many chapters of the same act were won before, where they can be chosen freely
+//          --tally: how many the company has routed by then. Without it three for each battle
 //          --seconds: no new battle after that. What is shown are the battles that were finished
 //          --level of the enemy (a lesson begins with "easy"), --player: how well the learner plays
 // Output:  one line per lesson: won, rounds, and how often each telling event happens in a battle
@@ -31,14 +32,14 @@ if (isMainThread) {
   helpFrom(import.meta.url);
   await main().catch((error) => fail(error.message));
 } else {
-  const { dir, ids, games, levels, visits, until } = workerData;
+  const { dir, ids, games, levels, visits, tally, until } = workerData;
   const rules = await readPack(dir);
   const known = new Map(battlesOf(rules).map((def) => [def.id, def]));
   // One of each before the second of any: whenever time is up, all have been played about as often
   workOn((index) => {
     if (Date.now() > until) return null;
     const def = known.get(ids[index % ids.length]);
-    return play(rules, def, Math.floor(index / ids.length) + 1, levels, visits);
+    return play(rules, def, Math.floor(index / ids.length) + 1, levels, visits, tally);
   });
 }
 
@@ -50,7 +51,7 @@ function battlesOf({ battles, campaigns = [] }) {
 }
 
 /** The battle of a chapter after everything before it: always the first answer, and those who rise take turns with their talents. */
-function chapterGame(rules, campaign, id, seed, visits) {
+function chapterGame(rules, campaign, id, seed, visits, tally) {
   let state = startCampaign(campaign, { difficulty: "normal", seed });
   for (let now = nowIn(campaign, state); now; now = nowIn(campaign, state)) {
     const chapter = now.open.find((one) => one.id === id);
@@ -70,14 +71,15 @@ function chapterGame(rules, campaign, id, seed, visits) {
       if (rises.length > 0)
         state = riseTo(rules, campaign, state, person.id, rises[(seed + person.id.length) % rises.length]);
   }
+  if (tally !== undefined) state = { ...state, tally };
   return chapterBattle(rules, campaign, state, chapterOf(campaign, id)).game;
 }
 
 /** One battle: whether the learner won, the rounds, and what happened how often. */
-function play(rules, def, seed, levels, visits) {
+function play(rules, def, seed, levels, visits, tally) {
   const seen = {};
   let game = def.campaign
-    ? chapterGame(rules, def.campaign, def.id, seed, visits)
+    ? chapterGame(rules, def.campaign, def.id, seed, visits, tally)
     : battleGame(rules, def, { controllers: {}, difficulty: "normal", seed });
   while (!game.battle.winner && game.battle.round <= MAX_ROUNDS) {
     const { side } = findSquad(game.battle, game.battle.active);
@@ -104,6 +106,7 @@ async function main() {
       player: { type: "string", default: "hard" },
       only: { type: "string" },
       campaign: { type: "boolean", default: false },
+      tally: { type: "string" },
       visits: { type: "string", default: "0" },
       seconds: { type: "string", default: "50" },
     },
@@ -122,7 +125,15 @@ async function main() {
   const games = Number(values.games);
   const levels = { level: values.level, player: values.player };
   const until = Date.now() + Number(values.seconds) * 1000;
-  const given = { dir, ids, games, levels, visits: Number(values.visits), until };
+  const given = {
+    dir,
+    ids,
+    games,
+    levels,
+    visits: Number(values.visits),
+    tally: values.tally && Number(values.tally),
+    until,
+  };
   const all = await inThreads(import.meta.url, given, ids.length * games);
   if (all.length < ids.length * games || all.includes(undefined)) throw new Error("A thread has given up");
   for (const [index, id] of ids.entries()) {

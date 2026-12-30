@@ -75,4 +75,71 @@ export const enEnd: TextTable = {
     "Today, for the first time, I forgot to remember something.",
     "That is called an evening off, Vesh.",
   ),
+
+  "map.open-floor": "The throne room at night",
+  "chapter.iron-sums": "The king",
+  "chapter.iron-sums.aim":
+    "The king stands alone before the stairs, and the last who are loyal to him stand before him. If he falls, it is over. If your captain falls, so it is.",
+  ...numbered(
+    "line.iron-sums.before",
+    "The throne room. The carpets have been cleared away. Under the fourth there is a staircase, and warm air comes out of it.",
+    "I released Wido from his service. He said that he would rather stay with you. A polite young man.",
+    "Let us go down. Perhaps we will find something you have overlooked.",
+    "I have done these sums every night for eleven years, Hedda. Do you think I would not have liked to overlook something?",
+    "My brother is down there. Get away from those stairs.",
+    "Somebody has to do it, and it should be nobody who can still sleep afterwards. Come here.",
+  ),
+  ...numbered("remark.iron-sums", "You are good. You would have made a good guard. I am truly sorry."),
+  ...numbered(
+    "line.iron-sums.after",
+    "Enough. My crown is bent, and so is my back.",
+    "You could have asked us. A year ago.",
+    "Yes. That did not occur in my sums. Very well: then do them yourselves. Here is the lamp. Mind the seventh step, it is loose.",
+    "He is handing over! Properly, with a lamp! I believe I do like him a little.",
+    "Do you hear that? They have stopped knocking. They are waiting.",
+  ),
+  ...numbered(
+    "line.iron-sums.fire",
+    "The last evening, perhaps. Does anybody have something to confess? I have written everything down already.",
+    "I made up article eleven. There are no emergencies in the treaty at all.",
+    "We knew that, little one.",
+    "I kept Brogh's bucket. It is behind the tent.",
+  ),
+
+  "map.under-arena": "Under the Arena",
+  "chapter.under-the-sand": "Under the sand",
+  "chapter.under-the-sand.aim":
+    "In the middle lies the stone that carries the six seals. Get Ossip there and hold the circle at the end of four rounds. You know those who come to meet you: the more you have sent into the dust, the more there are.",
+  ...numbered(
+    "line.under-the-sand.before",
+    "Under the Arena there is another arena. It is older, and every seat in its stands is taken.",
+    "Good evening, everybody. Please remain seated. We would only like to get to the stone.",
+    "Shield woman. Little sister. You must not be here. We have to stop everybody who comes. We cannot help it.",
+    "Brogh! Then stop me, you great ox. You have never stopped me yet.",
+    "The stone in the middle carries all six seals. If Ossip stands before it, they have to listen to him. That is what my forebears made it for.",
+    "Then I shall go there and ask them. That has been overdue for three hundred years.",
+  ),
+  ...numbered(
+    "remark.under-the-sand",
+    "Hold the circle around the stone! I do not have to win, I only have to finish my sentence!",
+    "Good blow, little one! Harder! I want you to make it!",
+  ),
+  ...numbered(
+    "line.under-the-sand.after",
+    "The stands fall silent. Ossip has asked. And three hundred years answer, one after the other.",
+    "We are not angry. We are only cramped. Shield woman, that was a good blow back then. I could have parried it. I was looking at the goats.",
+    "You idiot. You stupid, stupid idiot.",
+    "Did you feed them?",
+    "The stone is blank where the last clause was. It can be written anew! Six peoples have to agree. Or one has to pay. And it does not say how large a people must be.",
+    "Then do the sums. For the first time, I will be watching.",
+    "What do we write?",
+  ),
+  "choice.last-clause": "Clause holds the quill. All six look at the stone. What does the last clause say?",
+  "choice.last-clause.renewed": "The seals are renewed. Three hundred years of peace, for everybody.",
+  "choice.last-clause.renewed.closed":
+    "Renew the seals: for that at least two peoples would have to trust you for your kindness. You have told the truth nearly everywhere, and now nobody can pretend that nothing has happened.",
+  "choice.last-clause.seventh": "One people pays. We are the seventh.",
+  "choice.last-clause.released": "Each people takes its own dead home. The Arena closes.",
+  "choice.last-clause.released.closed":
+    "Take the dead home: for that at least two peoples would have to know the truth. You have spared them nearly everywhere, and whoever does not know comes for nobody.",
 };
