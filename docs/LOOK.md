@@ -27,7 +27,7 @@ The plan for the battles in 3D. Decided on 2026-12-25 (D46): the engine stays, t
 | **L2 Material** | Metal that shines, cloth and skin that do not; fine grain on the ground; a mood of its own for each board (evening, embers, cold morning) | Metal as a list of colours in the pack, carried per corner. Grain computed, no image. Mood: colours of sun, sky and haze by map | Small |
 | **L3 Effects** | Fire, smoke, sparks, dust, poison, healing, shield, storm; halo around magic and torches | One pool of particles drawn in one go, recipes as data. The moments exist already: `src/view/cues.ts` knows them for the sounds. Halos as bright discs, no pass | Medium, with an upper limit for particles |
 | **L4 Weight** | A hit stops time for a moment, weapons leave a trail, the camera moves close for the blow that decides a battle; idle figures look around; attacks with the upper body while the legs stand | Pauses in `beats.ts`, camera in `eye.ts`. All of it off with reduced motion | Hardly any |
-| **L5 Glow, on trial** | Real glow over the whole picture | `BloomPass` or `UnrealBloomPass` with smoothed edges, only in "rich". Stays only if it clearly beats the halos of L3 **and** the phone keeps 40 fps | High |
+| **L5 Glow** | Real glow over the whole picture | `BloomPass` or `UnrealBloomPass` with smoothed edges, only in "rich". Stays only if it clearly beats the halos of L3 **and** the phone keeps 40 fps | High |
 
 **L3 is built** (`particles.ts`, `effects.ts`, recipes in `stories/arena/look/effects.ts`, pictures: `npm run effects`). Learned on the way:
 - What only adds light turns yellow on a green field. So everything that glows also covers a third of what is behind it.
@@ -43,11 +43,10 @@ The plan for the battles in 3D. Decided on 2026-12-25 (D46): the engine stays, t
 - Legs that stand while the upper body strikes were not needed: measured over all clips, the feet move by less than a third of a unit, as a step does.
 - With reduced motion the view neither shakes nor comes nearer.
 
-**L5 is built, on trial** (`src/view3d/glow.ts`), only with "Picture: rich", never with "automatic". Learned on the way:
+**L5 is built and stays** (decided by the maintainer on 2026-12-30; `src/view3d/glow.ts`), only with "Picture: rich", never with "automatic". Learned on the way:
 - Not `UnrealBloomPass`: it wants the whole picture drawn into a buffer of its own, and there three.js ignores `toneMapped: false`, so marks and faction colours change.
   Ours copies the finished picture, picks the brightest, blurs it small and adds it. Edges and colours stay as they are.
 - By brightness alone sunny sand would glow. White light counts a third of coloured light.
-- **Open, only the maintainer can say:** does it clearly beat the halos on the phone, at 40 pictures per second in the last battle? If not: delete `glow.ts` and `glow` in `quality.ts`.
 
 **L6 is built** (`src/view3d/surfaces.ts`, `growth.ts`): each terrain names its `surface`, a second colour (`other`) and what grows on it (`grows`, `bloom`). Learned on the way:
 - Surfaces are drawn once by the program, as pictures in grey; the colour comes from the terrain. Nothing to download.
