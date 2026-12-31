@@ -2,6 +2,18 @@
 
 What changes for players, newest version first.
 
+## 1.24.0 – 2026-12-31
+
+Two new things on the board: one hits anybody, however far away, and everybody wants to have the other.
+
+- **The voodoo doll:** whoever stands beside it can prick it, and whoever is nearest to the doll feels it: friend or foe, however far away. So think about who that should be first. You find it in the doll's house, and there is a lesson about it.
+- **The totem:** it belongs to whoever touched it last, and makes everybody of that side near it 20 % stronger. You find it in the vale of totems, with a lesson as well.
+- **New plans and laws:** puppeteers and pole guards as enemies, pins and needles and contested ground in the leagues.
+- **Four puzzles:** three with dolls, one with a totem.
+- **Badges for the campaign:** seven of them, one for each ending as well. What the endings are called you only learn when you reach them.
+- **The map of the campaign on a phone:** held sideways it shows much more of the map now. On an iPhone the bar for the rounds no longer looks full from the beginning.
+- **New scenes:** two on the title screen and two before a battle.
+
 ## 1.23.0 – 2026-12-31
 
 The campaign grows: after the first act you have twenty rounds until the king's army comes.

@@ -3,6 +3,18 @@
 Was sich für Spieler ändert, die neueste Version zuerst. Seit 1.17.0 auf Deutsch, vorher nur [auf Englisch](CHANGELOG.md). Das Spiel zeigt beides auf dem Titelbild, bevor man aktualisiert:
 gleiche Versionen, gleich viele Punkte.
 
+## 1.24.0 – 2026-12-31
+
+Zwei neue Dinge auf dem Brett: Eines trifft jeden, egal wie weit weg, das andere will jeder für sich haben.
+
+- **Die Voodoo-Puppe:** Wer daneben steht, sticht hinein, und wer der Puppe am nächsten ist, spürt es: Freund oder Feind, egal wie weit weg. Überlegt euch also vorher, wer das sein soll. Sie steht im Puppenhaus, und es gibt eine Übung dazu.
+- **Das Totem:** Es gehört, wer es zuletzt berührt hat, und macht alle dieser Seite in der Nähe 20 % stärker. Es steht im Tal der Totems, auch mit einer Übung.
+- **Neue Pläne und Gesetze:** Puppenspieler und Pfahlwächter als Gegner, Spitze Nadeln und Umkämpfter Boden in den Ligen.
+- **Vier Rätsel:** drei mit Puppen, eines mit einem Totem.
+- **Abzeichen für die Kampagne:** sieben Stück, auch für jedes Ende eines. Wie die Enden heißen, erfahrt ihr erst, wenn ihr sie erreicht.
+- **Kampagnenkarte auf dem Telefon:** Quer gehalten ist jetzt viel mehr von der Karte zu sehen. Auf dem iPhone sieht der Balken für die Runden nicht mehr von Anfang an voll aus.
+- **Neue Szenen:** zwei auf dem Titelbild und zwei vor dem Kampf.
+
 ## 1.23.0 – 2026-12-31
 
 Die Kampagne wird größer: Nach dem ersten Akt habt ihr zwanzig Runden, bis das Heer des Königs kommt.
