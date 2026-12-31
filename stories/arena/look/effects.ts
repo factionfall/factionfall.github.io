@@ -432,6 +432,24 @@ export const effects: EffectsLook = {
         ...{ glows: true, from: [0.5, 0.4], out: 0.05, up: 0.55 },
       },
     ],
+    "voodoo-doll": [
+      {
+        ...{ many: 3, colours: ["#ffd0e0", "#c060a0"], size: [0.12, 0.05], lasts: 1700, glows: true },
+        ...{ from: [0.45, 0.5], out: 0.05, up: 0.5 },
+      },
+    ],
+    "totem-left": [
+      {
+        ...{ many: 5, colours: ["#ffffff", "#9cf0e8", "#f0c050"], size: [0.18, 0.06], lasts: 1500 },
+        ...{ glows: true, from: [0.5, 0.3], out: 0.1, up: 0.8 },
+      },
+    ],
+    "totem-right": [
+      {
+        ...{ many: 5, colours: ["#ffffff", "#ffb080", "#e04050"], size: [0.18, 0.06], lasts: 1500 },
+        ...{ glows: true, from: [0.5, 0.3], out: 0.1, up: 0.8 },
+      },
+    ],
     "storm-jar": [
       {
         ...{

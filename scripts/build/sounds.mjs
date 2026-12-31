@@ -117,6 +117,10 @@ const RECIPES = {
   "sand-2": [{ make: "sand", seed: 31, speed: 1.1 }],
   "swap-1": [{ make: "swap", seed: 2 }],
   "swap-2": [{ make: "swap", seed: 14 }],
+  "prick-1": [{ make: "prick", seed: 4 }],
+  "prick-2": [{ make: "prick", seed: 9, speed: 0.92 }],
+  "totem-1": [{ make: "totem", seed: 6 }],
+  "totem-2": [{ make: "totem", seed: 13, speed: 0.94 }],
   "boom-1": [{ make: "boom", seed: 3 }],
   "boom-2": [{ make: "boom", seed: 19, speed: 0.9 }],
   "lose-1": [

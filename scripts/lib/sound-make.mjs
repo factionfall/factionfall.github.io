@@ -92,6 +92,43 @@ export const MADE = {
       );
     });
   },
+  /** A needle through sackcloth, and something small that squeaks. */
+  prick(seed) {
+    const [cloth, low, needle, voice, over] = [noise(seed), below(), tone(), tone(), tone()];
+    const high = 760 + (seed % 7) * 35;
+    return made(0.5, (time, part) => {
+      const sample = cloth();
+      const rip = (sample - low(sample, 2400)) * 0.7 * rises(time, 0.002) * fades(time, 0.03);
+      const ping = 0.35 * needle(3400) * rises(time, 0.002) * fades(time, 0.06);
+      const since = time - 0.09;
+      const squeak = since < 0 ? 0 : rises(since, 0.015) * fades(since, 0.11) * (1 - part);
+      const pitch = high * (1 + 0.55 * Math.sin(Math.PI * Math.min(1, Math.max(0, since) / 0.22)));
+      return rip + ping + squeak * (0.6 * voice(pitch) + 0.2 * over(2 * pitch));
+    });
+  },
+  /** Two strokes on a hollow trunk, and a low choir that answers. */
+  totem(seed) {
+    const [skin, low, first, second, bass, middle, top] = [
+      ...[noise(seed), below()],
+      ...[tone(), tone(), tone(), tone(), tone()],
+    ];
+    const base = 98 + (seed % 5) * 4;
+    const stroke = (drum, time, start) => {
+      const since = time - start;
+      return since < 0 ? 0 : drum(70 + 90 * fades(since, 0.03)) * rises(since, 0.003) * fades(since, 0.13);
+    };
+    return made(1.15, (time, part) => {
+      const slap = low(skin(), 900) * (fades(time, 0.02) + (time > 0.2 ? fades(time - 0.2, 0.02) : 0));
+      const choir = rises(Math.max(0, time - 0.22), 0.2) * (1 - part) ** 1.2;
+      const shaken = 1 + 0.008 * Math.sin(2 * Math.PI * 5.5 * time);
+      const voices =
+        0.4 * bass(base * shaken) + 0.3 * middle(base * 1.5 * shaken) + 0.2 * top(base * 2 * shaken);
+      return (
+        (0.9 * stroke(first, time, 0) + stroke(second, time, 0.2) + 0.8 * slap) * rises(time, 0.003) +
+        choir * voices
+      );
+    });
+  },
   /** Deeper and longer than a keg. */
   boom(seed) {
     const [air, low, lower, body] = [noise(seed), below(), below(), tone()];

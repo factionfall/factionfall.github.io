@@ -82,6 +82,8 @@ const leaders: Readonly<Record<string, SoundDefs>> = {
 
 const gush = takes("poison", 2, 120);
 const sand: SoundDefs = { cast: takes("sand", 2, 75) };
+const needle: SoundDefs = { cast: takes("prick", 2, 70) };
+const drums: SoundDefs = { cast: takes("totem", 2, 85) };
 const boom = takes("boom", 2, 140);
 
 export const sounds = {
@@ -122,6 +124,8 @@ export const sounds = {
     "smoke-pot": { burst: takes("puff", 2, 95) },
     ...{ hourglass: sand, "hourglass-turned": sand },
     ...{ bomb: { cast: takes("fuse", 2, 80), burst: boom }, "bomb-lit": { burst: boom } },
+    ...{ "voodoo-doll": needle, "voodoo-doll-worn": needle },
+    ...{ totem: drums, "totem-left": drums, "totem-right": drums },
     "swap-stone": { cast: takes("swap", 2, 65) },
   },
 } satisfies SoundsLook;
