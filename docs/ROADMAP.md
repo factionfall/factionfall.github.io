@@ -404,9 +404,9 @@ One more mixed ten (2026-12-31):
 - [x] The second act of the campaign checked for mistakes, in the code and in the browser: two found, and a walk of its own as a test
 - [x] The map of the second act painted like the battlefields (wish of the maintainer)
 - [x] On that map: places in the colours of their people, roads that are faster, and a march that explains itself (wish of the maintainer)
-- [ ] Room in the code
-- [ ] How long the AI thinks at every place
-- [ ] The balance of all six factions, demons and dwarves first
+- [x] Room in the code: 360 → 355 KB (D182)
+- [x] How long the AI thinks at every place: 0.63 s at most (turning works), 0.29 s at the two new ones
+- [x] The balance of all six factions: five between 49 and 55 %, the orcs 40 ± 12 and in a second measurement 57 ± 9, so nothing was changed
 
 **Exit:** does the maintainer want to play one more battle after each battle?
 

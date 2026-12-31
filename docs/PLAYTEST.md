@@ -1,7 +1,11 @@
 # Was der Maintainer ausprobieren könnte
 
 Fragen, die nur beim Spielen zu beantworten sind, die neuesten zuerst. Nichts davon hält die Arbeit auf. Beantwortete werden gestrichen,
-was daraus folgt, steht in ROADMAP. Nie ganz lesen: `node scripts/agent/md-section.mjs docs/PLAYTEST.md "1.24.0"`.
+was daraus folgt, steht in ROADMAP. Nie ganz lesen: `node scripts/agent/md-section.mjs docs/PLAYTEST.md "1.25.0"`.
+
+## 1.25.0
+
+**Karte in Akt II der Kampagne:** Ist jetzt klar, wie die Heere ziehen (einmal tippen zeigt den Weg, noch einmal tippen geht ihn), oder stört das zweite Tippen? Sieht man auf einen Blick, wie weit das Heer noch kommt (gelbe Striche, helle Felder) und wo man noch bauen oder anwerben kann (oranges Zeichen, Liste „Das geht noch in dieser Runde“)? Sind die Wege schnell genug und an den richtigen Stellen? Dauert das Öffnen der Karte auf dem Telefon spürbar? Schneeball (Übung „Schneeballschlacht“, Ort „Die Schneeballwiese“) und schlafender Drache (Übung „Schlafende Drachen“, Ort „Der Drachenhort“): Versteht man, dass der Ball beim Rollen wächst und dass Lärm weckt? Fünf Rätsel damit am Ende der Liste: zu schwer, zu leicht? Klingen Schnee, Schnarchen und Brüllen gut (nur gerechnet, nicht gehört)?
 
 ## 1.24.0
 
