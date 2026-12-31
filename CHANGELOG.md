@@ -2,6 +2,21 @@
 
 What changes for players, newest version first.
 
+## 1.25.0 – 2026-12-31
+
+The map of the campaign looks like a landscape now and shows how your armies march. And two new things for the board: one gets bigger when it rolls, the other had better go on sleeping.
+
+- **A painted map in the second act:** grass, woods, snow and the river look as on the battlefields.
+- **Roads:** along a road a hex costs only half a step. They lead from the town at the well over the bridges to all peoples.
+- **See how armies march:** one tap on a hex shows the way and what it costs, a second one goes it. Yellow bars show how many steps an army has left, bright hexes how far it gets.
+- **What can still be done:** settlements where you can build, hire or train carry a sign. Beside the map there is a list of everything that is still possible in this round.
+- **Your colours:** what is yours stands in the colours of the people that took it.
+- **The snowball:** kick it, and as long as it hits nobody it gets bigger and hits harder after that. You find it on the snowball field, and there is a lesson about it.
+- **The sleeping dragon:** every hit near it disturbs it, and with the third one it breathes fire at everybody around it. You find it in the dragon's den, with a lesson as well.
+- **New plans, laws and puzzles:** snowballers and dragon keepers as enemies, snowball season and light sleepers in the leagues, five puzzles.
+- **New scenes and sounds:** two on the title screen, two before a battle, and snow, snoring and roaring to listen to.
+- **Fixed in the campaign:** after a defeat “easier” is offered once, no longer one level after the other.
+
 ## 1.24.0 – 2026-12-31
 
 Two new things on the board: one hits anybody, however far away, and everybody wants to have the other.

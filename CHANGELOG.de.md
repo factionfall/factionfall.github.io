@@ -3,6 +3,21 @@
 Was sich für Spieler ändert, die neueste Version zuerst. Seit 1.17.0 auf Deutsch, vorher nur [auf Englisch](CHANGELOG.md). Das Spiel zeigt beides auf dem Titelbild, bevor man aktualisiert:
 gleiche Versionen, gleich viele Punkte.
 
+## 1.25.0 – 2026-12-31
+
+Die Karte der Kampagne sieht jetzt aus wie eine Landschaft und zeigt, wie eure Heere ziehen. Dazu zwei neue Dinge auf dem Brett: Das eine wird beim Rollen größer, das andere schläft besser weiter.
+
+- **Eine gemalte Karte im zweiten Akt:** Wiesen, Wälder, Schnee und der Fluss sehen aus wie auf den Schlachtfeldern.
+- **Wege:** Auf einem Weg kostet ein Feld nur einen halben Schritt. Sie führen von der Brunnstadt über die Brücken zu allen Völkern.
+- **Sehen, wie Heere ziehen:** Einmal auf ein Feld tippen zeigt den Weg und was er kostet, noch einmal tippen geht ihn. Gelbe Striche zeigen, wie viele Schritte ein Heer noch hat, helle Felder, wie weit es kommt.
+- **Was noch geht:** Siedlungen, in denen ihr bauen, anwerben oder ausbilden könnt, tragen ein Zeichen. Neben der Karte steht eine Liste mit allem, was in dieser Runde noch möglich ist.
+- **Eure Farben:** Was euch gehört, steht in den Farben des Volkes, das es geholt hat.
+- **Der Schneeball:** Tritt ihn los: Solange er niemanden trifft, wird er größer und trifft danach härter. Er liegt auf der Schneeballwiese, und es gibt eine Übung dazu.
+- **Der schlafende Drache:** Jeder Treffer in seiner Nähe stört ihn, und beim dritten speit er Feuer auf alle um sich. Er liegt im Drachenhort, auch mit einer Übung.
+- **Neue Pläne, Gesetze und Rätsel:** Schneeballwerfer und Drachenhüter als Gegner, Schneeballwetter und Leichter Schlaf in den Ligen, fünf Rätsel.
+- **Neue Szenen und Klänge:** zwei auf dem Titelbild, zwei vor einem Kampf, dazu Schnee, Schnarchen und Brüllen zum Hören.
+- **In der Kampagne behoben:** „Leichter machen“ wird nach einer Niederlage nur noch einmal angeboten, nicht mehr eine Stufe nach der anderen.
+
 ## 1.24.0 – 2026-12-31
 
 Zwei neue Dinge auf dem Brett: Eines trifft jeden, egal wie weit weg, das andere will jeder für sich haben.
