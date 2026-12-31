@@ -238,6 +238,7 @@ function belongsTo(lead: BattleEvent, next: BattleEvent | undefined): boolean {
 function durationOf(event: BattleEvent): number {
   switch (event.type) {
     case "squadMoved":
+    case "squadSlipped":
       return PER_STEP * Math.max(1, event.path.length - 1);
     case "squadShoved":
     case "squadScared":
@@ -361,6 +362,7 @@ export function frameOf(beat: Beat, time: number): Frame {
         break;
       }
       case "squadMoved":
+      case "squadSlipped":
         squads.set(event.squad, { at: along(wayOf(event.squad, event.path), time), alpha: 1 });
         acts.set(event.squad, { clip: "move", time: time * (event.path.length - 1), towards: null });
         break;
@@ -678,6 +680,7 @@ export function frameOf(beat: Beat, time: number): Frame {
       case "squadRoused":
       case "weaponImbued":
       case "squadWarded":
+      case "squadRobbed":
       case "squadStunned":
         area.push(hexOf(before, event.target));
         if (!ordered) cast(event.squad, hexOf(before, event.target));

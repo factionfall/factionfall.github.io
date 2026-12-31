@@ -191,8 +191,11 @@ const kingsMen = (map: string, ...units: readonly string[]) => ({
   ...{ faction: crown, map },
   units: units.map((unit) => `humans.${unit}`),
 });
-/** Runaways of every people. What they own they have taken from others. */
-const gang = (map: string, ...units: readonly string[]) => ({ faction: robbers, map, units });
+/** Runaways of every people (factions/robbers.ts). What they own they have taken from others. */
+const gang = (map: string, ...units: readonly string[]) => ({
+  ...{ faction: robbers, map },
+  units: units.map((unit) => `robbers.${unit}`),
+});
 /** Since the seals are full some of the dead walk about, and nobody has called them. */
 const strayDead = (map: string, ...units: readonly string[]) => ({
   ...{ faction: "necromancers", map },
@@ -340,22 +343,19 @@ export const twentyRounds = {
     },
     {
       ...{ id: "forest-robbers", look: "camp", column: 3, row: 5, gain: { timber: 4, ore: 4 } },
-      guards: gang("robbers-hollow", "humans.swordsman", "orcs.brawler", "orcs.thrower"),
+      guards: gang("robbers-hollow", "highwayman", "cutpurse", "trapper"),
     },
     {
       ...{ id: "hill-robbers", look: "camp", column: 1, row: 1, gain: { timber: 8, ore: 8 } },
-      guards: gang("robbers-hollow", "dwarves.axeman", "orcs.basher", "humans.crossbow", "darkelves.archer"),
+      guards: gang("robbers-hollow", "highwayman", "highwayman", "cutpurse", "trapper"),
     },
     {
       ...{ id: "desert-robbers", look: "camp", column: 12, row: 6, gain: { ore: 10 } },
-      guards: gang("dusty-road", "orcs.hunter", "humans.lancer", "darkelves.blade", "orcs.thrower"),
+      guards: gang("dusty-road", "highwayman", "cutpurse", "cutpurse", "trapper"),
     },
     {
       ...{ id: "snow-robbers", look: "camp", column: 9, row: 0, gain: { timber: 6, ore: 14 } },
-      guards: gang(
-        "robbers-hollow",
-        ...["humans.guard", "dwarves.shieldbearer", "orcs.brawler", "darkelves.witch", "dwarves.marksman"],
-      ),
+      guards: gang("robbers-hollow", "chief", "highwayman", "highwayman", "cutpurse", "trapper"),
     },
     { id: "lost-cart", look: "store", column: 5, row: 4, gain: { timber: 4, ore: 4 } },
     { id: "ruined-tower", look: "store", column: 0, row: 3, gain: { ore: 8 } },

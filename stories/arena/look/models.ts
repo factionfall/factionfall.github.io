@@ -45,6 +45,7 @@ import {
   WINE,
 } from "./peoples.ts";
 import { preludes } from "./preludes.ts";
+import { robberLooks } from "./robbers.ts";
 import { shaped } from "./roles.ts";
 import { skits } from "./skits.ts";
 import { unlocked } from "./unlocked.ts";
@@ -1148,6 +1149,7 @@ export const models: ModelsLook = {
     ...fusedLooks({ ...figures, ...unlocked }),
     ...leaders,
     ...summoned,
+    ...robberLooks,
   }),
   obstacles: {
     barrel: { thing: "keg", size: 0.8, shines: true, paint: [["#92513d", "#c0392b"]] },

@@ -344,6 +344,9 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
     case "weaponImbued":
       add("cast", IMPACT / 2, event.squad, hexOf(event.target));
       return;
+    case "squadRobbed":
+      add("shield", IMPACT / 2, event.squad, hexOf(event.squad));
+      return;
     case "squadWarded":
     case "squadShielded":
       add("shield", IMPACT / 2, event.squad, hexOf(event.target));

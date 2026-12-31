@@ -364,6 +364,11 @@ export type UnitDef = {
   readonly drains?: number;
   // Percent more damage for everybody who has fallen, on whichever side
   readonly fervour?: FervourDef;
+  // Percent more damage with a normal attack on somebody who has none of their own beside them
+  readonly preys?: number;
+  // Before its attack it takes whatever protects or strengthens the target. After it, it runs up to so many hexes away, before
+  // anybody can strike back
+  readonly snatches?: number;
   // Burning ground does not hurt it, and over any that it gets to with its move it comes out of any other
   readonly firewalks?: true;
   // Gathers force: once so many of its turns have begun, its next attack does so much more damage, in percent. Then anew

@@ -50,6 +50,7 @@ export const labelText = ({ text, loot }: Label, lootText?: (loot: Amounts) => s
 export function afterEvent(battle: BattleState, event: BattleEvent): BattleState {
   switch (event.type) {
     case "squadMoved":
+    case "squadSlipped":
     case "squadCarried":
       return changeSquad(battle, event.squad, { hex: event.path.at(-1) as Hex });
     case "squadBounced":
@@ -109,6 +110,11 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
       return changeSquad(battle, event.target, { weapon: { attacks: event.attacks, harm: event.harm } });
     case "squadWarded":
       return changeSquad(battle, event.target, { ward: event.hits });
+    case "squadRobbed": {
+      const { shield, ward, boost } = event;
+      const bare = changeSquad(battle, event.target, { shield: 0, ward: 0, boost: 0 });
+      return changeSquad(bare, event.squad, { shield, ward, boost });
+    }
     case "squadStunned":
       return changeSquad(battle, event.target, { stun: "coming" });
     case "turnLost":

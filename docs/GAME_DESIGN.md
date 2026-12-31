@@ -271,6 +271,8 @@ Each faction is played by a person or by the AI, in any mix. Two ways to play to
     Whoever stands on a burning hex keeps that door shut, and traps wait behind it as anywhere else.
   - **Battle rage** (`fervour`) is what a unit is like, too: it does more damage for everybody who has fallen, on whichever side, up to a limit. Attacks, answers and blasts count. Nothing has to be kept for it: the
     number follows from who still stands. The card of the squad says how much it is by now.
+  - **Light fingers** (`snatches`): before its attack it takes shield, ward and rousing of the target, all of which count for its own blow already. Then it runs up to so many hexes away, before the answer. Whoever has cut off its way answers.
+  - **Highwayman** (`preys`): its attack does so much more damage on whoever has none of their own right beside them. Blasts do not count.
   - **Courage** (`morale` of a faction) belongs to a whole side, and there is no chance in it. Every hit that takes health brings one point, answers and blasts included, every enemy who is routed two more, whatever
     did it. When it is full, the next attack strikes twice, before the answer, and it begins anew. If the first blow is enough, the courage stays. Both sides see all the time how much there is.
   - **Weapon of flames** and **weapon of frost** (`ignite`, `chill`): for the next attacks of somebody else. Flames do so much more harm with each blow, past armour. Whoever is hit by frost strikes nobody back in

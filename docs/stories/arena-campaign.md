@@ -69,8 +69,18 @@ torn, freed, told); the endings ask how often it was which. The demons are the o
 
 Roads lead from the well over the three bridges to all six peoples; mines and most sawmills lie beside them.
 
-**Bandits** (`robbers`, runaways of every people) camp in four places: in the forest (3 squads, 4 timber and 4 ore), in the hills (4; 8 and 8), in the desert (4; 10 ore) and in the snow (5; 6 and 14). Two villages want to be rid of them and join then:
-**Charcoal hamlet** (humans, with a storehouse) of those in the forest, **Tent village** (orcs, with a barracks) of those in the desert. Measured AI against AI at "normal", 10 games of 50 seconds: 19 of 20 battles against bandits won.
+**Bandits** (`robbers`, runaways of every people) camp in four places: in the forest (3 squads, 4 timber and 4 ore), in the hills (4; 8 and 8), in the desert (4; 10 ore) and in the snow (5 with their chief; 6 and 14).
+Two villages want to be rid of them and join then: **Charcoal hamlet** (humans, with a storehouse) of those in the forest, **Tent village** (orcs, with a barracks) of those in the desert.
+They have four fighters of their own (`factions/robbers.ts`, wish of the maintainer), none of them strong, each with a trick and something that helps against it:
+
+| Fighter | Trick | Against it |
+|---|---|---|
+| Cutpurse | Takes shield, ward and rousing, strikes and runs two hexes before the answer (`snatches`) | Cut off its way: then it gets the answer |
+| Highwayman | 60 % more damage on whoever stands alone (`preys`) | Stay together |
+| Trapper | Shoots, and lays traps | Go around, or shoot back |
+| Robber chief | Rouses the others, pulls somebody close, gets angry | Beat the others first, or him before he has roused them |
+
+Measured AI against AI at "normal", 10 games of 45 seconds: 19 of 19 battles against bandits won (forest 8, desert 7, hills 4); nobody got as far as the snow.
 
 Then the king's army comes in three columns, one battle each: the **riders** on the road, the **marshal** in the mill field, and **Not one**, where the wall has to be held for seven rounds and the peoples that were won over send help in round 3.
 

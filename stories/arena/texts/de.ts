@@ -829,6 +829,11 @@ export const de = {
   "map.riddle-knock-twice-place": "Zweimal klopfen",
   "map.riddle-fire-and-ice-place": "Feuer und Eis",
   "map.riddle-caught-cold-place": "Kalt erwischt",
+  "map.riddle-over-the-fence-place": "Über den Zaun",
+  "map.riddle-express-delivery-place": "Eilzustellung",
+  "map.riddle-grand-entrance-place": "Großer Auftritt",
+  "map.riddle-weeds-place": "Unkraut",
+  "map.riddle-side-salad-place": "Beilage",
   "map.riddle-kind-regards-place": "Mit besten Grüßen",
   "battle.riddle-one-stone": "Ein Stein, drei Dämonen",
   "battle.riddle-one-stone.lesson":
@@ -968,6 +973,21 @@ export const de = {
   "battle.riddle-caught-cold": "Kalt erwischt",
   "battle.riddle-caught-cold.lesson":
     "Zwei Zwerge, ein Schneeball in Reichweite und ein Abgrund. Wer bekommt was?",
+  "battle.riddle-over-the-fence": "Über den Zaun",
+  "battle.riddle-over-the-fence.lesson":
+    "Der Grabwächter hält viel aus, aber hinter ihm geht es abwärts. Und wer fliegt inzwischen nach hinten?",
+  "battle.riddle-express-delivery": "Eilzustellung",
+  "battle.riddle-express-delivery.lesson":
+    "Drei Menschen, zwei Dämonen, eine Kanone. Wer mitten zwischen zweien landet, spart sich einen Weg.",
+  "battle.riddle-grand-entrance": "Großer Auftritt",
+  "battle.riddle-grand-entrance.lesson":
+    "Der Grenadier steht ganz hinten und fühlt sich sicher. Zu Fuß stimmt das sogar.",
+  "battle.riddle-weeds": "Unkraut",
+  "battle.riddle-weeds.lesson":
+    "Zwei Schilde, ein Magier und ein Kraut, das Hunger hat. Wer bekommt den Abgrund, wer das Kraut?",
+  "battle.riddle-side-salad": "Beilage",
+  "battle.riddle-side-salad.lesson":
+    "Neben dem Kraut steht schon jemand. Es beißt, sobald sich etwas tut, also bleibt mehr für die anderen beiden.",
   "doctrine.trappers": "Fallensteller",
   "doctrine.trappers.info":
     "Sie bringen Stacheln mit und wollen dich hineinstoßen. Halte Abstand, oder stoß zuerst.",
@@ -1094,6 +1114,12 @@ export const de = {
   "doctrine.dragon-keepers": "Drachenhüter",
   "doctrine.dragon-keepers.info":
     "Bei ihnen schläft ein Drache, und ihre Schützen wecken ihn von Weitem. Zähl die Treffer mit und geh vor dem dritten weg.",
+  "doctrine.cannonballs": "Fliegende Kanonenkugeln",
+  "doctrine.cannonballs.info":
+    "Sie schießen sich mit Kanonen über alle hinweg. Lass deine Schützen nicht allein, und wer zuerst an einer Kanone steht, fliegt selbst.",
+  "doctrine.gardeners": "Gärtner",
+  "doctrine.gardeners.info":
+    "Vor ihnen wächst Schnappkraut, das jeden beißt, der daneben stehen bleibt. Geh in einem Zug vorbei, oder gib ihm einen Gärtner zu fressen.",
   "doctrine.mirror": "Spiegelbild",
   "doctrine.mirror.info":
     "Sie kommen mit denselben Rollen wie du. Was wäre gegen deine eigene Armee das beste Mittel?",
@@ -1269,6 +1295,12 @@ export const de = {
   "law.light-sleepers": "Leichter Schlaf",
   "law.light-sleepers.info":
     "Auf jedem Kampfplatz schlafen Drachen. Beim dritten Treffer in ihrer Nähe speien sie Feuer auf alle um sich.",
+  "law.circus-in-town": "Der Zirkus ist in der Stadt",
+  "law.circus-in-town.info":
+    "Auf jedem Kampfplatz steht eine Zirkuskanone. Wer daneben steht, kann sich über alle hinwegschießen lassen.",
+  "law.green-thumb": "Grüner Daumen",
+  "law.green-thumb.info":
+    "Auf jedem Kampfplatz wächst Schnappkraut. Es beißt jeden, der daneben stehen bleibt, und ist danach erst einmal satt.",
   "law.field-hospital": "Feldlazarett",
   "law.field-hospital.info":
     "Alle beginnen jeden Kampf mit einem Viertel weniger Leben, aber überall gibt es Heilbäume und Quellen.",
@@ -1435,6 +1467,10 @@ export const de = {
   "unit.necromancers.deathking": "Totenkönig",
   "unit.necromancers.risen": "Gerippe",
   "unit.demons.ember": "Glutling",
+  "unit.robbers.cutpurse": "Langfinger",
+  "unit.robbers.highwayman": "Wegelagerer",
+  "unit.robbers.trapper": "Fallensteller",
+  "unit.robbers.chief": "Räuberhauptmann",
   ...unitNames({
     "humans.swordsman": "Schwertkämpfer",
     "humans.crossbow": "Armbrustschütze",

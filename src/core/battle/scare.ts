@@ -45,7 +45,7 @@ export function scare(
 }
 
 /** The way to the farthest place it reaches within so many hexes, without where it stands. Null: nowhere is farther than here. */
-function wayOut(
+export function wayOut(
   rules: Rules,
   battle: BattleState,
   { hex: from }: Squad,

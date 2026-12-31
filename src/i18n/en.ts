@@ -963,6 +963,10 @@ export const en = {
     "Walks through fire: burning ground does not hurt it. If its move gets it to a burning hex, it can come out of any other one.",
   "squad.fervour":
     "Battle rage: {each} % more damage for everybody who has fallen, friend or foe. {most} % at most.",
+  "squad.preys":
+    "Highwayman: its attack does {percent} % more damage if the target stands alone, with none of their own right beside them. Stay together!",
+  "squad.snatches":
+    "Light fingers: before the blow it takes the shield, ward and rousing of its target, and afterwards runs up to {hexes} hexes away before they can strike back. If it cannot get away, it gets the answer.",
   "squad.fervourNow": "in battle rage: +{percent} % damage",
   "field.cover": "Cover {percent} % against shots",
   "field.steam": "Steam until the end of round {round}: whoever stands here reaches only their neighbours.",
@@ -1204,6 +1208,8 @@ export const en = {
   "event.weaponChilled": "{target}: the weapon is icy",
   "event.squadStunned": "{target}: stunned, loses the next turn",
   "event.squadScared": "{target}: runs {steps} hexes away in fear",
+  "event.squadRobbed": "{squad} steals whatever protects and strengthens {target}",
+  "event.squadSlipped": "{squad}: runs {steps} hexes away",
   "event.hexesDarkened": "{squad} darkens {hexes} hexes until the end of round {round}",
   "event.squadHitAgain": "{squad} strikes once more → {target}: {damage} damage, {health} left",
   "event.moraleFull": "{side}: full of courage. The next attack strikes twice",

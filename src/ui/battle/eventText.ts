@@ -85,6 +85,10 @@ export function eventText(
       return t("event.squadShoved", { target: name(event.target), steps: event.path.length - 1 });
     case "squadScared":
       return t("event.squadScared", { target: name(event.target), steps: event.path.length - 1 });
+    case "squadRobbed":
+      return t("event.squadRobbed", { squad: name(event.squad), target: name(event.target) });
+    case "squadSlipped":
+      return t("event.squadSlipped", { squad: name(event.squad), steps: event.path.length - 1 });
     case "squadFell": {
       if (event.deep) return t("event.squadLost", { squad: name(event.squad) });
       const { damage, absorbed, health } = event;

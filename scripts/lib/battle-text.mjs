@@ -144,6 +144,10 @@ export function eventText(event) {
       const { id, unit, hex, origin } = event.summoned;
       return `${event.squad} ${origin.of ? `raises ${origin.of}` : "calls"}: ${unit} (${id}) on ${place(hex)}`;
     }
+    case "squadRobbed":
+      return `${event.squad} robs ${event.target}: shield ${event.shield}, ward ${event.ward}, boost ${event.boost}`;
+    case "squadSlipped":
+      return `${event.squad} runs off: ${event.path.map(place).join(" ")}`;
     case "squadScared":
       return `${event.squad} scares ${event.target}: ${event.path.map(place).join(" ")}`;
     case "hexesDarkened":

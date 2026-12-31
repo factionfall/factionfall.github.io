@@ -415,8 +415,9 @@ The next mixed ten (2026-12-31), with three wishes of the maintainer:
 - [x] Bandits on the map of the campaign, and whoever beats them has what they own (wish of the maintainer)
 - [x] A people that wants to be rid of bandits before it joins (wish of the maintainer) (D184)
 - [x] The enemy in other colours when both sides are of the same people, like two football teams (wish of the maintainer) (D185)
-- [ ] Plans and laws with cannons and snapjaws
-- [ ] Puzzles with them
+- [x] Bandits of their own: cutpurse, highwayman, trapper and chief, two of them with new rules (D186, wish of the maintainer)
+- [x] Plans and laws with cannons and snapjaws: human cannonballs and gardeners, the circus is in town and green thumb
+- [x] Puzzles with them: three with a cannon, two with a snapjaw
 - [ ] Sounds of their own, and new scenes on the title screen and before a battle
 - [ ] Room in the code
 - [ ] How long the AI thinks at every place, and the balance of all six factions, orcs first

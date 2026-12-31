@@ -981,6 +981,10 @@ export const de = {
     "Feuerläufer: Brennender Boden schadet ihm nicht. Erreicht er mit seinem Zug ein brennendes Hex, kommt er auf Wunsch aus jedem anderen wieder heraus.",
   "squad.fervour":
     "Kampfrausch: {each} % mehr Schaden für jeden Gefallenen, eigene wie Gegner. Höchstens {most} %.",
+  "squad.preys":
+    "Wegelagerer: {percent} % mehr Schaden mit seinem Angriff, wenn das Ziel allein steht, also niemand der Seinen direkt daneben. Bleibt zusammen!",
+  "squad.snatches":
+    "Langfinger: Er nimmt dem Ziel vor dem Schlag Schild, Abwehr und Anfeuerung ab und rennt danach bis zu {hexes} Hex weg, bevor es zurückschlagen kann. Kommt er nicht weg, bekommt er die Antwort.",
   "squad.fervourNow": "im Kampfrausch: +{percent} % Schaden",
   "field.cover": "Deckung {percent} % gegen Schüsse",
   "field.steam": "Dampf bis Ende von Runde {round}: Wer hier steht, reicht nur bis zum Nachbarhex.",
@@ -1228,6 +1232,8 @@ export const de = {
   "event.weaponChilled": "{target}: die Waffe ist eisig",
   "event.squadStunned": "{target}: betäubt, der nächste Zug fällt aus",
   "event.squadScared": "{target}: läuft vor Furcht {steps} Hex davon",
+  "event.squadRobbed": "{squad} klaut {target}, was schützt und stärkt",
+  "event.squadSlipped": "{squad}: rennt {steps} Hex weg",
   "event.hexesDarkened": "{squad} verdunkelt {hexes} Hex bis Ende von Runde {round}",
   "event.squadHitAgain": "{squad} schlägt noch einmal zu → {target}: {damage} Schaden, noch {health}",
   "event.moraleFull": "{side}: Der Mut ist voll. Der nächste Angriff trifft zweimal",

@@ -176,6 +176,17 @@ export type BattleEvent =
       readonly target: SquadId;
       readonly path: readonly Hex[];
     }
+  /** What protected or strengthened the target is gone. The numbers are what `squad` has afterwards. */
+  | {
+      readonly type: "squadRobbed";
+      readonly squad: SquadId;
+      readonly target: SquadId;
+      readonly shield: number;
+      readonly ward: number;
+      readonly boost: number;
+    }
+  /** It runs off by itself after its attack. `path` contains start and goal. */
+  | { readonly type: "squadSlipped"; readonly squad: SquadId; readonly path: readonly Hex[] }
   /** One of the fallen, or somebody who goes with the caller: see `origin`. */
   | { readonly type: "squadSummoned"; readonly squad: SquadId; readonly summoned: Squad }
   | {

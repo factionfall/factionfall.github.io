@@ -31,6 +31,9 @@ export function previewMarks(battle: BattleState, foreseen: readonly Foreseen[])
       case "ringSpun":
         paths.push(...event.moves.map(({ id, from, to }) => ({ squad: id, hexes: [from, to] })));
         break;
+      case "squadSlipped":
+        paths.push({ squad: event.squad, hexes: event.path });
+        break;
       case "squadBounced":
       case "squadTossed":
         paths.push({ squad: event.squad, hexes: [event.from, event.to] });
@@ -117,6 +120,7 @@ export function previewMarks(battle: BattleState, foreseen: readonly Foreseen[])
       case "squadRoused":
       case "weaponImbued":
       case "squadWarded":
+      case "squadRobbed":
       case "squadStunned":
         area.push(...battle.squads.flatMap(({ id, hex }) => (event.target === id ? [hex] : [])));
         break;

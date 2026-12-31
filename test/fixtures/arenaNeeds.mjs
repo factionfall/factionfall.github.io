@@ -20,6 +20,8 @@ const needs = {
   squadsSwapped: ["riddle-changing-places", "riddle-one-each", "riddle-fetched-out", "riddle-frying-pan"],
   dollPricked: ["riddle-long-arm", "riddle-make-room", "riddle-front-row"],
   totemTurned: ["riddle-borrowed-strength"],
+  squadHurled: ["riddle-over-the-fence", "riddle-express-delivery", "riddle-grand-entrance"],
+  plantSnapped: ["riddle-weeds", "riddle-side-salad"],
   sleeperStirred: ["riddle-wake-up-call", "riddle-morning-grouch", "riddle-knock-twice"],
   obstacleRolled: ["riddle-fire-and-ice", "riddle-caught-cold"],
   squadTossed: ["riddle-counterweight", "riddle-launch", "riddle-ups-and-downs"],

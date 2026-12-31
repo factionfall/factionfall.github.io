@@ -6,6 +6,7 @@ import { crown, robbers } from "./campaignRealm.ts";
 import { riddles } from "./daily.ts";
 import { bosses } from "./factions/bosses.ts";
 import { orders } from "./factions/orders.ts";
+import { robberUnits } from "./factions/robbers.ts";
 import { summoned } from "./factions/summoned.ts";
 import { units } from "./factions/units.ts";
 import { heirlooms } from "./heirlooms.ts";
@@ -46,7 +47,7 @@ export default {
     { id: crown, neutral: true as const },
     { id: robbers, neutral: true as const },
   ],
-  units: [...units, ...Object.values(bosses), ...summoned],
+  units: [...units, ...Object.values(bosses), ...summoned, ...robberUnits],
   spells: [],
   heroes: [],
   skills: [],

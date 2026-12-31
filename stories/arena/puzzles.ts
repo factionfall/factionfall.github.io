@@ -905,6 +905,12 @@ export const puzzleMaps = [
     ...grounds.pit,
     obstacles: [obstacle("totem", 3, 1)],
   },
+  // A cannon carries somebody to where nobody expects them, and a plant bites whoever is shoved to it
+  { id: "riddle-over-the-fence-place", ...grounds.gates, obstacles: [obstacle("circus-cannon", 3, 1)] },
+  { id: "riddle-express-delivery-place", ...grounds.gates, obstacles: [obstacle("circus-cannon", 5, 3)] },
+  { id: "riddle-grand-entrance-place", ...grounds.gates, obstacles: [obstacle("circus-cannon", 2, 3)] },
+  { id: "riddle-weeds-place", ...grounds.edge, obstacles: [obstacle("snapjaw", 5, 4)] },
+  { id: "riddle-side-salad-place", ...grounds.edge, obstacles: [obstacle("snapjaw", 6, 3)] },
   // Dragons: who hits, and who still stands there then? And snowballs, which need a run-up and somebody at the end of it
   { id: "riddle-wake-up-call-place", ...grounds.edge, obstacles: [obstacle("dragon-waking", 5, 1)] },
   { id: "riddle-morning-grouch-place", ...grounds.edge, obstacles: [obstacle("dragon-waking", 5, 2)] },
@@ -2177,6 +2183,63 @@ export const puzzles = [
     defender: {
       faction: "darkelves",
       squads: [hurt("darkelves.nighthunter", 5, 1, 11), hurt("darkelves.archer", 4, 0, 16)],
+    },
+  },
+  {
+    ...{ id: "riddle-over-the-fence", map: "riddle-over-the-fence-place", puzzle: true },
+    attacker: {
+      faction: "orcs",
+      squads: [at("orcs.brewer", 3, 3), at("orcs.shaman", 1, 4), at("orcs.basher", 3, 0)],
+    },
+    defender: {
+      faction: "necromancers",
+      squads: [hurt("necromancers.wraith", 7, 2, 9), hurt("necromancers.boneguard", 4, 4, 35)],
+    },
+  },
+  {
+    ...{ id: "riddle-express-delivery", map: "riddle-express-delivery-place", puzzle: true },
+    attacker: {
+      faction: "demons",
+      squads: [at("demons.tormentor", 3, 3), at("demons.bloodpriest", 2, 4)],
+    },
+    defender: {
+      faction: "humans",
+      squads: [
+        hurt("humans.priest", 7, 0, 9),
+        hurt("humans.lancer", 7, 2, 8),
+        hurt("humans.crossbow", 7, 4, 20),
+      ],
+    },
+  },
+  {
+    ...{ id: "riddle-grand-entrance", map: "riddle-grand-entrance-place", puzzle: true },
+    attacker: { faction: "demons", squads: [at("demons.tormentor", 1, 1), at("demons.spitter", 2, 5)] },
+    defender: {
+      faction: "humans",
+      squads: [hurt("humans.grenadier", 7, 2, 9), hurt("humans.priest", 3, 3, 20)],
+    },
+  },
+  {
+    ...{ id: "riddle-weeds", map: "riddle-weeds-place", puzzle: true },
+    attacker: {
+      faction: "humans",
+      squads: [at("humans.guard", 1, 4), at("humans.archmage", 1, 2), at("humans.guard", 0, 0)],
+    },
+    defender: {
+      faction: "necromancers",
+      squads: [
+        hurt("necromancers.lich", 4, 2, 18),
+        hurt("necromancers.wraith", 7, 3, 10),
+        hurt("necromancers.caller", 3, 1, 9),
+      ],
+    },
+  },
+  {
+    ...{ id: "riddle-side-salad", map: "riddle-side-salad-place", puzzle: true },
+    attacker: { faction: "humans", squads: [at("humans.grenadier", 3, 1), at("humans.archmage", 2, 4)] },
+    defender: {
+      faction: "orcs",
+      squads: [hurt("orcs.thrower", 6, 4, 9), hurt("orcs.thrower", 4, 4, 12), hurt("orcs.brewer", 3, 0, 8)],
     },
   },
   {

@@ -826,6 +826,11 @@ export const en = {
   "map.riddle-knock-twice-place": "Knock twice",
   "map.riddle-fire-and-ice-place": "Fire and ice",
   "map.riddle-caught-cold-place": "Caught cold",
+  "map.riddle-over-the-fence-place": "Over the fence",
+  "map.riddle-express-delivery-place": "Express delivery",
+  "map.riddle-grand-entrance-place": "Grand entrance",
+  "map.riddle-weeds-place": "Weeds",
+  "map.riddle-side-salad-place": "Side salad",
   "map.riddle-kind-regards-place": "Kind regards",
   "battle.riddle-one-stone": "One stone, three demons",
   "battle.riddle-one-stone.lesson":
@@ -966,6 +971,21 @@ export const en = {
     "The large snowball alone is not enough for the priest. But it pushes him on a little.",
   "battle.riddle-caught-cold": "Caught cold",
   "battle.riddle-caught-cold.lesson": "Two dwarves, one snowball within reach, and a chasm. Who gets what?",
+  "battle.riddle-over-the-fence": "Over the fence",
+  "battle.riddle-over-the-fence.lesson":
+    "The boneguard can take a lot, but behind them the ground ends. And who flies to the back meanwhile?",
+  "battle.riddle-express-delivery": "Express delivery",
+  "battle.riddle-express-delivery.lesson":
+    "Three humans, two demons, one cannon. Whoever lands between two of them saves a trip.",
+  "battle.riddle-grand-entrance": "Grand entrance",
+  "battle.riddle-grand-entrance.lesson":
+    "The grenadier stands far at the back and feels safe. On foot that is even true.",
+  "battle.riddle-weeds": "Weeds",
+  "battle.riddle-weeds.lesson":
+    "Two shields, a mage and a hungry plant. Who gets the abyss, and who gets the plant?",
+  "battle.riddle-side-salad": "Side salad",
+  "battle.riddle-side-salad.lesson":
+    "Somebody stands beside the plant already. It bites as soon as anything happens, which leaves more for the other two.",
   "doctrine.trappers": "Trappers",
   "doctrine.trappers.info": "They bring spikes and want to push you in. Keep away, or push first.",
   "doctrine.lookout": "Lookout",
@@ -1091,6 +1111,12 @@ export const en = {
   "doctrine.dragon-keepers": "Dragon keepers",
   "doctrine.dragon-keepers.info":
     "A dragon sleeps on their field, and their archers wake it from afar. Count the hits and leave before the third.",
+  "doctrine.cannonballs": "Human cannonballs",
+  "doctrine.cannonballs.info":
+    "They fire themselves over everybody with cannons. Don't leave your archers alone, and whoever is at a cannon first flies instead.",
+  "doctrine.gardeners": "Gardeners",
+  "doctrine.gardeners.info":
+    "Snapjaws stand in front of them and bite whoever stops beside them. Pass them in one go, or feed them a gardener.",
   "doctrine.mirror": "Mirror image",
   "doctrine.mirror.info": "They come with the same roles as you. What would work best against your own army?",
   "doctrine.swarm": "Swarm",
@@ -1262,6 +1288,12 @@ export const en = {
   "law.light-sleepers": "Light sleepers",
   "law.light-sleepers.info":
     "Dragons sleep on every battlefield. At the third hit near one it breathes fire on everybody around it.",
+  "law.circus-in-town": "The circus is in town",
+  "law.circus-in-town.info":
+    "There is a circus cannon on every battlefield. Whoever stands beside it can be fired over everybody.",
+  "law.green-thumb": "Green thumb",
+  "law.green-thumb.info":
+    "Snapjaws grow on every battlefield. They bite whoever stops beside them, and are full for a while afterwards.",
   "law.field-hospital": "Field hospital",
   "law.field-hospital.info":
     "Everybody begins each battle with a quarter less health, but there are healing trees and springs everywhere.",
@@ -1427,6 +1459,10 @@ export const en = {
   "unit.necromancers.deathking": "King of the Dead",
   "unit.necromancers.risen": "Rattlebones",
   "unit.demons.ember": "Emberling",
+  "unit.robbers.cutpurse": "Cutpurse",
+  "unit.robbers.highwayman": "Highwayman",
+  "unit.robbers.trapper": "Trapper",
+  "unit.robbers.chief": "Robber chief",
   ...unitNames({
     "humans.swordsman": "Swordsman",
     "humans.crossbow": "Crossbowman",

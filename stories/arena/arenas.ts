@@ -1145,6 +1145,8 @@ export const ladder = {
     { id: "contested-ground", features: [{ obstacle: "totem", count: [1, 1], columns: [5, 6] }] },
     { id: "snowball-season", features: [{ obstacle: "snowball", count: [1, 1], columns: [3, 6] }] },
     { id: "light-sleepers", features: [{ obstacle: "dragon-asleep", count: [1, 1], columns: [4, 6] }] },
+    { id: "circus-in-town", features: [{ obstacle: "circus-cannon", count: [1, 1], columns: [3, 6] }] },
+    { id: "green-thumb", features: [{ obstacle: "snapjaw", count: [1, 2], columns: [4, 6] }] },
     // Everybody comes hurt, and there is something to be done about it everywhere
     {
       ...{ id: "field-hospital", wounds: 25 },
@@ -1482,6 +1484,17 @@ export const ladder = {
         id: "dragon-keepers",
         roles: [GUARD, SHOOTER, FIGHTER, FAR_SHOOTER, GUARD, SKIRMISHER, FIGHTER],
         features: [{ obstacle: "dragon-asleep", count: [1, 1], columns: [5, 6] }],
+      },
+      // Some fly over everybody and land among the archers, and others keep plants and need only push you a little
+      {
+        id: "cannonballs",
+        roles: [SKIRMISHER, FIGHTER, SHOOTER, GUARD, SKIRMISHER, FIGHTER, CASTER],
+        features: [{ obstacle: "circus-cannon", count: [1, 2], columns: [5, 6] }],
+      },
+      {
+        id: "gardeners",
+        roles: [GUARD, SHOOTER, GUARD, CASTER, FIGHTER, FAR_SHOOTER, FIGHTER],
+        features: [{ obstacle: "snapjaw", count: [2, 3], columns: [5, 6] }],
       },
       // Whatever somebody has built up, now they have to find its weakness
       { id: "mirror", roles: [FIGHTER, SHOOTER, GUARD, CASTER, CHAMPION], mirror: true },

@@ -11,6 +11,7 @@ import { turningAt } from "../../core/battle/rhythm.ts";
 import { servedAt } from "../../core/battle/serve.ts";
 import { paceOf } from "../../core/battle/sink.ts";
 import { biteHarm } from "../../core/battle/snap.ts";
+import { isAlone } from "../../core/battle/snatch.ts";
 import { growingAt } from "../../core/battle/spreading.ts";
 import {
   type BattleState,
@@ -282,11 +283,20 @@ function outlook(
   standing: readonly Squad[],
   squad: Squad,
 ): { threat: number; way: number } {
-  const { attack: usual, speed: usually, charge, drains, fervour, full } = distances.profile(squad.unit);
+  const {
+    attack: usual,
+    speed: usually,
+    charge,
+    drains,
+    fervour,
+    preys,
+    full,
+  } = distances.profile(squad.unit);
   const missing = full - squad.health;
   const gathered = charge && squad.charge >= charge.turns ? charge.percent : 0;
   const force = squad.boost + gathered + (fervour ? fervourOf(rules, battle, squad) : 0);
-  const attack = force > 0 ? Math.floor((usual * (100 + force)) / 100) : usual;
+  const forced = (percent: number) => (percent > 0 ? Math.floor((usual * (100 + percent)) / 100) : usual);
+  const attack = forced(force);
   const wayTo = distances.on(battle, squad.side)(squad.unit);
   const from = distances.numberOf(squad.hex);
   const idle = squad.stun === "coming";
@@ -303,7 +313,9 @@ function outlook(
     if (!hunted || isVital(battle, target) || isBearer(battle, target)) way = Math.min(way, cost);
     if (idle || cost > speed || target.ward > 0) continue;
     const left = target.health + target.shield;
-    const damage = Math.max(1, attack - distances.profile(target.unit).armour) + burnsWith(squad);
+    // Asked only for the few to whom it matters: it looks at everybody
+    const hard = preys > 0 && isAlone(battle, target) ? forced(force + preys) : attack;
+    const damage = Math.max(1, hard - distances.profile(target.unit).armour) + burnsWith(squad);
     const rout = isVital(battle, target) ? THREAT_CAPTAIN : THREAT_ROUT;
     // Whoever drains gets something back as well: worth staying close to somebody
     const back =

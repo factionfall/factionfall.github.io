@@ -9,6 +9,7 @@ import { type Luck, withLuck } from "./luck.ts";
 import { fierceAt, ownModifiers } from "./might.ts";
 import { sightAt } from "./mist.ts";
 import { calmed, isInspired } from "./morale.ts";
+import { preyOn, rob, runOff } from "./snatch.ts";
 import { type BattleState, changeSquad, findSquad, heightAt, isStanding, type Squad } from "./state.ts";
 import { burnsWith, sheathed } from "./weapon.ts";
 
@@ -44,7 +45,7 @@ export function attackTargets(rules: Rules, battle: BattleState, squad: Squad): 
 
 export function damageOf(rules: Rules, battle: BattleState, squad: Squad, target: Squad): number {
   const { attack } = unitDef(rules, squad.unit);
-  let position = 0;
+  let position = preyOn(rules, battle, squad, target);
   if (isFlanking(battle, squad, target)) position += FLANKING;
   if (distance(squad.hex, target.hex) > 1)
     position -= coverOf(rules, battle, target) + shelterOf(rules, battle, squad, target);
@@ -114,17 +115,29 @@ function shelterOf(rules: Rules, battle: BattleState, squad: Squad, target: Squa
 export function strike(
   rules: Rules,
   battle: BattleState,
-  squad: Squad,
-  target: Squad,
+  one: Squad,
+  aim: Squad,
   luck: Luck,
 ): { battle: BattleState; events: BattleEvent[] } {
-  const blow = hit(rules, battle, squad, target, luck, false);
+  const robbed = rob(rules, battle, one, aim);
+  const [squad, target] = robbed
+    ? [findSquad(robbed.battle, one.id) ?? one, findSquad(robbed.battle, aim.id) ?? aim]
+    : [one, aim];
+  const blow = hit(rules, robbed?.battle ?? battle, squad, target, luck, false);
   const blows = again(rules, { ...blow, battle: spent(rules, blow.battle, squad) }, squad, target, luck);
-  const first = { ...blows, battle: sheathed(blows.battle, squad, target.id) };
+  const done = sheathed(blows.battle, squad, target.id);
+  const off = runOff(rules, done, squad.id, target.id);
+  const first = {
+    battle: off?.battle ?? done,
+    events: [...(robbed?.events ?? []), ...blows.events, ...(off?.events ?? [])],
+  };
   const other = findSquad(first.battle, target.id) ?? target;
-  if (!isStanding(other) || other.countered || distance(squad.hex, target.hex) > 1) return first;
+  // Whoever has run into a fire or a trap may be gone, and whoever has run is out of reach
+  const own = findSquad(first.battle, squad.id) ?? squad;
+  if (!isStanding(other) || !isStanding(own) || other.countered || distance(own.hex, target.hex) > 1)
+    return first;
 
-  const answer = hit(rules, first.battle, other, squad, luck, true);
+  const answer = hit(rules, first.battle, other, own, luck, true);
   return {
     battle: changeSquad(answer.battle, target.id, { countered: true }),
     events: [...first.events, ...answer.events],
