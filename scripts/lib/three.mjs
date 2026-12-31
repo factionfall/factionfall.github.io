@@ -32,18 +32,37 @@ export const NEVER = {
     "MeshPhysicalMaterial",
   "USE_SPECULAR_\\w+": "MeshPhysicalMaterial",
   "USE_BATCHING\\w*": "BatchedMesh",
-  "NUM_SPOT_LIGHTS > 0": "SpotLight",
+  "NUM_SPOT_LIGHT\\w* > 0": "SpotLight",
+  "NUM_SUN_LIGHT\\w* > 0": "SunLight",
+  // The one lamp of this kind throws none (a test sees to it)
+  "NUM_POINT_LIGHT_SHADOWS > 0": "PointLightShadow",
+  "NUM_CLIPPING_PLANES > 0": "clippingPlanes",
+  ALPHA_TO_COVERAGE: "alphaToCoverage",
+  DITHERING: "dithering",
+  USE_ALPHAHASH: "alphaHash",
+  USE_ALPHAMAP: "alphaMap",
+  USE_AOMAP: "aoMap",
+  USE_DIFFUSE_ROUGHNESS: "diffuseRoughness",
+  USE_DISPLACEMENTMAP: "displacementMap",
+  USE_EMISSIVEMAP: "emissiveMap",
+  USE_LIGHTMAP: "lightMap",
+  USE_METALNESSMAP: "metalnessMap",
+  "USE_MORPH\\w+": "morphAttributes",
+  "USE_(?:NORMALMAP\\w*|TANGENT)": "normalMap",
+  USE_REVERSED_DEPTH_BUFFER: "reversedDepthBuffer",
+  USE_ROUGHNESSMAP: "roughnessMap",
+  USE_SPECULARMAP: "specularMap",
   "NUM_RECT_AREA_LIGHTS > 0": "RectAreaLight",
   "NUM_LIGHT_PROBE_GRIDS > 0": "LightProbeGrid",
 };
 const never = new RegExp(`^(?:${Object.keys(NEVER).join("|")})$`);
-const isNever = (condition) =>
-  never.test(
-    condition
-      .trim()
-      .replace(/^\((.*)\)$/, "$1")
-      .trim(),
-  );
+/** `defined( A )` counts as `A`. Of several with `&&` one is enough, of several with `||` it has to be all. Both mixed: nobody knows. */
+const isNever = (condition) => {
+  const plain = condition.replace(/defined\s*\(\s*(\w+)\s*\)/g, "$1");
+  if (/!/.test(plain) || (plain.includes("&&") && plain.includes("||"))) return false;
+  const holds = (part) => !never.test(part.replace(/[()]/g, "").trim());
+  return plain.includes("||") ? !plain.split("||").some(holds) : !plain.split("&&").every(holds);
+};
 
 /** A shader without the branches that never hold. What is not plainly `#ifdef … #else … #endif` stays as it is. */
 export function withoutDead(shader) {

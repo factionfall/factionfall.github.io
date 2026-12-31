@@ -21,12 +21,16 @@ test("branches that never hold are left out, with their other side kept", () => 
   const shader = ["a", "#ifdef USE_SHEEN", "b", "#ifdef USE_MAP", "c", "#endif", "#else", "d", "#endif", "e"];
   assert.equal(withoutDead(shader.join("\n")), "a\nd\ne");
   assert.equal(withoutDead("#if ( NUM_SPOT_LIGHTS > 0 )\na\n#endif\nb"), "b");
+  assert.equal(withoutDead("#if ( NUM_SPOT_LIGHTS > 0 ) && defined( RE_Direct )\na\n#endif\nb"), "b");
+  assert.equal(withoutDead("#if defined( USE_SHEEN ) || defined ( USE_AOMAP )\na\n#endif\nb"), "b");
 });
 
 test("everything else stays as it is", () => {
   for (const shader of [
     "#ifdef USE_MAP\na\n#else\nb\n#endif",
     "#ifndef USE_SHEEN\na\n#endif",
+    "#if ! defined( USE_SHEEN )\na\n#endif",
+    "#if defined( USE_MAP ) && ( defined( USE_SHEEN ) || defined( USE_AOMAP ) )\na\n#endif",
     "#if defined( USE_SHEEN ) || defined( USE_MAP )\na\n#endif",
     "#ifdef USE_SHEEN\na\n#elif defined( USE_MAP )\nb\n#endif",
     // Opened here and closed in another part, or the other way round
@@ -86,6 +90,14 @@ test("the display uses nothing that is left out", () => {
   assert.doesNotMatch(code, /\b(?:to|from)JSON\b/);
   for (const name of new Set([...Object.values(SHADERS), ...Object.values(NEVER)]))
     assert.ok(!new RegExp(`\\b${name}\\b`).test(code), name);
+});
+
+test("the lamp of the effects throws no shadow", () => {
+  const folder = join(repoRoot, "src/view3d");
+  const lamps = readdirSync(folder).filter((file) =>
+    /PointLight\b/.test(readFileSync(join(folder, file), "utf8")),
+  );
+  for (const file of lamps) assert.doesNotMatch(readFileSync(join(folder, file), "utf8"), /castShadow/, file);
 });
 
 test("only src/view3d/ knows the package, so only its words count", () => {
