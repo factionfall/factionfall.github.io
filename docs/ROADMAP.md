@@ -390,7 +390,7 @@ Another mixed ten (2026-12-31), while the campaign waits to be played by the mai
 - [x] Puzzles with them: three with dolls, one with a totem
 - [x] Sounds of their own: a needle and a squeak, two drums and a choir
 - [x] New scenes: two on the title screen (the needle, mine!) and two before a battle, with doll and totem
-- [ ] How long the AI thinks, and the balance of all six factions once more
+- [x] How long the AI thinks (at most 0.54 s, 0.22 s at the new places), and the balance of all six factions once more: 44 to 55 %, no value changed
 - [x] `docs/STATUS.md` short again, 3 KB instead of 52: what the maintainer could try is in `docs/PLAYTEST.md`, what lies where in `docs/CODEMAP.md`
 
 **Exit:** does the maintainer want to play one more battle after each battle?

@@ -33,7 +33,7 @@ the spikes and pull the lever, or let lightning run through the pond they stand 
 A story in battles, for a small company from several peoples who would never have chosen each other. They talk before and after each battle and at the
 fire of their camp, and it is not always enough to beat everybody: get somebody out alive, or hold out for six rounds.
 
-**All three acts are here:** four battles at the beginning, then four visits out of six, in any order, each with a decision that has no right answer, and four battles to one of three endings. You find the campaign where you choose your people for the tournament, and
+**All three acts are here:** four battles at the beginning, then a map with twenty rounds until the king's army comes, on which you build, hire and win over the other peoples, and at the end one of three endings. You find the campaign where you choose your people for the tournament, and
 later in the camp under "More". How it is meant to go on: [the concept](docs/stories/arena-campaign.md), which gives away the whole story.
 
 ## What else you can play
@@ -43,8 +43,8 @@ later in the camp under "More". How it is meant to go on: [the concept](docs/sto
 | **Battle of the day** | The same for everybody. Challenge your friends to beat your result |
 | **Free battle** | Any faction, any place, an army of your own, or two armies chosen in turn |
 | **Onslaught** | Eight waves, one army. How far do you get? |
-| **Puzzles** | 105 positions to win with one turn for each fighter. Or build your own and send the link |
-| **Practice** | 67 short battles, each about one trick, and a tutorial for whoever wants one |
+| **Puzzles** | 116 positions to win with one turn for each fighter. Or build your own and send the link |
+| **Practice** | 73 short battles, each about one trick, and a tutorial for whoever wants one |
 | **Watch** | Keep a battle as a file, watch it again, and take over in the middle |
 
 ## Alone or together

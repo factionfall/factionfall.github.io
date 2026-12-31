@@ -321,6 +321,7 @@ many as fit into 22 seconds: 8 of 10 and 9 of 10 won, 4.6 pricks and 4.1 times a
 The AI trades about once in two rounds there, in 7 of 10 cases with an enemy, and 8 % are traded back at once (44 free battles), so it needs no price as the hourglass does.
 
 **How long the AI thinks** (`npm run thinking`, 2026-12-30): the first 40 commands of a fray at each of the 53 places, "hard", on the computer: median 15 to 153 ms, the slowest command 539 ms (bomb workshop) and 527 ms (crossroads).
+On 2026-12-31 the two new places: at most 139 ms (doll house) and 215 ms (totem vale); the slowest of all measured was the crossroads with 513 to 538 ms.
 
 **The quarry** (in place of others in battles 7, 10 and 11, in one battle of each league, and in free battles): three boulders for each side, a hole, a wall and room to roll. Measured on 2026-12-27, battles 5, 7, 9, 10 and 11, both sides
 "normal", everything unlocked: 26 of 33 won after 7.6 rounds, boulders are kicked 8 times in each battle and hit something 4 times. Battle 9 is too easy there (9 of 9) and does not have it.
@@ -442,6 +443,7 @@ Measured on 2026-12-27, percent won:
 | 2026-12-30, with geysers, quicksand and seesaws that throw everybody, four seeds, about 240 battles each (±6) | 50 | 42 | 57 | 55 | 48 | 47 |
 | 2026-12-30, with smoke pots and hourglasses, four seeds, about 130 battles each (±9), humans 318 (±6) | 47 | 57 | 53 | 53 | 53 | 46 |
 | 2026-12-30, with trading stones and bombs, three seeds, 240 battles each (±6) | 55 | 50 | 44 | 51 | 56 | 45 |
+| 2026-12-31, with voodoo dolls and totems, three seeds cut short, about 144 battles each (±8) | 51 | 54 | 53 | 39 | 59 | 44 |
 
 The 28 % of the dark elves were mostly the seed: 53 % in 160 battles with another one, 48 % in 450 in the same eight places with other boards, 45 % in 287 in the three new places, so 46 % in 977. No value was changed. But the place matters much for them:
 73 % at the brink and 66 % on the heights, 32 % in the quarry and 20 % in the misty moor (50 to 60 battles each), where their archers see nobody.
@@ -452,6 +454,9 @@ Measured again with nothing but this pairing (`--against`): 61 % of 129, 63 % of
 With the four rules after 1.12.0 no value was changed either: single seeds gave the dark elves 58, 53 and 25 % and the demons 39, 53 and 48 %, all three together stay within the goal.
 
 The 42 % of the orcs and the 57 % of the dark elves on 2026-12-30 did not come back when each was measured alone, 160 battles each (±8): 55 and 54 %. No value was changed.
+
+The 39 % of the demons and the 59 % of the dwarves on 2026-12-31 did not come back either when each was measured alone with another seed, 160 battles each (±8): 51 and 52 %.
+All battles together give about 45 and 55 %, at the edge of the goal. No value was changed; look at these two first next time.
 
 The dwarves once more with a third seed, 160 battles: 50 %, so 45 % in 410 (±5), and with 5 % more health 51 %. No value was changed: a single run of 80 battles is off by up to 11.
 
