@@ -127,6 +127,17 @@ export type Waves = {
   readonly coming: readonly (readonly { readonly id: SquadId; readonly unit: string }[])[];
 };
 
+/**
+ * What the weaker side still has to hand out, see training.ts. `each`: at most so many for one squad. `times`: how many growths of
+ * the story one of them is worth.
+ */
+export type Trainings = {
+  readonly side: Side;
+  readonly left: number;
+  readonly each: number;
+  readonly times: number;
+};
+
 /** `until`: the last round in which it stands, unless something has swept it away before. */
 export type Crumbling = { readonly obstacle: string; readonly until: number };
 
@@ -180,6 +191,8 @@ export type BattleState = {
   readonly morale: Readonly<Record<Side, number>>;
   /** Null: everybody is there from the beginning. */
   readonly waves: Waves | null;
+  /** Null: nobody is weaker, or nobody evens it out. */
+  readonly trainings: Trainings | null;
   /** The last round in which the attackers can win. Null: they have all the time in the world. */
   readonly deadline: number | null;
   readonly squads: readonly Squad[];
@@ -235,6 +248,8 @@ export type BattleSetup = {
   readonly orders?: number;
   /** Missing = nobody else comes. */
   readonly waves?: Waves | null;
+  /** Missing = none. */
+  readonly trainings?: Trainings | null;
   /** A puzzle: the attackers have the first round to win, the defenders only strike back, and nothing is left to luck. */
   readonly puzzle?: boolean | undefined;
   readonly sides: Readonly<
@@ -336,6 +351,7 @@ export function startBattle(rules: Rules, setup: BattleSetup): BattleState {
     calls: { attacker: attacker.order ?? null, defender: defender.order ?? null },
     morale: { attacker: attacker.morale ?? 0, defender: defender.morale ?? 0 },
     waves: setup.waves ?? null,
+    trainings: setup.trainings ?? null,
     deadline: puzzle ? 1 : null,
     // Its first turn has begun already, so everything it can do is one turn nearer (startTurn() in effects.ts)
     squads: squads.map((squad) =>

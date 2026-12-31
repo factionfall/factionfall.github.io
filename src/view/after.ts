@@ -32,6 +32,7 @@ import {
 import { afterLosing } from "../core/battle/stun.ts";
 import { faded, withSummoned } from "../core/battle/summon.ts";
 import { afterSwap } from "../core/battle/swap.ts";
+import { afterTraining } from "../core/battle/training.ts";
 import { afterTurning } from "../core/battle/turncoats.ts";
 import { afterWave } from "../core/battle/waves.ts";
 import type { BattleEvent } from "../core/commands.ts";
@@ -176,6 +177,8 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
       return afterReserves(battle, event);
     case "boonTaken":
       return afterBoon(battle, event);
+    case "squadTrained":
+      return afterTraining(battle, event);
     case "barrierRaised": {
       const { side, until } = event;
       const raised = event.hexes.map((hex) => [hexKey(hex), { side, until }]);

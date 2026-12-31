@@ -177,6 +177,11 @@ export function eventText(
         squad: name(event.squad),
         boon: storyText(story.texts, `boon.${event.boon}`),
       });
+    case "squadTrained":
+      return t("event.squadTrained", {
+        squad: name(event.target),
+        growth: storyText(story.texts, `growth.${event.growth}`),
+      });
     case "orderGiven":
       return t("event.orderGiven", {
         order: storyText(story.texts, `order.${orderOf(story, battle, event.side)?.id}`),

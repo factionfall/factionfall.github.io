@@ -441,6 +441,9 @@ export const en = {
   "ladder.joinLabel": "Recruit {unit}",
   "ladder.foes": "Next enemy: {faction}",
   "ladder.place": "Place: {map}",
+  "ladder.strength": "Strength: your army {own}, enemies {foes}",
+  "ladder.adapts":
+    "The enemies train so much that it gets close. After victories they come stronger, after defeats weaker.",
   "ladder.circle":
     "Hold the circle: whoever has more figures in it at the end of a round gets a point, {needed} points are the victory.",
   "ladder.circles":
@@ -1067,6 +1070,12 @@ export const en = {
   "order.title": "Your order, once in the battle",
   "boon.title": "Wave beaten! Choose a boon",
   "boon.later": "Look around first",
+  "training.title": "Your army is weaker: train it",
+  "training.info": "Left to hand out: {count}. After that both sides are about equally strong.",
+  "training.now": "Health {health} · Attack {attack} · Initiative {initiative}",
+  "training.done": "Trained: {done} of {most}",
+  "training.all": "Hand out for me",
+  "training.label": "Train {squad}: {growth}",
   "boon.notNow": "Not possible right now",
   "boon.shield": "All your fighters get a shield of {amount}.",
   "boon.heal": "All your fighters get {percent} % of their health back.",
@@ -1188,6 +1197,7 @@ export const en = {
   "event.lootTaken": "{squad} opens {obstacle}: {loot} for the camp if this side wins",
   "event.waveCame": "Wave {number}! New enemies: {count}",
   "event.orderGiven": "Order: {order}!",
+  "event.squadTrained": "{squad} is trained: {growth}",
   "event.boonTaken": "{squad} takes the boon: {boon}",
   "event.reservesCame": "Reserves for {side}: {squads}",
   "event.squadCarried": "{squad} drifts {steps} hexes",

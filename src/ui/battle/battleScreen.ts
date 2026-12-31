@@ -2,7 +2,7 @@
 // be done with buttons alone, so keyboard and screen reader do not need the board; those for them show on focus.
 
 import { orderOf } from "../../core/battle/orders.ts";
-import { type BattleState, findSquad } from "../../core/battle/state.ts";
+import { type BattleState, findSquad, type SquadId } from "../../core/battle/state.ts";
 import type { BattleEvent } from "../../core/commands.ts";
 import type { Hex } from "../../core/hex.ts";
 import { heroDef, spellDef, unitDef } from "../../core/rules.ts";
@@ -26,6 +26,7 @@ import { type Info, infoOf } from "./infoText.ts";
 import { fullName, type Names } from "./names.ts";
 import { orderBar, type Portraits } from "./orderBar.ts";
 import { puzzleBar } from "./puzzleBar.ts";
+import { trainingPanel } from "./trainingPanel.ts";
 import { waveBar } from "./waveBar.ts";
 
 export type BattleHandlers = {
@@ -39,6 +40,8 @@ export type BattleHandlers = {
   readonly onRestart: () => void;
   /** Something that an army gets between two waves. */
   readonly onBoon: (boon: string) => void;
+  readonly onTrain: (target: SquadId, growth: string) => void;
+  readonly onTrainAll: () => void;
   /** Sends one of the commands that need no target. */
   readonly onPlain: (type: "wait" | "endTurn" | "retreat") => void;
   /** The battle is decided, and the player has seen enough. */
@@ -109,6 +112,7 @@ export function battleScreen(
   const puzzle = puzzleBar();
   const guide = frame.guide && guideBox(frame.guide, handlers.onGuide);
   const boons = boonPanel(story, handlers.onBoon);
+  const trainings = trainingPanel(story, portraits, handlers.onTrain, handlers.onTrainAll, handlers.onUndo);
   const heading = el("h2");
   const card = hudCard(heading);
   const next = withKey(button(t("battle.next"), handlers.onNext, "by-key"), "N");
@@ -188,6 +192,7 @@ export function battleScreen(
     // One below the other: a side can have courage in a puzzle and between waves too
     el("div", { class: "battle-bars" }, circle.element, wave.element, puzzle.element),
     boons.element,
+    trainings.element,
     ...(guide ? [guide.element] : []),
     ...(frame.remarks ? [frame.remarks.element] : []),
     // In sight: figures hide each other, so this is needed all the time
@@ -300,6 +305,7 @@ export function battleScreen(
         card.show(el("p", { class: "muted" }, t("watch.running")));
       else card.show(...infoOf(story, battle, action, shown));
       boons.update(view, busy);
+      trainings.update(view, busy);
       guide?.update(battle);
     },
   };

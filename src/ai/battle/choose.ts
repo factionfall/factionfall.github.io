@@ -12,6 +12,7 @@ import { hasTime, isPressed } from "./errand.ts";
 import { ordersNow } from "./order.ts";
 import { rate } from "./rate.ts";
 import type { Skill } from "./skill.ts";
+import { trainingNow } from "./training.ts";
 
 /** A whole turn: `first` is the move, or the action if the squad stays. */
 type Plan = {
@@ -52,10 +53,12 @@ export function chooseBattleCommand(
 ): BattleCommand {
   const boon = boonNow(rules, now);
   if (boon) return boon;
+  const training = trainingNow(rules, now);
+  if (training) return training;
   if (ordersNow(rules, now)) return { type: "giveOrder", squad: now.active };
   // Whoever is still to come does not count: to beat those who are here is always right, and to place a wave in every
   // branch of the search would take seconds
-  const battle: BattleState = now.waves ? { ...now, waves: null } : now;
+  const battle: BattleState = now.waves || now.trainings ? { ...now, waves: null, trainings: null } : now;
   const distances = distancesOf(rules, battle.board);
   let rated = 0;
 

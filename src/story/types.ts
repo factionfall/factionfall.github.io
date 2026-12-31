@@ -917,6 +917,8 @@ export type LadderDef = {
   readonly unlocks?: readonly LadderUnlockDef[];
   // What can be bought for the squads, each piece once, from battle `from` on (1 = the first)
   readonly gear?: readonly { readonly item: string; readonly from: number }[];
+  // The enemies train until they are a match for the army of the player. Needs `levels`. Missing = they come as the step says
+  readonly balance?: LadderBalanceDef;
   // What squads on the highest rank go on learning. Missing = nothing
   readonly levels?: LadderLevelsDef;
   // From which level on squads learn from the `perks` of the story, and how many each at most. The points are a resource like
@@ -1112,6 +1114,21 @@ export type LadderDivisionDef = {
   // For each division, the last entry for all after it: who has merged among the enemies. Each is one of these roles by chance and
   // takes the place of the one with the lowest rank. Missing = nobody
   readonly merged?: readonly (readonly (readonly number[])[])[];
+};
+// In every division, and before that from battle `from` on (1 = the first). percent: how strong the enemies are to be, measured by the army of
+// the player. After each victory `victory` more, after each defeat `defeat` less, from `least` to `highest` on top of it. most: the highest level that
+// they reach. each: between two people the weaker side hands out so many trainings
+// to each of its squads at most. times: how many `growths` one of those is worth
+export type LadderBalanceDef = {
+  readonly from: number;
+  readonly percent: number;
+  readonly victory: number;
+  readonly defeat: number;
+  readonly least: number;
+  readonly highest: number;
+  readonly most: number;
+  readonly each: number;
+  readonly times: number;
 };
 export type LadderUnlockDef = { readonly role: number; readonly wins: number; readonly from: number };
 // raised: percent of the enemies that come one rank higher, the lowest first, rounded down. Where that is nobody, only

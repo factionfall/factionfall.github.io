@@ -1,6 +1,7 @@
 // The army of a ladder as it comes from storage: nothing about it is certain.
 import type { Amounts, LadderDef } from "../story/types.ts";
 import { challengeOf, type LadderSquad, type LadderState } from "./ladder.ts";
+import { readForm } from "./ladderBalance.ts";
 import { readDeeds } from "./ladderDeeds.ts";
 import { readGear } from "./ladderGear.ts";
 import { readHeirlooms } from "./ladderHeirlooms.ts";
@@ -51,6 +52,7 @@ export function readLadder(rules: Rules, def: LadderDef, stored: unknown): Ladde
       ),
       ...readGear(rules, def, squads, state.gear),
     },
+    ...readForm(def, state.form),
     ...(ordersOf(rules, faction).some(({ id }) => id === state.order) && { order: state.order as string }),
   };
   const tally = readTally(state.tally);

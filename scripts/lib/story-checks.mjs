@@ -1454,6 +1454,16 @@ function checkLadder(ladder, pack) {
       if (!(Number.isSafeInteger(levels[name]) && levels[name] > 0))
         problems.push(`${at}: levels.${name} ${levels[name]}`);
   }
+  if (ladder.balance) {
+    if (!levels) problems.push(`${at}: balance needs levels, or the enemies could not train`);
+    if (!pack.growths?.length) problems.push(`${at}: balance needs growths`);
+    for (const name of ["from", "percent", "victory", "defeat", "highest", "most", "each", "times"])
+      if (!(Number.isSafeInteger(ladder.balance[name]) && ladder.balance[name] > 0))
+        problems.push(`${at}: balance.${name} ${ladder.balance[name]}`);
+    const { least, percent } = ladder.balance;
+    if (!(Number.isSafeInteger(least) && least <= 0 && percent + least > 0))
+      problems.push(`${at}: balance.least ${least}`);
+  }
   if (division) {
     if (!levels) problems.push(`${at}: a division needs levels, or nobody could keep up`);
     if (division.steps.length === 0) problems.push(`${at}: a division without battles`);

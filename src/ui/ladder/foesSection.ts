@@ -1,7 +1,16 @@
 // Whom the player meets in the next battle of a ladder, and where: enough to choose the right ones for it.
 import type { LadderState } from "../../core/ladder.ts";
 import { rewardOf } from "../../core/ladder.ts";
-import { bossOf, challengesOf, foeLevelOf, foeOf, foesOf, treasureOf } from "../../core/ladderBattle.ts";
+import { adapts } from "../../core/ladderBalance.ts";
+import {
+  bossOf,
+  challengesOf,
+  foeLevelOf,
+  foeOf,
+  foesOf,
+  strengthsOf,
+  treasureOf,
+} from "../../core/ladderBattle.ts";
 import { doctrineOf, lawOf, twistOf } from "../../core/ladderChance.ts";
 import { foeGrowths } from "../../core/ladderLevels.ts";
 import { foeOrder, orderChoice, ordersIn } from "../../core/ladderOrders.ts";
@@ -50,7 +59,8 @@ export function foes(
     {},
     ...ways(story, def, state, on.onWay),
     el("h2", {}, t("ladder.foes", { faction: storyText(story.texts, `faction.${faction}`) })),
-    ...foeLevel(story, def, foeLevelOf(def, state)).map((text) => el("p", {}, text)),
+    ...foeLevel(story, def, foeLevelOf(story, def, state)).map((text) => el("p", {}, text)),
+    ...strength(story, def, state),
     el("p", { class: "muted" }, t("ladder.place", { map: storyText(story.texts, `map.${map}`) })),
     ...chances(story, def, state).map((text) => el("p", {}, el("strong", {}, text))),
     ...[...placeInfo(story, map), ...(treasureOf(def, state).length > 0 ? [t("ladder.treasure")] : [])].map(
@@ -155,6 +165,18 @@ function wagers(
   const none = { value: "", title: t("wager.none"), text: t("wager.noneText") };
   return [
     choiceCards("wager", t("wager.title"), [none, ...cards], state.wager ?? "", (id) => onWager(id || null)),
+  ];
+}
+
+/** Both sides in one number each, and why they are so close to each other. */
+function strength(story: StoryPack, def: LadderDef, state: LadderState): HTMLElement[] {
+  if (!adapts(def, state) || state.squads.length === 0) return [];
+  const { own, foes } = strengthsOf(story, def, state);
+  // By thousands nobody has to read six digits
+  const [mine, theirs] = [own, foes].map((value) => Math.round(value / 1000));
+  return [
+    el("p", {}, el("strong", {}, t("ladder.strength", { own: mine ?? 0, foes: theirs ?? 0 }))),
+    el("p", { class: "muted" }, t("ladder.adapts")),
   ];
 }
 

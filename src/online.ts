@@ -246,7 +246,10 @@ function showSetup(
     const name = (called ?? "").trim();
     writeSetting("playerName", name);
     const { own, army, order, place, size, law } = choice;
-    const terms: Terms = guest?.setup.terms ?? { place, size, ...(law !== undefined && { law }) };
+    const terms: Terms = guest?.setup.terms ?? {
+      ...{ place, size, even: true },
+      ...(law !== undefined && { law }),
+    };
     const party: Party = {
       faction: own,
       ...(size === def.custom?.id && army && { army }),

@@ -1,5 +1,7 @@
 // A battle on the screen: connects session, battlefield and panel, and keeps what the player has chosen but not
 // done yet. Belongs to the entry point, because view and ui do not know each other (ARCHITECTURE §4).
+
+import { trainingNow } from "./ai/battle/training.ts";
 import { createAutomatic } from "./automatic.ts";
 import { looksInBattle, portraits, unitLooks } from "./battleLooks.ts";
 import { reportEntries } from "./battleReport.ts";
@@ -14,7 +16,7 @@ import { raysOf } from "./core/battle/light.ts";
 import { mightOf } from "./core/battle/might.ts";
 import { omensOf } from "./core/battle/omen.ts";
 import { reachOf } from "./core/battle/reach.ts";
-import { everybody, landingsOf } from "./core/battle/reserves.ts";
+import { landingsOf } from "./core/battle/reserves.ts";
 import { turningAt } from "./core/battle/rhythm.ts";
 import { sinkingNow } from "./core/battle/sink.ts";
 import { spoutingAt } from "./core/battle/spout.ts";
@@ -135,8 +137,7 @@ export function openBattle(
   { onDone, onError, models = null, place, ...frameOf }: BattleFrame,
 ): OpenBattle {
   const letters = unitLetters(story);
-  const { battle: first } = session.view().state;
-  const looks = looksInBattle(story, unitLooks(story, letters), first ? everybody(first) : []);
+  const looks = looksInBattle(story, unitLooks(story, letters));
   let choice = NOTHING;
   const history = createHistory(session.view());
   let report: readonly ReportEntry[] | null = null;
@@ -312,6 +313,16 @@ export function openBattle(
     pass(command);
   };
 
+  /** All that is left at once, and without looking on: each is only a small gesture. */
+  const trainAll = async () => {
+    for (;;) {
+      const { battle } = session.view().state;
+      const command = battle && trainingNow(story, battle);
+      if (!command || !(await session.send(command)).ok) break;
+    }
+    skip();
+  };
+
   const sendByHand = (command: BattleCommand) => {
     movedByHand();
     send(command);
@@ -452,6 +463,15 @@ export function openBattle(
       onBoon(boon) {
         const command = shown.legal.find((one) => one.type === "takeBoon" && one.boon === boon);
         if (command && !skipped()) send(command);
+      },
+      onTrain(target, growth) {
+        const command = shown.legal.find(
+          (one) => one.type === "trainSquad" && one.target === target && one.growth === growth,
+        );
+        if (command && !skipped()) send(command);
+      },
+      onTrainAll() {
+        if (!skipped()) trainAll().catch(onError);
       },
       onPlain(wanted) {
         if (skipped()) return;

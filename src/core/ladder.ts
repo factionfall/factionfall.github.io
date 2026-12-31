@@ -3,6 +3,7 @@
 import type { Amounts, LadderChallengeDef, LadderDef, LadderStepDef } from "../story/types.ts";
 import { everybody } from "./battle/reserves.ts";
 import type { BattleState } from "./battle/state.ts";
+import { adapts, formAfter } from "./ladderBalance.ts";
 import { addDeeds, bestOf, type Deeds, type Feat, freshName, learnedBy } from "./ladderDeeds.ts";
 import { putAway } from "./ladderGear.ts";
 import { heirloomReward, withHeirlooms } from "./ladderHeirlooms.ts";
@@ -64,6 +65,8 @@ export type LadderState = {
   readonly heirlooms?: readonly string[];
   /** Of all battles so far. Missing = none, or from before anybody counted. */
   readonly tally?: Tally;
+  /** Percent by which the enemies come stronger or weaker than usual, after how the last battles went. Missing = 0. */
+  readonly form?: number;
 };
 
 /** What became of the army in a battle, in the order of the army. */
@@ -293,10 +296,10 @@ export function afterBattle(
   // Not after a defeat: otherwise it would pay to run for the chests and to retreat
   const found = won ? battle.spoils.attacker : {};
   // For one battle only
-  const { wager: _wager, way: _way, ...rest } = state;
+  const { wager: _wager, way: _way, form: _form, ...rest } = state;
   return {
     state: {
-      ...rest,
+      ...{ ...rest, ...(adapts(def, state) ? formAfter(def, state, won) : {}) },
       won: state.won + (won ? 1 : 0),
       fought: state.fought + 1,
       purse: sumOf(sumOf(state.purse, earned), found),

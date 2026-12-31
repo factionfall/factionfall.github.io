@@ -46,6 +46,7 @@ import { fallStones } from "./strikes.ts";
 import { loseTurn } from "./stun.ts";
 import { fadeCalled } from "./summon.ts";
 import { taskWinner } from "./task.ts";
+import { train, traineesOf, trainingsNow } from "./training.ts";
 import { turnCoats } from "./turncoats.ts";
 import { breakGround } from "./upheaval.ts";
 import { nextWave } from "./waves.ts";
@@ -162,6 +163,12 @@ function carryOut(rules: Rules, battle: BattleState, command: BattleCommand, luc
         ? illegal(taken)
         : { ok: true, battle: taken.battle, events: taken.events };
     }
+    case "trainSquad": {
+      const done = train(rules, battle, squad, command.target, command.growth);
+      return typeof done === "string"
+        ? illegal(done)
+        : { ok: true, battle: done.battle, events: [done.event] };
+    }
     case "wait": {
       const reason = waitRefusal(rules, battle, squad);
       if (reason) return illegal(reason);
@@ -208,6 +215,11 @@ export function legalBattleCommands(rules: Rules, battle: BattleState): BattleCo
     ...(orderRefusal(rules, battle, squad.side) ? [] : [{ type: "giveOrder", squad: squad.id } as const]),
     ...boonsNow(rules, battle, squad).map(
       ({ id }): BattleCommand => ({ type: "takeBoon", squad: squad.id, boon: id }),
+    ),
+    ...traineesOf(battle, squad).flatMap(({ id: target }) =>
+      trainingsNow(rules).map(
+        ({ id: growth }): BattleCommand => ({ type: "trainSquad", squad: squad.id, target, growth }),
+      ),
     ),
     { type: "endTurn", squad: squad.id },
     ...(waitRefusal(rules, battle, squad) ? [] : [{ type: "wait", squad: squad.id } as const]),

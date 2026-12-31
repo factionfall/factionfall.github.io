@@ -452,6 +452,9 @@ export const de = {
   "ladder.joinLabel": "{unit} anwerben",
   "ladder.foes": "Nächster Gegner: {faction}",
   "ladder.place": "Ort: {map}",
+  "ladder.strength": "Stärke: deine Armee {own}, Gegner {foes}",
+  "ladder.adapts":
+    "Die Gegner trainieren so viel, dass es knapp wird. Nach Siegen kommen sie stärker, nach Niederlagen schwächer.",
   "ladder.circle":
     "Haltet den Kreis: Wer am Ende einer Runde mehr Figuren darin hat, bekommt einen Punkt, {needed} Punkte sind der Sieg.",
   "ladder.circles":
@@ -1089,6 +1092,12 @@ export const de = {
   "order.title": "Dein Befehl, einmal im Kampf",
   "boon.title": "Welle geschafft! Wähle eine Gabe",
   "boon.later": "Erst umsehen",
+  "training.title": "Deine Armee ist schwächer: Rüste sie auf",
+  "training.info": "Noch zu verteilen: {count}. Danach sind beide Seiten etwa gleich stark.",
+  "training.now": "Leben {health} · Angriff {attack} · Initiative {initiative}",
+  "training.done": "Aufgerüstet: {done} von {most}",
+  "training.all": "Automatisch verteilen",
+  "training.label": "{squad} aufrüsten: {growth}",
   "boon.notNow": "Gerade nicht möglich",
   "boon.shield": "Alle eigenen Kämpfer bekommen Schild {amount}.",
   "boon.heal": "Alle eigenen Kämpfer bekommen {percent} % ihres Lebens zurück.",
@@ -1211,6 +1220,7 @@ export const de = {
   "event.lootTaken": "{squad} öffnet {obstacle}: {loot} für das Lager, falls diese Seite siegt",
   "event.waveCame": "Welle {number}! Neue Gegner: {count}",
   "event.orderGiven": "Befehl: {order}!",
+  "event.squadTrained": "{squad} wird aufgerüstet: {growth}",
   "event.boonTaken": "{squad} nimmt die Gabe: {boon}",
   "event.reservesCame": "Verstärkung für {side}: {squads}",
   "event.squadCarried": "{squad} treibt {steps} Hex weit",

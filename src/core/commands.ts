@@ -30,6 +30,13 @@ export type BattleCommand =
   | { readonly type: "giveOrder"; readonly squad: SquadId }
   /** One of those on offer. The turn goes on as well. */
   | { readonly type: "takeBoon"; readonly squad: SquadId; readonly boon: string }
+  /** The weaker side makes somebody better. The turn goes on as well. */
+  | {
+      readonly type: "trainSquad";
+      readonly squad: SquadId;
+      readonly target: SquadId;
+      readonly growth: string;
+    }
   /** Lets the others of this round go first. Only before the move, and once per round. */
   | { readonly type: "wait"; readonly squad: SquadId }
   /** Without a move before it, the squad defends itself. */
@@ -514,6 +521,15 @@ export type BattleEvent =
       readonly boon: string;
       readonly orders: number;
       readonly changed: readonly Squad[];
+    }
+  /** `unit`, `health`: of the target, from now on. */
+  | {
+      readonly type: "squadTrained";
+      readonly squad: SquadId;
+      readonly target: SquadId;
+      readonly growth: string;
+      readonly unit: string;
+      readonly health: number;
     }
   /** By a current or the wind. */
   | { readonly type: "squadCarried"; readonly squad: SquadId; readonly path: readonly Hex[] }

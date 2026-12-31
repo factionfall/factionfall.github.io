@@ -91,14 +91,18 @@ function traded(foes: LadderStepDef["foes"], trade: LadderDoctrineDef["trade"]):
   );
 }
 
-/** Those among the enemies of a division who have merged, each in the place of one other. Always the same for the same battle. */
+/**
+ * Those among the enemies of a division who have merged, each in the place of one other. Always the same for the same battle.
+ * `like`: as many as in this division, from 1.
+ */
 export function withMerged(
   { division: later }: LadderDef,
   { division = 0, won, seed }: Place,
   foes: LadderStepDef["foes"],
+  like = division,
 ): LadderStepDef["foes"] {
   const all = later?.merged ?? [];
-  const wanted = division > 0 ? (all[Math.min(division, all.length) - 1] ?? []) : [];
+  const wanted = division > 0 ? (all[Math.min(like, all.length) - 1] ?? []) : [];
   if (wanted.length === 0) return foes;
   const rng = createRng(seedRng(seed, `merged ${division} ${won}`));
   const merged: number[] = [];

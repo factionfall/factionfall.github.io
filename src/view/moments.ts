@@ -181,6 +181,9 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
       add("heal", 0, event.squad, hexOf(event.squad));
       for (const { id, hex } of event.changed) add("cast", IMPACT, id, hex);
       return;
+    case "squadTrained":
+      add("heal", 0, event.target, hexOf(event.target));
+      return;
     case "orderGiven":
       add("cast", 0, event.squad, hexOf(event.squad));
       for (const id of event.ready) add("shield", IMPACT / 2, id, hexOf(id));

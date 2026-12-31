@@ -246,6 +246,8 @@ export function eventText(event) {
       return `${event.squad} is hurt by ${event.by ?? event.terrain ?? "fire"}: ${lossText(event)}`;
     case "boonTaken":
       return `${event.squad} takes ${event.boon}`;
+    case "squadTrained":
+      return `${event.target} trains ${event.growth}`;
     case "squadCarried":
       return `${event.squad} is carried along: ${event.path.map(place).join(" > ")}`;
     case "squadCrashed":

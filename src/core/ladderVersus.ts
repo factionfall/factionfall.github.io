@@ -2,7 +2,7 @@
 // an army of their own. What the other one sends is read as strictly as if it came from a stranger.
 import type { LadderDef } from "../story/types.ts";
 import { battleOn } from "./ladderBattle.ts";
-import { type Army, readArmy, sameRoles } from "./ladderCustom.ts";
+import { type Army, evenedOut, readArmy, sameRoles } from "./ladderCustom.ts";
 import { freeLaws, placesFor, sizeOf, unitsOf } from "./ladderFree.ts";
 import { ordersOf } from "./ladderOrders.ts";
 import type { Rules } from "./rules.ts";
@@ -14,6 +14,8 @@ export type Terms = {
   readonly size: string;
   /** Missing = none. */
   readonly law?: string;
+  /** The weaker side gets trainings. Missing = nobody does: a game that began before there were any goes on as it was. */
+  readonly even?: true;
 };
 
 export type Party = {
@@ -30,7 +32,7 @@ export type Parties = readonly [Party, Party];
 export function versusBattle(
   rules: Rules,
   def: LadderDef,
-  { place, size, law }: Terms,
+  { place, size, law, even }: Terms,
   parties: Parties,
   seed: number,
 ): GameState {
@@ -46,8 +48,15 @@ export function versusBattle(
     });
     return { faction, order, squads: squads.map((unit, index) => ({ id: `${prefix}${index + 1}`, unit })) };
   };
+  const slots = ({ army }: Party) => sizeOf(def, { size, ...(army && { army }) })?.squads ?? [];
   return battleOn(rules, {
     ...{ place, seed, fought: 0, closing: def.closing },
+    trainings: even
+      ? evenedOut(rules, def, [
+          { faction: one.faction, army: slots(one) },
+          { faction: two.faction, army: slots(two) },
+        ])
+      : null,
     laws: freeLaws(rules, def).filter(({ id }) => id === law),
     orders: def.orders ? 1 : 0,
     attacker: side(one, "a"),
@@ -62,14 +71,15 @@ const fieldsOf = (value: unknown): Record<string, unknown> =>
 
 /** Null if anything in it is unknown here. */
 export function readTerms(rules: Rules, def: LadderDef, value: unknown): Terms | null {
-  const { place, size, law } = fieldsOf(value);
+  const { place, size, law, even } = fieldsOf(value);
   const known = placesFor(rules, def, "human").find((id) => id === place);
   const sizes = [...(def.free ?? []), ...(def.custom ? [def.custom] : [])].map(({ id }) => id);
   const among = sizes.find((id) => id === size);
   if (known === undefined || among === undefined) return null;
-  if (law === undefined) return { place: known, size: among };
+  const fair = even === true ? ({ even } as const) : {};
+  if (law === undefined) return { place: known, size: among, ...fair };
   const ruled = freeLaws(rules, def).find(({ id }) => id === law);
-  return ruled ? { place: known, size: among, law: ruled.id } : null;
+  return ruled ? { place: known, size: among, law: ruled.id, ...fair } : null;
 }
 
 /** Null if it is no army for these terms. */

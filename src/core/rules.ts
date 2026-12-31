@@ -32,6 +32,13 @@ export const wearing = (unit: string, item: string | null): string =>
 /** The same for what it has learned: "archer~aim~calm". Before it gets something to carry. */
 export const skilled = (unit: string, perks: readonly string[] = []): string =>
   [unit, ...perks].join(LEARNED);
+/** One thing more that it has learned, so many times, whether or not it carries something. */
+export function trained(unit: string, perk: string, times = 1): string {
+  const [learned = unit, item] = unit.split(CARRIES);
+  return wearing(skilled(learned, Array(times).fill(perk)), item ?? null);
+}
+/** How many things it has learned. */
+export const learnedOf = (unit: string): number => (unit.split(CARRIES)[0] ?? unit).split(LEARNED).length - 1;
 /** Without what it carries and what it has learned: for names and pictures. */
 export const kindOf = (unit: string): string => unit.split(/[+~]/)[0] ?? unit;
 /** Null: it carries nothing. */

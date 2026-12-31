@@ -2,7 +2,7 @@
 // same roles. For trying things out, and for two people on one device.
 import type { LadderDef, LadderFreeDef, LadderLawDef } from "../story/types.ts";
 import { battleOn, ledArmy } from "./ladderBattle.ts";
-import { type Army, drawArmy, readArmy, sameRoles } from "./ladderCustom.ts";
+import { type Army, drawArmy, evenedOut, readArmy, sameRoles } from "./ladderCustom.ts";
 import { drawnOrder, ordersOf } from "./ladderOrders.ts";
 import { createRng, seedRng } from "./rng.ts";
 import { obstacleDef, type Rules } from "./rules.ts";
@@ -66,6 +66,13 @@ export function freeBattle(rules: Rules, def: LadderDef, choice: FreeChoice, see
     unitsOf(rules, def, faction, those).map((unit, index) => ({ id: `${prefix}${index + 1}`, unit }));
   return battleOn(rules, {
     ...{ place, seed, fought: 0, closing: def.closing },
+    trainings:
+      opponent === "human"
+        ? evenedOut(rules, def, [
+            { faction: own, army: army.squads },
+            { faction: other, army: enemies.squads },
+          ])
+        : null,
     laws: freeLaws(rules, def).filter(({ id }) => id === choice.law),
     orders: def.orders ? 1 : 0,
     attacker: { faction: own, squads: squads(own, "a", army), order: choice.order },

@@ -1,6 +1,6 @@
 // What the units of a story look like, for the board and for the menus. Belongs to the entry point, like battle.ts.
 import { strikePower, strikeRange } from "./core/battle/reach.ts";
-import type { Side, Squad } from "./core/battle/state.ts";
+import type { Side } from "./core/battle/state.ts";
 import { kindOf, unitDef } from "./core/rules.ts";
 import type { FactionId } from "./core/state.ts";
 import type { StoryPack } from "./story/types.ts";
@@ -38,20 +38,24 @@ export function unitLooks(story: StoryPack, letters: ReadonlyMap<string, string>
   );
 }
 
-/** The same, and how those who carry something differ: a full bar means more health than usual. */
-export function looksInBattle(
-  story: StoryPack,
-  looks: UnitLooks,
-  squads: readonly Pick<Squad, "unit">[],
-): UnitLooks {
-  const armed = squads.flatMap(({ unit }): [string, UnitLook][] => {
-    const look = looks.get(kindOf(unit));
-    if (!look || looks.has(unit)) return [];
+/**
+ * The same, and how those who carry something or have learned something differ: a full bar means more health than usual. Worked out
+ * when somebody asks, because that can also happen in the middle of a battle.
+ */
+export function looksInBattle(story: StoryPack, looks: UnitLooks): UnitLooks {
+  const all = new Map(looks);
+  const plain = all.get.bind(all);
+  all.get = (unit) => {
+    const known = plain(unit);
+    const look = known ?? plain(kindOf(unit));
+    if (known || !look) return known;
     const { health, attack, armour, charge } = unitDef(story, unit);
     const range = strikeRange(story, unit);
-    return [[unit, { ...look, health, attack, armour, range, ...(charge && { charge }) }]];
-  });
-  return new Map([...looks, ...armed]);
+    const armed: UnitLook = { ...look, health, attack, armour, range, ...(charge && { charge }) };
+    all.set(unit, armed);
+    return armed;
+  };
+  return all;
 }
 
 /** Draws each picture once. The order shows a squad several times, so everyone gets a copy. */

@@ -1,7 +1,9 @@
 // An army put together by the player for a free battle (GAME_DESIGN §6): as many squads as the ladder allows, for a budget
 // that is the same for both sides. The enemies come with the same roles, or with an army that is drawn.
 import type { Amounts, LadderDef, LadderFreeDef } from "../story/types.ts";
+import type { Trainings } from "./battle/state.ts";
 import { worthOf } from "./ladder.ts";
+import { strengthOf, trainingsFor } from "./ladderBalance.ts";
 import { ledArmy } from "./ladderBattle.ts";
 import { recruitRoles } from "./ladderMerge.ts";
 import type { Rng } from "./rng.ts";
@@ -82,6 +84,32 @@ export function drawArmy(
 /** What is left of the budget. */
 export const leftOf = (rules: Rules, def: LadderDef, faction: FactionId, army: Army): Amounts =>
   sumOf(def.custom?.budget ?? {}, minus(armyWorth(rules, def, faction, army)));
+
+type Side = { readonly faction: FactionId; readonly army: Army };
+
+/**
+ * What the weaker one of two armies gets, null if they are equal. Both are compared as if they were of one faction, once of each:
+ * the factions themselves are balanced, whatever their values say.
+ */
+export function evenedOut(rules: Rules, def: LadderDef, sides: readonly [Side, Side]): Trainings | null {
+  if (!def.balance) return null;
+  const { each, times } = def.balance;
+  const inside = (faction: FactionId, { army }: Side) =>
+    ledArmy(rules, def, faction, sameRoles(rules, def, faction, army), false);
+  const fighters = (units: readonly string[]) => units.map((unit) => ({ unit }));
+  const [one, two] = sides;
+  const strength = (own: Side, foe: Side) =>
+    sides.reduce(
+      (all, { faction }) =>
+        all * strengthOf(rules, fighters(inside(faction, own)), fighters(inside(faction, foe))),
+      1,
+    );
+  const [first, second] = [strength(one, two), strength(two, one)];
+  if (first === second) return null;
+  const [weak, strong] = first < second ? [one, two] : [two, one];
+  const left = trainingsFor(rules, def, inside(weak.faction, weak), inside(weak.faction, strong));
+  return left > 0 ? { side: weak === one ? "attacker" : "defender", left, each, times } : null;
+}
 
 /** From a setting of the device: null if it is no army of this ladder. */
 export function readArmy(rules: Rules, def: LadderDef, faction: FactionId, stored: unknown): Army | null {

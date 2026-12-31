@@ -7,19 +7,20 @@ import type {
   LadderLawDef,
   LadderStepDef,
 } from "../story/types.ts";
-import { type Placement, type Side, startBattle, type Waves } from "./battle/state.ts";
+import { type Placement, type Side, startBattle, type Trainings, type Waves } from "./battle/state.ts";
 import { GUEST } from "./battle/task.ts";
 import { challengeOf, type LadderState, stepOf, takeBack, usual } from "./ladder.ts";
+import { adapts, atLevel, type Fighter, isMatch, strengthOf } from "./ladderBalance.ts";
 import { doctrineOf, lawsOf, rolesOf, withMerged } from "./ladderChance.ts";
 import { armedUnit } from "./ladderGear.ts";
 import { type Drawn, type Fresh, groundOf } from "./ladderGround.ts";
 import { heirloomFeatures, heirloomShield, heirloomsOnSquads } from "./ladderHeirlooms.ts";
-import { foeGrowths, shieldOf } from "./ladderLevels.ts";
+import { shieldOf } from "./ladderLevels.ts";
 import { originOf, recruitRoles } from "./ladderMerge.ts";
 import { foeOrder, orderChoice, ordersIn } from "./ladderOrders.ts";
 import { otherWay, usualFoe } from "./ladderWays.ts";
 import { createRng, seedRng } from "./rng.ts";
-import { type Rules, skilled, unitDef } from "./rules.ts";
+import { type Rules, unitDef } from "./rules.ts";
 import type { Controller, Difficulty, FactionId, GameState } from "./state.ts";
 import { deploy } from "./world/deploy.ts";
 
@@ -43,7 +44,11 @@ export function bossOf(def: LadderDef, state: LadderState): string | null {
 }
 
 /** The boss is the last one. */
-export function foesOf(rules: Rules, def: LadderDef, state: LadderState): readonly string[] {
+export const foesOf = (rules: Rules, def: LadderDef, state: LadderState): readonly string[] =>
+  companyOf(rules, def, state, matchOf(rules, def, state).like);
+
+/** `like`: with as many who have merged as in this division. */
+function companyOf(rules: Rules, def: LadderDef, state: LadderState, like: number): readonly string[] {
   const army = def.armies[foeOf(def, state)] ?? [];
   const own = state.squads.map(({ unit }) => originOf(rules, unit)).toSorted((a, b) => b.rank - a.rank);
   // Those who have merged have no ranks, and a few of them would become a whole army of titans
@@ -52,7 +57,7 @@ export function foesOf(rules: Rules, def: LadderDef, state: LadderState): readon
     .map(({ first }) => def.armies[state.faction]?.indexOf(first) ?? 0)
     .filter((role) => usualRoles.has(role));
   const others = rolesOf(def, state, stepOf(def, state)?.foes ?? [], roles);
-  const foes = withMerged(def, state, others).map(({ role, rank }) => {
+  const foes = withMerged(def, state, others, like).map(({ role, rank }) => {
     return { rank, unit: unitOf(rules, army[role], rank) };
   });
   let raised = raisedBy(def, state);
@@ -100,8 +105,56 @@ function raisedBy(def: LadderDef, state: LadderState): number {
 }
 
 /** The enemies have levels as well, but nobody stops them from getting more. */
-export const foeLevelOf = (def: LadderDef, { division = 0 }: Pick<LadderState, "division">): number =>
-  division * (def.division?.level ?? 0);
+export const foeLevelOf = (rules: Rules, def: LadderDef, state: LadderState): number =>
+  matchOf(rules, def, state).level;
+
+type Match = { readonly like: number; readonly level: number };
+
+/** How the enemies become a match for the army: first by who has merged, and then by training. */
+function matchOf(rules: Rules, def: LadderDef, state: LadderState): Match {
+  const { division = 0 } = state;
+  if (state.squads.length === 0 || !adapts(def, state))
+    return { like: division, level: division * (def.division?.level ?? 0) };
+  // Whoever asks for harder ones gets them on top of it
+  const plain = { ...state, challenge: usual(def).id };
+  const own = armyOf(rules, def, state);
+  const fits = (like: number, level: number) =>
+    isMatch(rules, def, state, own, atLevel(rules, def, companyOf(rules, def, plain, like), level));
+  let like = division > 0 ? Math.max(1, def.division?.merged?.length ?? 1) : 0;
+  while (like > 1 && fits(like, 0)) like--;
+  // The lowest level that is enough: with each the enemies are stronger than with the one before
+  let [level, most] = [0, def.balance?.most ?? 0];
+  while (level < most) {
+    const middle = Math.floor((level + most) / 2);
+    if (fits(like, middle)) most = middle;
+    else level = middle + 1;
+  }
+  return { like, level };
+}
+
+/** The army of the player as it goes into battle. */
+export const armyOf = (
+  rules: Rules,
+  def: LadderDef,
+  state: LadderState,
+): readonly (Required<Fighter> & { readonly id: string })[] =>
+  // Nobody can take a level away: it is there again in every battle
+  state.squads.map((squad) => ({
+    id: squad.id,
+    unit: armedUnit(state, squad, heirloomsOnSquads(rules, state)),
+    shield: shieldOf(def, squad.level ?? 0) + heirloomShield(rules, state),
+  }));
+
+/** Both armies of the next battle: the higher one is the stronger one. */
+export function strengthsOf(
+  rules: Rules,
+  def: LadderDef,
+  state: LadderState,
+): { readonly own: number; readonly foes: number } {
+  const own = armyOf(rules, def, state);
+  const foes = atLevel(rules, def, foesOf(rules, def, state), foeLevelOf(rules, def, state));
+  return { own: strengthOf(rules, own, foes), foes: strengthOf(rules, foes, own) };
+}
 
 /** What lies on the board of the next battle for whoever fetches it. Always the same for the same battle. */
 export function treasureOf(
@@ -161,6 +214,7 @@ export function battleOn(
     planned = [],
     orders = 0,
     waves = null,
+    trainings = null,
     ...drawn
   }: Drawn & {
     readonly place: string | undefined;
@@ -175,6 +229,7 @@ export function battleOn(
     readonly planned?: readonly BoardFeatureDef[];
     readonly orders?: number;
     readonly waves?: Waves | null;
+    readonly trainings?: Trainings | null;
   },
 ): GameState {
   const more = [...laws.flatMap(({ features = [] }) => features), ...planned, ...treasure];
@@ -205,7 +260,7 @@ export function battleOn(
   const withGuest = (side: Side, army: Army): Army =>
     guest?.side === side ? { ...army, squads: [...army.squads, { id: GUEST, unit: guest.unit }] } : army;
   const battle = startBattle(rules, {
-    ...{ ...ground, closing, waves, orders: orders > 0 ? orders + sum("orders") : 0 },
+    ...{ ...ground, closing, waves, trainings, orders: orders > 0 ? orders + sum("orders") : 0 },
     sides: {
       attacker: stand(withGuest("attacker", attacker), (army) => deploy(rules, free, "attacker", army)),
       defender: stand(withGuest("defender", defender), (army) => facing(free, army)),
@@ -235,20 +290,13 @@ export function ladderBattle(rules: Rules, def: LadderDef, state: LadderState): 
         faction: state.faction,
         order: orderChoice(rules, def, state).length > 0 ? state.order : undefined,
       },
-      // Nobody can take a level away: it is there again in every battle
-      squads: state.squads.map((squad) => ({
-        id: squad.id,
-        unit: armedUnit(state, squad, heirloomsOnSquads(rules, state)),
-        shield: shieldOf(def, squad.level ?? 0) + heirloomShield(rules, state),
-      })),
+      squads: armyOf(rules, def, state),
     },
     defender: {
       ...{ faction: foe, order: foeOrder(rules, def, state, foe) },
-      squads: foesOf(rules, def, state).map((unit, index) => ({
-        id: `d${index + 1}`,
-        unit: skilled(unit, foeGrowths(rules, def, foeLevelOf(def, state))),
-        shield: shieldOf(def, foeLevelOf(def, state)),
-      })),
+      squads: atLevel(rules, def, foesOf(rules, def, state), foeLevelOf(rules, def, state)).map(
+        (squad, index) => ({ id: `d${index + 1}`, ...squad }),
+      ),
     },
     controllers: { [state.faction]: "human", [foe]: "ai" },
     difficulty: state.difficulty,

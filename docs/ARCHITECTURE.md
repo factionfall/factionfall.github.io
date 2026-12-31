@@ -635,6 +635,8 @@ New decision = new line. Reversed ones stay and point to their replacement.
 | D171 | Whether the order is reversed is not kept anywhere: `isBackwards()` counts the hourglasses that stand the other way round. Smoke is the same shade as steam and darkness (`shades`) | No new value in a save, and the board always shows what counts |
 | D172 | A burning bomb is another obstacle than an unlit one, and all of them go off when a round ends. There is no counter | No new value in a save, one rule to explain, and everybody has the rest of the round to do something about it |
 | D173 | A blast can have nobody behind it (`squad: null` in `obstacleBurst`, then `squadHarmed` instead of `squadHit`): when a fuse has burnt down it is nobody's blow | Whoever lit it may be gone or may not have touched it last. Badges and deeds count only what somebody has done in their own turn |
+| D174 | The enemies of the leagues are worked out from the army of the player (`matchOf()` in `core/ladderBattle.ts`), never kept. Kept is only `form` in the setting `ladder`: missing = 0. The weights in `strengthOf()` are fitted to 156 battles, AI against AI | Whatever is changed in the camp counts at once, older armies need no migration, and `form` makes up for what a formula cannot know: how well somebody plays |
+| D175 | What evens out two people is part of the battle: `trainings` in the state (save version 25) and the command `trainSquad`. A training makes the unit one that has learned something (`trained()`), like a level. Games over the network have it only with `even` in their terms | The server needs nothing new, recordings and undoing just work, and games that began before go on as they were |
 
 ## 16. Open questions for the maintainer
 

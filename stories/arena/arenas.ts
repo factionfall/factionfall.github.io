@@ -1522,6 +1522,12 @@ export const ladder = {
   // Only for whoever is on the third rank or has merged. The fifth takes about eleven battles, the tenth thirty
   levels: { experience: 50, more: 15, shield: 2, most: 10 },
   perks: { level: 5, most: 5 },
+  // The maintainer won every battle of the fourth league (2026-12-31). A victory asks for more, a defeat for a good deal less: whoever wins
+  // two of three stays where they are. Only in the leagues: the tournament is close enough (28 of 50 won, both sides "normal")
+  balance: {
+    ...{ from: 13, percent: 100, victory: 5, defeat: 10, least: -35, highest: 60 },
+    ...{ most: 60, each: 3, times: 3 },
+  },
   division: {
     ...{ level: 1, raised: 20 },
     // The enemies have learned to merge as well: from the second league on, and a titan at last

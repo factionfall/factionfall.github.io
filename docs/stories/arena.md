@@ -640,6 +640,11 @@ merging 15 rounds, 18 at most. With 20 % for the attacks alone nothing changed.
 After that whoever merged won 22 of 24 in leagues 9 and 12, so two titans come from league 9 on and three from league 11: leagues 8 and 9 10 of 11, leagues 10 to 14 11 of 15 (5 battles
 each). Without merging league 6 5 of 7, league 9 0 of 6 already before that: from there on nobody gets by without it.
 
+**Enemies who adapt** (`balance` in `arenas.ts`, only in the leagues, D174; suggested by the maintainer, whose humans had become too strong in league 4): the enemies are merged and trained until they are as strong as
+the own army. After each victory they get 5 % stronger, after each defeat 10 % weaker, from 35 % below to 60 % above. Measured on 2026-12-31, humans, both sides "normal", everything unlocked, 16 to 22 battles each
+(± 25 points): before, league 1 44 of 48, league 2 47 of 48, league 4 41 of 42 and league 6 34 of 34 won; since then league 1 15 of 22, league 2 9 of 20, league 4 12 of 18, league 7 8 of 16.
+Two people: with the own armies of the measurement the weaker one won 2 of 18 without upgrades and 12 of 17 with them (D175).
+
 ## 7. Equipment
 
 Between the battles the player buys pieces and gives them to fighters (`items` and `ladder.gear` in `arenas.ts`, `src/core/ladderGear.ts`). There is one of each, a fighter

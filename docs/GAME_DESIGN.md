@@ -441,6 +441,9 @@ After the last battle the same army can go on (`division`): a few more battles, 
 the highest rank goes on learning (`levels`, `core/ladderLevels.ts`): levels come from experience alone, each needs more than the one before, and each brings a little more shield at the beginning of
 every battle and one small gain to choose (`growths`: health, attack, initiative). There is a limit for the player, none for the enemies, who train in the same way.
 So an army grows and still loses one day; what counts is how far it gets.
+**Enemies who adapt** (`balance`, `core/ladderBalance.ts`): before a battle both armies are measured (blows × health behind armour and shields, with what reach, gathering force and merging are worth), and the enemies become a match:
+first by how many of them have merged, then by the level they have trained to. After each victory they come a little stronger, after each defeat a good deal weaker (`form`), so the battles stay hard for everybody without getting impossible.
+Whoever asks for harder enemies gets them on top of it. The camp shows both strengths. In the arena this holds in the leagues; the tournament before them is as it was.
 A squad can be let go for a part of what it has cost (`refund`), except the last one: it makes room for somebody else, and it always costs something.
 Two experienced squads of different roles can become one strong one (`merges`): that frees a place, and the player gives up two ways to fight for one that takes a lot.
 A ladder lists the ways: who can go them, what they become, from which battle on and for how much. Who the two are decides the result, and whoever has merged can go on merging
@@ -470,6 +473,8 @@ enemies allow is on offer, one wager for each battle, and it counts after a defe
 A ladder can also offer **free battles** (`free`, `core/ladderFree.ts`): any faction against any other at any of its places, with the same roles on both sides, against the AI or for two
 people on one device. Everything is unlocked there and nothing can be won, so it never stands in for the ladder: it is for trying things out and for playing together.
 One size can be an **army of the own** (`custom`, `core/ladderCustom.ts`): the player picks squads and ranks for a budget, and the enemies come with the same roles or with an army drawn for the same budget. Or both armies are chosen **in turn** (`core/ladderDraft.ts`): one fighter first, then always two in a row, everybody sees what the other one takes, and either can stop early. The AI spreads its budget over as many as may come.
+**Two people, one weaker** (`core/battle/training.ts`): where two people bring different armies, on one device or over the network, both are compared as if they were of the same faction. The weaker side gets **trainings** to hand out:
+health, attack or initiative for a squad of its choice, only so many for each. That costs no turn, can wait and can be taken back; whoever does not care lets the game do it. Equal armies get none.
 
 The **onslaught** (`onslaught`, `core/ladderOnslaught.ts`, `core/battle/waves.ts`) is one battle with such an army against wave after wave, each worth more than the last, and the question is how far
 it gets. When nobody of a wave is left the next one stands at its edge, and after some rounds it comes in any case, so nobody can hide behind a last enemy. Whoever has cleared the field gets some health back and can give the

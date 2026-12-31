@@ -394,6 +394,9 @@ export function frameOf(beat: Beat, time: number): Frame {
           for (const { id, hex } of event.changed)
             if (hexOf(before, id) !== hex) squads.set(id, { at: placeOf(hex), alpha: since });
         break;
+      case "squadTrained":
+        acts.set(event.target, { clip: "win", time, towards: null });
+        break;
       case "squadCarried":
         squads.set(event.squad, { at: along(event.path.map(placeOf), time), alpha: 1 });
         acts.set(event.squad, { clip: "hurt", time, towards: null });

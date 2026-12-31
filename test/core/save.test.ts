@@ -230,6 +230,14 @@ test("a save from before battles had tasks has none", () => {
   assert.equal(read.save.state.battle?.task, null);
 });
 
+test("a save from before the weaker side could train has nothing to hand out", () => {
+  const save = stored(act(yard(), go(yard(), 0, 5)).state) as { state: { battle: object } };
+  const { trainings: _, ...battle } = save.state.battle as Record<string, unknown>;
+  const read = readSave(mini, { ...save, saveVersion: 24, state: { ...save.state, battle } });
+  assert.ok(read.ok);
+  assert.equal(read.save.state.battle?.trainings, null);
+});
+
 test("the newest stored save has the shape of today: a change of it needs a new version", () => {
   const today = shapeOf(old(`v${SAVE_VERSION}`));
   const { state } = old(`v${SAVE_VERSION}`) as Save;
