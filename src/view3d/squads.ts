@@ -19,14 +19,14 @@ import type { Kit, KitClip } from "./kit.ts";
 import type { Labels } from "./labels.ts";
 import { contactOf } from "./light.ts";
 import { chance } from "./paint.ts";
-import { STEP, spaceOf } from "./space.ts";
+import { FIGURE, STEP, spaceOf } from "./space.ts";
 import { tagText } from "./tags.ts";
 import { type Edge, TRACES, Trail } from "./trail.ts";
 
 /** Of a round of steps for each hex. */
 const STRIDE = 0.45;
 /** Above the ground, where the numbers are. */
-const TAG = 2.75;
+const TAG = 2.75 * FIGURE;
 /** The streak behind a weapon: how much of a beat it goes back, and from when to when it is seen. */
 const STREAK = { back: 0.13, from: 0.25, to: 0.6 };
 /** Somebody who only stands there looks around: how far, in radians, and how often, in milliseconds. */
@@ -235,8 +235,8 @@ export class Squads {
     const colour = theme.factions[battle.sides[squad.side]]?.colour ?? theme.colours.muted;
     const def = look.figures[model];
     if (!def) throw new Error(`There is no model for "${model}"`);
-    const figure = new Figure(kit, this.geometries.of(model, colour), def);
-    const foot = footOf(colour, squad.side === "attacker", theme.colours.text, def.size?.[0] ?? 1);
+    const figure = new Figure(kit, this.geometries.of(model, colour), def, FIGURE);
+    const foot = footOf(colour, squad.side === "attacker", theme.colours.text, (def.size?.[0] ?? 1) * FIGURE);
     this.group.add(figure.body, foot);
     const one = { figure, foot, model, side: squad.side, heading: before?.heading ?? null };
     among.set(squad.id, one);

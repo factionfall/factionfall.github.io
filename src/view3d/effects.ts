@@ -19,13 +19,13 @@ import type { EffectCue, EffectsLook, PuffDef, ShotDef } from "../story/effect.t
 import { type Beat, type Frame, IMPACT } from "../view/beats.ts";
 import { type Moment, momentsOf } from "../view/moments.ts";
 import { type Flows, flowOf } from "./currents.ts";
-import { driftAt, lengthOf, type Particle, Particles, puffAt, towardsOf } from "./particles.ts";
-import { spaceAt, spaceOf } from "./space.ts";
+import { CHEST_HIGH, driftAt, lengthOf, type Particle, Particles, puffAt, towardsOf } from "./particles.ts";
+import { FIGURE, spaceAt, spaceOf } from "./space.ts";
 
 /** A blast reaches its neighbours: so far goes the wave. */
 const REACH = 3.4;
 /** How high a shot flies. */
-const CHEST = 1.25;
+const CHEST = 1.25 * FIGURE;
 const BOLT: ShotDef = { colour: "#ffe6a0", size: [0.14, 0.9], glows: true };
 
 type Burst = { readonly group: Group; readonly flash: Mesh; readonly wave: Mesh };
@@ -131,7 +131,8 @@ export class Effects {
           ...(start && { towards: cue === "shoot" ? towardsOf(place, start) : towardsOf(start, place) }),
           ...(way && { way }),
         };
-        for (const def of defs) this.addAll(puffAt(def, (now - begin) * squeeze, source, this.share), place);
+        for (const def of defs)
+          this.addAll(puffAt(lower(def), (now - begin) * squeeze, source, this.share), place);
       }
     });
   }
@@ -153,16 +154,18 @@ export class Effects {
     ) => {
       for (const def of defs ?? []) this.addAll(driftAt(def, clock, { seed, towards }, this.share), place);
     };
+    const around = (defs: readonly PuffDef[] | undefined, place: Vector3, seed: number) =>
+      drift(defs?.map(smaller), place, seed);
     battle.squads.forEach((squad, index) => {
       if (!isStanding(squad)) return;
       const at = frame?.squads.get(squad.id)?.at;
       const place = at ? spaceOf(at) : spaceAt(squad.hex, heightOf(squad.hex));
-      if (squad.poison) drift(look.poisoned, place, index);
-      if (squad.swarm > 0) drift(look.chased, place, index);
-      if (squad.shield > 0) drift(look.shielded, place, index);
-      if (squad.ward > 0) drift(look.warded, place, index);
-      if (squad.stun === "coming") drift(look.stunned, place, index);
-      if (hasForce(squad)) drift(look.roused, place, index);
+      if (squad.poison) around(look.poisoned, place, index);
+      if (squad.swarm > 0) around(look.chased, place, index);
+      if (squad.shield > 0) around(look.shielded, place, index);
+      if (squad.ward > 0) around(look.warded, place, index);
+      if (squad.stun === "coming") around(look.stunned, place, index);
+      if (hasForce(squad)) around(look.roused, place, index);
     });
     for (const key of Object.keys(battle.fires)) {
       const hex = battle.board[key as HexKey]?.hex;
@@ -235,6 +238,25 @@ export class Effects {
 export function defsOf(look: EffectsLook, cue: EffectCue, unit: string | null): readonly PuffDef[] | null {
   return (unit !== null && look.units?.[unit]?.[cue]) || look.cues[cue] || null;
 }
+
+/** Stories say where something begins on a figure as it is in the menus. */
+export const lower = (def: PuffDef): PuffDef => {
+  const [wide, high] = def.from ?? [0, CHEST_HIGH];
+  return { ...def, from: [wide, high * FIGURE] };
+};
+/** What is around a figure all the time. */
+export const smaller = (def: PuffDef): PuffDef => {
+  const { from = [0, CHEST_HIGH], size, out = 0, up = 0, falls = 0 } = def;
+  const by = ([one, two]: readonly [number, number]) => [one * FIGURE, two * FIGURE] as const;
+  return {
+    ...def,
+    from: by(from),
+    size: by(size),
+    out: out * FIGURE,
+    up: up * FIGURE,
+    falls: falls * FIGURE,
+  };
+};
 
 function explode({ group, flash, wave }: Burst, place: Vector3, part: number): void {
   group.visible = part < 1;

@@ -137,7 +137,8 @@ export class Figure {
   /** Turns of all bones: when the clip began, and now. */
   private readonly before: Quaternion[];
 
-  constructor(kit: Kit, geometry: BufferGeometry, def: ModelDef) {
+  /** `by`: how large it is altogether, 1 = as in the menus. */
+  constructor(kit: Kit, geometry: BufferGeometry, def: ModelDef, by = 1) {
     const { size: [wide, high] = [1, 1], head = 1, lift = 0, halos = [] } = def;
     this.lift = lift;
     this.joints = skeletonOf(kit.bones, def);
@@ -160,14 +161,14 @@ export class Figure {
     // Its box would have to follow every movement
     mesh.frustumCulled = false;
     this.body.add(mesh);
-    this.body.scale.set(wide, high, wide);
+    this.body.scale.set(wide * by, high * by, wide * by);
     const boneOf = (name: string) => this.bones[kit.bones.findIndex((other) => other.name === name)];
     this.head = boneOf("head");
     this.hand = boneOf(HAND);
     this.tip = tipOf(kit, geometry);
     this.halos = halos.flatMap(({ bone: name, at, colour, size }) => {
       const bone = boneOf(name);
-      return bone ? [{ bone, at: new Vector3(...at), halo: haloOf(colour, size, HALO) }] : [];
+      return bone ? [{ bone, at: new Vector3(...at), halo: haloOf(colour, size * by, HALO) }] : [];
     });
     this.before = this.bones.map(({ quaternion }) => quaternion.clone());
   }

@@ -7,6 +7,7 @@ import { Figure, figureGeometry } from "../../src/view3d/figure.ts";
 import { Flags, wavesAt } from "../../src/view3d/flag.ts";
 import { readKit } from "../../src/view3d/kit.ts";
 import { labelSize } from "../../src/view3d/labels.ts";
+import { FIGURE } from "../../src/view3d/space.ts";
 import { glanceAt } from "../../src/view3d/squads.ts";
 import arena from "../../stories/arena/story.ts";
 
@@ -53,7 +54,7 @@ test("a white flag goes up beside the figure, waves at its free end, and is gone
   flags.show("d1", place, 0.5, 0);
   const [flag] = flags.group.children;
   assert.ok(flag?.visible);
-  assert.equal(flag.scale.y, 0.5);
+  assert.equal(flag.scale.y, 0.5 * FIGURE);
   assert.ok(flag.position.distanceTo(place) < 1);
   assert.equal(wavesAt(0, 1234), 0);
   assert.notEqual(wavesAt(1, 0), wavesAt(1, 400));

@@ -64,9 +64,12 @@ export function driftAt(def: PuffDef, clock: number, source: Source = {}, share 
   }).flatMap((one) => one ?? []);
 }
 
+/** Where a story does not say how high something begins. */
+export const CHEST_HIGH = 1.2;
+
 /** `part`: how much of its life is over. `on`: how far along the way it was born. */
 function particle(
-  { colours, size, from: [wide, high] = [0, 1.2], ...def }: PuffDef,
+  { colours, size, from: [wide, high] = [0, CHEST_HIGH], ...def }: PuffDef,
   index: number,
   part: number,
   { towards = [0, 0], way, seed = 0 }: Source,

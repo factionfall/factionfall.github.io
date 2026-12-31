@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Vector3 } from "three";
 import { Eye } from "../../src/view3d/eye.ts";
+import { FIGURE } from "../../src/view3d/space.ts";
 
 /** A field 30 wide and 14 deep. */
 const FIELD = [new Vector3(0, 0, 0), new Vector3(30, 0, 0), new Vector3(30, 0, 14), new Vector3(0, 0, 14)];
@@ -115,7 +116,7 @@ test("whoever acts is not left under what lies over the field", () => {
     for (let step = 0; step < 100; step++) eye.update(16, false);
     return eye.screenOf(place).y;
   };
-  assert.ok(lookLong(back) - eye.heightOf(2.4) >= clear.top - 2);
+  assert.ok(lookLong(back) - eye.heightOf(2.4 * FIGURE) >= clear.top - 2);
   assert.ok(lookLong(front) <= 375 - clear.bottom);
   const before = eye.screenOf(front).y;
   assert.ok(Math.abs(lookLong(front) - before) < 0.5, "and then it stays");

@@ -9,6 +9,7 @@ import {
   PlaneGeometry,
   type Vector3,
 } from "three";
+import { FIGURE } from "./space.ts";
 
 /** Above the ground, and how thick the pole is. */
 const POLE = { high: 4.3, thick: 0.05 };
@@ -68,7 +69,7 @@ export class Flags {
       place.z - BESIDE.right * sin - BESIDE.back * cos,
     );
     flag.rotation.y = angle;
-    flag.scale.y = part;
+    flag.scale.set(FIGURE, part * FIGURE, FIGURE);
   }
 
   hide(id: string): void {

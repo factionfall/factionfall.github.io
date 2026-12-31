@@ -37,7 +37,7 @@ import { Marks, markPicture } from "./marks.ts";
 import { LOOKS_ON, laneOf, Prelude } from "./Prelude.ts";
 import { type Detail, pace, pauseOf, qualityOf } from "./quality.ts";
 import { shiftsOf } from "./rafts.ts";
-import { rim, STEP, spaceAt, groundOf as underneath } from "./space.ts";
+import { FIGURE, rim, STEP, spaceAt, groundOf as underneath } from "./space.ts";
 import { Squads } from "./squads.ts";
 import { forceIn } from "./tags.ts";
 import { Things } from "./things.ts";
@@ -171,7 +171,7 @@ export class Board {
     return [...this.map.values()].filter(outside).flatMap(({ hex, height }) => {
       const middle = spaceAt(hex, height);
       const around = rim().map(([x, z]) => new Vector3(middle.x + x, middle.y, middle.z + z));
-      return [...around, new Vector3(middle.x, middle.y + 2.6, middle.z)];
+      return [...around, new Vector3(middle.x, middle.y + 2.6 * FIGURE, middle.z)];
     });
   }
 
@@ -282,7 +282,10 @@ export class Board {
       (motion?.labels ?? []).map((label) => {
         const place = this.middleOf(label.hex);
         const text = labelText(label, this.options.lootText);
-        return { text, at: this.eye.screenOf(place.setY(place.y + 2.9 + 1.1 * (motion?.rise ?? 0))) };
+        return {
+          text,
+          at: this.eye.screenOf(place.setY(place.y + 2.9 * FIGURE + 1.1 * (motion?.rise ?? 0))),
+        };
       }),
     );
     this.pointAt(motion ? null : this.active(), still);
@@ -362,7 +365,7 @@ export class Board {
   isOnFigure(hex: Hex, { x, y }: Point): boolean {
     const place = this.middleOf(hex);
     const foot = this.eye.screenOf(place);
-    const top = this.eye.screenOf(place.setY(place.y + 2.2));
+    const top = this.eye.screenOf(place.setY(place.y + 2.2 * FIGURE));
     const high = foot.y - top.y;
     return Math.abs(x - foot.x) < 0.3 * high && y < foot.y + 0.1 * high && y > top.y;
   }

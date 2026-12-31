@@ -3,6 +3,7 @@ import { PerspectiveCamera, Plane, Raycaster, Vector2, Vector3 } from "three";
 import type { Point } from "../view/hexLayout.ts";
 import { TURN_STEP } from "../view/hexLayout.ts";
 import type { Insets, Size } from "../view/viewport.ts";
+import { FIGURE } from "./space.ts";
 
 /** How steep the view is, in radians: 90° would be straight down. */
 const PITCH = 0.88;
@@ -20,7 +21,7 @@ const CARD = 0.23;
 /** So far from straight still counts as straight, about 11 degrees. */
 const ALMOST = 0.2;
 /** Of a figure and the number above it. */
-const HEAD = 2.4;
+const HEAD = 2.4 * FIGURE;
 /** After so many milliseconds about a third of the way is left. */
 const TURN_PACE = 90;
 const LOOK_PACE = 160;

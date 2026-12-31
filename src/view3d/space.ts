@@ -20,6 +20,12 @@ export const groundOf = ({ x, z }: { readonly x: number; readonly z: number }): 
   y: z / SCALE,
 });
 
+/**
+ * How large figures are on the board, 1 = as in the menus. Who has merged is a good deal bigger than others, and at 1 a few of them
+ * side by side hid each other.
+ */
+export const FIGURE = 0.7;
+
 /** The corners of a hex around its middle, clockwise from the back. `scale` below 1: smaller. */
 export function rim(scale = 1): readonly (readonly [number, number])[] {
   const [w, h] = [(RADIUS * Math.sqrt(3) * scale) / 2, RADIUS * scale];
