@@ -386,9 +386,9 @@ Another mixed ten (2026-12-31), while the campaign waits to be played by the mai
 - [x] Badges for the campaign: seven, with the names of its endings hidden until they are reached (`core/campaignBadges.ts`)
 - [x] A new thing on the board, with a place and a lesson: the voodoo doll
 - [x] Another one, with a place and a lesson: the totem that changes sides (D178)
-- [ ] Plans and laws with them
+- [x] Plans and laws with them: puppeteers and pole guards, pins and needles and contested ground
 - [ ] Puzzles with them
-- [ ] Sounds of their own
+- [x] Sounds of their own: a needle and a squeak, two drums and a choir
 - [ ] New scenes
 - [ ] How long the AI thinks, and the balance of all six factions once more
 - [ ] `docs/STATUS.md` short again: what waits for the maintainer to try gets a file of its own

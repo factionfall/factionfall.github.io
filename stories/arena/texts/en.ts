@@ -1013,6 +1013,12 @@ export const en = {
   "doctrine.fuse-lighters": "Fuse lighters",
   "doctrine.fuse-lighters.info":
     "They bring bombs with a fuse. Save somebody for the end of the round: whoever acts last pushes the bomb back.",
+  "doctrine.puppeteers": "Puppeteers",
+  "doctrine.puppeteers.info":
+    "They bring voodoo dolls and quick fighters. Send nobody ahead alone: whoever is nearest to a doll feels every needle.",
+  "doctrine.pole-guards": "Pole guards",
+  "doctrine.pole-guards.info":
+    "They gather around a totem and hit harder there. Take it with somebody quick, or leave them standing and fight elsewhere.",
   "doctrine.mirror": "Mirror image",
   "doctrine.mirror.info": "They come with the same roles as you. What would work best against your own army?",
   "doctrine.swarm": "Swarm",
@@ -1172,6 +1178,12 @@ export const en = {
   "law.short-fuse": "Short fuse",
   "law.short-fuse.info":
     "There are bombs on every battlefield. A kick or a shot lights one, and it goes off when the round ends.",
+  "law.pins-and-needles": "Pins and needles",
+  "law.pins-and-needles.info":
+    "There are voodoo dolls on every battlefield. When somebody pricks one, whoever is nearest to it feels it, friend or foe.",
+  "law.contested-ground": "Contested ground",
+  "law.contested-ground.info":
+    "There are totems on every battlefield. Whoever touches one wins it for their side, and everybody near it hits harder.",
   "law.field-hospital": "Field hospital",
   "law.field-hospital.info":
     "Everybody begins each battle with a quarter less health, but there are healing trees and springs everywhere.",

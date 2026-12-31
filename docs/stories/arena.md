@@ -94,6 +94,8 @@ Since 0.45.0 deep freeze (one or two frost pots for each army), magnetism (a lod
   turned 5.9 times. Two older plans for comparison, battle 7: 10 of 16 and 9 of 15. With two far shooters and a colossus the clockmakers let 1 of 16 through. The laws thick air and borrowed time, battles 3 and 5 in the first division: 9 of 11 won each.
 - **Trading stones and bombs as plans and laws** (2026-12-30): the plans traders and fuse lighters, battles 7 and 9, both sides "normal", everything unlocked: 18 of 24 won each; 6.1 trades, or 1.8 bombs lit per battle.
   The laws open market and short fuse, battles 3 and 5 in the first division: 10 and 9 of 12 won; 10.1 trades, or 10.3 hurt by blasts.
+- **Dolls and totems as plans and laws** (2026-12-31): the plans puppeteers and pole guards, battles 7 and 9, both sides "normal", everything unlocked: 12 of 24 won (traders on the same seeds 13 of 23) and 10 of 12; 2.3 pricks, or 4.6 times
+  a totem changes sides. With two dolls for each side and more shooters it was 11 of 24. The laws pins and needles and contested ground, battles 3 and 5 in the first division: 4 of 6 and 7 of 10 won; with up to two dolls 4 of 10.
 - **A law for one battle** (`twists`): from battle 4 on in 35 of 100 battles, one of the laws of the leagues. Plans and laws together, battles 5, 7, 9, 10 and 11, both sides "normal": 17 of 30 won.
 - **Another way to win**: circles, altars, and captains (§2).
 

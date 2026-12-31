@@ -1015,6 +1015,12 @@ export const de = {
   "doctrine.fuse-lighters": "Zündler",
   "doctrine.fuse-lighters.info":
     "Sie bringen Bomben mit Lunte mit. Heb dir jemanden für das Ende der Runde auf: Wer zuletzt dran ist, schiebt die Bombe zurück.",
+  "doctrine.puppeteers": "Puppenspieler",
+  "doctrine.puppeteers.info":
+    "Sie bringen Voodoo-Puppen und flinke Leute mit. Schick keinen allein nach vorn: Wer der Puppe am nächsten ist, spürt jeden Stich.",
+  "doctrine.pole-guards": "Pfahlwächter",
+  "doctrine.pole-guards.info":
+    "Sie scharen sich um ein Totem und schlagen dort härter zu. Hol es dir mit einem Flinken, oder lass sie stehen und kämpfe woanders.",
   "doctrine.mirror": "Spiegelbild",
   "doctrine.mirror.info":
     "Sie kommen mit denselben Rollen wie du. Was wäre gegen deine eigene Armee das beste Mittel?",
@@ -1178,6 +1184,12 @@ export const de = {
   "law.short-fuse": "Kurze Lunte",
   "law.short-fuse.info":
     "Auf jedem Kampfplatz liegen Bomben. Ein Stoß oder Schuss zündet sie an, und am Ende der Runde explodieren sie.",
+  "law.pins-and-needles": "Spitze Nadeln",
+  "law.pins-and-needles.info":
+    "Auf jedem Kampfplatz stehen Voodoo-Puppen. Sticht jemand hinein, spürt es, wer der Puppe am nächsten ist, Freund oder Feind.",
+  "law.contested-ground": "Umkämpfter Boden",
+  "law.contested-ground.info":
+    "Auf jedem Kampfplatz stehen Totems. Wer eines berührt, gewinnt es für die eigene Seite, und alle in der Nähe schlagen härter zu.",
   "law.field-hospital": "Feldlazarett",
   "law.field-hospital.info":
     "Alle beginnen jeden Kampf mit einem Viertel weniger Leben, aber überall gibt es Heilbäume und Quellen.",
