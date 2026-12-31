@@ -387,9 +387,9 @@ Another mixed ten (2026-12-31), while the campaign waits to be played by the mai
 - [x] A new thing on the board, with a place and a lesson: the voodoo doll
 - [x] Another one, with a place and a lesson: the totem that changes sides (D178)
 - [x] Plans and laws with them: puppeteers and pole guards, pins and needles and contested ground
-- [ ] Puzzles with them
+- [x] Puzzles with them: three with dolls, one with a totem
 - [x] Sounds of their own: a needle and a squeak, two drums and a choir
-- [ ] New scenes
+- [x] New scenes: two on the title screen (the needle, mine!) and two before a battle, with doll and totem
 - [ ] How long the AI thinks, and the balance of all six factions once more
 - [ ] `docs/STATUS.md` short again: what waits for the maintainer to try gets a file of its own
 

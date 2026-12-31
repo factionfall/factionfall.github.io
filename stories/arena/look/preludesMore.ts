@@ -118,4 +118,78 @@ const roller: PreludeDef = {
   ],
 };
 
-export const morePreludes: readonly PreludeDef[] = [softBoiled, nosy, standardBearer, roller];
+// Nobody is near? Somebody always is the nearest
+const nobodyThere: PreludeDef = {
+  id: "nobody-there",
+  lasts: 9800,
+  arrives: 6300,
+  still: 5400,
+  cast: {
+    witch: unit("darkelves.weaver", -OUT),
+    doll: { thing: "voodoo-doll", at: 0 },
+    troll: unit("orcs.troll", OUT, { near: -0.4 }),
+  },
+  cues: [
+    ...does(
+      "witch",
+      [200, walk(-1.1, 2000)],
+      [2350, { clip: "Unarmed_Melee_Attack_Punch_A", lasts: 600 }],
+      [3000, { face: "left", says: "?", lasts: 600 }],
+      [3650, { face: "right", clip: "Unarmed_Melee_Attack_Punch_A", lasts: 600 }],
+      [4300, { face: "front", says: "…", lasts: 700 }],
+      [5250, { face: "right", says: "!", hop: 0.5, lasts: 400 }],
+      [5900, run(-OUT, 2200)],
+    ),
+    ...does(
+      "troll",
+      [4000, { ...run(1.6, 1300), says: "#!" }],
+      [5350, { says: "#!", clip: "Cheer", lasts: 700, shakes: 0.4 }],
+      [6100, run(-OUT, 2900)],
+    ),
+    ...[2600, 3900].map((at) => ({ at, who: "doll", hop: 0.25, lasts: 260 })),
+    // That is evidence
+    { at: 6540, who: "doll", to: -OUT, lasts: 2460, high: 0.8 },
+  ],
+};
+
+// It has been won so often that it would rather not be any more
+const shyPole: PreludeDef = {
+  id: "shy-pole",
+  lasts: 9600,
+  arrives: 5800,
+  still: 4100,
+  cast: {
+    imp: unit("demons.imp", -OUT),
+    pole: { thing: "totem", at: 0.2 },
+  },
+  cues: [
+    ...does(
+      "imp",
+      [200, walk(-0.9, 2000)],
+      [2300, { clip: "Unarmed_Melee_Attack_Punch_A", lasts: 600 }],
+      [3300, { says: "?", lasts: 600 }],
+      [3950, walk(0.4, 800)],
+      [4850, { clip: "Unarmed_Melee_Attack_Punch_A", lasts: 500 }],
+      [5600, { says: "!", hop: 0.4, lasts: 350 }],
+      [6100, run(OUT, 2400)],
+    ),
+    ...does(
+      "pole",
+      [2550, { to: 1.5, hop: 0.6, lasts: 420 }],
+      [2980, { shakes: 0.3, puff: "step" }],
+      [5050, { to: 3, hop: 0.7, lasts: 420 }],
+      [5500, { to: 5, hop: 0.7, lasts: 450 }],
+      [5980, { to: 7, hop: 0.7, lasts: 450 }],
+      [6460, { to: OUT, hop: 0.7, lasts: 450 }],
+    ),
+  ],
+};
+
+export const morePreludes: readonly PreludeDef[] = [
+  softBoiled,
+  nosy,
+  standardBearer,
+  roller,
+  nobodyThere,
+  shyPole,
+];

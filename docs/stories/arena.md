@@ -146,6 +146,7 @@ masters with four beginners 3. So numbers are worth more than ranks, as in the t
 as that takes away (`npm run puzzles -- --find <map> --with squadFell`), chosen by hand. 2 to 53 ways to win, at most 11 % of the first turns are right (the second six: 3 to 215 ways, at most 8 %; the third: 7 to 32, at most 9 %; the fourth: 3 to 25, at most 7 %; the fifth: 2 to 20, at most 7 %; the sixth: 9 to 32, at most 11 %; the seventh: 2 to 31, at most 7 %). A test proves on every check that all can still be
 solved: whoever changes a unit or a rule finds out there, and adapts the puzzle. Since 1.10.0 nine more, three each with turntables, oil and dams, none of which can be solved without (4 to 126 ways, at most 8 % of the first turns). Since 1.12.0 three each with carts and seesaws in the same way (5 to 180 ways, at most 8 %), none with bees: they sting in the enemy's turn. Three with quicksand (2026-12-30): somebody is stuck there from the start (`sunk: 2`), and none can be solved without pulling them out (6 to 40 ways, at most 6 % of the first turns).
 Three of 2026-12-30 are about a gate (`task` of a puzzle): two fighters, three blows to go, one keg. 1, 1 and 6 ways to win, 3 to 6 % of the first turns are right. Four with trading stones, none of which can be solved without (3 to 116 ways, at most 4 % of the first turns); in one of them the stone fetches a friend. None with bombs: they go off when the round ends, and the puzzle is over by then. Hourglasses make no puzzle: only one side has turns there, and waiting changes the order as well.
+Four of 2026-12-31: three with dolls (10, 8 and 21 ways to win, 4 to 8 % of the first turns are right), one with a totem (8 ways, 3 %). None can be solved without them.
 
 **Onslaught** (`onslaught` in `arenas.ts`): from the same places. Eight waves on one of four large boards (ramparts, springs, heights, columns), the first for 12 gems, each further one for 4 more, the last one with a
 leader; every six rounds at the latest; 16 health back for a cleared field. The factions take turns, but all come in the colours of the first. Measured on 2026-12-26 with `npm run onslaught`, the
@@ -521,7 +522,7 @@ smokes, colossi raise dust, a spark on the barrel says that it can burst. Bubble
 **Music** (`look/music.ts`): one piece for each faction. In the camp one's own is heard, in battle first that of the enemy, then one's own, in turn. Silence for the blow that
 decides, so that victory and defeat are heard.
 
-**Title screen** (`look/skits.ts`, `look/skitsMore.ts`, `look/skitsThings.ts`): nineteen short scenes without words, about 12 seconds each. The chase (whoever hunts is hunted next), the keg (it does go off), the cure (healing hurts
+**Title screen** (`look/skits.ts`, `look/skitsMore.ts`, `look/skitsThings.ts`): twenty-one short scenes without words, about 12 seconds each. The chase (whoever hunts is hunted next), the keg (it does go off), the cure (healing hurts
 the dead), the shrunk troll, the thief (takes the chest and its sleeping guard), the dance, the apple, the steps (the small one stamps loudest); since 0.39.0 the hiccups (out of the cauldron), the echo of a gong, the duel (and whoever heals it), the cage (one good turn),
 the cannonball (the world is round), the statues (nobody has moved) and the ball; since 1.21.0 the potato (a bomb nobody wants), the trade (the place of the other one is always better), the slow one with the hourglass, and the vanishing trick. A figure that is tapped jumps, at the third
 tap it falls over. When somebody heavy stamps, the letters of the name hop. Look at them: `npm run skits`.
@@ -529,7 +530,7 @@ tap it falls over. When somebody heavy stamps, the letters of the name hop. Look
 **Before a battle** (`look/preludes.ts`, animals and things in `look/animals.ts`, since 1.7.0): about once in ten battles somebody is on the field who has nothing to do with it, until
 the armies march in. The deer (the fawn hears it last), the skeleton in the sun (comes back for its parasol), three orcs and the duck they run from, the archmage with a map, the dwarf who counts
 sheep (and falls asleep), the orc who has just swept the field, the ducklings (nobody is left behind) and the dwarf with the horn (it was not him);
-since 1.20.0 (`look/preludesMore.ts`) the dwarf with the hourglass (and an egg on the fire), the witch who opens a smoke pot, the guard who only turns his back to the banner once, and the skeleton that lets go of a boulder. Only peoples that do not fight. Any tap ends it;
+since 1.20.0 (`look/preludesMore.ts`) the dwarf with the hourglass (and an egg on the fire), the witch who opens a smoke pot, the guard who only turns his back to the banner once, and the skeleton that lets go of a boulder; since 1.24.0 the witch whose doll does hurt somebody, and the totem that has been won too often. Only peoples that do not fight. Any tap ends it;
 none in puzzles, lessons, the tutorial, online, with the speed "off" or with reduced motion, and none on boards without a free, level row. Look at them: `npm run skits -- deer`, without the armies.
 
 ## 5. Ideas

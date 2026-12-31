@@ -245,4 +245,110 @@ const vanish: SkitDef = {
   ],
 };
 
-export const thingSkits: readonly SkitDef[] = [potato, trade, slow, vanish];
+const pokes: Rest = { clip: "Unarmed_Melee_Attack_Punch_A", lasts: 600 };
+
+// Whoever is nearest feels it, and that can change
+const needle: SkitDef = {
+  id: "needle",
+  lasts: 13_600,
+  still: 4350,
+  cast: {
+    doll: { thing: "voodoo-doll", at: -0.7, high: 9, later: true },
+    witch: unit("darkelves.witch", -OUT),
+    orc: unit("orcs.brawler", OUT),
+    imp: unit("demons.imp", OUT, { near: 0.5 }),
+  },
+  cues: [
+    ...drops("doll", 200),
+    ...does(
+      "witch",
+      [500, walk(-1.8, 2300)],
+      [2950, { face: "front", says: "♪", lasts: 700 }],
+      [3900, { face: "right", ...pokes }],
+      [4700, { face: "front", ...cheers, says: "♥", lasts: 800 }],
+      [5900, { face: "right", ...pokes }],
+      [6600, { ...cheers, says: "♥", lasts: 800 }],
+      // She has nothing to fear. The orc has gone
+      [8200, { face: "front", says: "♪", lasts: 900 }],
+      [10_250, { hop: 1.5, lasts: 600, clip: "Hit_A", says: "!!" }],
+      [11_000, { face: "right", says: "#!", lasts: 700 }],
+      [11_800, run(OUT, 1700)],
+    ),
+    ...does(
+      "orc",
+      [700, walk(1.4, 2300)],
+      [3100, { face: "front", says: "…", lasts: 600 }],
+      [4200, { hop: 1.2, lasts: 520, clip: "Hit_A", says: "!" }],
+      [4900, { face: "right", says: "?", lasts: 700 }],
+      [6200, { hop: 1.4, lasts: 560, clip: "Hit_A", says: "!!" }],
+      [6900, run(OUT, 1300)],
+    ),
+    ...does(
+      "imp",
+      [7300, walk(0.4, 1900)],
+      [9300, { face: "left", says: "?", lasts: 600 }],
+      [9950, { face: "left", ...pokes }],
+      [10_800, { face: "front", ...cheers, says: "♥", lasts: 800 }],
+      [11_650, run(OUT, 1400)],
+    ),
+    ...[4150, 6150, 10_200].map((at) => ({ at, who: "doll", hop: 0.25, lasts: 260 })),
+    // Nobody else gets it any more
+    { at: 11_975, who: "doll", to: OUT, lasts: 1525, high: 0.7 },
+  ],
+};
+
+// It belongs to whoever has touched it last. It would like to have a say in this
+const mine: SkitDef = {
+  id: "mine",
+  lasts: 14_200,
+  still: 5250,
+  cast: {
+    grey: { thing: "totem", at: 0, high: 9, later: true },
+    round: { thing: "totem-left", at: 0, later: true },
+    square: { thing: "totem-right", at: 0, later: true },
+    knight: unit("humans.swordsman.3", -OUT),
+    orc: unit("orcs.brawler", OUT),
+  },
+  cues: [
+    ...drops("grey", 200),
+    ...does(
+      "knight",
+      [400, walk(-1.3, 2300)],
+      [2900, { face: "right", ...pokes }],
+      [3600, { face: "front", ...cheers, says: "♥", lasts: 800 }],
+      [5100, { face: "right", says: "?!", lasts: 600 }],
+      [5900, { face: "right", ...pokes }],
+      [7000, { face: "right", ...pokes, lasts: 450 }],
+      [7900, { face: "right", ...pokes, lasts: 400 }],
+      [9000, { face: "right", says: "?", lasts: 800 }],
+      [11_300, { says: "…", lasts: 900 }],
+      [12_400, walk(-OUT, 1700)],
+    ),
+    ...does(
+      "orc",
+      [900, walk(1.3, 2600)],
+      [3700, { face: "left", says: "#!", lasts: 600 }],
+      [4450, { face: "left", ...pokes }],
+      [5100, { face: "front", ...cheers, says: "♥", lasts: 700 }],
+      [6450, { face: "left", ...pokes, lasts: 500 }],
+      [7450, { face: "left", ...pokes, lasts: 420 }],
+      [9000, { face: "left", says: "?", lasts: 800 }],
+      [11_300, { says: "…", lasts: 900 }],
+      [12_400, walk(OUT, 1700)],
+    ),
+    ...becomes(3200, "grey", "round"),
+    ...becomes(4750, "round", "square"),
+    ...becomes(6200, "square", "round"),
+    ...becomes(6700, "round", "square"),
+    ...becomes(7250, "square", "round"),
+    ...becomes(7650, "round", "square"),
+    ...becomes(8100, "square", "grey"),
+    // Enough of it
+    { at: 8300, who: "grey", shakes: 0.4, puff: "step" },
+    { at: 9900, who: "grey", hop: 0.6, lasts: 350 },
+    { at: 10_300, who: "grey", high: 9, lasts: 900, puff: cloud(10) },
+    { at: 11_250, who: "grey", leaves: true },
+  ],
+};
+
+export const thingSkits: readonly SkitDef[] = [potato, trade, slow, vanish, needle, mine];
