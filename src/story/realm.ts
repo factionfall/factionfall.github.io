@@ -10,6 +10,11 @@ export type RealmDef = {
   readonly columns: readonly string[];
   // Ids of terrain, all of them at height 0
   readonly map: Pick<MapDef, "legend" | "rows">;
+  // Between two hexes that follow each other on a way a step costs half, whatever grows there. `like`: the terrain it looks like
+  readonly roads?: {
+    readonly like: string;
+    readonly ways: readonly (readonly (readonly [column: number, row: number])[])[];
+  };
   // How far an army sees, and how far it gets in a round
   readonly sight: number;
   readonly march: number;

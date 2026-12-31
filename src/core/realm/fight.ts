@@ -153,7 +153,7 @@ export function survivorsOf(rules: Rules, band: Band, leader: string, battle: Ba
       const back = battle.winner === "attacker" || fallen % 2 === 0;
       return back ? [{ unit, health: Math.ceil((full * RISEN) / 100) }] : [];
     }),
-    moves: 0,
+    ...{ moves: 0, half: false },
   };
 }
 
@@ -172,11 +172,12 @@ export function afterPlace(
   if (!band || !place) return state;
   const left = survivorsOf(rules, band, leader, battle);
   if (battle.winner !== "attacker") return retreat(rules, def, state, left);
-  const beaten = { ...state, raided: state.raided.filter((id) => id !== place.id) };
+  const owners = { ...state.owners, ...(state.held.includes(place.id) && { [place.id]: band.faction }) };
+  const beaten = { ...state, owners, raided: state.raided.filter((id) => id !== place.id) };
   // As if nobody had ever been there: whatever is to be had goes to whoever walks in
   const free = { ...def, places: def.places.map((one) => (one === place ? withoutGuards(one) : one)) };
   const moved = explore(def, changeBand(beaten, person, { ...left, hex }), [hex]);
-  return enter(free, moved, hex).state;
+  return enter(free, moved, hex, band.faction).state;
 }
 
 const withoutGuards = <T extends { readonly guards?: GuardsDef }>({ guards: _, ...rest }: T) => rest;

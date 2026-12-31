@@ -1896,6 +1896,39 @@ select {
   stroke: #ffffff0d;
 }
 
+.realm-ground path.owned {
+  fill: color-mix(in srgb, var(--faction) 38%, transparent);
+  stroke: var(--faction);
+  stroke-width: 5;
+}
+
+/* Within reach */
+.realm-ground.painted .near > path:first-child {
+  fill: #ffffff2e;
+}
+
+.realm-ground path.road,
+.realm-ground path.route {
+  fill: none;
+  stroke: #8a7350;
+  stroke-width: 12;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.realm-ground path.route {
+  stroke: var(--highlight);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 1 14;
+}
+
+.realm-ground path.under {
+  stroke: #10151fcc;
+  stroke-width: 14;
+  stroke-dasharray: none;
+}
+
 .realm-ground .dark {
   fill: color-mix(in srgb, var(--background) 80%, #000);
 }
@@ -1939,7 +1972,7 @@ select {
   padding: 0;
   border: 2px solid var(--faction, #f6f1e4);
   border-radius: 28%;
-  background: color-mix(in srgb, var(--faction, #6b7280) 45%, #10151f);
+  background: color-mix(in srgb, var(--faction, #6b7280) 78%, #10151f);
   color: #fff;
   font: inherit;
   transform: translate(-50%, -50%);
@@ -1953,9 +1986,65 @@ select {
   fill: #fff;
 }
 
+/* Not (yet) of the player: only the border says whose it is */
 .realm-mark.free,
 .realm-mark.host {
   border-style: dashed;
+  background: #333b4a;
+}
+
+.realm-mark .chances {
+  position: absolute;
+  top: -0.45rem;
+  left: -0.45rem;
+  display: flex;
+  border-radius: 0.6rem;
+  background: var(--accent);
+}
+
+.realm-mark .chances svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: var(--surface);
+}
+
+.pips {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.pips i {
+  width: 0.55rem;
+  height: 0.4rem;
+  border: 1px solid #10151f;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--highlight) var(--full), #4a5365 0);
+}
+
+.realm-mark .pips {
+  position: absolute;
+  top: -0.35rem;
+  left: 50%;
+  gap: 1px;
+  transform: translateX(-50%);
+}
+
+.realm-steps p {
+  margin: 0.25rem 0;
+}
+
+.realm-steps .pips {
+  margin-right: 0.5rem;
+}
+
+.realm-steps .pips i {
+  width: 1.2rem;
+  height: 0.7rem;
+}
+
+.realm-open h3,
+.realm-open p {
+  margin: 0 0 0.4rem;
 }
 
 /* Somebody can stand on a settlement: both have to be seen, and touched */

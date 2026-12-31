@@ -13,8 +13,10 @@ export type Band = {
   readonly person: string;
   readonly faction: string;
   readonly hex: Hex;
-  /** Points left for this round. */
+  /** Steps left for this round. */
   readonly moves: number;
+  /** And half a step more, as roads leave it over. Missing in older saves = no. */
+  readonly half?: boolean;
   /** Of the leader, in percent: they can become something else on the way. */
   readonly health: number;
   /** Without the leader. */
@@ -44,6 +46,8 @@ export type RealmState = {
   readonly settlements: readonly Settlement[];
   /** Places that belong to the player, or are used up. */
   readonly held: readonly string[];
+  /** By place: the people whose army took it. Missing in older saves, see `ownerOf`. */
+  readonly owners?: Readonly<Record<string, string>>;
   /** Places that the enemy has taken back, and holds. */
   readonly raided: readonly string[];
   readonly explored: readonly HexKey[];
@@ -57,6 +61,38 @@ export function landOf(def: RealmDef): FieldMap {
   maps.set(def, land);
   return land;
 }
+
+const roads = new WeakMap<RealmDef, ReadonlySet<string>>();
+const link = (from: Hex, to: Hex) => `${hexKey(from)} ${hexKey(to)}`;
+
+/** Whether a road leads from one hex to the one beside it. */
+export function isRoad(def: RealmDef, from: Hex, to: Hex): boolean {
+  let links = roads.get(def);
+  if (!links) {
+    links = new Set(
+      (def.roads?.ways ?? []).flatMap((way) =>
+        way.slice(1).flatMap(([column, row], index) => {
+          const [before = [column, row]] = [way[index]];
+          const [a, b] = [fromOffset(...before), fromOffset(column, row)];
+          return [link(a, b), link(b, a)];
+        }),
+      ),
+    );
+    roads.set(def, links);
+  }
+  return links.has(link(from, to));
+}
+
+/** What an army has left, in half steps: everything is counted in whole numbers. */
+export const halvesOf = ({ moves, half }: Pick<Band, "moves" | "half">): number => 2 * moves + (half ? 1 : 0);
+export const leftOver = (halves: number): Required<Pick<Band, "moves" | "half">> => ({
+  moves: Math.floor(halves / 2),
+  half: halves % 2 === 1,
+});
+
+/** The people in whose colours a place stands that belongs to the player. */
+export const ownerOf = ({ owners, settlements }: RealmState, place: string): string =>
+  owners?.[place] ?? settlements[0]?.faction ?? "";
 
 export const spotOf = ({ column, row }: { readonly column: number; readonly row: number }): Hex =>
   fromOffset(column, row);

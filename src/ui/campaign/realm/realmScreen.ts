@@ -2,16 +2,18 @@
 // here, and each step is handed on at once, to be kept.
 import type { CampaignState } from "../../../core/campaign.ts";
 import type { Raid } from "../../../core/campaignBattle.ts";
-import { distance, type Hex, hexFrom, hexKey, sameHex } from "../../../core/hex.ts";
-import { foesOf, marchTo, reachOf } from "../../../core/realm/march.ts";
+import { distance, type Hex, hexKey, sameHex } from "../../../core/hex.ts";
+import { foesOf, marchTo, nearestTo, reachOf, routeTo } from "../../../core/realm/march.ts";
 import { endRound } from "../../../core/realm/round.ts";
-import { build, dismiss, found, hire, train } from "../../../core/realm/settle.ts";
+import { build, chancesOf, dismiss, found, hire, train } from "../../../core/realm/settle.ts";
 import {
   type Band,
   bandOf,
   guardsOf,
+  halvesOf,
   hostOn,
-  incomeOf,
+  isGuarded,
+  landOf,
   placeOn,
   type RealmState,
   settlementOn,
@@ -26,11 +28,20 @@ import { button, sureButton } from "../../button.ts";
 import { el } from "../../el.ts";
 import { fold } from "../../fold.ts";
 import { storyHash } from "../../route.ts";
-import { signedText } from "../../world/worldEventText.ts";
 import type { UnitPicture } from "../../world/worldInfo.ts";
-import { armyCard, settlementCard, type Told } from "./realmCards.ts";
+import { armyCard, marchCard, settlementCard, type Told } from "./realmCards.ts";
+import { coming, goal, purse } from "./realmGoal.ts";
 import { lookAt, realmMap } from "./realmMap.ts";
-import { foundText, newsText, oddsText, priceText, settlementName, unitsText } from "./realmText.ts";
+import {
+  chancesText,
+  foundText,
+  newsText,
+  oddsText,
+  priceText,
+  settlementName,
+  stepsText,
+  unitsText,
+} from "./realmText.ts";
 
 export type OnRealm = {
   readonly leaderOf: (band: Band) => Leader;
@@ -71,6 +82,7 @@ export function realmScreen(
   let realm = state.realm;
   let chosen: Hex | null = null;
   let messages = on.news;
+  let walked: readonly Hex[] | null = null;
   if (!chosenBand || !bandOf(realm, chosenBand)) chosenBand = realm.bands[0]?.person ?? null;
 
   const top = el("header", { class: "realm-top" });
@@ -89,49 +101,17 @@ export function realmScreen(
     draw();
     below.scrollTop = 0;
   };
+  const pick = (person: string) => {
+    chosenBand = person;
+    // A second tap leads into the settlement below
+    choose(null);
+  };
   const go = (band: Band, hex: Hex) => {
     const { state: moved, found: got } = marchTo(story, def, realm, band.person, hex);
     chosen = null;
+    walked = routeTo(story, def, realm, band, hex)?.hexes ?? null;
     step(moved, ...(got ? [foundText(story, got)] : []));
   };
-
-  function goal(): HTMLElement {
-    const left = def.rounds - realm.round + 1;
-    const bar = el("progress", {
-      attrs: {
-        max: def.rounds,
-        value: realm.round - 1,
-        "aria-label": t("realm.round", { round: realm.round, rounds: def.rounds }),
-      },
-    });
-    return el(
-      "div",
-      { class: "realm-goal" },
-      el(
-        "strong",
-        {},
-        (left === 1 ? text(`act.${act.id}.last`) : text(`act.${act.id}.goal`)).replace("{count}", `${left}`),
-      ),
-      bar,
-    );
-  }
-
-  function purse(): HTMLElement {
-    const income = incomeOf(def, realm);
-    return el(
-      "ul",
-      { class: "realm-purse" },
-      ...Object.keys(def.purse).map((id) =>
-        el(
-          "li",
-          {},
-          `${text(`resource.${id}`)} `,
-          el("strong", {}, `${realm.purse[id] ?? 0}`),
-          el("span", { class: "muted" }, ` ${signedText(income[id] ?? 0)}`),
-        ),
-      ),
-    );
-  }
 
   const endButton = () => {
     const end = () => {
@@ -157,7 +137,10 @@ export function realmScreen(
         }),
       );
     if (place?.income) about.push(t("realm.income", { amounts: priceText(story, place.income) }));
-    const title = host ? text(`settlement.${host.id}`) : place ? text(`place.${place.id}`) : "";
+    const terrain = landOf(def).get(hexKey(hex))?.terrain;
+    const title = host
+      ? text(`settlement.${host.id}`)
+      : text(place && (guards || place.income) ? `place.${place.id}` : `terrain.${terrain}`);
     const actions: Node[] = [];
     if (band && (host || guards)) {
       const { name } = on.leaderOf(band);
@@ -171,13 +154,20 @@ export function realmScreen(
             "primary",
           ),
         );
-      else actions.push(...approach(band, hex, name));
+      else {
+        const near = nearTo(band, hex);
+        if (near) {
+          about.push(routeText(band, near));
+          actions.push(button(t("realm.approach", { name }), () => go(band, near), "primary"));
+        } else about.push(t(distance(band.hex, hex) === 1 ? "realm.tired" : "realm.tooFar", { name }));
+      }
     } else if (band && !sameHex(band.hex, hex)) {
-      if (reachOf(story, def, realm, band).has(hexKey(hex)))
+      if (reachOf(story, def, realm, band).has(hexKey(hex))) {
+        about.push(routeText(band, hex));
         actions.push(
           button(t("realm.goHere", { name: on.leaderOf(band).name }), () => go(band, hex), "primary"),
         );
-      else about.push(t("realm.tooFar", { name: on.leaderOf(band).name }));
+      } else about.push(t("realm.tooFar", { name: on.leaderOf(band).name }));
     }
     return el(
       "section",
@@ -188,21 +178,44 @@ export function realmScreen(
     );
   }
 
-  /** As near as possible, and with a step left for the attack if there is one. */
-  function approach(band: Band, hex: Hex, name: string): Node[] {
-    if (distance(band.hex, hex) === 1) return [el("p", { class: "muted" }, t("realm.tired", { name }))];
-    const near = [...reachOf(story, def, realm, band)]
-      .map(hexFrom)
-      .filter((one) => distance(one, hex) < distance(band.hex, hex))
-      .map((one) => ({ one, after: marchTo(story, def, realm, band.person, one).state }))
-      .map(({ one, after }) => ({ one, moves: bandOf(after, band.person)?.moves ?? 0 }))
-      .sort((a, b) => distance(a.one, hex) - distance(b.one, hex) || b.moves - a.moves)[0];
-    if (!near) return [el("p", { class: "muted" }, t("realm.tooFar", { name }))];
-    const closer = () => {
-      const { state: moved, found: got } = marchTo(story, def, realm, band.person, near.one);
-      step(moved, ...(got ? [foundText(story, got)] : []));
-    };
-    return [button(t("realm.approach", { name }), closer, "primary")];
+  const nearTo = (band: Band, hex: Hex) => nearestTo(story, def, realm, band, hex);
+
+  function routeText(band: Band, to: Hex): string {
+    const cost = routeTo(story, def, realm, band, to)?.cost ?? 0;
+    return t("realm.route", { steps: stepsText(cost), left: stepsText(halvesOf(band) - cost) });
+  }
+
+  /** The way to what was chosen, or as near to it as the army gets. */
+  function routeFor(band: Band, hex: Hex): readonly Hex[] | null {
+    const guarded = hostOn(def, realm, hex) || isGuarded(def, realm, hex);
+    const to = guarded ? nearTo(band, hex) : hex;
+    return (to && routeTo(story, def, realm, band, to)?.hexes) ?? null;
+  }
+
+  /** Who has steps left and where something can be done: each one leads there. */
+  function open(band: Band | null): HTMLElement {
+    const homes = realm.settlements.flatMap((home) => {
+      const chances = chancesOf(story, def, realm, home);
+      const what = `${settlementName(story, home)}: ${chancesText(chances)}`;
+      return chances.length > 0 ? [button(what, () => choose(home.hex))] : [];
+    });
+    const armies = realm.bands
+      .filter((one) => one.person !== band?.person && halvesOf(one) > 0)
+      .map((one) =>
+        button(
+          `${on.leaderOf(one).name}: ${t("realm.steps", { steps: stepsText(halvesOf(one)), march: def.march })}`,
+          () => pick(one.person),
+        ),
+      );
+    const idle = homes.length + armies.length === 0 && (!band || halvesOf(band) === 0);
+    return el(
+      "div",
+      { class: "realm-open" },
+      ...(idle ? [el("p", {}, t("realm.done"))] : []),
+      ...(homes.length + armies.length > 0
+        ? [el("h3", {}, t("realm.open")), el("div", { class: "realm-row" }, ...homes, ...armies)]
+        : []),
+    );
   }
 
   function card(band: Band | null): HTMLElement[] {
@@ -224,17 +237,7 @@ export function realmScreen(
     if (chosen) return [foeCard(chosen, band)];
     if (!band) return [];
     const { person } = band;
-    const under = settlementOn(realm, band.hex);
     return [
-      ...(under
-        ? [
-            button(
-              t("realm.toSettlement", { settlement: settlementName(story, under) }),
-              () => choose(under.hex),
-              "primary",
-            ),
-          ]
-        : []),
       armyCard(told, band, on.leaderOf(band), {
         onTrain: (index, to) => step(train(story, def, realm, person, index, to)),
         onDismiss: (index) => step(dismiss(realm, person, index)),
@@ -244,26 +247,6 @@ export function realmScreen(
         },
       }),
     ];
-  }
-
-  function coming(): HTMLElement {
-    const chapters = def.columns.flatMap((id) => act.chapters.find((one) => one.id === id) ?? []);
-    return fold(
-      "realm-coming",
-      el("summary", {}, t("realm.coming")),
-      ...chapters.map(({ id, battle }) =>
-        el(
-          "p",
-          {},
-          el("strong", {}, `${text(`chapter.${id}`)}: `),
-          unitsText(
-            story,
-            battle.defender.squads.map(({ unit }) => unit),
-          ),
-        ),
-      ),
-      el("p", { class: "muted" }, t("realm.comingAdvice")),
-    );
   }
 
   let looked: string | null = null;
@@ -277,19 +260,19 @@ export function realmScreen(
         { class: "button", attrs: { href: storyHash(story.id), "aria-label": t("campaign.back") } },
         "←",
       ),
-      goal(),
-      purse(),
+      goal(story, act, realm),
+      purse(story, def, realm),
       endButton(),
     );
-    const map = realmMap(story, def, { realm, band, chosen }, picture, painting, on.leaderOf, {
-      onGo: (hex) => band && go(band, hex),
+    const route = band && chosen && routeFor(band, chosen);
+    const faces = { picture, painting, leaderOf: on.leaderOf };
+    const map = realmMap(story, def, { realm, band, chosen, route, walked }, faces, {
+      // The first tap shows the way, the second one goes it
+      onGo: (hex) => band && (chosen && sameHex(chosen, hex) ? go(band, hex) : choose(hex)),
       onChoose: choose,
-      onBand: (person) => {
-        chosenBand = person;
-        // A second tap leads into the settlement below
-        choose(null);
-      },
+      onBand: pick,
     });
+    walked = null;
     middle.replaceChildren(map);
     map.scrollLeft = left;
     map.scrollTop = up;
@@ -309,6 +292,7 @@ export function realmScreen(
           ]
         : []),
       ...(chosen ? [button(t("realm.toArmy"), () => choose(null), "quiet")] : []),
+      ...(!chosen && band ? [marchCard({ story, def, realm, picture }, band, on.leaderOf(band).name)] : []),
       ...(!chosen && on.easier
         ? [
             button(
@@ -319,6 +303,7 @@ export function realmScreen(
           ]
         : []),
       ...(!chosen && on.onListen ? [button(t("campaign.listen"), on.onListen)] : []),
+      ...(chosen ? [] : [open(band)]),
       ...card(band),
       ...(chosen
         ? []
@@ -332,11 +317,11 @@ export function realmScreen(
                   ),
                 ]
               : []),
-            coming(),
+            coming(story, act),
             fold(
               "realm-help",
               el("summary", {}, t("realm.help")),
-              ...(["build", "march", "battle", "people"] as const).map((id) =>
+              ...(["march", "places", "build", "battle", "people"] as const).map((id) =>
                 el("p", {}, t(`realm.help.${id}`)),
               ),
             ),

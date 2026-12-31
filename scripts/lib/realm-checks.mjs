@@ -1,5 +1,5 @@
 // Checks of an act in which armies are raised (src/story/realm.ts): whether everything it names is there, and whether it can be reached.
-import { fromOffset, hexKey, neighbours } from "../../src/core/hex.ts";
+import { distance, fromOffset, hexKey, neighbours } from "../../src/core/hex.ts";
 import { lineUp } from "../../src/core/realm/fight.ts";
 import { landOf, spotOf } from "../../src/core/realm/state.ts";
 
@@ -55,6 +55,15 @@ export function checkRealm(campaign, { id, chapters, realm }, pack, checkBattle)
       reached.add(hexKey(next));
       queue.push(next);
     }
+  const { like, ways } = realm.roads ?? { ways: [] };
+  if (realm.roads && !terrain.has(like)) problems.push(`${at}.roads: unknown terrain "${like}"`);
+  for (const way of ways)
+    way.forEach(([column, row], index) => {
+      const hex = fromOffset(column, row);
+      if (!reached.has(hexKey(hex))) problems.push(`${at}.roads: nobody can walk on ${column},${row}`);
+      if (index > 0 && distance(fromOffset(...way[index - 1]), hex) !== 1)
+        problems.push(`${at}.roads: a gap before ${column},${row}`);
+    });
   const spots = new Set();
   for (const { id: place, column, row } of [...realm.settlements, ...realm.places]) {
     const key = hexKey(fromOffset(column, row));

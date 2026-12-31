@@ -20,11 +20,12 @@ import {
   raidBattle,
 } from "../../src/core/campaignBattle.ts";
 import { fromOffset, hexKey } from "../../src/core/hex.ts";
-import { foesOf, marchTo, reachOf } from "../../src/core/realm/march.ts";
+import { foesOf, marchTo, nearestTo, reachOf, routeTo } from "../../src/core/realm/march.ts";
 import { endRound } from "../../src/core/realm/round.ts";
 import {
   build,
   buildRefusal,
+  chancesOf,
   found,
   foundRefusal,
   hire,
@@ -33,7 +34,8 @@ import {
   train,
   trainingFor,
 } from "../../src/core/realm/settle.ts";
-import { bandOf, incomeOf, isDue, type RealmState } from "../../src/core/realm/state.ts";
+import { readRealm } from "../../src/core/realm/start.ts";
+import { bandOf, incomeOf, isDue, landOf, ownerOf, type RealmState } from "../../src/core/realm/state.ts";
 import type { CampaignDef, ChapterDef } from "../../src/story/campaign.ts";
 import type { RealmDef } from "../../src/story/realm.ts";
 import mini from "../fixtures/stories/mini/story.ts";
@@ -271,4 +273,65 @@ test("a stored map comes back, and without one the visits are made anew", () => 
   assert.equal(nowIn(def, past ?? begun)?.act, "after");
   assert.equal(bandsFor(mini, def, past ?? begun)[0]?.squads.length, 2);
   assert.equal(realmActOf(def)?.id, "camp");
+});
+
+test("along a road a step costs half, over whatever ground, and only from one hex of it to the next", () => {
+  const roads = {
+    like: "deck",
+    ways: [
+      [
+        [0, 0],
+        [0, 1],
+        [1, 1],
+        [2, 1],
+      ],
+    ],
+  } as const;
+  const paved: RealmDef = { ...map, roads };
+  const seen = { ...realm, explored: [...landOf(map).keys()] };
+  const ada = bandOf(seen, "ada") ?? assert.fail();
+  assert.equal(routeTo(mini, paved, seen, ada, at(2, 1))?.cost, 3);
+  const { state } = marchTo(mini, paved, seen, "ada", at(2, 1));
+  const after = bandOf(state, "ada") ?? assert.fail();
+  assert.deepEqual([after.moves, after.half], [1, true]);
+  // Half a step is enough for the road, for nothing else, and for an attack
+  const tired = { ...after, moves: 0, half: true };
+  const last = { ...state, bands: [tired] };
+  assert.deepEqual([...reachOf(mini, paved, last, tired)], [hexKey(at(1, 1))]);
+  assert.equal(foesOf(paved, last, { ...tired, hex: at(1, 2) }).length, 1);
+  assert.deepEqual(bandOf(endRound(mini, paved, last).state, "ada")?.half, false);
+  // As it is kept, and as older versions have kept it
+  const leaders = { ada: "amber", ben: "violet" };
+  assert.deepEqual(readRealm(mini, paved, leaders, JSON.parse(JSON.stringify(state))), state);
+  const { owners: _, ...old } = realm;
+  assert.deepEqual(readRealm(mini, paved, leaders, old), realm);
+});
+
+test("a place stands in the colours of whoever took it", () => {
+  const taken = marchTo(mini, map, realm, "ada", at(1, 0)).state;
+  assert.equal(ownerOf(taken, "yard"), "amber");
+  const { owners: _, ...old } = taken;
+  assert.equal(ownerOf(old, "yard"), "amber");
+  assert.equal(ownerOf({ ...taken, owners: { yard: "violet" } }, "yard"), "violet");
+});
+
+test("a settlement says what can still be done there in this round", () => {
+  const home = (state: RealmState) => state.settlements[0] ?? assert.fail();
+  const chances = (state: RealmState) => chancesOf(mini, map, state, home(state));
+  assert.deepEqual(chances(realm), ["build"]);
+  assert.deepEqual(chances({ ...realm, purse: { credits: 0, parts: 0 } }), []);
+  const built = build(map, realm, "home", "hall");
+  assert.deepEqual(chances(built), []);
+  const stands = later(built, 1);
+  assert.deepEqual(chances(stands), ["build", "hire"]);
+  assert.deepEqual(chances(hire(mini, map, stands, "home", "welder")), ["build"]);
+});
+
+test("towards guards an army comes as near as it can and saves its steps", () => {
+  const seen = { ...realm, explored: [...landOf(map).keys()] };
+  const ada = bandOf(seen, "ada") ?? assert.fail();
+  const near = nearestTo(mini, map, seen, ada, at(4, 0)) ?? assert.fail();
+  assert.deepEqual(near, at(3, 0));
+  const there = marchTo(mini, map, seen, "ada", near).state;
+  assert.equal(nearestTo(mini, map, there, bandOf(there, "ada") ?? ada, at(4, 0)), null);
 });

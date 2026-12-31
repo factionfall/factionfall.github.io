@@ -162,7 +162,7 @@ export function openCampaign(
       act,
       { ...state, realm },
       picture,
-      models?.land(landOf(act.realm)) ?? null,
+      models?.land(landOf(act.realm), act.realm.roads) ?? null,
       {
         leaderOf: ({ person }) => ({
           name: storyText(story.texts, `person.${person}`),

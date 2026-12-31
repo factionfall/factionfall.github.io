@@ -1,7 +1,7 @@
 // Settlements: what is built there, whom they send, who learns something, and where a new one can be.
 import type { RealmDef } from "../../story/realm.ts";
 import type { Amounts } from "../../story/types.ts";
-import { distance } from "../hex.ts";
+import { distance, sameHex } from "../hex.ts";
 import { type Rules, unitDef } from "../rules.ts";
 import {
   type Band,
@@ -165,5 +165,22 @@ export function found(def: RealmDef, state: RealmState, person: string): RealmSt
     ...{ built: [], site: null, hired: false },
   };
   const paid = earn(state, def.founding.cost, -1);
-  return changeBand({ ...paid, settlements: [...paid.settlements, home] }, person, { moves: 0 });
+  return changeBand({ ...paid, settlements: [...paid.settlements, home] }, person, { moves: 0, half: false });
+}
+
+export type Chance = "build" | "hire" | "train";
+
+/** What can be done there right now and is paid for: for whoever would forget it before the round ends. */
+export function chancesOf(rules: Rules, def: RealmDef, state: RealmState, home: Settlement): Chance[] {
+  const guest = state.bands.find(({ hex }) => sameHex(hex, home.hex));
+  const learns = (squad: BandSquad) => {
+    const training = guest && trainingFor(rules, def, state, guest, squad);
+    return training != null && canPay(state.purse, training.price);
+  };
+  const open: Readonly<Record<Chance, boolean>> = {
+    build: def.structures.some(({ id }) => buildRefusal(def, state, home, id) === null),
+    hire: hiresOf(def, home).some(({ price }) => hireRefusal(def, state, home, price) === null),
+    train: guest?.squads.some(learns) ?? false,
+  };
+  return (["build", "hire", "train"] as const).filter((one) => open[one]);
 }

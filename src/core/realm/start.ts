@@ -36,7 +36,7 @@ export function startRealm(rules: Rules, def: RealmDef, leaders: Leaders): Realm
   const settlements = own.map(ownOf);
   const begun: RealmState = {
     ...{ round: 1, purse: def.purse, bands, settlements },
-    ...{ held: [], raided: [], explored: [] },
+    ...{ held: [], owners: {}, raided: [], explored: [] },
   };
   return explore(
     def,
@@ -60,10 +60,11 @@ export function readRealm(rules: Rules, def: RealmDef, leaders: Leaders, stored:
       Object.keys(def.purse).every((id) => isCount(state.purse[id], 0, 99_999)) &&
       state.bands.length > 0 &&
       state.bands.every(
-        ({ person, faction, hex, moves, health, squads }) =>
+        ({ person, faction, hex, moves, half = false, health, squads }) =>
           leaders[person] === faction &&
           onLand(hex) &&
           isCount(moves, 0, def.march) &&
+          typeof half === "boolean" &&
           isCount(health, 1, 100) &&
           squads.length < def.most &&
           squads.every(squad),
@@ -81,7 +82,10 @@ export function readRealm(rules: Rules, def: RealmDef, leaders: Leaders, stored:
       state.explored.every((key) => typeof key === "string");
     if (!right) return null;
     const known = (ids: readonly string[]) => ids.filter((id) => places.has(id));
-    return { ...state, held: known(state.held), raided: known(state.raided) };
+    const owners = Object.fromEntries(
+      Object.entries(state.owners ?? {}).filter(([id, faction]) => places.has(id) && def.people[faction]),
+    );
+    return { ...state, held: known(state.held), owners, raided: known(state.raided) };
   } catch {
     return null;
   }

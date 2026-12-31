@@ -67,6 +67,8 @@ The leaders are **Grolm**, **Halvar**, **Nerith**, **Lord Levy** (*Fürst Zins*)
 Each people keeps one sentence of the last page, and two are enough for Clause to guess the rest. Every decision is between what is **kind** (silent, mended, kept, signed, asked, spared) and what is **true** (told, told, exposed,
 torn, freed, told); the endings ask how often it was which. The demons are the only ones where everybody has to be routed: that is their price.
 
+Roads lead from the well over the three bridges to all six peoples; mines and most sawmills lie beside them.
+
 Then the king's army comes in three columns, one battle each: the **riders** on the road, the **marshal** in the mill field, and **Not one**, where the wall has to be held for seven rounds and the peoples that were won over send help in round 3.
 
 Built, in `stories/arena/campaignRealm.ts` (map, buildings, columns) and `campaignSeals.ts` (visits). Measured with `npm run realm`, AI against AI at "normal", 8 games: when the king comes 9 or 10 places are held, 5 visits done and 30 squads

@@ -1,12 +1,20 @@
 // What the map of an act says in words: names, prices, reasons, and what a morning brought.
 import type { Found } from "../../../core/realm/march.ts";
 import type { News } from "../../../core/realm/round.ts";
-import type { Refusal } from "../../../core/realm/settle.ts";
+import type { Chance, Refusal } from "../../../core/realm/settle.ts";
 import type { Settlement } from "../../../core/realm/state.ts";
 import { storyText, t } from "../../../i18n/i18n.ts";
 import type { Amounts, StoryPack } from "../../../story/types.ts";
 import { unitName } from "../../battle/names.ts";
 import { amountsText } from "../../world/worldEventText.ts";
+
+/** From half steps: "3½". */
+export const stepsText = (halves: number): string =>
+  `${halves === 1 ? "" : Math.floor(halves / 2)}${halves % 2 === 1 ? "½" : ""}`;
+
+/** "build, hire". */
+export const chancesText = (chances: readonly Chance[]): string =>
+  chances.map((one) => t(`realm.chance.${one}`)).join(", ");
 
 export const settlementName = (
   story: StoryPack,

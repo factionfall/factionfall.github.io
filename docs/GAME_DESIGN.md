@@ -538,8 +538,9 @@ An act of a campaign can be a map with a goal (`core/realm/`, data: `ActDef.real
 - **Founding.** An army can found a village of its people on free ground, away from other settlements, for a price.
 - **Exploring.** The map is dark until somebody comes near. Mines and sawmills bring something every round once an army has been there, most have guards. Other finds are taken once.
 - **Peoples to win over.** Their settlements are chapters of the story. Whoever wins one gets the settlement, and often a new army with its leader.
-- **Marching.** An army has a few steps each round. A battle costs what is left of them. Entering or fighting needs no declaration: one tap shows who waits there and how it would go.
+- **Marching.** An army has a few steps each round. A hex costs one, rough ground two, and along a road half a step whatever grows there (`RealmDef.roads`). The map shows how many are left and which hexes are within reach; the first tap on one shows the way, the second one goes it. A battle costs what is left of them. Entering or fighting needs no declaration: one tap shows who waits there and how it would go.
 - **After a battle** the fallen of a victory are back, badly hurt; of a defeat only every second one. The leader is never lost, and a beaten army goes home. Resting in a settlement heals fastest.
+- **Whose it is.** Whatever belongs to the player stands in the colours of the people whose army took it. A settlement carries a sign as long as somebody can build, hire or train there in this round.
 - **Raids.** In rounds that the story names the enemy takes back a place, unless an army stands on it or next to it.
 - **When the enemy is there** its columns come one after the other. For each the player chooses an army, and in between everybody recovers by half. A defeat here is only another try, with an easier level or from round one again on offer.
 

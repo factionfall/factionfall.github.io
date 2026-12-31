@@ -1,13 +1,15 @@
 // The land of a campaign as one still picture, for the map in the menus: the same ground as on the battlefields. Drawn once, then the
 // graphics card is free again.
 import { ACESFilmicToneMapping, OrthographicCamera, Scene, Vector3, WebGLRenderer } from "three";
-import { hexKey, neighbours } from "../core/hex.ts";
+import { fromOffset, hexKey, neighbours } from "../core/hex.ts";
 import type { Field, FieldMap } from "../core/map.ts";
+import type { RealmDef } from "../story/realm.ts";
 import type { Theme } from "../story/types.ts";
 import { KEPT } from "./drawings.ts";
 import { floorOf, type Kinds } from "./floor.ts";
 import { Light, plainMood } from "./light.ts";
 import { RADIUS, rim, spaceAt } from "./space.ts";
+import { type Ways, waysOf } from "./ways.ts";
 
 /** Pixels across one hex: enough for a phone with a sharp screen. */
 const SHARP = 128;
@@ -27,11 +29,29 @@ export function widened(land: FieldMap): FieldMap {
   return all as FieldMap;
 }
 
+const TRODDEN = " road";
+
+/** Nothing grows where people walk, or bushes would hide the way. */
+function trodden(land: FieldMap, ways: Ways, theme: Theme): readonly [FieldMap, Theme] {
+  const walked = new Set(ways.flat().map(([column, row]) => hexKey(fromOffset(column, row))));
+  const fields = [...land].map(
+    ([key, field]) =>
+      [key, walked.has(key) ? { ...field, terrain: field.terrain + TRODDEN } : field] as const,
+  );
+  const bare = Object.entries(theme.terrain).map(([id, look]) => [id + TRODDEN, { ...look, grows: [] }]);
+  return [new Map(fields), { ...theme, terrain: { ...theme.terrain, ...Object.fromEntries(bare) } }];
+}
+
 /**
  * Ends exactly where the outermost hexes end. The ground is not foreshortened, so that a drawing from straight above fits over it; only
  * what rises from it leans up the picture.
  */
-export function landPicture(land: FieldMap, theme: Theme, kinds: Kinds): HTMLCanvasElement {
+export function landPicture(
+  land: FieldMap,
+  roads: RealmDef["roads"],
+  theme: Theme,
+  kinds: Kinds,
+): HTMLCanvasElement {
   const corners = [...land.values()].flatMap(({ hex }) => {
     const { x, z } = spaceAt(hex, 0);
     return rim().map(([dx, dz]) => new Vector3(x + dx, 0, z + dz));
@@ -45,7 +65,10 @@ export function landPicture(land: FieldMap, theme: Theme, kinds: Kinds): HTMLCan
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.95;
   const scene = new Scene();
-  scene.add(floorOf(widened(land), theme, kinds, null));
+  const [fields, look] = trodden(widened(land), roads?.ways ?? [], theme);
+  scene.add(floorOf(fields, look, kinds, null));
+  const paved = roads && theme.terrain[roads.like];
+  if (paved) scene.add(waysOf(roads.ways, paved));
   const light = new Light(renderer, scene, corners, plainMood(theme));
   light.set({ ratio: 1, shadows: LARGEST, particles: 0, glow: false, extras: true });
   // Nothing around it, and nothing on it is far away

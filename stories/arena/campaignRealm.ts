@@ -104,6 +104,13 @@ const hires = (
     ]),
   );
 
+/** A way, hex by hex: "column,row column,row". */
+const way = (spots: string): [number, number][] =>
+  spots.split(" ").map((spot) => {
+    const [column = 0, row = 0] = spot.split(",").map(Number);
+    return [column, row];
+  });
+
 /** As many as fit into a town. A village has to choose. */
 const structures = [
   {
@@ -195,6 +202,17 @@ export const twentyRounds = {
       "g0 g0 f0 g0 e0 h0 g0 w0 g0 t0 a0 a0 h0",
       "t0 g0 g0 g0 f0 g0 g0 f0 a0 a0 a0 h0 h0",
       "t0 t0 g0 g0 g0 g0 g0 w0 g0 a0 a0 h0 h0",
+    ],
+  },
+  // From the well to every people, over the three bridges
+  roads: {
+    like: "mud",
+    ways: [
+      way("2,8 2,9 3,9 4,9 5,9 6,9 7,9 8,9 9,9"),
+      way("2,8 2,7 3,6 4,6 5,6 6,6 7,6 8,6 8,5 9,5 10,5 11,5 12,5"),
+      way("6,6 5,5 5,4 4,3 3,3 3,2"),
+      way("4,3 5,3 6,3 7,3 8,3 9,2 10,2 11,2 11,1"),
+      way("11,2 11,3 11,4 11,5"),
     ],
   },
   sight: 2,

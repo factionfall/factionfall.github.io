@@ -60,7 +60,7 @@ function rested(rules: Rules, def: RealmDef, state: RealmState, band: Band): Ban
   const home = settlementOn(state, band.hex);
   const care = home?.built.reduce((sum, id) => sum + (structureOf(def, id).heals ?? 0), 0) ?? 0;
   const percent = home ? def.rest.home + care : def.rest.field;
-  return { ...restored(rules, band, percent), moves: def.march };
+  return { ...restored(rules, band, percent), moves: def.march, half: false };
 }
 
 export const restored = (rules: Rules, band: Band, percent: number): Band => ({

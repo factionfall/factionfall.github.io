@@ -129,7 +129,11 @@ async function tour(name, type, options) {
       await until(`Boolean(document.querySelector(".talk-screen"))`);
       await page.getByRole("button", { name: "Skip" }).click();
       await until(`Boolean(document.querySelector(".realm-map .near"))`);
+      // The first tap shows the way, the second one goes it
       await page.locator(".realm-map .near").nth(4).click({ timeout: 5000 });
+      await until(`Boolean(document.querySelector(".realm-ground .route"))`);
+      await page.locator(".realm-map .near").nth(4).click({ timeout: 5000 });
+      await until(`!document.querySelector(".realm-ground .route")`);
       await page.getByRole("button", { name: "End round" }).click();
       await until(`document.querySelector(".realm-goal progress")?.value === 1`);
       const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);

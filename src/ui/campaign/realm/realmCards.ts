@@ -12,6 +12,7 @@ import {
   type Band,
   type BandSquad,
   canPay,
+  halvesOf,
   type RealmState,
   type Settlement,
 } from "../../../core/realm/state.ts";
@@ -26,7 +27,8 @@ import { el } from "../../el.ts";
 import { fold } from "../../fold.ts";
 import { gains, talentsOf, talentText } from "../../ladder/unitCards.ts";
 import type { UnitPicture } from "../../world/worldInfo.ts";
-import { priceText, refusalText, settlementName } from "./realmText.ts";
+import { pips } from "./realmSigns.ts";
+import { priceText, refusalText, settlementName, stepsText } from "./realmText.ts";
 
 export type Told = {
   readonly story: StoryPack;
@@ -55,6 +57,36 @@ const healthBar = (health: number, full: number): HTMLElement => {
   return el("span", { class: "realm-life" }, bar, t("realm.health", { health, full }));
 };
 
+/** For how many rounds a map explains how armies march. After that it stands in the help. */
+const NEW = 3;
+
+/** Who marches, how far they still get, and what to do about it. */
+export function marchCard({ story, def, realm }: Told, band: Band, name: string): HTMLElement {
+  const left = halvesOf(band);
+  const hint = left === 0 ? "realm.noSteps" : realm.round <= NEW ? "realm.hint" : null;
+  return el(
+    "section",
+    { class: "realm-card realm-steps" },
+    el("h2", {}, t("realm.army", { name })),
+    el(
+      "p",
+      {},
+      pips(band, def.march),
+      el("strong", {}, t("realm.steps", { steps: stepsText(left), march: def.march })),
+    ),
+    ...(hint ? [el("p", { class: "muted" }, t(hint, { name }))] : []),
+    el(
+      "p",
+      { class: "muted" },
+      t("realm.armyFacts", {
+        people: storyText(story.texts, `faction.${band.faction}`),
+        count: band.squads.length + 1,
+        most: def.most,
+      }),
+    ),
+  );
+}
+
 export function armyCard(
   told: Told,
   band: Band,
@@ -76,17 +108,6 @@ export function armyCard(
   return el(
     "section",
     { class: "realm-card" },
-    el("h2", {}, t("realm.army", { name: leader.name })),
-    el(
-      "p",
-      { class: "muted" },
-      t("realm.armyFacts", {
-        people: storyText(story.texts, `faction.${band.faction}`),
-        count: band.squads.length + 1,
-        most: def.most,
-        moves: band.moves,
-      }),
-    ),
     el(
       "div",
       { class: "city-cards" },

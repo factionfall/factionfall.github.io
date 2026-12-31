@@ -1670,7 +1670,17 @@ export const en = {
   "realm.rising": "Learned something: your choice ({count})",
   "realm.map": "Map of the surroundings",
   "realm.army": "{name}'s army",
-  "realm.armyFacts": "{people} · {count} of {most} squads · {moves} steps left",
+  "realm.armyFacts": "{people} · {count} of {most} squads",
+  "realm.steps": "{steps} of {march} steps left",
+  "realm.hint":
+    "{name} can still reach the bright hexes with a dot in this round. One tap shows the way, a second one goes it. A hex on a road costs only ½ step, otherwise 1, on rough ground 2.",
+  "realm.noSteps": "{name} gets no further in this round. After “End round” it goes on.",
+  "realm.route": "Steps to get there: {steps}. Left after that: {left}.",
+  "realm.open": "Still possible in this round",
+  "realm.done": "Everything is done here. End the round.",
+  "realm.chance.build": "build",
+  "realm.chance.hire": "hire",
+  "realm.chance.train": "train",
   "realm.round": "Round {round} of {rounds}",
   "realm.end": "End round",
   "realm.health": "Health {health} of {full}",
@@ -1701,7 +1711,6 @@ export const en = {
   "realm.goHere": "{name} goes here",
   "realm.tooFar": "{name} cannot get any closer in this round.",
   "realm.tired": "{name} is too tired for a battle. Next round it will work again.",
-  "realm.toSettlement": "{settlement}: build and hire",
   "realm.toArmy": "← To the army",
   "realm.coming": "Who comes in the end",
   "realm.comingAdvice":
@@ -1710,7 +1719,9 @@ export const en = {
   "realm.help.build":
     "Tap a settlement to build. Each building brings something else: new fighters, training, timber and ore, or healing. A village has room for 3 buildings, a town for 8. Only one is built at a time.",
   "realm.help.march":
-    "Tap an army and then a hex with a dot. Sawmills and mines bring something each round as soon as one of you has been there. Where there is a number, enemies are waiting.",
+    "Each army has 4 steps in each round, the bars above it show how many are left. A hex on a road costs ½ step, otherwise 1, on rough ground 2. Tap an army, then a hex with a dot: you see the way. With the second tap it goes. A battle uses up all the steps that are left.",
+  "realm.help.places":
+    "Whatever is yours stands in the colours of the people that took it. Sawmills and mines bring something each round as soon as one of you has been there. Where there is a number, enemies are waiting. On an army it says how many squads it has. Small signs on your settlements mean: here you can still build, hire or train.",
   "realm.help.battle":
     "After a victory everybody gets up again, the fallen badly hurt. After a defeat only every second of the fallen comes back. Your settlements are where everybody heals fastest.",
   "realm.help.people":

@@ -1696,7 +1696,17 @@ export const de = {
   "realm.rising": "Dazugelernt: Hier darfst du wählen ({count})",
   "realm.map": "Karte der Umgebung",
   "realm.army": "{name}s Heer",
-  "realm.armyFacts": "{people} · {count} von {most} Trupps · noch {moves} Schritte",
+  "realm.armyFacts": "{people} · {count} von {most} Trupps",
+  "realm.steps": "noch {steps} von {march} Schritten",
+  "realm.hint":
+    "Die hellen Felder mit Punkt erreicht {name} noch in dieser Runde. Einmal tippen zeigt den Weg, noch einmal tippen geht ihn. Auf Wegen kostet ein Feld nur ½ Schritt, sonst 1, in schwerem Gelände 2.",
+  "realm.noSteps": "{name} kommt in dieser Runde nicht mehr weiter. Nach „Runde beenden“ geht es weiter.",
+  "realm.route": "Schritte bis dorthin: {steps}. Danach übrig: {left}.",
+  "realm.open": "Das geht noch in dieser Runde",
+  "realm.done": "Hier ist alles getan. Beende die Runde.",
+  "realm.chance.build": "bauen",
+  "realm.chance.hire": "anwerben",
+  "realm.chance.train": "ausbilden",
   "realm.round": "Runde {round} von {rounds}",
   "realm.end": "Runde beenden",
   "realm.health": "Leben {health} von {full}",
@@ -1727,7 +1737,6 @@ export const de = {
   "realm.goHere": "{name} geht hierher",
   "realm.tooFar": "{name} kommt in dieser Runde nicht näher heran.",
   "realm.tired": "{name} ist zu müde für einen Kampf. Nächste Runde geht es wieder.",
-  "realm.toSettlement": "{settlement}: bauen und anwerben",
   "realm.toArmy": "← Zum Heer",
   "realm.coming": "Wer am Ende kommt",
   "realm.comingAdvice":
@@ -1736,7 +1745,9 @@ export const de = {
   "realm.help.build":
     "Tippe auf eine Siedlung, um zu bauen. Jedes Gebäude bringt etwas anderes: neue Kämpfer, Ausbildung, Holz und Erz oder Heilung. In ein Dorf passen 3 Gebäude, in eine Stadt 8. Es wird immer nur eines gleichzeitig gebaut.",
   "realm.help.march":
-    "Tippe auf ein Heer und dann auf ein Feld mit einem Punkt. Sägewerke und Minen bringen jede Runde etwas, sobald jemand von euch dort war. Wo eine Zahl steht, sitzen Gegner.",
+    "Jedes Heer hat in jeder Runde 4 Schritte, die Striche über ihm zeigen, wie viele noch übrig sind. Ein Feld auf einem Weg kostet ½ Schritt, sonst 1, in schwerem Gelände 2. Tippe auf ein Heer, dann auf ein Feld mit Punkt: Du siehst den Weg. Beim zweiten Tippen zieht es los. Ein Kampf braucht alle Schritte auf, die noch da sind.",
+  "realm.help.places":
+    "Was euch gehört, steht in den Farben des Volkes, das es geholt hat. Sägewerke und Minen bringen jede Runde etwas, sobald jemand von euch dort war. Wo eine Zahl steht, sitzen Gegner. An einem Heer sagt sie, wie viele Trupps es hat. Kleine Zeichen an euren Siedlungen heißen: Hier könnt ihr noch bauen, anwerben oder ausbilden.",
   "realm.help.battle":
     "Nach einem Sieg stehen alle wieder auf, die Gefallenen schwer verletzt. Nach einer Niederlage kommt nur jeder zweite Gefallene zurück. In euren Siedlungen heilt man am schnellsten.",
   "realm.help.people":

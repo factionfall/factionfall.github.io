@@ -1,12 +1,15 @@
 // The map on which armies are raised: the ground as a drawing, and everything that stands on it as buttons.
 import { type Hex, type HexKey, hexFrom, hexKey, neighbours, toOffset } from "../../../core/hex.ts";
 import { reachOf } from "../../../core/realm/march.ts";
+import { chancesOf } from "../../../core/realm/settle.ts";
 import {
   type Band,
   guardsOf,
+  halvesOf,
   hostOn,
   isExplored,
   landOf,
+  ownerOf,
   placeOn,
   type RealmState,
   spotOf,
@@ -16,7 +19,8 @@ import type { RealmDef } from "../../../story/realm.ts";
 import type { StoryPack } from "../../../story/types.ts";
 import { el } from "../../el.ts";
 import type { UnitPicture } from "../../world/worldInfo.ts";
-import { settlementName } from "./realmText.ts";
+import { pips, sign, svg } from "./realmSigns.ts";
+import { chancesText, settlementName, stepsText } from "./realmText.ts";
 
 /** Of one hex, in units of the drawing. */
 const WIDE = 60;
@@ -28,34 +32,25 @@ const GROWTH: Readonly<Record<string, string>> = {
   stones: "M-20 12l12-20 8 12 6-8 14 16z",
   ripples: "M-18-4q6-6 12 0t12 0 12 0M-18 8q6-6 12 0t12 0 12 0",
 };
-/** What stands somewhere, around the middle of 48 × 48. */
-const SIGNS = {
-  town: "M-18 16V-6l6-6 6 6v-10l6-7 6 7v10l6-6 6 6v22H4V6h-8v10z",
-  village: "M-16 16V0L-6-10 4 0v16zM6 16V4h-1l6-7 7 7v12z",
-  mine: "M-18 16L-4-10 0-4l5-9 13 29H7V8a7 7 0 0 0-14 0v8z",
-  sawmill:
-    "M0-14l3 5 6-2 1 6 6 2-3 5 5 4-5 4 3 5H-16l3-5-5-4 5-4-3-5 6-2 1-6 6 2zM0-2a6 6 0 1 0 0 12A6 6 0 0 0 0-2z",
-  store: "M-15-8h30v7h-12v5h-6v-5h-12zM-15 2h9v5H6V2h9v13h-30z",
-} as const;
-
 export type Shown = {
   readonly realm: RealmState;
   readonly band: Band | null;
   /** What the card below is about. */
   readonly chosen: Hex | null;
+  /** Where the army would go now, from where it stands. */
+  readonly route: readonly Hex[] | null;
+  /** The way it has just come. */
+  readonly walked: readonly Hex[] | null;
+};
+export type Faces = {
+  readonly picture: UnitPicture;
+  /** Of the whole land from above, as large as the map. Null: it is drawn here, plainly. */
+  readonly painting: HTMLElement | null;
+  readonly leaderOf: (band: Band) => { readonly name: string; readonly unit: string };
 };
 
-const svg = (name: string, attrs: Readonly<Record<string, string | number>>): SVGElement => {
-  const element = document.createElementNS("http://www.w3.org/2000/svg", name);
-  for (const [key, value] of Object.entries(attrs)) element.setAttribute(key, `${value}`);
-  return element;
-};
-
-export function sign(kind: keyof typeof SIGNS): SVGElement {
-  const element = svg("svg", { viewBox: "-24 -24 48 48", "aria-hidden": "true" });
-  element.append(svg("path", { d: SIGNS[kind], "fill-rule": "evenodd" }));
-  return element;
-}
+/** Milliseconds from one hex to the next. */
+const PACE = 170;
 
 const middleOf = (hex: Hex) => {
   const { column, row } = toOffset(hex);
@@ -82,11 +77,8 @@ function darkOver(seen: readonly Hex[], outline: string): SVGElement[] {
 export function realmMap(
   story: StoryPack,
   def: RealmDef,
-  { realm, band, chosen }: Shown,
-  picture: UnitPicture,
-  /** Of the whole land from above, as large as the map. Null: it is drawn here, plainly. */
-  painting: HTMLElement | null,
-  leaderOf: (band: Band) => { readonly name: string; readonly unit: string },
+  { realm, band, chosen, route, walked }: Shown,
+  { picture, painting, leaderOf }: Faces,
   on: {
     readonly onGo: (hex: Hex) => void;
     readonly onChoose: (hex: Hex) => void;
@@ -109,6 +101,13 @@ export function realmMap(
     const beyond = seen.flatMap(neighbours).filter((hex) => !land.has(hexKey(hex)));
     ground.append(...darkOver([...seen, ...beyond], outline));
   }
+  const colourOf = (faction: string) => story.look.theme.factions[faction]?.colour ?? "";
+  const owned = new Map<HexKey, string>([
+    ...realm.settlements.map(({ hex, faction }) => [hexKey(hex), faction] as const),
+    ...def.places
+      .filter((place) => place.income && realm.held.includes(place.id) && !guardsOf(def, realm, place))
+      .map((place) => [hexKey(spotOf(place)), ownerOf(realm, place.id)] as const),
+  ]);
   const goTo = (key: HexKey) => on.onGo(hexFrom(key));
   for (const [key, { hex, terrain }] of land) {
     const { x, y } = middleOf(hex);
@@ -126,6 +125,12 @@ export function realmMap(
           fill: look.texture === "ripples" ? "none" : look.line,
         }),
       );
+    const owner = owned.get(key);
+    if (owner) {
+      const area = svg("path", { d: outline, class: "owned", transform: "scale(0.93)" });
+      area.style.setProperty("--faction", colourOf(owner));
+      field.append(area);
+    }
     if (reach.has(key)) {
       field.append(svg("circle", { r: 9, class: "step" }));
       field.setAttribute("class", "near");
@@ -148,6 +153,23 @@ export function realmMap(
     }
     ground.append(field);
   }
+  const line = (ways: readonly (readonly Hex[])[], kind: string) =>
+    svg("path", {
+      d: ways.map((way) => `M${way.map((hex) => Object.values(middleOf(hex)).join(" ")).join("L")}`).join(""),
+      class: kind,
+    });
+  if (!painting && def.roads) {
+    const seen = def.roads.ways.map((way) =>
+      way.map(([column, row]) => spotOf({ column, row })).filter((hex) => isExplored(realm, hex)),
+    );
+    ground.append(
+      line(
+        seen.filter(({ length }) => length > 1),
+        "road",
+      ),
+    );
+  }
+  if (route) ground.append(line([route], "route under"), line([route], "route"));
 
   const marker = (hex: Hex, kind: string, label: string, onPress: () => void, ...inside: readonly Node[]) => {
     const { x, y } = middleOf(hex);
@@ -164,7 +186,6 @@ export function realmMap(
     element.style.top = `${(100 * y) / height}%`;
     return element;
   };
-  const colourOf = (faction: string) => story.look.theme.factions[faction]?.colour ?? "";
   const tinted = (element: HTMLElement, faction: string) => {
     element.style.setProperty("--faction", colourOf(faction));
     return element;
@@ -172,19 +193,23 @@ export function realmMap(
   const isChosen = (hex: Hex) => (chosen && hexKey(chosen) === hexKey(hex) ? " chosen" : "");
   const threat = (count: string) => el("small", { class: "threat" }, count);
   const marks: HTMLElement[] = [];
-  for (const home of realm.settlements)
+  for (const home of realm.settlements) {
+    const chances = chancesOf(story, def, realm, home);
+    const name = settlementName(story, home);
     marks.push(
       tinted(
         marker(
           home.hex,
           `own${isChosen(home.hex)}`,
-          settlementName(story, home),
+          chances.length > 0 ? `${name}: ${chancesText(chances)}` : name,
           () => on.onChoose(home.hex),
           sign(home.slots > 3 ? "town" : "village"),
+          ...(chances.length > 0 ? [el("small", { class: "chances" }, ...chances.map(sign))] : []),
         ),
         home.faction,
       ),
     );
+  }
   for (const home of def.settlements) {
     const hex = spotOf(home);
     if (!hostOn(def, realm, hex) || !isExplored(realm, hex)) continue;
@@ -211,21 +236,31 @@ export function realmMap(
       sign(place.look),
       ...(guards ? [threat(`${guards.units.length}`)] : []),
     );
-    marks.push(guards ? tinted(mark, guards.faction) : mark);
+    const whose = guards?.faction ?? (mine ? ownerOf(realm, place.id) : null);
+    marks.push(whose ? tinted(mark, whose) : mark);
   }
   for (const one of realm.bands) {
     const { name, unit } = leaderOf(one);
     const face = picture(unit, one.faction);
     const chosenBand = one.person === band?.person ? " chosen" : "";
-    const tired = one.moves === 0 ? " tired" : "";
+    const tired = halvesOf(one) === 0 ? " tired" : "";
     const mark = marker(
       one.hex,
       `band${chosenBand}${tired}`,
-      t("realm.army", { name }),
+      `${t("realm.army", { name })}: ${t("realm.steps", { steps: stepsText(halvesOf(one)), march: def.march })}`,
       () => on.onBand(one.person),
       face ?? document.createTextNode(name.slice(0, 2)),
-      ...[threat(`${one.squads.length + 1}`)],
+      threat(`${one.squads.length + 1}`),
+      pips(one, def.march),
     );
+    if (walked && one.person === band?.person && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const places = walked.map(middleOf).map(({ x, y }) => ({
+        left: `${(100 * x) / width}%`,
+        top: `${(100 * y) / height}%`,
+      }));
+      // Only once it is on the page
+      requestAnimationFrame(() => mark.animate(places, { duration: PACE * (places.length - 1) }));
+    }
     marks.push(tinted(mark, one.faction));
   }
   const sheet = el("div", { class: "realm-sheet" }, ...(painting ? [painting] : []), ground, ...marks);
