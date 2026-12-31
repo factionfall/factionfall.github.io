@@ -785,6 +785,10 @@ export const en = {
   "map.riddle-one-each-place": "Something for each",
   "map.riddle-fetched-out-place": "Fetched out",
   "map.riddle-frying-pan-place": "Out of the frying pan",
+  "map.riddle-long-arm-place": "The long arm",
+  "map.riddle-make-room-place": "Make room!",
+  "map.riddle-front-row-place": "In the front row",
+  "map.riddle-borrowed-strength-place": "Borrowed strength",
   "map.riddle-kind-regards-place": "Kind regards",
   "battle.riddle-one-stone": "One stone, three demons",
   "battle.riddle-one-stone.lesson":
@@ -900,6 +904,18 @@ export const en = {
   "battle.riddle-frying-pan": "Out of the frying pan",
   "battle.riddle-frying-pan.lesson":
     "One of the stones fetches the archmage. It may well get hot before that.",
+  "battle.riddle-long-arm": "The long arm",
+  "battle.riddle-long-arm.lesson":
+    "The bombardier is safe behind the chasm. Whoever else stands near the doll should not.",
+  "battle.riddle-make-room": "Make room!",
+  "battle.riddle-make-room.lesson":
+    "Two dolls, and somebody stands too close to them. Clear the way first, then use the needle.",
+  "battle.riddle-front-row": "In the front row",
+  "battle.riddle-front-row.lesson":
+    "Three orcs, two turns. Who will be left, and which doll is nearest to them?",
+  "battle.riddle-borrowed-strength": "Borrowed strength",
+  "battle.riddle-borrowed-strength.lesson":
+    "The basher is only a little too weak. The brewer hits nobody hard, but there is something else to do.",
   "doctrine.trappers": "Trappers",
   "doctrine.trappers.info": "They bring spikes and want to push you in. Keep away, or push first.",
   "doctrine.lookout": "Lookout",

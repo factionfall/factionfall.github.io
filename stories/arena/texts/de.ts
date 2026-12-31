@@ -788,6 +788,10 @@ export const de = {
   "map.riddle-one-each-place": "Für jeden etwas",
   "map.riddle-fetched-out-place": "Herausgeholt",
   "map.riddle-frying-pan-place": "Vom Regen ins Feuer",
+  "map.riddle-long-arm-place": "Der lange Arm",
+  "map.riddle-make-room-place": "Platz da!",
+  "map.riddle-front-row-place": "In der ersten Reihe",
+  "map.riddle-borrowed-strength-place": "Geborgte Kraft",
   "map.riddle-kind-regards-place": "Mit besten Grüßen",
   "battle.riddle-one-stone": "Ein Stein, drei Dämonen",
   "battle.riddle-one-stone.lesson":
@@ -901,6 +905,17 @@ export const de = {
   "battle.riddle-frying-pan": "Vom Regen ins Feuer",
   "battle.riddle-frying-pan.lesson":
     "Einer der Steine holt den Erzmagier her. Vorher darf es ruhig heiß werden.",
+  "battle.riddle-long-arm": "Der lange Arm",
+  "battle.riddle-long-arm.lesson":
+    "Der Bombenwerfer steht sicher hinter dem Abgrund. Wer sonst noch neben der Puppe steht, sollte es nicht.",
+  "battle.riddle-make-room": "Platz da!",
+  "battle.riddle-make-room.lesson": "Zwei Puppen, und einer steht ihnen zu nah. Erst räumen, dann stechen.",
+  "battle.riddle-front-row": "In der ersten Reihe",
+  "battle.riddle-front-row.lesson":
+    "Drei Orks, zwei Züge. Wer bleibt übrig, und welche Puppe steht ihm am nächsten?",
+  "battle.riddle-borrowed-strength": "Geborgte Kraft",
+  "battle.riddle-borrowed-strength.lesson":
+    "Dem Schläger fehlt nicht viel. Der Braumeister kann nicht zuschlagen, aber er kann etwas anderes.",
   "doctrine.trappers": "Fallensteller",
   "doctrine.trappers.info":
     "Sie bringen Stacheln mit und wollen dich hineinstoßen. Halte Abstand, oder stoß zuerst.",

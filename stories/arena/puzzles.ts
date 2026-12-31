@@ -884,6 +884,27 @@ export const puzzleMaps = [
     ...grounds.den,
     obstacles: [obstacle("swap-stone", 5, 1), obstacle("swap-stone", 3, 4)],
   },
+  // Dolls: who is the nearest one? And a totem: a blow for one is a stronger blow for all
+  {
+    id: "riddle-long-arm-place",
+    ...grounds.edge,
+    obstacles: [obstacle("voodoo-doll", 5, 4), obstacle("voodoo-doll", 2, 2)],
+  },
+  {
+    id: "riddle-make-room-place",
+    ...grounds.edge,
+    obstacles: [obstacle("voodoo-doll", 5, 2), obstacle("voodoo-doll", 4, 2)],
+  },
+  {
+    id: "riddle-front-row-place",
+    ...grounds.gates,
+    obstacles: [obstacle("voodoo-doll", 2, 2), obstacle("voodoo-doll", 6, 4)],
+  },
+  {
+    id: "riddle-borrowed-strength-place",
+    ...grounds.pit,
+    obstacles: [obstacle("totem", 3, 1)],
+  },
 ] satisfies MapDef[];
 
 export const puzzles = [
@@ -2104,6 +2125,44 @@ export const puzzles = [
     defender: {
       faction: "humans",
       squads: [hurt("humans.archmage", 6, 4, 17), hurt("humans.grenadier", 6, 2, 8)],
+    },
+  },
+  {
+    ...{ id: "riddle-long-arm", map: "riddle-long-arm-place", puzzle: true },
+    attacker: {
+      faction: "demons",
+      squads: [at("demons.tormentor", 2, 4), at("demons.bloodpriest", 1, 5), at("demons.horned", 1, 1)],
+    },
+    defender: {
+      faction: "dwarves",
+      squads: [hurt("dwarves.bombardier", 7, 4, 8), hurt("dwarves.hammerer", 6, 0, 29)],
+    },
+  },
+  {
+    ...{ id: "riddle-make-room", map: "riddle-make-room-place", puzzle: true },
+    attacker: { faction: "darkelves", squads: [at("darkelves.witch", 1, 5), at("darkelves.weaver", 1, 1)] },
+    defender: {
+      faction: "dwarves",
+      squads: [hurt("dwarves.cannoneer", 6, 4, 8), hurt("dwarves.runesmith", 3, 2, 27)],
+    },
+  },
+  {
+    ...{ id: "riddle-front-row", map: "riddle-front-row-place", puzzle: true },
+    attacker: { faction: "humans", squads: [at("humans.grenadier", 3, 1), at("humans.guard", 2, 3)] },
+    defender: {
+      faction: "orcs",
+      squads: [hurt("orcs.brewer", 5, 3, 16), hurt("orcs.brawler", 7, 4, 8), hurt("orcs.thrower", 6, 2, 8)],
+    },
+  },
+  {
+    ...{ id: "riddle-borrowed-strength", map: "riddle-borrowed-strength-place", puzzle: true },
+    attacker: {
+      faction: "orcs",
+      squads: [at("orcs.basher", 0, 1), at("orcs.brewer", 1, 0), at("orcs.shaman", 3, 4)],
+    },
+    defender: {
+      faction: "darkelves",
+      squads: [hurt("darkelves.nighthunter", 5, 1, 11), hurt("darkelves.archer", 4, 0, 16)],
     },
   },
 ] satisfies BattleDef[];

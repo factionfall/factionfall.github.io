@@ -18,6 +18,8 @@ const needs = {
   mirrorTurned: ["riddle-bright-idea", "riddle-spotlight", "riddle-hall-of-lights"],
   squadRescued: ["riddle-pull-me-out", "riddle-all-for-one", "riddle-nick-of-time"],
   squadsSwapped: ["riddle-changing-places", "riddle-one-each", "riddle-fetched-out", "riddle-frying-pan"],
+  dollPricked: ["riddle-long-arm", "riddle-make-room", "riddle-front-row"],
+  totemTurned: ["riddle-borrowed-strength"],
   squadTossed: ["riddle-counterweight", "riddle-launch", "riddle-ups-and-downs"],
 };
 
