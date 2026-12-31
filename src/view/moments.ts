@@ -218,11 +218,11 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
       add("block", IMPACT, null, event.hex);
       return;
     case "obstacleBroken":
-      add("break", IMPACT + CHAIN, null, event.hex);
+      add("break", IMPACT + CHAIN, null, event.hex, undefined, event.obstacle);
       return;
     case "obstacleRolled":
       add("kick", 0, event.squad, event.path[0] ?? null);
-      add("roll", 0.08, null, event.path[0] ?? null);
+      add("roll", 0.08, null, event.path[0] ?? null, undefined, event.obstacle);
       if (event.lost) add("drop", FALLS_FROM, null, event.path.at(-1) ?? null);
       return;
     case "squadShoved":

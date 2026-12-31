@@ -432,6 +432,29 @@ export const effects: EffectsLook = {
         ...{ glows: true, from: [0.5, 0.4], out: 0.05, up: 0.55 },
       },
     ],
+    // Breath, slow as long as it sleeps, and sparks in it before the fire comes
+    "dragon-asleep": [
+      {
+        ...{ many: 2, colours: ["#d8dce4", "#a8acb8"], size: [0.1, 0.35], lasts: 2600, thick: 30 },
+        ...{ from: [0.55, 0.5], out: 0.15, up: 0.5 },
+      },
+    ],
+    "dragon-restless": [
+      {
+        ...{ many: 4, colours: ["#c8ccd4", "#8c9098"], size: [0.12, 0.45], lasts: 1700, thick: 40 },
+        ...{ from: [0.55, 0.6], out: 0.2, up: 0.6 },
+      },
+    ],
+    "dragon-waking": [
+      {
+        ...{ many: 9, colours: ["#fff3c4", "#ffa040", "#d03a10"], size: [0.26, 0.08], lasts: 800 },
+        ...{ glows: true, from: [0.6, 0.8], out: 0.3, up: 0.8 },
+      },
+      {
+        ...{ many: 4, colours: ["#8c8890", "#5c5860"], size: [0.15, 0.5], lasts: 1200, thick: 45 },
+        ...{ from: [0.55, 0.8], out: 0.2, up: 0.7 },
+      },
+    ],
     "voodoo-doll": [
       {
         ...{ many: 3, colours: ["#ffd0e0", "#c060a0"], size: [0.12, 0.05], lasts: 1700, glows: true },

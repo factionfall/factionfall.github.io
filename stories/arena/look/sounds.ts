@@ -85,6 +85,8 @@ const sand: SoundDefs = { cast: takes("sand", 2, 75) };
 const needle: SoundDefs = { cast: takes("prick", 2, 70) };
 const drums: SoundDefs = { cast: takes("totem", 2, 85) };
 const boom = takes("boom", 2, 140);
+const snow: SoundDefs = { roll: takes("snow", 2, 85), break: takes("splat", 2, 95) };
+const sleeper: SoundDefs = { cast: takes("snore", 2, 85), burst: takes("roar", 2, 130) };
 
 export const sounds = {
   cues: {
@@ -127,5 +129,7 @@ export const sounds = {
     ...{ "voodoo-doll": needle, "voodoo-doll-worn": needle },
     ...{ totem: drums, "totem-left": drums, "totem-right": drums },
     "swap-stone": { cast: takes("swap", 2, 65) },
+    ...{ snowball: snow, "snowball-large": snow, "snowball-giant": snow },
+    ...{ "dragon-asleep": sleeper, "dragon-restless": sleeper, "dragon-waking": sleeper },
   },
 } satisfies SoundsLook;

@@ -2204,7 +2204,9 @@ const burstingIn = ({ obstacles = [], terrain }) =>
 /** Things that are heard themselves when somebody uses them. */
 const heardIn = ({ obstacles = [] }) =>
   obstacles
-    .filter(({ sands, swaps, fuse, pricks, serves }) => sands || swaps || fuse || pricks || serves)
+    .filter((one) =>
+      ["sands", "swaps", "fuse", "pricks", "serves", "swells", "dozes"].some((use) => one[use]),
+    )
     .map(({ id }) => id);
 
 function checkSounds(pack, dir) {

@@ -129,6 +129,58 @@ export const MADE = {
       );
     });
   },
+  /** Snow that is pressed together, once for each time round. */
+  snow(seed) {
+    const [grains, low, lower] = [noise(seed), below(), below()];
+    let grain = 0;
+    return made(0.8, (time, part) => {
+      const sample = grains();
+      // Many small cracks instead of an even hiss
+      grain = Math.abs(sample) > 0.93 ? sample : grain * 0.86;
+      const turns = 0.35 + 0.65 * Math.sin(Math.PI * time * 6) ** 2;
+      const crunch = low(grain, 2400) - lower(grain, 260);
+      return crunch * turns * rises(time, 0.03) * (1 - part) ** 0.7;
+    });
+  },
+  /** It hits, and falls down in pieces. */
+  splat(seed) {
+    const [air, low, bits, soft, body] = [noise(seed), below(), noise(seed + 50), below(), tone()];
+    let bit = 0;
+    return made(0.7, (time, part) => {
+      const slap = low(air(), 500 + 2600 * fades(time, 0.03)) * rises(time, 0.002) * fades(time, 0.06);
+      const sample = bits();
+      bit = Math.abs(sample) > 0.985 ? sample : bit * 0.9;
+      const falling = soft(bit, 1800) * rises(Math.max(0, time - 0.06), 0.05) * (1 - part) ** 1.6;
+      return 1.6 * slap + 0.6 * body(60 + 80 * fades(time, 0.04)) * fades(time, 0.08) + 1.1 * falling;
+    });
+  },
+  /** Somebody large breathes in, rattling, and grumbles. */
+  snore(seed) {
+    const [air, low, lower, throat, chest] = [noise(seed), below(), below(), tone(), tone()];
+    const base = 62 + (seed % 5) * 3;
+    return made(1.1, (time, part) => {
+      const bell = Math.sin(Math.PI * part) ** 0.8;
+      const flutter = 0.45 + 0.55 * Math.sin(2 * Math.PI * (17 + 9 * part) * time) ** 2;
+      const breath = lower(low(air(), 900), 1100) * 1.6;
+      const pitch = base * (1.25 - 0.45 * part);
+      return bell * flutter * (breath + 0.5 * throat(pitch * 2) + 0.55 * chest(pitch));
+    });
+  },
+  /** A roar that turns into fire. */
+  roar(seed) {
+    const [air, low, lower, one, two, three] = [noise(seed), below(), below(), tone(), tone(), tone()];
+    const base = 92 + (seed % 5) * 5;
+    return made(1.5, (time, part) => {
+      const pitch = base * (1 + 0.5 * Math.sin(Math.PI * Math.min(1, part * 1.6))) * (1 - 0.3 * part);
+      const rough = 0.6 + 0.4 * Math.sin(2 * Math.PI * 31 * time);
+      // Bent, so that it growls instead of singing
+      const voice = Math.tanh(
+        2.4 * (0.6 * one(pitch) + 0.45 * two(pitch * 1.51) + 0.35 * three(pitch * 2.03)),
+      );
+      const flame = lower(low(air(), 700 + 1500 * part), 2400) * 2.2 * rises(Math.max(0, time - 0.25), 0.2);
+      return rises(time, 0.03) * (voice * rough * (1 - part) ** 1.4 * 0.7 + flame * (1 - part) ** 0.8);
+    });
+  },
   /** Deeper and longer than a keg. */
   boom(seed) {
     const [air, low, lower, body] = [noise(seed), below(), below(), tone()];

@@ -9,7 +9,7 @@ Everything in this repository that was not made for it, with source and license.
 | Barrels, crates, walls, pillars: *KayKit – Dungeon Remastered* 1.0 | the same file | Kay Lousberg, github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0 | CC0 1.0 |
 | Blows, steps, shots, blasts, spells and bells: *80 CC0 RPG SFX*, *100 CC0 SFX*, *100 CC0 SFX #2*, *100 CC0 metal and wood SFX*, *75 CC0 breaking / falling / hit SFX*, *25 CC0 bang / firework SFX* | parts of them in `stories/arena/look/sounds/` | rubberduck, opengameart.org/users/rubberduck | CC0 1.0 |
 | Swinging weapons: *Swishes Sound Pack* | the same folder | artisticdude, opengameart.org/content/swishes-sound-pack | CC0 1.0 |
-| Fuse, smoke, hourglass, trading stone, bomb, voodoo doll and totem | `fuse-`, `puff-`, `sand-`, `swap-`, `boom-`, `prick-` and `totem-` in the same folder | our own, worked out by `scripts/lib/sound-make.mjs` | CC BY 4.0, like our other sounds |
+| Fuse, smoke, hourglass, trading stone, bomb, voodoo doll, totem, snowball and dragon | `fuse-`, `puff-`, `sand-`, `swap-`, `boom-`, `prick-`, `totem-`, `snow-`, `splat-`, `snore-` and `roar-` in the same folder | our own, worked out by `scripts/lib/sound-make.mjs` | CC BY 4.0, like our other sounds |
 | Music, one piece for each faction | `stories/arena/look/music/` | generated with artificial intelligence by the maintainer: Google Gemini (Neon), December 2026 | CC0 1.0 |
 
 **Changed:** textures became one colour per corner, and `stories/arena/look/models.ts` paints and combines the parts anew. Orcs, dark elves, demons and dwarves
