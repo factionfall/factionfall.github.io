@@ -3,6 +3,16 @@
 Was sich für Spieler ändert, die neueste Version zuerst. Seit 1.17.0 auf Deutsch, vorher nur [auf Englisch](CHANGELOG.md). Das Spiel zeigt beides auf dem Titelbild, bevor man aktualisiert:
 gleiche Versionen, gleich viele Punkte.
 
+## 1.23.0 – 2026-12-31
+
+Die Kampagne wird größer: Nach dem ersten Akt habt ihr zwanzig Runden, bis das Heer des Königs kommt.
+
+- **Eine Landkarte im zweiten Akt:** Von Brunnstadt und einem Orkdorf aus erkundet ihr die Gegend, nehmt Sägewerke und Erzminen ein und gewinnt weitere Völker für euch.
+- **Bauen und anwerben:** In ein Dorf passen 3 Gebäude, in eine Stadt 8. Sie bringen neue Kämpfer, Ausbildung, Holz und Erz, Heilung oder eine Mauer. Ihr könnt auch neue Dörfer gründen.
+- **Jedes Volk kämpft für sich:** Verbündet seid ihr weiterhin, aber jedes Heer besteht nur aus seinen eigenen Leuten. Ihr wählt, welches in den Kampf zieht.
+- **Ein Ziel vor Augen:** Von der ersten Runde an seht ihr, wer am Ende kommt: drei Kämpfe gegen das Heer des Königs. Danach geht die Geschichte weiter.
+- **Angefangene Kampagnen:** Der erste Akt bleibt geschafft. Wart ihr im zweiten oder kurz danach, beginnt der zweite Akt neu. Das große Turnier im dritten Akt gibt es nicht mehr.
+
 ## 1.22.0 – 2026-12-31
 
 Kämpfe, die knapp bleiben, und ein Brett, auf dem man wieder alles sieht.

@@ -5,51 +5,14 @@ export const enEnd: TextTable = {
   "act.reckoning": "Act three: Factionfall",
   "person.king": "The Iron King",
 
-  "map.great-arena": "The great arena",
-  "chapter.great-tournament": "The great tournament",
-  "chapter.great-tournament.aim":
-    "The Iron King has called all six peoples to the great arena. Whoever comes last pays for everybody. And your opponent is a people you have not visited.",
-  ...numbered(
-    "line.great-tournament.before",
-    "The great arena. Six peoples sit in the stands, and for the first time in three hundred years nobody cheers.",
-    "You know what the last page says. Then you also know that I am not cruel. I have only done the sums. The seals will hold for nine more days.",
-    "He got the deadline right. I was hoping he had made a mistake.",
-    "The orcs are in last place. If they lose to you today as well, it is they who pay.",
-    "The dwarves are in last place. If they lose to you today as well, it is they who pay.",
-    "The dark elves are in last place. If they lose to you today as well, it is they who pay.",
-    "The demons are in last place. If they lose to you today as well, it is they who pay.",
-    "The necromancers are in last place. If they lose to you today as well, it is they who pay.",
-    "And if we lose, we pay. Neatly thought out, old man.",
-    "We have to stay in the tournament, or nobody will listen to us. Afterwards we stand in front of them. In front of every single one.",
-  ),
-  ...numbered(
-    "remark.great-tournament",
-    "Look at them. They are fighting for their lives, for the first time. This is what it looks like.",
-  ),
-  ...numbered(
-    "line.great-tournament.after",
-    "So it is settled. One people for five. I thank you, you have taken the decision off my hands.",
-    "Objection! Under article four anybody may inspect the treaty before it is carried out. That takes until sunset at the very least!",
-    "Until sunset, then. After that my men will come and fetch them.",
-    "Then your men will have to get past us.",
-    "I have never won a fight and been so ashamed of it.",
-  ),
-  ...numbered(
-    "line.great-tournament.fire",
-    "Do you know what bothers me most? That he is right. About the numbers.",
-    "Numbers are always right. That is why they must not be left alone.",
-    "That is wise, Clause. Is it written anywhere?",
-    "Then let us write it somewhere.",
-  ),
-
   "map.last-wall": "The last wall",
   "chapter.not-one": "Not one",
   "chapter.not-one.aim":
-    "The king's men are coming to fetch a whole people. If one of you still stands before them after seven rounds, the sun goes down and time is up. In round 3 help comes from everybody you have visited.",
+    "The king comes with his guard to fetch the people of the well. If one of you still stands before them after seven rounds, the sun goes down and time is up. In round 3 help comes from everybody you have visited.",
   ...numbered(
     "line.not-one.before",
-    "Behind the wall stand the old, the children and a few goats that nobody invited. In front of it stand six.",
-    "Step aside. I do not want you on the bill as well.",
+    "Behind the wall stand the old, the children and a few goats that nobody invited. In front of it stands whoever still can.",
+    "The seals will hold until sunset. One people for all the others, that is what the treaty says. Step aside. I do not want you on the bill as well.",
     "For three hundred years we have fallen down for each other. Today we stay on our feet for each other.",
     "A fine sentence. Five peoples will die of it if you get your way.",
     "With respect, Your Majesty: nobody has asked the dead about that yet.",
@@ -79,7 +42,7 @@ export const enEnd: TextTable = {
   "map.open-floor": "The throne room at night",
   "chapter.iron-sums": "The king",
   "chapter.iron-sums.aim":
-    "The king stands alone before the stairs, and the last who are loyal to him stand before him. If he falls, it is over. If your captain falls, so it is.",
+    "The king stands before the stairs, and the last who are loyal to him stand before him. Only those who get past all of them go down.",
   ...numbered(
     "line.iron-sums.before",
     "The throne room. The carpets have been cleared away. Under the fourth there is a staircase, and warm air comes out of it.",
@@ -109,7 +72,7 @@ export const enEnd: TextTable = {
   "map.under-arena": "Under the Arena",
   "chapter.under-the-sand": "Under the sand",
   "chapter.under-the-sand.aim":
-    "In the middle lies the stone that carries the six seals. Get Ossip there and hold the circle at the end of four rounds. You know those who come to meet you: the more you have sent into the dust, the more there are.",
+    "In the middle lies the stone that carries the six seals. Go there with Ossip and hold the circle at the end of four rounds. You know those who come to meet you: the more you have sent into the dust, the more there are.",
   ...numbered(
     "line.under-the-sand.before",
     "Under the Arena there is another arena. It is older, and every seat in its stands is taken.",
@@ -137,11 +100,11 @@ export const enEnd: TextTable = {
   "choice.last-clause": "Clause holds the quill. All six look at the stone. What does the last clause say?",
   "choice.last-clause.renewed": "The seals are renewed. Three hundred years of peace, for everybody.",
   "choice.last-clause.renewed.closed":
-    "Renew the seals: for that at least two peoples would have to trust you for your kindness. You have told the truth nearly everywhere, and now nobody can pretend that nothing has happened.",
+    "Renew the seals: for that at least two peoples would have to trust you for your kindness. You have visited too few, or told them the truth, and now nobody can pretend that nothing has happened.",
   "choice.last-clause.seventh": "One people pays. We are the seventh.",
   "choice.last-clause.released": "Each people takes its own dead home. The Arena closes.",
   "choice.last-clause.released.closed":
-    "Take the dead home: for that at least two peoples would have to know the truth. You have spared them nearly everywhere, and whoever does not know comes for nobody.",
+    "Take the dead home: for that at least two peoples would have to know the truth. You have visited too few, or spared them, and whoever does not know comes for nobody.",
 
   "epilogue.renewed": "Another three hundred years",
   "epilogue.renewed.told":

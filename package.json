@@ -48,6 +48,7 @@
     "thinking": "node scripts/agent/thinking.mjs",
     "peoples": "node scripts/agent/peoples.mjs",
     "lessons": "node scripts/agent/lessons.mjs",
+    "realm": "node scripts/agent/realm.mjs",
     "puzzles": "node scripts/agent/puzzles.mjs",
     "sim": "node scripts/agent/sim.mjs",
     "world": "node scripts/agent/world.mjs",

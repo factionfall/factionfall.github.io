@@ -1,8 +1,12 @@
-// The second act of the campaign: four of six peoples, each at home, with a leader, a goal and a decision. Every decision is between what
-// is kind and what is true, and both lead to one of the endings (campaignEnd.ts).
+// The second act of the campaign: twenty rounds until the king is there, and six peoples to be won until then, each at home, with a
+// leader, a goal and a decision. Every decision is between what is kind and what is true, and both lead to one of the endings
+// (campaignEnd.ts). The map with everything else on it: campaignRealm.ts. Of the attackers only the places count: an army of one people
+// takes them, and Tilda comes along (`band`).
 import type { ActDef, PersonDef } from "../../src/story/campaign.ts";
 import type { MapDef } from "../../src/story/types.ts";
-import { at, by, chose, only, outcasts, said } from "./campaignParts.ts";
+import { lastWall } from "./campaignEnd.ts";
+import { at, by, chose, only, outcasts, said, tired } from "./campaignParts.ts";
+import { crown, kingsColumns, twentyRounds } from "./campaignRealm.ts";
 
 export const sealMaps = [
   // Red sand in the middle, and the banner behind it: nobody has to stay for the whole fight
@@ -145,11 +149,13 @@ export const sealPeople = [
 
 export const sixSeals = {
   id: "six-seals",
-  visits: 4,
+  realm: twentyRounds,
+  before: said(null, "vesh", "hedda", "tarka", "dagna", "clause", "hedda"),
   turn: { after: 2, tallies: true, talk: said("clause", "dagna", "clause", null, "ossip", "tarka", "hedda") },
   chapters: [
     {
       id: "red-banner",
+      band: true,
       before: said(null, "warlord", "tarka", "warlord", "clause", "hedda"),
       after: {
         ...said("warlord", "tarka", "warlord", "warlord", "hedda"),
@@ -182,10 +188,9 @@ export const sixSeals = {
         defender: {
           faction: "orcs",
           squads: [
-            by("warlord", "orcs.warlord", 10, 3),
+            tired(by("warlord", "orcs.warlord", 10, 3), 64),
             at("orcs.brawler", 8, 2),
             at("orcs.brawler", 8, 4),
-            at("orcs.basher", 9, 4),
             at("orcs.thrower", 11, 2),
           ],
         },
@@ -195,6 +200,7 @@ export const sixSeals = {
     // Dagna is at work meanwhile, so she does not fight
     {
       id: "hot-stone",
+      band: true,
       before: said(null, "runelord", "dagna", "runelord", "dagna", "hedda"),
       after: {
         ...said("dagna", "runelord", "dagna", "runelord", "dagna"),
@@ -228,9 +234,8 @@ export const sixSeals = {
         defender: {
           faction: "dwarves",
           squads: [
-            by("runelord", "dwarves.runelord", 9, 3),
+            tired(by("runelord", "dwarves.runelord", 9, 3), 64),
             at("dwarves.axeman", 9, 1),
-            at("dwarves.axeman", 9, 5),
             at("dwarves.shieldbearer", 9, 2),
             at("dwarves.marksman", 10, 2),
             at("dwarves.marksman", 10, 4),
@@ -241,6 +246,7 @@ export const sixSeals = {
     },
     {
       id: "last-witness",
+      band: true,
       before: said(null, "vesh", "queen", "scribe", "hedda", "queen"),
       after: {
         ...said("scribe", "scribe", "queen", "tarka", "vesh"),
@@ -276,9 +282,8 @@ export const sixSeals = {
         defender: {
           faction: "darkelves",
           squads: [
-            by("queen", "darkelves.queen", 10, 3),
+            tired(by("queen", "darkelves.queen", 10, 3), 46),
             at("darkelves.blade", 8, 1),
-            at("darkelves.blade", 9, 4),
             at("darkelves.warden", 9, 2),
             at("darkelves.archer", 11, 2),
           ],
@@ -289,6 +294,7 @@ export const sixSeals = {
     // The only visit that has to be won by routing everybody, and in time: that is what the contract wants
     {
       id: "small-print",
+      band: true,
       before: said(null, "overlord", "clause", "overlord", "clause", "tarka"),
       after: {
         ...said("overlord", "clause", "overlord", "clause", "ossip"),
@@ -326,16 +332,16 @@ export const sixSeals = {
           squads: [
             at("demons.horned", 8, 3),
             at("demons.imp", 9, 1),
-            at("demons.imp", 9, 5),
             at("demons.spitter", 10, 2),
             at("demons.tormentor", 10, 4),
           ],
         },
       },
-      more: [at("demons.lasher", 10, 5), at("demons.imp", 9, 2)],
+      more: [at("demons.imp", 9, 2)],
     },
     {
       id: "three-rings",
+      band: true,
       before: said(null, "deathking", "ossip", "deathking", "clause", "ossip"),
       after: {
         ...said("eldest", "hedda", "eldest", "deathking", "eldest"),
@@ -374,13 +380,11 @@ export const sixSeals = {
         defender: {
           faction: "necromancers",
           squads: [
-            by("deathking", "necromancers.deathking", 10, 3),
+            tired(by("deathking", "necromancers.deathking", 10, 3), 60),
             at("necromancers.skeleton", 10, 2),
             at("necromancers.skeleton", 10, 4),
-            at("necromancers.boneguard", 11, 1),
             at("necromancers.archer", 11, 4),
             at("necromancers.plague", 11, 2),
-            at("necromancers.skeleton", 11, 5),
           ],
         },
       },
@@ -389,6 +393,7 @@ export const sixSeals = {
     // Whoever strikes at the captains alone leaves everybody else standing
     {
       id: "empty-chair",
+      band: true,
       before: said(null, "wido", "hedda", "wido", "reik", "hedda"),
       after: {
         ...said("reik", "wido", "wido", "reik", "wido"),
@@ -418,11 +423,10 @@ export const sixSeals = {
           ],
         },
         defender: {
-          faction: "humans",
+          faction: crown,
           squads: [
             by("reik", "humans.champion.2", 10, 3),
             at("humans.swordsman", 9, 2),
-            at("humans.swordsman", 9, 4),
             at("humans.guard", 9, 3),
             at("humans.crossbow", 10, 1),
             at("humans.priest", 11, 4),
@@ -431,5 +435,7 @@ export const sixSeals = {
       },
       more: [at("humans.lancer", 10, 5)],
     },
+    ...kingsColumns,
+    lastWall,
   ],
 } satisfies ActDef;

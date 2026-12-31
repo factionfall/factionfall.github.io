@@ -2,6 +2,16 @@
 
 What changes for players, newest version first.
 
+## 1.23.0 – 2026-12-31
+
+The campaign grows: after the first act you have twenty rounds until the king's army comes.
+
+- **A map in the second act:** from the town at the well and an orc village you explore the surroundings, take sawmills and ore mines, and win over more peoples.
+- **Build and hire:** a village has room for 3 buildings, a town for 8. They bring new fighters, training, timber and ore, healing or a wall. You can also found new villages.
+- **Each people fights for itself:** you are still allies, but each army consists only of its own people. You choose which one goes into battle.
+- **A goal in sight:** from the first round on you can see who comes in the end: three battles against the king's army. After that the story goes on.
+- **Campaigns you have begun:** the first act stays done. If you were in the second or shortly after it, the second act begins anew. The great tournament in the third act is gone.
+
 ## 1.22.0 – 2026-12-31
 
 Battles that stay close, and a board on which you can see everything again.

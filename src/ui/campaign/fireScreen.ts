@@ -1,6 +1,7 @@
 // The camp between two battles of a campaign: the company around a fire, what comes next, and who may rise.
 import { type CampaignState, type Companion, companyOf, nowIn, tallyOf } from "../../core/campaign.ts";
 import { absentIn } from "../../core/campaignBattle.ts";
+import { unitDef } from "../../core/rules.ts";
 import type { Difficulty } from "../../core/state.ts";
 import { storyText, t } from "../../i18n/i18n.ts";
 import type { CampaignDef, ChapterDef } from "../../story/campaign.ts";
@@ -14,9 +15,28 @@ import { fold } from "../fold.ts";
 import { gains, talentText } from "../ladder/unitCards.ts";
 import type { UnitPicture } from "../world/worldInfo.ts";
 import { campaignHeader } from "./campaignStart.ts";
+import { oddsText, unitsText } from "./realm/realmText.ts";
+
+/** Whoever can go into the next battle with an army of their own (`ChapterDef.band`). */
+export type Ready = {
+  readonly person: string;
+  readonly faction: string;
+  readonly unit: string;
+  readonly squads: readonly { readonly unit: string; readonly health: number }[];
+  /** Of the leader, in percent. */
+  readonly health: number;
+  /** How strong they are, in percent of the enemy. */
+  readonly odds: number;
+};
 
 export type OnFire = {
-  readonly onFight: (chapter: string) => void;
+  readonly onFight: (chapter: string, person?: string) => void;
+  /** Who can go. None where the company goes itself. */
+  readonly ready: (chapter: ChapterDef) => readonly Ready[];
+  /** Whether a wall keeps one of the enemies away. */
+  readonly warded: (chapter: ChapterDef) => boolean;
+  /** Back to the first round of the map. Null: there is no such thing. */
+  readonly onAnew: (() => void) | null;
   readonly onRise: (person: string, unit: string) => void;
   /** Null: nobody has anything to tell. */
   readonly onListen: (() => void) | null;
@@ -63,7 +83,7 @@ export function fireScreen(
       ? [el("p", {}, t(now.left === 1 ? "campaign.lastVisit" : "campaign.visits", { count: now.left }))]
       : []),
     ...(now
-      ? now.open.map((chapter) => chapterCard(story, state, chapter, () => on.onFight(chapter.id)))
+      ? now.open.map((chapter) => chapterCard(story, state, chapter, picture, on))
       : [el("section", { class: "chapter" }, el("p", {}, t("campaign.over")))]),
     el(
       "section",
@@ -74,6 +94,7 @@ export function fireScreen(
     el(
       "div",
       { class: "camp-ways" },
+      ...(on.onAnew ? [sureButton(t("realm.anew"), t("realm.anewSure"), on.onAnew, { extra: "quiet" })] : []),
       sureButton(t("campaign.restart"), t("campaign.restartSure"), on.onRestart, { extra: "quiet" }),
     ),
   );
@@ -94,25 +115,55 @@ function chapterCard(
   story: StoryPack,
   state: CampaignState,
   chapter: ChapterDef,
-  onFight: () => void,
+  picture: UnitPicture,
+  { onFight, ready, warded }: OnFire,
 ): HTMLElement {
   const text = (key: string) => storyText(story.texts, key);
-  const away = absentIn(state, chapter).map((id) => text(`person.${id}`));
+  const away = chapter.band ? [] : absentIn(state, chapter).map((id) => text(`person.${id}`));
+  const armies = ready(chapter).map((army) => {
+    const name = text(`person.${army.person}`);
+    const full = army.squads.reduce((sum, { unit }) => sum + unitDef(story, unit).health, 0);
+    const left = army.squads.reduce((sum, { health }) => sum + health, 0);
+    return el(
+      "div",
+      { class: "city-card unit-card" },
+      ...[picture(army.unit, army.faction)].flatMap((canvas) => canvas ?? []),
+      el(
+        "div",
+        { class: "city-text" },
+        el("strong", {}, t("realm.army", { name })),
+        el(
+          "span",
+          {},
+          unitsText(
+            story,
+            army.squads.map(({ unit }) => unit),
+          ),
+        ),
+        el("span", { class: "muted" }, t("realm.health", { health: left, full })),
+        el("span", {}, t("realm.odds", { name, odds: oddsText(army.odds) })),
+        button(t("realm.send", { name }), () => onFight(chapter.id, army.person), "primary"),
+      ),
+    );
+  });
   return el(
     "section",
     { class: "chapter" },
     el("h2", {}, text(`chapter.${chapter.id}`)),
     el("p", {}, text(`chapter.${chapter.id}.aim`)),
+    ...(warded(chapter) ? [el("p", { class: "muted" }, t("realm.warded"))] : []),
     ...(away.length > 0 ? [el("p", { class: "muted" }, t("campaign.away", { names: away.join(", ") }))] : []),
-    button(t("campaign.fight"), onFight, "primary"),
+    ...(chapter.band
+      ? [el("h3", {}, t("realm.choose")), el("div", { class: "city-cards realm-armies" }, ...armies)]
+      : [button(t("campaign.fight"), () => onFight(chapter.id), "primary")]),
   );
 }
 
-function companionCard(
+export function companionCard(
   story: StoryPack,
   { person, unit, hurt, rises }: Companion,
   picture: UnitPicture,
-  { onRise }: OnFire,
+  { onRise }: Pick<OnFire, "onRise">,
 ): HTMLElement {
   const name = storyText(story.texts, `person.${person.id}`);
   const ways = rises.map((to) =>

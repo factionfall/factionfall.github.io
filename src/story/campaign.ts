@@ -1,5 +1,6 @@
 // A story told in battles: what it consists of, without any rule (core/campaign.ts). Its texts are in the pack, see `textsOf` in
 // scripts/lib/campaign-checks.mjs.
+import type { RealmDef } from "./realm.ts";
 import type { BattleDef, BattleSideDef } from "./types.ts";
 
 export type CampaignDef = {
@@ -27,8 +28,12 @@ export type ActDef = {
   readonly id: string;
   // So many of the chapters, in any order. Missing: all of them, one after the other
   readonly visits?: number;
+  // Instead: armies are raised on a map, and the act is over with the last of its `columns`
+  readonly realm?: RealmDef;
+  // Told as soon as the act begins. Texts "line.<act>.before.<number>"
+  readonly before?: TalkDef;
   readonly chapters: readonly ChapterDef[];
-  // Told as soon as so many of the chapters are won, whichever they are. Texts "line.<act>.turn.<number>".
+  // Told as soon as so many of the chapters are won, whichever they are, and at the latest when the enemy of a `realm` is there. Texts "line.<act>.turn.<number>".
   // tallies: from then on the campaign counts whom the company routs (`tallied`). Text "act.<act>.tally", with {count}
   readonly turn?: { readonly after: number; readonly talk: TalkDef; readonly tallies?: true };
 };
@@ -47,6 +52,9 @@ export type ChapterDef = {
   readonly fire?: TalkDef;
   // Something said in the middle of the battle, as soon as this round begins, from the second on. Text "remark.<chapter>.<number>", from 1
   readonly remarks?: readonly { readonly round: number; readonly who: string }[];
+  // One army of a `realm` fights instead of the company, all of it of one people. Of the attackers only their places count then, and
+  // whoever is no member of the company comes along. Every chapter in an act with a realm is one of these
+  readonly band?: true;
   // Of the attackers by `who`: they fight even if they are hurt
   readonly needs?: readonly string[];
   // One more defender for each chapter of the act that is won already, in this order: the company has grown as well

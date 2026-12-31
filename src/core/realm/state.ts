@@ -1,0 +1,145 @@
+// What is kept of a map on which armies are raised (GAME_DESIGN §6, "Raising armies"): plain JSON, part of the state of a campaign.
+import type { GuardsDef, PlaceDef, RealmDef, SettlementDef, StructureDef } from "../../story/realm.ts";
+import type { Amounts } from "../../story/types.ts";
+import { distance, fromOffset, type Hex, type HexKey, hexKey, sameHex } from "../hex.ts";
+import { type FieldMap, readMap } from "../map.ts";
+import { type Rules, unitDef } from "../rules.ts";
+
+export type BandSquad = { readonly unit: string; readonly health: number };
+
+/** An army of one people. What its leader is by now stands in the campaign (`forms`). */
+export type Band = {
+  /** Who leads it, by `CampaignDef.people`. */
+  readonly person: string;
+  readonly faction: string;
+  readonly hex: Hex;
+  /** Points left for this round. */
+  readonly moves: number;
+  /** Of the leader, in percent: they can become something else on the way. */
+  readonly health: number;
+  /** Without the leader. */
+  readonly squads: readonly BandSquad[];
+};
+
+/** Belongs to the player. All others only stand in the pack. */
+export type Settlement = {
+  /** Of the pack, or "new-<number>". */
+  readonly id: string;
+  readonly faction: string;
+  readonly hex: Hex;
+  readonly slots: number;
+  /** In the order in which they were built. */
+  readonly built: readonly string[];
+  /** `rounds`: mornings until it stands. */
+  readonly site: { readonly structure: string; readonly rounds: number } | null;
+  /** Whether somebody was hired in this round. */
+  readonly hired: boolean;
+};
+
+export type RealmState = {
+  /** From 1. After the last one the enemy is there. */
+  readonly round: number;
+  readonly purse: Amounts;
+  readonly bands: readonly Band[];
+  readonly settlements: readonly Settlement[];
+  /** Places that belong to the player, or are used up. */
+  readonly held: readonly string[];
+  /** Places that the enemy has taken back, and holds. */
+  readonly raided: readonly string[];
+  readonly explored: readonly HexKey[];
+};
+
+const maps = new WeakMap<RealmDef, FieldMap>();
+
+/** The land, by hex. */
+export function landOf(def: RealmDef): FieldMap {
+  const land = maps.get(def) ?? readMap({ id: "realm", ...def.map });
+  maps.set(def, land);
+  return land;
+}
+
+export const spotOf = ({ column, row }: { readonly column: number; readonly row: number }): Hex =>
+  fromOffset(column, row);
+
+export function structureOf(def: RealmDef, id: string): StructureDef {
+  const found = def.structures.find((structure) => structure.id === id);
+  if (!found) throw new Error(`Unknown structure "${id}"`);
+  return found;
+}
+
+export const bandOf = ({ bands }: RealmState, person: string): Band | null =>
+  bands.find((band) => band.person === person) ?? null;
+
+export const settlementOn = ({ settlements }: RealmState, hex: Hex): Settlement | null =>
+  settlements.find((one) => sameHex(one.hex, hex)) ?? null;
+
+export const placeOn = ({ places }: RealmDef, hex: Hex): PlaceDef | null =>
+  places.find((place) => sameHex(spotOf(place), hex)) ?? null;
+
+/** A settlement whose people have to be won over first. */
+export const hostOn = (def: RealmDef, state: RealmState, hex: Hex): SettlementDef | null =>
+  def.settlements.find((one) => sameHex(spotOf(one), hex) && !settlementOn(state, hex)) ?? null;
+
+/** Who has to be beaten to have the place. Null: nobody. */
+export function guardsOf(def: RealmDef, state: RealmState, { id, guards }: PlaceDef): GuardsDef | null {
+  if (state.raided.includes(id)) return def.raids.find(({ place }) => place === id)?.guards ?? null;
+  return state.held.includes(id) ? null : (guards ?? null);
+}
+
+/** Whether nobody can walk in there without a battle. */
+export function isGuarded(def: RealmDef, state: RealmState, hex: Hex): boolean {
+  const place = placeOn(def, hex);
+  return hostOn(def, state, hex) !== null || (place !== null && guardsOf(def, state, place) !== null);
+}
+
+/** Whether the enemy is there. */
+export const isDue = (def: RealmDef, state: Pick<RealmState, "round">): boolean => state.round > def.rounds;
+
+export const isExplored = ({ explored }: RealmState, hex: Hex): boolean => explored.includes(hexKey(hex));
+
+/** What can be seen from there from now on. */
+export function explore(def: RealmDef, state: RealmState, from: readonly Hex[]): RealmState {
+  const known = new Set(state.explored);
+  for (const [key, { hex }] of landOf(def))
+    if (from.some((one) => distance(one, hex) <= def.sight)) known.add(key);
+  return known.size === state.explored.length ? state : { ...state, explored: [...known] };
+}
+
+export const changeBand = (state: RealmState, person: string, change: Partial<Band>): RealmState => ({
+  ...state,
+  bands: state.bands.map((band) => (band.person === person ? { ...band, ...change } : band)),
+});
+
+export const canPay = (purse: Amounts, cost: Amounts): boolean =>
+  Object.entries(cost).every(([id, amount]) => (purse[id] ?? 0) >= amount);
+
+/** `sign` -1: they are paid. */
+export function earn(state: RealmState, amounts: Amounts, sign: 1 | -1 = 1): RealmState {
+  const purse = { ...state.purse };
+  for (const [id, amount] of Object.entries(amounts)) purse[id] = (purse[id] ?? 0) + sign * amount;
+  return { ...state, purse };
+}
+
+/** What comes in each round. */
+export function incomeOf(def: RealmDef, { held, raided, settlements }: RealmState): Amounts {
+  const sum: Record<string, number> = Object.fromEntries(Object.keys(def.purse).map((id) => [id, 0]));
+  const all = [
+    ...def.places
+      .filter(({ id }) => held.includes(id) && !raided.includes(id))
+      .map(({ income }) => income ?? {}),
+    ...settlements.flatMap(({ built }) => built.map((id) => structureOf(def, id).income ?? {})),
+  ];
+  for (const amounts of all)
+    for (const [id, amount] of Object.entries(amounts)) sum[id] = (sum[id] ?? 0) + amount;
+  return sum;
+}
+
+export const fresh = (rules: Rules, unit: string): BandSquad => ({
+  unit,
+  health: unitDef(rules, unit).health,
+});
+
+export const healed = (rules: Rules, { unit, health }: BandSquad, percent: number): BandSquad => {
+  const full = unitDef(rules, unit).health;
+  return { unit, health: Math.min(full, health + Math.ceil((full * percent) / 100)) };
+};

@@ -148,8 +148,8 @@ function checkIds(pack, dir) {
 function checkValues(pack) {
   const problems = [];
   const { resources, terrain, factions, units, maps } = pack;
-  if (resources.length < 2 || resources.length > 5)
-    problems.push(`${resources.length} resources, allowed: 2–5`);
+  if (resources.length < 2 || resources.length > 6)
+    problems.push(`${resources.length} resources, allowed: 2–6`);
   if (!resources.some(({ role }) => role === "money")) problems.push('no resource with the role "money"');
   for (const { id, role } of resources) {
     if (!ROLES.includes(role)) problems.push(`resource.${id}: unknown role "${role}"`);

@@ -421,7 +421,7 @@ commit. They exist so that growth is noticed and has a reason.
 
 | What | Starting value |
 |---|---|
-| Code incl. three.js (gzip) | 350 KB (700 KB until D57, 550 KB with Phaser until D87) |
+| Code incl. three.js (gzip) | 365 KB (350 KB until D176, 700 KB until D57, 550 KB with Phaser until D87) |
 | Start until title screen, 4G | 3 s |
 | Program for offline play, without stories | 3 MB (2 MB until three.js, D40) |
 | One story with images and sound | 15 MB |
@@ -637,6 +637,8 @@ New decision = new line. Reversed ones stay and point to their replacement.
 | D173 | A blast can have nobody behind it (`squad: null` in `obstacleBurst`, then `squadHarmed` instead of `squadHit`): when a fuse has burnt down it is nobody's blow | Whoever lit it may be gone or may not have touched it last. Badges and deeds count only what somebody has done in their own turn |
 | D174 | The enemies of the leagues are worked out from the army of the player (`matchOf()` in `core/ladderBattle.ts`), never kept. Kept is only `form` in the setting `ladder`: missing = 0. The weights in `strengthOf()` are fitted to 156 battles, AI against AI | Whatever is changed in the camp counts at once, older armies need no migration, and `form` makes up for what a formula cannot know: how well somebody plays |
 | D175 | What evens out two people is part of the battle: `trainings` in the state (save version 25) and the command `trainSquad`. A training makes the unit one that has learned something (`trained()`), like a level. Games over the network have it only with `even` in their terms | The server needs nothing new, recordings and undoing just work, and games that began before go on as they were |
+| D176 | An act of a campaign can be a map with settlements (`ActDef.realm`, `src/core/realm/`): data of the campaign, kept with it in the setting `campaign`, with a screen of HTML and SVG. The world map that is switched off (D83) stays off. Budget for code raised to 365 KB | The maintainer wanted to build, explore and hire towards a goal. The world map has rivals with an AI, fog per faction and heroes: far more than twenty rounds need, and none of it may change for saves of old games |
+| D177 | A campaign that stands in an act with a map but has none kept begins that act anew; whoever is past it goes on (`readCampaign`). The six visits kept their ids, the tournament of the third act is gone | Half an act of the old kind cannot be turned into a map with armies and buildings, and nobody loses the first act |
 
 ## 16. Open questions for the maintainer
 

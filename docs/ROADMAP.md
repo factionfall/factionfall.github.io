@@ -395,6 +395,8 @@ Asked for on 2026-12-30, with the six factions as they are. Concept: `docs/stori
 - [x] What depends on earlier chapters: enemies, allies, lines, answers, a turning point and the tally (D166)
 - [x] Act II, six visits
 - [x] Act III, four battles, and three endings
+- [x] Act II as a map: settlements, buildings, hiring, mines and sawmills, twenty rounds until the king's army comes, armies of one people each (D176, asked for by the maintainer after playing). Act III is two battles now
+- [ ] Maintainer: do the twenty rounds work (length, pressure, enough to decide)?
 - [ ] Maintainer: play it from the beginning to one end (tone, length, difficulty)
 
 **Exit:** does someone who has never played such a game understand the first mission without help?

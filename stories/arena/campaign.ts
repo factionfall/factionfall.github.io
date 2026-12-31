@@ -5,6 +5,7 @@ import type { CampaignDef } from "../../src/story/campaign.ts";
 import type { MapDef } from "../../src/story/types.ts";
 import { endMaps, endPeople, factionfallAct } from "./campaignEnd.ts";
 import { at, by, outcasts, rowsOf, said } from "./campaignParts.ts";
+import { realmMaps, realmPeople } from "./campaignRealm.ts";
 import { sealMaps, sealPeople, sixSeals } from "./campaignSeals.ts";
 
 export const campaignMaps = [
@@ -82,6 +83,7 @@ export const campaignMaps = [
     ],
   },
   ...sealMaps,
+  ...realmMaps,
   ...endMaps,
 ] satisfies MapDef[];
 
@@ -99,6 +101,7 @@ export const factionfall = {
     { id: "wido", faction: "humans", unit: "humans.swordsman" },
     { id: "brogh", faction: "orcs", unit: "orcs.brawler" },
     ...sealPeople,
+    ...realmPeople,
     ...endPeople,
   ],
   company: ["hedda"],

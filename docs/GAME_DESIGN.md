@@ -37,7 +37,7 @@ Each story has its own design document in `docs/stories/<id>.md`.
 |---|---|---|
 | World map | Hexes, rounds, regions, fog of war | Terrain types, maps, what can be found |
 | World rules | A catalogue of rule modules (§4.3) | Which modules are on, and their values |
-| Resources | 2–5 resources, each with a role (§4.4) | Names, icons, sources, prices |
+| Resources | 2–6 resources, each with a role (§4.4) | Names, icons, sources, prices |
 | Factions | 2–8, any mix of player and AI | Everything: who, units, buildings, traits, AI character |
 | Cities | Slots, one building at a time | Buildings, branches, number of slots |
 | Heroes | Up to 6 squads, choice of 2 skills | Classes, skills, spells, name of the spell power |
@@ -518,6 +518,19 @@ A story told in battles, without a world map (`core/campaign.ts`; the first one:
 - **The tally.** From a turning point on a campaign can count whom the company routs, in battles that are won. The camp shows the number, and a later battle has one enemy for every so many of them, but never fewer than it says. Whoever holds out, carries or breaks a gate routs fewer.
 - **The end** is a choice in the last conversation, then a few sentences and a line for each of the company. It can be chosen again without fighting again.
 - **What was done before** decides who the enemy is (the first chapter that was left out), which friends come to help and when, and which answers are open. A closed answer is shown, with what it would have needed.
+
+### Raising armies
+
+An act of a campaign can be a map with a goal (`core/realm/`, data: `ActDef.realm`): in so many rounds the enemy is there, and everybody can see from the first round on who will come.
+- **One army, one people.** Each army has a leader from the company, hires only fighters of its own people and only in settlements of that people. Peoples are allied; their armies never mix.
+- **Settlements** have building plots: a village few, a town many. One building at a time, each once per settlement. Buildings bring new units to hire, training into the next rank, income, healing or a wall. One fighter can be hired in each settlement and round.
+- **Founding.** An army can found a village of its people on free ground, away from other settlements, for a price.
+- **Exploring.** The map is dark until somebody comes near. Mines and sawmills bring something every round once an army has been there, most have guards. Other finds are taken once.
+- **Peoples to win over.** Their settlements are chapters of the story. Whoever wins one gets the settlement, and often a new army with its leader.
+- **Marching.** An army has a few steps each round. A battle costs what is left of them. Entering or fighting needs no declaration: one tap shows who waits there and how it would go.
+- **After a battle** the fallen of a victory are back, badly hurt; of a defeat only every second one. The leader is never lost, and a beaten army goes home. Resting in a settlement heals fastest.
+- **Raids.** In rounds that the story names the enemy takes back a place, unless an army stands on it or next to it.
+- **When the enemy is there** its columns come one after the other. For each the player chooses an army, and in between everybody recovers by half. A defeat here is only another try, with an easier level or from round one again on offer.
 
 ## 7. Challenging, not frustrating
 

@@ -28,12 +28,12 @@ with a name of their own, and never leaves for good. Names are provisional.
 | **Clause** (*Klausel*), demon | Imp | That treaties are kept, to the letter. The comic one | He is the first to have read the last clause, and is ashamed of it |
 | **Ossip**, necromancer | Caller of the dead | To let the dead rest at last | He has lived on their not doing so |
 
-**The opponent** is the Iron King. He has known for years, has done the sums, and wants to save five peoples by the fall of one. He calls the great tournament, and whoever comes last
-in it pays for everybody. He is right about the sums. The other five leaders are neither friends nor enemies: each has a seal, a fear and a price.
+**The opponent** is the Iron King. He has known for years, has done the sums, and wants to save five peoples by the fall of one. He sends his army to the well, and whoever is beaten there
+pays for everybody. He is right about the sums. The other five leaders are neither friends nor enemies: each has a seal, a fear and a price.
 
 ## 3. How it goes
 
-Three acts, 14 battles written, 12 of them played in one go. Battles between equal companies of six take about 8 rounds (measured, 36 battles).
+Three acts, 15 battles written, and the small ones for mines and sawmills. Battles between equal companies of six take about 8 rounds (measured, 36 battles).
 Every battle has a situation that is made by hand, most on boards that exist, and most a goal other than routing everybody.
 
 **Act I, The well.** Four battles, one after the other. Teaches the company and the goals.
@@ -49,36 +49,37 @@ Built, in `stories/arena/campaign.ts`, with two more names: **Wido**, Hedda's co
 and **the Poet**, Ossip's skeleton. In battle 3 Tarka's orcs change sides in round 3 (`turncoats`). The company wears colours of its own (`outcasts`). Measured, AI against AI at "normal" and with nobody risen:
 the company wins 78, 83, 83 and 70 % (30 to 40 battles each, `npm run lessons -- --campaign --level normal`).
 
-**Act II, Six seals.** Four of six visits, in any order, so a second time is different. Each people at home, with its leader, a goal and a decision without a right answer.
-The leader becomes an ally, or only loses the seal. Halfway, after two visits, Clause reads out the last page: from here on everybody knows what the fallen cost (§4).
+**Act II, Twenty rounds.** Changed on 2026-12-31 (§8, 3): the visits alone were too little to do. Now there is a map, and in twenty rounds the king's army is at the well. Rules: GAME_DESIGN, "Raising armies".
+Hedda leads the humans from the town at the well (8 plots), Tarka the orcs from a village (3 plots). Timber comes from sawmills, ore from mines; most are held by the king's men, a faction of their own (`kings-men`), so that
+humans can stand on both sides. The six peoples live on the map and are won over by a visit, in any order and as many as there is time for. Each has a leader, a goal and a decision without a right answer.
+After two visits Clause reads out the last page: from here on everybody knows what the fallen cost (§4).
 
-| People | Place | Goal | Decision |
-|---|---|---|---|
-| Orcs | Red pit | Take the banner | Does Tarka tell them who struck the blow? |
-| Dwarves | Old mine | Hold out while Dagna works | Mend their seal for a while, or tell them that it cannot be mended |
-| Dark elves | Misty moor | Bring a witness across | Expose Vesh, or let him go on reporting, but what you want |
-| Demons | Geyser field | Win by a given round, as the contract says | Sign, or tear up the contract |
-| Necromancers | Heal grove | The three circles | Let the oldest of the dead go, who knows the most |
-| Humans | Throne court | Captains | Tell the people, or spare them the truth |
-
-Built, in `stories/arena/campaignSeals.ts`. The leaders are **Grolm**, **Halvar**, **Nerith**, **Lord Levy** (*Fürst Zins*), **Ewald**, and for the humans captain **Reik**, because the king is away; the witness is **Tilda**, the king's scribe.
-Each people keeps one sentence of the last page, and two are enough for Clause to guess the rest: so the turning point fits whichever visits came first. Every decision is between what is **kind** (silent, mended, kept, signed,
-asked, spared) and what is **true** (told, told, exposed, torn, freed, told); the endings ask how often it was which. The demons are the only ones where everybody has to be routed: that is their price.
-Measured, AI against AI ("hard" against "normal"), as the first visit and as the fourth: orcs 20 of 25 and 11 of 12 won, dwarves 22 of 28 and 10 of 12, dark elves 17 of 24 and 9 of 12,
-demons 20 of 24 and 18 of 24, necromancers 12 of 15 and 22 of 25, humans 25 of 35 and 8 of 11 (`npm run lessons -- --campaign --level normal --visits 3`).
-
-**Act III, Factionfall.** Four battles.
-
-| # | Battle | Place | Goal | What happens |
+| People | Place | Goal | Decision | Brings |
 |---|---|---|---|---|
-| 11 | The great tournament | Coliseum | Rout, against the people you have not visited | The king names the price: this people is to fall |
-| 12 | Not one | Ramparts | Hold out. Your allies come as reserves | You stand in front of those who are to pay |
-| 13 | The king | Throne court | The Iron King as leader | He does not give up, he hands over: "Then do the sums yourself" |
-| 14 | Under the Arena | Columns, broken | Get Ossip to the middle and hold it | Those who come up are those whom *you* have routed, with Brogh in front |
+| Orcs | Red pit | Take the banner | Does Tarka tell them who struck the blow? | A settlement |
+| Dwarves | Old mine | Hold out while Dagna works | Mend their seal for a while, or tell them that it cannot be mended | A settlement, and Dagna's army |
+| Dark elves | Misty moor | Bring a witness across | Expose Vesh, or let him go on reporting, but what you want | A settlement, and Vesh's army |
+| Demons | Geyser field | Win by a given round, as the contract says | Sign, or tear up the contract | A settlement, and Clause's army |
+| Necromancers | Heal grove | The three circles | Let the oldest of the dead go, who knows the most | A settlement, and Ossip's army |
+| Humans | Throne court | Captains | Tell the people, or spare them the truth | A settlement |
 
-Built, in `stories/arena/campaignEnd.ts`. The enemy in battle 11 is the first people in the list that was left out, the same army of roles each time. In battle 12 each people that was visited sends one fighter in round 3.
-Measured, AI against AI ("hard" against "normal"), company in the third rank: tournament 48 of 60 won (orcs 18 of 24, dwarves 11 of 13, demons 6 of 6, dark elves 7 of 11, necromancers 6 of 6), last wall 17 of 24, the king 20 of 33,
-under the Arena 14 of 20 against nine of the dead and 15 of 16 against seven.
+The leaders are **Grolm**, **Halvar**, **Nerith**, **Lord Levy** (*Fürst Zins*), **Ewald**, and for the humans captain **Reik**, because the king is away; the witness is **Tilda**, the king's scribe.
+Each people keeps one sentence of the last page, and two are enough for Clause to guess the rest. Every decision is between what is **kind** (silent, mended, kept, signed, asked, spared) and what is **true** (told, told, exposed,
+torn, freed, told); the endings ask how often it was which. The demons are the only ones where everybody has to be routed: that is their price.
+
+Then the king's army comes in three columns, one battle each: the **riders** on the road, the **marshal** in the mill field, and **Not one**, where the wall has to be held for seven rounds and the peoples that were won over send help in round 3.
+
+Built, in `stories/arena/campaignRealm.ts` (map, buildings, columns) and `campaignSeals.ts` (visits). Measured with `npm run realm`, AI against AI at "normal", 8 games: when the king comes 9 or 10 places are held, 5 visits done and 30 squads
+under arms, and 24 of 25 battles against the columns are won; visits 41 of 60. At "hard" (3 games) only 1 of 5 battles against the riders was won. Armies that did nothing for twenty rounds face the riders with "nearly hopeless" (humans) or "hard" (orcs).
+
+**Act III, Factionfall.** Two battles, each with the army of one people. The great tournament that used to begin this act is gone: the king's army takes its place.
+
+| Battle | Place | Goal | What happens |
+|---|---|---|---|
+| The king | Throne court | The Iron King as leader | He does not give up, he hands over: "Then do the sums yourself" |
+| Under the Arena | Columns, broken | Get to the middle and hold it | Those who come up are those whom *you* have routed, with Brogh in front |
+
+Built, in `stories/arena/campaignEnd.ts`. Measured in the same games: the king 7 of 7, under the Arena 6 of 6.
 
 **Three endings**, open according to who is your ally: the seals are renewed and everybody is safe, until the next three hundred years are over; one people falls, as it was agreed;
 or everybody takes back their own dead, the Arena closes, and peace has to do without it. An epilogue of one picture and one line for each of the company.
@@ -89,8 +90,8 @@ had colours of its own for a while. They are the seventh people, and they pay.
 
 - **What a victory costs.** From the middle of Act II a number stands in the camp: how many you have routed since. One for every four of them is the army of battle 14, at least seven and at most nine.
   So holding, carrying, breaking a gate or letting somebody give up is worth something, without forbidding anybody to fight. It is announced, never a trap.
-- **Whoever falls gets up again, but not at once.** One of the company who falls is hurt and misses the next battle, unless there would be fewer than three. Nobody is lost for good, and nothing has to be loaded again.
-- **No shop.** The tournament has gems and recruiting; here everybody rises through the story, with one of two talents each time. Those are there already.
+- **Whoever falls gets up again, but not at once.** One of the company who falls is hurt and misses the next battle, unless there would be fewer than three (Act I). In an army the fallen come back badly hurt. Nobody of the company is lost for good, and nothing has to be loaded again.
+- **Hiring only at home.** The company rises through the story, with one of two talents each time. Everybody else is hired from the second act on, each people in its own settlements.
 - **A defeat** repeats the battle, with an offer to make it easier. Nobody should miss the end of a story because of battle 9.
 
 ## 5. How it is told
@@ -128,3 +129,6 @@ Room: 328 of 350 KB of code are used. Engine and screens together should stay be
 
 1. The scenario: Factionfall, not Shards or the stolen crown.
 2. A mixed company, not one people of the player's choice: that would need every conversation six times, or none with character.
+
+Decided on 2026-12-31, after playing: the beginning is great. After it there have to be settlements to build in, new units, mines and sawmills to find, a goal to prepare for ("in 20 rounds an army of the king comes"),
+and each people goes into battle only with its own fighters.

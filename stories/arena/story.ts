@@ -2,6 +2,7 @@
 import type { StoryPack } from "../../src/story/types.ts";
 import { boards, boons, items, ladder } from "./arenas.ts";
 import { campaignMaps, factionfall } from "./campaign.ts";
+import { crown } from "./campaignRealm.ts";
 import { riddles } from "./daily.ts";
 import { bosses } from "./factions/bosses.ts";
 import { orders } from "./factions/orders.ts";
@@ -26,6 +27,7 @@ export default {
   resources: [
     { id: "coins", role: "money" },
     { id: "timber", role: "build" },
+    { id: "ore", role: "build" },
     { id: "gems", role: "rare" },
     { id: "seals", role: "rare" },
     { id: "talent-points", role: "rare" },
@@ -41,6 +43,7 @@ export default {
     })),
     // Of all six, and of none any more: only the campaign knows them, nobody can play them
     { id: factionfall.faction, neutral: true as const },
+    { id: crown, neutral: true as const },
   ],
   units: [...units, ...Object.values(bosses), ...summoned],
   spells: [],

@@ -3,6 +3,7 @@
 import { companyOf, nowIn, startCampaign } from "../../src/core/campaign.ts";
 import { chapterBattle } from "../../src/core/campaignBattle.ts";
 import { DIFFICULTIES } from "../../src/core/state.ts";
+import { checkRealm } from "./realm-checks.mjs";
 
 const campaignsOf = ({ campaigns = [] }) => campaigns;
 const chaptersOf = ({ acts }) => acts.flatMap(({ chapters }) => chapters);
@@ -10,7 +11,8 @@ const talksOf = ({ before, after, fire }) =>
   Object.entries({ before, after, fire }).filter(([, talk]) => talk);
 /** Every conversation with the start of its keys, in the order in which they can come. */
 const allTalksOf = ({ acts }) =>
-  acts.flatMap(({ id, chapters, turn }) => [
+  acts.flatMap(({ id, before, chapters, turn }) => [
+    ...(before ? [[`${id}.before`, before]] : []),
     ...chapters.flatMap((chapter) => talksOf(chapter).map(([when, talk]) => [`${chapter.id}.${when}`, talk])),
     ...(turn ? [[`${id}.turn`, turn.talk]] : []),
   ]);
@@ -30,9 +32,18 @@ export function campaignIds(pack) {
     act: all.flatMap(({ acts }) => acts.map(({ id }) => id)),
     chapter: chapters.map(({ id }) => id),
     person: all.flatMap(({ people }) => people.map(({ id }) => id)),
+    ...realmIds(all),
     choice: all.flatMap(allTalksOf).flatMap(([, { choice }]) => choice?.id ?? []),
   };
 }
+
+const realmsOf = ({ acts }) => acts.flatMap(({ realm }) => realm ?? []);
+
+const realmIds = (all) => {
+  const maps = all.flatMap(realmsOf);
+  const ids = (list) => maps.flatMap((map) => map[list].map(({ id }) => id));
+  return { settlement: ids("settlements"), place: ids("places"), structure: ids("structures") };
+};
 
 /** Every text besides "<kind>.<id>". */
 export function campaignKeys(pack) {
@@ -55,6 +66,11 @@ export function campaignKeys(pack) {
         ...[`epilogue.${ending}`, `epilogue.${ending}.told`],
         ...[...members].map((id) => `epilogue.${ending}.${id}`),
       ]),
+      ...realmsOf(campaign).flatMap(({ people, structures }) => [
+        ...Object.keys(people).map((faction) => `settlement.new.${faction}`),
+        ...structures.map(({ id }) => `structure.${id}.about`),
+      ]),
+      ...campaign.acts.filter(({ realm }) => realm).flatMap(({ id }) => [`act.${id}.goal`, `act.${id}.last`]),
       ...campaign.acts.filter(({ turn }) => turn?.tallies).map(({ id }) => `act.${id}.tally`),
     ];
   });
@@ -87,7 +103,9 @@ function checkCampaign(campaign, pack, checkBattle) {
   );
   const possible = (when) =>
     "choice" in when ? choices.get(when.choice)?.includes(when.is) : lefts.has(when.left);
-  for (const { id, visits, chapters, turn } of campaign.acts) {
+  for (const act of campaign.acts) {
+    const { id, visits, chapters, turn } = act;
+    if (act.realm) problems.push(...checkRealm(campaign, act, pack, checkBattle));
     const most = visits ?? chapters.length;
     if (!(most > 0 && most <= chapters.length)) problems.push(`act.${id}: ${visits} visits`);
     if (turn && !(turn.after > 0 && turn.after <= most))
@@ -113,6 +131,8 @@ function checkCampaign(campaign, pack, checkBattle) {
     const { id, battle, joins, rises, needs, remarks = [] } = chapter;
     const where = `chapter.${id}`;
     if (battle.attacker.faction !== campaign.faction) problems.push(`${where}: the company does not attack`);
+    if (chapter.band && !campaign.acts.some(({ realm }) => realm))
+      problems.push(`${where}: there are no armies`);
     if (battle.defender.faction === campaign.faction) problems.push(`${where}: the company against itself`);
     const squads = [...battle.attacker.squads, ...battle.defender.squads];
     known(where, [...squads.flatMap(({ who }) => who ?? []), ...(joins ?? []), ...(rises ?? [])]);

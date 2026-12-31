@@ -2,7 +2,7 @@ import type { TextTable } from "../../../../src/story/types.ts";
 import { numbered } from "./numbered.ts";
 
 export const deSeals: TextTable = {
-  "act.six-seals": "Zweiter Akt: Sechs Siegel",
+  "act.six-seals": "Zweiter Akt: Zwanzig Runden",
 
   "map.clan-camp": "Das Lager der Clans",
   "person.warlord": "Grolm",
@@ -47,7 +47,7 @@ export const deSeals: TextTable = {
     "Seit ihr es wisst, in den Staub geschickt: {count}. Sie stehen wieder auf. Aber je mehr es sind, desto voller wird es hinter den Siegeln, und am Ende steht ihr davor.",
   ...numbered(
     "line.six-seals.turn",
-    "Zwei Sätze haben wir, und den Schluss kann ich mir denken. Klauseln gehen immer gleich aus. Soll ich vorlesen?",
+    "Ich habe jetzt genug Sätze gesammelt, und den Schluss kann ich mir denken. Klauseln gehen immer gleich aus. Soll ich vorlesen?",
     "Lies, Kleiner.",
     "„Niemand stirbt in der Arena. Es wird ihm gestundet. Was gestundet ist, halten sechs Siegel. Sind sie voll, so zahlt ein Volk für alle. Das ist der Factionfall.“",
     "Am Feuer ist es lange still.",
@@ -153,7 +153,7 @@ export const deSeals: TextTable = {
   ),
   ...numbered(
     "line.small-print.after",
-    "Fristgerecht. Unser Satz: „Es zahlt das Volk, das im großen Turnier Letztes wird.“ Und das Turnier ist ausgerufen. Vom Eisernen König, seit gestern.",
+    "Fristgerecht. Unser Satz: „Es zahlt das Volk, das zuerst fällt.“ Und der Eiserne König hat sich schon eines ausgesucht: das kleinste. Die Leute vom Brunnen.",
     "Dann hat er es schon in die Wege geleitet. Mit Frist!",
     "Ich biete euch etwas an. Meine Dämonen stehen euch bei, wenn es so weit ist. Dafür behaltet ihr für euch, was auf der letzten Seite steht. Unruhe ist schlecht fürs Geschäft.",
     "Der Vertrag ist sauber. Ich habe ihn dreimal gelesen. Er gefällt mir nur nicht.",
@@ -218,7 +218,7 @@ export const deSeals: TextTable = {
     "Eine Hintertür im Schloss des Königs. Dahinter steht Wido und hat Ringe unter den Augen.",
     "Ich habe zugehört, wie versprochen. Er schläft nicht mehr, Hedda. Er läuft auf und ab und sagt Zahlen auf.",
     "Wo ist er jetzt?",
-    "Unterwegs, zu allen anderen Völkern. Das Siegel liegt im Thronsaal. Reik bewacht es, und Reik ist kein schlechter Kerl.",
+    "Unterwegs, bei seinem Heer. Das Siegel liegt im Thronsaal. Reik bewacht es, und Reik ist kein schlechter Kerl.",
     "Hedda. Leg den Schild hin. Du hast mir einmal die Leiter gehalten, ich will dich nicht umwerfen.",
     "Ich dich auch nicht, Reik. Deshalb nur du und wir. Sag deinen Leuten, sie sollen auf sich aufpassen.",
   ),

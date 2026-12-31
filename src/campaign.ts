@@ -1,41 +1,62 @@
 // A campaign on the screen: keeps what was done between the battles, and changes between conversation, camp and battle. Belongs to the
 // entry point, like ladder.ts.
 import type { OpenBattle } from "./battle.ts";
+import type { BattleState } from "./core/battle/state.ts";
 import {
   type CampaignState,
   chapterOf,
+  companyOf,
   easier,
   endingOf,
   fireTalk,
+  formOf,
   hear,
   nowIn,
   readCampaign,
+  realmActOf,
   reconsider,
   riseTo,
   startCampaign,
   type Talk,
   talkNow,
 } from "./core/campaign.ts";
-import { afterChapter, chapterBattle } from "./core/campaignBattle.ts";
+import {
+  afterChapter,
+  afterRaid,
+  anew,
+  bandsFor,
+  chapterBattle,
+  isWarded,
+  oddsIn,
+  type Raid,
+  raidBattle,
+} from "./core/campaignBattle.ts";
+import { type Hex, sameHex } from "./core/hex.ts";
+import { hostOn, isDue, spotOf } from "./core/realm/state.ts";
 import { storyText, t } from "./i18n/i18n.ts";
 import { ladderPicture } from "./ladder.ts";
 import type { Models } from "./models.ts";
 import { readSetting, writeSetting } from "./platform/settings.ts";
 import { playBattle } from "./singleBattle.ts";
-import type { CampaignDef } from "./story/campaign.ts";
+import type { CampaignDef, ChapterDef } from "./story/campaign.ts";
+import type { RealmDef } from "./story/realm.ts";
 import type { StoryPack } from "./story/types.ts";
 import { button } from "./ui/button.ts";
 import { campaignStart } from "./ui/campaign/campaignStart.ts";
 import { epilogueScreen } from "./ui/campaign/epilogueScreen.ts";
-import { fireScreen } from "./ui/campaign/fireScreen.ts";
+import { companionCard, fireScreen, type Ready } from "./ui/campaign/fireScreen.ts";
+import { realmScreen } from "./ui/campaign/realm/realmScreen.ts";
 import { remarkBox } from "./ui/campaign/remarkBox.ts";
 import { talkScreen } from "./ui/campaign/talkScreen.ts";
 import { levelFrom } from "./ui/world/worldSetup.ts";
 
 /** By story and campaign. Also here, because a browser may forbid storage. */
 let kept: Record<string, unknown> | null = null;
-/** The chapter that somebody has chosen: what is said before it comes first. */
+/** The chapter that somebody has chosen, and whose army goes: what is said before it comes first. */
 let next: string | null = null;
+let sent: string | undefined;
+/** Or a battle on the map that belongs to no chapter. */
+let raid: Raid | null = null;
 
 const keyOf = (story: StoryPack, { id }: CampaignDef) => `${story.id}/${id}`;
 
@@ -79,11 +100,13 @@ export function openCampaign(
       change(begun);
     });
   }
-  const fight = (chapter: string) => {
+  const fight = (chapter: string, person?: string) => {
     next = chapter;
+    sent = person;
     if (talkNow(def, state, chapter)) redraw();
     else onStart();
   };
+  raid = null;
   const talk = talkNow(def, state, next);
   if (talk) {
     return talkScreen(story, def, talk, picture, (chosen) => {
@@ -105,9 +128,56 @@ export function openCampaign(
     });
   const told: Talk | null = fireTalk(def, state);
   const level = state.lost > 0 ? easier(state) : null;
+  const act = realmActOf(def);
+  const { realm } = state;
+  const onRise = (person: string, unit: string) => change(riseTo(story, def, state, person, unit));
+  if (act && realm && nowIn(def, state)?.act === act.id && !isDue(act.realm, realm)) {
+    const listen = told;
+    const map = realmScreen(story, act, { ...state, realm }, picture, {
+      leaderOf: ({ person }) => ({
+        name: storyText(story.texts, `person.${person}`),
+        unit: formOf(def, state, person),
+      }),
+      rising: companyOf(story, def, state)
+        .filter(({ rises }) => rises.length > 0)
+        .map((one) =>
+          companionCard(story, one, picture, {
+            // The map may have changed since
+            onRise: (person, unit) => change(riseTo(story, def, running(story, def) ?? state, person, unit)),
+          }),
+        ),
+      onKeep: (after) => keep(story, def, { ...(running(story, def) ?? state), realm: after }),
+      onDue: redraw,
+      onFight: (chapter, person) => fight(chapter, person),
+      onRaid: (chosen) => {
+        next = null;
+        raid = chosen;
+        onStart();
+      },
+      odds: (now, person, hex) => oddsAt(story, def, { ...state, realm: now }, act.realm, person, hex),
+      onListen:
+        listen &&
+        (() =>
+          map.replaceWith(
+            talkScreen(story, def, listen, picture, (chosen) =>
+              change(hear(running(story, def) ?? state, listen, chosen)),
+            ),
+          )),
+      easier: level && {
+        level,
+        take: () => change({ ...(running(story, def) ?? state), difficulty: level, lost: 0 }),
+      },
+      onRestart,
+    });
+    return map;
+  }
+  const back = anew(story, def, state);
   const screen = fireScreen(story, def, state, picture, {
     onFight: fight,
-    onRise: (person, unit) => change(riseTo(story, def, state, person, unit)),
+    onRise,
+    ready: (chapter) => (chapter.band ? readyFor(story, def, state, chapter) : []),
+    warded: (chapter) => isWarded(def, state, chapter),
+    onAnew: back && (() => change(back)),
     onListen:
       told &&
       (() =>
@@ -120,6 +190,57 @@ export function openCampaign(
   return screen;
 }
 
+/** Everybody whose army could go into this battle. */
+const readyFor = (
+  story: StoryPack,
+  def: CampaignDef,
+  state: CampaignState,
+  chapter: ChapterDef,
+): readonly Ready[] =>
+  bandsFor(story, def, state).map(({ person, faction, squads, health }) => ({
+    ...{ person, faction, squads, health, unit: formOf(def, state, person) },
+    odds: oddsIn(story, chapterBattle(story, def, state, chapter, person).game),
+  }));
+
+/** Against whoever waits on that hex of the map. */
+function oddsAt(
+  story: StoryPack,
+  def: CampaignDef,
+  state: CampaignState,
+  map: RealmDef,
+  person: string,
+  hex: Hex,
+): number {
+  const visit = state.realm && hostOn(map, state.realm, hex)?.visit;
+  const chapter = visit ? chapterOf(def, visit) : null;
+  const { game } = chapter
+    ? chapterBattle(story, def, state, chapter, person)
+    : raidBattle(story, def, state, { person, hex });
+  return oddsIn(story, game);
+}
+
+/** The battle that was chosen on the map, and what is left of it afterwards. */
+function chosenBattle(story: StoryPack, def: CampaignDef, state: CampaignState) {
+  if (raid) {
+    const at = raid;
+    const { game, called, guards } = raidBattle(story, def, state, at);
+    const place = realmActOf(def)?.realm.places.find((one) => sameHex(spotOf(one), at.hex));
+    return {
+      ...{ game, called, chapter: null, place: guards.map },
+      title: storyText(story.texts, `place.${place?.id}`),
+      after: (battle: BattleState) => afterRaid(story, def, state, at, battle),
+    };
+  }
+  const chapter = next === null ? null : chapterOf(def, next);
+  if (!chapter) throw new Error("No chapter was chosen");
+  const person = sent;
+  return {
+    ...{ ...chapterBattle(story, def, state, chapter, person), chapter, place: chapter.battle.map },
+    title: storyText(story.texts, `chapter.${chapter.id}`),
+    after: (battle: BattleState) => afterChapter(story, def, state, chapter, battle, person),
+  };
+}
+
 export function openChapter(
   story: StoryPack,
   def: CampaignDef,
@@ -127,12 +248,12 @@ export function openChapter(
   on: { readonly back: () => void; readonly error: (error: unknown) => void },
 ): OpenBattle {
   const state = running(story, def);
-  const chapter = next === null ? null : chapterOf(def, next);
-  if (!state || !chapter) throw new Error("No chapter was chosen");
-  const { game, called } = chapterBattle(story, def, state, chapter);
+  if (!state) throw new Error("No campaign has begun");
+  const { game, called, chapter, place, title, after } = chosenBattle(story, def, state);
   const names = [...called].map(([squad, who]) => [squad, storyText(story.texts, `person.${who}`)] as const);
   const leave = () => {
     next = null;
+    raid = null;
     on.back();
   };
   return playBattle(
@@ -140,16 +261,16 @@ export function openChapter(
     game,
     {
       called: new Map(names),
-      title: storyText(story.texts, `chapter.${chapter.id}`),
+      title,
       back: button(t("campaign.leave"), leave),
       ...{ done: t("campaign.done"), lost: t("campaign.toCamp") },
       onDone: leave,
-      remarks: remarkBox(story, def, chapter, ladderPicture(story, models)),
-      place: chapter.battle.map,
+      ...(chapter && { remarks: remarkBox(story, def, chapter, ladderPicture(story, models)) }),
+      place,
       models,
       onError: on.error,
     },
     // At once: whoever closes the page now has won all the same
-    (battle) => keep(story, def, afterChapter(story, def, state, chapter, battle)),
+    (battle) => keep(story, def, after(battle)),
   );
 }

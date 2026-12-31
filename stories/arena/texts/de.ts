@@ -8,6 +8,7 @@ export const de = {
     "Nur Kämpfe: Beginne mit einem einzigen Kämpfer, verdiene Gems für neue Kämpfer und Talente, und tritt Gegner in den Abgrund.",
   "resource.coins": "Münzen",
   "resource.timber": "Holz",
+  "resource.ore": "Erz",
   "resource.gems": "Gems",
   "resource.seals": "Siegel",
   "resource.talent-points": "Talentpunkte",

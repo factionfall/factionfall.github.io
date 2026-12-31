@@ -2,7 +2,6 @@
 // afterwards. The battles themselves know nothing of it.
 import type {
   ActDef,
-  AllyDef,
   CampaignDef,
   ChapterDef,
   ConditionDef,
@@ -10,13 +9,12 @@ import type {
   PersonDef,
   TalkDef,
 } from "../story/campaign.ts";
-import type { BattleSideDef } from "../story/types.ts";
-import { battleGame } from "./battle/fromStory.ts";
-import { type BattleState, findSquad, type SquadId, squadOf } from "./battle/state.ts";
-import { fromOffset } from "./hex.ts";
-import { createRng, seedRng } from "./rng.ts";
+import type { RealmDef } from "../story/realm.ts";
+import { filled } from "./realm/fight.ts";
+import { type Leaders, readRealm, startRealm } from "./realm/start.ts";
+import { isDue, type RealmState } from "./realm/state.ts";
 import { type Rules, unitDef } from "./rules.ts";
-import { DIFFICULTIES, type Difficulty, type GameState } from "./state.ts";
+import { DIFFICULTIES, type Difficulty } from "./state.ts";
 
 /** Plain JSON, kept between two battles. Only what was done: everything else follows from it. */
 export type CampaignState = {
@@ -38,10 +36,12 @@ export type CampaignState = {
   readonly lost: number;
   /** How many the company has routed since that counts (`ActDef.turn`). */
   readonly tally: number;
+  /** The armies, as soon as an act has some (`ActDef.realm`), and until the end of the story. */
+  readonly realm: RealmState | null;
 };
 
 export type Talk = {
-  /** "<chapter>.before", "<chapter>.after", "<chapter>.fire" or "<act>.turn". */
+  /** "<chapter>.before", "<chapter>.after", "<chapter>.fire", "<act>.before" or "<act>.turn". */
   readonly id: string;
   /** `text`: the number in the key of the text, whichever lines are left out. */
   readonly lines: readonly (LineDef & { readonly text: number })[];
@@ -66,7 +66,7 @@ export const startCampaign = (
   { difficulty, seed }: Pick<CampaignState, "difficulty" | "seed">,
 ): CampaignState => ({
   ...{ campaign: id, difficulty, seed, done: [], heard: [] },
-  ...{ choices: {}, forms: {}, hurt: [], lost: 0, tally: 0 },
+  ...{ choices: {}, forms: {}, hurt: [], lost: 0, tally: 0, realm: null },
 });
 
 const chaptersOf = (def: CampaignDef): readonly ChapterDef[] => def.acts.flatMap(({ chapters }) => chapters);
@@ -79,6 +79,45 @@ export const actOf = (def: CampaignDef, chapter: string): ActDef | undefined =>
 
 export const wonIn = ({ chapters }: ActDef, { done }: Pick<CampaignState, "done">): number =>
   chapters.filter(({ id }) => done.includes(id)).length;
+
+/** The act with the armies, if there is one. */
+export const realmActOf = ({ acts }: CampaignDef): (ActDef & { readonly realm: RealmDef }) | null => {
+  for (const act of acts) if (act.realm) return { ...act, realm: act.realm };
+  return null;
+};
+
+/** Of which people each army is, by whoever leads it. */
+export const leadersOf = ({ people }: CampaignDef): Leaders =>
+  Object.fromEntries(people.map(({ id, faction }) => [id, faction]));
+
+/** The armies are there as soon as their act begins, and stay when it is over. */
+export function withRealm(rules: Rules, def: CampaignDef, state: CampaignState): CampaignState {
+  const act = realmActOf(def);
+  if (state.realm || !act) return state;
+  const isOpen = ({ visits, chapters, ...one }: ActDef) =>
+    wonIn({ ...one, chapters }, state) < (visits ?? chapters.length);
+  if (
+    def.acts
+      .slice(
+        0,
+        def.acts.findIndex(({ id }) => id === act.id),
+      )
+      .some(isOpen)
+  )
+    return state;
+  const realm = startRealm(rules, act.realm, leadersOf(def));
+  if (nowIn(def, state)?.act === act.id) return { ...state, realm };
+  // Whoever was past it before there were armies
+  const bands = realm.bands.map((band) => filled(rules, act.realm, band, act.realm.most));
+  return { ...state, realm: { ...realm, bands, round: act.realm.rounds + 1 } };
+}
+
+/** Whether the enemy is there, or has been. */
+const isBesieged = ({ realm: def }: ActDef, { realm }: Pick<CampaignState, "realm">): boolean =>
+  def !== undefined && realm !== null && isDue(def, realm);
+
+const hasTurned = (act: ActDef, state: Pick<CampaignState, "done" | "realm">): boolean =>
+  act.turn !== undefined && (wonIn(act, state) >= act.turn.after || isBesieged(act, state));
 
 /** Whether that was done before. Without a condition: yes. */
 export function holds(
@@ -93,18 +132,32 @@ export function holds(
 }
 
 /** How many the company has routed. Null as long as nobody knows that it counts. */
-export function tallyOf({ acts }: CampaignDef, state: Pick<CampaignState, "done" | "tally">): number | null {
-  const counts = acts.some((act) => act.turn?.tallies && wonIn(act, state) >= act.turn.after);
+export function tallyOf(
+  { acts }: CampaignDef,
+  state: Pick<CampaignState, "done" | "tally" | "realm">,
+): number | null {
+  const counts = acts.some((act) => act.turn?.tallies && hasTurned(act, state));
   return counts ? state.tally : null;
 }
 
-/** The act that is being played, what can be played in it, and how much of that is needed. Null once the story is over. */
+/**
+ * The act that is being played, what can be played in it, and how much of that is needed. Null once the story is over.
+ * Where armies are raised: the visits until the enemy is there, then his columns. Without `realm` both.
+ */
 export function nowIn(
   def: CampaignDef,
-  { done }: Pick<CampaignState, "done">,
+  { done, realm }: Pick<CampaignState, "done"> & Partial<Pick<CampaignState, "realm">>,
 ): { readonly act: string; readonly open: readonly ChapterDef[]; readonly left: number } | null {
-  for (const { id: act, chapters, visits } of def.acts) {
+  for (const { id: act, chapters, visits, realm: map } of def.acts) {
     const left = chapters.filter(({ id }) => !done.includes(id));
+    if (map) {
+      const columns = left.filter(({ id }) => map.columns.includes(id));
+      if (columns.length === 0) continue;
+      const free = left.filter(({ id }) => !map.columns.includes(id));
+      const next = columns.slice(0, 1);
+      const open = !realm ? [...free, ...next] : isDue(map, realm) ? next : free;
+      return { act, open, left: columns.length };
+    }
     const needed = (visits ?? chapters.length) - (chapters.length - left.length);
     if (needed <= 0) continue;
     return { act, open: visits === undefined ? left.slice(0, 1) : left, left: needed };
@@ -128,6 +181,7 @@ export function talkNow(def: CampaignDef, state: CampaignState, next: string | n
   const last = state.done.at(-1);
   return (
     (last === undefined ? null : (talkOf(def, state, last, "after") ?? turnOf(def, state, last))) ??
+    beginningOf(def, state) ??
     (next === null ? null : talkOf(def, state, next, "before"))
   );
 }
@@ -139,9 +193,17 @@ export function fireTalk(def: CampaignDef, state: CampaignState): Talk | null {
 }
 
 function turnOf(def: CampaignDef, state: CampaignState, last: string): Talk | null {
-  const act = actOf(def, last);
-  if (!act?.turn || wonIn(act, state) < act.turn.after) return null;
-  return talkFrom(def, state, `${act.id}.turn`, act.turn.talk);
+  const now = nowIn(def, state)?.act;
+  const act = [actOf(def, last), def.acts.find(({ id }) => id === now)].find(
+    (one) => one && hasTurned(one, state),
+  );
+  return act?.turn ? talkFrom(def, state, `${act.id}.turn`, act.turn.talk) : null;
+}
+
+function beginningOf(def: CampaignDef, state: CampaignState): Talk | null {
+  const now = nowIn(def, state)?.act;
+  const act = def.acts.find(({ id }) => id === now);
+  return act ? talkFrom(def, state, `${act.id}.before`, act.before) : null;
 }
 
 const talkOf = (
@@ -197,6 +259,13 @@ export function companyOf(rules: Rules, def: CampaignDef, state: CampaignState):
 const unitOf = ({ forms }: Pick<CampaignState, "forms">, { id, unit }: PersonDef): string =>
   forms[id]?.at(-1) ?? unit;
 
+/** What somebody has become by now. */
+export function formOf({ people }: CampaignDef, state: Pick<CampaignState, "forms">, person: string): string {
+  const found = people.find(({ id }) => id === person);
+  if (!found) throw new Error(`Nobody is called "${person}"`);
+  return unitOf(state, found);
+}
+
 export function riseTo(
   rules: Rules,
   def: CampaignDef,
@@ -218,23 +287,35 @@ export function easier({ difficulty }: Pick<CampaignState, "difficulty">): Diffi
 export function readCampaign(rules: Rules, def: CampaignDef, stored: unknown): CampaignState | null {
   const state = stored as Partial<CampaignState> | null;
   if (typeof state !== "object" || state === null || state.campaign !== def.id) return null;
-  const { difficulty, seed, lost, tally } = state;
+  const { difficulty, seed, lost: defeats, tally } = state;
   if (!difficulty || !DIFFICULTIES.includes(difficulty) || !isCount(seed) || seed >= 2 ** 32) return null;
   const begun = {
     ...startCampaign(def, { difficulty, seed }),
-    lost: isCount(lost) ? lost : 0,
+    lost: isCount(defeats) ? defeats : 0,
     tally: isCount(tally) ? tally : 0,
   };
+  // Without its map nothing that was done on it has happened: visits are made anew. Whoever is past it stays past it
+  const act = realmActOf(def);
+  const realm = act && readRealm(rules, act.realm, leadersOf(def), state.realm);
+  const last = act?.realm.columns.at(-1) ?? "";
+  const lost = act && !realm && !texts(state.done).includes(last) ? act.chapters.map(({ id }) => id) : [];
   // Only as far as it can have gone like this
   let done: readonly string[] = [];
-  for (const id of texts(state.done))
+  for (const id of texts(state.done).filter((one) => !lost.includes(one)))
     if (nowIn(def, { done })?.open.some((chapter) => chapter.id === id)) done = [...done, id];
+  const again = new Set(lost.flatMap((id) => ["before", "after", "fire"].map((when) => `${id}.${when}`)));
+  if (act && lost.length > 0) for (const when of ["before", "turn"]) again.add(`${act.id}.${when}`);
+  const asked = new Set(lost.flatMap((id) => chapterOf(def, id)?.after?.choice?.id ?? []));
   const read = {
     ...begun,
     done,
-    heard: texts(state.heard),
+    realm,
+    ...(lost.length > 0 && { tally: 0 }),
+    heard: texts(state.heard).filter((id) => !again.has(id)),
     choices: Object.fromEntries(
-      Object.entries(state.choices ?? {}).filter(([, chosen]) => typeof chosen === "string"),
+      Object.entries(state.choices ?? {}).filter(
+        ([id, chosen]) => typeof chosen === "string" && !asked.has(id),
+      ),
     ),
   };
   const known = new Set(def.people.map(({ id }) => id));
@@ -245,7 +326,7 @@ export function readCampaign(rules: Rules, def: CampaignDef, stored: unknown): C
       if (one?.rises.includes(unit)) army = riseTo(rules, def, army, id, unit);
     }
   }
-  return army;
+  return withRealm(rules, def, army);
 }
 
 const isCount = (value: unknown): value is number => Number.isSafeInteger(value) && Number(value) >= 0;

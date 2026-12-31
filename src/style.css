@@ -1789,3 +1789,258 @@ select {
   line-height: 2.75rem;
   cursor: pointer;
 }
+
+/* Raising armies in a campaign: goal and purse above, the map, and below or beside it what was chosen */
+.realm {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) minmax(0, 0.9fr) / minmax(0, 1fr);
+  height: 100%;
+}
+
+.realm-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem var(--gap);
+  padding: max(0.5rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right)) 0.5rem
+    max(0.75rem, env(safe-area-inset-left));
+}
+
+.realm-goal {
+  flex: 1 1 14rem;
+  line-height: 1.25;
+}
+
+.realm-goal progress {
+  display: block;
+  width: 100%;
+  height: 0.4rem;
+  margin-top: 0.25rem;
+  accent-color: var(--accent);
+}
+
+.realm-purse {
+  display: flex;
+  gap: 1rem;
+}
+
+.realm-middle {
+  position: relative;
+  min-height: 0;
+}
+
+.realm-map {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  background: #0003;
+  overscroll-behavior: contain;
+}
+
+.realm-sheet {
+  position: relative;
+  width: max(100%, calc(var(--columns) * 3.6rem));
+}
+
+.realm-ground {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.realm-ground path {
+  stroke: #0004;
+}
+
+.realm-ground .growth {
+  stroke-width: 2;
+  opacity: 0.55;
+}
+
+.realm-ground .unknown path {
+  fill: color-mix(in srgb, var(--background) 80%, #000);
+  stroke: #fff1;
+}
+
+.realm-ground .near {
+  cursor: pointer;
+}
+
+.realm-ground .near:focus-visible {
+  outline: none;
+}
+
+.realm-ground .near:focus-visible > path:first-child,
+.realm-ground .near:hover > path:first-child {
+  stroke: var(--highlight);
+  stroke-width: 4;
+}
+
+.realm-ground .step {
+  fill: #fffc;
+  stroke: #0008;
+  stroke-width: 2;
+}
+
+.realm-mark {
+  --size: calc(100% / var(--columns) * 0.86);
+
+  position: absolute;
+  width: var(--size);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 2px solid var(--faction, #f6f1e4);
+  border-radius: 28%;
+  background: color-mix(in srgb, var(--faction, #6b7280) 45%, #10151f);
+  color: #fff;
+  font: inherit;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.realm-mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: #fff;
+}
+
+.realm-mark.free,
+.realm-mark.host {
+  border-style: dashed;
+}
+
+/* Somebody can stand on a settlement: both have to be seen, and touched */
+.realm-mark.band {
+  --size: calc(100% / var(--columns) * 0.8);
+
+  z-index: 2;
+  border-radius: 50%;
+  transform: translate(-22%, -22%);
+}
+
+.realm-mark.band canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.realm-mark.tired canvas {
+  opacity: 0.55;
+}
+
+.realm-mark.chosen {
+  border-color: var(--highlight);
+  box-shadow: 0 0 0 3px var(--highlight);
+}
+
+.realm-mark .threat {
+  position: absolute;
+  right: -0.35rem;
+  bottom: -0.35rem;
+  min-width: 1.15rem;
+  padding: 0 0.2rem;
+  border-radius: 0.6rem;
+  background: #10151f;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.15rem;
+}
+
+.realm-below {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  overflow-y: auto;
+  padding: 0.75rem max(0.75rem, env(safe-area-inset-right)) max(0.75rem, env(safe-area-inset-bottom))
+    max(0.75rem, env(safe-area-inset-left));
+}
+
+.realm-below > * {
+  flex-shrink: 0;
+}
+
+.realm-below > .button {
+  align-self: flex-start;
+}
+
+.realm-card {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.realm-card h2 {
+  font-size: 1.2rem;
+}
+
+.realm-card h3 {
+  margin: 0.5rem 0 0;
+  font-size: 1rem;
+}
+
+.realm-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.realm-news {
+  padding: 0.5rem 0.75rem;
+  border-left: 0.25rem solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.realm-built {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.realm-built li {
+  padding: 0.125rem 0.625rem;
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.realm-life {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.realm-health {
+  flex: 0 1 5rem;
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  background: #0006;
+}
+
+.realm-health i {
+  display: block;
+  width: var(--share);
+  height: 100%;
+  border-radius: inherit;
+  background: #7cc04a;
+}
+
+.realm-armies {
+  width: 100%;
+}
+
+.realm-below summary {
+  min-height: 2.75rem;
+  line-height: 2.75rem;
+  cursor: pointer;
+}
+
+@media (min-aspect-ratio: 1 / 1) {
+  .realm {
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) minmax(19rem, 38%);
+  }
+
+  .realm-top {
+    grid-column: 1 / -1;
+  }
+}

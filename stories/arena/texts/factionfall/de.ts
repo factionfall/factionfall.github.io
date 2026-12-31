@@ -1,10 +1,12 @@
 import type { TextTable } from "../../../../src/story/types.ts";
 import { deEnd } from "./deEnd.ts";
+import { deRealm } from "./deRealm.ts";
 import { deSeals } from "./deSeals.ts";
 import { numbered } from "./numbered.ts";
 
 export const de: TextTable = {
   ...deSeals,
+  ...deRealm,
   ...deEnd,
   "campaign.old-treaty": "Factionfall",
   "campaign.old-treaty.intro":

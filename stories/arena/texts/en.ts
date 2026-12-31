@@ -8,6 +8,7 @@ export const en = {
     "Nothing but battles: begin with a single fighter, earn gems for new fighters and talents, and kick your enemies into the chasm.",
   "resource.coins": "Coins",
   "resource.timber": "Timber",
+  "resource.ore": "Ore",
   "resource.gems": "Gems",
   "resource.seals": "Seals",
   "resource.talent-points": "Talent points",

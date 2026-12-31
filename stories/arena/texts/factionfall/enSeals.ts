@@ -2,7 +2,7 @@ import type { TextTable } from "../../../../src/story/types.ts";
 import { numbered } from "./numbered.ts";
 
 export const enSeals: TextTable = {
-  "act.six-seals": "Act two: Six seals",
+  "act.six-seals": "Act two: Twenty rounds",
 
   "map.clan-camp": "The camp of the clans",
   "person.warlord": "Grolm",
@@ -47,7 +47,7 @@ export const enSeals: TextTable = {
     "Sent into the dust since you know: {count}. They get up again. But the more there are, the more crowded it gets behind the seals, and in the end you will stand before them.",
   ...numbered(
     "line.six-seals.turn",
-    "We have two sentences, and I can guess the end. Clauses always end the same way. Shall I read it out?",
+    "I have collected enough sentences by now, and I can guess the end. Clauses always end the same way. Shall I read it out?",
     "Read, little one.",
     '"Nobody dies in the Arena. It is put off. What is put off is held by six seals. Once they are full, one people pays for all. This is the Factionfall."',
     "For a long time nobody at the fire says a word.",
@@ -156,7 +156,7 @@ export const enSeals: TextTable = {
   ),
   ...numbered(
     "line.small-print.after",
-    'Within the time limit. Our sentence: "That people pays which comes last in the great tournament." And the tournament has been called. By the Iron King, yesterday.',
+    'Within the time limit. Our sentence: "That people pays which falls first." And the Iron King has picked one already: the smallest. The people of the well.',
     "So he has set it in motion already. With a deadline!",
     "Let me make you an offer. My demons will stand by you when the time comes. In return you keep to yourselves what the last page says. Unrest is bad for business.",
     "The contract is sound. I have read it three times. I just do not like it.",
@@ -221,7 +221,7 @@ export const enSeals: TextTable = {
     "A back door of the king's castle. Behind it stands Wido, with rings under his eyes.",
     "I have been listening, as I promised. He does not sleep any more, Hedda. He walks up and down and recites numbers.",
     "Where is he now?",
-    "On the road, to all the other peoples. The seal is in the throne room. Reik is guarding it, and Reik is not a bad sort.",
+    "On the road, with his army. The seal is in the throne room. Reik is guarding it, and Reik is not a bad sort.",
     "Hedda. Put down the shield. You held the ladder for me once, I do not want to knock you down.",
     "Nor I you, Reik. So let it be just you and us. Tell your people to look after themselves.",
   ),

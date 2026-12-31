@@ -15,3 +15,8 @@ export const at = (unit: string, column: number, row: number) => ({ unit, column
 export const by = (who: string, unit: string, column: number, row: number) => ({ who, unit, column, row });
 export const rowsOf = (obstacle: string, column: number, rows: readonly number[]) =>
   rows.map((row) => ({ obstacle, column, row }));
+/** Leaders of whole peoples, but an army that has only just been raised has to stand up to them. */
+export const tired = <T extends { readonly unit: string }>(squad: T, health: number) => ({
+  ...squad,
+  health,
+});
