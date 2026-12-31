@@ -779,6 +779,30 @@ export const boards = [
       { obstacle: "crates", count: [0, 1], columns: [4, 6] },
     ],
   },
+  // Whoever stands alone in front is hit from afar, and whoever hides behind their friends is not
+  {
+    id: "doll-house",
+    ...{ columns: 14, rows: 10, ground: "moss" },
+    features: [
+      { obstacle: "voodoo-doll", count: [2, 2], columns: [3, 6] },
+      { obstacle: "wall", count: [1, 1], size: [2, 2], columns: [4, 6], upright: true },
+      { terrain: "rubble", count: [1, 1], size: [2, 3], columns: [3, 6] },
+      { terrain: "flagstone", height: 1, count: [1, 1], size: [2, 4], columns: [3, 6] },
+      { obstacle: "crates", count: [1, 1], columns: [4, 6] },
+    ],
+  },
+  // Win it first, then keep the others away from it
+  {
+    id: "totem-vale",
+    ...{ columns: 14, rows: 10, ground: "grass" },
+    features: [
+      { obstacle: "totem", count: [1, 2], columns: [5, 6] },
+      { terrain: "moss", height: 1, count: [1, 1], size: [3, 4], columns: [3, 6] },
+      { terrain: "rubble", count: [1, 1], size: [2, 3], columns: [3, 6] },
+      { obstacle: "crates", count: [1, 1], columns: [4, 6] },
+      { terrain: "spikes", count: [0, 1], size: [1, 2], columns: [4, 6] },
+    ],
+  },
   // Everything at once
   {
     id: "coliseum",
@@ -1475,6 +1499,8 @@ export const ladder = {
       "hall-of-hours",
       "swap-meet",
       "bomb-works",
+      "doll-house",
+      "totem-vale",
       "dungeon",
       "moor",
       "arsenal",
@@ -1600,6 +1626,8 @@ export const ladder = {
           "hall-of-hours",
           "swap-meet",
           "bomb-works",
+          "doll-house",
+          "totem-vale",
           "portals",
           "rapids",
           "clockwork",
@@ -1753,6 +1781,8 @@ export const ladder = {
         "hall-of-hours",
         "swap-meet",
         "bomb-works",
+        "doll-house",
+        "totem-vale",
         "columns",
         "heights",
         "throne-court",

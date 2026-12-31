@@ -6,6 +6,7 @@ import { circlesOf } from "../../core/battle/goal.ts";
 import { omensOf } from "../../core/battle/omen.ts";
 import { rallyAt, soothedAt } from "../../core/battle/rally.ts";
 import { turnsIn } from "../../core/battle/rhythm.ts";
+import { servedAt } from "../../core/battle/serve.ts";
 import { growsHere } from "../../core/battle/spreading.ts";
 import { type BattleState, isStanding, type Side } from "../../core/battle/state.ts";
 import { strikesAt } from "../../core/battle/strikes.ts";
@@ -166,6 +167,10 @@ export function groundAt(story: StoryPack, battle: BattleState, hex: Hex, going 
     ...standingNotes(def),
     ...(field.height > 0 ? [t("field.high", { percent: HIGH_GROUND, hexes: HIGH_RANGE })] : []),
     ...(moveCost !== null && rally > 0 ? [t("field.rally", { percent: rally })] : []),
+    ...(["attacker", "defender"] as const).flatMap((side) => {
+      const percent = moveCost === null || battle.obstacles[key] ? 0 : servedAt(story, battle, hex, side);
+      return percent > 0 ? [t("field.served", { side: nameOf(side), percent })] : [];
+    }),
     ...(moveCost !== null && soothed > 0 ? [t("field.soothed", { amount: soothed })] : []),
     ...(moveCost !== null && besideChasm(story, battle, hex) ? [t("field.edge")] : []),
     ...(isStruck(battle, hex) && battle.strikes ? [t("field.strike", { harm: battle.strikes.harm })] : []),

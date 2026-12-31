@@ -443,6 +443,8 @@ function checkObstacle(
     sands,
     fuse,
     swaps,
+    pricks,
+    serves,
   },
   { terrain, resources, units, factions, obstacles },
 ) {
@@ -468,6 +470,8 @@ function checkObstacle(
     bounces: bounces ?? 1,
     swarms: swarms ?? 1,
     swaps: swaps ?? 1,
+    pricks: pricks?.harm ?? 1,
+    "serves.radius": serves?.radius ?? 1,
     ...poison,
     ...values,
   })) {
@@ -618,6 +622,20 @@ function checkObstacle(
       problems.push(`${at}: turns into "${fuse.lights}", which is not the same thing with a burning fuse`);
     if (lit && JSON.stringify(lit.blast) !== JSON.stringify(blast))
       problems.push(`${at}: "${fuse.lights}" has another blast`);
+  }
+  if (pricks?.leaves !== undefined && !obstacles.find((one) => one.id === pricks.leaves)?.pricks)
+    problems.push(`${at}: turns into "${pricks.leaves}", which is no doll`);
+  if (serves) {
+    const { rallies: percent, turns, side } = serves;
+    if (!Number.isSafeInteger(percent) || percent < 1 || percent > 100)
+      problems.push(`${at}: serves with ${percent} %`);
+    if (side && turns[side] !== id)
+      problems.push(`${at}: serves the ${side}, but turns into "${turns[side]}"`);
+    for (const one of ["attacker", "defender"]) {
+      const then = obstacles.find((other) => other.id === turns[one])?.serves;
+      if (then?.side !== one || then.radius !== serves.radius || then.rallies !== percent)
+        problems.push(`${at}: turns into "${turns[one]}", which is not the same totem for the ${one}`);
+    }
   }
   if (lever && lever[0] === lever[1]) problems.push(`${at}: lever changes nothing`);
   for (const one of lever ?? []) {
@@ -2150,7 +2168,9 @@ const burstingIn = ({ obstacles = [], terrain }) =>
 
 /** Things that are heard themselves when somebody uses them. */
 const heardIn = ({ obstacles = [] }) =>
-  obstacles.filter(({ sands, swaps, fuse }) => sands || swaps || fuse).map(({ id }) => id);
+  obstacles
+    .filter(({ sands, swaps, fuse, pricks, serves }) => sands || swaps || fuse || pricks || serves)
+    .map(({ id }) => id);
 
 function checkSounds(pack, dir) {
   const { sounds = { cues: {} }, music = {} } = pack.look;

@@ -90,6 +90,11 @@ export const de = {
   "obstacle.hourglass": "Sanduhr",
   "obstacle.hourglass-turned": "Umgedrehte Sanduhr",
   "obstacle.swap-stone": "Tauschstein",
+  "obstacle.voodoo-doll": "Voodoo-Puppe",
+  "obstacle.voodoo-doll-worn": "Zerstochene Voodoo-Puppe",
+  "obstacle.totem": "Totem",
+  "obstacle.totem-left": "Rundes Totem",
+  "obstacle.totem-right": "Eckiges Totem",
   "obstacle.bomb": "Bombe",
   "obstacle.bomb-lit": "Brennende Bombe",
   "obstacle.oil-keg": "Ölfass",
@@ -204,6 +209,8 @@ export const de = {
   "map.smokehouse": "Die Räucherkammer",
   "map.hall-of-hours": "Die Halle der Stunden",
   "map.swap-meet": "Die Tauschbörse",
+  "map.doll-house": "Das Puppenhaus",
+  "map.totem-vale": "Das Tal der Totems",
   "map.bomb-works": "Die Bombenwerkstatt",
   "map.coliseum": "Kolosseum",
   "ladder.tournament": "Das Turnier",
@@ -292,6 +299,8 @@ export const de = {
   "map.drill-smoke": "Die Rauchtöpfe",
   "map.drill-hours": "Die Sanduhr",
   "map.drill-swap": "Über den Abgrund",
+  "map.drill-doll": "Am Rand des Abgrunds",
+  "map.drill-totem": "Der Pfahl in der Mitte",
   "map.drill-bomb": "Die brennende Lunte",
   "map.drill-cage": "Der Kerkerhof",
   "map.drill-fence": "Der Holzzaun",
@@ -393,6 +402,12 @@ export const de = {
   "battle.last-come-first": "Die Letzten zuerst",
   "battle.last-come-first.lesson":
     "Die Dunkelelfen sind schneller und immer vor dir dran. Stell dich neben die Sanduhr und dreh sie um: Dann handeln die Langsamsten zuerst. Pass auf, dass niemand sie zurückdreht.",
+  "battle.pinpoint": "Nadelstiche",
+  "battle.pinpoint.lesson":
+    "Über den Abgrund führt kein Weg, aber zwei Puppen stehen bereit. Wer der Puppe außer dir am nächsten ist, spürt den Stich. Halte deine eigenen Leute also weiter weg als die Schützen drüben, stell einen neben die Puppe und tippe sie an.",
+  "battle.whose-side": "Auf wessen Seite?",
+  "battle.whose-side.lesson":
+    "Das Totem in der Mitte gehört, wer es zuletzt berührt hat. Stell dich daneben und tippe es an: Bis zwei Hex darum schlagen deine Leute 20 % härter zu. Danach halte die Orks davon fern, denn sie können es zurückholen.",
   "battle.fair-trade": "Guter Tausch",
   "battle.fair-trade.lesson":
     "Über den Abgrund führt kein Weg, und die Schützen stehen drüben. Stell dich neben einen Tauschstein, in eine Linie mit einem von ihnen, und tippe ihn an: Ihr tauscht die Plätze. Jetzt steht der Schütze mitten unter deinen Leuten.",

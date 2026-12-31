@@ -375,6 +375,20 @@ const places = {
     sky: { above: "#8c8cdc", side: "#dcc4ec", below: "#4c4460", strength: 114 },
     air: [pollen],
   },
+  // Green light under old trees, and somebody is watching
+  "doll-house": {
+    ...{ background: "#16241e", haze: "#8fb48c" },
+    sun: { colour: "#f4f0b0", from: [-12, 15, 10], strength: 100 },
+    sky: { above: "#6c9c88", side: "#c4d8a4", below: "#3c4838", strength: 112 },
+    air: [mist],
+  },
+  // An early evening, before the drums begin
+  "totem-vale": {
+    ...{ background: "#2a2030", haze: "#e4a884" },
+    sun: { colour: "#ffc890", from: [15, 14, 8], strength: 112 },
+    sky: { above: "#8890c8", side: "#f0c4a0", below: "#54483c", strength: 110 },
+    air: [pollen],
+  },
   // Lamps far away from everything that burns, as they should be
   "bomb-works": {
     ...{ background: "#1e2028", haze: "#c89c74" },
@@ -463,6 +477,7 @@ const lent = {
   ...{ "drill-ferry": places["raft-lake"], "drill-lamp": places["mirror-hall"] },
   ...{ "drill-smoke": places.smokehouse, "drill-hours": places["hall-of-hours"] },
   ...{ "drill-swap": places["swap-meet"], "drill-bomb": places["bomb-works"] },
+  ...{ "drill-doll": places["doll-house"], "drill-totem": places["totem-vale"] },
   ...{ "drill-cage": places.dungeon, "drill-fence": places.moor },
   ...{ "drill-range": places.arsenal, "drill-thorns": places.garden },
   ...{ "drill-murk": places.moor, "drill-boards": places.walkways },

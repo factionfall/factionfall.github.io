@@ -481,6 +481,10 @@ export const en = {
     "Beams of light: whoever stands in one at the end of a round is hurt, friend and foe. Whoever stands beside a mirror can turn it instead of attacking: then the beam hits everybody on its new way at once.",
   "ladder.sands":
     "Hourglasses: whoever stands beside one can turn it instead of attacking. From then on the slowest act first, and with the next turn the fastest again.",
+  "ladder.pricks":
+    "Voodoo dolls: whoever stands beside one can prick it instead of attacking. Whoever is nearest to the doll feels it, friend or foe.",
+  "ladder.serves":
+    "Totems: whoever stands beside one can win it for their side instead of attacking. It makes everybody near it stronger, until the others take it.",
   "ladder.swaps":
     "Trading stones: whoever stands beside one can trade places with the first one who stands in a straight line behind it instead of attacking, friend or foe.",
   "ladder.fuse":
@@ -790,6 +794,10 @@ export const en = {
     "Beside you: {obstacle}. Tap to cut the ropes instead of attacking: the bridge falls, with everybody on it. Not while you stand on it yourself.",
   "battle.reflect":
     "Next to you: {obstacle}. Tap it to turn it instead of attacking: the beam hits everybody on its new way at once.",
+  "battle.prick":
+    "Next to you: {obstacle}. Tap it to prick it instead of attacking: whoever is nearest to it besides you loses {harm} health, friend or foe.",
+  "battle.claim":
+    "Next to you: {obstacle}. Tap it to win it for your side instead of attacking: up to {hexes} hexes around it your people do {percent} % more damage then.",
   "battle.swap":
     "Next to you: {obstacle}. Tap it to trade places with the first one in a straight line behind it instead of attacking, friend or foe.",
   "battle.fuse":
@@ -999,6 +1007,7 @@ export const en = {
   "field.slippery":
     "Slippery: whoever is pushed here slides on until the ground changes or something is in the way.",
   "field.fierce": "Whoever stands here does {percent} % more damage, and takes as much more.",
+  "field.served": "Near a totem: whoever fights for {side} does {percent} % more damage here.",
   "field.soothed": "Beside a healing tree: whoever ends a turn here hurt gets {amount} health back.",
   "field.rally": "Beside a banner: whoever stands here does {percent} % more damage.",
   "field.high":
@@ -1040,6 +1049,12 @@ export const en = {
     "A kick or a shot only lights it: it goes off when the round ends, at once in fire or in another blast (attack {attack}, radius {radius})",
   "obstacle.fuseLit":
     "The fuse burns: it goes off when the round ends (attack {attack}, radius {radius}). Until then everybody can push it on",
+  "obstacle.pricks":
+    "Use it from beside instead of attacking: whoever is nearest to the doll besides you loses {harm} health, friend or foe, however far away. If two are equally near, it is the enemy. Armour does not help",
+  "obstacle.serves":
+    "Use it from beside instead of attacking: then it belongs to your side. Up to {hexes} hexes around it that side does {percent} % more damage",
+  "obstacle.serves.attacker": "Belongs to the side with a circle around their feet just now",
+  "obstacle.serves.defender": "Belongs to the side with a hexagon around their feet just now",
   "obstacle.swaps":
     "Use it from beside instead of attacking: you trade places with the first one in a straight line behind it, up to {hexes} hexes away, friend or foe. Whoever defends stays",
   "obstacle.sands":
@@ -1215,6 +1230,8 @@ export const en = {
   "event.fireSpread": "{hexes} hexes burn until the end of round {round}",
   "event.steamRose": "Steam on {hexes} hexes until the end of round {round}",
   "event.smokeRose": "Smoke on {hexes} hexes until the end of round {round}",
+  "event.dollPricked": "{squad} pricks: {obstacle}, and {target} feels it",
+  "event.totemTurned": "{squad} wins for their side: {obstacle}",
   "event.squadsSwapped": "{squad} and {target} trade places",
   "event.fuseLit": "{obstacle} is lit: it goes off when the round ends",
   "event.glassTurned": "{squad} turns the hourglass: now the slowest act first",

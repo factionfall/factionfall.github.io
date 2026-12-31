@@ -316,6 +316,8 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
       add("cast", IMPACT / 2, null, event.hexes[0] ?? null);
       return;
     case "fuseLit":
+    case "dollPricked":
+    case "totemTurned":
     case "glassTurned":
       // It is the thing that is heard, not whoever has touched it
       add("cast", IMPACT / 2, null, event.hex, undefined, event.obstacle);

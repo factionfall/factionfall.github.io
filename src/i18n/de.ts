@@ -493,6 +493,10 @@ export const de = {
     "Lichtstrahlen: Wer am Ende einer Runde in einem steht, nimmt Schaden, Freund und Feind. Wer neben einem Spiegel steht, kann ihn drehen, statt anzugreifen: Dann trifft der Strahl sofort alle auf seinem neuen Weg.",
   "ladder.sands":
     "Sanduhren: Wer daneben steht, kann sie umdrehen, statt anzugreifen. Von da an sind die Langsamsten zuerst dran, und beim nächsten Umdrehen wieder die Schnellsten.",
+  "ladder.pricks":
+    "Voodoo-Puppen: Wer daneben steht, kann statt eines Angriffs hineinstechen. Das spürt, wer der Puppe am nächsten ist, Freund oder Feind.",
+  "ladder.serves":
+    "Totems: Wer daneben steht, kann eines statt eines Angriffs für die eigene Seite gewinnen. Es macht alle in der Nähe stärker, bis die anderen es sich holen.",
   "ladder.swaps":
     "Tauschsteine: Wer daneben steht, kann statt eines Angriffs den Platz mit dem Ersten tauschen, der in gerader Linie dahinter steht, Freund oder Feind.",
   "ladder.fuse":
@@ -802,6 +806,10 @@ export const de = {
     "Neben dir: {obstacle}. Antippen, um statt eines Angriffs die Seile zu kappen: Die Brücke stürzt ab, mit allen darauf. Nicht, solange du selbst auf ihr stehst.",
   "battle.reflect":
     "Neben dir: {obstacle}. Antippen, um ihn statt eines Angriffs zu drehen: Der Strahl trifft sofort alle auf seinem neuen Weg.",
+  "battle.prick":
+    "Neben dir: {obstacle}. Antippen, um statt eines Angriffs hineinzustechen: Wer der Puppe außer dir am nächsten ist, verliert {harm} Leben, Freund oder Feind.",
+  "battle.claim":
+    "Neben dir: {obstacle}. Antippen, um es statt eines Angriffs für deine Seite zu gewinnen: Bis {hexes} Hex darum richten dann deine Leute {percent} % mehr Schaden an.",
   "battle.swap":
     "Neben dir: {obstacle}. Antippen, um statt eines Angriffs den Platz mit dem Ersten zu tauschen, der in gerader Linie dahinter steht, Freund oder Feind.",
   "battle.fuse":
@@ -1019,6 +1027,7 @@ export const de = {
   "field.slippery":
     "Glatt: Wer hierher gestoßen wird, rutscht weiter, bis der Boden wechselt oder etwas im Weg ist.",
   "field.fierce": "Wer hier steht, richtet {percent} % mehr Schaden an und steckt ebenso viel mehr ein.",
+  "field.served": "Nahe bei einem Totem: Wer für {side} kämpft, richtet hier {percent} % mehr Schaden an.",
   "field.soothed": "Neben einem Heilbaum: Wer hier verletzt den Zug beendet, bekommt {amount} Leben zurück.",
   "field.rally": "Neben einem Banner: Wer hier steht, richtet {percent} % mehr Schaden an.",
   "field.high":
@@ -1061,6 +1070,12 @@ export const de = {
     "Ein Stoß oder Schuss zündet nur die Lunte: Explodiert am Ende der Runde, in Feuer oder durch eine andere Explosion sofort (Angriff {attack}, Radius {radius})",
   "obstacle.fuseLit":
     "Die Lunte brennt: Explodiert am Ende der Runde (Angriff {attack}, Radius {radius}). Bis dahin kann jeder sie weiterschieben",
+  "obstacle.pricks":
+    "Benutzen von nebenan, statt anzugreifen: Wer der Puppe außer dir am nächsten ist, verliert {harm} Leben, Freund oder Feind, egal wie weit weg. Sind zwei gleich nah, trifft es den Gegner. Rüstung hilft nicht",
+  "obstacle.serves":
+    "Benutzen von nebenan, statt anzugreifen: Es gehört dann deiner Seite. Bis {hexes} Hex darum richtet sie {percent} % mehr Schaden an",
+  "obstacle.serves.attacker": "Gehört gerade der Seite mit dem Kreis um die Füße",
+  "obstacle.serves.defender": "Gehört gerade der Seite mit dem Sechseck um die Füße",
   "obstacle.swaps":
     "Benutzen von nebenan, statt anzugreifen: Du tauschst den Platz mit dem Ersten, der in gerader Linie dahinter steht, bis {hexes} Hex entfernt, Freund oder Feind. Wer verteidigt, bleibt stehen",
   "obstacle.sands":
@@ -1238,6 +1253,8 @@ export const de = {
   "event.fireSpread": "{hexes} Hex brennen bis Ende von Runde {round}",
   "event.steamRose": "Dampf auf {hexes} Hex bis Ende von Runde {round}",
   "event.smokeRose": "Rauch auf {hexes} Hex bis Ende von Runde {round}",
+  "event.dollPricked": "{squad} sticht zu ({obstacle}), und {target} spürt es",
+  "event.totemTurned": "{squad} gewinnt für die eigene Seite: {obstacle}",
   "event.squadsSwapped": "{squad} und {target} tauschen die Plätze",
   "event.fuseLit": "{obstacle} brennt: Sie explodiert am Ende der Runde",
   "event.glassTurned": "{squad} dreht die Sanduhr um: Jetzt sind die Langsamsten zuerst dran",

@@ -90,6 +90,11 @@ export const en = {
   "obstacle.hourglass": "Hourglass",
   "obstacle.hourglass-turned": "Turned hourglass",
   "obstacle.swap-stone": "Trading stone",
+  "obstacle.voodoo-doll": "Voodoo doll",
+  "obstacle.voodoo-doll-worn": "Pricked voodoo doll",
+  "obstacle.totem": "Totem",
+  "obstacle.totem-left": "Round totem",
+  "obstacle.totem-right": "Square totem",
   "obstacle.bomb": "Bomb",
   "obstacle.bomb-lit": "Burning bomb",
   "obstacle.oil-keg": "Oil keg",
@@ -203,6 +208,8 @@ export const en = {
   "map.smokehouse": "The smokehouse",
   "map.hall-of-hours": "The hall of hours",
   "map.swap-meet": "The swap meet",
+  "map.doll-house": "The doll's house",
+  "map.totem-vale": "The vale of totems",
   "map.bomb-works": "The bomb workshop",
   "map.coliseum": "Coliseum",
   "ladder.tournament": "The tournament",
@@ -291,6 +298,8 @@ export const en = {
   "map.drill-smoke": "The smoke pots",
   "map.drill-hours": "The hourglass",
   "map.drill-swap": "Over the abyss",
+  "map.drill-doll": "At the brink",
+  "map.drill-totem": "The pole in the middle",
   "map.drill-bomb": "The burning fuse",
   "map.drill-cage": "The dungeon yard",
   "map.drill-fence": "The wooden fence",
@@ -392,6 +401,12 @@ export const en = {
   "battle.last-come-first": "Last come, first served",
   "battle.last-come-first.lesson":
     "The dark elves are quicker and always act before you. Stand beside the hourglass and turn it: then the slowest act first. See to it that nobody turns it back.",
+  "battle.pinpoint": "Pins and needles",
+  "battle.pinpoint.lesson":
+    "There is no way across the chasm, but two dolls are waiting. Whoever is nearest to a doll besides you feels the needle. So keep your own people further away than the archers over there, put one of them beside the doll and tap it.",
+  "battle.whose-side": "Whose side are you on?",
+  "battle.whose-side.lesson":
+    "The totem in the middle belongs to whoever touched it last. Stand beside it and tap it: up to two hexes around it your people hit 20 % harder. Then keep the orcs away from it, because they can take it back.",
   "battle.fair-trade": "Fair trade",
   "battle.fair-trade.lesson":
     "There is no way over the abyss, and the archers stand on the other side. Stand beside a trading stone, in line with one of them, and tap it: you trade places. Now that archer stands among your people.",

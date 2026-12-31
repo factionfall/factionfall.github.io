@@ -483,7 +483,12 @@ export function frameOf(beat: Beat, time: number): Frame {
         area.push(...event.hexes);
         acts.set(event.squad, { clip: "kick", time, towards: placeOf(event.hex) });
         break;
+      case "dollPricked":
+        area.push(event.hex, ...[hexOf(before, event.target)].flatMap((hex) => hex ?? []));
+        acts.set(event.squad, { clip: "strike", time, towards: placeOf(event.hex) });
+        break;
       case "glassTurned":
+      case "totemTurned":
       case "fuseLit":
         area.push(event.hex);
         acts.set(event.squad, { clip: "kick", time, towards: placeOf(event.hex) });

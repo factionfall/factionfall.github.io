@@ -4,6 +4,9 @@ import type { StoryPack } from "../../../../src/story/types.ts";
 import { figures } from "./look/figures.ts";
 import { theme } from "./look/theme.ts";
 
+/** A totem of either side becomes the other one again. */
+const relays = { attacker: "relay-left", defender: "relay-right" };
+
 export default {
   id: "mini",
   version: "1.0.0",
@@ -86,6 +89,11 @@ export default {
     { id: "squib", roll: 3, blast: { radius: 2, attack: 9 }, fuse: { lights: "squib-lit" } },
     { id: "squib-lit", roll: 3, blast: { radius: 2, attack: 9 }, fuse: {} },
     { id: "twin-hook", swaps: 4 },
+    { id: "dummy", pricks: { harm: 6, leaves: "dummy-worn" } },
+    { id: "dummy-worn", pricks: { harm: 6 } },
+    { id: "relay", serves: { radius: 2, rallies: 50, turns: relays } },
+    { id: "relay-left", serves: { radius: 2, rallies: 50, side: "attacker", turns: relays } },
+    { id: "relay-right", serves: { radius: 2, rallies: 50, side: "defender", turns: relays } },
     { id: "trolley", rides: { attack: 5, gains: 1 } },
     { id: "mast", topples: { reach: 2, attack: 8 } },
     { id: "beacon", rallies: 50, burns: { harm: 2, rounds: 1 } },
@@ -650,6 +658,11 @@ export default {
       "obstacle.squib": "Squib",
       "obstacle.squib-lit": "Burning squib",
       "obstacle.twin-hook": "Twin hook",
+      "obstacle.dummy": "Dummy",
+      "obstacle.dummy-worn": "Worn dummy",
+      "obstacle.relay": "Relay",
+      "obstacle.relay-left": "Relay, left",
+      "obstacle.relay-right": "Relay, right",
       "obstacle.egg-timer": "Egg timer",
       "obstacle.egg-timer-turned": "Egg timer, turned",
       "obstacle.mast": "Mast",
@@ -823,6 +836,11 @@ export default {
       "obstacle.squib": "Knallfrosch",
       "obstacle.squib-lit": "Brennender Knallfrosch",
       "obstacle.twin-hook": "Doppelhaken",
+      "obstacle.dummy": "Attrappe",
+      "obstacle.dummy-worn": "Abgenutzte Attrappe",
+      "obstacle.relay": "Relais",
+      "obstacle.relay-left": "Relais, links",
+      "obstacle.relay-right": "Relais, rechts",
       "obstacle.egg-timer": "Eieruhr",
       "obstacle.egg-timer-turned": "Eieruhr, umgedreht",
       "obstacle.mast": "Mast",

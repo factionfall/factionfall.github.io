@@ -4,7 +4,7 @@
 //
 // Usage:   npm run effects -- [hit shot barrel …] [--story arena] [--by humans.archmage.3] [--on orcs.brawler]
 //          [--times 0.2,0.36,0.5,0.75] [--terrain grass] [--place powder,yard] [--detail rich|plain] [--zoom 1.4] [--size 380x260] [--out tmp/effects.png]
-// Scenes:  hit block shot blast barrel spill storm frost smoke hourglass fuse swap oil lodestone boulder cart heal shield poison rout walk surrender rest fire trap crash engine boom spin flood bounce toss bees sink sinkpull sinkgone topple banner raise stun summon scare darken dark ignite chill broken (--by a boss). Missing: hit shot barrel heal shield poison
+// Scenes:  hit block shot blast barrel spill storm frost smoke hourglass fuse swap prick totem oil lodestone boulder cart heal shield poison rout walk surrender rest fire trap crash engine boom spin flood bounce toss bees sink sinkpull sinkgone topple banner raise stun summon scare darken dark ignite chill broken (--by a boss). Missing: hit shot barrel heal shield poison
 //          With --place: one row for each scene in the light and on the ground of each of these maps
 // Output:  path of the picture
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -122,7 +122,19 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
       fromOffset(
         shot || ["engine", "boom", "banner", "boulder"].includes(name)
           ? 5
-          : ["barrel", "spill", "storm", "smoke", "hourglass", "fuse", "swap", "rest", "bees"].includes(name)
+          : [
+                "barrel",
+                "spill",
+                "storm",
+                "smoke",
+                "hourglass",
+                "fuse",
+                "swap",
+                "prick",
+                "totem",
+                "rest",
+                "bees",
+              ].includes(name)
             ? 4
             : name === "cart"
               ? 1
@@ -167,6 +179,8 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
     const smoker = pack.obstacles?.find(({ blast }) => blast?.smokes);
     const fuse = pack.obstacles?.find((one) => one.fuse?.lights);
     const trader = pack.obstacles?.find(({ swaps }) => swaps);
+    const doll = pack.obstacles?.find(({ pricks }) => pricks);
+    const totem = pack.obstacles?.find(({ serves }) => serves);
     const cart = pack.obstacles?.find(({ rides }) => rides);
     const hive = pack.obstacles?.find(({ swarms }) => swarms);
     const cap = pack.obstacles?.find(({ bounces }) => bounces);
@@ -248,6 +262,18 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
         {
           ...{ type: "squadsSwapped", squad: "a1", target: "d1", obstacle: trader?.id, hex: barrel },
           ...{ from: start, to: goal },
+        },
+      ],
+      prick: [
+        {
+          ...{ type: "dollPricked", squad: "a1", target: "d1", obstacle: doll?.id, hex: barrel },
+          leaves: doll?.pricks.leaves ?? null,
+        },
+      ],
+      totem: [
+        {
+          ...{ type: "totemTurned", squad: "a1", obstacle: totem?.id, hex: barrel, side: "attacker" },
+          leaves: totem?.serves.turns.attacker,
         },
       ],
       hourglass: [
@@ -480,6 +506,8 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
     if (name === "smoke" && smoker) obstacles[hexKey(barrel)] = smoker.id;
     if (name === "fuse" && fuse) obstacles[hexKey(barrel)] = fuse.id;
     if (name === "swap" && trader) obstacles[hexKey(barrel)] = trader.id;
+    if (name === "prick" && doll) obstacles[hexKey(barrel)] = doll.id;
+    if (name === "totem" && totem) obstacles[hexKey(barrel)] = totem.id;
     if (name === "hourglass" && clock) obstacles[hexKey(barrel)] = clock.id;
     if (name === "oil" && oiler)
       for (const at of [barrel, fromOffset(4, 1)]) obstacles[hexKey(at)] = oiler.id;

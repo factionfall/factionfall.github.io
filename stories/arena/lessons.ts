@@ -476,6 +476,35 @@ export const maps = [
       { obstacle: "bomb", column: 3, row: 3 },
     ],
   },
+  // Whoever steps up to the edge is nearest to a doll, on both sides
+  {
+    id: "drill-doll",
+    legend: { f: legend.f, x: "abyss" },
+    rows: [
+      "f0 f0 f0 f0 x0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 x0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 x0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 x0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 x0 f0 f0 f0 f0",
+    ],
+    obstacles: [
+      { obstacle: "voodoo-doll", column: 3, row: 1 },
+      { obstacle: "voodoo-doll", column: 3, row: 3 },
+    ],
+  },
+  // As close to it as the others
+  {
+    id: "drill-totem",
+    legend: { f: legend.f },
+    rows: [
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+      "f0 f0 f0 f0 f0 f0 f0 f0 f0",
+    ],
+    obstacles: [{ obstacle: "totem", column: 4, row: 2 }],
+  },
   {
     id: "drill-cage",
     legend: { f: legend.f },
@@ -1985,6 +2014,38 @@ export const lessons = [
         at("humans.crossbow", 0, 1),
         at("humans.crossbow", 0, 3),
         at("humans.swordsman", 1, 3),
+      ],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [at("orcs.brawler", 7, 1), at("orcs.brawler", 7, 2), at("orcs.brawler", 7, 3)],
+    },
+  },
+  {
+    ...{ id: "pinpoint", map: "drill-doll", practice: true },
+    attacker: {
+      faction: "orcs",
+      squads: [
+        at("orcs.brawler", 1, 1),
+        at("orcs.brawler", 1, 3),
+        at("orcs.thrower", 0, 1),
+        at("orcs.thrower", 0, 3),
+      ],
+    },
+    defender: {
+      faction: "humans",
+      squads: [at("humans.crossbow", 6, 1), at("humans.crossbow", 6, 3)],
+    },
+  },
+  {
+    ...{ id: "whose-side", map: "drill-totem", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [
+        at("humans.swordsman", 1, 1),
+        at("humans.swordsman", 1, 3),
+        at("humans.guard", 1, 2),
+        at("humans.crossbow", 0, 2),
       ],
     },
     defender: {

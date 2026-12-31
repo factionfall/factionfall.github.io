@@ -95,6 +95,9 @@ export const terrain = [
   { id: "raft-west", moveCost: 1, floats: { to: 3, distance: 2, over: "deep-water", back: "raft-east" } },
 ] satisfies TerrainDef[];
 
+/** What a totem becomes when either side wins it. */
+const totems = { attacker: "totem-left", defender: "totem-right" };
+
 export const obstacles = [
   { id: "barrel", roll: 4, blast: { radius: 1, attack: 14, burn: { harm: 5, rounds: 1 } } },
   // As much as a keg, but only in three turns, and neither armour nor a shield helps. So the healers have something to do
@@ -108,6 +111,13 @@ export const obstacles = [
   { id: "hourglass-turned", sands: { leaves: "hourglass", backwards: true } },
   // Nobody is hurt by it. It fetches an archer out of the last row, and puts whoever has touched it there instead
   { id: "swap-stone", swaps: 6 },
+  // As much as a weak blow, but at anybody on the board: first somebody has to be the nearest one. Two needles each
+  { id: "voodoo-doll", pricks: { harm: 8, leaves: "voodoo-doll-worn" } },
+  { id: "voodoo-doll-worn", pricks: { harm: 8 } },
+  // A little less than a banner and further, and only for those who have won it
+  { id: "totem", serves: { radius: 2, rallies: 20, turns: totems } },
+  { id: "totem-left", serves: { radius: 2, rallies: 20, side: "attacker", turns: totems } },
+  { id: "totem-right", serves: { radius: 2, rallies: 20, side: "defender", turns: totems } },
   // Harder and wider than a keg, but not before the round is over: whoever has had their turn cannot get away any more
   { id: "bomb", roll: 4, blast: { radius: 2, attack: 16 }, fuse: { lights: "bomb-lit" } },
   { id: "bomb-lit", roll: 4, blast: { radius: 2, attack: 16 }, fuse: {} },

@@ -384,8 +384,8 @@ Another mixed ten (2026-12-31), while the campaign waits to be played by the mai
 
 - [x] The map of the campaign on small phones and in WebKit: more height for the map on a phone on its side, the bar of the rounds no longer looks full in Safari. `npm run touch` and `check-browsers.mjs` know the map now
 - [x] Badges for the campaign: seven, with the names of its endings hidden until they are reached (`core/campaignBadges.ts`)
-- [ ] A new thing on the board, with a place and a lesson: the voodoo doll
-- [ ] Another one, with a place and a lesson: the totem that changes sides
+- [x] A new thing on the board, with a place and a lesson: the voodoo doll
+- [x] Another one, with a place and a lesson: the totem that changes sides (D178)
 - [ ] Plans and laws with them
 - [ ] Puzzles with them
 - [ ] Sounds of their own

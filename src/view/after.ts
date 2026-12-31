@@ -156,12 +156,18 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
       return afterTaking(battle, event);
     case "burdenLeft":
       return afterLeaving(battle, event);
+    case "dollPricked": {
+      const { [hexKey(event.hex)]: _, ...others } = battle.obstacles;
+      const { leaves } = event;
+      return { ...battle, obstacles: leaves === null ? others : { ...others, [hexKey(event.hex)]: leaves } };
+    }
     case "obstacleStruck":
       if (event.leaves === null) return battle;
       return { ...battle, obstacles: { ...battle.obstacles, [hexKey(event.hex)]: event.leaves } };
     case "mirrorTurned":
     case "glassTurned":
     case "fuseLit":
+    case "totemTurned":
       return { ...battle, obstacles: { ...battle.obstacles, [hexKey(event.hex)]: event.leaves } };
     case "spoutsBlew":
       return afterSpouts(battle, event);

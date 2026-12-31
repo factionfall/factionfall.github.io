@@ -601,6 +601,81 @@ function bomb(lit: boolean): ThingDef {
   };
 }
 
+/** Sackcloth, buttons and a few stitches. `needles`: how many are still in its cushion; whatever has been used sticks in it. */
+function doll(needles: 1 | 2): ThingDef {
+  const [cloth, seam] = needles === 2 ? (["#c89c5c", "#8a5c30"] as const) : (["#b08850", "#74492a"] as const);
+  const limb = (paint: Colour, from: Vec, to: Vec, width: readonly [number, number]) =>
+    ({ shape: "limb", bone: "", paint, from, to, width }) as const;
+  const ball = (paint: Colour, at: Vec, wide: number) =>
+    ({ shape: "ball", bone: "", paint, at, size: [wide, wide, wide * 0.7] }) as const;
+  const pin = (from: Vec, to: Vec) => [limb("#e8ecf4", from, to, [0.035, 0.02]), ball("#e0304c", from, 0.11)];
+  return {
+    ...{ shines: true, turn: 0 },
+    extra: [
+      { shape: "tube", bone: "", paint: "#5c4a3c", from: [0, 0, 0], to: [0, 0.16, 0], width: [0.56, 0.48] },
+      limb(cloth, [-0.17, 0.18, 0], [-0.12, 0.62, 0], [0.13, 0.15]),
+      limb(cloth, [0.17, 0.18, 0], [0.12, 0.62, 0], [0.13, 0.15]),
+      limb(cloth, [0, 0.58, 0], [0, 0.98, 0], [0.31, 0.25]),
+      limb(cloth, [-0.2, 0.96, 0], [-0.6, 1.12, 0.06], [0.12, 0.1]),
+      limb(cloth, [0.2, 0.96, 0], [0.6, 1.12, 0.06], [0.12, 0.1]),
+      { shape: "ball", bone: "", paint: cloth, at: [0, 1.42, 0], size: [0.38, 0.36, 0.33] },
+      // One button is larger than the other
+      ball("#26201c", [-0.14, 1.48, 0.29], 0.1),
+      ball("#7c1f2c", [0.15, 1.46, 0.29], 0.075),
+      limb(seam, [-0.14, 1.27, 0.31], [0.14, 1.29, 0.31], [0.025, 0.025]),
+      ...[-0.08, 0, 0.08].map((x) => limb(seam, [x, 1.23, 0.32], [x, 1.33, 0.32], [0.016, 0.016])),
+      limb(seam, [0, 0.62, 0.3], [0, 1.02, 0.25], [0.022, 0.022]),
+      ball("#d83a4e", [-0.1, 0.92, 0.24], 0.1),
+      ...[-0.16, 0, 0.16].map((x) => limb("#3c2a4c", [x / 2, 1.72, 0], [x, 1.96, -0.03], [0.05, 0.02])),
+      ...pin([0.52, 1.36, 0.34], [0.12, 0.98, 0.2]),
+      ...(needles === 1
+        ? [...pin([-0.5, 1.02, 0.42], [-0.1, 0.88, 0.22]), ...pin([0.42, 0.52, 0.42], [0.08, 0.72, 0.24])]
+        : []),
+    ],
+  };
+}
+
+/** Two faces on top of each other, and wings. Round for whoever begins on the left, square for the others, as their feet are. */
+function totem(side: "attacker" | "defender" | null): ThingDef {
+  const [wood, face, glow] = {
+    none: ["#7c7468", "#a49a8a", "#3a3630"] as const,
+    attacker: ["#1f6f78", "#f0c050", "#fff6c0"] as const,
+    defender: ["#8c2f3c", "#f0a050", "#ffe0a0"] as const,
+  }[side ?? "none"];
+  const box = (paint: Colour, at: Vec, size: Vec) => ({ shape: "box", bone: "", paint, at, size }) as const;
+  const tube = (paint: Colour, low: number, high: number, wide: number) =>
+    ({ shape: "tube", bone: "", paint, from: [0, low, 0], to: [0, high, 0], width: [wide, wide] }) as const;
+  const block = (paint: Colour, low: number, high: number, wide: number) =>
+    side === "defender"
+      ? box(paint, [0, (low + high) / 2, 0], [wide * 0.9, (high - low) / 2, wide * 0.9])
+      : tube(paint, low, high, wide);
+  const eyes = (height: number, wide: number) =>
+    [-1, 1].map((way) => ({
+      ...{ shape: "ball" as const, bone: "", paint: glow },
+      ...{ at: [way * wide, height, 0.35] as const, size: [0.09, 0.1, 0.06] as const },
+    }));
+  return {
+    ...{ shines: true, turn: 0 },
+    extra: [
+      block("#54483c", 0, 0.16, 0.56),
+      block(wood, 0.16, 0.92, 0.38),
+      box(face, [0, 0.36, 0.34], [0.2, 0.06, 0.06]),
+      ...eyes(0.68, 0.15),
+      box(face, [0, 0.54, 0.38], [0.05, 0.1, 0.07]),
+      block(face, 0.92, 1.02, 0.42),
+      block(wood, 1.02, 1.74, 0.34),
+      ...eyes(1.5, 0.13),
+      { shape: "limb", bone: "", paint: face, from: [0, 1.38, 0.3], to: [0, 1.24, 0.62], width: [0.1, 0.02] },
+      // Spread once it has somebody to serve
+      ...[-1, 1].map((way) => ({
+        ...{ shape: "limb" as const, bone: "", paint: face, width: [0.14, 0.06] as const },
+        ...{ from: [way * 0.3, 1.36, 0] as const, to: [way * 0.86, side ? 1.72 : 1.02, 0] as const },
+      })),
+      block(face, 1.74, 1.84, 0.38),
+    ],
+  };
+}
+
 /** A bronze disc between two posts. A tassel for each stroke that is left, and in the end it hangs down on one side. */
 function gong(strokes: number): ThingDef {
   const limb = (paint: Colour, from: Vec, to: Vec, width: readonly [number, number]) =>
@@ -1103,6 +1178,8 @@ export const models: ModelsLook = {
     "hourglass-turned": hourglass(true),
     bomb: bomb(false),
     "bomb-lit": bomb(true),
+    ...{ "voodoo-doll": doll(2), "voodoo-doll-worn": doll(1) },
+    ...{ totem: totem(null), "totem-left": totem("attacker"), "totem-right": totem("defender") },
     // Two halves that belong together and stand the wrong way round: one is teal below, the other above
     "swap-stone": {
       ...{ shines: true, turn: 0 },

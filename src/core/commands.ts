@@ -465,6 +465,24 @@ export type BattleEvent =
       readonly from: Hex;
       readonly to: Hex;
     }
+  /** `target` feels it: a `squadHarmed` follows. `leaves`: as for `obstacleStruck`. */
+  | {
+      readonly type: "dollPricked";
+      readonly squad: SquadId;
+      readonly target: SquadId;
+      readonly obstacle: string;
+      readonly hex: Hex;
+      readonly leaves: string | null;
+    }
+  /** From now on it is `leaves`, and serves `side`. */
+  | {
+      readonly type: "totemTurned";
+      readonly squad: SquadId;
+      readonly obstacle: string;
+      readonly hex: Hex;
+      readonly leaves: string;
+      readonly side: Side;
+    }
   /** Burnt down. Comes after `roundStarted`. */
   | { readonly type: "firesOut"; readonly hexes: readonly Hex[] }
   /** The edge of the board has become dangerous. Comes after `roundStarted`. */
@@ -503,7 +521,7 @@ export type BattleEvent =
   | {
       readonly type: "squadHarmed";
       readonly squad: SquadId;
-      /** Null: by the fire on it, or by the obstacle `by`: its beam, or its blast when a fuse has burnt down. */
+      /** Null: by the fire on it, or by the obstacle `by`: its beam, its blast when a fuse has burnt down, or its needle. */
       readonly terrain: string | null;
       readonly by?: string;
       readonly damage: number;

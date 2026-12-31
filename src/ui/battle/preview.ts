@@ -76,6 +76,9 @@ export function previewMarks(battle: BattleState, foreseen: readonly Foreseen[])
       case "obstacleRammed":
         area.push(event.hex);
         break;
+      case "dollPricked":
+        area.push(...battle.squads.flatMap(({ id, hex }) => (event.target === id ? [hex] : [])));
+        break;
       case "squadsSwapped":
         paths.push({ squad: event.squad, hexes: [event.from, event.to] });
         paths.push({ squad: event.target, hexes: [event.to, event.from] });

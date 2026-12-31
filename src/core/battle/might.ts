@@ -4,6 +4,7 @@ import { type Rules, terrainDef, unitDef } from "../rules.ts";
 import { fervourOf } from "./fervour.ts";
 import { forceOf } from "./force.ts";
 import { rallyAt } from "./rally.ts";
+import { servedAt } from "./serve.ts";
 import type { BattleState, Squad } from "./state.ts";
 
 /** Percent. */
@@ -24,6 +25,7 @@ export function woundsOf(rules: Rules, { unit, health }: Pick<Squad, "unit" | "h
 /** Percent on all that it does: where it stands, how it fares, and who has fallen. Added together. */
 export const ownModifiers = (rules: Rules, battle: BattleState, squad: Squad): number =>
   rallyAt(rules, battle, squad.hex) +
+  servedAt(rules, battle, squad.hex, squad.side) +
   fervourOf(rules, battle, squad) +
   fierceAt(rules, battle, squad.hex) +
   woundsOf(rules, squad);

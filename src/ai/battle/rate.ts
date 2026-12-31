@@ -7,6 +7,7 @@ import { moraleOf } from "../../core/battle/morale.ts";
 import { omenHarm } from "../../core/battle/omen.ts";
 import { rallyAt } from "../../core/battle/rally.ts";
 import { turningAt } from "../../core/battle/rhythm.ts";
+import { servedAt } from "../../core/battle/serve.ts";
 import { paceOf } from "../../core/battle/sink.ts";
 import { growingAt } from "../../core/battle/spreading.ts";
 import {
@@ -246,7 +247,9 @@ function worth(rules: Rules, distances: Distances, battle: BattleState, squad: S
     POWER * squad.power -
     RELOAD * squad.reload.reduce((sum, turns) => sum + turns, 0) +
     HEIGHT * heightAt(battle, squad.hex) +
-    Math.floor((attack * rallyAt(rules, battle, squad.hex)) / RALLY) +
+    Math.floor(
+      (attack * (rallyAt(rules, battle, squad.hex) + servedAt(rules, battle, squad.hex, squad.side))) / RALLY,
+    ) +
     Math.floor(cover / COVER)
   );
 }

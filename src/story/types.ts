@@ -264,6 +264,17 @@ export type ObstacleDef = {
   // A trading stone: whoever stands next to it can trade places with the first squad in a straight line behind it, up to so many hexes from
   // it, friend or foe. Not with whoever defends or is steady
   readonly swaps?: number;
+  // A doll: whoever stands next to it can prick it, and whoever is nearest to it, however far away, loses `harm`, friend or foe, past the
+  // armour. Not whoever pricks. `leaves`: as for `yields`
+  readonly pricks?: { readonly harm: number; readonly leaves?: string };
+  // A totem: whoever stands next to it can win it for their side, and it becomes one of `turns`. As long as it is theirs (`side`),
+  // everybody of that side up to `radius` hexes from it does `rallies` percent more damage. Missing side: it serves nobody yet
+  readonly serves?: {
+    readonly radius: number;
+    readonly rallies: number;
+    readonly side?: "attacker" | "defender";
+    readonly turns: { readonly attacker: string; readonly defender: string };
+  };
 };
 
 // By resource id, integers
