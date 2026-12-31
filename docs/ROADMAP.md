@@ -429,7 +429,7 @@ Another mixed ten (2026-12-31), with a wish of the maintainer:
 - [x] Another one, with a place and a lesson: the scapegoat, which takes blows for whoever stands beside it (D187)
 - [x] Plans and laws with them: toymakers and goatherds, surprise party and someone to blame
 - [ ] Puzzles with them
-- [ ] Sounds of their own
+- [x] Sounds of their own: a spring with a boing and a blow, and a bleat
 - [ ] New scenes on the title screen and before a battle
 - [ ] The first and the third act of the campaign checked for mistakes, as the second one was
 - [ ] The two updates that Dependabot has suggested

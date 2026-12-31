@@ -10,6 +10,7 @@ The map of the campaign can be zoomed until you see all of it. And two new thing
 - **The jack-in-the-box:** whoever stands beside it opens the lid, and a boxing glove shoots out on the other side. The first one in a straight line flies four hexes far. It stands in the toy shop, and there is an exercise for it.
 - **The scapegoat:** if you stand beside this goat, it gets the blows and shots that were meant for you. The second time it has had enough: it butts you away and runs off. It stands on the goat farm, with an exercise as well.
 - **New plans and laws:** toymakers and goatherds as enemies, Surprise party and Someone to blame in the leagues.
+- **New sounds:** the spring goes boing, and the goat bleats.
 
 ## 1.26.0 – 2026-12-31
 

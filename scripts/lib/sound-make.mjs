@@ -208,6 +208,44 @@ export const MADE = {
       return claps * (1.3 * low(teeth(), 1900) + 0.6 * wood(420)) + 1.2 * chewed + 0.9 * gulp;
     });
   },
+  /** A lid, a spring that swings longer than it has to, and leather on somebody's chin. */
+  spring(seed) {
+    const [air, low, lid, coil, over, chin] = [noise(seed), below(), tone(), tone(), tone(), tone()];
+    const base = 170 + (seed % 5) * 9;
+    return made(1.05, (time) => {
+      const clack = (0.5 * lid(610) + low(air(), 2600)) * rises(time, 0.001) * fades(time, 0.018);
+      const swing = Math.sin(2 * Math.PI * 13 * time) * fades(time, 0.34);
+      const pitch = base * (1 + 1.4 * Math.min(1, time / 0.16)) * (1 + 0.34 * swing);
+      const boing = (0.62 * coil(pitch) + 0.26 * over(pitch * 2.02)) * rises(time, 0.006) * fades(time, 0.3);
+      const since = time - 0.14;
+      const blow =
+        since < 0 ? 0 : chin(62 + 110 * fades(since, 0.04)) * rises(since, 0.002) * fades(since, 0.08);
+      return 0.8 * clack + boing + 0.9 * blow;
+    });
+  },
+  /** Not amused at all: a voice through the nose, chopped up as only goats do it. */
+  bleat(seed) {
+    const [air, low] = [noise(seed), below()];
+    const voices = Array.from({ length: 14 }, () => tone());
+    const base = 265 + (seed % 5) * 14;
+    // Where a goat's mouth makes it louder
+    const mouth = (pitch) =>
+      [
+        [820, 260, 1],
+        [1750, 380, 0.7],
+        [2900, 500, 0.3],
+      ].reduce((sum, [at, wide, loud]) => sum + loud * Math.exp(-(((pitch - at) / wide) ** 2)), 0.05);
+    return made(0.95, (time, part) => {
+      const pitch = base * (1 + 0.12 * Math.sin(Math.PI * part) - 0.1 * part);
+      const voice = voices.reduce(
+        (sum, one, index) => sum + mouth(pitch * (index + 1)) * one(pitch * (index + 1)),
+        0,
+      );
+      const chop = 0.5 + 0.5 * Math.sin(2 * Math.PI * 10.5 * time - 0.8);
+      const open = rises(time, 0.05) * Math.min(1, (1 - part) / 0.22);
+      return open * (0.3 + 0.7 * chop ** 1.4) * (0.42 * voice + 0.1 * low(air(), 1800));
+    });
+  },
   /** A roar that turns into fire. */
   roar(seed) {
     const [air, low, lower, one, two, three] = [noise(seed), below(), below(), tone(), tone(), tone()];

@@ -90,6 +90,8 @@ const sleeper: SoundDefs = { cast: takes("snore", 2, 85), burst: takes("roar", 2
 
 const launch: SoundDefs = { burst: takes("launch", 2, 110) };
 const teeth: SoundDefs = { cast: takes("chomp", 2, 95) };
+const coil: SoundDefs = { cast: takes("spring", 2, 110) };
+const goat: SoundDefs = { cast: takes("bleat", 2, 80) };
 
 export const sounds = {
   cues: {
@@ -133,6 +135,8 @@ export const sounds = {
     ...{ totem: drums, "totem-left": drums, "totem-right": drums },
     ...{ "circus-cannon": launch, "circus-cannon-last": launch },
     snapjaw: teeth,
+    ...{ "jack-box": coil, "jack-box-last": coil },
+    ...{ scapegoat: goat, "scapegoat-cross": goat },
     "swap-stone": { cast: takes("swap", 2, 65) },
     ...{ snowball: snow, "snowball-large": snow, "snowball-giant": snow },
     ...{ "dragon-asleep": sleeper, "dragon-restless": sleeper, "dragon-waking": sleeper },

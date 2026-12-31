@@ -1169,6 +1169,8 @@ export const ladder = {
     { id: "light-sleepers", features: [{ obstacle: "dragon-asleep", count: [1, 1], columns: [4, 6] }] },
     { id: "circus-in-town", features: [{ obstacle: "circus-cannon", count: [1, 1], columns: [3, 6] }] },
     { id: "green-thumb", features: [{ obstacle: "snapjaw", count: [1, 2], columns: [4, 6] }] },
+    { id: "surprise-party", features: [{ obstacle: "jack-box", count: [1, 1], columns: [3, 6] }] },
+    { id: "someone-to-blame", features: [{ obstacle: "scapegoat", count: [1, 1], columns: [4, 6] }] },
     // Everybody comes hurt, and there is something to be done about it everywhere
     {
       ...{ id: "field-hospital", wounds: 25 },
@@ -1517,6 +1519,17 @@ export const ladder = {
         id: "gardeners",
         roles: [GUARD, SHOOTER, GUARD, CASTER, FIGHTER, FAR_SHOOTER, FIGHTER],
         features: [{ obstacle: "snapjaw", count: [2, 3], columns: [5, 6] }],
+      },
+      // Some knock you away from whoever you want to get at, and others let a goat take what was meant for them
+      {
+        id: "toymakers",
+        roles: [GUARD, SHOOTER, FIGHTER, SKIRMISHER, FAR_SHOOTER, FIGHTER, GUARD],
+        features: [{ obstacle: "jack-box", count: [1, 2], columns: [5, 6] }],
+      },
+      {
+        id: "goatherds",
+        roles: [FIGHTER, SHOOTER, CASTER, FIGHTER, GUARD, FAR_SHOOTER, CHAMPION],
+        features: [{ obstacle: "scapegoat", count: [1, 2], columns: [5, 6] }],
       },
       // Whatever somebody has built up, now they have to find its weakness
       { id: "mirror", roles: [FIGHTER, SHOOTER, GUARD, CASTER, CHAMPION], mirror: true },

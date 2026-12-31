@@ -332,7 +332,7 @@ many as fit into 22 seconds: 8 of 10 and 9 of 10 won, 4.6 pricks and 4.1 times a
 
 **The travelling circus and the hothouse** (2026-12-31): two cannons with two charges each, and two or three snapjaws, for each side. The same measurement: 8 of 9 and 8 of 9 won.
 
-**The toy shop and the goat farm** (2026-12-31): two boxes with two charges each, and two goats, for each side. The same measurement: 8 of 10 and 10 of 10 won, 2.6 gloves and 5.0 spared blows in each battle.
+**The toy shop and the goat farm** (2026-12-31): two boxes with two charges each, and two goats, for each side. The same measurement: 8 of 10 and 10 of 10 won, 2.6 gloves and 5.0 spared blows in each battle. The plans toymakers and goatherds, battles 5, 7 and 9: 8 of 9 and 6 of 6 won. The laws surprise party and someone to blame, battles 3 and 5 in the first division: 3 of 6 each; 1.5 gloves, 3.8 spared blows.
 
 The AI trades about once in two rounds there, in 7 of 10 cases with an enemy, and 8 % are traded back at once (44 free battles), so it needs no price as the hourglass does.
 

@@ -1132,6 +1132,12 @@ export const en = {
   "doctrine.gardeners": "Gardeners",
   "doctrine.gardeners.info":
     "Snapjaws stand in front of them and bite whoever stops beside them. Pass them in one go, or feed them a gardener.",
+  "doctrine.toymakers": "Toymakers",
+  "doctrine.toymakers.info":
+    "Jack-in-the-boxes stand in front of them, and the boxing glove knocks anybody far away. Don't stand in a straight line behind one, or open the lid first.",
+  "doctrine.goatherds": "Goatherds",
+  "doctrine.goatherds.info":
+    "They stand beside their scapegoats, and the goat gets what was meant for them. Strike with your weakest first, or use explosions: no goat helps against those.",
   "doctrine.mirror": "Mirror image",
   "doctrine.mirror.info": "They come with the same roles as you. What would work best against your own army?",
   "doctrine.swarm": "Swarm",
@@ -1309,6 +1315,12 @@ export const en = {
   "law.green-thumb": "Green thumb",
   "law.green-thumb.info":
     "Snapjaws grow on every battlefield. They bite whoever stops beside them, and are full for a while afterwards.",
+  "law.surprise-party": "Surprise party",
+  "law.surprise-party.info":
+    "There is a jack-in-the-box on every battlefield. Whoever stands beside it can have the first one on the other side knocked far away.",
+  "law.someone-to-blame": "Someone to blame",
+  "law.someone-to-blame.info":
+    "There is a scapegoat on every battlefield. Two blows or shots do nothing to whoever stands beside it.",
   "law.field-hospital": "Field hospital",
   "law.field-hospital.info":
     "Everybody begins each battle with a quarter less health, but there are healing trees and springs everywhere.",

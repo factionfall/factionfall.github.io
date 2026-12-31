@@ -1135,6 +1135,12 @@ export const de = {
   "doctrine.gardeners": "Gärtner",
   "doctrine.gardeners.info":
     "Vor ihnen wächst Schnappkraut, das jeden beißt, der daneben stehen bleibt. Geh in einem Zug vorbei, oder gib ihm einen Gärtner zu fressen.",
+  "doctrine.toymakers": "Spielzeugmacher",
+  "doctrine.toymakers.info":
+    "Vor ihnen stehen Springteufel, deren Boxhandschuh jeden weit wegstößt. Stell dich nicht in gerader Linie dahinter, oder öffne den Deckel zuerst.",
+  "doctrine.goatherds": "Ziegenhirten",
+  "doctrine.goatherds.info":
+    "Sie stehen bei ihren Sündenböcken, und die Ziege bekommt ab, was für sie bestimmt war. Schlag erst mit den Schwächsten zu, oder nimm Explosionen: Dagegen hilft keine Ziege.",
   "doctrine.mirror": "Spiegelbild",
   "doctrine.mirror.info":
     "Sie kommen mit denselben Rollen wie du. Was wäre gegen deine eigene Armee das beste Mittel?",
@@ -1316,6 +1322,12 @@ export const de = {
   "law.green-thumb": "Grüner Daumen",
   "law.green-thumb.info":
     "Auf jedem Kampfplatz wächst Schnappkraut. Es beißt jeden, der daneben stehen bleibt, und ist danach erst einmal satt.",
+  "law.surprise-party": "Überraschungsparty",
+  "law.surprise-party.info":
+    "Auf jedem Kampfplatz steht ein Springteufel. Wer daneben steht, kann den Ersten auf der anderen Seite weit wegstoßen lassen.",
+  "law.someone-to-blame": "Einer ist immer schuld",
+  "law.someone-to-blame.info":
+    "Auf jedem Kampfplatz steht ein Sündenbock. Wer neben ihm steht, dem tun zwei Hiebe oder Schüsse nichts.",
   "law.field-hospital": "Feldlazarett",
   "law.field-hospital.info":
     "Alle beginnen jeden Kampf mit einem Viertel weniger Leben, aber überall gibt es Heilbäume und Quellen.",

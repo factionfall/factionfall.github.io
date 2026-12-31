@@ -133,6 +133,10 @@ const RECIPES = {
   "launch-2": [{ make: "launch", seed: 18, speed: 1.08 }],
   "chomp-1": [{ make: "chomp", seed: 5 }],
   "chomp-2": [{ make: "chomp", seed: 21, speed: 0.9 }],
+  "spring-1": [{ make: "spring", seed: 7 }],
+  "spring-2": [{ make: "spring", seed: 15, speed: 0.9 }],
+  "bleat-1": [{ make: "bleat", seed: 4 }],
+  "bleat-2": [{ make: "bleat", seed: 11, speed: 0.92 }],
   "boom-1": [{ make: "boom", seed: 3 }],
   "boom-2": [{ make: "boom", seed: 19, speed: 0.9 }],
   "lose-1": [
