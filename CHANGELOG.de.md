@@ -3,6 +3,15 @@
 Was sich für Spieler ändert, die neueste Version zuerst. Seit 1.17.0 auf Deutsch, vorher nur [auf Englisch](CHANGELOG.md). Das Spiel zeigt beides auf dem Titelbild, bevor man aktualisiert:
 gleiche Versionen, gleich viele Punkte.
 
+## 1.27.0 – 2026-12-31
+
+Die Karte der Kampagne lässt sich zoomen, bis alles zu sehen ist. Dazu zwei neue Dinge auf dem Brett: Das eine stößt jeden weit weg, das andere hält für euch den Kopf hin.
+
+- **Karte zoomen:** Im zweiten Akt der Kampagne zoomt ihr mit zwei Fingern, dem Mausrad oder den Knöpfen + und −, heraus bis zur ganzen Karte. Mit der Maus könnt ihr sie auch ziehen.
+- **Der Springteufel:** Wer daneben steht, öffnet den Deckel, und auf der anderen Seite schnellt ein Boxhandschuh heraus. Der Erste in gerader Linie fliegt vier Hex weit. Er steht im Spielzeugladen, und es gibt eine Übung dazu.
+- **Der Sündenbock:** Steht ihr neben dieser Ziege, bekommt sie Hiebe und Schüsse ab, die euch gelten. Beim zweiten Mal reicht es ihr: Sie stößt euch weg und läuft davon. Sie steht auf dem Ziegenhof, auch mit einer Übung.
+- **Neue Pläne und Gesetze:** Spielzeugmacher und Ziegenhirten als Gegner, Überraschungsparty und Einer ist immer schuld in den Ligen.
+
 ## 1.26.0 – 2026-12-31
 
 Banditen auf der Karte der Kampagne! Wer sie besiegt, bekommt ihre Beute, und manche Dörfer schließen sich euch erst danach an. Dazu eine Kanone, mit der ihr selbst fliegt.

@@ -1738,6 +1738,8 @@ export const de = {
   "realm.goTo": "Hierher gehen: {place}, Spalte {column}, Reihe {row}",
   "realm.rising": "Dazugelernt: Hier darfst du wählen ({count})",
   "realm.map": "Karte der Umgebung",
+  "realm.closer": "Näher heran",
+  "realm.further": "Weiter weg",
   "realm.army": "{name}s Heer",
   "realm.armyFacts": "{people} · {count} von {most} Trupps",
   "realm.steps": "noch {steps} von {march} Schritten",
@@ -1791,7 +1793,7 @@ export const de = {
   "realm.help.build":
     "Tippe auf eine Siedlung, um zu bauen. Jedes Gebäude bringt etwas anderes: neue Kämpfer, Ausbildung, Holz und Erz oder Heilung. In ein Dorf passen 3 Gebäude, in eine Stadt 8. Es wird immer nur eines gleichzeitig gebaut.",
   "realm.help.march":
-    "Jedes Heer hat in jeder Runde 4 Schritte, die Striche über ihm zeigen, wie viele noch übrig sind. Ein Feld auf einem Weg kostet ½ Schritt, sonst 1, in schwerem Gelände 2. Tippe auf ein Heer, dann auf ein Feld mit Punkt: Du siehst den Weg. Beim zweiten Tippen zieht es los. Ein Kampf braucht alle Schritte auf, die noch da sind.",
+    "Jedes Heer hat in jeder Runde 4 Schritte, die Striche über ihm zeigen, wie viele noch übrig sind. Ein Feld auf einem Weg kostet ½ Schritt, sonst 1, in schwerem Gelände 2. Tippe auf ein Heer, dann auf ein Feld mit Punkt: Du siehst den Weg. Beim zweiten Tippen zieht es los. Mit zwei Fingern, dem Mausrad oder + und − zoomst du. Ein Kampf braucht alle Schritte auf, die noch da sind.",
   "realm.help.places":
     "Was euch gehört, steht in den Farben des Volkes, das es geholt hat. Sägewerke und Minen bringen jede Runde etwas, sobald jemand von euch dort war. Wo eine Zahl steht, sitzen Gegner. An einem Heer sagt sie, wie viele Trupps es hat. Kleine Zeichen an euren Siedlungen heißen: Hier könnt ihr noch bauen, anwerben oder ausbilden.",
   "realm.help.battle":

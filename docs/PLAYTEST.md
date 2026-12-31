@@ -3,6 +3,11 @@
 Fragen, die nur beim Spielen zu beantworten sind, die neuesten zuerst. Nichts davon hält die Arbeit auf. Beantwortete werden gestrichen,
 was daraus folgt, steht in ROADMAP. Nie ganz lesen: `node scripts/agent/md-section.mjs docs/PLAYTEST.md "1.26.0"`.
 
+## 1.27.0
+
+**Karte in Akt II zoomen** (zwei Finger, Mausrad, + und −): Reicht es, dass man ganz herausgezoomt die ganze Karte sieht? Trifft man die Felder dann auf dem Telefon noch? Stören die Knöpfe oben rechts? Am Rechner zoomt das Rad jetzt und die Maus zieht die Karte, wie auf dem Schlachtfeld: richtig so?
+Springteufel (Übung „Überraschung!“, Ort „Der Spielzeugladen“) und Sündenbock (Übung „Der Sündenbock“, Ort „Der Ziegenhof“): Sieht man, wohin der Handschuh schlägt? Versteht man, warum ein Hieb die Ziege trifft, und ärgert es, dass sie auch dem Gegner hilft?
+
 ## 1.26.0
 
 **Banditen auf der Karte in Akt II** (vier Lager, zwei Dörfer mit Auftrag): Macht es Spaß, sie zu jagen, und lohnt die Beute den Umweg? Gemessen gewinnt die KI bisher jeden Kampf gegen sie: zu leicht? Findet man vom Köhlerdorf und vom Zeltdorf aus gleich zum Lager? Langfinger: Versteht man, dass man ihm den Fluchtweg abschneiden muss, oder ärgert er nur? Wegelagerer: Hält man seine Leute deswegen zusammen? Werte in `stories/arena/factions/robbers.ts`.

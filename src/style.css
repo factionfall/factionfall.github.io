@@ -1849,14 +1849,41 @@ select {
 .realm-map {
   position: absolute;
   inset: 0;
+  display: grid;
   overflow: auto;
   background: #0003;
   overscroll-behavior: contain;
+  /* Two fingers are for realmZoom.ts */
+  touch-action: pan-x pan-y;
 }
 
+/* In the middle as soon as there is room around it. Nothing is lost where there is none, unlike with `place-items` */
 .realm-sheet {
   position: relative;
-  width: max(100%, calc(var(--columns) * 3.6rem));
+  width: calc(max(100%, var(--columns) * 3.6rem) * var(--zoom, 1));
+  margin: auto;
+}
+
+.realm-zoom {
+  position: absolute;
+  z-index: 3;
+  right: max(0.5rem, env(safe-area-inset-right));
+  top: 0.5rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.realm-zoom button {
+  width: var(--touch);
+  height: var(--touch);
+  padding: 0;
+  border: 1px solid #fff4;
+  border-radius: 0.6rem;
+  background: #10151fcc;
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
 }
 
 .realm-ground {
@@ -1994,6 +2021,8 @@ select {
 }
 
 .realm-mark .chances {
+  scale: var(--tags, 1);
+  transform-origin: 0 0;
   position: absolute;
   top: -0.45rem;
   left: -0.45rem;
@@ -2022,6 +2051,8 @@ select {
 }
 
 .realm-mark .pips {
+  scale: var(--tags, 1);
+  transform-origin: 50% 0;
   position: absolute;
   top: -0.35rem;
   left: 50%;
@@ -2072,6 +2103,8 @@ select {
 }
 
 .realm-mark .threat {
+  scale: var(--tags, 1);
+  transform-origin: 100% 100%;
   position: absolute;
   right: -0.35rem;
   bottom: -0.35rem;

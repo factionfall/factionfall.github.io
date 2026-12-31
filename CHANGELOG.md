@@ -2,6 +2,15 @@
 
 What changes for players, newest version first.
 
+## 1.27.0 – 2026-12-31
+
+The map of the campaign can be zoomed until you see all of it. And two new things on the board: one knocks anybody far away, the other takes the blame for you.
+
+- **Zoom the map:** in the second act of the campaign you zoom with two fingers, the mouse wheel or the buttons + and −, out to the whole map. With the mouse you can drag it as well.
+- **The jack-in-the-box:** whoever stands beside it opens the lid, and a boxing glove shoots out on the other side. The first one in a straight line flies four hexes far. It stands in the toy shop, and there is an exercise for it.
+- **The scapegoat:** if you stand beside this goat, it gets the blows and shots that were meant for you. The second time it has had enough: it butts you away and runs off. It stands on the goat farm, with an exercise as well.
+- **New plans and laws:** toymakers and goatherds as enemies, Surprise party and Someone to blame in the leagues.
+
 ## 1.26.0 – 2026-12-31
 
 Bandits on the map of the campaign! Whoever beats them gets their loot, and some villages only join you after that. And a cannon that you can fly out of.

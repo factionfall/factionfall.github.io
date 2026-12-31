@@ -44,6 +44,7 @@ import {
   stepsText,
   unitsText,
 } from "./realmText.ts";
+import { zoomable } from "./realmZoom.ts";
 
 export type OnRealm = {
   readonly leaderOf: (band: Band) => Leader;
@@ -90,6 +91,7 @@ export function realmScreen(
   const top = el("header", { class: "realm-top" });
   const middle = el("div", { class: "realm-middle" });
   const below = el("div", { class: "realm-below" });
+  const buttons = zoomable(middle);
   const element = el("div", { class: "realm" }, top, middle, below);
 
   const step = (next: RealmState, ...told: readonly string[]) => {
@@ -297,7 +299,7 @@ export function realmScreen(
       onBand: pick,
     });
     walked = null;
-    middle.replaceChildren(map);
+    middle.replaceChildren(map, buttons);
     map.scrollLeft = left;
     map.scrollTop = up;
     if (band && looked !== band.person) {
