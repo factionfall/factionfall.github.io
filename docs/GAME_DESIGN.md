@@ -516,6 +516,8 @@ A story told in battles, without a world map (`core/campaign.ts`; the first one:
 - **A defeat** repeats the battle, with other luck, and offers an easier level.
 - **An act of visits** has more chapters than there is time for. With each one that is won the enemies of the others are one more, because the company has grown as well. After so many of them comes a turning point, whichever they were.
 - **The tally.** From a turning point on a campaign can count whom the company routs, in battles that are won. The camp shows the number, and a later battle has one enemy for every so many of them, but never fewer than it says. Whoever holds out, carries or breaks a gate routs fewer.
+- **Badges** (`badges`, `core/campaignBadges.ts`): for an act that is won, settlements held at the same time, each ending, and a story finished without ever choosing
+  something easier. They stay when the story begins anew. What an ending is called shows only once it is reached.
 - **The end** is a choice in the last conversation, then a few sentences and a line for each of the company. It can be chosen again without fighting again.
 - **What was done before** decides who the enemy is (the first chapter that was left out), which friends come to help and when, and which answers are open. A closed answer is shown, with what it would have needed.
 

@@ -31,6 +31,7 @@ export function campaignStart(
   story: StoryPack,
   { id }: CampaignDef,
   chosen: Difficulty,
+  badges: readonly HTMLElement[],
   onStart: (level: Difficulty) => void,
 ): HTMLElement {
   let level = chosen;
@@ -52,5 +53,6 @@ export function campaignStart(
       level = next;
     }),
     el("p", { class: "muted" }, t("campaign.levelLater")),
+    ...badges,
   );
 }

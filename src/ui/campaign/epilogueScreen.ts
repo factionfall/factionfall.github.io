@@ -14,7 +14,12 @@ export function epilogueScreen(
   state: CampaignState,
   ending: string,
   picture: UnitPicture,
-  on: { readonly onAgain: () => void; readonly onRestart: () => void },
+  on: {
+    readonly fresh: readonly HTMLElement[];
+    readonly badges: readonly HTMLElement[];
+    readonly onAgain: () => void;
+    readonly onRestart: () => void;
+  },
 ): HTMLElement {
   const text = (key: string) => storyText(story.texts, key);
   const company = companyOf(story, def, state).map(({ person }) =>
@@ -35,8 +40,10 @@ export function epilogueScreen(
     { class: "setup-screen" },
     campaignHeader(story, text(`epilogue.${ending}`)),
     el("p", { class: "campaign-intro" }, text(`epilogue.${ending}.told`)),
+    ...on.fresh,
     el("div", { class: "city-cards" }, ...company),
     el("p", { class: "muted" }, t("campaign.end")),
+    ...on.badges,
     el(
       "div",
       { class: "camp-ways" },

@@ -86,7 +86,11 @@ export function contentIds(pack) {
         ]),
       ),
     ],
-    badge: [...new Set((pack.ladders ?? []).flatMap(({ badges = [] }) => ids(badges)))],
+    badge: [
+      ...new Set(
+        [...(pack.ladders ?? []), ...(pack.campaigns ?? [])].flatMap(({ badges = [] }) => ids(badges)),
+      ),
+    ],
     title: [...new Set((pack.ladders ?? []).flatMap(({ titles = [] }) => ids(titles)))],
     law: [...new Set((pack.ladders ?? []).flatMap(({ laws = [] }) => ids(laws)))],
     doctrine: [...new Set((pack.ladders ?? []).flatMap(({ doctrines }) => ids(doctrines?.kinds ?? [])))],

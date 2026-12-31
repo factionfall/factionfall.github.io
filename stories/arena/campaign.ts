@@ -106,6 +106,15 @@ export const factionfall = {
   ],
   company: ["hedda"],
   epilogue: "last-clause",
+  badges: [
+    { id: "first-page", goal: { of: "act", act: "the-well" } },
+    { id: "landlady", grade: 2, goal: { of: "settlements", count: 5 } },
+    { id: "not-one-bucket", grade: 2, goal: { of: "act", act: "six-seals" } },
+    { id: "ending-renewed", grade: 2, goal: { of: "ending", option: "renewed" } },
+    { id: "ending-seventh", grade: 2, goal: { of: "ending", option: "seventh" } },
+    { id: "ending-released", grade: 2, goal: { of: "ending", option: "released" } },
+    { id: "small-print-read", grade: 3, goal: { of: "level", least: "hard" } },
+  ],
   acts: [
     {
       id: "the-well",

@@ -1,5 +1,6 @@
 // A campaign on the screen: keeps what was done between the battles, and changes between conversation, camp and battle. Belongs to the
 // entry point, like ladder.ts.
+import { badgesOf, keepBadges } from "./badges.ts";
 import type { OpenBattle } from "./battle.ts";
 import type { BattleState } from "./core/battle/state.ts";
 import {
@@ -20,6 +21,7 @@ import {
   type Talk,
   talkNow,
 } from "./core/campaign.ts";
+import { newCampaignBadges } from "./core/campaignBadges.ts";
 import {
   afterChapter,
   afterRaid,
@@ -33,12 +35,13 @@ import {
 } from "./core/campaignBattle.ts";
 import { type Hex, sameHex } from "./core/hex.ts";
 import { hostOn, isDue, spotOf } from "./core/realm/state.ts";
-import { storyText, t } from "./i18n/i18n.ts";
+import { language, storyText, t } from "./i18n/i18n.ts";
 import { ladderPicture } from "./ladder.ts";
 import type { Models } from "./models.ts";
 import { readSetting, writeSetting } from "./platform/settings.ts";
+import { dateText } from "./platform/today.ts";
 import { playBattle } from "./singleBattle.ts";
-import type { CampaignDef, ChapterDef } from "./story/campaign.ts";
+import type { CampaignBadgeDef, CampaignDef, ChapterDef } from "./story/campaign.ts";
 import type { RealmDef } from "./story/realm.ts";
 import type { StoryPack } from "./story/types.ts";
 import { button } from "./ui/button.ts";
@@ -48,6 +51,7 @@ import { companionCard, fireScreen, type Ready } from "./ui/campaign/fireScreen.
 import { realmScreen } from "./ui/campaign/realm/realmScreen.ts";
 import { remarkBox } from "./ui/campaign/remarkBox.ts";
 import { talkScreen } from "./ui/campaign/talkScreen.ts";
+import { badgeSection, freshBadges, freshLines } from "./ui/ladder/badgeCards.ts";
 import { levelFrom } from "./ui/world/worldSetup.ts";
 
 /** By story and campaign. Also here, because a browser may forbid storage. */
@@ -77,6 +81,16 @@ function keep(story: StoryPack, def: CampaignDef, state: CampaignState | null): 
   writeSetting("campaign", JSON.stringify(kept));
 }
 
+/** Those that `state` brings, kept at once. */
+function award(story: StoryPack, def: CampaignDef, state: CampaignState): readonly CampaignBadgeDef[] {
+  const fresh = newCampaignBadges(def, badgesOf(story, def), state);
+  keepBadges(story, def, fresh);
+  return fresh;
+}
+
+const allBadges = (story: StoryPack, def: CampaignDef): HTMLElement[] =>
+  badgeSection(story, def, badgesOf(story, def), (day) => dateText(day, language()));
+
 /** Whatever comes before the next battle. */
 export function openCampaign(
   story: StoryPack,
@@ -91,14 +105,20 @@ export function openCampaign(
     redraw();
   };
   if (!state) {
-    return campaignStart(story, def, levelFrom(readSetting("opponent")), (difficulty) => {
-      next = null;
-      const seed = crypto.getRandomValues(new Uint32Array(1))[0] ?? 0;
-      const begun = startCampaign(def, { difficulty, seed });
-      // A story begins with the story and not with a camp
-      next = nowIn(def, begun)?.open[0]?.id ?? null;
-      change(begun);
-    });
+    return campaignStart(
+      story,
+      def,
+      levelFrom(readSetting("opponent")),
+      allBadges(story, def),
+      (difficulty) => {
+        next = null;
+        const seed = crypto.getRandomValues(new Uint32Array(1))[0] ?? 0;
+        const begun = startCampaign(def, { difficulty, seed });
+        // A story begins with the story and not with a camp
+        next = nowIn(def, begun)?.open[0]?.id ?? null;
+        change(begun);
+      },
+    );
   }
   const fight = (chapter: string, person?: string) => {
     next = chapter;
@@ -120,9 +140,13 @@ export function openCampaign(
     next = null;
     change(null);
   };
+  const won = award(story, def, state);
+  const badges = allBadges(story, def);
   const ending = endingOf(def, state);
   if (ending !== null)
     return epilogueScreen(story, def, state, ending, picture, {
+      fresh: freshBadges(story, won),
+      badges,
       onAgain: () => change(reconsider(def, state)),
       onRestart,
     });
@@ -146,7 +170,13 @@ export function openCampaign(
             onRise: (person, unit) => change(riseTo(story, def, running(story, def) ?? state, person, unit)),
           }),
         ),
-      onKeep: (after) => keep(story, def, { ...(running(story, def) ?? state), realm: after }),
+      badges,
+      news: freshLines(story, won),
+      onKeep: (after) => {
+        const changed = { ...(running(story, def) ?? state), realm: after };
+        keep(story, def, changed);
+        return freshLines(story, award(story, def, changed));
+      },
       onDue: redraw,
       onFight: (chapter, person) => fight(chapter, person),
       onRaid: (chosen) => {
@@ -173,6 +203,8 @@ export function openCampaign(
   }
   const back = anew(story, def, state);
   const screen = fireScreen(story, def, state, picture, {
+    fresh: freshBadges(story, won),
+    badges,
     onFight: fight,
     onRise,
     ready: (chapter) => (chapter.band ? readyFor(story, def, state, chapter) : []),

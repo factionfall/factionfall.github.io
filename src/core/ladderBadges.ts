@@ -135,6 +135,9 @@ export function fulfils({ goal }: BadgeDef, done: Achieved): boolean {
   }
 }
 
+/** A ladder or a campaign: only the ids count here. */
+export type WithBadges = { readonly badges?: readonly { readonly id: string }[] };
+
 /** Day by id of the badge. */
 export type Badges = Readonly<Record<string, number>>;
 
@@ -143,7 +146,7 @@ export const newBadges = ({ badges = [] }: LadderDef, has: Badges, done: Achieve
   badges.filter((badge) => !Object.hasOwn(has, badge.id) && fulfils(badge, done));
 
 /** From a setting of the device: whatever does not fit is left out. */
-export function readBadges({ badges = [] }: LadderDef, stored: unknown): Badges {
+export function readBadges({ badges = [] }: WithBadges, stored: unknown): Badges {
   if (typeof stored !== "object" || stored === null) return {};
   const days = stored as Record<string, unknown>;
   return Object.fromEntries(

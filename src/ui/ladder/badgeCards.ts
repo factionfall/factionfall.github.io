@@ -1,7 +1,9 @@
 // Badges of a ladder: what one has, and what else would be possible.
 import type { Badges } from "../../core/ladderBadges.ts";
 import { storyText, t } from "../../i18n/i18n.ts";
-import type { BadgeDef, LadderDef, StoryPack } from "../../story/types.ts";
+import type { CampaignBadgeDef } from "../../story/campaign.ts";
+import type { BadgeDef, StoryPack } from "../../story/types.ts";
+import { opponentName } from "../battle/setupScreen.ts";
 import { el } from "../el.ts";
 import { fold } from "../fold.ts";
 import { medal } from "./medal.ts";
@@ -36,23 +38,46 @@ export function goalText({ goal }: Pick<BadgeDef, "goal">): string {
   }
 }
 
-const nameOf = (story: StoryPack, { id }: BadgeDef) => storyText(story.texts, `badge.${id}`);
+type AnyBadge = BadgeDef | CampaignBadgeDef;
+
+function textOf(story: StoryPack, { goal }: AnyBadge): string {
+  switch (goal.of) {
+    case "act":
+      return t("badge.act", { act: storyText(story.texts, `act.${goal.act}`) });
+    case "ending":
+      return t("badge.ending");
+    case "level":
+      return t("badge.level", { level: opponentName(story, goal.least) });
+    case "settlements":
+      return t("badge.settlements", goal);
+    default:
+      return goalText({ goal });
+  }
+}
+
+/** How a story can end is not told beforehand. */
+const nameOf = (story: StoryPack, { id, goal }: AnyBadge, has: boolean) =>
+  goal.of === "ending" && !has ? t("badge.hidden") : storyText(story.texts, `badge.${id}`);
+
+/** The same in one line, where there is no room for a medal. */
+export const freshLines = (story: StoryPack, badges: readonly AnyBadge[]): readonly string[] =>
+  badges.map((badge) => `${t("badge.freshOne")}: ${nameOf(story, badge, true)}`);
 
 /** `day`: when it was won, if that is worth saying. */
-const card = (story: StoryPack, badge: BadgeDef, has: boolean, day = "") =>
+const card = (story: StoryPack, badge: AnyBadge, has: boolean, day = "") =>
   el(
     "li",
     { class: has ? "badge has" : "badge" },
     medal(badge, has),
-    el("strong", {}, nameOf(story, badge)),
-    el("span", { class: "muted" }, goalText(badge)),
+    el("strong", {}, nameOf(story, badge, has)),
+    el("span", { class: "muted" }, textOf(story, badge)),
     ...(day === "" ? [] : [el("span", { class: "badge-day" }, t("badge.has", { date: day }))]),
   );
 
-/** Folded, because it is there to look something up. Nothing in a ladder without badges. */
+/** Folded, because it is there to look something up. Nothing without badges. */
 export function badgeSection(
   story: StoryPack,
-  { badges = [] }: LadderDef,
+  { badges = [] }: { readonly badges?: readonly AnyBadge[] },
   has: Badges,
   dateOf: (day: number) => string,
 ): HTMLElement[] {
@@ -81,7 +106,7 @@ export function badgeSection(
 }
 
 /** Right after the battle that has brought them. */
-export const freshBadges = (story: StoryPack, badges: readonly BadgeDef[]): HTMLElement[] =>
+export const freshBadges = (story: StoryPack, badges: readonly AnyBadge[]): HTMLElement[] =>
   badges.length === 0
     ? []
     : [

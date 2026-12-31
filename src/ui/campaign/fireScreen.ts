@@ -30,6 +30,9 @@ export type Ready = {
 };
 
 export type OnFire = {
+  /** Badges that have just been won, and all of them. */
+  readonly fresh: readonly HTMLElement[];
+  readonly badges: readonly HTMLElement[];
   readonly onFight: (chapter: string, person?: string) => void;
   /** Who can go. None where the company goes itself. */
   readonly ready: (chapter: ChapterDef) => readonly Ready[];
@@ -75,6 +78,7 @@ export function fireScreen(
       el("div", { class: "fire-company" }, ...around),
       ...(on.onListen ? [button(t("campaign.listen"), on.onListen)] : []),
     ),
+    ...on.fresh,
     ...(state.lost > 0 ? [defeat(story, on)] : []),
     ...(tally === null
       ? []
@@ -91,6 +95,7 @@ export function fireScreen(
       el("h2", {}, t("campaign.company")),
       el("div", { class: "city-cards" }, ...company.map((one) => companionCard(story, one, picture, on))),
     ),
+    ...on.badges,
     el(
       "div",
       { class: "camp-ways" },

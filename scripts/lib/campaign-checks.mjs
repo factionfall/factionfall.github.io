@@ -159,6 +159,17 @@ function checkCampaign(campaign, pack, checkBattle) {
       if (!pack.units.some((one) => one.id === unit)) problems.push(`${where}: unknown ally "${unit}"`);
     problems.push(...checkBattle({ ...battle, id }, pack));
   }
+  for (const [index, { id, goal }] of (campaign.badges ?? []).entries()) {
+    if (campaign.badges.findIndex((other) => other.id === id) !== index) problems.push(`badge ${id} twice`);
+    const { settlements = [] } = realmsOf(campaign)[0] ?? {};
+    const can = {
+      act: campaign.acts.some((act) => act.id === goal.act),
+      ending: endingsOf(campaign).includes(goal.option),
+      level: DIFFICULTIES.includes(goal.least) && endingsOf(campaign).length > 0,
+      settlements: goal.count > 0 && goal.count <= settlements.length,
+    };
+    if (!can[goal.of]) problems.push(`nobody can get badge ${id}`);
+  }
   return problems.length > 0 ? problems : playThrough(campaign, pack);
 }
 

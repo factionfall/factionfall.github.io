@@ -14,6 +14,21 @@ export type CampaignDef = {
   // The choice that decides how it ends, in the last conversation. Texts "epilogue.<option>", "epilogue.<option>.told" and, for each of the
   // company, "epilogue.<option>.<person>"
   readonly epilogue?: string;
+  // Goals to reach, each once and kept for good, also when the story begins anew. Text: "badge.<id>". Missing = none
+  readonly badges?: readonly CampaignBadgeDef[];
+};
+export type CampaignBadgeDef = {
+  readonly id: string;
+  // As in `BadgeDef`
+  readonly grade?: 1 | 2 | 3;
+  readonly goal:
+    | { readonly of: "act"; readonly act: string }
+    // One of the options of `epilogue`. Its name stays hidden until then
+    | { readonly of: "ending"; readonly option: string }
+    // Any ending, without ever going below this level
+    | { readonly of: "level"; readonly least: "easy" | "normal" | "hard" | "hardest" }
+    // So many at once on the map
+    | { readonly of: "settlements"; readonly count: number };
 };
 // Texts "person.<id>" and, for the company, "person.<id>.about"
 export type PersonDef = {

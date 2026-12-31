@@ -1,8 +1,10 @@
 // The medal of a badge: one drawing for each kind of goal, so every story has them without artwork of its own. The metal
 // changes the outline as well, and what is not won yet has neither metal nor ribbon: nothing depends on colour alone.
+import type { CampaignBadgeDef } from "../../story/campaign.ts";
 import type { BadgeDef } from "../../story/types.ts";
 
 type Grade = NonNullable<BadgeDef["grade"]>;
+type Shown = Pick<BadgeDef | CampaignBadgeDef, "goal" | "grade">;
 type Attrs = Readonly<Record<string, string | number>>;
 
 /** Bronze, silver, gold: from the light at the top to the shadow at the bottom, and what is engraved. */
@@ -14,7 +16,7 @@ const METALS: Readonly<Record<Grade, readonly [string, string, string, string]>>
 const RIBBONS: Readonly<Record<Grade, string>> = { 1: "#3f7d5b", 2: "#3b6fb5", 3: "#b5353f" };
 
 // Around the middle of the disc, about 11 to each side
-const SIGNS: Readonly<Record<BadgeDef["goal"]["of"], string>> = {
+const SIGNS: Readonly<Record<Shown["goal"]["of"], string>> = {
   // Over the edge
   chasm: "M-12-3h7l-2 5 2 4-2 5h-5zM12-3H5l2 5-2 4 2 5h5zM-2-12h4v9h4L0 4l-6-7h4z",
   blast: "M0-13l3 7 7-4-3 7 7 3-7 3 3 7-7-4-3 7-3-7-7 4 3-7-7-3 7-3-3-7 7 4z",
@@ -37,6 +39,12 @@ const SIGNS: Readonly<Record<BadgeDef["goal"]["of"], string>> = {
   outnumbered: "M-11-11h6l-3 6zM-3-13h6l-3 6zM5-11h6l-3 6zM-8-2q8 0 8-2 0 2 8 2 0 10-8 15-8-5-8-15z",
   finish:
     "M-7-12H7v2h5q0 8-6 9-2 4-4 5v3h4v4h-12v-4h4V4q-2-1-4-5-6-1-6-9h5zM-9-7q0 3 2 4v-4zM9-7H7v4q2-1 2-4z",
+  // An open book, a sealed page, a mountain with a flag, two houses
+  act: "M-1-8q-5-4-12-3V9q7-1 12 3zM1-8q5-4 12-3V9Q6 8 1 12z",
+  ending:
+    "M-9-13H9V4H5a5 5 0 0 0-9 0h-5zM-6-9v2H6v-2zM-6-4v2H6v-2zM.5 3a4 4 0 0 1 3 7l1 4-4-2-4 2 1-4a4 4 0 0 1 3-7z",
+  level: "M-14 11L-4-4l4 5 3-4 11 14zM2-14h1l7 3-7 3v5H2z",
+  settlements: "M-13 11V-1l5-6 5 6v12h-3V5h-4v6zM-1 11V-5l7-8 7 8v16H9V3H4v8z",
 };
 
 const svg = (name: string, attrs: Attrs, ...children: readonly (Node | string)[]): SVGElement => {
@@ -78,7 +86,7 @@ const shade = (id: string, colours: readonly string[]) =>
   );
 
 /** Only to look at: whoever shows it says in words what it is. */
-export function medal({ goal, grade = 1 }: Pick<BadgeDef, "goal" | "grade">, has: boolean): SVGElement {
+export function medal({ goal, grade = 1 }: Shown, has: boolean): SVGElement {
   const sign = { d: SIGNS[goal.of], "fill-rule": "evenodd" };
   const count = "count" in goal && goal.count > 1 ? goal.count : null;
   const frame = { viewBox: "-32 -31 64 72", class: has ? "medal has" : "medal", "aria-hidden": "true" };

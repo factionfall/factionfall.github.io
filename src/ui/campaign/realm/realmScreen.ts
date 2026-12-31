@@ -38,7 +38,11 @@ export type OnRealm = {
   readonly rising: readonly HTMLElement[];
   /** Null: nobody has lost, or it is as easy as it gets. */
   readonly easier: { readonly level: Difficulty; readonly take: () => void } | null;
-  readonly onKeep: (realm: RealmState) => void;
+  readonly badges: readonly HTMLElement[];
+  /** What to tell as soon as it is open. */
+  readonly news: readonly string[];
+  /** What else has come of it. */
+  readonly onKeep: (realm: RealmState) => readonly string[];
   /** The enemy is there: something else has to be shown. */
   readonly onDue: () => void;
   readonly onFight: (chapter: string, person: string) => void;
@@ -65,7 +69,7 @@ export function realmScreen(
   const text = (key: string) => storyText(story.texts, key);
   let realm = state.realm;
   let chosen: Hex | null = null;
-  let messages: readonly string[] = [];
+  let messages = on.news;
   if (!chosenBand || !bandOf(realm, chosenBand)) chosenBand = realm.bands[0]?.person ?? null;
 
   const top = el("header", { class: "realm-top" });
@@ -75,8 +79,7 @@ export function realmScreen(
 
   const step = (next: RealmState, ...told: readonly string[]) => {
     realm = next;
-    messages = told;
-    on.onKeep(next);
+    messages = [...told, ...on.onKeep(next)];
     draw();
   };
   const choose = (hex: Hex | null) => {
@@ -336,6 +339,7 @@ export function realmScreen(
                 el("p", {}, t(`realm.help.${id}`)),
               ),
             ),
+            ...on.badges,
             sureButton(t("campaign.restart"), t("campaign.restartSure"), on.onRestart, { extra: "quiet" }),
           ]),
     );
