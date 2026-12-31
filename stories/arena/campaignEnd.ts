@@ -86,7 +86,7 @@ export const lastWall = {
   fire: said("tarka", "dagna", "vesh", "tarka"),
   remarks: [
     { round: 2, who: "vesh" },
-    { round: 3, who: "tarka" },
+    { round: 3, who: "tarka", helped: true },
   ],
   rises: ["hedda", "tarka", "dagna", "vesh", "clause", "ossip"],
   allies: {

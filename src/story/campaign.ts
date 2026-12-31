@@ -65,8 +65,9 @@ export type ChapterDef = {
   readonly after?: TalkDef;
   // Afterwards at the fire, for whoever wants to listen
   readonly fire?: TalkDef;
-  // Something said in the middle of the battle, as soon as this round begins, from the second on. Text "remark.<chapter>.<number>", from 1
-  readonly remarks?: readonly { readonly round: number; readonly who: string }[];
+  // Something said in the middle of the battle, as soon as this round begins, from the second on. Text "remark.<chapter>.<number>", from 1.
+  // Whoever has fallen says nothing. `helped`: only if somebody of `allies` is on their way
+  readonly remarks?: readonly { readonly round: number; readonly who: string; readonly helped?: true }[];
   // One army of a `realm` fights instead of the company, all of it of one people. Of the attackers only their places count then, and
   // whoever is no member of the company comes along. Every chapter in an act with a realm is one of these
   readonly band?: true;

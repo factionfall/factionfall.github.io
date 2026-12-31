@@ -5,6 +5,7 @@ import type { OpenBattle } from "./battle.ts";
 import type { BattleState } from "./core/battle/state.ts";
 import {
   type CampaignState,
+  canPlay,
   chapterOf,
   companyOf,
   easier,
@@ -130,6 +131,8 @@ export function openCampaign(
     else onStart();
   };
   raid = null;
+  // Whoever leaves a battle by the back button after they have won it has not asked for it again
+  if (!canPlay(def, state, next)) next = null;
   const talk = talkNow(def, state, next);
   if (talk) {
     return talkScreen(story, def, talk, picture, (chosen) => {
@@ -319,7 +322,12 @@ export function openChapter(
       back: button(t("campaign.leave"), leave),
       ...{ done: t("campaign.done"), lost: t("campaign.toCamp") },
       onDone: leave,
-      ...(chapter && { remarks: remarkBox(story, def, chapter, ladderPicture(story, models)) }),
+      ...(chapter && {
+        remarks: remarkBox(story, def, chapter, ladderPicture(story, models), {
+          called,
+          helped: game.battle?.reserves?.squads.some(({ side }) => side === "attacker") ?? false,
+        }),
+      }),
       ...{ place, people, models },
       onError: on.error,
     },

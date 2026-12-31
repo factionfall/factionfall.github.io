@@ -131,6 +131,10 @@ const broken = {
     second((c) => (c.remarks[0].round = 1)),
     /chapter\.lock: something is said before the second round/,
   ],
+  "remark about help that never comes": [
+    second((c) => (c.remarks[0].helped = true)),
+    /chapter\.lock: something is said about help that never comes/,
+  ],
   "line without a text": [
     first((c) => c.after.lines.push({ who: "ben" })),
     /texts\/en: "line\.dock\.after\.2" is missing/,

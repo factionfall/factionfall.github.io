@@ -4,6 +4,7 @@ import { test } from "node:test";
 import type { BattleState } from "../../src/core/battle/state.ts";
 import {
   type CampaignState,
+  canPlay,
   chapterOf,
   companyOf,
   easier,
@@ -19,7 +20,7 @@ import {
   talkNow,
   tallyOf,
 } from "../../src/core/campaign.ts";
-import { absentIn, afterChapter, chapterBattle } from "../../src/core/campaignBattle.ts";
+import { absentIn, afterChapter, chapterBattle, remarkIn } from "../../src/core/campaignBattle.ts";
 import type { CampaignDef, ChapterDef, TalkDef } from "../../src/story/campaign.ts";
 import mini from "../fixtures/stories/mini/story.ts";
 
@@ -45,6 +46,31 @@ test("chapters come one after the other, or so many of them in any order", () =>
   assert.deepEqual(nowIn(def, second)?.act, "stars");
   assert.deepEqual(openIn(second), ["comet", "moon"]);
   assert.equal(nowIn(def, after(second, "moon")), null);
+});
+
+test("a chapter that is won cannot be played again, and neither can one that has not come yet", () => {
+  assert.ok(canPlay(def, start, "dock"));
+  assert.ok(!canPlay(def, start, "lock"));
+  const won = { ...start, done: ["dock"] };
+  assert.ok(!canPlay(def, won, "dock"));
+  assert.ok(canPlay(def, won, "lock"));
+  assert.ok(!canPlay(def, won, null));
+});
+
+test("whoever has fallen says nothing any more, and nobody greets help that does not come", () => {
+  const { game, called } = chapterBattle(mini, def, { ...start, done: ["dock"] }, chapter("lock"));
+  const { battle } = game;
+  assert.ok(battle);
+  const at = { battle, called, helped: false };
+  assert.equal(remarkIn(chapter("lock"), 2, at), 0);
+  assert.equal(remarkIn(chapter("lock"), 3, at), null);
+  const squads = battle.squads.map((one) => (called.get(one.id) === "ada" ? { ...one, health: 0 } : one));
+  assert.equal(remarkIn(chapter("lock"), 2, { ...at, battle: { ...battle, squads } }), null);
+  // Somebody who is not in the battle can always say something
+  assert.equal(remarkIn({ remarks: [{ round: 2, who: "cyd" }] }, 2, at), 0);
+  const greeting = { remarks: [{ round: 2, who: "ada", helped: true as const }] };
+  assert.equal(remarkIn(greeting, 2, at), null);
+  assert.equal(remarkIn(greeting, 2, { ...at, helped: true }), 0);
 });
 
 test("a defeat leads to another go that is not the same battle", () => {

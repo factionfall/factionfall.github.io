@@ -162,7 +162,7 @@ export function openBattle(
     speed,
     onEvents(events) {
       screen.tell(battleNow(), events);
-      frameOf.remarks?.tell(events);
+      frameOf.remarks?.tell(events, battleNow());
     },
     onBeat: (beat, pace) => sounds?.beat(beat, pace),
     onFrame(next) {

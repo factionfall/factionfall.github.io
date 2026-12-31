@@ -2,7 +2,15 @@
 import type { AllyDef, CampaignDef, ChapterDef } from "../story/campaign.ts";
 import type { BattleSideDef } from "../story/types.ts";
 import { battleGame } from "./battle/fromStory.ts";
-import { type BattleState, findSquad, type Side, type Squad, type SquadId, squadOf } from "./battle/state.ts";
+import {
+  type BattleState,
+  findSquad,
+  isStanding,
+  type Side,
+  type Squad,
+  type SquadId,
+  squadOf,
+} from "./battle/state.ts";
 import {
   actOf,
   type CampaignState,
@@ -161,6 +169,27 @@ function withAllies(
     squadOf(rules, "attacker", { id: `a${own + index + 1}`, unit, hex: fromOffset(0, 0) }),
   );
   return { ...game, battle: { ...game.battle, reserves: { from, squads } } };
+}
+
+/** What is said as this round begins, as its place in `remarks`. Null: nothing, or whoever would say it has fallen. */
+export function remarkIn(
+  { remarks = [] }: Pick<ChapterDef, "remarks">,
+  round: number,
+  /** `called`: who the squads are. `helped`: whether anybody comes to help in this battle. */
+  {
+    battle,
+    called,
+    helped,
+  }: {
+    readonly battle: BattleState;
+    readonly called: ReadonlyMap<SquadId, string>;
+    readonly helped: boolean;
+  },
+): number | null {
+  const index = remarks.findIndex((one) => one.round === round && (helped || !one.helped));
+  const who = remarks[index]?.who;
+  const fallen = battle.squads.some((squad) => called.get(squad.id) === who && !isStanding(squad));
+  return who === undefined || fallen ? null : index;
 }
 
 /** A victory leads on, a defeat only to another go. Whoever fell gets up again, but not at once. */

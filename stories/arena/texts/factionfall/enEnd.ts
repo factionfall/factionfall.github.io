@@ -72,7 +72,7 @@ export const enEnd: TextTable = {
   "map.under-arena": "Under the Arena",
   "chapter.under-the-sand": "Under the sand",
   "chapter.under-the-sand.aim":
-    "In the middle lies the stone that carries the six seals. Go there with Ossip and hold the circle at the end of four rounds. You know those who come to meet you: the more you have sent into the dust, the more there are.",
+    "In the middle lies the stone that carries the six seals. Ossip talks to the dead there. Hold the circle for him meanwhile, at the end of four rounds. You know those who come to meet you: the more you have sent into the dust, the more there are.",
   ...numbered(
     "line.under-the-sand.before",
     "Under the Arena there is another arena. It is older, and every seat in its stands is taken.",

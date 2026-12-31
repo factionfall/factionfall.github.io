@@ -165,6 +165,13 @@ export function nowIn(
   return null;
 }
 
+/** Whether this chapter can be played now. One that is won cannot, whoever still has it in mind. */
+export const canPlay = (
+  def: CampaignDef,
+  state: Parameters<typeof nowIn>[1],
+  chapter: string | null,
+): chapter is string => nowIn(def, state)?.open.some(({ id }) => id === chapter) ?? false;
+
 /** How the story ended, once everything is over: what was chosen last. */
 export const endingOf = (def: CampaignDef, state: Pick<CampaignState, "done" | "choices">): string | null =>
   def.epilogue === undefined || nowIn(def, state) ? null : (state.choices[def.epilogue] ?? null);
@@ -302,7 +309,7 @@ export function readCampaign(rules: Rules, def: CampaignDef, stored: unknown): C
   // Only as far as it can have gone like this
   let done: readonly string[] = [];
   for (const id of texts(state.done).filter((one) => !lost.includes(one)))
-    if (nowIn(def, { done })?.open.some((chapter) => chapter.id === id)) done = [...done, id];
+    if (canPlay(def, { done }, id)) done = [...done, id];
   const again = new Set(lost.flatMap((id) => ["before", "after", "fire"].map((when) => `${id}.${when}`)));
   if (act && lost.length > 0) for (const when of ["before", "turn"]) again.add(`${act.id}.${when}`);
   const asked = new Set(lost.flatMap((id) => chapterOf(def, id)?.after?.choice?.id ?? []));

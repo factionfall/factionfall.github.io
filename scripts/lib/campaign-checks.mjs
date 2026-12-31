@@ -140,6 +140,8 @@ function checkCampaign(campaign, pack, checkBattle) {
     known(where, [...(needs ?? []), ...remarks.map(({ who }) => who)]);
     if (remarks.some(({ round }) => !(Number.isSafeInteger(round) && round > 1)))
       problems.push(`${where}: something is said before the second round`);
+    if (remarks.some(({ helped }) => helped) && !chapter.allies)
+      problems.push(`${where}: something is said about help that never comes`);
     // Whoever is escorted has to be the last of them, however many are hurt
     const last = battle.attacker.squads.at(-1);
     if (battle.task?.kind === "escort" && battle.task.side === "attacker" && last.who)

@@ -75,7 +75,7 @@ export const deEnd: TextTable = {
   "map.under-arena": "Unter der Arena",
   "chapter.under-the-sand": "Unter dem Sand",
   "chapter.under-the-sand.aim":
-    "In der Mitte liegt der Stein, auf dem die sechs Siegel stehen. Geht mit Ossip dorthin und haltet den Kreis viermal am Ende einer Runde. Wer euch entgegenkommt, den kennt ihr: Es sind umso mehr, je mehr ihr in den Staub geschickt habt.",
+    "In der Mitte liegt der Stein, auf dem die sechs Siegel stehen. Ossip redet dort mit den Toten. Haltet solange den Kreis, viermal am Ende einer Runde. Wer euch entgegenkommt, den kennt ihr: Es sind umso mehr, je mehr ihr in den Staub geschickt habt.",
   ...numbered(
     "line.under-the-sand.before",
     "Unter der Arena ist noch eine Arena. Sie ist älter, und auf ihren Rängen ist jeder Platz besetzt.",

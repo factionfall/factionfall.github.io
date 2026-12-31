@@ -12,6 +12,7 @@ Die Karte der Kampagne lässt sich zoomen, bis alles zu sehen ist. Dazu zwei neu
 - **Der Sündenbock:** Steht ihr neben dieser Ziege, bekommt sie Hiebe und Schüsse ab, die euch gelten. Beim zweiten Mal reicht es ihr: Sie stößt euch weg und läuft davon. Sie steht auf dem Ziegenhof, auch mit einer Übung.
 - **Neue Pläne und Gesetze:** Spielzeugmacher und Ziegenhirten als Gegner, Überraschungsparty und Einer ist immer schuld in den Ligen.
 - **Neue Klänge:** Die Feder macht Boing, und die Ziege meckert.
+- **Kampagne, Fehler behoben:** Wer nach einem Sieg mit „Zurück“ ging, musste denselben Kampf noch einmal beginnen. Und wer schon gefallen ist, ruft jetzt nichts mehr dazwischen.
 
 ## 1.26.0 – 2026-12-31
 

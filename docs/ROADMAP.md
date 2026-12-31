@@ -431,7 +431,7 @@ Another mixed ten (2026-12-31), with a wish of the maintainer:
 - [ ] Puzzles with them
 - [x] Sounds of their own: a spring with a boing and a blow, and a bleat
 - [ ] New scenes on the title screen and before a battle
-- [ ] The first and the third act of the campaign checked for mistakes, as the second one was
+- [x] The first and the third act of the campaign checked for mistakes, as the second one was: a battle that began again after it was won, and remarks of the fallen
 - [ ] The two updates that Dependabot has suggested
 - [ ] Room in the code
 - [ ] How long the AI thinks, and the balance of all six factions, demons and dwarves first
