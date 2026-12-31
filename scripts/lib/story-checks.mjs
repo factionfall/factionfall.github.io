@@ -450,6 +450,8 @@ function checkObstacle(
     hurls,
     snaps,
     digests,
+    punches,
+    spares,
   },
   { terrain, resources, units, factions, obstacles },
 ) {
@@ -482,6 +484,10 @@ function checkObstacle(
     "hurls.reach": hurls?.reach ?? 1,
     "hurls.attack": hurls?.attack ?? 1,
     "snaps.harm": snaps?.harm ?? 1,
+    "punches.reach": punches?.reach ?? 1,
+    "punches.attack": punches?.attack ?? 1,
+    "punches.force": punches?.force ?? 1,
+    "spares.butts": spares?.butts ?? 1,
     ...poison,
     ...values,
   })) {
@@ -661,6 +667,24 @@ function checkObstacle(
   }
   if (hurls && !obstacles.some((one) => one.id === hurls.leaves))
     problems.push(`${at}: unknown obstacle "${hurls.leaves}"`);
+  if (punches && !obstacles.some((one) => one.id === punches.leaves))
+    problems.push(`${at}: unknown obstacle "${punches.leaves}"`);
+  if (spares) {
+    if ([...uses, rides, swarms, bounces, hurls, punches, snaps].some((one) => one !== undefined))
+      problems.push(`${at}: a scapegoat does nothing else`);
+    if ((spares.leaves === undefined) === (spares.butts === undefined))
+      problems.push(`${at}: puts up with it or has had enough, not both`);
+    // One patient goat after the other, until one has had enough
+    const seen = new Set([id]);
+    for (let next = spares.leaves; next !== undefined; ) {
+      const after = obstacles.find((one) => one.id === next)?.spares;
+      if (!after) problems.push(`${at}: turns into "${next}", which is no scapegoat`);
+      if (seen.has(next)) problems.push(`${at}: never has enough`);
+      if (!after || seen.has(next)) break;
+      seen.add(next);
+      next = after.leaves;
+    }
+  }
   if (snaps && digests !== undefined) problems.push(`${at}: bites or chews, not both`);
   if (snaps || digests !== undefined) {
     // Except to burn down
@@ -2203,8 +2227,9 @@ function checkEffects(pack, kit) {
   const known = [...pack.units, ...pack.heroes].map(({ id }) => id);
   // What bursts by itself may look different, too
   const bursting = burstingIn(pack);
+  const punching = (pack.obstacles ?? []).filter(({ punches }) => punches).map(({ id }) => id);
   for (const id of [...Object.keys(units), ...Object.keys(shots)]) {
-    if (!known.includes(id) && !(units[id] && bursting.includes(id)))
+    if (!known.includes(id) && !(units[id] && bursting.includes(id)) && !(shots[id] && punching.includes(id)))
       problems.push(`effects: "${id}" is no unit`);
   }
   for (const id of Object.keys(obstacles)) {
@@ -2238,9 +2263,19 @@ const burstingIn = ({ obstacles = [], terrain }) =>
 const heardIn = ({ obstacles = [] }) =>
   obstacles
     .filter((one) =>
-      ["sands", "swaps", "fuse", "pricks", "serves", "swells", "dozes", "hurls", "snaps"].some(
-        (use) => one[use],
-      ),
+      [
+        "sands",
+        "swaps",
+        "fuse",
+        "pricks",
+        "serves",
+        "swells",
+        "dozes",
+        "hurls",
+        "snaps",
+        "punches",
+        "spares",
+      ].some((use) => one[use]),
     )
     .map(({ id }) => id);
 

@@ -21,6 +21,7 @@ import { turnMirror } from "./light.ts";
 import { openChest } from "./loot.ts";
 import { evenLuck, type Luck } from "./luck.ts";
 import { prick } from "./prick.ts";
+import { punch } from "./punch.ts";
 import { ride } from "./ride.ts";
 import { claim } from "./serve.ts";
 import { moveAlong, wayFrom } from "./shove.ts";
@@ -73,6 +74,7 @@ export function hitObstacle(
     pricks,
     serves,
     hurls,
+    punches,
   } = def;
   const away = distance(squad.hex, hex);
   if (lever) return away === 1 ? pullLever(rules, battle, squad, { obstacle: id, hex, lever }) : "outOfRange";
@@ -94,6 +96,8 @@ export function hitObstacle(
   if (serves) return away === 1 ? claim(battle, squad, { obstacle: id, hex, serves }) : "outOfRange";
   if (hurls)
     return away === 1 ? hurl(rules, battle, squad, { obstacle: id, hex, hurls }, luck) : "outOfRange";
+  if (punches)
+    return away === 1 ? punch(rules, battle, squad, { obstacle: id, hex, punches }, luck) : "outOfRange";
   if (carried) return away === 1 ? takeUp(battle, squad, { obstacle: id, hex }) : "outOfRange";
   if (yields)
     return away === 1 ? hew(battle, squad, { obstacle: id, hex, leaves: yields.leaves }) : "outOfRange";

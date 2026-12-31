@@ -61,6 +61,8 @@ export type BattleEvent =
       readonly again?: true;
       /** The target has warded it off: neither damage nor shield. */
       readonly warded?: true;
+      /** A scapegoat has taken it. Then `hitSpared` follows. */
+      readonly spared?: true;
     }
   /** Comes before the events of the effect. `power` is what the hero has left. */
   | {
@@ -616,6 +618,23 @@ export type BattleEvent =
       readonly to: Hex;
       readonly hexes: readonly Hex[];
       readonly leaves: string;
+    }
+  /** A glove on a spring has shot out of its box, up to `to`, before the hit. Whoever flies on is `squadCarried`. */
+  | {
+      readonly type: "glovePunched";
+      readonly squad: SquadId;
+      readonly obstacle: string;
+      readonly hex: Hex;
+      readonly to: Hex;
+      readonly leaves: string;
+    }
+  /** The blow before was meant for `squad`. `leaves`: what the scapegoat is now, null if it is off. Whoever it butts is `squadCarried`. */
+  | {
+      readonly type: "hitSpared";
+      readonly squad: SquadId;
+      readonly obstacle: string;
+      readonly hex: Hex;
+      readonly leaves: string | null;
     }
   /** Shoved against something that hurts. */
   | {

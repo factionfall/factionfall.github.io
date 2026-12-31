@@ -151,6 +151,14 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
     case "plantSnapped":
       add("cast", IMPACT / 2, null, event.hex, undefined, event.obstacle);
       return;
+    case "glovePunched":
+      add("kick", 0, event.squad, event.hex);
+      add("cast", 0.05, null, event.hex, undefined, event.obstacle);
+      add("strike", IMPACT, null, event.to);
+      return;
+    case "hitSpared":
+      add("cast", IMPACT, null, event.hex, undefined, event.obstacle);
+      return;
     case "obstacleRammed":
       add("push", 0, null, event.hex);
       add("strike", IMPACT, null, event.hex);

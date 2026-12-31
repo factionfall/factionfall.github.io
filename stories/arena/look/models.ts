@@ -48,6 +48,7 @@ import { preludes } from "./preludes.ts";
 import { robberLooks } from "./robbers.ts";
 import { shaped } from "./roles.ts";
 import { skits } from "./skits.ts";
+import { goat, jack } from "./toys.ts";
 import { unlocked } from "./unlocked.ts";
 
 const figures: Record<string, ModelDef> = Object.fromEntries([
@@ -1375,6 +1376,8 @@ export const models: ModelsLook = {
     ...{ "dragon-asleep": dragon(0), "dragon-restless": dragon(1), "dragon-waking": dragon(2) },
     ...{ "circus-cannon": cannon(2), "circus-cannon-last": cannon(1), "circus-cannon-empty": cannon(0) },
     ...{ snapjaw: snapjaw("hungry"), "snapjaw-full": snapjaw("full"), "snapjaw-peckish": snapjaw("peckish") },
+    ...{ "jack-box": jack(2), "jack-box-last": jack(1), "jack-box-sprung": jack(0) },
+    ...{ scapegoat: goat(false), "scapegoat-cross": goat(true) },
     ...{ totem: totem(null), "totem-left": totem("attacker"), "totem-right": totem("defender") },
     // Two halves that belong together and stand the wrong way round: one is teal below, the other above
     "swap-stone": {

@@ -15,12 +15,14 @@ import { afterLoot } from "../core/battle/loot.ts";
 import { withoutShades, withShades } from "../core/battle/mist.ts";
 import { announced, without } from "../core/battle/omen.ts";
 import { afterOrder } from "../core/battle/orders.ts";
+import { afterPunch } from "../core/battle/punch.ts";
 import { afterDrift } from "../core/battle/raft.ts";
 import { withoutWall, withWall } from "../core/battle/raise.ts";
 import { afterReserves } from "../core/battle/reserves.ts";
 import type { Changed } from "../core/battle/rhythm.ts";
 import { afterRescue, afterSinking } from "../core/battle/sink.ts";
 import { afterDigesting } from "../core/battle/snap.ts";
+import { afterSparing } from "../core/battle/spare.ts";
 import { afterSpin } from "../core/battle/spin.ts";
 import { afterSpouts } from "../core/battle/spout.ts";
 import {
@@ -183,6 +185,10 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
       return afterDigesting(battle, event);
     case "squadHurled":
       return afterHurling(battle, event);
+    case "glovePunched":
+      return afterPunch(battle, event);
+    case "hitSpared":
+      return afterSparing(battle, event);
     case "spoutsBlew":
       return afterSpouts(battle, event);
     case "ringSpun":
@@ -342,7 +348,8 @@ export function labelsOf(battle: BattleState, events: readonly BattleEvent[]): L
       ];
     if (event.type === "squadStunned") return label(event.target, "✷");
     if (event.type === "turnLost") return label(event.squad, "✷");
-    if (event.type === "squadHit") return label(event.target, event.warded ? "❖" : `−${event.damage}`);
+    if (event.type === "squadHit")
+      return label(event.target, event.warded || event.spared ? "❖" : `−${event.damage}`);
     if (
       event.type === "squadFell" ||
       event.type === "squadHarmed" ||

@@ -529,6 +529,26 @@ export const maps = [
       { obstacle: "snapjaw", column: 5, row: 3 },
     ],
   },
+  // They stand with their backs to it
+  {
+    id: "drill-jack",
+    legend: { f: legend.f, x: "abyss" },
+    rows: Array.from({ length: 5 }, () => "f0 f0 f0 f0 f0 f0 f0 f0 x0 x0 f0"),
+    obstacles: [
+      { obstacle: "jack-box", column: 4, row: 1 },
+      { obstacle: "jack-box", column: 4, row: 3 },
+    ],
+  },
+  // On the own side of the middle: whoever waits there is well off
+  {
+    id: "drill-goat",
+    legend: { g: legend.g },
+    rows: Array.from({ length: 5 }, () => "g0 g0 g0 g0 g0 g0 g0 g0 g0 g0"),
+    obstacles: [
+      { obstacle: "scapegoat", column: 3, row: 1 },
+      { obstacle: "scapegoat", column: 3, row: 3 },
+    ],
+  },
   // As close to it as the others
   {
     id: "drill-totem",
@@ -2154,6 +2174,28 @@ export const lessons = [
     defender: {
       faction: "humans",
       squads: [at("humans.swordsman", 8, 1), at("humans.swordsman", 8, 3), at("humans.guard", 8, 2)],
+    },
+  },
+  {
+    ...{ id: "surprise", map: "drill-jack", practice: true },
+    attacker: {
+      faction: "dwarves",
+      squads: [at("dwarves.axeman", 2, 1), at("dwarves.axeman", 2, 3), at("dwarves.marksman", 1, 2)],
+    },
+    defender: {
+      faction: "humans",
+      squads: [at("humans.crossbow", 6, 1), at("humans.crossbow", 6, 3), at("humans.guard", 7, 2)],
+    },
+  },
+  {
+    ...{ id: "blame-the-goat", map: "drill-goat", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [at("humans.swordsman", 2, 1), at("humans.swordsman", 2, 3), at("humans.crossbow", 1, 2)],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [at("orcs.brawler", 8, 1), at("orcs.brawler", 8, 3), at("orcs.basher", 8, 2)],
     },
   },
 ] satisfies BattleDef[];

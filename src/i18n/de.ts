@@ -505,6 +505,10 @@ export const de = {
     "Zirkuskanonen: Wer daneben steht, kann statt eines Angriffs hineinklettern. Die Kanone schießt ihn geradeaus über alle hinweg, und wo er landet, tut es allen um ihn weh, Freund und Feind.",
   "ladder.snaps":
     "Schnappkraut: Es beißt, sobald jemand daneben stehen bleibt, Freund oder Feind. Danach kaut es eine Weile und tut niemandem etwas.",
+  "ladder.punches":
+    "Springteufel: Wer daneben steht, kann statt eines Angriffs den Deckel öffnen. Auf der anderen Seite schnellt ein Boxhandschuh heraus, und der Erste in gerader Linie fliegt weit weg, Freund oder Feind.",
+  "ladder.spares":
+    "Sündenböcke: Hiebe und Schüsse auf jemanden, der neben einem steht, treffen die Ziege statt ihn, Freund oder Feind. Beim zweiten Mal reicht es ihr: Sie stößt ihn weg und läuft davon.",
   "ladder.swaps":
     "Tauschsteine: Wer daneben steht, kann statt eines Angriffs den Platz mit dem Ersten tauschen, der in gerader Linie dahinter steht, Freund oder Feind.",
   "ladder.fuse":
@@ -820,6 +824,12 @@ export const de = {
     "Neben dir: {obstacle}. Antippen, um es statt eines Angriffs für deine Seite zu gewinnen: Bis {hexes} Hex darum richten dann deine Leute {percent} % mehr Schaden an.",
   "battle.hurl":
     "Neben dir: {obstacle}. Antippen, um statt eines Angriffs hineinzuklettern: Du fliegst geradeaus darüber hinweg, bis zu {hexes} Hex weit, und triffst alle um deine Landestelle (Angriff {attack}), Freund und Feind.",
+  "battle.punch":
+    "Neben dir: {obstacle}. Antippen, um statt eines Angriffs den Deckel zu öffnen: Der Erste in gerader Linie dahinter wird getroffen (Angriff {attack}) und fliegt {hexes} Hex weit, Freund oder Feind.",
+  "battle.goat":
+    "Neben dir: {obstacle}. Der nächste Hieb oder Schuss auf dich trifft die Ziege. Gegen Explosionen hilft sie nicht.",
+  "battle.goatCross":
+    "Neben dir: {obstacle}. Einen Hieb oder Schuss auf dich nimmt die Ziege noch hin, dann stößt sie dich weg und läuft davon.",
   "battle.swell":
     "Neben dir: {obstacle}. Antippen, um statt eines Angriffs dagegenzutreten: Trifft er nichts, wird er größer. Trifft er jemanden, tut es weh, und er zerfällt.",
   "battle.swap":
@@ -1103,6 +1113,12 @@ export const de = {
     "Beißt, sobald jemand daneben stehen bleibt, Freund oder Feind: {harm} Leben, Rüstung hilft nicht. Sind es mehrere, nimmt es den mit dem meisten Leben. Vorbeigehen ist sicher. Danach kaut es bis zum Ende der nächsten Runde",
   "obstacle.digests": "Kaut noch und tut niemandem etwas, bis zum Ende der nächsten Runde",
   "obstacle.peckish": "Hat bald wieder Hunger: Wer am Ende dieser Runde daneben steht, wird gebissen",
+  "obstacle.punches":
+    "Benutzen von nebenan, statt anzugreifen: Ein Boxhandschuh schnellt bis zu {hexes} Hex weit auf der anderen Seite heraus. Der Erste dort wird getroffen (Angriff {attack}) und fliegt {force} Hex weiter, Freund oder Feind",
+  "obstacle.spares":
+    "Hiebe und Schüsse auf jemanden daneben treffen die Ziege statt ihn, Freund oder Feind. Einen steckt sie so weg, danach ist sie verärgert. Explosionen und Gift hält sie nicht ab",
+  "obstacle.butts":
+    "Einen Hieb oder Schuss auf jemanden daneben nimmt sie noch hin. Dann reicht es ihr: Sie stößt ihn {hexes} Hex weit weg und läuft davon",
   "obstacle.pricks":
     "Benutzen von nebenan, statt anzugreifen: Wer der Puppe außer dir am nächsten ist, verliert {harm} Leben, Freund oder Feind, egal wie weit weg. Sind zwei gleich nah, trifft es den Gegner. Rüstung hilft nicht",
   "obstacle.serves":
@@ -1294,6 +1310,10 @@ export const de = {
   "event.squadHurled": "{squad} fliegt {steps} Hex weit ({obstacle})",
   "event.plantsDigested": "Was gebissen hat, kaut und bekommt langsam wieder Hunger",
   "event.plantSnapped": "{obstacle} beißt zu: {squad}",
+  "event.glovePunched": "{squad} öffnet den Deckel ({obstacle})",
+  "event.squadMissed": "{squad} → {target}: jemand anders bekommt es ab",
+  "event.hitSpared": "{obstacle} steckt es für {squad} ein",
+  "event.goatLeft": "{obstacle} hat genug von {squad} und läuft davon",
   "event.dollPricked": "{squad} sticht zu ({obstacle}), und {target} spürt es",
   "event.totemTurned": "{squad} gewinnt für die eigene Seite: {obstacle}",
   "event.squadsSwapped": "{squad} und {target} tauschen die Plätze",

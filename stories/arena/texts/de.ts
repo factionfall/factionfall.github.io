@@ -104,6 +104,11 @@ export const de = {
   "obstacle.snapjaw": "Hungriges Schnappkraut",
   "obstacle.snapjaw-full": "Kauendes Schnappkraut",
   "obstacle.snapjaw-peckish": "Schmatzendes Schnappkraut",
+  "obstacle.jack-box": "Springteufel",
+  "obstacle.jack-box-last": "Springteufel (einmal noch)",
+  "obstacle.jack-box-sprung": "Ausgeleierter Springteufel",
+  "obstacle.scapegoat": "Sündenbock",
+  "obstacle.scapegoat-cross": "Verärgerter Sündenbock",
   "obstacle.totem": "Totem",
   "obstacle.totem-left": "Rundes Totem",
   "obstacle.totem-right": "Eckiges Totem",
@@ -226,6 +231,8 @@ export const de = {
   "map.dragon-den": "Der Drachenhort",
   "map.circus": "Der Wanderzirkus",
   "map.hothouse": "Das Gewächshaus",
+  "map.toy-shop": "Der Spielzeugladen",
+  "map.goat-farm": "Der Ziegenhof",
   "map.totem-vale": "Das Tal der Totems",
   "map.bomb-works": "Die Bombenwerkstatt",
   "map.coliseum": "Kolosseum",
@@ -320,6 +327,8 @@ export const de = {
   "map.drill-dragon": "Der Drache im Weg",
   "map.drill-cannon": "Manege frei",
   "map.drill-snapjaw": "Zwischen zwei Mäulern",
+  "map.drill-jack": "Vor dem Abgrund",
+  "map.drill-goat": "Auf der Ziegenweide",
   "map.drill-totem": "Der Pfahl in der Mitte",
   "map.drill-bomb": "Die brennende Lunte",
   "map.drill-cage": "Der Kerkerhof",
@@ -437,6 +446,12 @@ export const de = {
   "battle.feeding-time": "Fütterungszeit",
   "battle.feeding-time.lesson":
     "Das Schnappkraut beißt den Ersten, der neben ihm stehen bleibt, Freund oder Feind, und kaut dann bis zum Ende der nächsten Runde. Bleib ihm also fern, warte auf die Menschen und stoß sie mit deinen Haudraufs daneben.",
+  "battle.surprise": "Überraschung!",
+  "battle.surprise.lesson":
+    "Hinter den Menschen ist ein Abgrund, und zwischen euch stehen zwei Springteufel. Stell dich so daneben, dass jemand in gerader Linie dahinter steht, und tippe die Kiste an: Der Boxhandschuh stößt ihn vier Hex weit. Jede Kiste geht zweimal los, und die Menschen können sie auch benutzen.",
+  "battle.blame-the-goat": "Der Sündenbock",
+  "battle.blame-the-goat.lesson":
+    "Die Orks schlagen härter zu als du, aber du hast zwei Ziegen. Wer neben einer steht, an dem gehen Hiebe und Schüsse vorbei: Die Ziege bekommt sie ab. Beim zweiten Mal reicht es ihr, sie stößt ihn weg und läuft davon. Warte also bei den Ziegen, bis die Orks kommen, und schlag dann zurück.",
   "battle.whose-side": "Auf wessen Seite?",
   "battle.whose-side.lesson":
     "Das Totem in der Mitte gehört, wer es zuletzt berührt hat. Stell dich daneben und tippe es an: Bis zwei Hex darum schlagen deine Leute 20 % härter zu. Danach halte die Orks davon fern, denn sie können es zurückholen.",

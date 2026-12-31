@@ -422,6 +422,19 @@ The next mixed ten (2026-12-31), with three wishes of the maintainer:
 - [x] Room in the code: 359 → 358 KB. The easy sources are used up, the next one would be three.js itself
 - [x] How long the AI thinks: 0.51 s at most (crossroads), 0.33 s at the hothouse. Balance: humans 45 ± 10, orcs 52 ± 10, the others between, so nothing was changed
 
+Another mixed ten (2026-12-31):
+
+- [x] A new thing on the board, with a place and a lesson: the jack-in-the-box, a boxing glove on a spring (D187)
+- [x] Another one, with a place and a lesson: the scapegoat, which takes blows for whoever stands beside it (D187)
+- [ ] Plans and laws with them
+- [ ] Puzzles with them
+- [ ] Sounds of their own
+- [ ] New scenes on the title screen and before a battle
+- [ ] The first and the third act of the campaign checked for mistakes, as the second one was
+- [ ] The two updates that Dependabot has suggested
+- [ ] Room in the code
+- [ ] How long the AI thinks, and the balance of all six factions, demons and dwarves first
+
 **Exit:** does the maintainer want to play one more battle after each battle?
 
 ## Phase 6 – Story: a campaign for the Arena

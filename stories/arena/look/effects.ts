@@ -215,6 +215,7 @@ const shots: Readonly<Record<string, ShotDef>> = {
   "necromancers.plague": lump("#9ad14a"),
   "necromancers.lich": orb("#9affea", 0.46),
 };
+const glove = lump("#d83a3a", 0.62);
 
 /** The same for every form of a kind. */
 const forAll = <Def>(defs: Readonly<Record<string, Def>>): Record<string, Def> =>
@@ -311,7 +312,7 @@ export const effects: EffectsLook = {
     "smoke-pot": { burst: fumes },
     "oil-keg": { burst: oil },
   },
-  shots: { ...forAll(shots), ...asBefore(shots) },
+  shots: { ...forAll(shots), ...asBefore(shots), "jack-box": glove, "jack-box-last": glove },
   poisoned: [
     {
       ...{
@@ -453,6 +454,12 @@ export const effects: EffectsLook = {
       {
         ...{ many: 4, colours: ["#8c8890", "#5c5860"], size: [0.15, 0.5], lasts: 1200, thick: 45 },
         ...{ from: [0.55, 0.8], out: 0.2, up: 0.7 },
+      },
+    ],
+    "scapegoat-cross": [
+      {
+        ...{ many: 5, colours: ["#ffffff", "#d8dce4"], size: [0.1, 0.3], lasts: 700, thick: 50 },
+        ...{ from: [0.8, 1], out: 0.35, up: 0.3 },
       },
     ],
     "voodoo-doll": [

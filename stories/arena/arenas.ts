@@ -838,6 +838,28 @@ export const boards = [
       { obstacle: "wall", count: [1, 1], size: [1, 2], columns: [3, 6], upright: true },
     ],
   },
+  // Never stand in one line with a box and a hole
+  {
+    id: "toy-shop",
+    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    features: [
+      { obstacle: "jack-box", count: [2, 2], columns: [3, 5] },
+      { terrain: "abyss", count: [1, 2], size: [2, 3], columns: [4, 6] },
+      { obstacle: "crates", count: [1, 1], columns: [4, 6] },
+      { terrain: "planks", count: [1, 1], size: [2, 3], columns: [3, 6] },
+    ],
+  },
+  // Whoever gets there first can stand behind somebody else for a while
+  {
+    id: "goat-farm",
+    ...{ columns: 14, rows: 10, ground: "grass" },
+    features: [
+      { obstacle: "scapegoat", count: [2, 2], columns: [4, 6] },
+      { terrain: "thicket", count: [1, 1], size: [2, 3], columns: [3, 6] },
+      { obstacle: "palisade", count: [1, 1], size: [2, 3], columns: [3, 5], upright: true },
+      { terrain: "grass", height: 1, count: [1, 1], size: [3, 4], columns: [4, 6] },
+    ],
+  },
   // Win it first, then keep the others away from it
   {
     id: "totem-vale",
@@ -1591,6 +1613,8 @@ export const ladder = {
       "dragon-den",
       "circus",
       "hothouse",
+      "toy-shop",
+      "goat-farm",
       "dungeon",
       "moor",
       "arsenal",
@@ -1722,6 +1746,8 @@ export const ladder = {
           "dragon-den",
           "circus",
           "hothouse",
+          "toy-shop",
+          "goat-farm",
           "portals",
           "rapids",
           "clockwork",
@@ -1881,6 +1907,8 @@ export const ladder = {
         "dragon-den",
         "circus",
         "hothouse",
+        "toy-shop",
+        "goat-farm",
         "columns",
         "heights",
         "throne-court",

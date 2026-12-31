@@ -104,6 +104,11 @@ export const en = {
   "obstacle.snapjaw": "Hungry snapjaw",
   "obstacle.snapjaw-full": "Chewing snapjaw",
   "obstacle.snapjaw-peckish": "Peckish snapjaw",
+  "obstacle.jack-box": "Jack-in-the-box",
+  "obstacle.jack-box-last": "Jack-in-the-box (once more)",
+  "obstacle.jack-box-sprung": "Worn-out jack-in-the-box",
+  "obstacle.scapegoat": "Scapegoat",
+  "obstacle.scapegoat-cross": "Cross scapegoat",
   "obstacle.totem": "Totem",
   "obstacle.totem-left": "Round totem",
   "obstacle.totem-right": "Square totem",
@@ -225,6 +230,8 @@ export const en = {
   "map.dragon-den": "The dragon's den",
   "map.circus": "The travelling circus",
   "map.hothouse": "The hothouse",
+  "map.toy-shop": "The toy shop",
+  "map.goat-farm": "The goat farm",
   "map.totem-vale": "The vale of totems",
   "map.bomb-works": "The bomb workshop",
   "map.coliseum": "Coliseum",
@@ -319,6 +326,8 @@ export const en = {
   "map.drill-dragon": "A dragon in the way",
   "map.drill-cannon": "Into the ring",
   "map.drill-snapjaw": "Between two mouths",
+  "map.drill-jack": "In front of the chasm",
+  "map.drill-goat": "On the goats' pasture",
   "map.drill-totem": "The pole in the middle",
   "map.drill-bomb": "The burning fuse",
   "map.drill-cage": "The dungeon yard",
@@ -436,6 +445,12 @@ export const en = {
   "battle.feeding-time": "Feeding time",
   "battle.feeding-time.lesson":
     "A snapjaw bites the first one who stops beside it, friend or foe, and then chews until the next round ends. So keep away from it, wait for the humans, and let your bashers push them next to it.",
+  "battle.surprise": "Surprise!",
+  "battle.surprise.lesson":
+    "Behind the humans is a chasm, and between you stand two jack-in-the-boxes. Stand beside one so that somebody is in a straight line behind it, and tap the box: the boxing glove knocks them four hexes away. Each box goes off twice, and the humans can use it as well.",
+  "battle.blame-the-goat": "Blame the goat",
+  "battle.blame-the-goat.lesson":
+    "The orcs hit harder than you, but you have two goats. Blows and shots miss whoever stands beside one: the goat gets them. The second time it has had enough, butts them away and runs off. So wait beside the goats until the orcs come, and then strike back.",
   "battle.whose-side": "Whose side are you on?",
   "battle.whose-side.lesson":
     "The totem in the middle belongs to whoever touched it last. Stand beside it and tap it: up to two hexes around it your people hit 20 % harder. Then keep the orcs away from it, because they can take it back.",

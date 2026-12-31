@@ -493,6 +493,10 @@ export const en = {
     "Circus cannons: whoever stands beside one can climb in instead of attacking. It shoots them straight on over everybody, and where they land it hurts everybody around them, friend and foe.",
   "ladder.snaps":
     "Snapjaws: they bite as soon as somebody stops beside them, friend or foe. Then they chew for a while and do nothing to anybody.",
+  "ladder.punches":
+    "Jack-in-the-boxes: whoever stands beside one can open the lid instead of attacking. A boxing glove shoots out on the other side, and the first one in a straight line flies far away, friend or foe.",
+  "ladder.spares":
+    "Scapegoats: blows and shots at somebody who stands beside one hit the goat instead, friend or foe. The second time it has had enough: it butts them away and runs off.",
   "ladder.swaps":
     "Trading stones: whoever stands beside one can trade places with the first one who stands in a straight line behind it instead of attacking, friend or foe.",
   "ladder.fuse":
@@ -808,6 +812,12 @@ export const en = {
     "Next to you: {obstacle}. Tap it to win it for your side instead of attacking: up to {hexes} hexes around it your people do {percent} % more damage then.",
   "battle.hurl":
     "Next to you: {obstacle}. Tap it to climb in instead of attacking: you fly straight on over it, up to {hexes} hexes far, and hit everybody around where you land (attack {attack}), friend and foe.",
+  "battle.punch":
+    "Next to you: {obstacle}. Tap it to open the lid instead of attacking: the first one in a straight line behind it is hit (attack {attack}) and flies {hexes} hexes far, friend or foe.",
+  "battle.goat":
+    "Next to you: {obstacle}. The next blow or shot at you hits the goat. It is no help against explosions.",
+  "battle.goatCross":
+    "Next to you: {obstacle}. The goat puts up with one more blow or shot at you, then it butts you away and runs off.",
   "battle.swell":
     "Next to you: {obstacle}. Tap it to kick it instead of attacking: if it hits nothing, it grows. If it hits somebody, that hurts, and it falls apart.",
   "battle.swap":
@@ -1081,6 +1091,12 @@ export const en = {
     "Bites as soon as somebody stops beside it, friend or foe: {harm} health, armour does not help. Of several it takes the one with most health. Walking past is safe. Then it chews until the next round ends",
   "obstacle.digests": "Still chews and does nothing to anybody until the next round ends",
   "obstacle.peckish": "Soon hungry again: whoever stands beside it when this round ends is bitten",
+  "obstacle.punches":
+    "Use it from beside instead of attacking: a boxing glove shoots out on the other side, up to {hexes} hexes far. The first one there is hit (attack {attack}) and flies {force} hexes on, friend or foe",
+  "obstacle.spares":
+    "Blows and shots at somebody beside it hit the goat instead, friend or foe. It puts up with one of them, and then it is cross. It does not keep off explosions or poison",
+  "obstacle.butts":
+    "Puts up with one more blow or shot at somebody beside it. Then it has had enough: it butts them {hexes} hexes away and runs off",
   "obstacle.pricks":
     "Use it from beside instead of attacking: whoever is nearest to the doll besides you loses {harm} health, friend or foe, however far away. If two are equally near, it is the enemy. Armour does not help",
   "obstacle.serves":
@@ -1270,6 +1286,10 @@ export const en = {
   "event.squadHurled": "{squad} flies {steps} hexes far ({obstacle})",
   "event.plantsDigested": "Whatever has bitten chews, and is slowly hungry again",
   "event.plantSnapped": "{obstacle} bites {squad}",
+  "event.glovePunched": "{squad} opens the lid ({obstacle})",
+  "event.squadMissed": "{squad} → {target}: somebody else gets it",
+  "event.hitSpared": "{obstacle} takes it for {squad}",
+  "event.goatLeft": "{obstacle} has had enough of {squad} and runs off",
   "event.dollPricked": "{squad} pricks: {obstacle}, and {target} feels it",
   "event.totemTurned": "{squad} wins for their side: {obstacle}",
   "event.squadsSwapped": "{squad} and {target} trade places",

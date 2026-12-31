@@ -294,6 +294,18 @@ export type ObstacleDef = {
   readonly snaps?: { readonly harm: number; readonly leaves: string };
   // It still chews: whenever a round ends it becomes this, until it is hungry again
   readonly digests?: string;
+  // A boxing glove on a spring: whoever stands next to the box can set it off. The first one behind it in a straight line, up to `reach`
+  // hexes from it, is hit with `attack` and flies `force` hexes on, friend or foe. Whoever defends or is `steady` only takes the blow.
+  // `leaves`: as for `fires`
+  readonly punches?: {
+    readonly reach: number;
+    readonly attack: number;
+    readonly force: number;
+    readonly leaves: string;
+  };
+  // A scapegoat: a blow or a shot at whoever stands next to it lands on it instead, on either side, and it becomes `leaves`. Without
+  // that it has had enough: it is gone, and butts them `butts` hexes away. Blasts and everything else still hurt them
+  readonly spares?: { readonly leaves?: string; readonly butts?: number };
 };
 
 // By resource id, integers

@@ -12,6 +12,7 @@ import { servedAt } from "../../core/battle/serve.ts";
 import { paceOf } from "../../core/battle/sink.ts";
 import { biteHarm } from "../../core/battle/snap.ts";
 import { isAlone } from "../../core/battle/snatch.ts";
+import { goatFor } from "../../core/battle/spare.ts";
 import { growingAt } from "../../core/battle/spreading.ts";
 import {
   type BattleState,
@@ -311,7 +312,7 @@ function outlook(
     if (target.side === squad.side) continue;
     const cost = wayTo(from, distances.numberOf(target.hex));
     if (!hunted || isVital(battle, target) || isBearer(battle, target)) way = Math.min(way, cost);
-    if (idle || cost > speed || target.ward > 0) continue;
+    if (idle || cost > speed || target.ward > 0 || goatFor(rules, battle, target.hex)) continue;
     const left = target.health + target.shield;
     // Asked only for the few to whom it matters: it looks at everybody
     const hard = preys > 0 && isAlone(battle, target) ? forced(force + preys) : attack;

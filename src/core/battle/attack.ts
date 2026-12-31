@@ -10,6 +10,7 @@ import { fierceAt, ownModifiers } from "./might.ts";
 import { sightAt } from "./mist.ts";
 import { calmed, isInspired } from "./morale.ts";
 import { preyOn, rob, runOff } from "./snatch.ts";
+import { goatFor, spare } from "./spare.ts";
 import { type BattleState, changeSquad, findSquad, heightAt, isStanding, type Squad } from "./state.ts";
 import { burnsWith, sheathed } from "./weapon.ts";
 
@@ -132,9 +133,9 @@ export function strike(
     events: [...(robbed?.events ?? []), ...blows.events, ...(off?.events ?? [])],
   };
   const other = findSquad(first.battle, target.id) ?? target;
-  // Whoever has run into a fire or a trap may be gone, and whoever has run is out of reach
+  // Whoever has run into a fire or a trap may be gone, and whoever has run or was butted away is out of reach
   const own = findSquad(first.battle, squad.id) ?? squad;
-  if (!isStanding(other) || !isStanding(own) || other.countered || distance(own.hex, target.hex) > 1)
+  if (!isStanding(other) || !isStanding(own) || other.countered || distance(own.hex, other.hex) > 1)
     return first;
 
   const answer = hit(rules, first.battle, other, own, luck, true);
@@ -150,6 +151,7 @@ type Blow = { battle: BattleState; events: BattleEvent[] };
 function again(rules: Rules, first: Blow, { id, side }: Squad, target: Squad, luck: Luck): Blow {
   const [own, other] = [findSquad(first.battle, id), findSquad(first.battle, target.id)];
   if (!own || !other || !isStanding(other) || !isInspired(rules, first.battle, side)) return first;
+  if (!canReach(rules, first.battle, own, other)) return first;
   const second = hit(rules, calmed(first.battle, side), own, other, luck, false);
   const events = second.events.map((event) =>
     event.type === "squadHit" ? { ...event, again: true as const } : event,
@@ -158,6 +160,14 @@ function again(rules: Rules, first: Blow, { id, side }: Squad, target: Squad, lu
 }
 
 function hit(rules: Rules, battle: BattleState, squad: Squad, target: Squad, luck: Luck, counter: boolean) {
+  // Whoever wards it off needs nobody else for that
+  const goat = target.ward > 0 ? null : goatFor(rules, battle, target.hex);
+  if (goat) {
+    const { battle: after, events } = spare(rules, battle, target, goat);
+    const nothing = { damage: 0, absorbed: 0, health: target.health, spared: true } as const;
+    const missed = { type: "squadHit", squad: squad.id, target: target.id, ...nothing, counter } as const;
+    return { battle: after, events: [missed, ...events] };
+  }
   // An answer comes too quickly for that
   const force = (counter ? 0 : forceOf(rules, squad)) + rageOf(battle, battle.round);
   const usual = Math.floor((damageOf(rules, battle, squad, target) * (100 + force)) / 100);

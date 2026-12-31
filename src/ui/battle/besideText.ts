@@ -29,6 +29,10 @@ const USES: readonly Line[] = [
     serves ? t("battle.claim", { obstacle, hexes: serves.radius, percent: serves.rallies }) : null,
   ({ hurls }, obstacle) =>
     hurls ? t("battle.hurl", { obstacle, hexes: hurls.reach, attack: hurls.attack }) : null,
+  ({ punches }, obstacle) =>
+    punches ? t("battle.punch", { obstacle, hexes: punches.force, attack: punches.attack }) : null,
+  ({ spares }, obstacle) =>
+    spares ? t(spares.butts ? "battle.goatCross" : "battle.goat", { obstacle }) : null,
   ({ swells }, obstacle) => (swells ? t("battle.swell", { obstacle }) : null),
   ({ fuse }, obstacle) => (fuse ? t(fuse.lights ? "battle.fuse" : "battle.fuseLit", { obstacle }) : null),
   ({ rides }, obstacle) => (rides ? t("battle.ride", { obstacle }) : null),

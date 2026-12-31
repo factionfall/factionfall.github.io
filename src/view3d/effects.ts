@@ -212,7 +212,10 @@ export class Effects {
     this.last = at;
     const { events, before } = frame.beat;
     const [lead] = events;
-    const by = lead && "squad" in lead && before.squads.find(({ id }) => id === lead.squad)?.unit;
+    const by =
+      lead?.type === "glovePunched"
+        ? lead.obstacle
+        : lead && "squad" in lead && before.squads.find(({ id }) => id === lead.squad)?.unit;
     const { colour, size, glows } = (by && this.options.look?.shots?.[kindOf(by)]) || BOLT;
     // The capsule is 1 wide and 2 long
     shot.scale.set(size[0], size[1] / 2, size[0]);

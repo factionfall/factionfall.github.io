@@ -61,8 +61,17 @@ export function eventText(
       return t("event.fuseLit", { obstacle: obstacle(event.obstacle) });
     case "squadPassed":
       return t("event.squadPassed", { squad: name(event.squad) });
+    case "glovePunched":
+      return t("event.glovePunched", { squad: name(event.squad), obstacle: obstacle(event.obstacle) });
+    case "hitSpared":
+      return t(event.leaves === null ? "event.goatLeft" : "event.hitSpared", {
+        squad: name(event.squad),
+        obstacle: obstacle(event.obstacle),
+      });
     case "squadHit": {
       const { absorbed, counter } = event;
+      if (event.spared)
+        return t("event.squadMissed", { squad: name(event.squad), target: name(event.target) });
       if (event.warded)
         return t("event.squadWards", { squad: name(event.squad), target: name(event.target) });
       const values = {

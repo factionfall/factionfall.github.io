@@ -410,6 +410,20 @@ const places = {
     sky: { above: "#7cb8a0", side: "#d4ecc4", below: "#385840", strength: 116 },
     air: [mist],
   },
+  // A shop window at dusk, with all its lamps on
+  "toy-shop": {
+    ...{ background: "#2c1e34", haze: "#f0b8a0" },
+    sun: { colour: "#ffe8b8", from: [10, 18, 10], strength: 112 },
+    sky: { above: "#a488c8", side: "#ffd4b0", below: "#5c4450", strength: 118 },
+    air: [pollen],
+  },
+  // A morning on a farm, with hay in the air
+  "goat-farm": {
+    ...{ background: "#2c3424", haze: "#f0dca0" },
+    sun: { colour: "#fff0c4", from: [-12, 16, 10], strength: 114 },
+    sky: { above: "#a0c8e4", side: "#f4e8c0", below: "#5c5c34", strength: 114 },
+    air: [pollen],
+  },
   // An early evening, before the drums begin
   "totem-vale": {
     ...{ background: "#2a2030", haze: "#e4a884" },
@@ -507,6 +521,7 @@ const lent = {
   ...{ "drill-swap": places["swap-meet"], "drill-bomb": places["bomb-works"] },
   ...{ "drill-doll": places["doll-house"], "drill-totem": places["totem-vale"] },
   ...{ "drill-cannon": places.circus, "drill-snapjaw": places.hothouse },
+  ...{ "drill-jack": places["toy-shop"], "drill-goat": places["goat-farm"] },
   ...{ "drill-snowball": places["snowball-field"], "drill-dragon": places["dragon-den"] },
   ...{ "drill-cage": places.dungeon, "drill-fence": places.moor },
   ...{ "drill-range": places.arsenal, "drill-thorns": places.garden },

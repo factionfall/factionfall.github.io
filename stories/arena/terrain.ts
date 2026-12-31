@@ -157,6 +157,13 @@ export const obstacles = [
   { id: "snapjaw", snaps: { harm: 9, leaves: "snapjaw-full" }, burns: { harm: 5, rounds: 1 } },
   { id: "snapjaw-full", digests: "snapjaw-peckish", burns: { harm: 5, rounds: 1 } },
   { id: "snapjaw-peckish", digests: "snapjaw", burns: { harm: 5, rounds: 1 } },
+  // No more than a scratch, but nobody else pushes that far. Twice, and then it is only a box
+  { id: "jack-box", punches: { reach: 2, attack: 9, force: 4, leaves: "jack-box-last" } },
+  { id: "jack-box-last", punches: { reach: 2, attack: 9, force: 4, leaves: "jack-box-sprung" } },
+  { id: "jack-box-sprung" },
+  // Two blows for nothing are a lot, so the second one costs the place beside it as well
+  { id: "scapegoat", spares: { leaves: "scapegoat-cross" } },
+  { id: "scapegoat-cross", spares: { butts: 2 } },
   { id: "wall", shelter: 50 },
   // All that is made of wood burns down, and whoever stands beside it has to leave
   { id: "palisade", shelter: 50, burns: { harm: 5, rounds: 1 } },

@@ -91,7 +91,11 @@ export function previewMarks(battle: BattleState, foreseen: readonly Foreseen[])
         area.push(...event.hexes);
         break;
       case "plantSnapped":
+      case "hitSpared":
         area.push(event.hex);
+        break;
+      case "glovePunched":
+        area.push(event.to);
         break;
       case "squadPassed":
         area.push(event.from, event.to);

@@ -48,7 +48,7 @@ export type EffectsLook = {
   readonly cues: EffectDefs;
   // By unit id, instead of the usual ones. For "burst" also by the id of the obstacle or the ground that goes off
   readonly units?: Readonly<Record<string, EffectDefs>>;
-  // By unit id. Missing = a bright bolt
+  // By unit id, or by the id of a box whose glove shoots out. Missing = a bright bolt
   readonly shots?: Readonly<Record<string, ShotDef>>;
   // All the time, around squads that are poisoned, have a shield, ward off hits, are stunned, or whose next attack has more force
   readonly poisoned?: readonly PuffDef[];

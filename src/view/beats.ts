@@ -166,6 +166,7 @@ export const isBlast = (lead: BattleEvent | undefined): boolean =>
   lead?.type === "omenFell" ||
   isBreath(lead) ||
   lead?.type === "squadHurled" ||
+  lead?.type === "glovePunched" ||
   lead?.type === "engineFired";
 
 /** What ground can do for whoever rests on it. */
@@ -196,6 +197,7 @@ export const isBite = (lead: BattleEvent | undefined, next: BattleEvent | undefi
 
 function belongsTo(lead: BattleEvent, next: BattleEvent | undefined): boolean {
   if (next?.type === "squadRouted" || isBite(lead, next)) return true;
+  if (next?.type === "hitSpared") return lead.type === "squadHit";
   // A spring that has healed somebody dries up, and a rune goes out
   if (GIFTS.has(lead.type)) return next?.type === "terrainChanged";
   if (lead.type === "waveCame") return next?.type === "squadHealed";
@@ -259,6 +261,7 @@ function durationOf(event: BattleEvent): number {
     case "areaStruck":
     case "obstacleBurst":
     case "engineFired":
+    case "glovePunched":
     case "boomSounded":
     case "groundBroke":
     case "bridgeFell":
@@ -546,6 +549,13 @@ export function frameOf(beat: Beat, time: number): Frame {
         if (!landed) shot = between(from, goal, time / IMPACT);
         break;
       }
+      case "glovePunched": {
+        area.push(event.to);
+        const from = placeOf(event.hex);
+        acts.set(event.squad, { clip: "kick", time, towards: from });
+        if (!landed) shot = between(from, placeOf(event.to), time / IMPACT);
+        break;
+      }
       case "raftsDrifted":
         afloat = { moves: event.moves, landed };
         for (const { id, hex } of before.squads.filter(isStanding)) {
@@ -610,6 +620,7 @@ export function frameOf(beat: Beat, time: number): Frame {
         break;
       }
       case "plantSnapped":
+      case "hitSpared":
         area.push(event.hex);
         break;
       case "squadTossed": {
