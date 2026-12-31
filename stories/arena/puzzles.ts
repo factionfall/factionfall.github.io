@@ -905,6 +905,20 @@ export const puzzleMaps = [
     ...grounds.pit,
     obstacles: [obstacle("totem", 3, 1)],
   },
+  // Dragons: who hits, and who still stands there then? And snowballs, which need a run-up and somebody at the end of it
+  { id: "riddle-wake-up-call-place", ...grounds.edge, obstacles: [obstacle("dragon-waking", 5, 1)] },
+  { id: "riddle-morning-grouch-place", ...grounds.edge, obstacles: [obstacle("dragon-waking", 5, 2)] },
+  { id: "riddle-knock-twice-place", ...grounds.gates, obstacles: [obstacle("dragon-restless", 5, 0)] },
+  {
+    id: "riddle-fire-and-ice-place",
+    ...grounds.piste,
+    obstacles: [obstacle("snowball-large", 3, 3), obstacle("snowball", 3, 1)],
+  },
+  {
+    id: "riddle-caught-cold-place",
+    ...grounds.piste,
+    obstacles: [obstacle("snowball-large", 3, 2), obstacle("snowball", 4, 4)],
+  },
 ] satisfies MapDef[];
 
 export const puzzles = [
@@ -2163,6 +2177,53 @@ export const puzzles = [
     defender: {
       faction: "darkelves",
       squads: [hurt("darkelves.nighthunter", 5, 1, 11), hurt("darkelves.archer", 4, 0, 16)],
+    },
+  },
+  {
+    ...{ id: "riddle-wake-up-call", map: "riddle-wake-up-call-place", puzzle: true },
+    attacker: {
+      faction: "darkelves",
+      squads: [at("darkelves.weaver", 0, 0), at("darkelves.warden", 0, 5), at("darkelves.witch", 1, 4)],
+    },
+    defender: { faction: "orcs", squads: [hurt("orcs.basher", 7, 1, 10), hurt("orcs.hurler", 4, 4, 22)] },
+  },
+  {
+    ...{ id: "riddle-morning-grouch", map: "riddle-morning-grouch-place", puzzle: true },
+    attacker: { faction: "darkelves", squads: [at("darkelves.witch", 1, 5), at("darkelves.weaver", 1, 1)] },
+    defender: {
+      faction: "dwarves",
+      squads: [hurt("dwarves.cannoneer", 4, 2, 23), hurt("dwarves.runesmith", 6, 4, 11)],
+    },
+  },
+  {
+    ...{ id: "riddle-knock-twice", map: "riddle-knock-twice-place", puzzle: true },
+    attacker: {
+      faction: "orcs",
+      squads: [at("orcs.brewer", 1, 1), at("orcs.shaman", 2, 1), at("orcs.basher", 1, 3)],
+    },
+    defender: {
+      faction: "demons",
+      squads: [
+        hurt("demons.tormentor", 6, 0, 11),
+        hurt("demons.lasher", 7, 0, 19),
+        hurt("demons.horned", 3, 0, 19),
+      ],
+    },
+  },
+  {
+    ...{ id: "riddle-fire-and-ice", map: "riddle-fire-and-ice-place", puzzle: true },
+    attacker: { faction: "demons", squads: [at("demons.bloodpriest", 1, 3), at("demons.spitter", 2, 4)] },
+    defender: {
+      faction: "humans",
+      squads: [hurt("humans.archmage", 7, 4, 8), hurt("humans.priest", 4, 3, 9)],
+    },
+  },
+  {
+    ...{ id: "riddle-caught-cold", map: "riddle-caught-cold-place", puzzle: true },
+    attacker: { faction: "darkelves", squads: [at("darkelves.witch", 1, 3), at("darkelves.warden", 3, 0)] },
+    defender: {
+      faction: "dwarves",
+      squads: [hurt("dwarves.hookman", 7, 4, 7), hurt("dwarves.hammerer", 4, 0, 8)],
     },
   },
 ] satisfies BattleDef[];

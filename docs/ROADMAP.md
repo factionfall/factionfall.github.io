@@ -397,10 +397,10 @@ One more mixed ten (2026-12-31):
 
 - [x] A new thing on the board, with a place and a lesson: the snowball that grows (D179)
 - [x] Another one, with a place and a lesson: the sleeping dragon that noise wakes up (D179)
-- [ ] Plans and laws with them
-- [ ] Puzzles with them
-- [ ] Sounds of their own
-- [ ] New scenes on the title screen and before a battle
+- [x] Plans and laws with them: snowballers and dragon keepers, snowball season and light sleepers
+- [x] Puzzles with them: three with a dragon, two with snowballs
+- [x] Sounds of their own: snow that crunches and falls apart, a snore and a roar
+- [x] New scenes: two on the title screen (rolling, hush) and two before a battle (the camp fire, downhill)
 - [ ] The second act of the campaign checked for mistakes, in the code and in the browser
 - [ ] Room in the code
 - [ ] How long the AI thinks at every place

@@ -805,6 +805,11 @@ export const en = {
   "map.riddle-make-room-place": "Make room!",
   "map.riddle-front-row-place": "In the front row",
   "map.riddle-borrowed-strength-place": "Borrowed strength",
+  "map.riddle-wake-up-call-place": "Wake-up call",
+  "map.riddle-morning-grouch-place": "Morning grouch",
+  "map.riddle-knock-twice-place": "Knock twice",
+  "map.riddle-fire-and-ice-place": "Fire and ice",
+  "map.riddle-caught-cold-place": "Caught cold",
   "map.riddle-kind-regards-place": "Kind regards",
   "battle.riddle-one-stone": "One stone, three demons",
   "battle.riddle-one-stone.lesson":
@@ -932,6 +937,19 @@ export const en = {
   "battle.riddle-borrowed-strength": "Borrowed strength",
   "battle.riddle-borrowed-strength.lesson":
     "The basher is only a little too weak. The brewer hits nobody hard, but there is something else to do.",
+  "battle.riddle-wake-up-call": "Wake-up call",
+  "battle.riddle-wake-up-call.lesson":
+    "The hurler stands just right to wake it up. But not everybody stands where it will be hot.",
+  "battle.riddle-morning-grouch": "Morning grouch",
+  "battle.riddle-morning-grouch.lesson":
+    "One more hit and it breathes fire. Where should the cannoneer be by then?",
+  "battle.riddle-knock-twice": "Knock twice",
+  "battle.riddle-knock-twice.lesson": "The dragon needs two more hits. Who is worth hitting twice?",
+  "battle.riddle-fire-and-ice": "Fire and ice",
+  "battle.riddle-fire-and-ice.lesson":
+    "The large snowball alone is not enough for the priest. But it pushes him on a little.",
+  "battle.riddle-caught-cold": "Caught cold",
+  "battle.riddle-caught-cold.lesson": "Two dwarves, one snowball within reach, and a chasm. Who gets what?",
   "doctrine.trappers": "Trappers",
   "doctrine.trappers.info": "They bring spikes and want to push you in. Keep away, or push first.",
   "doctrine.lookout": "Lookout",
@@ -1051,6 +1069,12 @@ export const en = {
   "doctrine.pole-guards": "Pole guards",
   "doctrine.pole-guards.info":
     "They gather around a totem and hit harder there. Take it with somebody quick, or leave them standing and fight elsewhere.",
+  "doctrine.snowballers": "Snowballers",
+  "doctrine.snowballers.info":
+    "They bring large snowballs. Do not stand in a line behind one, or be there first and roll it at them.",
+  "doctrine.dragon-keepers": "Dragon keepers",
+  "doctrine.dragon-keepers.info":
+    "A dragon sleeps on their field, and their archers wake it from afar. Count the hits and leave before the third.",
   "doctrine.mirror": "Mirror image",
   "doctrine.mirror.info": "They come with the same roles as you. What would work best against your own army?",
   "doctrine.swarm": "Swarm",
@@ -1216,6 +1240,12 @@ export const en = {
   "law.contested-ground": "Contested ground",
   "law.contested-ground.info":
     "There are totems on every battlefield. Whoever touches one wins it for their side, and everybody near it hits harder.",
+  "law.snowball-season": "Snowball season",
+  "law.snowball-season.info":
+    "There are snowballs on every battlefield. One that rolls and hits nothing grows, and hits harder from then on.",
+  "law.light-sleepers": "Light sleepers",
+  "law.light-sleepers.info":
+    "Dragons sleep on every battlefield. At the third hit near one it breathes fire on everybody around it.",
   "law.field-hospital": "Field hospital",
   "law.field-hospital.info":
     "Everybody begins each battle with a quarter less health, but there are healing trees and springs everywhere.",

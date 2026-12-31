@@ -1120,6 +1120,8 @@ export const ladder = {
     { id: "short-fuse", features: [{ obstacle: "bomb", count: [1, 2], columns: [4, 6] }] },
     { id: "pins-and-needles", features: [{ obstacle: "voodoo-doll", count: [1, 1], columns: [3, 6] }] },
     { id: "contested-ground", features: [{ obstacle: "totem", count: [1, 1], columns: [5, 6] }] },
+    { id: "snowball-season", features: [{ obstacle: "snowball", count: [1, 1], columns: [3, 6] }] },
+    { id: "light-sleepers", features: [{ obstacle: "dragon-asleep", count: [1, 1], columns: [4, 6] }] },
     // Everybody comes hurt, and there is something to be done about it everywhere
     {
       ...{ id: "field-hospital", wounds: 25 },
@@ -1435,7 +1437,8 @@ export const ladder = {
         id: "fuse-lighters",
         roles: [SKIRMISHER, GUARD, SPECIALIST, SHOOTER, FIGHTER, FAR_SHOOTER, GUARD],
         features: [{ obstacle: "bomb", count: [2, 2], columns: [4, 6] }],
-      }, // Quick ones who are never the nearest, and a wall of heavy ones around a pole
+      },
+      // Quick ones who are never the nearest, and a wall of heavy ones around a pole
       {
         id: "puppeteers",
         roles: [SKIRMISHER, FIGHTER, SKIRMISHER, GUARD, SHOOTER, CASTER, FIGHTER],
@@ -1446,7 +1449,17 @@ export const ladder = {
         roles: [GUARD, FIGHTER, FIGHTER, GUARD, CHAMPION, CASTER, FIGHTER],
         features: [{ obstacle: "totem", count: [1, 1], columns: [5, 6] }],
       },
-
+      // Somebody rolls while the others hold you up, and archers who need not come close to it
+      {
+        id: "snowballers",
+        roles: [SKIRMISHER, GUARD, FIGHTER, SKIRMISHER, SHOOTER, GUARD, FIGHTER],
+        features: [{ obstacle: "snowball-large", count: [1, 2], columns: [4, 6] }],
+      },
+      {
+        id: "dragon-keepers",
+        roles: [GUARD, SHOOTER, FIGHTER, FAR_SHOOTER, GUARD, SKIRMISHER, FIGHTER],
+        features: [{ obstacle: "dragon-asleep", count: [1, 1], columns: [5, 6] }],
+      },
       // Whatever somebody has built up, now they have to find its weakness
       { id: "mirror", roles: [FIGHTER, SHOOTER, GUARD, CASTER, CHAMPION], mirror: true },
       // Two that come with more or with fewer than usual

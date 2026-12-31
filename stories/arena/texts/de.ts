@@ -808,6 +808,11 @@ export const de = {
   "map.riddle-make-room-place": "Platz da!",
   "map.riddle-front-row-place": "In der ersten Reihe",
   "map.riddle-borrowed-strength-place": "Geborgte Kraft",
+  "map.riddle-wake-up-call-place": "Weckruf",
+  "map.riddle-morning-grouch-place": "Morgenmuffel",
+  "map.riddle-knock-twice-place": "Zweimal klopfen",
+  "map.riddle-fire-and-ice-place": "Feuer und Eis",
+  "map.riddle-caught-cold-place": "Kalt erwischt",
   "map.riddle-kind-regards-place": "Mit besten Grüßen",
   "battle.riddle-one-stone": "Ein Stein, drei Dämonen",
   "battle.riddle-one-stone.lesson":
@@ -932,6 +937,21 @@ export const de = {
   "battle.riddle-borrowed-strength": "Geborgte Kraft",
   "battle.riddle-borrowed-strength.lesson":
     "Dem Schläger fehlt nicht viel. Der Braumeister kann nicht zuschlagen, aber er kann etwas anderes.",
+  "battle.riddle-wake-up-call": "Weckruf",
+  "battle.riddle-wake-up-call.lesson":
+    "Der Schleuderer steht genau richtig, um geweckt zu werden. Aber noch nicht alle stehen da, wo es heiß wird.",
+  "battle.riddle-morning-grouch": "Morgenmuffel",
+  "battle.riddle-morning-grouch.lesson":
+    "Ein Treffer noch, dann speit er. Wohin mit dem Kanonier, der keinen Feuerstoß lang durchhält?",
+  "battle.riddle-knock-twice": "Zweimal klopfen",
+  "battle.riddle-knock-twice.lesson":
+    "Der Drache braucht noch zwei Treffer. Bei wem lohnt es sich, zweimal zuzuschlagen?",
+  "battle.riddle-fire-and-ice": "Feuer und Eis",
+  "battle.riddle-fire-and-ice.lesson":
+    "Der große Schneeball allein reicht für den Priester nicht. Aber er schiebt ihn ein Stück weiter.",
+  "battle.riddle-caught-cold": "Kalt erwischt",
+  "battle.riddle-caught-cold.lesson":
+    "Zwei Zwerge, ein Schneeball in Reichweite und ein Abgrund. Wer bekommt was?",
   "doctrine.trappers": "Fallensteller",
   "doctrine.trappers.info":
     "Sie bringen Stacheln mit und wollen dich hineinstoßen. Halte Abstand, oder stoß zuerst.",
@@ -1052,6 +1072,12 @@ export const de = {
   "doctrine.pole-guards": "Pfahlwächter",
   "doctrine.pole-guards.info":
     "Sie scharen sich um ein Totem und schlagen dort härter zu. Hol es dir mit einem Flinken, oder lass sie stehen und kämpfe woanders.",
+  "doctrine.snowballers": "Schneeballwerfer",
+  "doctrine.snowballers.info":
+    "Sie bringen große Schneebälle mit. Stell dich nicht in eine Linie dahinter, oder sei zuerst da und roll sie ihnen entgegen.",
+  "doctrine.dragon-keepers": "Drachenhüter",
+  "doctrine.dragon-keepers.info":
+    "Bei ihnen schläft ein Drache, und ihre Schützen wecken ihn von Weitem. Zähl die Treffer mit und geh vor dem dritten weg.",
   "doctrine.mirror": "Spiegelbild",
   "doctrine.mirror.info":
     "Sie kommen mit denselben Rollen wie du. Was wäre gegen deine eigene Armee das beste Mittel?",
@@ -1221,6 +1247,12 @@ export const de = {
   "law.contested-ground": "Umkämpfter Boden",
   "law.contested-ground.info":
     "Auf jedem Kampfplatz stehen Totems. Wer eines berührt, gewinnt es für die eigene Seite, und alle in der Nähe schlagen härter zu.",
+  "law.snowball-season": "Schneeballwetter",
+  "law.snowball-season.info":
+    "Auf jedem Kampfplatz liegen Schneebälle. Rollt einer, ohne zu treffen, wird er größer und trifft danach härter.",
+  "law.light-sleepers": "Leichter Schlaf",
+  "law.light-sleepers.info":
+    "Auf jedem Kampfplatz schlafen Drachen. Beim dritten Treffer in ihrer Nähe speien sie Feuer auf alle um sich.",
   "law.field-hospital": "Feldlazarett",
   "law.field-hospital.info":
     "Alle beginnen jeden Kampf mit einem Viertel weniger Leben, aber überall gibt es Heilbäume und Quellen.",
