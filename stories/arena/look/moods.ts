@@ -492,7 +492,7 @@ const lent = {
   ...{ "clan-camp": places["red-pit"], "seal-mine": places["old-mine"], "misty-bank": places.moor },
   ...{ "contract-field": places["geyser-field"], "quiet-grove": places["heal-grove"] },
   "empty-throne": places["throne-court"],
-  ...{ "timber-yard": places.yard, "ore-pit": places["old-mine"] },
+  ...{ "robbers-hollow": places.yard, "timber-yard": places.yard, "ore-pit": places["old-mine"] },
   ...{ "dusty-road": places.crossroads, "mill-field": places.heights },
   "last-wall": places.ramparts,
   ...{ "open-floor": places["throne-court"], "under-arena": places.ruins },

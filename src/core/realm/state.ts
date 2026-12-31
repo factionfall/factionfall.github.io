@@ -128,6 +128,29 @@ export function isGuarded(def: RealmDef, state: RealmState, hex: Hex): boolean {
   return hostOn(def, state, hex) !== null || (place !== null && guardsOf(def, state, place) !== null);
 }
 
+/** Whether somebody there can be fought: whoever lives there and has an errand only waits until it is done. */
+export const isFoe = (def: RealmDef, state: RealmState, hex: Hex): boolean =>
+  isGuarded(def, state, hex) && hostOn(def, state, hex)?.errand === undefined;
+
+/** Theirs from the beginning. */
+export const isHome = ({ visit, errand }: SettlementDef): boolean =>
+  visit === undefined && errand === undefined;
+
+export const ownOf = ({ id, faction, slots, built, ...at }: SettlementDef): Settlement => ({
+  ...{ id, faction, slots, built, hex: spotOf(at), site: null, hired: false },
+});
+
+/** Everybody whose errand is done joins, unless somebody has founded something else there. */
+export function welcome(def: RealmDef, state: RealmState): RealmState {
+  const joined = def.settlements.filter(
+    ({ id, errand, ...at }) =>
+      errand !== undefined &&
+      state.held.includes(errand) &&
+      !state.settlements.some((one) => one.id === id || sameHex(one.hex, spotOf(at))),
+  );
+  return joined.length > 0 ? { ...state, settlements: [...state.settlements, ...joined.map(ownOf)] } : state;
+}
+
 /** Whether the enemy is there. */
 export const isDue = (def: RealmDef, state: Pick<RealmState, "round">): boolean => state.round > def.rounds;
 
@@ -138,6 +161,11 @@ export function explore(def: RealmDef, state: RealmState, from: readonly Hex[]):
   const known = new Set(state.explored);
   for (const [key, { hex }] of landOf(def))
     if (from.some((one) => distance(one, hex) <= def.sight)) known.add(key);
+  // Whoever wants to be rid of somebody says where they are
+  for (const { errand, ...at } of def.settlements) {
+    const place = known.has(hexKey(spotOf(at))) && def.places.find(({ id }) => id === errand);
+    if (place) known.add(hexKey(spotOf(place)));
+  }
   return known.size === state.explored.length ? state : { ...state, explored: [...known] };
 }
 

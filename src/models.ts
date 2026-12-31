@@ -2,14 +2,19 @@
 import { raysOf } from "./core/battle/light.ts";
 import type { FieldMap } from "./core/map.ts";
 import type { RealmDef } from "./story/realm.ts";
-import type { StoryPack } from "./story/types.ts";
+import type { StoryPack, Theme } from "./story/types.ts";
 import type { BattleViewOptions } from "./view/game.ts";
 import type { BattleView3d, Theatre, TheatreOptions } from "./view3d/open.ts";
 
 export type Models = {
   readonly show: (options: BattleViewOptions) => BattleView3d;
   /** `whole`: from head to foot instead of the face. */
-  readonly picture: (unit: string, faction: string, whole?: boolean) => HTMLCanvasElement | null;
+  readonly picture: (
+    unit: string,
+    faction: string,
+    whole?: boolean,
+    theme?: Theme,
+  ) => HTMLCanvasElement | null;
   /** Of the whole land of a campaign, always the same one. */
   readonly land: (land: FieldMap, roads: RealmDef["roads"]) => HTMLCanvasElement;
   /** Null: the story has nothing to play there. */
@@ -46,8 +51,8 @@ export function loadModels(story: StoryPack, path: string): Promise<Models | nul
           ...{ ...options, ...kinds, kit, models },
           raysOf: (battle) => raysOf(story, battle),
         }),
-      picture: (unit, faction, whole = false) =>
-        picture(unit, theme.factions[faction]?.colour ?? theme.colours.muted, whole),
+      picture: (unit, faction, whole = false, { factions, colours } = theme) =>
+        picture(unit, factions[faction]?.colour ?? colours.muted, whole),
       land(land, roads) {
         const painted = lands.get(land) ?? code.landPicture(land, roads, theme, kinds);
         lands.set(land, painted);

@@ -23,12 +23,14 @@ import {
   guardsOf,
   halvesOf,
   isExplored,
+  isFoe,
   isGuarded,
   isRoad,
   landOf,
   leftOver,
   placeOn,
   type RealmState,
+  welcome,
 } from "./state.ts";
 
 export type Found = { readonly place: string; readonly gain: Amounts };
@@ -57,7 +59,7 @@ export function reachOf(rules: Rules, def: RealmDef, state: RealmState, band: Ba
 /** Whom it can attack from where it stands. Whoever has not a single step left is too tired. */
 export const foesOf = (def: RealmDef, state: RealmState, band: Band): readonly Hex[] =>
   halvesOf(band) > 0
-    ? neighbours(band.hex).filter((to) => isExplored(state, to) && isGuarded(def, state, to))
+    ? neighbours(band.hex).filter((to) => isExplored(state, to) && isFoe(def, state, to))
     : [];
 
 /** The way it would take there, with its cost in half steps. Null: not in this round. */
@@ -109,5 +111,6 @@ export function enter(
   if (!place || guardsOf(def, state, place) || state.held.includes(place.id)) return { state, found: null };
   const { id, gain = {} } = place;
   const owners = { ...state.owners, [id]: faction };
-  return { state: earn({ ...state, held: [...state.held, id], owners }, gain), found: { place: id, gain } };
+  const taken = welcome(def, { ...state, held: [...state.held, id], owners });
+  return { state: earn(taken, gain), found: { place: id, gain } };
 }

@@ -136,7 +136,7 @@ function play(rules, seed, levels, { log, until, ready, only }) {
       for (let step = 0; step < 4; step++) {
         const band = state.realm.bands.find((one) => one.person === person);
         const foe = foesOf(map, state.realm, band)
-          .map((hex) => ({ hex, foes: foesOn(map, state, act, hex) }))
+          .map((hex) => ({ hex, foes: foesOn(map, state, hex) }))
           .filter(({ foes }) => foes <= band.squads.length && isFit(rules, band))
           .sort((a, b) => a.foes - b.foes)[0];
         if (foe) {
@@ -157,7 +157,7 @@ function play(rules, seed, levels, { log, until, ready, only }) {
           break;
         }
         const reach = [...reachOf(rules, map, state.realm, band)].map(hexFrom);
-        const goal = goalOf(rules, map, state.realm, act, band);
+        const goal = goalOf(rules, map, state.realm, band);
         const best = goal && reach.sort((a, b) => distance(a, goal) - distance(b, goal))[0];
         if (!best || distance(best, goal) >= distance(band.hex, goal)) break;
         const moved = marchTo(rules, map, state.realm, person, best);
@@ -227,11 +227,9 @@ function isFit(rules, { squads, health }) {
   return health > 60 && squads.every((one) => one.health * 2 > unitDef(rules, one.unit).health);
 }
 
-function foesOn(map, state, act, hex) {
+function foesOn(map, state, hex) {
   const host = hostOn(map, state.realm, hex);
-  if (!host) return guardsOf(map, state.realm, placeOn(map, hex)).units.length;
-  const chapter = act.chapters.find(({ id }) => id === host.visit);
-  return map.most - 1;
+  return host ? map.most - 1 : guardsOf(map, state.realm, placeOn(map, hex)).units.length;
 }
 
 /** The enemy is there, and everybody has a full army of the usual kind. `learned`: so many of them have risen once. */
@@ -249,7 +247,7 @@ function readyRealm(rules, def, map, realm, learned) {
 }
 
 /** Home if it is hurt or few, otherwise the nearest thing that can be had, or the nearest that nobody has seen. */
-function goalOf(rules, map, realm, act, band) {
+function goalOf(rules, map, realm, band) {
   const near = (hexes) => hexes.sort((a, b) => distance(a, band.hex) - distance(b, band.hex))[0];
   const weak = !isFit(rules, band) || band.squads.length < 3 || (realm.round > 4 && band.squads.length < 4);
   const home = near(
@@ -263,7 +261,10 @@ function goalOf(rules, map, realm, act, band) {
   const hosts = map.settlements
     .filter(
       (one) =>
-        hostOn(map, realm, spotOf(one)) && foesOn(map, { realm }, act, spotOf(one)) <= band.squads.length,
+        // Whoever has an errand joins by itself, once the camp is taken
+        !one.errand &&
+        hostOn(map, realm, spotOf(one)) &&
+        foesOn(map, { realm }, spotOf(one)) <= band.squads.length,
     )
     .map(spotOf);
   return near([...open, ...hosts].filter((hex) => isExplored(realm, hex))) ?? near([...open, ...hosts]);

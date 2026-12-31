@@ -1716,6 +1716,9 @@ export const en = {
   "realm.town": "Town of the {people} · {free} of {slots} building plots free",
   "realm.village": "Village of the {people} · {free} of {slots} building plots free",
   "realm.guards": "Guarded by: {faction} ({units})",
+  "realm.loot": "Their loot: {amounts}",
+  "realm.asked": "{settlement} asks you to drive them away, and joins you then.",
+  "realm.showCamp": "Show me: {place}",
   "realm.income": "Brings each round: {amounts}",
   "realm.odds": "{name} against them: {odds}",
   "realm.odds.easy": "easy",
@@ -1742,7 +1745,7 @@ export const en = {
   "realm.help.battle":
     "After a victory everybody gets up again, the fallen badly hurt. After a defeat only every second of the fallen comes back. Your settlements are where everybody heals fastest.",
   "realm.help.people":
-    "Each army consists only of its own people and hires only in their settlements. Where there is a question mark lives a people that you can win over.",
+    "Each army consists only of its own people and hires only in their settlements. Where there is a question mark lives a people that you can win over. Some villages ask you to drive away bandits first. Whoever beats bandits gets their loot.",
   "realm.refusal.built": "Is there already.",
   "realm.refusal.busy": "Something is being built here already.",
   "realm.refusal.full": "No building plot free.",
@@ -1759,6 +1762,7 @@ export const en = {
   "realm.news.due": "The enemy is here.",
   "realm.news.found": "{place}: {amounts} found.",
   "realm.news.taken": "{place} is yours now.",
+  "realm.news.joined": "{settlement} joins you!",
   "realm.choose": "Who fights?",
   "realm.send": "{name} fights",
   "realm.warded": "Your wall works: this army is one short.",

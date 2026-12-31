@@ -542,6 +542,8 @@ An act of a campaign can be a map with a goal (`core/realm/`, data: `ActDef.real
 - **Founding.** An army can found a village of its people on free ground, away from other settlements, for a price.
 - **Exploring.** The map is dark until somebody comes near. Mines and sawmills bring something every round once an army has been there, most have guards. Other finds are taken once.
 - **Peoples to win over.** Their settlements are chapters of the story. Whoever wins one gets the settlement, and often a new army with its leader.
+- **Bandits** camp on the map (a neutral faction, places with `look: "camp"`). They are fought like any guards, and whoever beats them has what they own; the map says beforehand what that is.
+- **Errands.** A settlement can ask to be rid of a camp first (`SettlementDef.errand`). It cannot be attacked, it shows where the camp is, and joins at once when the camp is taken, by whichever army.
 - **Marching.** An army has a few steps each round. A hex costs one, rough ground two, and along a road half a step whatever grows there (`RealmDef.roads`). The map shows how many are left and which hexes are within reach; the first tap on one shows the way, the second one goes it. A battle costs what is left of them. Entering or fighting needs no declaration: one tap shows who waits there and how it would go.
 - **After a battle** the fallen of a victory are back, badly hurt; of a defeat only every second one. The leader is never lost, and a beaten army goes home. Resting in a settlement heals fastest.
 - **Whose it is.** Whatever belongs to the player stands in the colours of the people whose army took it. A settlement carries a sign as long as somebody can build, hire or train there in this round.
@@ -595,6 +597,7 @@ help of going back.
 
 - **Every story has its own look** and describes it in its document. Layout and controls stay the same, so nobody has to
   relearn the game.
+- **Other colours against your own people.** If both sides of a battle are of the same people, whoever is attacked wears its other colours, as football teams do (`away` in the theme): figures, numbers, order and frames.
 - Requirements for every story: silhouettes legible at 48 px, contrast to WCAG AA, faction recognizable by crest and shape as well as colour.
 - Artwork is missing? The engine shows a neutral token with a symbol. A story is playable before its art is finished.
 - Only our own, CC0 or CC BY material, with credits.

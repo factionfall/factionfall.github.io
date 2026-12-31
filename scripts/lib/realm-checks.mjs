@@ -1,7 +1,7 @@
 // Checks of an act in which armies are raised (src/story/realm.ts): whether everything it names is there, and whether it can be reached.
 import { distance, fromOffset, hexKey, neighbours } from "../../src/core/hex.ts";
 import { lineUp } from "../../src/core/realm/fight.ts";
-import { landOf, spotOf } from "../../src/core/realm/state.ts";
+import { isHome, landOf, spotOf } from "../../src/core/realm/state.ts";
 
 export function checkRealm(campaign, { id, chapters, realm }, pack, checkBattle) {
   const at = `act.${id}.realm`;
@@ -44,7 +44,7 @@ export function checkRealm(campaign, { id, chapters, realm }, pack, checkBattle)
   }
 
   // Every place on ground of its own that somebody can walk to
-  const [first] = realm.settlements.filter(({ visit }) => visit === undefined);
+  const [first] = realm.settlements.filter(isHome);
   if (!first) return [...problems, `${at}: nowhere to begin`];
   const reached = new Set([hexKey(spotOf(first))]);
   const queue = [spotOf(first)];
@@ -82,7 +82,10 @@ export function checkRealm(campaign, { id, chapters, realm }, pack, checkBattle)
     else ofPeople(`${at}.${person}`, leader.faction, [leader.unit, ...list]);
     if (list.length >= realm.most) problems.push(`${at}.${person}: too many`);
   }
-  for (const { id: home, faction, built, slots } of realm.settlements) {
+  for (const { id: home, faction, built, slots, visit, errand } of realm.settlements) {
+    const place = realm.places.find((one) => one.id === errand);
+    if (errand !== undefined && (visit !== undefined || !place?.guards))
+      problems.push(`settlement.${home}: nobody to be rid of in "${errand}"`);
     if (!realm.people[faction]) problems.push(`settlement.${home}: unknown people "${faction}"`);
     if (built.length > slots || !built.every((one) => structures.has(one)))
       problems.push(`settlement.${home}: cannot have ${built.join(", ")}`);

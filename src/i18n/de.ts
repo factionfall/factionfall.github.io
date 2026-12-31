@@ -1742,6 +1742,9 @@ export const de = {
   "realm.town": "Stadt der {people} · {free} von {slots} Bauplätzen frei",
   "realm.village": "Dorf der {people} · {free} von {slots} Bauplätzen frei",
   "realm.guards": "Bewacht von: {faction} ({units})",
+  "realm.loot": "Ihre Beute: {amounts}",
+  "realm.asked": "{settlement} bittet euch, sie zu vertreiben, und schließt sich euch dann an.",
+  "realm.showCamp": "Zeigen: {place}",
   "realm.income": "Bringt jede Runde: {amounts}",
   "realm.odds": "{name} gegen sie: {odds}",
   "realm.odds.easy": "leicht",
@@ -1768,7 +1771,7 @@ export const de = {
   "realm.help.battle":
     "Nach einem Sieg stehen alle wieder auf, die Gefallenen schwer verletzt. Nach einer Niederlage kommt nur jeder zweite Gefallene zurück. In euren Siedlungen heilt man am schnellsten.",
   "realm.help.people":
-    "Jedes Heer besteht nur aus seinem eigenen Volk und wirbt nur in dessen Siedlungen an. Wo ein Fragezeichen steht, wohnt ein Volk, das ihr für euch gewinnen könnt.",
+    "Jedes Heer besteht nur aus seinem eigenen Volk und wirbt nur in dessen Siedlungen an. Wo ein Fragezeichen steht, wohnt ein Volk, das ihr für euch gewinnen könnt. Manche Dörfer bitten euch zuerst, Banditen zu vertreiben. Wer Banditen besiegt, bekommt ihre Beute.",
   "realm.refusal.built": "Steht schon.",
   "realm.refusal.busy": "Hier wird schon gebaut.",
   "realm.refusal.full": "Kein Bauplatz frei.",
@@ -1785,6 +1788,7 @@ export const de = {
   "realm.news.due": "Der Feind ist da.",
   "realm.news.found": "{place}: {amounts} gefunden.",
   "realm.news.taken": "{place} gehört jetzt euch.",
+  "realm.news.joined": "{settlement} schließt sich euch an!",
   "realm.choose": "Wer kämpft?",
   "realm.send": "{name} kämpft",
   "realm.warded": "Eure Mauer wirkt: In diesem Heer fehlt einer.",

@@ -3,6 +3,7 @@
 
 import { trainingNow } from "./ai/battle/training.ts";
 import { createAutomatic } from "./automatic.ts";
+import { dressed } from "./battleColours.ts";
 import { looksInBattle, portraits, unitLooks } from "./battleLooks.ts";
 import { reportEntries } from "./battleReport.ts";
 import { legalCommands } from "./core/apply.ts";
@@ -126,6 +127,8 @@ export type BattleFrame = {
   readonly models?: Models | null;
   /** Id of the map. */
   readonly place?: string | undefined;
+  /** Of the attacker, if its faction does not say so. */
+  readonly people?: string | undefined;
   /** A battle of its own that begins now: a scene may be played before it. */
   readonly prelude?: boolean;
   readonly onError: (error: unknown) => void;
@@ -133,11 +136,13 @@ export type BattleFrame = {
 
 /** The session has a battle and stays the business of the caller, also its end. */
 export function openBattle(
-  story: StoryPack,
+  pack: StoryPack,
   session: Session,
   ai: WorkerAi,
-  { onDone, onError, models = null, place, ...frameOf }: BattleFrame,
+  { onDone, onError, models = null, place, people, ...frameOf }: BattleFrame,
 ): OpenBattle {
+  const begun = session.view().state.battle?.sides;
+  const story = begun ? dressed(pack, begun, people) : pack;
   const letters = unitLetters(story);
   const looks = looksInBattle(story, unitLooks(story, letters));
   let choice = NOTHING;
@@ -397,7 +402,7 @@ export function openBattle(
 
   const { sides } = battleNow();
   const pictures = models
-    ? (unit: string, side: Side) => models.picture(unit, sides[side])
+    ? (unit: string, side: Side) => models.picture(unit, sides[side], false, story.look.theme)
     : portraits(story, sides, looks);
   const screen = battleScreen(
     story,

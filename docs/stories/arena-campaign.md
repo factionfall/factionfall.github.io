@@ -69,6 +69,9 @@ torn, freed, told); the endings ask how often it was which. The demons are the o
 
 Roads lead from the well over the three bridges to all six peoples; mines and most sawmills lie beside them.
 
+**Bandits** (`robbers`, runaways of every people) camp in four places: in the forest (3 squads, 4 timber and 4 ore), in the hills (4; 8 and 8), in the desert (4; 10 ore) and in the snow (5; 6 and 14). Two villages want to be rid of them and join then:
+**Charcoal hamlet** (humans, with a storehouse) of those in the forest, **Tent village** (orcs, with a barracks) of those in the desert. Measured AI against AI at "normal", 10 games of 50 seconds: 19 of 20 battles against bandits won.
+
 Then the king's army comes in three columns, one battle each: the **riders** on the road, the **marshal** in the mill field, and **Not one**, where the wall has to be held for seven rounds and the peoples that were won over send help in round 3.
 
 Built, in `stories/arena/campaignRealm.ts` (map, buildings, columns) and `campaignSeals.ts` (visits). Measured with `npm run realm`, AI against AI at "normal", 8 games: when the king comes 9 or 10 places are held, 5 visits done and 30 squads

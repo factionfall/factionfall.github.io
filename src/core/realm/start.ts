@@ -1,17 +1,19 @@
 // The first morning of a realm, and reading one from storage.
-import type { RealmBandDef, RealmDef, SettlementDef } from "../../story/realm.ts";
+import type { RealmBandDef, RealmDef } from "../../story/realm.ts";
 import type { Hex } from "../hex.ts";
-import { hexKey } from "../hex.ts";
+import { hexKey, sameHex } from "../hex.ts";
 import type { Rules } from "../rules.ts";
 import {
   type Band,
   type BandSquad,
   explore,
   fresh,
+  isHome,
   landOf,
+  ownOf,
   type RealmState,
-  type Settlement,
   spotOf,
+  welcome,
 } from "./state.ts";
 
 /** Of whom each leader is, by person. */
@@ -22,12 +24,8 @@ export const newBand = (rules: Rules, leaders: Leaders, { person, units }: Realm
   squads: units.map((unit) => fresh(rules, unit)),
 });
 
-export const ownOf = ({ id, faction, slots, built, ...at }: SettlementDef): Settlement => ({
-  ...{ id, faction, slots, built, hex: spotOf(at), site: null, hired: false },
-});
-
 export function startRealm(rules: Rules, def: RealmDef, leaders: Leaders): RealmState {
-  const own = def.settlements.filter(({ visit }) => visit === undefined);
+  const own = def.settlements.filter(isHome);
   const bands = def.bands.map((band) => {
     const home = own.find(({ faction }) => faction === leaders[band.person]) ?? own[0];
     if (!home) throw new Error("No settlement to begin in");
@@ -85,7 +83,12 @@ export function readRealm(rules: Rules, def: RealmDef, leaders: Leaders, stored:
     const owners = Object.fromEntries(
       Object.entries(state.owners ?? {}).filter(([id, faction]) => places.has(id) && def.people[faction]),
     );
-    return { ...state, held: known(state.held), owners, raided: known(state.raided) };
+    // Where somebody has founded a village there is no place any more that came to the map later
+    const under = def.places.filter((place) =>
+      state.settlements.some(({ hex }) => sameHex(hex, spotOf(place))),
+    );
+    const held = [...new Set([...known(state.held), ...under.map(({ id }) => id)])];
+    return welcome(def, { ...state, held, owners, raided: known(state.raided) });
   } catch {
     return null;
   }

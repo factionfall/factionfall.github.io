@@ -4,6 +4,7 @@ import { numbered } from "./numbered.ts";
 /** The map of the second act, and the first two columns of the king. */
 export const deRealm: TextTable = {
   "faction.kings-men": "Männer des Königs",
+  "faction.robbers": "Banditen",
   "person.marshal": "Marschallin Odila",
   ...numbered(
     "line.six-seals.before",
@@ -27,6 +28,12 @@ export const deRealm: TextTable = {
   "settlement.geyser-village": "Geysirdorf",
   "settlement.grove-village": "Haindorf",
   "settlement.castle-town": "Schlossvorstadt",
+  "settlement.charcoal-hamlet": "Köhlerdorf",
+  "settlement.charcoal-hamlet.errand":
+    "„Uns fehlen schon wieder zwei Karren Holzkohle und ein Esel. Vertreibt die Banditen aus dem Wald, und wir sind dabei. Den Esel dürfen sie behalten, der beißt.“",
+  "settlement.tent-hamlet": "Zeltdorf",
+  "settlement.tent-hamlet.errand":
+    "„Banditen haben unser Erz geklaut. Und die Trommel! Holt euch das Erz, das könnt ihr behalten. Dann ziehen wir mit euch, notfalls ohne Musik.“",
   "settlement.new.humans": "Neues Menschendorf",
   "settlement.new.orcs": "Neues Orkdorf",
   "settlement.new.darkelves": "Neues Elfendorf",
@@ -40,6 +47,10 @@ export const deRealm: TextTable = {
   "place.snow-mine": "Schneemine",
   "place.north-sawmill": "Nordsägewerk",
   "place.ash-mine": "Aschenmine",
+  "place.forest-robbers": "Banditen im Wald",
+  "place.hill-robbers": "Banditen in den Hügeln",
+  "place.desert-robbers": "Banditen in der Wüste",
+  "place.snow-robbers": "Banditen im Schnee",
   "place.lost-cart": "Verlorener Karren",
   "place.ruined-tower": "Eingestürzter Turm",
   "place.raft-landing": "Floßlände",
@@ -65,6 +76,7 @@ export const deRealm: TextTable = {
     "In jeder Heersäule des Königs fehlt einer: Er muss die Mauer bewachen. Eine Mauer genügt.",
 
   "map.timber-yard": "Der Holzplatz",
+  "map.robbers-hollow": "Die Räuberkuhle",
   "map.ore-pit": "Die Erzgrube",
   "map.dusty-road": "Die staubige Straße",
   "map.mill-field": "Das Mühlenfeld",

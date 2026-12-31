@@ -1257,7 +1257,11 @@ export type Growth =
 export type Theme = ThemeBasics & {
   // By terrain id and faction id
   readonly terrain: Readonly<Record<string, TerrainLook>>;
-  readonly factions: Readonly<Record<string, { readonly colour: Colour }>>;
+  // `away`: what the enemy wears instead if both sides of a battle are of this people. As unlike `colour` as possible. `like`: the
+  // people that its members are of, if it is no people of its own
+  readonly factions: Readonly<
+    Record<string, { readonly colour: Colour; readonly away?: Colour; readonly like?: string }>
+  >;
 };
 
 // stories/index.json: enough for a menu, without loading a story

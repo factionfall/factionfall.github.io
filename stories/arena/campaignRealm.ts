@@ -8,7 +8,31 @@ import { at, by, outcasts, rowsOf, said } from "./campaignParts.ts";
 /** The king's men. Not `humans`: those can stand on the other side now. */
 export const crown = "kings-men";
 
+/** Of every people, and of none any more. */
+export const robbers = "robbers";
+
 export const realmMaps = [
+  // A hollow in the woods with a fence around the loot. Whoever sits here likes to be left alone
+  {
+    id: "robbers-hollow",
+    legend: { g: "grass", t: "thicket", m: "mud" },
+    rows: [
+      "g0 g0 t0 g0 g0 g0 g0 t0 t0 g0 g0 g0",
+      "g0 g0 g0 g0 g0 t0 g0 g0 g0 g1 g0 g0",
+      "g0 g0 g0 m0 g0 g0 g0 g0 g0 g1 g1 g0",
+      "g0 g0 g0 m0 m0 g0 g0 g0 g0 g0 g1 g0",
+      "g0 g0 g0 g0 m0 g0 g0 g0 g0 g1 g1 g0",
+      "g0 t0 g0 g0 g0 t0 g0 g0 g0 g1 g0 g0",
+      "g0 g0 g0 g0 g0 g0 g0 t0 t0 g0 g0 g0",
+    ],
+    obstacles: [
+      { obstacle: "palisade", column: 7, row: 2 },
+      { obstacle: "palisade", column: 7, row: 4 },
+      { obstacle: "crates", column: 8, row: 3 },
+      { obstacle: "barrel", column: 6, row: 1 },
+      { obstacle: "barrel", column: 6, row: 5 },
+    ],
+  },
   {
     id: "timber-yard",
     legend: { g: "grass", t: "thicket", m: "mud" },
@@ -167,6 +191,8 @@ const kingsMen = (map: string, ...units: readonly string[]) => ({
   ...{ faction: crown, map },
   units: units.map((unit) => `humans.${unit}`),
 });
+/** Runaways of every people. What they own they have taken from others. */
+const gang = (map: string, ...units: readonly string[]) => ({ faction: robbers, map, units });
 /** Since the seals are full some of the dead walk about, and nobody has called them. */
 const strayDead = (map: string, ...units: readonly string[]) => ({
   ...{ faction: "necromancers", map },
@@ -276,6 +302,15 @@ export const twentyRounds = {
         ],
       },
     },
+    // Two villages that want to be rid of somebody first
+    {
+      ...{ id: "charcoal-hamlet", faction: "humans", column: 1, row: 4, slots: 3 },
+      ...{ built: ["storehouse"], errand: "forest-robbers" },
+    },
+    {
+      ...{ id: "tent-hamlet", faction: "orcs", column: 10, row: 7, slots: 3 },
+      ...{ built: ["barracks"], errand: "desert-robbers" },
+    },
     {
       ...{ id: "castle-town", faction: "humans", column: 11, row: 1, slots: 8 },
       ...{ built: ["barracks", "shooting-range"], visit: "empty-chair" },
@@ -302,6 +337,25 @@ export const twentyRounds = {
     {
       ...{ id: "ash-mine", look: "mine", column: 12, row: 8, income: { ore: 6 } },
       guards: strayDead("ore-pit", "skeleton", "skeleton", "reaper", "archer", "wraith"),
+    },
+    {
+      ...{ id: "forest-robbers", look: "camp", column: 3, row: 5, gain: { timber: 4, ore: 4 } },
+      guards: gang("robbers-hollow", "humans.swordsman", "orcs.brawler", "orcs.thrower"),
+    },
+    {
+      ...{ id: "hill-robbers", look: "camp", column: 1, row: 1, gain: { timber: 8, ore: 8 } },
+      guards: gang("robbers-hollow", "dwarves.axeman", "orcs.basher", "humans.crossbow", "darkelves.archer"),
+    },
+    {
+      ...{ id: "desert-robbers", look: "camp", column: 12, row: 6, gain: { ore: 10 } },
+      guards: gang("dusty-road", "orcs.hunter", "humans.lancer", "darkelves.blade", "orcs.thrower"),
+    },
+    {
+      ...{ id: "snow-robbers", look: "camp", column: 9, row: 0, gain: { timber: 6, ore: 14 } },
+      guards: gang(
+        "robbers-hollow",
+        ...["humans.guard", "dwarves.shieldbearer", "orcs.brawler", "darkelves.witch", "dwarves.marksman"],
+      ),
     },
     { id: "lost-cart", look: "store", column: 5, row: 4, gain: { timber: 4, ore: 4 } },
     { id: "ruined-tower", look: "store", column: 0, row: 3, gain: { ore: 8 } },

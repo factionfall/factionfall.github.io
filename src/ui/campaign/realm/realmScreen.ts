@@ -12,11 +12,13 @@ import {
   guardsOf,
   halvesOf,
   hostOn,
+  isExplored,
   isGuarded,
   landOf,
   placeOn,
   type RealmState,
   settlementOn,
+  spotOf,
 } from "../../../core/realm/state.ts";
 import type { Difficulty } from "../../../core/state.ts";
 import { storyText, t } from "../../../i18n/i18n.ts";
@@ -129,6 +131,24 @@ export function realmScreen(
     const guards = place && guardsOf(def, realm, place);
     const about: string[] = [];
     if (host?.visit) about.push(text(`chapter.${host.visit}.aim`));
+    const camp = def.places.find(({ id }) => id === host?.errand);
+    if (host && camp) {
+      about.push(text(`settlement.${host.id}.errand`));
+      const show = t("realm.showCamp", { place: text(`place.${camp.id}`) });
+      return cardOf(text(`settlement.${host.id}`), about, [
+        button(
+          show,
+          () => {
+            choose(spotOf(camp));
+            lookAt(middle.firstElementChild as HTMLElement, def, spotOf(camp));
+          },
+          "primary",
+        ),
+      ]);
+    }
+    const asked = place && def.settlements.find(({ errand }) => errand === place.id);
+    if (guards && asked && hostOn(def, realm, spotOf(asked)) && isExplored(realm, spotOf(asked)))
+      about.push(t("realm.asked", { settlement: text(`settlement.${asked.id}`) }));
     if (guards)
       about.push(
         t("realm.guards", {
@@ -136,6 +156,7 @@ export function realmScreen(
           units: unitsText(story, guards.units),
         }),
       );
+    if (guards && place?.gain) about.push(t("realm.loot", { amounts: priceText(story, place.gain) }));
     if (place?.income) about.push(t("realm.income", { amounts: priceText(story, place.income) }));
     const terrain = landOf(def).get(hexKey(hex))?.terrain;
     const title = host
@@ -169,14 +190,17 @@ export function realmScreen(
         );
       } else about.push(t("realm.tooFar", { name: on.leaderOf(band).name }));
     }
-    return el(
+    return cardOf(title, about, actions);
+  }
+
+  const cardOf = (title: string, about: readonly string[], actions: readonly Node[]) =>
+    el(
       "section",
       { class: "realm-card" },
       el("h2", {}, title),
       ...about.map((line) => el("p", {}, line)),
       el("div", { class: "realm-row" }, ...actions),
     );
-  }
 
   const nearTo = (band: Band, hex: Hex) => nearestTo(story, def, realm, band, hex);
 

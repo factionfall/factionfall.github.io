@@ -49,6 +49,7 @@ import { campaignStart } from "./ui/campaign/campaignStart.ts";
 import { epilogueScreen } from "./ui/campaign/epilogueScreen.ts";
 import { companionCard, fireScreen, type Ready } from "./ui/campaign/fireScreen.ts";
 import { realmScreen } from "./ui/campaign/realm/realmScreen.ts";
+import { wonTexts } from "./ui/campaign/realm/realmText.ts";
 import { remarkBox } from "./ui/campaign/remarkBox.ts";
 import { talkScreen } from "./ui/campaign/talkScreen.ts";
 import { badgeSection, freshBadges, freshLines } from "./ui/ladder/badgeCards.ts";
@@ -61,6 +62,8 @@ let next: string | null = null;
 let sent: string | undefined;
 /** Or a battle on the map that belongs to no chapter. */
 let raid: Raid | null = null;
+/** What the last one has brought, until the map has told it. */
+let brought: readonly string[] = [];
 
 const keyOf = (story: StoryPack, { id }: CampaignDef) => `${story.id}/${id}`;
 
@@ -178,7 +181,7 @@ export function openCampaign(
             }),
           ),
         badges,
-        news: freshLines(story, won),
+        news: [...brought, ...freshLines(story, won)],
         onKeep: (after) => {
           const changed = { ...(running(story, def) ?? state), realm: after };
           keep(story, def, changed);
@@ -207,6 +210,7 @@ export function openCampaign(
         onRestart,
       },
     );
+    brought = [];
     return map;
   }
   const back = anew(story, def, state);
@@ -260,6 +264,9 @@ function oddsAt(
   return oddsIn(story, game);
 }
 
+const peopleOf = ({ realm }: CampaignState, person: string | undefined): string | undefined =>
+  realm?.bands.find((one) => one.person === person)?.faction;
+
 /** The battle that was chosen on the map, and what is left of it afterwards. */
 function chosenBattle(story: StoryPack, def: CampaignDef, state: CampaignState) {
   if (raid) {
@@ -267,9 +274,14 @@ function chosenBattle(story: StoryPack, def: CampaignDef, state: CampaignState) 
     const { game, called, guards } = raidBattle(story, def, state, at);
     const place = realmActOf(def)?.realm.places.find((one) => sameHex(spotOf(one), at.hex));
     return {
-      ...{ game, called, chapter: null, place: guards.map },
+      ...{ game, called, chapter: null, place: guards.map, people: peopleOf(state, at.person) },
       title: storyText(story.texts, `place.${place?.id}`),
-      after: (battle: BattleState) => afterRaid(story, def, state, at, battle),
+      after: (battle: BattleState) => {
+        const after = afterRaid(story, def, state, at, battle);
+        const act = realmActOf(def);
+        if (act && state.realm && after.realm) brought = wonTexts(story, act.realm, state.realm, after.realm);
+        return after;
+      },
     };
   }
   const chapter = next === null ? null : chapterOf(def, next);
@@ -277,6 +289,7 @@ function chosenBattle(story: StoryPack, def: CampaignDef, state: CampaignState) 
   const person = sent;
   return {
     ...{ ...chapterBattle(story, def, state, chapter, person), chapter, place: chapter.battle.map },
+    people: chapter.band ? peopleOf(state, person) : undefined,
     title: storyText(story.texts, `chapter.${chapter.id}`),
     after: (battle: BattleState) => afterChapter(story, def, state, chapter, battle, person),
   };
@@ -290,7 +303,7 @@ export function openChapter(
 ): OpenBattle {
   const state = running(story, def);
   if (!state) throw new Error("No campaign has begun");
-  const { game, called, chapter, place, title, after } = chosenBattle(story, def, state);
+  const { game, called, chapter, place, people, title, after } = chosenBattle(story, def, state);
   const names = [...called].map(([squad, who]) => [squad, storyText(story.texts, `person.${who}`)] as const);
   const leave = () => {
     next = null;
@@ -307,8 +320,7 @@ export function openChapter(
       ...{ done: t("campaign.done"), lost: t("campaign.toCamp") },
       onDone: leave,
       ...(chapter && { remarks: remarkBox(story, def, chapter, ladderPicture(story, models)) }),
-      place,
-      models,
+      ...{ place, people, models },
       onError: on.error,
     },
     // At once: whoever closes the page now has won all the same

@@ -53,16 +53,19 @@ export type SettlementDef = {
   readonly visit?: string;
   // Who joins then
   readonly band?: RealmBandDef;
+  // Instead of `visit`: the place that has to be taken first, because whoever sits there troubles them. As soon as it is, they join. Where
+  // it is they tell whoever sees them. Text "settlement.<id>.errand"
+  readonly errand?: string;
 };
 // Text "place.<id>"
 export type PlaceDef = {
   readonly id: string;
-  readonly look: "mine" | "sawmill" | "store";
+  readonly look: "mine" | "sawmill" | "store" | "camp";
   readonly column: number;
   readonly row: number;
   // Each round, for whoever holds it
   readonly income?: Amounts;
-  // Once
+  // Once. With guards: what they own
   readonly gain?: Amounts;
   readonly guards?: GuardsDef;
 };

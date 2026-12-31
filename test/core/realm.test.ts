@@ -35,7 +35,16 @@ import {
   trainingFor,
 } from "../../src/core/realm/settle.ts";
 import { readRealm } from "../../src/core/realm/start.ts";
-import { bandOf, incomeOf, isDue, landOf, ownerOf, type RealmState } from "../../src/core/realm/state.ts";
+import {
+  bandOf,
+  hostOn,
+  incomeOf,
+  isDue,
+  landOf,
+  ownerOf,
+  type RealmState,
+  settlementOn,
+} from "../../src/core/realm/state.ts";
 import type { CampaignDef, ChapterDef } from "../../src/story/campaign.ts";
 import type { RealmDef } from "../../src/story/realm.ts";
 import mini from "../fixtures/stories/mini/story.ts";
@@ -334,4 +343,54 @@ test("towards guards an army comes as near as it can and saves its steps", () =>
   assert.deepEqual(near, at(3, 0));
   const there = marchTo(mini, map, seen, "ada", near).state;
   assert.equal(nearestTo(mini, map, there, bandOf(there, "ada") ?? ada, at(4, 0)), null);
+});
+
+const troubled: RealmDef = {
+  ...map,
+  settlements: [
+    ...map.settlements,
+    { id: "hamlet", faction: "amber", column: 3, row: 0, slots: 1, built: [], errand: "camp" },
+  ],
+  places: [...map.places, { id: "camp", look: "camp", column: 2, row: 2, gain: { parts: 5 }, guards }],
+};
+const [first, ...rest] = def.acts;
+const errands: CampaignDef = { ...def, acts: [{ ...(first ?? assert.fail()), realm: troubled }, ...rest] };
+const asked = withRealm(mini, errands, startCampaign(errands, { difficulty: "normal", seed: 3 }));
+
+test("a village with an errand cannot be fought or entered, and says where the camp is", () => {
+  const now = asked.realm ?? assert.fail();
+  assert.equal(now.settlements.length, 1);
+  const halfway = marchTo(mini, troubled, now, "ada", at(1, 0)).state;
+  const { state } = marchTo(mini, troubled, halfway, "ada", at(2, 0));
+  assert.ok(hostOn(troubled, state, at(3, 0)));
+  assert.ok(state.explored.includes(hexKey(at(2, 2))), "the camp is known, though it is out of sight");
+  const ada = bandOf(state, "ada") ?? assert.fail();
+  assert.deepEqual(foesOf(troubled, state, ada), []);
+  assert.ok(!reachOf(mini, troubled, state, ada).has(hexKey(at(3, 0))));
+});
+
+test("whoever beats the bandits has what they own, and the village joins", () => {
+  const now = asked.realm ?? assert.fail();
+  const ada = bandOf(now, "ada") ?? assert.fail();
+  const near = withMap(asked, { ...now, bands: [{ ...ada, hex: at(1, 2) }] });
+  const raid = { person: "ada", hex: at(2, 2) };
+  const { game } = raidBattle(mini, errands, near, raid);
+  const lost = afterRaid(mini, errands, near, raid, over(game.battle, false)).realm;
+  assert.equal(lost?.settlements.length, 1);
+  const won = afterRaid(mini, errands, near, raid, over(game.battle, true)).realm ?? assert.fail();
+  assert.equal(won.purse.parts, (now.purse.parts ?? 0) + 5);
+  assert.equal(settlementOn(won, at(3, 0))?.id, "hamlet");
+  assert.deepEqual(readRealm(mini, troubled, { ada: "amber", ben: "violet" }, won), won);
+});
+
+test("where somebody has founded a village before the camp came to the map, nobody camps, and the errand is done", () => {
+  const now = asked.realm ?? assert.fail();
+  const home = now.settlements[0] ?? assert.fail();
+  const older = { ...now, settlements: [home, { ...home, id: "new-1", hex: at(2, 2) }] };
+  const read = readRealm(mini, troubled, { ada: "amber", ben: "violet" }, older) ?? assert.fail();
+  assert.deepEqual(read.held, ["camp"]);
+  assert.deepEqual(
+    read.settlements.map(({ id }) => id),
+    ["home", "new-1", "hamlet"],
+  );
 });

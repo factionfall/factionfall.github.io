@@ -412,9 +412,9 @@ The next mixed ten (2026-12-31), with three wishes of the maintainer:
 
 - [x] A new thing on the board, with a place and a lesson: the circus cannon (D183)
 - [x] Another one, with a place and a lesson: the snapjaw, a plant that bites (D183)
-- [ ] Bandits on the map of the campaign, and whoever beats them has what they own (wish of the maintainer)
-- [ ] A people that wants to be rid of bandits before it joins (wish of the maintainer)
-- [ ] The enemy in other colours when both sides are of the same people, like two football teams (wish of the maintainer)
+- [x] Bandits on the map of the campaign, and whoever beats them has what they own (wish of the maintainer)
+- [x] A people that wants to be rid of bandits before it joins (wish of the maintainer) (D184)
+- [x] The enemy in other colours when both sides are of the same people, like two football teams (wish of the maintainer) (D185)
 - [ ] Plans and laws with cannons and snapjaws
 - [ ] Puzzles with them
 - [ ] Sounds of their own, and new scenes on the title screen and before a battle

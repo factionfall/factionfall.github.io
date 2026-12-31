@@ -1943,7 +1943,11 @@ function checkTheme(pack) {
       problems.push(`theme.terrain.${id}: unknown texture "${texture}"`);
     }
   }
-  for (const [id, value] of Object.entries(factions)) groups[`factions.${id}`] = value;
+  for (const [id, { like, ...value }] of Object.entries(factions)) {
+    groups[`factions.${id}`] = value;
+    if (like !== undefined && !factions[like]?.away)
+      problems.push(`theme.factions.${id}: is like "${like}", which has no other colours`);
+  }
   let readable = true;
   for (const [group, values] of Object.entries(groups)) {
     for (const [name, colour] of Object.entries(values)) {
@@ -1963,8 +1967,9 @@ function checkTheme(pack) {
     for (const front of ["text", "muted", "accent"]) {
       compare(front, back, colours[front], colours[back], MIN_CONTRAST);
     }
-    for (const [id, { colour }] of Object.entries(factions)) {
+    for (const [id, { colour, away = colour }] of Object.entries(factions)) {
       compare(`factions.${id}`, back, colour, colours[back], MIN_CONTRAST_SHAPE);
+      compare(`factions.${id}.away`, back, away, colours[back], MIN_CONTRAST_SHAPE);
     }
   }
   return problems;

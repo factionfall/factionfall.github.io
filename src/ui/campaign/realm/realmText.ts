@@ -2,8 +2,9 @@
 import type { Found } from "../../../core/realm/march.ts";
 import type { News } from "../../../core/realm/round.ts";
 import type { Chance, Refusal } from "../../../core/realm/settle.ts";
-import type { Settlement } from "../../../core/realm/state.ts";
+import type { RealmState, Settlement } from "../../../core/realm/state.ts";
 import { storyText, t } from "../../../i18n/i18n.ts";
+import type { RealmDef } from "../../../story/realm.ts";
 import type { Amounts, StoryPack } from "../../../story/types.ts";
 import { unitName } from "../../battle/names.ts";
 import { amountsText } from "../../world/worldEventText.ts";
@@ -63,6 +64,21 @@ export function newsText(story: StoryPack, settlements: readonly Settlement[], n
       return t("realm.news.due");
   }
 }
+
+/** What a battle on the map has brought: places with whatever was there, and settlements that have joined. */
+export const wonTexts = (
+  story: StoryPack,
+  def: RealmDef,
+  before: RealmState,
+  after: RealmState,
+): string[] => [
+  ...def.places
+    .filter(({ id }) => after.held.includes(id) && !before.held.includes(id))
+    .map(({ id, gain = {} }) => foundText(story, { place: id, gain })),
+  ...after.settlements
+    .filter((home) => !before.settlements.some(({ id }) => id === home.id))
+    .map((home) => t("realm.news.joined", { settlement: settlementName(story, home) })),
+];
 
 export function foundText(story: StoryPack, { place, gain }: Found): string {
   const name = storyText(story.texts, `place.${place}`);

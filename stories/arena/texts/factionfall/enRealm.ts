@@ -4,6 +4,7 @@ import { numbered } from "./numbered.ts";
 /** The map of the second act, and the first two columns of the king. */
 export const enRealm: TextTable = {
   "faction.kings-men": "King's men",
+  "faction.robbers": "Bandits",
   "person.marshal": "Marshal Odila",
   ...numbered(
     "line.six-seals.before",
@@ -27,6 +28,12 @@ export const enRealm: TextTable = {
   "settlement.geyser-village": "Geyser village",
   "settlement.grove-village": "Grove village",
   "settlement.castle-town": "Castle outskirts",
+  "settlement.charcoal-hamlet": "Charcoal hamlet",
+  "settlement.charcoal-hamlet.errand":
+    "“Two more carts of charcoal are gone, and a donkey. Drive the bandits out of the forest and we are with you. They may keep the donkey. It bites.”",
+  "settlement.tent-hamlet": "Tent village",
+  "settlement.tent-hamlet.errand":
+    "“Bandits have stolen our ore. And the drum! Go and get the ore, you may keep it. Then we march with you, without music if need be.”",
   "settlement.new.humans": "New human village",
   "settlement.new.orcs": "New orc village",
   "settlement.new.darkelves": "New elven village",
@@ -40,6 +47,10 @@ export const enRealm: TextTable = {
   "place.snow-mine": "Snow mine",
   "place.north-sawmill": "Northern sawmill",
   "place.ash-mine": "Ash mine",
+  "place.forest-robbers": "Bandits in the forest",
+  "place.hill-robbers": "Bandits in the hills",
+  "place.desert-robbers": "Bandits in the desert",
+  "place.snow-robbers": "Bandits in the snow",
   "place.lost-cart": "Lost cart",
   "place.ruined-tower": "Ruined tower",
   "place.raft-landing": "Raft landing",
@@ -64,6 +75,7 @@ export const enRealm: TextTable = {
     "Each column of the king is one short: somebody has to watch the wall. One wall is enough.",
 
   "map.timber-yard": "The timber yard",
+  "map.robbers-hollow": "Robbers' hollow",
   "map.ore-pit": "The ore pit",
   "map.dusty-road": "The dusty road",
   "map.mill-field": "The mill field",

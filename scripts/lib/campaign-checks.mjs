@@ -66,9 +66,10 @@ export function campaignKeys(pack) {
         ...[`epilogue.${ending}`, `epilogue.${ending}.told`],
         ...[...members].map((id) => `epilogue.${ending}.${id}`),
       ]),
-      ...realmsOf(campaign).flatMap(({ people, structures }) => [
+      ...realmsOf(campaign).flatMap(({ people, structures, settlements }) => [
         ...Object.keys(people).map((faction) => `settlement.new.${faction}`),
         ...structures.map(({ id }) => `structure.${id}.about`),
+        ...settlements.filter(({ errand }) => errand).map(({ id }) => `settlement.${id}.errand`),
       ]),
       ...campaign.acts.filter(({ realm }) => realm).flatMap(({ id }) => [`act.${id}.goal`, `act.${id}.last`]),
       ...campaign.acts.filter(({ turn }) => turn?.tallies).map(({ id }) => `act.${id}.tally`),
