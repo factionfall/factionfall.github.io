@@ -35,6 +35,9 @@ export const TOPICS = [
   "find",
   "skill",
   "intro",
+  "saves",
+  "saveError",
+  "end",
 ];
 
 /** The same names, but whoever calls one has found a way that should not be there. */
