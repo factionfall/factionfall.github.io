@@ -380,6 +380,19 @@ The next mixed ten (2026-12-30):
 - [x] New scenes on the title screen: four, with bomb, trading stone, hourglass and smoke pot
 - [x] How long the AI thinks at every place (`npm run thinking`, at most 0.54 s), and the balance of all six factions: 44 to 56 %, no value changed
 
+Another mixed ten (2026-12-31), while the campaign waits to be played by the maintainer:
+
+- [x] The map of the campaign on small phones and in WebKit: more height for the map on a phone on its side, the bar of the rounds no longer looks full in Safari. `npm run touch` and `check-browsers.mjs` know the map now
+- [ ] Badges for the campaign
+- [ ] A new thing on the board, with a place and a lesson: the voodoo doll
+- [ ] Another one, with a place and a lesson: the totem that changes sides
+- [ ] Plans and laws with them
+- [ ] Puzzles with them
+- [ ] Sounds of their own
+- [ ] New scenes
+- [ ] How long the AI thinks, and the balance of all six factions once more
+- [ ] `docs/STATUS.md` short again: what waits for the maintainer to try gets a file of its own
+
 **Exit:** does the maintainer want to play one more battle after each battle?
 
 ## Phase 6 – Story: a campaign for the Arena

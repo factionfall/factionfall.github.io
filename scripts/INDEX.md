@@ -28,7 +28,7 @@ documentation (`helpFrom`). Output stays small, errors go through `fail()`. Logi
 | `build/check-size.mjs` | Size budgets of `dist/` (ARCHITECTURE §12), limits in `lib/size.mjs` | `npm run size`, part of `npm run check` | ✅ |
 | `agent/weight.mjs` | Which modules make the built code large, per file; logic in `lib/weight.mjs`. Before making room in the code | `npm run weight -- [--top 20] [--only three]` | ✅ |
 | `build/check-offline.mjs` | Offline play, installability, update and Content Security Policy of the built game in a headless browser | `npm run build && npm run offline` | ✅ |
-| `build/check-browsers.mjs` | The built game in Firefox and WebKit, as a computer and as a phone: battle, AI, tournament, book, offline. Needs Playwright in a folder outside of the repository | `node scripts/build/check-browsers.mjs <folder>`, see `--help` | ✅ |
+| `build/check-browsers.mjs` | The built game in Firefox and WebKit, as a computer and as a phone (`--only webkit`): battle, AI, tournament, map of the campaign, book, offline. Needs Playwright in a folder outside of the repository | `node scripts/build/check-browsers.mjs <folder>`, see `--help` | ✅ |
 | `build/check-online.mjs` | Two headless browsers play a battle through the real server, with a restart in the middle, and change between games; needs Go | `npm run build && npm run online`, for changes to `server/` or `src/online*.ts` | ✅ |
 | `build/itch.mjs` | The built game as a ZIP for itch.io, checked in a frame of another page; uploads nothing; logic in `lib/zip.mjs` | `npm run build && npm run itch`, for each version that goes there | ✅ |
 | `build/icons.mjs` | PNG app icons from `public/icons/logo.svg` | `npm run icons`, after a change of the logo | ✅ |

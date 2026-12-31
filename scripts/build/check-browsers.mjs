@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // check-browsers – opens the built game in Firefox and WebKit (what Safari is made of), as a computer and as a phone: title, a battle by hand and
-// by the AI, the tournament, the book, and all of it again without a server. Reports errors and whether something is wider than the window.
+// by the AI, the tournament, the map of the campaign, the book, and all of it again without a server. Reports errors and whether something is wider than the window.
 //
-// Usage:   npm run build && node scripts/build/check-browsers.mjs <folder with playwright> [--shots tmp/browsers]
+// Usage:   npm run build && node scripts/build/check-browsers.mjs <folder with playwright> [--shots tmp/browsers] [--only webkit]
 //          Playwright is no part of this repository, because only this needs it. In any empty folder outside of it:
 //          npm init -y && npm i playwright && PLAYWRIGHT_BROWSERS_PATH=$PWD/bin npx playwright install firefox webkit
 // Example: node scripts/build/check-browsers.mjs ~/playwright
@@ -13,13 +13,14 @@ import { createServer } from "node:http";
 import { createRequire } from "node:module";
 import { extname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
+import { onTheMap } from "../lib/campaign-map.mjs";
 import { fail, helpFrom, repoRoot } from "../lib/cli.mjs";
 import { listFiles } from "../lib/sw.mjs";
 
 helpFrom(import.meta.url);
 const { values, positionals } = parseArgs({
   allowPositionals: true,
-  options: { shots: { type: "string", default: "tmp/browsers" } },
+  options: { shots: { type: "string", default: "tmp/browsers" }, only: { type: "string", default: "" } },
 });
 const site = join(repoRoot, "dist");
 if (!existsSync(join(site, "sw.js"))) fail("dist/sw.js is missing: npm run build");
@@ -121,6 +122,19 @@ async function tour(name, type, options) {
       await go("&ladder=tournament");
       await until(`Boolean(document.querySelector(".setup-screen, .camp-header"))`);
     });
+    await step("campaign-map", async () => {
+      await page.evaluate((state) => localStorage.setItem("factionfall-campaign", state), onTheMap);
+      await page.goto("about:blank");
+      await page.goto(`${host.url}#story=arena&campaign=old-treaty`);
+      await until(`Boolean(document.querySelector(".talk-screen"))`);
+      await page.getByRole("button", { name: "Skip" }).click();
+      await until(`Boolean(document.querySelector(".realm-map .near"))`);
+      await page.locator(".realm-map .near").nth(4).click({ timeout: 5000 });
+      await page.getByRole("button", { name: "End round" }).click();
+      await until(`document.querySelector(".realm-goal progress")?.value === 1`);
+      const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      if (wide > 0) throw new Error(`${wide} pixels wider than the window`);
+    });
     await step("book", async () => {
       await go("&book=");
       await until(`document.querySelectorAll(".city-cards > *").length > 20`);
@@ -147,7 +161,7 @@ const tours = [
   ["firefox-phone", firefox, phone],
   ["webkit", webkit, desk],
   ["webkit-phone", webkit, devices["iPhone 14"]],
-];
+].filter(([name]) => name.startsWith(values.only));
 const said = await Promise.all(
   tours.map((one) => tour(...one).catch(({ message }) => [`✗ stopped: ${message.slice(0, 600)}`])),
 );

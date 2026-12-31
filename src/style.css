@@ -1816,7 +1816,24 @@ select {
   width: 100%;
   height: 0.4rem;
   margin-top: 0.25rem;
-  accent-color: var(--accent);
+  border: 0;
+  border-radius: 0.2rem;
+  background: #fff3;
+  overflow: hidden;
+  appearance: none;
+}
+
+/* Safari's own bar is white and looks full from the beginning */
+.realm-goal progress::-webkit-progress-bar {
+  background: none;
+}
+
+.realm-goal progress::-webkit-progress-value {
+  background: var(--accent);
+}
+
+.realm-goal progress::-moz-progress-bar {
+  background: var(--accent);
 }
 
 .realm-purse {
@@ -2042,5 +2059,27 @@ select {
 
   .realm-top {
     grid-column: 1 / -1;
+  }
+}
+
+/* A phone on its side has no height to give away: one row, and the rest for the map */
+@media (min-aspect-ratio: 1 / 1) and (max-height: 26rem) {
+  .realm-top {
+    flex-wrap: nowrap;
+  }
+
+  .realm-top > .button {
+    flex-shrink: 0;
+  }
+
+  .realm-goal {
+    flex-basis: 0;
+    font-size: 0.875rem;
+  }
+
+  .realm-purse {
+    flex-shrink: 0;
+    gap: 0.625rem;
+    font-size: 0.875rem;
   }
 }

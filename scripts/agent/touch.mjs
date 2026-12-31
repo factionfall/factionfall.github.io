@@ -10,6 +10,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { parseArgs } from "node:util";
 import { createServer } from "vite";
 import { withPage } from "../lib/browser.mjs";
+import { onTheMap } from "../lib/campaign-map.mjs";
 import { fail, helpFrom, repoRoot } from "../lib/cli.mjs";
 
 helpFrom(import.meta.url);
@@ -22,7 +23,7 @@ const { values } = parseArgs({
   },
 });
 
-/** Address, then buttons to press. A screen without its button is reported, not skipped. */
+/** Address, then buttons to press, or "+name=value" to keep a setting and load the page anew. A screen without its button is reported, not skipped. */
 const SCREENS = {
   title: [""],
   tournament: ["#story=arena"],
@@ -34,6 +35,8 @@ const SCREENS = {
   campaign: ["#story=arena&campaign=old-treaty"],
   talk: ["#story=arena&campaign=old-treaty", "Geschichte beginnen"],
   fire: ["#story=arena&campaign=old-treaty", "Geschichte beginnen", "Überspringen", "☰", "Ins Lager"],
+  realm: ["#story=arena&campaign=old-treaty", `+campaign=${onTheMap}`, "Überspringen"],
+  settlement: ["#story=arena&campaign=old-treaty", `+campaign=${onTheMap}`, "Überspringen", "Brunnstadt"],
   practice: ["#story=arena&practice="],
   puzzles: ["#story=arena&puzzles="],
   book: ["#story=arena&book="],
@@ -78,12 +81,28 @@ const findings = (least) => `(() => {
       for (let on = one.parentElement; on; on = on.parentElement) scrolls ||= /auto|scroll/.test(getComputedStyle(on).overflowX) && on.scrollWidth > on.clientWidth;
       if (!scrolls) found.push(what + ": sticks out at the side");
     }
-    if (one.matches("button, a") && one.scrollWidth > one.clientWidth + 1) found.push(what + ": text cut off");
-    const [x, y] = [(left + right) / 2, (up + bottom) / 2];
-    if (x > 0 && y > 0 && x < wide && y < high) {
-      const over = document.elementFromPoint(x, y);
-      if (over && !one.contains(over) && !over.contains(one)) found.push(what + ": under " + over.tagName.toLowerCase() + "." + over.className);
+    // A picture with a number at its corner has no text to cut off
+    const words = [...one.childNodes].some((node) => node.nodeType === 3 && node.data.trim());
+    if (one.matches("button, a") && (words || !one.getAttribute("aria-label")) && one.scrollWidth > one.clientWidth + 1) found.push(what + ": text cut off");
+    // Scrolled out of its box it is out of sight, not under something
+    const [middle, centre] = [(left + right) / 2, (up + bottom) / 2];
+    let hidden = false;
+    for (let on = one.parentElement; on; on = on.parentElement) {
+      if (!/auto|scroll/.test(getComputedStyle(on).overflow)) continue;
+      const box = on.getBoundingClientRect();
+      hidden ||= middle < box.left || middle > box.right || centre < box.top || centre > box.bottom;
     }
+    if (hidden) continue;
+    // Something may lie on a part of it, as somebody who stands on a settlement: most of it has to be free
+    const spots = [[0.5, 0.5], [0.2, 0.2], [0.8, 0.2], [0.2, 0.8], [0.8, 0.8]]
+      .map(([a, b]) => [left + a * width, up + b * height])
+      .filter(([x, y]) => x > 0 && y > 0 && x < wide && y < high);
+    const covers = spots
+      .map(([x, y]) => document.elementFromPoint(x, y))
+      // An open menu lies over the battle on purpose
+      .filter((over) => over && (one.closest(".menu-items") || !over.closest(".menu-items")))
+      .filter((over) => !one.contains(over) && !over.contains(one));
+    if (covers.length > spots.length / 2) found.push(what + ": under " + covers[0].tagName.toLowerCase() + "." + covers[0].className);
   }
   // A whole grid of the same kind counts once
   const kinds = new Map();
@@ -101,10 +120,12 @@ const server = await createServer({
 });
 await server.listen();
 const base = `http://127.0.0.1:${server.httpServer.address().port}/`;
+/** Browsers at the same time. More of them only wait for each other. */
+const PAGES = 6;
 const seen = new Map();
 const problems = [];
 
-async function walk({ send, evaluate, until }, size) {
+async function walk({ send, evaluate, until }, size, screens) {
   const [width, height] = size.split("x").map(Number);
   await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: true });
   await send("Emulation.setTouchEmulationEnabled", { enabled: true });
@@ -115,18 +136,31 @@ async function walk({ send, evaluate, until }, size) {
       localStorage.setItem("factionfall-prelude", '{"left":9,"seen":[]}');
     }`,
   });
-  for (const [name, [address, ...steps]] of wanted) {
+  const open = async (address) => {
+    // Only another hash would keep the page and what is open on it
+    await send("Page.navigate", { url: "about:blank" });
+    await send("Page.navigate", { url: base + address });
+    await until(`Boolean(document.querySelector("#app > *") && !document.querySelector("#app[aria-busy]"))`);
+    await sleep(400);
+  };
+  for (const [name, [address, ...steps]] of screens) {
     if (address !== null) {
-      // Only another hash would keep the page and what is open on it
-      await send("Page.navigate", { url: "about:blank" });
-      await send("Page.navigate", { url: base + address });
-      await until(
-        `Boolean(document.querySelector("#app > *") && !document.querySelector("#app[aria-busy]"))`,
-      );
-      await sleep(400);
+      // Nothing of the screen before, as a story that has begun
+      await send("Storage.clearDataForOrigin", { origin: base.slice(0, -1), storageTypes: "local_storage" });
+      await open(address);
     }
     for (const step of steps) {
-      await until(press(step));
+      const [, setting, value] = /^\+(\w+)=(.*)$/.exec(step) ?? [];
+      if (setting) {
+        await evaluate(`localStorage.setItem("factionfall-${setting}", ${JSON.stringify(value)})`);
+        await open(address);
+        continue;
+      }
+      // A button that is not there is said at once, by name
+      const missing = sleep(12_000, null, { ref: false }).then(() => {
+        throw new Error(`${name} (${size}): no button “${step}”`);
+      });
+      await Promise.race([until(press(step)), missing]);
       await sleep(900);
     }
     for (const finding of await evaluate(findings(Number(values.least)))) {
@@ -145,9 +179,23 @@ async function walk({ send, evaluate, until }, size) {
 }
 
 try {
-  const runs = values.sizes
-    .split(",")
-    .map((size) => withPage((page) => walk(page, size), { timeout: 60_000 }));
+  // Drawing a battle without a graphics card takes as long as six other screens: small parts, a few at a time.
+  // A screen without an address needs the one before it
+  const parts = [];
+  for (const screen of wanted) {
+    const last = parts.at(-1);
+    if (last && (screen[1][0] === null || last.length < 3)) last.push(screen);
+    else parts.push([screen]);
+  }
+  const jobs = parts.flatMap((screens) => values.sizes.split(",").map((size) => ({ size, screens })));
+  const runs = Array.from({ length: PAGES }, async () => {
+    const said = [];
+    for (let job = jobs.shift(); job; job = jobs.shift()) {
+      const { size, screens } = job;
+      said.push(...(await withPage((page) => walk(page, size, screens), { timeout: 60_000 })));
+    }
+    return said;
+  });
   for (const run of await Promise.all(runs)) problems.push(...run);
 } catch (error) {
   problems.push(error.message);
