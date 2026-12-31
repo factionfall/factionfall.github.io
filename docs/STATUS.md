@@ -1,5 +1,5 @@
 # Status – Einstieg für jede Session
-Stand: 2026-12-31 · veröffentlicht: 1.26.0. **1.27.0 ist fertig, geprüft und committet, aber nicht veröffentlicht** (siehe „Wartet auf den Maintainer“). Was jede Version gebracht hat: `CHANGELOG.de.md`.
+Stand: 2026-12-31 · Version 1.27.0. Was jede Version gebracht hat: `CHANGELOG.de.md`.
 Wird je Session **ersetzt** (≤ 30 kurze Zeilen). „weiter“ = erstes Paket unten (Einzelheiten: ROADMAP), das nicht auf den Maintainer wartet.
 ## Wo wir stehen
 - **Arena** (Turnier, Ligen, freie Kämpfe, Rätsel, Übungen, Ansturm) ist fertig und veröffentlicht, in 1.27.0 mit Springteufel und Sündenbock (D187).
@@ -11,7 +11,6 @@ Wird je Session **ersetzt** (≤ 30 kurze Zeilen). „weiter“ = erstes Paket u
 2. **Bekannter werden (ROADMAP R4c), wartet auf den Maintainer:** Konto bei itch.io, Google/Bing, Show HN (`tmp/bekannter-werden.md`, nicht im Repo). Paket: `npm run build && npm run itch`. Nachsehen, ob jemand geantwortet hat: Trilarion/opensourcegames Issue 542, bobeff/open-source-games PR 201.
 3. **Sonst ist nichts offen, was ohne den Maintainer geht.** Bei „weiter“ eine gemischte Zehn wie in ROADMAP Phase 5b („Another mixed ten“) vorschlagen oder nach einem Thema fragen.
 ## Wartet auf den Maintainer
-- **Freigabe für das Release 1.27.0:** Der Auto-Modus hat es zweimal blockiert (Commit, Tag, Push von `main`). Changelog steht, danach Skill `release`. Die PRs 1 und 2 von Dependabot sind lokal übernommen und schließen sich danach.
 - Ausprobieren: `docs/PLAYTEST.md`, die neuesten Fragen zuerst. Am wichtigsten: ob die Karte in Akt II von selbst verständlich ist, und ob die Banditen Spaß machen oder zu leicht sind.
 - Thema der zweiten Story (ARCHITECTURE §16), nötig in Phase 5.
 ## Hinweise
