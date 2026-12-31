@@ -5,6 +5,7 @@ import { cheers, does, drops, falls, getsUp, OUT, type Rest, run, stamps, unit, 
 import { circusSkits } from "./skitsCircus.ts";
 import { moreSkits } from "./skitsMore.ts";
 import { thingSkits } from "./skitsThings.ts";
+import { toySkits } from "./skitsToys.ts";
 import { winterSkits } from "./skitsWinter.ts";
 
 // Whoever hunts is hunted next, and the smallest one is the last
@@ -334,5 +335,6 @@ export const skits: SkitsLook = {
     ...thingSkits,
     ...winterSkits,
     ...circusSkits,
+    ...toySkits,
   ],
 };

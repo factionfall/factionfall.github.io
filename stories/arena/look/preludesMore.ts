@@ -2,6 +2,7 @@
 import type { PreludeDef } from "../../../src/story/skit.ts";
 import { becomes, cheers, cloud, does, falls, getsUp, OUT, run, unit, walk } from "./skitCues.ts";
 import { circusPreludes } from "./skitsCircus.ts";
+import { toyPreludes } from "./skitsToys.ts";
 
 // Three minutes, not one second more
 const softBoiled: PreludeDef = {
@@ -255,4 +256,5 @@ export const morePreludes: readonly PreludeDef[] = [
   campFire,
   downhill,
   ...circusPreludes,
+  ...toyPreludes,
 ];
