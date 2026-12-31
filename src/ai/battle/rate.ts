@@ -1,4 +1,5 @@
 // How good a battle looks for one side: health, threat, position (ARCHITECTURE §6). Integers only.
+import { breathHarm } from "../../core/battle/doze.ts";
 import { fervourOf } from "../../core/battle/fervour.ts";
 import { blastHarm, burningDown } from "../../core/battle/fuse.ts";
 import { balanceOf, type Circle, circlesOf, leaderOf } from "../../core/battle/goal.ts";
@@ -80,6 +81,8 @@ const PRESSED = 4;
 const POINT = 500;
 /** Percent of the harm that is about to come at the end of the round, for whoever can still get away from it. */
 const ESCAPES = 40;
+/** Percent of what a sleeper would do that the next noise wakes: either side can be the one that makes it. */
+const DREADS = 50;
 /** One point of health or shield of a captain, or of whoever is escorted, on top of what it is worth anyway. */
 const CAPTAIN = 15;
 /** Could rout one of them with its next turn. */
@@ -125,7 +128,11 @@ export function rate(rules: Rules, distances: Distances, battle: BattleState, si
       announced(squad, Math.max(tossHarm(rules, battle, squad, speedOf), feared.get(squad.id) ?? 0)) -
       announced(
         squad,
-        (harms.get(hexKey(squad.hex)) ?? 0) + blownBy(gust, squad) + aimedAt(squad) + blownUp(squad),
+        (harms.get(hexKey(squad.hex)) ?? 0) +
+          blownBy(gust, squad) +
+          aimedAt(squad) +
+          blownUp(squad) +
+          Math.floor((breathHarm(rules, battle, squad) * DREADS) / 100),
       ) -
       sinking(squad) +
       (isVital(battle, squad) ? CAPTAIN * (squad.health + squad.shield) : 0);

@@ -322,6 +322,9 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
       // It is the thing that is heard, not whoever has touched it
       add("cast", IMPACT / 2, null, event.hex, undefined, event.obstacle);
       return;
+    case "sleeperStirred":
+      add(event.hexes.length > 0 ? "burst" : "cast", IMPACT / 2, null, event.hex, undefined, event.obstacle);
+      return;
     case "stonesFell":
       // One after the other, as they would come
       for (const [index, hex] of spread(event.hexes, 4).entries())

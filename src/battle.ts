@@ -8,6 +8,7 @@ import { reportEntries } from "./battleReport.ts";
 import { legalCommands } from "./core/apply.ts";
 import { ringAt } from "./core/battle/closing.ts";
 import { driftOf } from "./core/battle/current.ts";
+import { breathAt } from "./core/battle/doze.ts";
 import { dropsAt, harmAt, mendAt } from "./core/battle/effects.ts";
 import { type Foreseen, foresee } from "./core/battle/foresee.ts";
 import { blownUpAt } from "./core/battle/fuse.ts";
@@ -229,6 +230,7 @@ export function openBattle(
             ...ringAt(story, battle, battle.round + 1),
             ...strikesAt(battle, battle.round),
             ...blownUpAt(story, battle),
+            ...breathAt(story, battle),
             ...spoutingAt(story, battle),
             ...raysOf(story, battle).flatMap(({ way }) => way),
             ...omensOf(story, battle).flatMap(({ hexes }) => hexes),

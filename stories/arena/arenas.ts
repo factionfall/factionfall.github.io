@@ -791,6 +791,30 @@ export const boards = [
       { obstacle: "crates", count: [1, 1], columns: [4, 6] },
     ],
   },
+  // Small ones for everybody: whoever has a turn to spare makes one bigger, and whoever comes first uses it
+  {
+    id: "snowball-field",
+    ...{ columns: 14, rows: 10, ground: "snow" },
+    features: [
+      { obstacle: "snowball", count: [2, 2], columns: [3, 5] },
+      { obstacle: "snowball-large", count: [1, 1], columns: [5, 6] },
+      { terrain: "drifts", count: [1, 1], size: [2, 3], columns: [3, 6] },
+      { terrain: "ice", count: [1, 1], size: [2, 4], columns: [4, 6] },
+      { obstacle: "wall", count: [1, 1], size: [1, 2], columns: [3, 6], upright: true },
+    ],
+  },
+  // Two of them, and the fight has to go somewhere between them
+  {
+    id: "dragon-den",
+    ...{ columns: 14, rows: 10, ground: "ash" },
+    features: [
+      { obstacle: "dragon-asleep", count: [1, 1], columns: [5, 6] },
+      { terrain: "cinders", count: [1, 1], size: [2, 3], columns: [3, 6] },
+      { terrain: "flagstone", height: 1, count: [1, 1], size: [2, 4], columns: [3, 5] },
+      { obstacle: "crates", count: [1, 1], columns: [3, 5] },
+      { obstacle: "wall", count: [1, 1], size: [1, 2], columns: [3, 5], upright: true },
+    ],
+  },
   // Win it first, then keep the others away from it
   {
     id: "totem-vale",
@@ -1514,6 +1538,8 @@ export const ladder = {
       "bomb-works",
       "doll-house",
       "totem-vale",
+      "snowball-field",
+      "dragon-den",
       "dungeon",
       "moor",
       "arsenal",
@@ -1641,6 +1667,8 @@ export const ladder = {
           "bomb-works",
           "doll-house",
           "totem-vale",
+          "snowball-field",
+          "dragon-den",
           "portals",
           "rapids",
           "clockwork",
@@ -1796,6 +1824,8 @@ export const ladder = {
         "bomb-works",
         "doll-house",
         "totem-vale",
+        "snowball-field",
+        "dragon-den",
         "columns",
         "heights",
         "throne-court",

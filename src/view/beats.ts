@@ -154,6 +154,9 @@ export function timeAt({ duration, hold }: Beat, passed: number): number {
 export const passedAt = ({ duration, hold }: Beat, time: number): number =>
   time * duration + (time > IMPACT ? hold : 0);
 
+const isBreath = (lead: BattleEvent | undefined): boolean =>
+  lead?.type === "sleeperStirred" && lead.hexes.length > 0;
+
 /** Hits everybody in its area in the same moment. */
 export const isBlast = (lead: BattleEvent | undefined): boolean =>
   lead?.type === "areaStruck" ||
@@ -161,6 +164,7 @@ export const isBlast = (lead: BattleEvent | undefined): boolean =>
   lead?.type === "obstacleToppled" ||
   lead?.type === "obstacleRammed" ||
   lead?.type === "omenFell" ||
+  isBreath(lead) ||
   lead?.type === "engineFired";
 
 /** What ground can do for whoever rests on it. */
@@ -242,6 +246,8 @@ function durationOf(event: BattleEvent): number {
     case "obstacleToppled":
     case "ringSpun":
       return TOPPLE;
+    case "sleeperStirred":
+      return isBreath(event) ? BLAST : DEED;
     case "squadBounced":
     case "squadTossed":
       return Math.max(DEED, PER_STEP * distance(event.from, event.to));
@@ -458,6 +464,10 @@ export function frameOf(beat: Beat, time: number): Frame {
         area.push(...event.hexes);
         if (landed)
           for (const hex of spread(event.hexes, STONES)) bursts.push({ at: placeOf(hex), part: since });
+        break;
+      case "sleeperStirred":
+        area.push(event.hex, ...event.hexes);
+        if (landed && isBreath(event)) bursts.push({ at: placeOf(event.hex), part: since });
         break;
       case "groundGave":
         area.push(event.hex);

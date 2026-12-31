@@ -204,6 +204,8 @@ export type BattleEvent =
       readonly obstacle: string;
       readonly path: readonly Hex[];
       readonly lost: boolean;
+      /** What it is from now on, if that is something else: it has grown. */
+      readonly leaves?: string;
     }
   /** After `obstacleRolled`: what it has hit at full speed. Like `areaStruck`, it comes before the hits. */
   | {
@@ -483,6 +485,14 @@ export type BattleEvent =
       readonly leaves: string;
       readonly side: Side;
     }
+  /** Woken by noise. From now on it is `leaves`. `hexes`: what its breath reaches, before the hits, or empty if it only stirs. */
+  | {
+      readonly type: "sleeperStirred";
+      readonly obstacle: string;
+      readonly hex: Hex;
+      readonly leaves: string;
+      readonly hexes: readonly Hex[];
+    }
   /** Burnt down. Comes after `roundStarted`. */
   | { readonly type: "firesOut"; readonly hexes: readonly Hex[] }
   /** The edge of the board has become dangerous. Comes after `roundStarted`. */
@@ -521,7 +531,7 @@ export type BattleEvent =
   | {
       readonly type: "squadHarmed";
       readonly squad: SquadId;
-      /** Null: by the fire on it, or by the obstacle `by`: its beam, its blast when a fuse has burnt down, or its needle. */
+      /** Null: by the fire on it, or by the obstacle `by`: its beam, its blast when a fuse has burnt down, its needle, or its breath. */
       readonly terrain: string | null;
       readonly by?: string;
       readonly damage: number;

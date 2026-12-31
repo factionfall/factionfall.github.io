@@ -127,6 +127,28 @@ export const obstacles = [
   { id: "oil-keg", roll: 4, blast: { radius: 1, attack: 0, to: "oil" } },
   // Less than a blow from close by, half as much again as one from five hexes away. It stays, so both sides want it on their side
   { id: "boulder", roll: 5, rams: { attack: 5, gains: 3, force: 1 } },
+  // Less than a boulder as long as it is small, more once it has been rolled twice, and then it is gone. Whoever makes it bigger spends
+  // a turn on it and leaves it closer to the others
+  {
+    ...{ id: "snowball", roll: 4, breaks: true },
+    ...{ rams: { attack: 5, gains: 1, force: 1 }, swells: { into: "snowball-large" } },
+  },
+  {
+    ...{ id: "snowball-large", roll: 5, breaks: true },
+    ...{ rams: { attack: 9, gains: 2, force: 1 }, swells: { into: "snowball-giant" } },
+  },
+  {
+    ...{ id: "snowball-giant", roll: 6, breaks: true },
+    ...{ rams: { attack: 13, gains: 2, force: 2 }, swells: {} },
+  },
+  // As much as a weak keg, but as wide as a bomb. Nobody can put it out or push it away: what counts is whose hit is the third one, and
+  // archers can do that from outside
+  { id: "dragon-asleep", dozes: { radius: 2, leaves: "dragon-restless" } },
+  { id: "dragon-restless", dozes: { radius: 2, leaves: "dragon-waking" } },
+  {
+    id: "dragon-waking",
+    dozes: { radius: 2, leaves: "dragon-asleep", breath: { attack: 12, burn: { harm: 5, rounds: 1 } } },
+  },
   { id: "wall", shelter: 50 },
   // All that is made of wood burns down, and whoever stands beside it has to leave
   { id: "palisade", shelter: 50, burns: { harm: 5, rounds: 1 } },

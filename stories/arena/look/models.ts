@@ -635,6 +635,97 @@ function doll(needles: 1 | 2): ThingDef {
   };
 }
 
+/** The larger, the more has stuck to it on the way. */
+function snowball(size: 1 | 2 | 3): ThingDef {
+  const wide = [0.46, 0.64, 0.88][size - 1] ?? 0.46;
+  const lump = (paint: Colour, at: Vec, part: number) => ({
+    ...{ shape: "ball" as const, bone: "", paint },
+    ...{ at: [at[0] * wide, wide + at[1] * wide, at[2] * wide] as const },
+    size: [part * wide, part * wide, part * wide] as const,
+  });
+  const twig = (from: Vec, to: Vec) => ({
+    ...{ shape: "limb" as const, bone: "", paint: "#6c4a2c" as const, width: [0.05, 0.02] as const },
+    ...{ from: [from[0] * wide, wide + from[1] * wide, from[2] * wide] as const },
+    to: [to[0] * wide, wide + to[1] * wide, to[2] * wide] as const,
+  });
+  return {
+    ...{ shines: true, turn: 0 },
+    extra: [
+      lump("#dbe9fb", [0, 0, 0], 1),
+      lump("#ffffff", [-0.45, 0.5, 0.4], 0.45),
+      lump("#9dbbe4", [0.5, -0.3, 0.5], 0.52),
+      lump("#b8d0f0", [0.35, 0.6, -0.3], 0.5),
+      ...(size > 1
+        ? [twig([0.5, 0.4, 0.6], [1.05, 0.95, 0.8]), lump("#6c7484", [-0.5, -0.1, 0.8], 0.16)]
+        : []),
+      ...(size > 2
+        ? [
+            twig([-0.7, 0.3, 0.4], [-1.15, 0.75, 0.5]),
+            lump("#6c7484", [0.15, 0.25, 0.96], 0.12),
+            lump("#5c8c4c", [0.6, 0.1, 0.72], 0.16),
+          ]
+        : []),
+    ],
+  };
+}
+
+/** Curled up like a cat, its head on its paws. The more awake it is, the higher its head and the wider its eyes. */
+function dragon(awake: 0 | 1 | 2): ThingDef {
+  const [skin, dark, belly] = ["#2f8c5c", "#1f5c48", "#e8c878"] as const;
+  const lift = awake * 0.14;
+  const ball = (paint: Colour, at: Vec, size: Vec) => ({ shape: "ball", bone: "", paint, at, size }) as const;
+  const limb = (paint: Colour, from: Vec, to: Vec, width: readonly [number, number]) =>
+    ({ shape: "limb", bone: "", paint, from, to, width }) as const;
+  const eye = (way: -1 | 1, open: boolean) =>
+    open
+      ? [
+          ball("#ffd23c", [way * 0.17, 0.5 + lift, 0.74], [0.1, 0.11, 0.07]),
+          ball("#241408", [way * 0.17, 0.5 + lift, 0.8], [0.03, 0.09, 0.03]),
+        ]
+      : [limb("#143c30", [way * 0.08, 0.5 + lift, 0.79], [way * 0.26, 0.48 + lift, 0.74], [0.03, 0.03])];
+  return {
+    ...{ shines: true, turn: 0 },
+    extra: [
+      ball(skin, [0, 0.42, -0.18], [0.72, 0.46, 0.54]),
+      ball(belly, [0, 0.26, 0.12], [0.5, 0.24, 0.34]),
+      // The tail around it
+      limb(skin, [0.55, 0.22, -0.4], [0.9, 0.16, 0.1], [0.2, 0.15]),
+      limb(skin, [0.9, 0.16, 0.1], [0.62, 0.13, 0.62], [0.15, 0.1]),
+      ball("#e06a3c", [0.52, 0.16, 0.7], [0.15, 0.08, 0.13]),
+      // Along its back
+      ...[-0.5, -0.25, 0, 0.25, 0.5].map((x) =>
+        limb(
+          "#e06a3c",
+          [x, 0.78 - Math.abs(x) * 0.3, -0.2],
+          [x, 1.06 - Math.abs(x) * 0.5, -0.28],
+          [0.1, 0.02],
+        ),
+      ),
+      // Folded wings, a little open once it is about to get up
+      ...[-1, 1].map((way) =>
+        limb(dark, [way * 0.3, 0.78, -0.1], [way * (0.86 + lift), 0.5 + 2 * lift, -0.42], [0.2, 0.06]),
+      ),
+      limb(skin, [0, 0.4, 0.1], [0, 0.4 + lift, 0.5], [0.26, 0.24]),
+      ball(skin, [0, 0.42 + lift, 0.56], [0.32, 0.25, 0.28]),
+      ball(skin, [0, 0.32 + lift, 0.82], [0.22, 0.15, 0.2]),
+      ...[-1, 1].flatMap((way) => [
+        ball("#143c30", [way * 0.09, 0.38 + lift, 0.99], [0.035, 0.03, 0.03]),
+        limb(belly, [way * 0.18, 0.62 + lift, 0.46], [way * 0.34, 0.92 + lift, 0.24], [0.07, 0.02]),
+        ball(dark, [way * 0.34, 0.1, 0.62], [0.17, 0.1, 0.2]),
+      ]),
+      ...eye(-1, awake === 2),
+      ...eye(1, awake >= 1),
+      // Hot already
+      ...(awake === 2
+        ? [
+            ball("#ff8a3c", [-0.12, 0.42 + lift, 1.12], [0.07, 0.07, 0.07]),
+            ball("#ffc85c", [0.12, 0.5 + lift, 1.14], [0.06, 0.06, 0.06]),
+          ]
+        : []),
+    ],
+  };
+}
+
 /** Two faces on top of each other, and wings. Round for whoever begins on the left, square for the others, as their feet are. */
 function totem(side: "attacker" | "defender" | null): ThingDef {
   const [wood, face, glow] = {
@@ -1179,6 +1270,8 @@ export const models: ModelsLook = {
     bomb: bomb(false),
     "bomb-lit": bomb(true),
     ...{ "voodoo-doll": doll(2), "voodoo-doll-worn": doll(1) },
+    ...{ snowball: snowball(1), "snowball-large": snowball(2), "snowball-giant": snowball(3) },
+    ...{ "dragon-asleep": dragon(0), "dragon-restless": dragon(1), "dragon-waking": dragon(2) },
     ...{ totem: totem(null), "totem-left": totem("attacker"), "totem-right": totem("defender") },
     // Two halves that belong together and stand the wrong way round: one is teal below, the other above
     "swap-stone": {

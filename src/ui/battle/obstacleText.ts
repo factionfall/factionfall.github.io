@@ -1,4 +1,5 @@
 // What an obstacle is good for, in words: beside the board and in the book of rules.
+import { blowsUntil } from "../../core/battle/doze.ts";
 import { blowsLeft } from "../../core/battle/hew.ts";
 import { obstacleDef, terrainDef } from "../../core/rules.ts";
 import { storyText, t } from "../../i18n/i18n.ts";
@@ -39,6 +40,8 @@ export function obstacleFacts(story: StoryPack, id: string, freed: string | null
     swaps,
     pricks,
     serves,
+    swells,
+    dozes,
   } = obstacleDef(story, id);
   const nameOf = (terrain: string) => storyText(story.texts, `terrain.${terrain}`);
   const known = [
@@ -47,6 +50,8 @@ export function obstacleFacts(story: StoryPack, id: string, freed: string | null
     ...(rams
       ? [t("obstacle.rams", { attack: rams.attack + rams.gains, gains: rams.gains, hexes: rams.force })]
       : []),
+    ...(swells ? [t(swells.into ? "obstacle.swells" : "obstacle.swollen")] : []),
+    ...(dozes ? [t("obstacle.dozes", { hexes: dozes.radius, blows: blowsUntil(story, id) })] : []),
     ...(blast?.attack && !fuse ? [t("obstacle.blast", { attack: blast.attack, radius: blast.radius })] : []),
     ...(blast?.shocks ? [t("obstacle.shocks")] : []),
     ...(blast?.to

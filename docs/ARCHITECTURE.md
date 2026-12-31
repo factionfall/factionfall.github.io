@@ -640,6 +640,7 @@ New decision = new line. Reversed ones stay and point to their replacement.
 | D176 | An act of a campaign can be a map with settlements (`ActDef.realm`, `src/core/realm/`): data of the campaign, kept with it in the setting `campaign`, with a screen of HTML and SVG. The world map that is switched off (D83) stays off. Budget for code raised to 365 KB | The maintainer wanted to build, explore and hire towards a goal. The world map has rivals with an AI, fog per faction and heroes: far more than twenty rounds need, and none of it may change for saves of old games |
 | D177 | A campaign that stands in an act with a map but has none kept begins that act anew; whoever is past it goes on (`readCampaign`). The six visits kept their ids, the tournament of the third act is gone | Half an act of the old kind cannot be turned into a map with armies and buildings, and nobody loses the first act |
 | D178 | A totem is three obstacles, one for nobody and one for each side (`serves.side`), and a doll with one needle less is another obstacle as well (`leaves`) | As D172: no new value in a save. A story can let each of them look different, so nobody has to remember whose it is |
+| D179 | How big a snowball is and how lightly a dragon sleeps are obstacles of their own (`swells.into`, `dozes.leaves`). A sleeper counts from the events of a command (`stir()` in `nextTurn()`), once for each turn | As D172 and D178: no new value in a save. From the events, because then no kind of blow can be forgotten, also none that comes later |
 
 ## 16. Open questions for the maintainer
 

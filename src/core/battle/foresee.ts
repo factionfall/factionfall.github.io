@@ -118,6 +118,7 @@ function keyOf(event: BattleEvent): string {
     case "fuseLit":
     case "dollPricked":
     case "totemTurned":
+    case "sleeperStirred":
       return `${event.type} ${hexKey(event.hex)}`;
     case "snowSlid":
       return `${event.type} ${event.changed[0] ? hexKey(event.changed[0].hex) : ""}`;

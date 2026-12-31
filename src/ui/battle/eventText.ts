@@ -39,6 +39,10 @@ export function eventText(
         target: name(event.target),
         obstacle: obstacle(event.obstacle),
       });
+    case "sleeperStirred":
+      return t(event.hexes.length > 0 ? "event.sleeperWoke" : "event.sleeperStirred", {
+        obstacle: obstacle(event.obstacle),
+      });
     case "totemTurned":
       return t("event.totemTurned", { squad: name(event.squad), obstacle: obstacle(event.obstacle) });
     case "squadsSwapped":
@@ -146,6 +150,7 @@ export function eventText(
       return t("event.areaStruck", { squad: name(event.squad), hexes: event.hexes.length });
     case "obstacleRolled": {
       const values = { obstacle: obstacle(event.obstacle), steps: event.path.length - 1 };
+      if (event.leaves !== undefined) return t("event.obstacleGrew", values);
       return t(event.lost ? "event.obstacleLost" : "event.obstacleRolled", values);
     }
     case "obstacleToppled":

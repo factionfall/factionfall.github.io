@@ -92,6 +92,12 @@ export const en = {
   "obstacle.swap-stone": "Trading stone",
   "obstacle.voodoo-doll": "Voodoo doll",
   "obstacle.voodoo-doll-worn": "Pricked voodoo doll",
+  "obstacle.snowball": "Small snowball",
+  "obstacle.snowball-large": "Large snowball",
+  "obstacle.snowball-giant": "Giant snowball",
+  "obstacle.dragon-asleep": "Sleeping dragon",
+  "obstacle.dragon-restless": "Restless dragon",
+  "obstacle.dragon-waking": "Blinking dragon",
   "obstacle.totem": "Totem",
   "obstacle.totem-left": "Round totem",
   "obstacle.totem-right": "Square totem",
@@ -209,6 +215,8 @@ export const en = {
   "map.hall-of-hours": "The hall of hours",
   "map.swap-meet": "The swap meet",
   "map.doll-house": "The doll's house",
+  "map.snowball-field": "The snowball field",
+  "map.dragon-den": "The dragon's den",
   "map.totem-vale": "The vale of totems",
   "map.bomb-works": "The bomb workshop",
   "map.coliseum": "Coliseum",
@@ -299,6 +307,8 @@ export const en = {
   "map.drill-hours": "The hourglass",
   "map.drill-swap": "Over the abyss",
   "map.drill-doll": "At the brink",
+  "map.drill-snowball": "Plenty of room to roll",
+  "map.drill-dragon": "A dragon in the way",
   "map.drill-totem": "The pole in the middle",
   "map.drill-bomb": "The burning fuse",
   "map.drill-cage": "The dungeon yard",
@@ -404,6 +414,12 @@ export const en = {
   "battle.pinpoint": "Pins and needles",
   "battle.pinpoint.lesson":
     "There is no way across the chasm, but two dolls are waiting. Whoever is nearest to a doll besides you feels the needle. So keep your own people further away than the archers over there, put one of them beside the doll and tap it.",
+  "battle.snowball-fight": "Snowball fight",
+  "battle.snowball-fight.lesson":
+    "Kick a snowball while the orcs are still far away: if it hits nothing, it grows, twice even. Then go after it and kick it at the orcs. It falls apart on whoever it hits. Do not leave a large one where they get to it first.",
+  "battle.sleeping-dragon": "Let sleeping dragons lie",
+  "battle.sleeping-dragon.lesson":
+    "A dragon sleeps right among the demons. Every hit up to two hexes beside it disturbs it, and at the third it breathes fire on everybody there, friend and foe. So let your crossbows shoot, and keep your people back until it sleeps again.",
   "battle.whose-side": "Whose side are you on?",
   "battle.whose-side.lesson":
     "The totem in the middle belongs to whoever touched it last. Stand beside it and tap it: up to two hexes around it your people hit 20 % harder. Then keep the orcs away from it, because they can take it back.",

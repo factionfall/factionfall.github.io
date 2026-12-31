@@ -160,7 +160,7 @@ function kick(
     lit = !lost && before.fires[hexKey(next)] !== undefined && obstacleDef(rules, id).blast !== undefined;
     if (lit) break;
   }
-  const { blast, rams, fuse } = obstacleDef(rules, id);
+  const { blast, rams, fuse, swells } = obstacleDef(rules, id);
   const goesOff = lit || (struck && blast !== undefined && !fuse);
   // There is no room for it to roll, but it burns
   if (path.length === 1 && fuse?.lights)
@@ -169,9 +169,14 @@ function kick(
   if (path.length === 1) return goesOff || (struck && rams) ? "tooClose" : "noRoom";
 
   const { [hexKey(start)]: _, ...others } = before.obstacles;
-  const obstacles = lost ? others : { ...others, [hexKey(at)]: id };
+  const grown = struck || lost ? undefined : swells?.into;
+  // What falls apart on whatever it hits is gone before that counts
+  const obstacles = lost || (struck && swells) ? others : { ...others, [hexKey(at)]: grown ?? id };
   const battle = { ...before, obstacles };
-  const rolled: BattleEvent = { type: "obstacleRolled", squad: squad.id, obstacle: id, path, lost };
+  const rolled: BattleEvent = {
+    ...{ type: "obstacleRolled", squad: squad.id, obstacle: id, path, lost },
+    ...(grown !== undefined && { leaves: grown }),
+  };
   if (struck && rams) {
     const hex = { q: at.q + step.q, r: at.r + step.r };
     const hit = ram(
@@ -181,7 +186,11 @@ function kick(
       { obstacle: id, from: at, hex, rolled: path.length - 1, rams },
       luck,
     );
-    return { ...hit, events: [rolled, ...hit.events] };
+    if (!swells) return { ...hit, events: [rolled, ...hit.events] };
+    // With the blow, not after whoever has been pushed on
+    const [blow, ...rest] = hit.events;
+    const apart: BattleEvent = { type: "obstacleBroken", obstacle: id, hex: at };
+    return { ...hit, events: [rolled, ...(blow ? [blow] : []), apart, ...rest] };
   }
   if (!goesOff) {
     if (!fuse?.lights || lost) return { battle, events: [rolled] };

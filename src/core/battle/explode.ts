@@ -67,6 +67,8 @@ function conducted(rules: Rules, { board }: BattleState, first: readonly Hex[]):
 type Area = {
   readonly hexes: readonly Hex[];
   readonly damage: (target: Squad) => number;
+  /** The obstacle it comes from, if nobody has done it. */
+  readonly from?: string;
   /** Only a shot at the obstacle that stands there. */
   readonly shot?: boolean;
   readonly burn?: BurnDef;
@@ -165,7 +167,7 @@ export function explode(
     if (!damage) continue;
     const hit = struck(battle, other.id, withLuck(before, damage, luck, false));
     battle = hit.battle;
-    const cause = events.find((event) => event.type === "obstacleBurst")?.obstacle;
+    const cause = first.from ?? events.find((event) => event.type === "obstacleBurst")?.obstacle;
     events.push(
       by === null
         ? { type: "squadHarmed", squad: other.id, terrain: null, ...(cause && { by: cause }), ...hit.loss }

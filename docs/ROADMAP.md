@@ -393,6 +393,19 @@ Another mixed ten (2026-12-31), while the campaign waits to be played by the mai
 - [x] How long the AI thinks (at most 0.54 s, 0.22 s at the new places), and the balance of all six factions once more: 44 to 55 %, no value changed
 - [x] `docs/STATUS.md` short again, 3 KB instead of 52: what the maintainer could try is in `docs/PLAYTEST.md`, what lies where in `docs/CODEMAP.md`
 
+One more mixed ten (2026-12-31):
+
+- [x] A new thing on the board, with a place and a lesson: the snowball that grows (D179)
+- [x] Another one, with a place and a lesson: the sleeping dragon that noise wakes up (D179)
+- [ ] Plans and laws with them
+- [ ] Puzzles with them
+- [ ] Sounds of their own
+- [ ] New scenes on the title screen and before a battle
+- [ ] The second act of the campaign checked for mistakes, in the code and in the browser
+- [ ] Room in the code
+- [ ] How long the AI thinks at every place
+- [ ] The balance of all six factions, demons and dwarves first
+
 **Exit:** does the maintainer want to play one more battle after each battle?
 
 ## Phase 6 – Story: a campaign for the Arena

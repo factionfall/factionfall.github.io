@@ -492,6 +492,23 @@ export const maps = [
       { obstacle: "voodoo-doll", column: 3, row: 3 },
     ],
   },
+  // Room enough to make one bigger before they are there
+  {
+    id: "drill-snowball",
+    legend: { s: legend.s },
+    rows: Array.from({ length: 5 }, () => "s0 s0 s0 s0 s0 s0 s0 s0 s0 s0 s0"),
+    obstacles: [
+      { obstacle: "snowball", column: 2, row: 1 },
+      { obstacle: "snowball", column: 2, row: 3 },
+    ],
+  },
+  // It lies where they come from, and out of reach of whoever stays where they are
+  {
+    id: "drill-dragon",
+    legend: { a: "ash" },
+    rows: Array.from({ length: 5 }, () => "a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0"),
+    obstacles: [{ obstacle: "dragon-asleep", column: 7, row: 2 }],
+  },
   // As close to it as the others
   {
     id: "drill-totem",
@@ -2051,6 +2068,45 @@ export const lessons = [
     defender: {
       faction: "orcs",
       squads: [at("orcs.brawler", 7, 1), at("orcs.brawler", 7, 2), at("orcs.brawler", 7, 3)],
+    },
+  },
+  {
+    ...{ id: "snowball-fight", map: "drill-snowball", practice: true },
+    attacker: {
+      faction: "dwarves",
+      squads: [
+        at("dwarves.axeman", 1, 1),
+        at("dwarves.axeman", 1, 3),
+        at("dwarves.marksman", 0, 1),
+        at("dwarves.marksman", 0, 3),
+      ],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [at("orcs.basher", 9, 1), at("orcs.basher", 9, 2), at("orcs.basher", 9, 3)],
+    },
+  },
+  {
+    ...{ id: "sleeping-dragon", map: "drill-dragon", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [
+        at("humans.crossbow", 1, 0),
+        at("humans.crossbow", 1, 2),
+        at("humans.crossbow", 1, 4),
+        at("humans.guard", 2, 1),
+        at("humans.guard", 2, 3),
+      ],
+    },
+    defender: {
+      faction: "demons",
+      squads: [
+        at("demons.horned", 8, 1),
+        at("demons.horned", 8, 2),
+        at("demons.horned", 8, 3),
+        at("demons.imp", 7, 1),
+        at("demons.imp", 7, 3),
+      ],
     },
   },
 ] satisfies BattleDef[];

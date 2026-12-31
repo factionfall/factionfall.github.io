@@ -367,6 +367,11 @@ Each faction is played by a person or by the AI, in any mix. Two ways to play to
     equally near it is the enemy. It has two needles. So first somebody has to be the nearest one: by a push, a step back, or because they stand alone in front.
   - **Totems** (`serves`, `core/battle/serve.ts`): a banner that belongs to somebody. Whoever stands beside one can win it for their side instead of attacking, and up to so many hexes around it that side does more damage (the Arena: 2 hexes, 20 %), until the
     others win it. Winning it costs a blow, so it is worth it where several of one's own will fight, and not for a single one.
+  - **Snowballs** (`swells`, with `roll` and `rams`): kicked like a boulder, but one that has rolled and hit nothing is a size bigger afterwards (the Arena: three sizes, from attack 6 after one hex to 25 after six), and it falls apart on whatever it hits, also a
+    wall. Whoever makes one bigger spends a turn on it and leaves it closer to the others, who can kick it as well.
+  - **Sleepers** (`dozes`, `core/battle/doze.ts`): a dragon that nobody can touch or move. Every turn in which a blow, a shot or a blast hurts somebody up to so many hexes from it disturbs it (the Arena: 2 hexes), and the third one wakes it: it hits everybody
+    that near with attack 12, friend and foe, sets the ground on fire and falls asleep again. The blow that decides a battle wakes nobody. So what counts is whose hit is the third one, and who stands there then. The AI is half as afraid of a dragon
+    that is about to wake up as of a blow that is sure to come.
   - **Bombs with a fuse** (`fuse`, `core/battle/fuse.ts`): a kick or a shot only lights one, and a kick also rolls it, up to whoever is in its way. It goes off when the round ends, and until then everybody can push it on; another blast or fire sets it off at once. The board marks every hex it would reach.
     Whoever has had their turn cannot get away any more, so it belongs next to them, and whoever acts last decides where it lies.
   - **Runes** (`grants` of the ground): whoever ends a turn on one takes its gift along, and then it is spent. A shield, twice the damage with the next attack, or the next hit wards itself off. Whoever has as much already leaves it for others. Both sides see them, so fetching one says where somebody will stand.

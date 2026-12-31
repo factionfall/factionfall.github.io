@@ -1,5 +1,6 @@
 // What the end of this round brings: said while there is still time to leave, and louder to whoever stands there.
 import { rageOf, ringAt } from "../../core/battle/closing.ts";
+import { breathAt, lightSleepers } from "../../core/battle/doze.ts";
 import { blownUpAt } from "../../core/battle/fuse.ts";
 import { omensOf } from "../../core/battle/omen.ts";
 import { turningAt } from "../../core/battle/rhythm.ts";
@@ -18,6 +19,7 @@ export const comingText = (story: Told, battle: BattleState, active: Squad | und
   ...closingText(story, battle),
   ...strikesText(battle, active),
   ...bombsText(story, battle, active),
+  ...sleepersText(story, battle, active),
   ...omensText(story, battle, active),
   ...turningText(story, battle, active),
   ...growingText(story, battle, active),
@@ -61,6 +63,16 @@ function bombsText(story: Told, battle: BattleState, active: Squad | undefined):
   return active && blown.some((hex) => sameHex(hex, active.hex))
     ? [el("p", {}, el("strong", {}, t("battle.bombHere")))]
     : [el("p", { class: "muted" }, t("battle.bombs"))];
+}
+
+/** Nobody can know when it wakes up, but everybody whose blow would do it. */
+function sleepersText(story: Told, battle: BattleState, active: Squad | undefined): HTMLElement[] {
+  const [first] = lightSleepers(story, battle);
+  if (!first) return [];
+  const values = { obstacle: storyText(story.texts, `obstacle.${first.obstacle}`), hexes: first.radius };
+  return active && breathAt(story, battle).some((hex) => sameHex(hex, active.hex))
+    ? [el("p", {}, el("strong", {}, t("battle.sleeperHere", values)))]
+    : [el("p", { class: "muted" }, t("battle.sleeper", values))];
 }
 
 /** The same for ground that is about to change. */

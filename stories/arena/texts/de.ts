@@ -92,6 +92,12 @@ export const de = {
   "obstacle.swap-stone": "Tauschstein",
   "obstacle.voodoo-doll": "Voodoo-Puppe",
   "obstacle.voodoo-doll-worn": "Zerstochene Voodoo-Puppe",
+  "obstacle.snowball": "Kleiner Schneeball",
+  "obstacle.snowball-large": "Großer Schneeball",
+  "obstacle.snowball-giant": "Riesenschneeball",
+  "obstacle.dragon-asleep": "Schlafender Drache",
+  "obstacle.dragon-restless": "Unruhiger Drache",
+  "obstacle.dragon-waking": "Blinzelnder Drache",
   "obstacle.totem": "Totem",
   "obstacle.totem-left": "Rundes Totem",
   "obstacle.totem-right": "Eckiges Totem",
@@ -210,6 +216,8 @@ export const de = {
   "map.hall-of-hours": "Die Halle der Stunden",
   "map.swap-meet": "Die Tauschbörse",
   "map.doll-house": "Das Puppenhaus",
+  "map.snowball-field": "Die Schneeballwiese",
+  "map.dragon-den": "Der Drachenhort",
   "map.totem-vale": "Das Tal der Totems",
   "map.bomb-works": "Die Bombenwerkstatt",
   "map.coliseum": "Kolosseum",
@@ -300,6 +308,8 @@ export const de = {
   "map.drill-hours": "Die Sanduhr",
   "map.drill-swap": "Über den Abgrund",
   "map.drill-doll": "Am Rand des Abgrunds",
+  "map.drill-snowball": "Viel Platz zum Rollen",
+  "map.drill-dragon": "Der Drache im Weg",
   "map.drill-totem": "Der Pfahl in der Mitte",
   "map.drill-bomb": "Die brennende Lunte",
   "map.drill-cage": "Der Kerkerhof",
@@ -405,6 +415,12 @@ export const de = {
   "battle.pinpoint": "Nadelstiche",
   "battle.pinpoint.lesson":
     "Über den Abgrund führt kein Weg, aber zwei Puppen stehen bereit. Wer der Puppe außer dir am nächsten ist, spürt den Stich. Halte deine eigenen Leute also weiter weg als die Schützen drüben, stell einen neben die Puppe und tippe sie an.",
+  "battle.snowball-fight": "Schneeballschlacht",
+  "battle.snowball-fight.lesson":
+    "Tritt einen Schneeball los, solange die Orks noch weit weg sind: Trifft er nichts, wird er größer, zweimal sogar. Dann geh hinter ihm her und tritt ihn den Orks entgegen. Beim Treffen zerfällt er. Lass keinen großen liegen, wo sie ihn zuerst erreichen.",
+  "battle.sleeping-dragon": "Schlafende Drachen",
+  "battle.sleeping-dragon.lesson":
+    "Mitten unter den Dämonen schläft ein Drache. Jeder Treffer bis zwei Hex neben ihm stört ihn, und beim dritten speit er Feuer auf alle dort, Freund und Feind. Lass also deine Armbrüste schießen und halte deine Leute zurück, bis er wieder schläft.",
   "battle.whose-side": "Auf wessen Seite?",
   "battle.whose-side.lesson":
     "Das Totem in der Mitte gehört, wer es zuletzt berührt hat. Stell dich daneben und tippe es an: Bis zwei Hex darum schlagen deine Leute 20 % härter zu. Danach halte die Orks davon fern, denn sie können es zurückholen.",

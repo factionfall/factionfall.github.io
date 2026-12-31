@@ -161,7 +161,7 @@ export function eventText(event) {
     case "areaStruck":
       return `${event.squad} strikes the area around ${place(event.target)}`;
     case "obstacleRolled":
-      return `${event.squad} kicks ${event.obstacle} ${event.path.map(place).join(" > ")}${event.lost ? " (lost)" : ""}`;
+      return `${event.squad} kicks ${event.obstacle} ${event.path.map(place).join(" > ")}${event.lost ? " (lost)" : ""}${event.leaves ? `, now ${event.leaves}` : ""}`;
     case "omenSet":
       return `${event.squad} takes aim at ${event.hexes.map(place).join(" ")}`;
     case "omenFell":
@@ -200,6 +200,8 @@ export function eventText(event) {
       return "the light burns";
     case "dollPricked":
       return `${event.squad} pricks ${event.obstacle} on ${place(event.hex)}: ${event.target} feels it`;
+    case "sleeperStirred":
+      return `${event.obstacle} on ${place(event.hex)} ${event.hexes.length > 0 ? "wakes up and breathes fire" : "stirs"}`;
     case "totemTurned":
       return `${event.squad} wins ${event.obstacle} on ${place(event.hex)} for the ${event.side}`;
     case "squadsSwapped":

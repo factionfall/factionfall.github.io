@@ -275,6 +275,16 @@ export type ObstacleDef = {
     readonly side?: "attacker" | "defender";
     readonly turns: { readonly attacker: string; readonly defender: string };
   };
+  // A snowball, together with `roll` and `rams`: whenever it has rolled and hit nothing, it becomes `into`, the next size, or stays as it is
+  // if that is missing. Whatever it hits, also a wall, it falls apart on
+  readonly swells?: { readonly into?: string };
+  // Somebody who sleeps: whenever a blow hurts anybody up to `radius` hexes from it, it becomes `leaves`, once for each turn. With
+  // `breath` it wakes up before that: everybody that near is hit, friend and foe, and the ground is on fire
+  readonly dozes?: {
+    readonly radius: number;
+    readonly leaves: string;
+    readonly breath?: { readonly attack: number; readonly burn: BurnDef };
+  };
 };
 
 // By resource id, integers

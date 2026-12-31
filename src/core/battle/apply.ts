@@ -8,6 +8,7 @@ import { boonsNow, takeBoon } from "./boons.ts";
 import { closeRing } from "./closing.ts";
 import { endOnGround } from "./current.ts";
 import { endShades } from "./darken.ts";
+import { stir } from "./doze.ts";
 import { startTurn } from "./effects.ts";
 import { putDown } from "./fetch.ts";
 import { endFires } from "./fire.ts";
@@ -241,7 +242,9 @@ function nextTurn(
   soFar: readonly BattleEvent[],
   ending: Partial<Squad> = { acted: true },
 ): BattleResult {
-  let battle: BattleState = { ...changeSquad(before, before.active, ending), moved: false };
+  // Nobody is woken any more by the blow that has decided the battle
+  const woken = winnerOf(before) ? { battle: before, events: [] } : stir(rules, start, before, soFar);
+  let battle: BattleState = { ...changeSquad(woken.battle, before.active, ending), moved: false };
   // Whoever waits is not done yet and may still get away
   const rested = ending.acted ? endOnGround(rules, battle, battle.active) : { battle, events: [] };
   const broken = settle(rules, start, rested.battle);
@@ -249,7 +252,7 @@ function nextTurn(
     ? takeAim(rules, broken.battle, before.active)
     : { battle: broken.battle, events: [] };
   battle = aimed.battle;
-  const events = [...soFar, ...rested.events, ...broken.events, ...aimed.events];
+  const events = [...soFar, ...woken.events, ...rested.events, ...broken.events, ...aimed.events];
 
   // More than once only if poison routs the squad whose turn begins, if its blow comes down first, or if it is stunned
   for (;;) {

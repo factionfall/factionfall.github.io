@@ -485,6 +485,10 @@ export const en = {
     "Voodoo dolls: whoever stands beside one can prick it instead of attacking. Whoever is nearest to the doll feels it, friend or foe.",
   "ladder.serves":
     "Totems: whoever stands beside one can win it for their side instead of attacking. It makes everybody near it stronger, until the others take it.",
+  "ladder.swells":
+    "Snowballs: kick them instead of attacking. If one rolls and hits nothing it grows, and a big one hits much harder. It falls apart on whoever it hits. Everybody can kick it, the others as well.",
+  "ladder.dozes":
+    "A sleeping dragon: every hit near it disturbs it, no matter whose. At the third it wakes up, breathes fire on everybody around it, friend and foe, and falls asleep again.",
   "ladder.swaps":
     "Trading stones: whoever stands beside one can trade places with the first one who stands in a straight line behind it instead of attacking, friend or foe.",
   "ladder.fuse":
@@ -798,12 +802,17 @@ export const en = {
     "Next to you: {obstacle}. Tap it to prick it instead of attacking: whoever is nearest to it besides you loses {harm} health, friend or foe.",
   "battle.claim":
     "Next to you: {obstacle}. Tap it to win it for your side instead of attacking: up to {hexes} hexes around it your people do {percent} % more damage then.",
+  "battle.swell":
+    "Next to you: {obstacle}. Tap it to kick it instead of attacking: if it hits nothing, it grows. If it hits somebody, that hurts, and it falls apart.",
   "battle.swap":
     "Next to you: {obstacle}. Tap it to trade places with the first one in a straight line behind it instead of attacking, friend or foe.",
   "battle.fuse":
     "Next to you: {obstacle}. Tap it to light it and push it away from you instead of attacking. It goes off when the round ends.",
   "battle.fuseLit":
     "Next to you: {obstacle}. It goes off when the round ends. Tap it to push it away from you instead of attacking.",
+  "battle.sleeper":
+    "{obstacle}: one more hit up to {hexes} hexes around it, and it breathes fire on everybody there.",
+  "battle.sleeperHere": "{obstacle}: one more hit near here, and it breathes fire, on you as well!",
   "battle.bombs": "When this round ends, a bomb goes off. Everybody near it is hurt, friend and foe.",
   "battle.bombHere": "You stand next to a burning bomb: it goes off when this round ends.",
   "battle.glass":
@@ -1049,6 +1058,11 @@ export const en = {
     "A kick or a shot only lights it: it goes off when the round ends, at once in fire or in another blast (attack {attack}, radius {radius})",
   "obstacle.fuseLit":
     "The fuse burns: it goes off when the round ends (attack {attack}, radius {radius}). Until then everybody can push it on",
+  "obstacle.swells":
+    "If it rolls and hits nothing, it grows and hits harder from then on. It falls apart on whatever it hits",
+  "obstacle.swollen": "It does not grow any more. It falls apart on whatever it hits",
+  "obstacle.dozes":
+    "Asleep. Every hit on somebody up to {hexes} hexes beside it disturbs it, only once for each turn. In the end that wakes it, and it breathes fire on everybody there, friend and foe. Hits until then: {blows}",
   "obstacle.pricks":
     "Use it from beside instead of attacking: whoever is nearest to the doll besides you loses {harm} health, friend or foe, however far away. If two are equally near, it is the enemy. Armour does not help",
   "obstacle.serves":
@@ -1230,6 +1244,9 @@ export const en = {
   "event.fireSpread": "{hexes} hexes burn until the end of round {round}",
   "event.steamRose": "Steam on {hexes} hexes until the end of round {round}",
   "event.smokeRose": "Smoke on {hexes} hexes until the end of round {round}",
+  "event.obstacleGrew": "{obstacle} rolls {steps} hex and grows",
+  "event.sleeperStirred": "{obstacle} stirs in its sleep",
+  "event.sleeperWoke": "{obstacle} wakes up and breathes fire",
   "event.dollPricked": "{squad} pricks: {obstacle}, and {target} feels it",
   "event.totemTurned": "{squad} wins for their side: {obstacle}",
   "event.squadsSwapped": "{squad} and {target} trade places",

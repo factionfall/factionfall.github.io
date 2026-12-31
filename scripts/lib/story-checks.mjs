@@ -445,6 +445,8 @@ function checkObstacle(
     swaps,
     pricks,
     serves,
+    swells,
+    dozes,
   },
   { terrain, resources, units, factions, obstacles },
 ) {
@@ -472,6 +474,8 @@ function checkObstacle(
     swaps: swaps ?? 1,
     pricks: pricks?.harm ?? 1,
     "serves.radius": serves?.radius ?? 1,
+    "dozes.radius": dozes?.radius ?? 1,
+    "dozes.breath.attack": dozes?.breath?.attack ?? 1,
     ...poison,
     ...values,
   })) {
@@ -636,6 +640,37 @@ function checkObstacle(
       if (then?.side !== one || then.radius !== serves.radius || then.rallies !== percent)
         problems.push(`${at}: turns into "${turns[one]}", which is not the same totem for the ${one}`);
     }
+  }
+  if (swells) {
+    if (!rams) problems.push(`${at}: only what rolls and rams can grow`);
+    const seen = new Set([id]);
+    for (let next = swells.into; next !== undefined; ) {
+      const after = obstacles.find((one) => one.id === next)?.swells;
+      if (!after) problems.push(`${at}: grows into "${next}", which is no snowball`);
+      if (seen.has(next)) problems.push(`${at}: never stops growing`);
+      if (!after || seen.has(next)) break;
+      seen.add(next);
+      next = after.into;
+    }
+  }
+  if (dozes) {
+    if ([...uses, rides, swarms, bounces].some((one) => one !== undefined))
+      problems.push(`${at}: a sleeper does nothing else`);
+    problems.push(...checkBurn(at, dozes.breath?.burn));
+    // Each of them once until one breathes, or it would never wake up
+    const seen = new Set();
+    for (let [name, next] = [id, dozes]; !next.breath; ) {
+      seen.add(name);
+      name = next.leaves;
+      const after = obstacles.find((one) => one.id === name)?.dozes;
+      if (!after) problems.push(`${at}: turns into "${name}", which does not sleep`);
+      else if (after.radius !== dozes.radius) problems.push(`${at}: "${name}" hears further or less far`);
+      if (seen.has(name)) problems.push(`${at}: never wakes up`);
+      if (!after || seen.has(name)) break;
+      next = after;
+    }
+    if (dozes.breath && !obstacles.find((one) => one.id === dozes.leaves)?.dozes)
+      problems.push(`${at}: turns into "${dozes.leaves}", which does not sleep`);
   }
   if (lever && lever[0] === lever[1]) problems.push(`${at}: lever changes nothing`);
   for (const one of lever ?? []) {

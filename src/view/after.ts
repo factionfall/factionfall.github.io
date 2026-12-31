@@ -168,6 +168,7 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
     case "glassTurned":
     case "fuseLit":
     case "totemTurned":
+    case "sleeperStirred":
       return { ...battle, obstacles: { ...battle.obstacles, [hexKey(event.hex)]: event.leaves } };
     case "spoutsBlew":
       return afterSpouts(battle, event);
@@ -228,7 +229,10 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
     case "obstacleRolled": {
       const { [hexKey(event.path[0] as Hex)]: _, ...others } = battle.obstacles;
       const goal = hexKey(event.path.at(-1) as Hex);
-      return { ...battle, obstacles: event.lost ? others : { ...others, [goal]: event.obstacle } };
+      return {
+        ...battle,
+        obstacles: event.lost ? others : { ...others, [goal]: event.leaves ?? event.obstacle },
+      };
     }
     // It has stopped before whatever it hits
     case "obstacleRammed":

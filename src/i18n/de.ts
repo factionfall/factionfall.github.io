@@ -497,6 +497,10 @@ export const de = {
     "Voodoo-Puppen: Wer daneben steht, kann statt eines Angriffs hineinstechen. Das spürt, wer der Puppe am nächsten ist, Freund oder Feind.",
   "ladder.serves":
     "Totems: Wer daneben steht, kann eines statt eines Angriffs für die eigene Seite gewinnen. Es macht alle in der Nähe stärker, bis die anderen es sich holen.",
+  "ladder.swells":
+    "Schneebälle: Tritt sie los, statt anzugreifen. Rollt einer, ohne zu treffen, wird er größer, und ein großer trifft viel härter. An dem, den er trifft, zerfällt er. Jeder kann ihn treten, auch die anderen.",
+  "ladder.dozes":
+    "Ein schlafender Drache: Jeder Treffer in seiner Nähe stört ihn, egal von wem. Beim dritten wacht er auf, speit Feuer auf alle um sich, Freund und Feind, und schläft wieder ein.",
   "ladder.swaps":
     "Tauschsteine: Wer daneben steht, kann statt eines Angriffs den Platz mit dem Ersten tauschen, der in gerader Linie dahinter steht, Freund oder Feind.",
   "ladder.fuse":
@@ -810,12 +814,18 @@ export const de = {
     "Neben dir: {obstacle}. Antippen, um statt eines Angriffs hineinzustechen: Wer der Puppe außer dir am nächsten ist, verliert {harm} Leben, Freund oder Feind.",
   "battle.claim":
     "Neben dir: {obstacle}. Antippen, um es statt eines Angriffs für deine Seite zu gewinnen: Bis {hexes} Hex darum richten dann deine Leute {percent} % mehr Schaden an.",
+  "battle.swell":
+    "Neben dir: {obstacle}. Antippen, um statt eines Angriffs dagegenzutreten: Trifft er nichts, wird er größer. Trifft er jemanden, tut es weh, und er zerfällt.",
   "battle.swap":
     "Neben dir: {obstacle}. Antippen, um statt eines Angriffs den Platz mit dem Ersten zu tauschen, der in gerader Linie dahinter steht, Freund oder Feind.",
   "battle.fuse":
     "Neben dir: {obstacle}. Antippen, um sie statt eines Angriffs anzuzünden und von dir weg zu stoßen. Sie explodiert am Ende der Runde.",
   "battle.fuseLit":
     "Neben dir: {obstacle}. Sie explodiert am Ende der Runde. Antippen, um sie statt eines Angriffs von dir weg zu stoßen.",
+  "battle.sleeper":
+    "{obstacle}: Wird bis {hexes} Hex darum noch jemand getroffen, speit er Feuer auf alle dort.",
+  "battle.sleeperHere":
+    "{obstacle}: Wird hier in der Nähe noch jemand getroffen, speit er Feuer, auch auf dich!",
   "battle.bombs":
     "Am Ende dieser Runde explodiert eine Bombe. Sie verletzt alle in der Nähe, Freund und Feind.",
   "battle.bombHere": "Du stehst neben einer brennenden Bombe: Sie explodiert am Ende dieser Runde.",
@@ -1070,6 +1080,11 @@ export const de = {
     "Ein Stoß oder Schuss zündet nur die Lunte: Explodiert am Ende der Runde, in Feuer oder durch eine andere Explosion sofort (Angriff {attack}, Radius {radius})",
   "obstacle.fuseLit":
     "Die Lunte brennt: Explodiert am Ende der Runde (Angriff {attack}, Radius {radius}). Bis dahin kann jeder sie weiterschieben",
+  "obstacle.swells":
+    "Rollt er, ohne etwas zu treffen, wird er größer und trifft danach härter. An allem, was er trifft, zerfällt er",
+  "obstacle.swollen": "Größer wird er nicht mehr. An allem, was er trifft, zerfällt er",
+  "obstacle.dozes":
+    "Schläft. Jeder Treffer an jemandem bis {hexes} Hex daneben stört ihn, je Zug nur einmal. Irgendwann wacht er davon auf und speit Feuer auf alle dort, Freund und Feind. Treffer bis dahin: {blows}",
   "obstacle.pricks":
     "Benutzen von nebenan, statt anzugreifen: Wer der Puppe außer dir am nächsten ist, verliert {harm} Leben, Freund oder Feind, egal wie weit weg. Sind zwei gleich nah, trifft es den Gegner. Rüstung hilft nicht",
   "obstacle.serves":
@@ -1253,6 +1268,9 @@ export const de = {
   "event.fireSpread": "{hexes} Hex brennen bis Ende von Runde {round}",
   "event.steamRose": "Dampf auf {hexes} Hex bis Ende von Runde {round}",
   "event.smokeRose": "Rauch auf {hexes} Hex bis Ende von Runde {round}",
+  "event.obstacleGrew": "{obstacle} rollt {steps} Hex und wird größer",
+  "event.sleeperStirred": "{obstacle} regt sich im Schlaf",
+  "event.sleeperWoke": "{obstacle} wacht auf und speit Feuer",
   "event.dollPricked": "{squad} sticht zu ({obstacle}), und {target} spürt es",
   "event.totemTurned": "{squad} gewinnt für die eigene Seite: {obstacle}",
   "event.squadsSwapped": "{squad} und {target} tauschen die Plätze",
