@@ -216,7 +216,8 @@ export function openCampaign(
         screen.replaceWith(
           talkScreen(story, def, told, picture, (chosen) => change(hear(state, told, chosen))),
         )),
-    easier: level && { level, take: () => change({ ...state, difficulty: level }) },
+    // As on the map: once for each defeat, not one level after the other
+    easier: level && { level, take: () => change({ ...state, difficulty: level, lost: 0 }) },
     onRestart,
   });
   return screen;
