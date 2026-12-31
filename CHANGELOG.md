@@ -10,6 +10,7 @@ The map of the campaign can be zoomed until you see all of it. And two new thing
 - **The jack-in-the-box:** whoever stands beside it opens the lid, and a boxing glove shoots out on the other side. The first one in a straight line flies four hexes far. It stands in the toy shop, and there is an exercise for it.
 - **The scapegoat:** if you stand beside this goat, it gets the blows and shots that were meant for you. The second time it has had enough: it butts you away and runs off. It stands on the goat farm, with an exercise as well.
 - **New plans and laws:** toymakers and goatherds as enemies, Surprise party and Someone to blame in the leagues.
+- **Five new puzzles and four scenes:** three puzzles with the jack-in-the-box, two with a goat that is in a bad mood already. On the title screen and before battles somebody unpacks what had better stayed shut.
 - **New sounds:** the spring goes boing, and the goat bleats.
 - **Campaign, mistakes fixed:** Whoever left with "Back" after a victory had to begin the same battle again. And whoever has fallen no longer calls out in the middle of a battle.
 

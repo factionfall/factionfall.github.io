@@ -925,6 +925,12 @@ export const puzzleMaps = [
     ...grounds.piste,
     obstacles: [obstacle("snowball-large", 3, 2), obstacle("snowball", 4, 4)],
   },
+  // Boxes: who stands on the other side? And a goat that is cross already: whoever is hit beside it is butted away
+  { id: "riddle-handle-with-care-place", ...grounds.gates, obstacles: [obstacle("jack-box", 3, 2)] },
+  { id: "riddle-left-right-place", ...grounds.gates, obstacles: [obstacle("jack-box", 2, 3)] },
+  { id: "riddle-do-not-open-place", ...grounds.edge, obstacles: [obstacle("jack-box", 2, 1)] },
+  { id: "riddle-last-straw-place", ...grounds.gates, obstacles: [obstacle("scapegoat-cross", 6, 5)] },
+  { id: "riddle-no-kidding-place", ...grounds.piste, obstacles: [obstacle("scapegoat-cross", 4, 1)] },
 ] satisfies MapDef[];
 
 export const puzzles = [
@@ -2287,6 +2293,53 @@ export const puzzles = [
     defender: {
       faction: "dwarves",
       squads: [hurt("dwarves.hookman", 7, 4, 7), hurt("dwarves.hammerer", 4, 0, 8)],
+    },
+  },
+  {
+    ...{ id: "riddle-handle-with-care", map: "riddle-handle-with-care-place", puzzle: true },
+    attacker: { faction: "orcs", squads: [at("orcs.brawler", 3, 3), at("orcs.shaman", 1, 2)] },
+    defender: {
+      faction: "demons",
+      squads: [hurt("demons.spitter", 5, 1, 10), hurt("demons.horned", 3, 1, 42)],
+    },
+  },
+  {
+    ...{ id: "riddle-left-right", map: "riddle-left-right-place", puzzle: true },
+    attacker: {
+      faction: "necromancers",
+      squads: [at("necromancers.lich", 1, 3), at("necromancers.boneguard", 0, 5)],
+    },
+    defender: { faction: "orcs", squads: [hurt("orcs.shaman", 3, 2, 20), hurt("orcs.basher", 3, 3, 41)] },
+  },
+  {
+    ...{ id: "riddle-do-not-open", map: "riddle-do-not-open-place", puzzle: true },
+    attacker: { faction: "demons", squads: [at("demons.fiend", 2, 5), at("demons.lasher", 3, 1)] },
+    defender: { faction: "orcs", squads: [hurt("orcs.shaman", 5, 2, 13), hurt("orcs.thrower", 3, 2, 24)] },
+  },
+  {
+    ...{ id: "riddle-last-straw", map: "riddle-last-straw-place", puzzle: true },
+    attacker: {
+      faction: "orcs",
+      squads: [at("orcs.brewer", 3, 4), at("orcs.shaman", 2, 3), at("orcs.brewer", 3, 2)],
+    },
+    defender: {
+      faction: "darkelves",
+      squads: [
+        hurt("darkelves.archer", 7, 1, 7),
+        hurt("darkelves.blade", 7, 4, 27),
+        hurt("darkelves.weaver", 5, 5, 7),
+      ],
+    },
+  },
+  {
+    ...{ id: "riddle-no-kidding", map: "riddle-no-kidding-place", puzzle: true },
+    attacker: {
+      faction: "dwarves",
+      squads: [at("dwarves.runesmith", 2, 0), at("dwarves.shieldbearer", 2, 4)],
+    },
+    defender: {
+      faction: "humans",
+      squads: [hurt("humans.swordsman", 4, 2, 28), hurt("humans.grenadier", 6, 0, 6)],
     },
   },
 ] satisfies BattleDef[];

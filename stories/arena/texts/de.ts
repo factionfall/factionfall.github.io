@@ -849,6 +849,11 @@ export const de = {
   "map.riddle-grand-entrance-place": "Großer Auftritt",
   "map.riddle-weeds-place": "Unkraut",
   "map.riddle-side-salad-place": "Beilage",
+  "map.riddle-handle-with-care-place": "Vorsicht, zerbrechlich",
+  "map.riddle-left-right-place": "Links, rechts",
+  "map.riddle-do-not-open-place": "Bitte nicht öffnen",
+  "map.riddle-last-straw-place": "Jetzt reicht es ihr",
+  "map.riddle-no-kidding-place": "Mit Ziegen spaßt man nicht",
   "map.riddle-kind-regards-place": "Mit besten Grüßen",
   "battle.riddle-one-stone": "Ein Stein, drei Dämonen",
   "battle.riddle-one-stone.lesson":
@@ -1003,6 +1008,21 @@ export const de = {
   "battle.riddle-side-salad": "Beilage",
   "battle.riddle-side-salad.lesson":
     "Neben dem Kraut steht schon jemand. Es beißt, sobald sich etwas tut, also bleibt mehr für die anderen beiden.",
+  "battle.riddle-handle-with-care": "Vorsicht, zerbrechlich",
+  "battle.riddle-handle-with-care.lesson":
+    "Der eine Dämon hält fast alles aus. Er steht aber genau vor einer Kiste, und hinter ihm hört der Boden auf.",
+  "battle.riddle-left-right": "Links, rechts",
+  "battle.riddle-left-right.lesson":
+    "Zwei Orks, beide zäh, und die Kiste hat zwei Handschuhe. Es kommt darauf an, von wo ihr sie öffnet.",
+  "battle.riddle-do-not-open": "Bitte nicht öffnen",
+  "battle.riddle-do-not-open.lesson":
+    "Der Schamane ist fast besiegt. Der andere nicht, aber er steht gleich neben einer Kiste.",
+  "battle.riddle-last-straw": "Jetzt reicht es ihr",
+  "battle.riddle-last-straw.lesson":
+    "Die Ziege hat schlechte Laune. Wer neben ihr steht, sollte sich lieber nicht treffen lassen.",
+  "battle.riddle-no-kidding": "Mit Ziegen spaßt man nicht",
+  "battle.riddle-no-kidding.lesson":
+    "Der Schwertkämpfer versteckt sich hinter der Ziege. Schaut nach, wohin sie ihn stoßen würde.",
   "doctrine.trappers": "Fallensteller",
   "doctrine.trappers.info":
     "Sie bringen Stacheln mit und wollen dich hineinstoßen. Halte Abstand, oder stoß zuerst.",

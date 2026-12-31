@@ -428,9 +428,9 @@ Another mixed ten (2026-12-31), with a wish of the maintainer:
 - [x] A new thing on the board, with a place and a lesson: the jack-in-the-box, a boxing glove on a spring (D187)
 - [x] Another one, with a place and a lesson: the scapegoat, which takes blows for whoever stands beside it (D187)
 - [x] Plans and laws with them: toymakers and goatherds, surprise party and someone to blame
-- [ ] Puzzles with them
+- [x] Puzzles with them: three with a box, two with a goat
 - [x] Sounds of their own: a spring with a boing and a blow, and a bleat
-- [ ] New scenes on the title screen and before a battle
+- [x] New scenes: two on the title screen (unboxing, blame), two before a battle (the parcel, milking time)
 - [x] The first and the third act of the campaign checked for mistakes, as the second one was: a battle that began again after it was won, and remarks of the fallen
 - [ ] The two updates that Dependabot has suggested
 - [ ] Room in the code

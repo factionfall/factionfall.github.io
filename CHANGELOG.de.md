@@ -11,6 +11,7 @@ Die Karte der Kampagne lässt sich zoomen, bis alles zu sehen ist. Dazu zwei neu
 - **Der Springteufel:** Wer daneben steht, öffnet den Deckel, und auf der anderen Seite schnellt ein Boxhandschuh heraus. Der Erste in gerader Linie fliegt vier Hex weit. Er steht im Spielzeugladen, und es gibt eine Übung dazu.
 - **Der Sündenbock:** Steht ihr neben dieser Ziege, bekommt sie Hiebe und Schüsse ab, die euch gelten. Beim zweiten Mal reicht es ihr: Sie stößt euch weg und läuft davon. Sie steht auf dem Ziegenhof, auch mit einer Übung.
 - **Neue Pläne und Gesetze:** Spielzeugmacher und Ziegenhirten als Gegner, Überraschungsparty und Einer ist immer schuld in den Ligen.
+- **Fünf neue Rätsel und vier Szenen:** drei Rätsel mit dem Springteufel, zwei mit einer Ziege, die schon schlechte Laune hat. Auf dem Titelbild und vor Kämpfen packt jemand aus, was er lieber zugelassen hätte.
 - **Neue Klänge:** Die Feder macht Boing, und die Ziege meckert.
 - **Kampagne, Fehler behoben:** Wer nach einem Sieg mit „Zurück“ ging, musste denselben Kampf noch einmal beginnen. Und wer schon gefallen ist, ruft jetzt nichts mehr dazwischen.
 

@@ -846,6 +846,11 @@ export const en = {
   "map.riddle-grand-entrance-place": "Grand entrance",
   "map.riddle-weeds-place": "Weeds",
   "map.riddle-side-salad-place": "Side salad",
+  "map.riddle-handle-with-care-place": "Handle with care",
+  "map.riddle-left-right-place": "Left, right",
+  "map.riddle-do-not-open-place": "Please do not open",
+  "map.riddle-last-straw-place": "The last straw",
+  "map.riddle-no-kidding-place": "No kidding",
   "map.riddle-kind-regards-place": "Kind regards",
   "battle.riddle-one-stone": "One stone, three demons",
   "battle.riddle-one-stone.lesson":
@@ -1001,6 +1006,20 @@ export const en = {
   "battle.riddle-side-salad": "Side salad",
   "battle.riddle-side-salad.lesson":
     "Somebody stands beside the plant already. It bites as soon as anything happens, which leaves more for the other two.",
+  "battle.riddle-handle-with-care": "Handle with care",
+  "battle.riddle-handle-with-care.lesson":
+    "One of the demons can take almost anything. But they stand right in front of a box, and behind them the ground ends.",
+  "battle.riddle-left-right": "Left, right",
+  "battle.riddle-left-right.lesson":
+    "Two orcs, both of them tough, and the box has two gloves. It depends on where you open it from.",
+  "battle.riddle-do-not-open": "Please do not open",
+  "battle.riddle-do-not-open.lesson":
+    "The shaman is almost beaten. The other one is not, but they stand right beside a box.",
+  "battle.riddle-last-straw": "The last straw",
+  "battle.riddle-last-straw.lesson":
+    "The goat is in a bad mood. Whoever stands beside it had better not be hit.",
+  "battle.riddle-no-kidding": "No kidding",
+  "battle.riddle-no-kidding.lesson": "The swordsman hides behind the goat. Look where it would butt him.",
   "doctrine.trappers": "Trappers",
   "doctrine.trappers.info": "They bring spikes and want to push you in. Keep away, or push first.",
   "doctrine.lookout": "Lookout",
