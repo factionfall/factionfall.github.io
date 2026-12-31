@@ -1,7 +1,13 @@
 # Was der Maintainer ausprobieren könnte
 
 Fragen, die nur beim Spielen zu beantworten sind, die neuesten zuerst. Nichts davon hält die Arbeit auf. Beantwortete werden gestrichen,
-was daraus folgt, steht in ROADMAP. Nie ganz lesen: `node scripts/agent/md-section.mjs docs/PLAYTEST.md "1.25.0"`.
+was daraus folgt, steht in ROADMAP. Nie ganz lesen: `node scripts/agent/md-section.mjs docs/PLAYTEST.md "1.26.0"`.
+
+## 1.26.0
+
+**Banditen auf der Karte in Akt II** (vier Lager, zwei Dörfer mit Auftrag): Macht es Spaß, sie zu jagen, und lohnt die Beute den Umweg? Gemessen gewinnt die KI bisher jeden Kampf gegen sie: zu leicht? Findet man vom Köhlerdorf und vom Zeltdorf aus gleich zum Lager? Langfinger: Versteht man, dass man ihm den Fluchtweg abschneiden muss, oder ärgert er nur? Wegelagerer: Hält man seine Leute deswegen zusammen? Werte in `stories/arena/factions/robbers.ts`.
+**Trikots:** Menschen gegen die Leute des Königs sind jetzt Blau gegen Rot. Gefallen die Farben, auch bei den anderen Völkern (`away` in `look/theme.ts`)?
+Zirkuskanone (Übung „Die lebende Kanonenkugel“, Ort „Der Wanderzirkus“) und Schnappkraut (Übung „Fütterungszeit“, Ort „Das Gewächshaus“): Fliegt man gern? Fünf neue Rätsel am Ende der Liste: zu schwer, zu leicht? Klingen Kanone (mit Kolbenflöte) und Zuschnappen gut (nur gerechnet, nicht gehört)? Titelszenen „flyer“, „loot“: lustig?
 
 ## 1.25.0
 

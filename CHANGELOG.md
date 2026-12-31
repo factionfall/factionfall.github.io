@@ -2,6 +2,19 @@
 
 What changes for players, newest version first.
 
+## 1.26.0 – 2026-12-31
+
+Bandits on the map of the campaign! Whoever beats them gets their loot, and some villages only join you after that. And a cannon that you can fly out of.
+
+- **Bandits:** they camp in four places on the map of the second act. The map shows how strong they are and what they own, and whoever beats them has it.
+- **Villages that ask for help:** Charcoal hamlet and Tent village want to be rid of their bandits first. Then they join you at once. A campaign that you have begun gets both as well.
+- **Four new fighters, only for bandits:** the cutpurse takes shield and rousing, strikes and runs off before you can answer, unless you have cut off its way. The highwayman hits much harder whoever stands alone. The trapper lays traps, and the chief rouses all of them.
+- **Other colours, as in football:** when humans fight humans, for example, the enemy wears red. That goes for every people.
+- **The circus cannon:** whoever stands beside it can be fired over everybody and lands with a bang. You find it at the circus, and there is a lesson about it.
+- **The snapjaw:** a plant that bites whoever stops beside it, and is full for a while after that. You find it in the hothouse, with a lesson as well.
+- **New plans, laws and puzzles:** human cannonballs and gardeners as enemies, the circus is in town and green thumb in the leagues, five puzzles.
+- **New scenes and sounds:** two on the title screen, two before a battle, and a cannon and a plant to listen to.
+
 ## 1.25.0 – 2026-12-31
 
 The map of the campaign looks like a landscape now and shows how your armies march. And two new things for the board: one gets bigger when it rolls, the other had better go on sleeping.

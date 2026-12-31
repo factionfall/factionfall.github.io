@@ -3,6 +3,19 @@
 Was sich für Spieler ändert, die neueste Version zuerst. Seit 1.17.0 auf Deutsch, vorher nur [auf Englisch](CHANGELOG.md). Das Spiel zeigt beides auf dem Titelbild, bevor man aktualisiert:
 gleiche Versionen, gleich viele Punkte.
 
+## 1.26.0 – 2026-12-31
+
+Banditen auf der Karte der Kampagne! Wer sie besiegt, bekommt ihre Beute, und manche Dörfer schließen sich euch erst danach an. Dazu eine Kanone, mit der ihr selbst fliegt.
+
+- **Banditen:** Sie lagern an vier Stellen auf der Karte des zweiten Akts. Die Karte zeigt, wie stark sie sind und was sie besitzen, und wer sie besiegt, bekommt es.
+- **Dörfer, die um Hilfe bitten:** Köhlerdorf und Zeltdorf wollen erst ihre Banditen loswerden. Dann schließen sie sich euch sofort an. Auch in einer schon begonnenen Kampagne gibt es beide.
+- **Vier neue Kämpfer, nur bei Banditen:** Der Langfinger klaut Schild und Anfeuerung, schlägt zu und rennt weg, bevor ihr zurückschlagen könnt, außer ihr schneidet ihm den Weg ab. Der Wegelagerer trifft viel härter, wer allein steht. Der Fallensteller legt Fallen, und der Räuberhauptmann feuert alle an.
+- **Andere Farben wie beim Fußball:** Kämpfen zum Beispiel Menschen gegen Menschen, trägt der Gegner Rot. Das gilt für jedes Volk.
+- **Die Zirkuskanone:** Wer daneben steht, kann sich über alle hinwegschießen lassen und landet mit einem Knall. Sie steht im Wanderzirkus, und es gibt eine Übung dazu.
+- **Das Schnappkraut:** Eine Pflanze, die jeden beißt, der neben ihr stehen bleibt, und danach erst einmal satt ist. Sie wächst im Gewächshaus, auch mit einer Übung.
+- **Neue Pläne, Gesetze und Rätsel:** Fliegende Kanonenkugeln und Gärtner als Gegner, Der Zirkus ist in der Stadt und Grüner Daumen in den Ligen, fünf Rätsel.
+- **Neue Szenen und Klänge:** zwei auf dem Titelbild, zwei vor einem Kampf, dazu Kanone und Schnappkraut zum Hören.
+
 ## 1.25.0 – 2026-12-31
 
 Die Karte der Kampagne sieht jetzt aus wie eine Landschaft und zeigt, wie eure Heere ziehen. Dazu zwei neue Dinge auf dem Brett: Das eine wird beim Rollen größer, das andere schläft besser weiter.
