@@ -432,9 +432,9 @@ Another mixed ten (2026-12-31), with a wish of the maintainer:
 - [x] Sounds of their own: a spring with a boing and a blow, and a bleat
 - [x] New scenes: two on the title screen (unboxing, blame), two before a battle (the parcel, milking time)
 - [x] The first and the third act of the campaign checked for mistakes, as the second one was: a battle that began again after it was won, and remarks of the fallen
-- [ ] The two updates that Dependabot has suggested
-- [ ] Room in the code
-- [ ] How long the AI thinks, and the balance of all six factions, demons and dwarves first
+- [x] The two updates that Dependabot has suggested: vite 8.4.6, upload-pages-artifact 5.0.1
+- [x] Room in the code: 361 → 359 KB, all of it from the new vite. No menu text is unused
+- [x] How long the AI thinks, at 29 of the places: 0.53 s at most (crossroads), 0.31 s at the goat farm, 0.16 s at the toy shop. Balance: all between 46 and 54 % (± 14), by themselves demons 48 ± 11 and dwarves 43 ± 11, so nothing was changed
 
 **Exit:** does the maintainer want to play one more battle after each battle?
 

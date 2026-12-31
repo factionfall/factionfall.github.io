@@ -7,6 +7,7 @@ was daraus folgt, steht in ROADMAP. Nie ganz lesen: `node scripts/agent/md-secti
 
 **Karte in Akt II zoomen** (zwei Finger, Mausrad, + und −): Reicht es, dass man ganz herausgezoomt die ganze Karte sieht? Trifft man die Felder dann auf dem Telefon noch? Stören die Knöpfe oben rechts? Am Rechner zoomt das Rad jetzt und die Maus zieht die Karte, wie auf dem Schlachtfeld: richtig so?
 Springteufel (Übung „Überraschung!“, Ort „Der Spielzeugladen“) und Sündenbock (Übung „Der Sündenbock“, Ort „Der Ziegenhof“): Sieht man, wohin der Handschuh schlägt? Versteht man, warum ein Hieb die Ziege trifft, und ärgert es, dass sie auch dem Gegner hilft?
+Fünf neue Rätsel damit (die letzten der Liste): zu leicht, zu schwer? Vier Szenen auf dem Titelbild und vor Kämpfen. Feder und Meckern sind nur gemessen, nicht gehört: Klingen sie gut?
 
 ## 1.26.0
 
