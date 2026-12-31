@@ -166,6 +166,48 @@ export const MADE = {
       return bell * flutter * (breath + 0.5 * throat(pitch * 2) + 0.55 * chest(pitch));
     });
   },
+  /** A shot, and a whistle that goes up with whoever flies. */
+  launch(seed) {
+    const [air, low, body, pipe, over] = [noise(seed), below(), tone(), tone(), tone()];
+    const base = 520 + (seed % 5) * 30;
+    return made(1.15, (time, part) => {
+      const shot =
+        2.2 * low(air(), 300 + 2200 * fades(time, 0.05)) * rises(time, 0.002) * fades(time, 0.1) +
+        0.9 * body(48 + 90 * fades(time, 0.05)) * rises(time, 0.002) * fades(time, 0.14);
+      const since = time - 0.12;
+      if (since < 0) return shot;
+      const way = Math.min(1, since / 0.95);
+      // Up quickly and down again, as on a slide whistle
+      const pitch = base * (1 + 1.5 * Math.sin(Math.PI * way ** 0.7));
+      const flute = rises(since, 0.04) * (1 - part) ** 0.7;
+      return shot + flute * (0.34 * pipe(pitch) + 0.08 * over(pitch * 2));
+    });
+  },
+  /** Two rows of teeth, something that gives way between them, and a gulp. */
+  chomp(seed) {
+    const [teeth, low, stalks, soft, wood, throat] = [
+      ...[noise(seed), below(), noise(seed + 31), below()],
+      ...[tone(), tone()],
+    ];
+    let stalk = 0;
+    const base = 150 + (seed % 5) * 8;
+    return made(0.85, (time) => {
+      const clapAt = (start) => {
+        const since = time - start;
+        return since < 0 ? 0 : rises(since, 0.001) * fades(since, 0.022);
+      };
+      const claps = clapAt(0) + 0.8 * clapAt(0.2);
+      const sample = stalks();
+      stalk = Math.abs(sample) > 0.96 ? sample : stalk * 0.8;
+      const chewed = soft(stalk, 2600) * rises(time, 0.01) * fades(time, 0.16);
+      const since = time - 0.46;
+      const gulp =
+        since < 0
+          ? 0
+          : throat(base * (1 + 1.1 * Math.min(1, since / 0.13))) * rises(since, 0.02) * fades(since, 0.07);
+      return claps * (1.3 * low(teeth(), 1900) + 0.6 * wood(420)) + 1.2 * chewed + 0.9 * gulp;
+    });
+  },
   /** A roar that turns into fire. */
   roar(seed) {
     const [air, low, lower, one, two, three] = [noise(seed), below(), below(), tone(), tone(), tone()];

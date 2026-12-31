@@ -88,6 +88,9 @@ const boom = takes("boom", 2, 140);
 const snow: SoundDefs = { roll: takes("snow", 2, 85), break: takes("splat", 2, 95) };
 const sleeper: SoundDefs = { cast: takes("snore", 2, 85), burst: takes("roar", 2, 130) };
 
+const launch: SoundDefs = { burst: takes("launch", 2, 110) };
+const teeth: SoundDefs = { cast: takes("chomp", 2, 95) };
+
 export const sounds = {
   cues: {
     step: takes("step", 4, 28),
@@ -128,6 +131,8 @@ export const sounds = {
     ...{ bomb: { cast: takes("fuse", 2, 80), burst: boom }, "bomb-lit": { burst: boom } },
     ...{ "voodoo-doll": needle, "voodoo-doll-worn": needle },
     ...{ totem: drums, "totem-left": drums, "totem-right": drums },
+    ...{ "circus-cannon": launch, "circus-cannon-last": launch },
+    snapjaw: teeth,
     "swap-stone": { cast: takes("swap", 2, 65) },
     ...{ snowball: snow, "snowball-large": snow, "snowball-giant": snow },
     ...{ "dragon-asleep": sleeper, "dragon-restless": sleeper, "dragon-waking": sleeper },

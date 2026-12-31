@@ -1,6 +1,7 @@
 // More of what happens before the armies come, see preludes.ts: four with things that stand on a board now and then.
 import type { PreludeDef } from "../../../src/story/skit.ts";
 import { becomes, cheers, cloud, does, falls, getsUp, OUT, run, unit, walk } from "./skitCues.ts";
+import { circusPreludes } from "./skitsCircus.ts";
 
 // Three minutes, not one second more
 const softBoiled: PreludeDef = {
@@ -253,4 +254,5 @@ export const morePreludes: readonly PreludeDef[] = [
   shyPole,
   campFire,
   downhill,
+  ...circusPreludes,
 ];

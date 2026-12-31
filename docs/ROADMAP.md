@@ -418,7 +418,7 @@ The next mixed ten (2026-12-31), with three wishes of the maintainer:
 - [x] Bandits of their own: cutpurse, highwayman, trapper and chief, two of them with new rules (D186, wish of the maintainer)
 - [x] Plans and laws with cannons and snapjaws: human cannonballs and gardeners, the circus is in town and green thumb
 - [x] Puzzles with them: three with a cannon, two with a snapjaw
-- [ ] Sounds of their own, and new scenes on the title screen and before a battle
+- [x] Sounds of their own (a shot with a slide whistle, teeth and a gulp), and new scenes: two on the title screen (the flyer, the loot), two before a battle (air mail, the gardener)
 - [ ] Room in the code
 - [ ] How long the AI thinks at every place, and the balance of all six factions, orcs first
 
