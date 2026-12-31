@@ -1869,6 +1869,37 @@ select {
   stroke: #0004;
 }
 
+.realm-sheet > canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.realm-ground.painted {
+  position: relative;
+}
+
+.realm-ground.painted path {
+  fill: #0000;
+  stroke: none;
+}
+
+.realm-ground.painted .hole {
+  fill: #000;
+  stroke: #000;
+  stroke-width: 8;
+}
+
+/* Only the grid: the darkness is one piece, with a soft edge */
+.realm-ground.painted .unknown > path:first-child {
+  fill: #0000;
+  stroke: #ffffff0d;
+}
+
+.realm-ground .dark {
+  fill: color-mix(in srgb, var(--background) 80%, #000);
+}
+
 .realm-ground .growth {
   stroke-width: 2;
   opacity: 0.55;

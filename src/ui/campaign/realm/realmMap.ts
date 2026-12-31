@@ -1,5 +1,5 @@
 // The map on which armies are raised: the ground as a drawing, and everything that stands on it as buttons.
-import { type Hex, type HexKey, hexFrom, hexKey, toOffset } from "../../../core/hex.ts";
+import { type Hex, type HexKey, hexFrom, hexKey, neighbours, toOffset } from "../../../core/hex.ts";
 import { reachOf } from "../../../core/realm/march.ts";
 import {
   type Band,
@@ -62,12 +62,30 @@ const middleOf = (hex: Hex) => {
   return { x: (column + (row % 2) / 2 + 0.5) * WIDE, y: (row * 0.75 + 0.5) * HIGH };
 };
 
+/** Darkness over everything but these hexes, with a soft edge. */
+function darkOver(seen: readonly Hex[], outline: string): SVGElement[] {
+  const all = { x: "-10%", y: "-10%", width: "120%", height: "120%" };
+  const blur = svg("filter", { id: "realm-blur", filterUnits: "userSpaceOnUse", ...all });
+  blur.append(svg("feGaussianBlur", { stdDeviation: 5 }));
+  const mask = svg("mask", { id: "realm-seen", maskUnits: "userSpaceOnUse", ...all });
+  const holes = svg("g", { filter: "url(#realm-blur)" });
+  holes.append(svg("rect", { ...all, fill: "#fff" }));
+  for (const hex of seen) {
+    const { x, y } = middleOf(hex);
+    holes.append(svg("path", { d: outline, transform: `translate(${x} ${y})`, class: "hole" }));
+  }
+  mask.append(holes);
+  return [blur, mask, svg("rect", { ...all, class: "dark", mask: "url(#realm-seen)" })];
+}
+
 /** `onGo`: a hex that the chosen army can reach. `onChoose`: something that stands there. */
 export function realmMap(
   story: StoryPack,
   def: RealmDef,
   { realm, band, chosen }: Shown,
   picture: UnitPicture,
+  /** Of the whole land from above, as large as the map. Null: it is drawn here, plainly. */
+  painting: HTMLElement | null,
   leaderOf: (band: Band) => { readonly name: string; readonly unit: string },
   on: {
     readonly onGo: (hex: Hex) => void;
@@ -78,17 +96,27 @@ export function realmMap(
   const columns = def.map.rows[0]?.split(" ").length ?? 0;
   const [width, height] = [(columns + 0.5) * WIDE, (def.map.rows.length * 0.75 + 0.25) * HIGH];
   const reach: ReadonlySet<HexKey> = band ? reachOf(story, def, realm, band) : new Set();
-  const ground = svg("svg", { viewBox: `0 0 ${width} ${height}`, class: "realm-ground" });
+  const ground = svg("svg", {
+    viewBox: `0 0 ${width} ${height}`,
+    class: `realm-ground${painting ? " painted" : ""}`,
+  });
   const [w, h] = [WIDE / 2 - 1, HIGH / 2 - 1];
   const outline = `M0 ${-h}L${w} ${-h / 2}V${h / 2}L0 ${h}L${-w} ${h / 2}V${-h / 2}Z`;
+  const land = landOf(def);
+  if (painting) {
+    const seen = [...land.values()].filter(({ hex }) => isExplored(realm, hex)).map(({ hex }) => hex);
+    // The painting goes on beyond the edge of the land
+    const beyond = seen.flatMap(neighbours).filter((hex) => !land.has(hexKey(hex)));
+    ground.append(...darkOver([...seen, ...beyond], outline));
+  }
   const goTo = (key: HexKey) => on.onGo(hexFrom(key));
-  for (const [key, { hex, terrain }] of landOf(def)) {
+  for (const [key, { hex, terrain }] of land) {
     const { x, y } = middleOf(hex);
     const look = story.look.theme.terrain[terrain];
     const known = isExplored(realm, hex);
     const field = svg("g", { transform: `translate(${x} ${y})`, class: known ? "" : "unknown" });
-    field.append(svg("path", { d: outline, ...(known && look && { fill: look.fill }) }));
-    const growth = known && look?.texture && GROWTH[look.texture];
+    field.append(svg("path", { d: outline, ...(known && look && !painting && { fill: look.fill }) }));
+    const growth = known && !painting && look?.texture && GROWTH[look.texture];
     if (growth && look)
       field.append(
         svg("path", {
@@ -200,7 +228,7 @@ export function realmMap(
     );
     marks.push(tinted(mark, one.faction));
   }
-  const sheet = el("div", { class: "realm-sheet" }, ground, ...marks);
+  const sheet = el("div", { class: "realm-sheet" }, ...(painting ? [painting] : []), ground, ...marks);
   sheet.style.setProperty("--columns", `${columns + 0.5}`);
   sheet.style.aspectRatio = `${width} / ${height}`;
   return el("div", { class: "realm-map", attrs: { role: "region", "aria-label": t("realm.map") } }, sheet);

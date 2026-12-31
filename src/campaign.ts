@@ -34,7 +34,7 @@ import {
   raidBattle,
 } from "./core/campaignBattle.ts";
 import { type Hex, sameHex } from "./core/hex.ts";
-import { hostOn, isDue, spotOf } from "./core/realm/state.ts";
+import { hostOn, isDue, landOf, spotOf } from "./core/realm/state.ts";
 import { language, storyText, t } from "./i18n/i18n.ts";
 import { ladderPicture } from "./ladder.ts";
 import type { Models } from "./models.ts";
@@ -157,48 +157,56 @@ export function openCampaign(
   const onRise = (person: string, unit: string) => change(riseTo(story, def, state, person, unit));
   if (act && realm && nowIn(def, state)?.act === act.id && !isDue(act.realm, realm)) {
     const listen = told;
-    const map = realmScreen(story, act, { ...state, realm }, picture, {
-      leaderOf: ({ person }) => ({
-        name: storyText(story.texts, `person.${person}`),
-        unit: formOf(def, state, person),
-      }),
-      rising: companyOf(story, def, state)
-        .filter(({ rises }) => rises.length > 0)
-        .map((one) =>
-          companionCard(story, one, picture, {
-            // The map may have changed since
-            onRise: (person, unit) => change(riseTo(story, def, running(story, def) ?? state, person, unit)),
-          }),
-        ),
-      badges,
-      news: freshLines(story, won),
-      onKeep: (after) => {
-        const changed = { ...(running(story, def) ?? state), realm: after };
-        keep(story, def, changed);
-        return freshLines(story, award(story, def, changed));
+    const map = realmScreen(
+      story,
+      act,
+      { ...state, realm },
+      picture,
+      models?.land(landOf(act.realm)) ?? null,
+      {
+        leaderOf: ({ person }) => ({
+          name: storyText(story.texts, `person.${person}`),
+          unit: formOf(def, state, person),
+        }),
+        rising: companyOf(story, def, state)
+          .filter(({ rises }) => rises.length > 0)
+          .map((one) =>
+            companionCard(story, one, picture, {
+              // The map may have changed since
+              onRise: (person, unit) =>
+                change(riseTo(story, def, running(story, def) ?? state, person, unit)),
+            }),
+          ),
+        badges,
+        news: freshLines(story, won),
+        onKeep: (after) => {
+          const changed = { ...(running(story, def) ?? state), realm: after };
+          keep(story, def, changed);
+          return freshLines(story, award(story, def, changed));
+        },
+        onDue: redraw,
+        onFight: (chapter, person) => fight(chapter, person),
+        onRaid: (chosen) => {
+          next = null;
+          raid = chosen;
+          onStart();
+        },
+        odds: (now, person, hex) => oddsAt(story, def, { ...state, realm: now }, act.realm, person, hex),
+        onListen:
+          listen &&
+          (() =>
+            map.replaceWith(
+              talkScreen(story, def, listen, picture, (chosen) =>
+                change(hear(running(story, def) ?? state, listen, chosen)),
+              ),
+            )),
+        easier: level && {
+          level,
+          take: () => change({ ...(running(story, def) ?? state), difficulty: level, lost: 0 }),
+        },
+        onRestart,
       },
-      onDue: redraw,
-      onFight: (chapter, person) => fight(chapter, person),
-      onRaid: (chosen) => {
-        next = null;
-        raid = chosen;
-        onStart();
-      },
-      odds: (now, person, hex) => oddsAt(story, def, { ...state, realm: now }, act.realm, person, hex),
-      onListen:
-        listen &&
-        (() =>
-          map.replaceWith(
-            talkScreen(story, def, listen, picture, (chosen) =>
-              change(hear(running(story, def) ?? state, listen, chosen)),
-            ),
-          )),
-      easier: level && {
-        level,
-        take: () => change({ ...(running(story, def) ?? state), difficulty: level, lost: 0 }),
-      },
-      onRestart,
-    });
+    );
     return map;
   }
   const back = anew(story, def, state);

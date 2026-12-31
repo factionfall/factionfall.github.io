@@ -1,5 +1,6 @@
 // The models of a story, if it has any: loaded together with the code that draws them. Belongs to the entry point.
 import { raysOf } from "./core/battle/light.ts";
+import type { FieldMap } from "./core/map.ts";
 import type { StoryPack } from "./story/types.ts";
 import type { BattleViewOptions } from "./view/game.ts";
 import type { BattleView3d, Theatre, TheatreOptions } from "./view3d/open.ts";
@@ -8,6 +9,8 @@ export type Models = {
   readonly show: (options: BattleViewOptions) => BattleView3d;
   /** `whole`: from head to foot instead of the face. */
   readonly picture: (unit: string, faction: string, whole?: boolean) => HTMLCanvasElement | null;
+  /** Of the whole land of a campaign, always the same one. */
+  readonly land: (land: FieldMap) => HTMLCanvasElement;
   /** Null: the story has nothing to play there. */
   readonly theatre: (
     parent: HTMLElement,
@@ -35,6 +38,7 @@ export function loadModels(story: StoryPack, path: string): Promise<Models | nul
     const kit = code.readKit(bytes);
     const picture = code.painter(kit, models);
     const kinds = code.kindsOf(story.terrain);
+    const lands = new WeakMap<FieldMap, HTMLCanvasElement>();
     return {
       show: (options) =>
         code.showBattle3d({
@@ -43,6 +47,11 @@ export function loadModels(story: StoryPack, path: string): Promise<Models | nul
         }),
       picture: (unit, faction, whole = false) =>
         picture(unit, theme.factions[faction]?.colour ?? theme.colours.muted, whole),
+      land(land) {
+        const painted = lands.get(land) ?? code.landPicture(land, theme, kinds);
+        lands.set(land, painted);
+        return painted;
+      },
       theatre: (parent, options) =>
         models.skits ? new code.Theatre(parent, { ...options, kit, models, theme }) : null,
     };

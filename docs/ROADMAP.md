@@ -402,7 +402,8 @@ One more mixed ten (2026-12-31):
 - [x] Sounds of their own: snow that crunches and falls apart, a snore and a roar
 - [x] New scenes: two on the title screen (rolling, hush) and two before a battle (the camp fire, downhill)
 - [x] The second act of the campaign checked for mistakes, in the code and in the browser: two found, and a walk of its own as a test
-- [ ] The map of the second act painted like the battlefields (wish of the maintainer)
+- [x] The map of the second act painted like the battlefields (wish of the maintainer)
+- [ ] On that map: places in the colours of their people, roads that are faster, and a march that explains itself (wish of the maintainer)
 - [ ] Room in the code
 - [ ] How long the AI thinks at every place
 - [ ] The balance of all six factions, demons and dwarves first

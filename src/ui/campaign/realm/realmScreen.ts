@@ -63,6 +63,7 @@ export function realmScreen(
   act: ActDef & { readonly realm: RealmDef },
   state: CampaignState & { readonly realm: RealmState },
   picture: UnitPicture,
+  painting: HTMLElement | null,
   on: OnRealm,
 ): HTMLElement {
   const def = act.realm;
@@ -280,7 +281,7 @@ export function realmScreen(
       purse(),
       endButton(),
     );
-    const map = realmMap(story, def, { realm, band, chosen }, picture, on.leaderOf, {
+    const map = realmMap(story, def, { realm, band, chosen }, picture, painting, on.leaderOf, {
       onGo: (hex) => band && go(band, hex),
       onChoose: choose,
       onBand: (person) => {
