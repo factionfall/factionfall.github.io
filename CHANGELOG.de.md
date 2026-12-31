@@ -3,6 +3,14 @@
 Was sich für Spieler ändert, die neueste Version zuerst. Seit 1.17.0 auf Deutsch, vorher nur [auf Englisch](CHANGELOG.md). Das Spiel zeigt beides auf dem Titelbild, bevor man aktualisiert:
 gleiche Versionen, gleich viele Punkte.
 
+## 1.22.0 – 2026-12-31
+
+Kämpfe, die knapp bleiben, und ein Brett, auf dem man wieder alles sieht.
+
+- **Kleinere Figuren:** Auf dem Brett sind alle Figuren 30 % kleiner. So verdeckt auch ein Titan keinen Nachbarn mehr, wenn es eng wird.
+- **Gegner, die mitwachsen:** In den Ligen trainieren die Gegner jetzt so viel, dass sie etwa so stark sind wie eure Armee. Nach Siegen kommen sie stärker, nach Niederlagen schwächer. Beide Stärken stehen im Lager. Das Turnier davor bleibt, wie es war.
+- **Zwei Menschen, faire Kämpfe:** Bringt ihr verschieden starke Armeen mit, darf der Schwächere vor dem ersten Zug aufrüsten und Leben, Angriff oder Initiative selbst auf seine Figuren verteilen, oder automatisch verteilen lassen. Das gilt an einem Gerät und in neuen Partien über das Netz.
+
 ## 1.21.0 – 2026-12-30
 
 Zwei neue Dinge auf dem Brett: Eines holt jeden her, das andere will keiner haben.

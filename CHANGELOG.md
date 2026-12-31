@@ -2,6 +2,14 @@
 
 What changes for players, newest version first.
 
+## 1.22.0 – 2026-12-31
+
+Battles that stay close, and a board on which you can see everything again.
+
+- **Smaller figures:** all figures on the board are 30 % smaller. So not even a titan hides its neighbours when it gets crowded.
+- **Enemies who grow with you:** in the leagues your enemies now train until they are about as strong as your army. After victories they come back stronger, after defeats weaker. The camp shows both strengths. The tournament before the leagues stays as it was.
+- **Two people, fair battles:** if you bring armies of different strength, the weaker one may upgrade before the first move and hand out health, attack or initiative to the figures, or have it done automatically. This goes for one device and for new games over the network.
+
 ## 1.21.0 – 2026-12-30
 
 Two new things on the board: one fetches anybody, and the other one nobody wants to have.
