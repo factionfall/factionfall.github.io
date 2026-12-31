@@ -489,6 +489,10 @@ export const en = {
     "Snowballs: kick them instead of attacking. If one rolls and hits nothing it grows, and a big one hits much harder. It falls apart on whoever it hits. Everybody can kick it, the others as well.",
   "ladder.dozes":
     "A sleeping dragon: every hit near it disturbs it, no matter whose. At the third it wakes up, breathes fire on everybody around it, friend and foe, and falls asleep again.",
+  "ladder.hurls":
+    "Circus cannons: whoever stands beside one can climb in instead of attacking. It shoots them straight on over everybody, and where they land it hurts everybody around them, friend and foe.",
+  "ladder.snaps":
+    "Snapjaws: they bite as soon as somebody stops beside them, friend or foe. Then they chew for a while and do nothing to anybody.",
   "ladder.swaps":
     "Trading stones: whoever stands beside one can trade places with the first one who stands in a straight line behind it instead of attacking, friend or foe.",
   "ladder.fuse":
@@ -802,6 +806,8 @@ export const en = {
     "Next to you: {obstacle}. Tap it to prick it instead of attacking: whoever is nearest to it besides you loses {harm} health, friend or foe.",
   "battle.claim":
     "Next to you: {obstacle}. Tap it to win it for your side instead of attacking: up to {hexes} hexes around it your people do {percent} % more damage then.",
+  "battle.hurl":
+    "Next to you: {obstacle}. Tap it to climb in instead of attacking: you fly straight on over it, up to {hexes} hexes far, and hit everybody around where you land (attack {attack}), friend and foe.",
   "battle.swell":
     "Next to you: {obstacle}. Tap it to kick it instead of attacking: if it hits nothing, it grows. If it hits somebody, that hurts, and it falls apart.",
   "battle.swap":
@@ -813,6 +819,8 @@ export const en = {
   "battle.sleeper":
     "{obstacle}: one more hit up to {hexes} hexes around it, and it breathes fire on everybody there.",
   "battle.sleeperHere": "{obstacle}: one more hit near here, and it breathes fire, on you as well!",
+  "battle.plantHere":
+    "Next to you somebody will be hungry again when this round ends ({obstacle}): whoever still stands there then is bitten and loses {harm} health.",
   "battle.bombs": "When this round ends, a bomb goes off. Everybody near it is hurt, friend and foe.",
   "battle.bombHere": "You stand next to a burning bomb: it goes off when this round ends.",
   "battle.glass":
@@ -1063,6 +1071,12 @@ export const en = {
   "obstacle.swollen": "It does not grow any more. It falls apart on whatever it hits",
   "obstacle.dozes":
     "Asleep. Every hit on somebody up to {hexes} hexes beside it disturbs it, only once for each turn. In the end that wakes it, and it breathes fire on everybody there, friend and foe. Hits until then: {blows}",
+  "obstacle.hurls":
+    "Use it from beside instead of attacking: you climb in and fly straight on, up to {hexes} hexes behind it, over everything. Where you land everybody beside you is hit, friend and foe (attack {attack})",
+  "obstacle.snaps":
+    "Bites as soon as somebody stops beside it, friend or foe: {harm} health, armour does not help. Of several it takes the one with most health. Walking past is safe. Then it chews until the next round ends",
+  "obstacle.digests": "Still chews and does nothing to anybody until the next round ends",
+  "obstacle.peckish": "Soon hungry again: whoever stands beside it when this round ends is bitten",
   "obstacle.pricks":
     "Use it from beside instead of attacking: whoever is nearest to the doll besides you loses {harm} health, friend or foe, however far away. If two are equally near, it is the enemy. Armour does not help",
   "obstacle.serves":
@@ -1247,6 +1261,9 @@ export const en = {
   "event.obstacleGrew": "{obstacle} rolls {steps} hex and grows",
   "event.sleeperStirred": "{obstacle} stirs in its sleep",
   "event.sleeperWoke": "{obstacle} wakes up and breathes fire",
+  "event.squadHurled": "{squad} flies {steps} hexes far ({obstacle})",
+  "event.plantsDigested": "Whatever has bitten chews, and is slowly hungry again",
+  "event.plantSnapped": "{obstacle} bites {squad}",
   "event.dollPricked": "{squad} pricks: {obstacle}, and {target} feels it",
   "event.totemTurned": "{squad} wins for their side: {obstacle}",
   "event.squadsSwapped": "{squad} and {target} trade places",

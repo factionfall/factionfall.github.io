@@ -493,6 +493,19 @@ export type BattleEvent =
       readonly leaves: string;
       readonly hexes: readonly Hex[];
     }
+  /** Somebody has come too close to a plant, before the harm. From now on it is `leaves`. */
+  | {
+      readonly type: "plantSnapped";
+      readonly obstacle: string;
+      readonly hex: Hex;
+      readonly squad: SquadId;
+      readonly leaves: string;
+    }
+  /** Plants that chew are hungrier now. Comes after `roundStarted`. */
+  | {
+      readonly type: "plantsDigested";
+      readonly changed: readonly { readonly hex: Hex; readonly to: string }[];
+    }
   /** Burnt down. Comes after `roundStarted`. */
   | { readonly type: "firesOut"; readonly hexes: readonly Hex[] }
   /** The edge of the board has become dangerous. Comes after `roundStarted`. */
@@ -581,6 +594,17 @@ export type BattleEvent =
       readonly from: Hex;
       readonly to: Hex;
       readonly lost: boolean;
+    }
+  /** Out of a cannon that somebody has climbed into. `hexes`: whoever stands there is hit when they come down, before the hits. */
+  | {
+      readonly type: "squadHurled";
+      readonly squad: SquadId;
+      readonly obstacle: string;
+      readonly hex: Hex;
+      readonly from: Hex;
+      readonly to: Hex;
+      readonly hexes: readonly Hex[];
+      readonly leaves: string;
     }
   /** Shoved against something that hurts. */
   | {

@@ -27,6 +27,8 @@ const USES: readonly Line[] = [
   ({ pricks }, obstacle) => (pricks ? t("battle.prick", { obstacle, harm: pricks.harm }) : null),
   ({ serves }, obstacle) =>
     serves ? t("battle.claim", { obstacle, hexes: serves.radius, percent: serves.rallies }) : null,
+  ({ hurls }, obstacle) =>
+    hurls ? t("battle.hurl", { obstacle, hexes: hurls.reach, attack: hurls.attack }) : null,
   ({ swells }, obstacle) => (swells ? t("battle.swell", { obstacle }) : null),
   ({ fuse }, obstacle) => (fuse ? t(fuse.lights ? "battle.fuse" : "battle.fuseLit", { obstacle }) : null),
   ({ rides }, obstacle) => (rides ? t("battle.ride", { obstacle }) : null),

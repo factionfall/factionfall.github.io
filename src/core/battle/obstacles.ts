@@ -15,6 +15,7 @@ import { takeUp } from "./fetch.ts";
 import { light } from "./fuse.ts";
 import { turnGlass } from "./glass.ts";
 import { hew } from "./hew.ts";
+import { hurl } from "./hurl.ts";
 import { pullLever } from "./lever.ts";
 import { turnMirror } from "./light.ts";
 import { openChest } from "./loot.ts";
@@ -71,6 +72,7 @@ export function hitObstacle(
     swaps,
     pricks,
     serves,
+    hurls,
   } = def;
   const away = distance(squad.hex, hex);
   if (lever) return away === 1 ? pullLever(rules, battle, squad, { obstacle: id, hex, lever }) : "outOfRange";
@@ -90,6 +92,8 @@ export function hitObstacle(
     return away === 1 ? swap(rules, battle, squad, { obstacle: id, hex, reach: swaps }) : "outOfRange";
   if (pricks) return away === 1 ? prick(battle, squad, { obstacle: id, hex, pricks }) : "outOfRange";
   if (serves) return away === 1 ? claim(battle, squad, { obstacle: id, hex, serves }) : "outOfRange";
+  if (hurls)
+    return away === 1 ? hurl(rules, battle, squad, { obstacle: id, hex, hurls }, luck) : "outOfRange";
   if (carried) return away === 1 ? takeUp(battle, squad, { obstacle: id, hex }) : "outOfRange";
   if (yields)
     return away === 1 ? hew(battle, squad, { obstacle: id, hex, leaves: yields.leaves }) : "outOfRange";

@@ -20,6 +20,7 @@ import { reachOf } from "./core/battle/reach.ts";
 import { landingsOf } from "./core/battle/reserves.ts";
 import { turningAt } from "./core/battle/rhythm.ts";
 import { sinkingNow } from "./core/battle/sink.ts";
+import { snapsAt } from "./core/battle/snap.ts";
 import { spoutingAt } from "./core/battle/spout.ts";
 import { growingAt } from "./core/battle/spreading.ts";
 import { findSquad, isStanding, type Side } from "./core/battle/state.ts";
@@ -231,6 +232,7 @@ export function openBattle(
             ...strikesAt(battle, battle.round),
             ...blownUpAt(story, battle),
             ...breathAt(story, battle),
+            ...snapsAt(story, battle),
             ...spoutingAt(story, battle),
             ...raysOf(story, battle).flatMap(({ way }) => way),
             ...omensOf(story, battle).flatMap(({ hexes }) => hexes),

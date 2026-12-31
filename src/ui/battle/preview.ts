@@ -83,6 +83,13 @@ export function previewMarks(battle: BattleState, foreseen: readonly Foreseen[])
         paths.push({ squad: event.squad, hexes: [event.from, event.to] });
         paths.push({ squad: event.target, hexes: [event.to, event.from] });
         break;
+      case "squadHurled":
+        paths.push({ squad: event.squad, hexes: [event.from, event.to] });
+        area.push(...event.hexes);
+        break;
+      case "plantSnapped":
+        area.push(event.hex);
+        break;
       case "squadPassed":
         area.push(event.from, event.to);
         break;

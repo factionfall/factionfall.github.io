@@ -10,6 +10,7 @@ import { afterLeaving, afterTaking } from "../core/battle/fetch.ts";
 import { cleared, withFire } from "../core/battle/fire.ts";
 import { circlesOf, leaderOf } from "../core/battle/goal.ts";
 import { driven } from "../core/battle/hive.ts";
+import { afterHurling } from "../core/battle/hurl.ts";
 import { afterLoot } from "../core/battle/loot.ts";
 import { withoutShades, withShades } from "../core/battle/mist.ts";
 import { announced, without } from "../core/battle/omen.ts";
@@ -19,6 +20,7 @@ import { withoutWall, withWall } from "../core/battle/raise.ts";
 import { afterReserves } from "../core/battle/reserves.ts";
 import type { Changed } from "../core/battle/rhythm.ts";
 import { afterRescue, afterSinking } from "../core/battle/sink.ts";
+import { afterDigesting } from "../core/battle/snap.ts";
 import { afterSpin } from "../core/battle/spin.ts";
 import { afterSpouts } from "../core/battle/spout.ts";
 import {
@@ -169,7 +171,12 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
     case "fuseLit":
     case "totemTurned":
     case "sleeperStirred":
+    case "plantSnapped":
       return { ...battle, obstacles: { ...battle.obstacles, [hexKey(event.hex)]: event.leaves } };
+    case "plantsDigested":
+      return afterDigesting(battle, event);
+    case "squadHurled":
+      return afterHurling(battle, event);
     case "spoutsBlew":
       return afterSpouts(battle, event);
     case "ringSpun":

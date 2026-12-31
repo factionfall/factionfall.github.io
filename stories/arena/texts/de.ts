@@ -98,6 +98,12 @@ export const de = {
   "obstacle.dragon-asleep": "Schlafender Drache",
   "obstacle.dragon-restless": "Unruhiger Drache",
   "obstacle.dragon-waking": "Blinzelnder Drache",
+  "obstacle.circus-cannon": "Zirkuskanone",
+  "obstacle.circus-cannon-last": "Zirkuskanone (letzte Ladung)",
+  "obstacle.circus-cannon-empty": "Leere Zirkuskanone",
+  "obstacle.snapjaw": "Hungriges Schnappkraut",
+  "obstacle.snapjaw-full": "Kauendes Schnappkraut",
+  "obstacle.snapjaw-peckish": "Schmatzendes Schnappkraut",
   "obstacle.totem": "Totem",
   "obstacle.totem-left": "Rundes Totem",
   "obstacle.totem-right": "Eckiges Totem",
@@ -218,6 +224,8 @@ export const de = {
   "map.doll-house": "Das Puppenhaus",
   "map.snowball-field": "Die Schneeballwiese",
   "map.dragon-den": "Der Drachenhort",
+  "map.circus": "Der Wanderzirkus",
+  "map.hothouse": "Das Gewächshaus",
   "map.totem-vale": "Das Tal der Totems",
   "map.bomb-works": "Die Bombenwerkstatt",
   "map.coliseum": "Kolosseum",
@@ -310,6 +318,8 @@ export const de = {
   "map.drill-doll": "Am Rand des Abgrunds",
   "map.drill-snowball": "Viel Platz zum Rollen",
   "map.drill-dragon": "Der Drache im Weg",
+  "map.drill-cannon": "Manege frei",
+  "map.drill-snapjaw": "Zwischen zwei Mäulern",
   "map.drill-totem": "Der Pfahl in der Mitte",
   "map.drill-bomb": "Die brennende Lunte",
   "map.drill-cage": "Der Kerkerhof",
@@ -421,6 +431,12 @@ export const de = {
   "battle.sleeping-dragon": "Schlafende Drachen",
   "battle.sleeping-dragon.lesson":
     "Mitten unter den Dämonen schläft ein Drache. Jeder Treffer bis zwei Hex neben ihm stört ihn, und beim dritten speit er Feuer auf alle dort, Freund und Feind. Lass also deine Armbrüste schießen und halte deine Leute zurück, bis er wieder schläft.",
+  "battle.cannonball": "Die lebende Kanonenkugel",
+  "battle.cannonball.lesson":
+    "Über den Abgrund führt kein Weg, aber zwei Zirkuskanonen stehen bereit. Stell dich so daneben, dass die Schützen drüben in gerader Linie dahinter stehen, und tippe die Kanone an: Du fliegst hinüber und triffst alle, neben denen du landest. Jede hat zwei Ladungen.",
+  "battle.feeding-time": "Fütterungszeit",
+  "battle.feeding-time.lesson":
+    "Das Schnappkraut beißt den Ersten, der neben ihm stehen bleibt, Freund oder Feind, und kaut dann bis zum Ende der nächsten Runde. Bleib ihm also fern, warte auf die Menschen und stoß sie mit deinen Haudraufs daneben.",
   "battle.whose-side": "Auf wessen Seite?",
   "battle.whose-side.lesson":
     "Das Totem in der Mitte gehört, wer es zuletzt berührt hat. Stell dich daneben und tippe es an: Bis zwei Hex darum schlagen deine Leute 20 % härter zu. Danach halte die Orks davon fern, denn sie können es zurückholen.",

@@ -501,6 +501,10 @@ export const de = {
     "Schneebälle: Tritt sie los, statt anzugreifen. Rollt einer, ohne zu treffen, wird er größer, und ein großer trifft viel härter. An dem, den er trifft, zerfällt er. Jeder kann ihn treten, auch die anderen.",
   "ladder.dozes":
     "Ein schlafender Drache: Jeder Treffer in seiner Nähe stört ihn, egal von wem. Beim dritten wacht er auf, speit Feuer auf alle um sich, Freund und Feind, und schläft wieder ein.",
+  "ladder.hurls":
+    "Zirkuskanonen: Wer daneben steht, kann statt eines Angriffs hineinklettern. Die Kanone schießt ihn geradeaus über alle hinweg, und wo er landet, tut es allen um ihn weh, Freund und Feind.",
+  "ladder.snaps":
+    "Schnappkraut: Es beißt, sobald jemand daneben stehen bleibt, Freund oder Feind. Danach kaut es eine Weile und tut niemandem etwas.",
   "ladder.swaps":
     "Tauschsteine: Wer daneben steht, kann statt eines Angriffs den Platz mit dem Ersten tauschen, der in gerader Linie dahinter steht, Freund oder Feind.",
   "ladder.fuse":
@@ -814,6 +818,8 @@ export const de = {
     "Neben dir: {obstacle}. Antippen, um statt eines Angriffs hineinzustechen: Wer der Puppe außer dir am nächsten ist, verliert {harm} Leben, Freund oder Feind.",
   "battle.claim":
     "Neben dir: {obstacle}. Antippen, um es statt eines Angriffs für deine Seite zu gewinnen: Bis {hexes} Hex darum richten dann deine Leute {percent} % mehr Schaden an.",
+  "battle.hurl":
+    "Neben dir: {obstacle}. Antippen, um statt eines Angriffs hineinzuklettern: Du fliegst geradeaus darüber hinweg, bis zu {hexes} Hex weit, und triffst alle um deine Landestelle (Angriff {attack}), Freund und Feind.",
   "battle.swell":
     "Neben dir: {obstacle}. Antippen, um statt eines Angriffs dagegenzutreten: Trifft er nichts, wird er größer. Trifft er jemanden, tut es weh, und er zerfällt.",
   "battle.swap":
@@ -826,6 +832,8 @@ export const de = {
     "{obstacle}: Wird bis {hexes} Hex darum noch jemand getroffen, speit er Feuer auf alle dort.",
   "battle.sleeperHere":
     "{obstacle}: Wird hier in der Nähe noch jemand getroffen, speit er Feuer, auch auf dich!",
+  "battle.plantHere":
+    "Neben dir bekommt am Ende dieser Runde wieder jemand Hunger ({obstacle}): Wer dann noch dort steht, wird gebissen und verliert {harm} Leben.",
   "battle.bombs":
     "Am Ende dieser Runde explodiert eine Bombe. Sie verletzt alle in der Nähe, Freund und Feind.",
   "battle.bombHere": "Du stehst neben einer brennenden Bombe: Sie explodiert am Ende dieser Runde.",
@@ -1085,6 +1093,12 @@ export const de = {
   "obstacle.swollen": "Größer wird er nicht mehr. An allem, was er trifft, zerfällt er",
   "obstacle.dozes":
     "Schläft. Jeder Treffer an jemandem bis {hexes} Hex daneben stört ihn, je Zug nur einmal. Irgendwann wacht er davon auf und speit Feuer auf alle dort, Freund und Feind. Treffer bis dahin: {blows}",
+  "obstacle.hurls":
+    "Benutzen von nebenan, statt anzugreifen: Du kletterst hinein und fliegst geradeaus bis zu {hexes} Hex dahinter, über alles hinweg. Wo du landest, werden alle neben dir getroffen, Freund und Feind (Angriff {attack})",
+  "obstacle.snaps":
+    "Beißt, sobald jemand daneben stehen bleibt, Freund oder Feind: {harm} Leben, Rüstung hilft nicht. Sind es mehrere, nimmt es den mit dem meisten Leben. Vorbeigehen ist sicher. Danach kaut es bis zum Ende der nächsten Runde",
+  "obstacle.digests": "Kaut noch und tut niemandem etwas, bis zum Ende der nächsten Runde",
+  "obstacle.peckish": "Hat bald wieder Hunger: Wer am Ende dieser Runde daneben steht, wird gebissen",
   "obstacle.pricks":
     "Benutzen von nebenan, statt anzugreifen: Wer der Puppe außer dir am nächsten ist, verliert {harm} Leben, Freund oder Feind, egal wie weit weg. Sind zwei gleich nah, trifft es den Gegner. Rüstung hilft nicht",
   "obstacle.serves":
@@ -1271,6 +1285,9 @@ export const de = {
   "event.obstacleGrew": "{obstacle} rollt {steps} Hex und wird größer",
   "event.sleeperStirred": "{obstacle} regt sich im Schlaf",
   "event.sleeperWoke": "{obstacle} wacht auf und speit Feuer",
+  "event.squadHurled": "{squad} fliegt {steps} Hex weit ({obstacle})",
+  "event.plantsDigested": "Was gebissen hat, kaut und bekommt langsam wieder Hunger",
+  "event.plantSnapped": "{obstacle} beißt zu: {squad}",
   "event.dollPricked": "{squad} sticht zu ({obstacle}), und {target} spürt es",
   "event.totemTurned": "{squad} gewinnt für die eigene Seite: {obstacle}",
   "event.squadsSwapped": "{squad} und {target} tauschen die Plätze",

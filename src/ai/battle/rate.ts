@@ -10,6 +10,7 @@ import { rallyAt } from "../../core/battle/rally.ts";
 import { turningAt } from "../../core/battle/rhythm.ts";
 import { servedAt } from "../../core/battle/serve.ts";
 import { paceOf } from "../../core/battle/sink.ts";
+import { biteHarm } from "../../core/battle/snap.ts";
 import { growingAt } from "../../core/battle/spreading.ts";
 import {
   type BattleState,
@@ -132,6 +133,7 @@ export function rate(rules: Rules, distances: Distances, battle: BattleState, si
           blownBy(gust, squad) +
           aimedAt(squad) +
           blownUp(squad) +
+          biteHarm(rules, battle, squad) +
           Math.floor((breathHarm(rules, battle, squad) * DREADS) / 100),
       ) -
       sinking(squad) +

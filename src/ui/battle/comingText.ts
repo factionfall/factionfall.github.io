@@ -4,10 +4,11 @@ import { breathAt, lightSleepers } from "../../core/battle/doze.ts";
 import { blownUpAt } from "../../core/battle/fuse.ts";
 import { omensOf } from "../../core/battle/omen.ts";
 import { turningAt } from "../../core/battle/rhythm.ts";
+import { plantsIn } from "../../core/battle/snap.ts";
 import { growingAt } from "../../core/battle/spreading.ts";
 import type { BattleState, Squad } from "../../core/battle/state.ts";
 import { strikesAt } from "../../core/battle/strikes.ts";
-import { sameHex } from "../../core/hex.ts";
+import { distance, sameHex } from "../../core/hex.ts";
 import { storyText, t } from "../../i18n/i18n.ts";
 import type { StoryPack } from "../../story/types.ts";
 import { el } from "../el.ts";
@@ -20,6 +21,7 @@ export const comingText = (story: Told, battle: BattleState, active: Squad | und
   ...strikesText(battle, active),
   ...bombsText(story, battle, active),
   ...sleepersText(story, battle, active),
+  ...plantsText(story, battle, active),
   ...omensText(story, battle, active),
   ...turningText(story, battle, active),
   ...growingText(story, battle, active),
@@ -73,6 +75,14 @@ function sleepersText(story: Told, battle: BattleState, active: Squad | undefine
   return active && breathAt(story, battle).some((hex) => sameHex(hex, active.hex))
     ? [el("p", {}, el("strong", {}, t("battle.sleeperHere", values)))]
     : [el("p", { class: "muted" }, t("battle.sleeper", values))];
+}
+
+/** Only for whoever would be bitten: the board shows the others where not to stand. */
+function plantsText(story: Told, battle: BattleState, active: Squad | undefined): HTMLElement[] {
+  const near = plantsIn(story, battle).soon.find(({ hex }) => active && distance(hex, active.hex) === 1);
+  if (!near) return [];
+  const obstacle = storyText(story.texts, `obstacle.${near.obstacle}`);
+  return [el("p", {}, el("strong", {}, t("battle.plantHere", { obstacle, harm: near.harm })))];
 }
 
 /** The same for ground that is about to change. */

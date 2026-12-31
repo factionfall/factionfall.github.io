@@ -165,6 +165,7 @@ export const isBlast = (lead: BattleEvent | undefined): boolean =>
   lead?.type === "obstacleRammed" ||
   lead?.type === "omenFell" ||
   isBreath(lead) ||
+  lead?.type === "squadHurled" ||
   lead?.type === "engineFired";
 
 /** What ground can do for whoever rests on it. */
@@ -202,6 +203,7 @@ function belongsTo(lead: BattleEvent, next: BattleEvent | undefined): boolean {
     return next !== undefined && OF_ORDERS.has(next.type);
   if (
     lead.type === "leverPulled" ||
+    lead.type === "plantSnapped" ||
     lead.type === "stonesFell" ||
     lead.type === "lightShone" ||
     lead.type === "mirrorTurned" ||
@@ -248,6 +250,8 @@ function durationOf(event: BattleEvent): number {
       return TOPPLE;
     case "sleeperStirred":
       return isBreath(event) ? BLAST : DEED;
+    case "squadHurled":
+      return Math.max(BLAST, PER_STEP * distance(event.from, event.to));
     case "squadBounced":
     case "squadTossed":
       return Math.max(DEED, PER_STEP * distance(event.from, event.to));
@@ -592,6 +596,20 @@ export function frameOf(beat: Beat, time: number): Frame {
         if (event.by) cast(event.by, event.from);
         break;
       }
+      case "squadHurled": {
+        // Down in the moment in which it hurts
+        const part = Math.min(1, time / IMPACT);
+        const way = between(placeOf(event.from), placeOf(event.to), part);
+        const at = { ...way, height: way.height + 2 * ARC * 4 * part * (1 - part) };
+        squads.set(event.squad, { at, alpha: 1 });
+        acts.set(event.squad, { clip: "hurt", time: part, towards: null });
+        area.push(...event.hexes);
+        if (landed) bursts.push({ at: placeOf(event.to), part: since });
+        break;
+      }
+      case "plantSnapped":
+        area.push(event.hex);
+        break;
       case "squadTossed": {
         const way = between(placeOf(event.from), placeOf(event.to), time);
         // Higher than whoever only bounces off something: this is what it is there for

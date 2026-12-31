@@ -149,6 +149,14 @@ export const obstacles = [
     id: "dragon-waking",
     dozes: { radius: 2, leaves: "dragon-asleep", breath: { attack: 12, burn: { harm: 5, rounds: 1 } } },
   },
+  // A little less than a keg, and whoever climbs in stands among the enemies afterwards. Two charges each
+  { id: "circus-cannon", hurls: { reach: 5, attack: 10, leaves: "circus-cannon-last" } },
+  { id: "circus-cannon-last", hurls: { reach: 5, attack: 10, leaves: "circus-cannon-empty" } },
+  { id: "circus-cannon-empty" },
+  // As much as a blow. Whoever feeds it opens the way for all the others, for this round and the next. Fire makes an end of it
+  { id: "snapjaw", snaps: { harm: 9, leaves: "snapjaw-full" }, burns: { harm: 5, rounds: 1 } },
+  { id: "snapjaw-full", digests: "snapjaw-peckish", burns: { harm: 5, rounds: 1 } },
+  { id: "snapjaw-peckish", digests: "snapjaw", burns: { harm: 5, rounds: 1 } },
   { id: "wall", shelter: 50 },
   // All that is made of wood burns down, and whoever stands beside it has to leave
   { id: "palisade", shelter: 50, burns: { harm: 5, rounds: 1 } },

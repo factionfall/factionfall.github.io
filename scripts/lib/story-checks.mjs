@@ -447,6 +447,9 @@ function checkObstacle(
     serves,
     swells,
     dozes,
+    hurls,
+    snaps,
+    digests,
   },
   { terrain, resources, units, factions, obstacles },
 ) {
@@ -476,6 +479,9 @@ function checkObstacle(
     "serves.radius": serves?.radius ?? 1,
     "dozes.radius": dozes?.radius ?? 1,
     "dozes.breath.attack": dozes?.breath?.attack ?? 1,
+    "hurls.reach": hurls?.reach ?? 1,
+    "hurls.attack": hurls?.attack ?? 1,
+    "snaps.harm": snaps?.harm ?? 1,
     ...poison,
     ...values,
   })) {
@@ -652,6 +658,28 @@ function checkObstacle(
       seen.add(next);
       next = after.into;
     }
+  }
+  if (hurls && !obstacles.some((one) => one.id === hurls.leaves))
+    problems.push(`${at}: unknown obstacle "${hurls.leaves}"`);
+  if (snaps && digests !== undefined) problems.push(`${at}: bites or chews, not both`);
+  if (snaps || digests !== undefined) {
+    // Except to burn down
+    const others = [...uses.filter((one) => one !== burns), rides, swarms, bounces, hurls];
+    if (others.some((one) => one !== undefined)) problems.push(`${at}: a plant does nothing else`);
+    // Round and round, or it would never be hungry again
+    const seen = new Set();
+    for (let name = id; ; ) {
+      seen.add(name);
+      const one = obstacles.find((other) => other.id === name);
+      const next = one?.snaps?.leaves ?? one?.digests;
+      if (next === undefined) problems.push(`${at}: "${name}" is no plant`);
+      if (next === undefined || next === id) break;
+      if (seen.has(next)) problems.push(`${at}: is never hungry again`);
+      if (seen.has(next)) break;
+      name = next;
+    }
+    if (![...seen].some((name) => obstacles.find((other) => other.id === name)?.snaps))
+      problems.push(`${at}: never bites`);
   }
   if (dozes) {
     if ([...uses, rides, swarms, bounces].some((one) => one !== undefined))
@@ -2205,7 +2233,9 @@ const burstingIn = ({ obstacles = [], terrain }) =>
 const heardIn = ({ obstacles = [] }) =>
   obstacles
     .filter((one) =>
-      ["sands", "swaps", "fuse", "pricks", "serves", "swells", "dozes"].some((use) => one[use]),
+      ["sands", "swaps", "fuse", "pricks", "serves", "swells", "dozes", "hurls", "snaps"].some(
+        (use) => one[use],
+      ),
     )
     .map(({ id }) => id);
 

@@ -285,6 +285,15 @@ export type ObstacleDef = {
     readonly leaves: string;
     readonly breath?: { readonly attack: number; readonly burn: BurnDef };
   };
+  // A cannon: whoever stands next to it can climb in, and it throws them straight on over itself and everything behind it, up to `reach`
+  // hexes from it, or less far if there is no room. Everybody around where they land is hit with `attack`, friend and foe. `leaves`: as
+  // for `fires`
+  readonly hurls?: { readonly reach: number; readonly attack: number; readonly leaves: string };
+  // A plant that bites: as soon as anybody stands next to it, friend or foe, it takes `harm` from them, past the armour, and becomes
+  // `leaves`. Of several it is whoever has most health left. Whoever only passes by is safe
+  readonly snaps?: { readonly harm: number; readonly leaves: string };
+  // It still chews: whenever a round ends it becomes this, until it is hungry again
+  readonly digests?: string;
 };
 
 // By resource id, integers

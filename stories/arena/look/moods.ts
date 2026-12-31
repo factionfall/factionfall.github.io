@@ -396,6 +396,20 @@ const places = {
     sky: { above: "#80708c", side: "#e8a878", below: "#5c3024", strength: 114 },
     air: [mist],
   },
+  // Under canvas: warm light, and dust that dances in it
+  circus: {
+    ...{ background: "#3a1c28", haze: "#f0c088" },
+    sun: { colour: "#ffe0a4", from: [-8, 18, 10], strength: 114 },
+    sky: { above: "#c86c6c", side: "#f4d8b0", below: "#7c4834", strength: 116 },
+    air: [pollen],
+  },
+  // Behind glass: green, damp and far too quiet
+  hothouse: {
+    ...{ background: "#16302a", haze: "#b8dcb0" },
+    sun: { colour: "#f4ffd8", from: [9, 18, 8], strength: 112 },
+    sky: { above: "#7cb8a0", side: "#d4ecc4", below: "#385840", strength: 116 },
+    air: [mist],
+  },
   // An early evening, before the drums begin
   "totem-vale": {
     ...{ background: "#2a2030", haze: "#e4a884" },
@@ -492,6 +506,7 @@ const lent = {
   ...{ "drill-smoke": places.smokehouse, "drill-hours": places["hall-of-hours"] },
   ...{ "drill-swap": places["swap-meet"], "drill-bomb": places["bomb-works"] },
   ...{ "drill-doll": places["doll-house"], "drill-totem": places["totem-vale"] },
+  ...{ "drill-cannon": places.circus, "drill-snapjaw": places.hothouse },
   ...{ "drill-snowball": places["snowball-field"], "drill-dragon": places["dragon-den"] },
   ...{ "drill-cage": places.dungeon, "drill-fence": places.moor },
   ...{ "drill-range": places.arsenal, "drill-thorns": places.garden },

@@ -726,6 +726,105 @@ function dragon(awake: 0 | 1 | 2): ThingDef {
   };
 }
 
+/** Striped, on two wheels, and pointing at the sky. The balls beside it say how many charges are left. */
+function cannon(charges: 0 | 1 | 2): ThingDef {
+  const [red, cream, brass] = ["#cc3a3a", "#f8ecd0", "#e0ac3c"] as const;
+  const limb = (paint: Colour, from: Vec, to: Vec, width: readonly [number, number]) =>
+    ({ shape: "limb", bone: "", paint, from, to, width }) as const;
+  const ball = (paint: Colour, at: Vec, size: number) =>
+    ({ shape: "ball", bone: "", paint, at, size: [size, size, size] }) as const;
+  // From the breech to the mouth. Empty, it hangs its head
+  const [low, high]: [Vec, Vec] =
+    charges > 0
+      ? [
+          [-0.42, 0.5, 0],
+          [0.62, 1.5, 0],
+        ]
+      : [
+          [-0.5, 0.78, 0],
+          [0.82, 0.62, 0],
+        ];
+  const on = (part: number): Vec => [
+    low[0] + (high[0] - low[0]) * part,
+    low[1] + (high[1] - low[1]) * part,
+    0,
+  ];
+  return {
+    ...{ shines: true, turn: 0 },
+    extra: [
+      ball(brass, low, 0.36),
+      ...[0, 1, 2, 3].map((band) =>
+        limb(band % 2 ? cream : red, on(band / 4), on((band + 1) / 4), [
+          0.36 + band * 0.02,
+          0.38 + band * 0.02,
+        ]),
+      ),
+      limb(brass, on(0.97), on(1.06), [0.48, 0.48]),
+      limb("#2c1c20", on(1.05), on(1.08), [0.36, 0.36]),
+      ...[-1, 1].flatMap((side) => [
+        limb("#8a4a2c", [0, 0.46, side * 0.42], [0, 0.46, side * 0.56], [0.46, 0.46]),
+        limb(brass, [0, 0.46, side * 0.55], [0, 0.46, side * 0.62], [0.16, 0.14]),
+      ]),
+      ...Array.from({ length: charges }, (_, index) => ball(brass, [-0.8, 0.17, index * 0.42 - 0.2], 0.17)),
+    ],
+  };
+}
+
+/** A mouth on a stalk. Hungry it gapes, chewing its cheeks are full, and in between it licks its lips. */
+function snapjaw(mood: "hungry" | "full" | "peckish"): ThingDef {
+  const [leaf, skin, throat] = ["#3c8c3c", "#7cc04c", "#d8385c"] as const;
+  const limb = (paint: Colour, from: Vec, to: Vec, width: readonly [number, number]) =>
+    ({ shape: "limb", bone: "", paint, from, to, width }) as const;
+  const ball = (paint: Colour, at: Vec, size: Vec) => ({ shape: "ball", bone: "", paint, at, size }) as const;
+  const gape = { hungry: 0.34, peckish: 0.1, full: 0 }[mood];
+  const wide = mood === "full" ? 0.62 : 0.52;
+  const up = 1.24;
+  const teeth = [-0.34, -0.12, 0.12, 0.34];
+  return {
+    ...{ shines: true, turn: 0 },
+    extra: [
+      // Leaves on the ground
+      ...[0, 1, 2, 3, 4].map((index) => {
+        const angle = (index * 2 * Math.PI) / 5;
+        const [x, z] = [Math.cos(angle), Math.sin(angle)];
+        return limb(leaf, [x * 0.12, 0.12, z * 0.12], [x * 0.84, 0.2, z * 0.84], [0.2, 0.04]);
+      }),
+      limb(leaf, [0, 0, -0.1], [0.12, 0.55, -0.26], [0.16, 0.13]),
+      limb(leaf, [0.12, 0.55, -0.26], [0, up - 0.1, -0.1], [0.13, 0.15]),
+      ball(skin, [0, up + gape * 0.9, 0.05], [wide, 0.34, 0.56]),
+      ball(skin, [0, up - gape * 0.6 - 0.14, 0.1], [wide, 0.24, 0.52]),
+      // Spots, as on a toadstool
+      ball("#f0e46c", [-0.24, up + gape * 0.9 + 0.26, 0.1], [0.12, 0.08, 0.12]),
+      ball("#f0e46c", [0.2, up + gape * 0.9 + 0.29, -0.08], [0.14, 0.08, 0.14]),
+      ball("#f0e46c", [0.3, up + gape * 0.9 + 0.17, 0.3], [0.09, 0.08, 0.09]),
+      ...(mood === "hungry"
+        ? [
+            ball(throat, [0, up + 0.04, 0.12], [0.44, 0.26, 0.44]),
+            ...teeth.flatMap((x) => [
+              limb("#fffbe8", [x, up + 0.2, 0.52], [x, up + 0.02, 0.56], [0.07, 0.01]),
+              limb("#fffbe8", [x, up - 0.22, 0.54], [x, up - 0.06, 0.58], [0.06, 0.01]),
+            ]),
+          ]
+        : [limb("#2c5c24", [-0.42, up - 0.06, 0.46], [0.42, up - 0.06, 0.46], [0.05, 0.05])]),
+      // Somebody's boot, and what it thinks of it
+      ...(mood === "full"
+        ? [
+            ball(skin, [-0.48, up - 0.02, 0.16], [0.26, 0.24, 0.26]),
+            ball(skin, [0.48, up - 0.02, 0.16], [0.26, 0.24, 0.26]),
+            limb("#5a3a2c", [0.1, up - 0.06, 0.52], [0.14, up - 0.1, 0.84], [0.11, 0.1]),
+            limb("#5a3a2c", [0.14, up - 0.1, 0.84], [0.16, up + 0.1, 0.88], [0.1, 0.09]),
+          ]
+        : []),
+      ...(mood === "peckish"
+        ? [
+            limb(throat, [0.1, up - 0.06, 0.5], [0.2, up - 0.16, 0.74], [0.12, 0.1]),
+            ball(throat, [0.22, up - 0.2, 0.76], [0.11, 0.1, 0.08]),
+          ]
+        : []),
+    ],
+  };
+}
+
 /** Two faces on top of each other, and wings. Round for whoever begins on the left, square for the others, as their feet are. */
 function totem(side: "attacker" | "defender" | null): ThingDef {
   const [wood, face, glow] = {
@@ -1272,6 +1371,8 @@ export const models: ModelsLook = {
     ...{ "voodoo-doll": doll(2), "voodoo-doll-worn": doll(1) },
     ...{ snowball: snowball(1), "snowball-large": snowball(2), "snowball-giant": snowball(3) },
     ...{ "dragon-asleep": dragon(0), "dragon-restless": dragon(1), "dragon-waking": dragon(2) },
+    ...{ "circus-cannon": cannon(2), "circus-cannon-last": cannon(1), "circus-cannon-empty": cannon(0) },
+    ...{ snapjaw: snapjaw("hungry"), "snapjaw-full": snapjaw("full"), "snapjaw-peckish": snapjaw("peckish") },
     ...{ totem: totem(null), "totem-left": totem("attacker"), "totem-right": totem("defender") },
     // Two halves that belong together and stand the wrong way round: one is teal below, the other above
     "swap-stone": {

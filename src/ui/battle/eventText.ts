@@ -43,6 +43,16 @@ export function eventText(
       return t(event.hexes.length > 0 ? "event.sleeperWoke" : "event.sleeperStirred", {
         obstacle: obstacle(event.obstacle),
       });
+    case "squadHurled":
+      return t("event.squadHurled", {
+        squad: name(event.squad),
+        obstacle: obstacle(event.obstacle),
+        steps: distance(event.from, event.to),
+      });
+    case "plantSnapped":
+      return t("event.plantSnapped", { squad: name(event.squad), obstacle: obstacle(event.obstacle) });
+    case "plantsDigested":
+      return t("event.plantsDigested");
     case "totemTurned":
       return t("event.totemTurned", { squad: name(event.squad), obstacle: obstacle(event.obstacle) });
     case "squadsSwapped":

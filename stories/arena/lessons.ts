@@ -509,6 +509,26 @@ export const maps = [
     rows: Array.from({ length: 5 }, () => "a0 a0 a0 a0 a0 a0 a0 a0 a0 a0 a0"),
     obstacles: [{ obstacle: "dragon-asleep", column: 7, row: 2 }],
   },
+  // No way across, except through the air
+  {
+    id: "drill-cannon",
+    legend: { d: "sand", x: "abyss" },
+    rows: Array.from({ length: 5 }, () => "d0 d0 d0 d0 x0 x0 d0 d0 d0 d0"),
+    obstacles: [
+      { obstacle: "circus-cannon", column: 2, row: 1 },
+      { obstacle: "circus-cannon", column: 2, row: 3 },
+    ],
+  },
+  // The gap between them is the shortest way, and both can reach into it
+  {
+    id: "drill-snapjaw",
+    legend: { g: legend.g },
+    rows: Array.from({ length: 5 }, () => "g0 g0 g0 g0 g0 g0 g0 g0 g0 g0"),
+    obstacles: [
+      { obstacle: "snapjaw", column: 5, row: 1 },
+      { obstacle: "snapjaw", column: 5, row: 3 },
+    ],
+  },
   // As close to it as the others
   {
     id: "drill-totem",
@@ -2107,6 +2127,33 @@ export const lessons = [
         at("demons.imp", 7, 1),
         at("demons.imp", 7, 3),
       ],
+    },
+  },
+  {
+    ...{ id: "cannonball", map: "drill-cannon", practice: true },
+    attacker: {
+      faction: "dwarves",
+      squads: [
+        at("dwarves.axeman", 1, 1),
+        at("dwarves.axeman", 1, 3),
+        at("dwarves.axeman", 0, 2),
+        at("dwarves.marksman", 0, 4),
+      ],
+    },
+    defender: {
+      faction: "humans",
+      squads: [at("humans.crossbow", 8, 1), at("humans.crossbow", 8, 3), at("humans.crossbow", 8, 2)],
+    },
+  },
+  {
+    ...{ id: "feeding-time", map: "drill-snapjaw", practice: true },
+    attacker: {
+      faction: "orcs",
+      squads: [at("orcs.basher", 2, 1), at("orcs.basher", 2, 3), at("orcs.thrower", 1, 2)],
+    },
+    defender: {
+      faction: "humans",
+      squads: [at("humans.swordsman", 8, 1), at("humans.swordsman", 8, 3), at("humans.guard", 8, 2)],
     },
   },
 ] satisfies BattleDef[];

@@ -815,6 +815,29 @@ export const boards = [
       { obstacle: "wall", count: [1, 1], size: [1, 2], columns: [3, 5], upright: true },
     ],
   },
+  // Whoever is behind a wall is not behind it for long
+  {
+    id: "circus",
+    ...{ columns: 14, rows: 10, ground: "sand" },
+    features: [
+      { obstacle: "circus-cannon", count: [2, 2], columns: [3, 4] },
+      { obstacle: "wall", count: [1, 1], size: [2, 2], columns: [5, 6], upright: true },
+      { obstacle: "barrel", count: [0, 1], columns: [4, 6] },
+      { terrain: "flagstone", height: 1, count: [1, 1], size: [2, 4], columns: [4, 6] },
+      { obstacle: "crates", count: [1, 1], columns: [4, 6] },
+    ],
+  },
+  // Somebody has to feed them, or everybody goes the long way round
+  {
+    id: "hothouse",
+    ...{ columns: 14, rows: 10, ground: "grass" },
+    features: [
+      { obstacle: "snapjaw", count: [2, 3], columns: [4, 6] },
+      { terrain: "thicket", count: [1, 1], size: [2, 3], columns: [3, 6] },
+      { terrain: "shallows", count: [1, 1], size: [2, 3], columns: [4, 6] },
+      { obstacle: "wall", count: [1, 1], size: [1, 2], columns: [3, 6], upright: true },
+    ],
+  },
   // Win it first, then keep the others away from it
   {
     id: "totem-vale",
@@ -1553,6 +1576,8 @@ export const ladder = {
       "totem-vale",
       "snowball-field",
       "dragon-den",
+      "circus",
+      "hothouse",
       "dungeon",
       "moor",
       "arsenal",
@@ -1682,6 +1707,8 @@ export const ladder = {
           "totem-vale",
           "snowball-field",
           "dragon-den",
+          "circus",
+          "hothouse",
           "portals",
           "rapids",
           "clockwork",
@@ -1839,6 +1866,8 @@ export const ladder = {
         "totem-vale",
         "snowball-field",
         "dragon-den",
+        "circus",
+        "hothouse",
         "columns",
         "heights",
         "throne-court",

@@ -98,6 +98,12 @@ export const en = {
   "obstacle.dragon-asleep": "Sleeping dragon",
   "obstacle.dragon-restless": "Restless dragon",
   "obstacle.dragon-waking": "Blinking dragon",
+  "obstacle.circus-cannon": "Circus cannon",
+  "obstacle.circus-cannon-last": "Circus cannon (last charge)",
+  "obstacle.circus-cannon-empty": "Empty circus cannon",
+  "obstacle.snapjaw": "Hungry snapjaw",
+  "obstacle.snapjaw-full": "Chewing snapjaw",
+  "obstacle.snapjaw-peckish": "Peckish snapjaw",
   "obstacle.totem": "Totem",
   "obstacle.totem-left": "Round totem",
   "obstacle.totem-right": "Square totem",
@@ -217,6 +223,8 @@ export const en = {
   "map.doll-house": "The doll's house",
   "map.snowball-field": "The snowball field",
   "map.dragon-den": "The dragon's den",
+  "map.circus": "The travelling circus",
+  "map.hothouse": "The hothouse",
   "map.totem-vale": "The vale of totems",
   "map.bomb-works": "The bomb workshop",
   "map.coliseum": "Coliseum",
@@ -309,6 +317,8 @@ export const en = {
   "map.drill-doll": "At the brink",
   "map.drill-snowball": "Plenty of room to roll",
   "map.drill-dragon": "A dragon in the way",
+  "map.drill-cannon": "Into the ring",
+  "map.drill-snapjaw": "Between two mouths",
   "map.drill-totem": "The pole in the middle",
   "map.drill-bomb": "The burning fuse",
   "map.drill-cage": "The dungeon yard",
@@ -420,6 +430,12 @@ export const en = {
   "battle.sleeping-dragon": "Let sleeping dragons lie",
   "battle.sleeping-dragon.lesson":
     "A dragon sleeps right among the demons. Every hit up to two hexes beside it disturbs it, and at the third it breathes fire on everybody there, friend and foe. So let your crossbows shoot, and keep your people back until it sleeps again.",
+  "battle.cannonball": "The living cannonball",
+  "battle.cannonball.lesson":
+    "There is no way across the chasm, but two circus cannons are waiting. Stand beside one so that the archers over there are in a straight line behind it, and tap the cannon: you fly across and hit everybody you land beside. Each has two charges.",
+  "battle.feeding-time": "Feeding time",
+  "battle.feeding-time.lesson":
+    "A snapjaw bites the first one who stops beside it, friend or foe, and then chews until the next round ends. So keep away from it, wait for the humans, and let your bashers push them next to it.",
   "battle.whose-side": "Whose side are you on?",
   "battle.whose-side.lesson":
     "The totem in the middle belongs to whoever touched it last. Stand beside it and tap it: up to two hexes around it your people hit 20 % harder. Then keep the orcs away from it, because they can take it back.",

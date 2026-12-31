@@ -31,6 +31,7 @@ import { awaits, callReserves } from "./reserves.ts";
 import { retreat, retreatRefusal } from "./retreat.ts";
 import { turnGround } from "./rhythm.ts";
 import { rescue, rescueTargets, STUCK, surface, surfaces } from "./sink.ts";
+import { bite, digest } from "./snap.ts";
 import { castSpell, spellTargets } from "./spells.ts";
 import { blowSpouts } from "./spout.ts";
 import { growGround } from "./spreading.ts";
@@ -105,7 +106,11 @@ function carryOut(rules: Rules, battle: BattleState, command: BattleCommand, luc
       // Somebody may have been thrown off a seesaw and over an edge, and was the last one
       if (winnerOf(caught.battle)) return nextTurn(rules, battle, caught.battle, events);
       const broken = settle(rules, battle, caught.battle);
-      return { ok: true, battle: broken.battle, events: [...events, ...broken.events] };
+      events.push(...broken.events);
+      // A plant can have bitten too hard
+      if (!findSquad(broken.battle, squad.id)?.health || winnerOf(broken.battle))
+        return nextTurn(rules, broken.battle, broken.battle, events);
+      return { ok: true, battle: broken.battle, events };
     }
     case "attack": {
       const target = findSquad(battle, command.target);
@@ -305,6 +310,7 @@ function nextTurn(
         blowSpouts,
         blow,
         rollIn,
+        digest,
       ]) {
         const done = happens(rules, battle);
         if (done.events.length === 0) continue;
@@ -373,16 +379,24 @@ function nextTurn(
   }
 }
 
-/** What follows from everything that has hurt somebody since `start`. */
+/** What follows from everything that has moved or hurt somebody since `start`. */
 function settle(rules: Rules, start: BattleState, now: BattleState) {
-  const broken = breakGround(rules, start, now);
+  const bitten = bite(rules, now);
+  const broken = breakGround(rules, start, bitten.battle);
   const faded = fadeCalled(broken.battle);
   const chased = swarmOn(rules, faded.battle);
   const out = surface(rules, chased.battle);
   const left = putDown(rules, start, out.battle);
   return {
     battle: left.battle,
-    events: [...broken.events, ...faded.events, ...chased.events, ...out.events, ...left.events],
+    events: [
+      ...bitten.events,
+      ...broken.events,
+      ...faded.events,
+      ...chased.events,
+      ...out.events,
+      ...left.events,
+    ],
   };
 }
 

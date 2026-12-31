@@ -200,6 +200,12 @@ export function eventText(event) {
       return "the light burns";
     case "dollPricked":
       return `${event.squad} pricks ${event.obstacle} on ${place(event.hex)}: ${event.target} feels it`;
+    case "squadHurled":
+      return `${event.squad} flies out of ${event.obstacle} to ${place(event.to)}`;
+    case "plantSnapped":
+      return `${event.obstacle} on ${place(event.hex)} bites ${event.squad}`;
+    case "plantsDigested":
+      return "the plants are hungrier";
     case "sleeperStirred":
       return `${event.obstacle} on ${place(event.hex)} ${event.hexes.length > 0 ? "wakes up and breathes fire" : "stirs"}`;
     case "totemTurned":
