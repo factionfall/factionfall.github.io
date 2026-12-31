@@ -12,6 +12,8 @@ description: Close a Factionfall work session so that a fresh one can continue c
 5. **STATUS.md:** replace, same headings, ≤ 30 lines, German. "Nächste Aufgaben": at most 3, each startable without
    further context (file, §, goal). "Hinweise": only traps the next session would otherwise fall into. Finished things don't belong
    here, git knows them.
+   A line is a sentence or two: where something lies in the code goes to `docs/CODEMAP.md` (section of its topic), what the maintainer should try to `docs/PLAYTEST.md` (new
+   section on top, answered questions deleted).
 6. **Commit:** one commit per task of the package, without asking (`CLAUDE.md`). The body holds what a later reader needs to know and the diff doesn't show. Never push.
    Something to try out for the maintainer → skill `release` first.
 7. **Report** (German, ≤ 8 lines): what works now, how it was checked, what is open, what the maintainer should try out.

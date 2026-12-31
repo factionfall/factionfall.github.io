@@ -6,6 +6,8 @@ with AI rivals is in the repository but switched off (`scripts/lib/modes.mjs`, D
 | Doc | Content |
 |---|---|
 | `docs/STATUS.md` | where we are, next tasks (German, ≤ 30 lines) |
+| `docs/CODEMAP.md` | what lies where in the code, traps, how to measure (German, one section for each topic) |
+| `docs/PLAYTEST.md` | what only the maintainer can answer by playing, newest first (German) |
 | `docs/ROADMAP.md` | phases and tasks |
 | `docs/ARCHITECTURE.md` | tech, layers, decisions (§15) |
 | `docs/GAME_DESIGN.md` | rules for all stories |
@@ -13,7 +15,7 @@ with AI rivals is in the repository but switched off (`scripts/lib/modes.mjs`, D
 | `docs/SERVER.md` | the server for games over the network, for players |
 | `docs/LOOK.md` | plan for the look of the battles in 3D |
 
-Never read ARCHITECTURE, GAME_DESIGN or ROADMAP whole: `node scripts/agent/md-outline.mjs <file>`, then
+Never read ARCHITECTURE, GAME_DESIGN, ROADMAP, CODEMAP or PLAYTEST whole: `node scripts/agent/md-outline.mjs <file>`, then
 `node scripts/agent/md-section.mjs <file> "<§ or heading>"`.
 
 ## Every session

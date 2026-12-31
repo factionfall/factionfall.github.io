@@ -391,7 +391,7 @@ Another mixed ten (2026-12-31), while the campaign waits to be played by the mai
 - [x] Sounds of their own: a needle and a squeak, two drums and a choir
 - [x] New scenes: two on the title screen (the needle, mine!) and two before a battle, with doll and totem
 - [ ] How long the AI thinks, and the balance of all six factions once more
-- [ ] `docs/STATUS.md` short again: what waits for the maintainer to try gets a file of its own
+- [x] `docs/STATUS.md` short again, 3 KB instead of 52: what the maintainer could try is in `docs/PLAYTEST.md`, what lies where in `docs/CODEMAP.md`
 
 **Exit:** does the maintainer want to play one more battle after each battle?
 
