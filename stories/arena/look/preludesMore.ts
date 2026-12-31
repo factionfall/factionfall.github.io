@@ -185,6 +185,65 @@ const shyPole: PreludeDef = {
   ],
 };
 
+// Cold fingers, and nobody has a fire. Nobody?
+const campFire: PreludeDef = {
+  id: "camp-fire",
+  lasts: 10_400,
+  arrives: 6800,
+  still: 5200,
+  cast: {
+    asleep: { thing: "dragon-asleep", at: 0.5 },
+    waking: { thing: "dragon-waking", at: 0.5, later: true },
+    dwarf: unit("dwarves.axeman", -OUT),
+  },
+  cues: [
+    ...does(
+      "dwarf",
+      [200, walk(-0.9, 2100)],
+      [2450, { face: "front", says: "…", lasts: 700 }],
+      [3300, { face: "right", clip: "Unarmed_Melee_Attack_Punch_A", lasts: 600 }],
+      [4850, { hop: 0.5, says: "!", lasts: 400 }],
+      // Just right
+      [5350, { face: "front", ...cheers, says: "♥", lasts: 900 }],
+      [6500, { face: "left", says: "?", lasts: 400 }],
+      [7000, run(-OUT, 2200)],
+    ),
+    ...becomes(3700, "asleep", "waking"),
+    { at: 4700, who: "waking", shakes: 0.6, puff: "burst" },
+    ...becomes(6300, "waking", "asleep"),
+    // It would rather sleep where nobody is cold
+    { at: 7800, who: "asleep", high: 9, lasts: 1000, puff: "step" },
+    { at: 8820, who: "asleep", leaves: true },
+  ],
+};
+
+// A mountain is a long way down
+const downhill: PreludeDef = {
+  id: "downhill",
+  lasts: 9800,
+  arrives: 5900,
+  still: 3700,
+  cast: {
+    ball: { thing: "snowball-giant", at: -OUT },
+    orc: unit("orcs.basher", 0, { later: true }),
+  },
+  cues: [
+    ...does("ball", [300, { to: 0, lasts: 2300, rolls: 3 }], [2700, { hop: 0.2, lasts: 260 }]),
+    { at: 3100, who: "ball", hop: 0.25, lasts: 260 },
+    { at: 3500, who: "ball", shakes: 0.5, puff: cloud(12) },
+    { at: 3520, who: "ball", leaves: true },
+    ...does(
+      "orc",
+      [3520, { enters: true, ...falls, lasts: 100, says: "★ ★" }],
+      [5000, { ...getsUp, lasts: 700 }],
+      [5800, { face: "left", says: "#!", lasts: 600 }],
+      [6500, { ...cheers, says: "♥", lasts: 700 }],
+      // Once more
+      [7300, run(-OUT, 2200)],
+    ),
+  ],
+};
+
 export const morePreludes: readonly PreludeDef[] = [
   softBoiled,
   nosy,
@@ -192,4 +251,6 @@ export const morePreludes: readonly PreludeDef[] = [
   roller,
   nobodyThere,
   shyPole,
+  campFire,
+  downhill,
 ];
