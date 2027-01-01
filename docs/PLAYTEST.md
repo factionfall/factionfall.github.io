@@ -3,6 +3,12 @@
 Fragen, die nur beim Spielen zu beantworten sind, die neuesten zuerst. Nichts davon hält die Arbeit auf. Beantwortete werden gestrichen,
 was daraus folgt, steht in ROADMAP. Nie ganz lesen: `node scripts/agent/md-section.mjs docs/PLAYTEST.md "1.26.0"`.
 
+## 1.31.0
+
+**Tortenstand** (Übung „Torte für alle“, Ort „Die Konditorei“): Sieht man, wer in der Linie steht? Lohnt es, für eine Torte den eigenen Angriff herzugeben, oder nervt es, selbst auszusetzen? Drei Torten je Stand: zu viele?
+**Waschzuber** (Übung „Badetag“, Ort „Das Badehaus“): Versteht man vorher, wie weit jemand rutscht? Merkt man, dass die Seife liegen bleibt? Gemessen gewinnt im Badehaus nur die Hälfte: zu gemein mit den Abgründen?
+Fünf neue Rätsel am Ende der Liste: zu leicht, zu schwer? Titelszenen „last-piece“ und „bubble-bath“: lustig? Klatschen der Torte und das Wasser mit der Ente sind nur gerechnet, nicht gehört.
+
 ## 1.30.0
 
 **Stadtansicht in Akt II** (auf eine eigene Siedlung tippen): Findet man sich ohne Erklärung zurecht? Trifft man die Häuser auf dem Telefon, vor allem hochkant? Ist klar, dass die blassen noch gebaut werden können? Ein Tipp mehr als früher, wenn ein Heer nur in die Stadt laufen soll: stört das?

@@ -464,6 +464,7 @@ Measured on 2026-12-27, percent won:
 | 2026-12-30, with smoke pots and hourglasses, four seeds, about 130 battles each (±9), humans 318 (±6) | 47 | 57 | 53 | 53 | 53 | 46 |
 | 2026-12-30, with trading stones and bombs, three seeds, 240 battles each (±6) | 55 | 50 | 44 | 51 | 56 | 45 |
 | 2026-12-31, with voodoo dolls and totems, three seeds cut short, about 144 battles each (±8) | 51 | 54 | 53 | 39 | 59 | 44 |
+| 2027-01-01, with cakes and tubs, three seeds cut short, about 98 battles each (±10), humans 240 more by themselves (±6) | 52 | 43 | 47 | 53 | 41 | 47 |
 
 The 28 % of the dark elves were mostly the seed: 53 % in 160 battles with another one, 48 % in 450 in the same eight places with other boards, 45 % in 287 in the three new places, so 46 % in 977. No value was changed. But the place matters much for them:
 73 % at the brink and 66 % on the heights, 32 % in the quarry and 20 % in the misty moor (50 to 60 battles each), where their archers see nobody.

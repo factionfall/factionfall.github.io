@@ -446,8 +446,8 @@ Ten packages more (2027-01-01), while the towns of the campaign wait to be tried
 - [x] New scenes: two on the title screen (the last piece, the bubble bath), two before a battle (the birthday, wash day)
 - [x] The new settlements of the campaign checked for mistakes, in the code and in the browser: the goat hid a price, and two buttons had the same name for screen readers
 - [x] Both new things looked at on a real board, and all screens on two small phones
-- [ ] Room in the code
-- [ ] How long the AI thinks, and the balance of all six factions
+- [x] Room in the code: 367 of 375 KB, 366 before both things. Looked for unused texts, styles and functions: there are none
+- [x] How long the AI thinks: 0.14 s at most in the pastry shop, 0.17 s in the bathhouse, 0.43 s at the crossroads. Balance: humans alone 46 ± 6 after 68 in the first three seeds, orcs and dwarves about 42 ± 10, so nothing was changed
 
 **Exit:** does the maintainer want to play one more battle after each battle?
 
