@@ -16,13 +16,17 @@ import { button } from "./ui/button.ts";
 import { backLink } from "./ui/practiceScreen.ts";
 
 /** `recorded`: the commands of another battle that began like this one. It goes the same way until somebody takes over. */
-export type SingleFrame = Omit<BattleFrame, "watching"> & { readonly recorded?: readonly Command[] };
+export type SingleFrame = Omit<BattleFrame, "watching"> & {
+  readonly recorded?: readonly Command[];
+  /** After every step, also one that was taken back. */
+  readonly onChange?: (battle: BattleState) => void;
+};
 
 /** `onDecided`: once, as soon as there is a winner, with all events, while the player still looks at the board. */
 export function playBattle(
   story: StoryPack,
   state: GameState,
-  { recorded, ...frame }: SingleFrame,
+  { recorded, onChange, ...frame }: SingleFrame,
   onDecided: (battle: BattleState, events: readonly BattleEvent[]) => void = () => {},
 ): OpenBattle {
   const ai = workerAi(story);
@@ -53,6 +57,7 @@ export function playBattle(
     if (undone) all.splice(-undone.updates);
     else all.push(battleEvents(events));
     const { battle } = view.state;
+    if (battle) onChange?.(battle);
     if (decided || !battle?.winner) return;
     decided = true;
     onDecided(battle, all.flat());

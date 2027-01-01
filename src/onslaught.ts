@@ -1,6 +1,7 @@
 // The onslaught on the screen: remembers the army and how far each faction has got. Belongs to the entry point, like
 // freeBattle.ts.
 import type { OpenBattle } from "./battle.ts";
+import type { BattleState } from "./core/battle/state.ts";
 import {
   type OnslaughtChoice,
   type OnslaughtRecords,
@@ -9,6 +10,7 @@ import {
   onslaughtResult,
   placeIn,
   readOnslaught,
+  resultOnLeaving,
   withResult,
 } from "./core/ladderOnslaught.ts";
 import { storyText, t } from "./i18n/i18n.ts";
@@ -81,25 +83,34 @@ export function openOnslaughtBattle(
   const { choice } = keptOf(story, def);
   const seed = crypto.getRandomValues(new Uint32Array(1))[0] ?? 0;
   const place = placeIn(def, seed);
+  let now: BattleState | null = null;
+  const record = (result: OnslaughtResult) => {
+    const { records } = keptOf(story, def);
+    const next = withResult(records, choice.own, result);
+    last = { own: choice.own, result, best: next !== records };
+    keep({ choice, records: next });
+  };
+  const leave = () => {
+    const result = now?.winner ? null : resultOnLeaving(now);
+    if (result) record(result);
+    on.back();
+  };
   return playBattle(
     story,
     onslaughtBattle(story, def, choice, seed),
     {
       title: `${t("onslaught.title")}: ${storyText(story.texts, `map.${place}`)}`,
-      back: button(t("battle.back"), on.back),
+      back: button(t("battle.back"), leave),
       done: t("ladder.done"),
       onDone: on.back,
       models,
       place,
       prelude: true,
       onError: on.error,
+      onChange: (battle) => {
+        now = battle;
+      },
     },
-    (battle) => {
-      const { records } = keptOf(story, def);
-      const result = onslaughtResult(battle);
-      const next = withResult(records, choice.own, result);
-      last = { own: choice.own, result, best: next !== records };
-      keep({ choice, records: next });
-    },
+    (battle) => record(onslaughtResult(battle)),
   );
 }

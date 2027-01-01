@@ -87,6 +87,12 @@ export function onslaughtResult({ waves, squads, winner }: BattleState): Onslaug
   };
 }
 
+/** Whoever leaves before the end has still got as far as this. Null: nobody has fallen yet. */
+export function resultOnLeaving(battle: BattleState | null): OnslaughtResult | null {
+  const result = battle && onslaughtResult(battle);
+  return result && result.routed > 0 ? result : null;
+}
+
 const isBetter = (one: OnslaughtResult, than: OnslaughtResult): boolean =>
   one.won !== than.won ? one.won : one.wave !== than.wave ? one.wave > than.wave : one.routed > than.routed;
 

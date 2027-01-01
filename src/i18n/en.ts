@@ -766,7 +766,7 @@ export const en = {
   "opponentInfo.hard": "The AI calculates longer and rarely makes mistakes.",
   "opponentInfo.hardest": "The AI thinks three of your turns ahead and makes no deliberate mistakes.",
   "opponentInfo.human": "You take turns on this device.",
-  "battle.back": "← Map",
+  "battle.back": "← Back",
   "battle.board":
     "Battlefield. The arrow keys choose a hex, the preview is next to it. “Next target” steps through everything you can do.",
   "battle.orderTurned": "⇄ Slowest first",

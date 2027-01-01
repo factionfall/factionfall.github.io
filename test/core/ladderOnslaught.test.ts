@@ -8,6 +8,7 @@ import {
   onslaughtResult,
   placeIn,
   readOnslaught,
+  resultOnLeaving,
   wavesOf,
   withResult,
 } from "../../src/core/ladderOnslaught.ts";
@@ -66,6 +67,16 @@ test("the device keeps the best result of each faction", () => {
   assert.equal(withResult(records, "amber", { ...result, wave: 2, routed: 9 }), records);
   assert.deepEqual(withResult(records, "amber", { ...result, wave: 4 }).amber?.wave, 4);
   assert.deepEqual(Object.keys(withResult(records, "violet", result)), ["amber", "violet"]);
+});
+
+test("whoever leaves keeps what they have reached, but only if somebody has fallen", () => {
+  const { battle } = onslaughtBattle(mini, def, choice, 7);
+  assert.ok(battle);
+  assert.equal(resultOnLeaving(null), null);
+  assert.equal(resultOnLeaving(battle), null);
+  const squads = battle.squads.map((one) => (one.side === "defender" ? { ...one, health: 0 } : one));
+  const fallen = squads.filter(({ health }) => health === 0).length;
+  assert.deepEqual(resultOnLeaving({ ...battle, squads }), { wave: 1, routed: fallen, won: false });
 });
 
 test("a broken setting begins anew, a good one stays", () => {

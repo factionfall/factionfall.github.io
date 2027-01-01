@@ -779,7 +779,7 @@ export const de = {
   "opponentInfo.hard": "Die KI rechnet länger und macht selten Fehler.",
   "opponentInfo.hardest": "Die KI denkt drei deiner Züge voraus und macht keine absichtlichen Fehler.",
   "opponentInfo.human": "Ihr spielt abwechselnd an diesem Gerät.",
-  "battle.back": "← Karte",
+  "battle.back": "← Zurück",
   "battle.board":
     "Kampffeld. Die Pfeiltasten wählen ein Feld, die Vorschau steht daneben. „Nächstes Ziel“ geht alle Möglichkeiten durch.",
   "battle.order": "Reihenfolge",
