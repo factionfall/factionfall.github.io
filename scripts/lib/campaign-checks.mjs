@@ -4,6 +4,7 @@ import { companyOf, nowIn, startCampaign } from "../../src/core/campaign.ts";
 import { chapterBattle } from "../../src/core/campaignBattle.ts";
 import { DIFFICULTIES } from "../../src/core/state.ts";
 import { checkRealm } from "./realm-checks.mjs";
+import { checkStrength } from "./strength-checks.mjs";
 
 const campaignsOf = ({ campaigns = [] }) => campaigns;
 const chaptersOf = ({ acts }) => acts.flatMap(({ chapters }) => chapters);
@@ -173,7 +174,7 @@ function checkCampaign(campaign, pack, checkBattle) {
     };
     if (!can[goal.of]) problems.push(`nobody can get badge ${id}`);
   }
-  return problems.length > 0 ? problems : playThrough(campaign, pack);
+  return problems.length > 0 ? problems : [...checkStrength(campaign, pack), ...playThrough(campaign, pack)];
 }
 
 /** Every chapter can be begun, whatever came before it, and somebody of the company is in it. */

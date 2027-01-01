@@ -22,7 +22,7 @@ import {
 } from "../../../core/realm/state.ts";
 import type { Difficulty } from "../../../core/state.ts";
 import { storyText, t } from "../../../i18n/i18n.ts";
-import type { ActDef } from "../../../story/campaign.ts";
+import type { ActDef, ChapterDef } from "../../../story/campaign.ts";
 import type { RealmDef } from "../../../story/realm.ts";
 import type { StoryPack } from "../../../story/types.ts";
 import { opponentName } from "../../battle/setupScreen.ts";
@@ -63,6 +63,8 @@ export type OnRealm = {
   readonly onRaid: (raid: Raid) => void;
   /** In percent, see `oddsIn`. */
   readonly odds: (realm: RealmState, person: string, hex: Hex) => number;
+  /** The same against a column of the enemy, as the army is now. */
+  readonly against: (realm: RealmState, person: string, chapter: ChapterDef) => string;
   /** Null: nobody has anything to tell. */
   readonly onListen: (() => void) | null;
   readonly onRestart: () => void;
@@ -158,6 +160,8 @@ export function realmScreen(
           units: unitsText(story, guards.units),
         }),
       );
+    if (guards?.boss || act.chapters.some(({ id, boss }) => boss && id === host?.visit))
+      about.push(t("realm.boss"));
     if (guards && place?.gain) about.push(t("realm.loot", { amounts: priceText(story, place.gain) }));
     if (place?.income) about.push(t("realm.income", { amounts: priceText(story, place.income) }));
     const terrain = landOf(def).get(hexKey(hex))?.terrain;
@@ -343,12 +347,12 @@ export function realmScreen(
                   ),
                 ]
               : []),
-            coming(story, act),
+            coming(story, act, band && ((chapter) => on.against(realm, band.person, chapter))),
             fold(
               "realm-help",
               el("summary", {}, t("realm.help")),
               ...(["march", "places", "build", "battle", "people"] as const).map((id) =>
-                el("p", {}, t(`realm.help.${id}`)),
+                el("p", {}, t(`realm.help.${id}`, { march: def.march, wins: def.proven ?? 0 })),
               ),
             ),
             ...on.badges,

@@ -81,6 +81,7 @@ const friends = (choice: string, kind: string, kindly: string, honest: string, t
 export const lastWall = {
   id: "not-one",
   band: true,
+  boss: true,
   before: said(null, "king", "hedda", "king", "ossip", "tarka"),
   after: said(null, "vesh", "king", "clause", "hedda"),
   fire: said("tarka", "dagna", "vesh", "tarka"),
@@ -117,15 +118,12 @@ export const lastWall = {
     defender: {
       faction: crown,
       squads: [
-        at("humans.champion.2", 11, 3),
+        at("humans.champion", 11, 3),
         at("humans.guard", 10, 4),
         at("humans.swordsman", 10, 2),
-        at("humans.swordsman", 10, 5),
-        at("humans.lancer", 11, 1),
         at("humans.crossbow", 12, 2),
         at("humans.priest", 12, 4),
-        at("humans.grenadier", 12, 3),
-        at("humans.crossbow", 12, 5),
+        tired(at("humans.lancer", 11, 1), 12),
       ],
     },
   },
@@ -137,6 +135,7 @@ export const factionfallAct = {
     {
       id: "iron-sums",
       band: true,
+      boss: true,
       before: said(null, "king", "hedda", "king", "tarka", "king"),
       after: said("king", "hedda", "king", "clause", "ossip"),
       fire: said("vesh", "clause", "dagna", "hedda"),
@@ -164,10 +163,12 @@ export const factionfallAct = {
         },
       },
     },
-    // Whom the company has sent into the dust: units of every people, and the first of them is the first who fell
+    // Whom the company has sent into the dust: units of every people, and the first of them is the first who fell. Many, but the sand has
+    // worn them down
     {
       id: "under-the-sand",
       band: true,
+      boss: true,
       before: said(null, "ossip", "brogh", "tarka", "dagna", "ossip"),
       after: {
         ...said(null, "brogh", "tarka", "brogh", "clause", "king", "hedda"),
@@ -204,7 +205,7 @@ export const factionfallAct = {
         { round: 2, who: "ossip" },
         { round: 4, who: "brogh" },
       ],
-      tallied: { least: 6, every: 9 },
+      tallied: { least: 5, every: 9 },
       battle: {
         map: "under-arena",
         circle: { points: 4, at: [{ column: 6, row: 3 }] },
@@ -223,14 +224,13 @@ export const factionfallAct = {
           faction: "necromancers",
           squads: [
             by("brogh", "orcs.brawler.2", 10, 3),
-            at("humans.swordsman", 10, 2),
-            at("dwarves.axeman", 10, 4),
-            at("darkelves.archer", 11, 2),
-            at("demons.imp", 10, 5),
-            at("humans.guard", 10, 1),
-            at("orcs.thrower", 11, 4),
-            at("necromancers.skeleton", 11, 3),
-            at("darkelves.blade", 11, 5),
+            tired(at("humans.swordsman", 10, 2), 14),
+            tired(at("dwarves.axeman", 10, 4), 18),
+            tired(at("darkelves.archer", 11, 2), 10),
+            tired(at("demons.imp", 10, 5), 15),
+            tired(at("humans.guard", 10, 1), 17),
+            tired(at("orcs.thrower", 11, 4), 12),
+            tired(at("necromancers.skeleton", 11, 3), 15),
           ],
         },
       },

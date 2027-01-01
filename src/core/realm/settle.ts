@@ -20,8 +20,7 @@ import {
 } from "./state.ts";
 
 /** Why something cannot be done now, the key of a text. */
-export type Refusal =
-  "built" | "busy" | "full" | "poor" | "hired" | "noBand" | "bandFull" | "tooNear" | "taken";
+export type Refusal = "built" | "busy" | "full" | "poor" | "noBand" | "bandFull" | "tooNear" | "taken";
 
 const settlement = ({ settlements }: RealmState, id: string): Settlement => {
   const found = settlements.find((one) => one.id === id);
@@ -81,20 +80,20 @@ export function hireRefusal(
 ): Refusal | null {
   const band = guestOf(state, home);
   if (!band) return "noBand";
-  if (home.hired) return "hired";
   if (band.squads.length + 1 >= def.most) return "bandFull";
   return canPay(state.purse, price) ? null : "poor";
 }
 
-/** One squad a round, for the army that stands there. */
+/** For the army that stands there: as many as it has room for and somebody can pay. */
 export function hire(rules: Rules, def: RealmDef, state: RealmState, id: string, unit: string): RealmState {
   const home = settlement(state, id);
   const offer = hiresOf(def, home).find((one) => one.unit === unit);
   const band = guestOf(state, home);
   if (!offer || !band) throw new Error(`"${id}" cannot send "${unit}"`);
   allowed(hireRefusal(def, state, home, offer.price), unit);
-  const paid = changeSettlement(earn(state, offer.price, -1), id, { hired: true });
-  return changeBand(paid, band.person, { squads: [...band.squads, fresh(rules, unit)] });
+  return changeBand(earn(state, offer.price, -1), band.person, {
+    squads: [...band.squads, fresh(rules, unit)],
+  });
 }
 
 /** Nobody has to keep somebody for whom there is no room. */
@@ -105,22 +104,27 @@ export function dismiss(state: RealmState, person: string, index: number): Realm
 
 export type Training = { readonly to: readonly string[]; readonly price: Amounts };
 
-/** What a squad can become where its army stands. Null: nothing, or not here. */
+/** Whoever has won often enough has learned by doing, wherever they are. */
+export const isProven = ({ proven }: RealmDef, { wins = 0 }: BandSquad): boolean =>
+  proven !== undefined && wins >= proven;
+
+/** What a squad can become where its army stands, and for how much. Null: nothing, or not here. */
 export function trainingFor(
   rules: Rules,
   def: RealmDef,
   state: RealmState,
   { hex }: Band,
-  { unit }: BandSquad,
+  squad: BandSquad,
 ): Training | null {
+  const { unit } = squad;
   const trains = settlementOn(state, hex)?.built.flatMap((id) => structureOf(def, id).trains ?? []) ?? [];
   const to = unitDef(rules, unit).evolves?.to ?? [];
-  const price = trains[rankOf(rules, unit) - 1];
+  const price = isProven(def, squad) ? {} : trains[rankOf(rules, unit) - 1];
   return to.length > 0 && price ? { to, price } : null;
 }
 
 /** From 1: how often it has become something else. */
-function rankOf(rules: Rules, unit: string): number {
+export function rankOf(rules: Rules, unit: string): number {
   const before = rules.units.find(({ evolves }) => evolves?.to.includes(unit));
   return before ? rankOf(rules, before.id) + 1 : 1;
 }
@@ -162,7 +166,7 @@ export function found(def: RealmDef, state: RealmState, person: string): RealmSt
   const number = state.settlements.filter(({ id }) => id.startsWith("new-")).length + 1;
   const home: Settlement = {
     ...{ id: `new-${number}`, faction, hex, slots: def.founding.slots },
-    ...{ built: [], site: null, hired: false },
+    ...{ built: [], site: null },
   };
   const paid = earn(state, def.founding.cost, -1);
   return changeBand({ ...paid, settlements: [...paid.settlements, home] }, person, { moves: 0, half: false });

@@ -2062,6 +2062,11 @@ select {
   transform: translateX(-50%);
 }
 
+.realm-mark .pips i {
+  width: 0.3rem;
+  border-width: 1px 0;
+}
+
 .realm-steps p {
   margin: 0.25rem 0;
 }

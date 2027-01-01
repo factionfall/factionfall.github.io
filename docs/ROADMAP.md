@@ -452,6 +452,17 @@ Asked for on 2026-12-30, with the six factions as they are. Concept: `docs/stori
 - [x] Act II, six visits
 - [x] Act III, four battles, and three endings
 - [x] Act II as a map: settlements, buildings, hiring, mines and sawmills, twenty rounds until the king's army comes, armies of one people each (D176, asked for by the maintainer after playing). Act III is two battles now
+- [x] Ten packages after the maintainer found the campaign too hard (2027-01-01):
+  - [x] Hire as many in a round as can be paid, armies of 8
+  - [x] 10 steps a round instead of 4
+  - [x] Usual enemies at most 80 % as strong, with a check in `npm run stories` (D188)
+  - [x] The king's columns, the first and the third act after the same rule, bosses at most 100 %
+  - [x] Bosses are announced, with a star on the map
+  - [x] Whoever has risen once comes back even after a defeat
+  - [x] Two victories let a squad rise for free, wherever it stands
+  - [x] How many the purse is enough for, beside each fighter for hire
+  - [x] How the chosen army would do against each of the three columns
+  - [x] Measured anew: 48 of 51 visits won instead of 48 of 76
 - [ ] Maintainer: do the twenty rounds work (length, pressure, enough to decide)?
 - [ ] Maintainer: play it from the beginning to one end (tone, length, difficulty)
 

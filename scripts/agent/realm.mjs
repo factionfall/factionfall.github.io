@@ -133,7 +133,7 @@ function play(rules, seed, levels, { log, until, ready, only }) {
     const { round } = state.realm;
     spend(rules, map, () => state.realm, change);
     for (const { person } of state.realm.bands) {
-      for (let step = 0; step < 4; step++) {
+      for (let step = 0; step < map.march; step++) {
         const band = state.realm.bands.find((one) => one.person === person);
         const foe = foesOf(map, state.realm, band)
           .map((hex) => ({ hex, foes: foesOn(map, state, hex) }))
@@ -229,7 +229,7 @@ function isFit(rules, { squads, health }) {
 
 function foesOn(map, state, hex) {
   const host = hostOn(map, state.realm, hex);
-  return host ? map.most - 1 : guardsOf(map, state.realm, placeOn(map, hex)).units.length;
+  return host ? 5 : guardsOf(map, state.realm, placeOn(map, hex)).units.length;
 }
 
 /** The enemy is there, and everybody has a full army of the usual kind. `learned`: so many of them have risen once. */
@@ -274,16 +274,17 @@ function spend(rules, map, now, change) {
   for (const { id } of now().settlements) {
     const home = now().settlements.find((one) => one.id === id);
     const plan = home.slots > 3 ? PLAN : VILLAGE;
-    const next = plan.find((one) => !home.built.includes(one));
-    if (next && !buildRefusal(map, now(), home, next)) change(build(map, now(), id, next));
+    const plot = plan.find((one) => !home.built.includes(one));
+    if (plot && !buildRefusal(map, now(), home, plot)) change(build(map, now(), id, plot));
     const offers = [...hiresOf(map, home)].reverse();
-    const band = guestOf(now(), home);
     // Whoever shoots needs somebody in front
-    const offer = offers.find(
-      ({ unit, price }) =>
-        !hireRefusal(map, now(), home, price) && band.squads.filter((one) => one.unit === unit).length < 2,
-    );
-    if (offer) change(hire(rules, map, now(), id, offer.unit));
+    const next = () =>
+      offers.find(
+        ({ unit, price }) =>
+          !hireRefusal(map, now(), home, price) &&
+          guestOf(now(), home).squads.filter((one) => one.unit === unit).length < 2,
+      );
+    for (let offer = next(); offer; offer = next()) change(hire(rules, map, now(), id, offer.unit));
   }
   for (const { person } of now().bands)
     for (let index = 0; index < now().bands.find((one) => one.person === person).squads.length; index++) {

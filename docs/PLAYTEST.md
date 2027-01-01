@@ -3,6 +3,12 @@
 Fragen, die nur beim Spielen zu beantworten sind, die neuesten zuerst. Nichts davon hält die Arbeit auf. Beantwortete werden gestrichen,
 was daraus folgt, steht in ROADMAP. Nie ganz lesen: `node scripts/agent/md-section.mjs docs/PLAYTEST.md "1.26.0"`.
 
+## 1.29.0
+
+**Kampagne leichter** (Anwerben ohne Grenze, 10 Schritte, Gegner mit 80 %): Passt es jetzt, oder ist es zu leicht geworden? Die KI gewinnt fast alles. Die Grenzen sind zwei Zahlen: `limits` in `stories/arena/campaign.ts`. Ein laufender Spielstand geht weiter, die 10 Schritte gibt es ab der nächsten Runde.
+Sind 20 Runden mit 10 Schritten noch nötig, oder ist am Ende nichts mehr zu tun? Ein Kampf braucht weiter alle Schritte auf: richtig so? Bosse (★): Räuberhauptmann, Marschallin, „Nicht einer“, König, Unter der Arena: die richtigen?
+**Aufstieg durch Siege:** Merkt man, dass ein Trupp nach zwei Siegen kostenlos aufsteigen darf?
+
 ## 1.28.0
 
 **Namen der Orte auf der Karte in Akt II:** Kann man sie auf dem Telefon gut lesen, oder verdecken sie zu viel? Ganz herausgezoomt verschwinden sie, weil sie sonst übereinanderliegen: richtig so, oder fehlen sie gerade dort?

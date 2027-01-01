@@ -14,6 +14,9 @@ export type CampaignDef = {
   // The choice that decides how it ends, in the last conversation. Texts "epilogue.<option>", "epilogue.<option>.told" and, for each of the
   // company, "epilogue.<option>.<person>"
   readonly epilogue?: string;
+  // How strong enemies may be, in percent of the company as it begins, or of each army that is there from the beginning: as it is for
+  // whoever guards a place, and with so many `squads` in a chapter. Checked with the pack, the rules do not know it. Missing = no limit
+  readonly limits?: { readonly usual: number; readonly boss: number; readonly squads: number };
   // Goals to reach, each once and kept for good, also when the story begins anew. Text: "badge.<id>". Missing = none
   readonly badges?: readonly CampaignBadgeDef[];
 };
@@ -71,6 +74,8 @@ export type ChapterDef = {
   // One army of a `realm` fights instead of the company, all of it of one people. Of the attackers only their places count then, and
   // whoever is no member of the company comes along. Every chapter in an act with a realm is one of these
   readonly band?: true;
+  // Stronger than usual (`limits`), and everybody is told before
+  readonly boss?: true;
   // Of the attackers by `who`: they fight even if they are hurt
   readonly needs?: readonly string[];
   // One more defender for each chapter of the act that is won already, in this order: the company has grown as well

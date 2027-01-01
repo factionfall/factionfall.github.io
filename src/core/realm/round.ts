@@ -32,11 +32,10 @@ export function endRound(
   const news: News[] = [];
   const settlements = before.settlements.map((home): Settlement => {
     const { site } = home;
-    const rested = { ...home, hired: false };
-    if (!site) return rested;
-    if (site.rounds > 1) return { ...rested, site: { ...site, rounds: site.rounds - 1 } };
+    if (!site) return home;
+    if (site.rounds > 1) return { ...home, site: { ...site, rounds: site.rounds - 1 } };
     news.push({ type: "built", settlement: home.id, structure: site.structure });
-    return { ...rested, built: [...home.built, site.structure], site: null };
+    return { ...home, built: [...home.built, site.structure], site: null };
   });
   const round = before.round + 1;
   let state: RealmState = { ...before, round, settlements };

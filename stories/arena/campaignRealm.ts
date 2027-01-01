@@ -3,7 +3,7 @@
 import type { ChapterDef, PersonDef } from "../../src/story/campaign.ts";
 import type { RealmDef, StructureDef } from "../../src/story/realm.ts";
 import type { MapDef } from "../../src/story/types.ts";
-import { at, by, outcasts, rowsOf, said } from "./campaignParts.ts";
+import { at, by, outcasts, rowsOf, said, tired } from "./campaignParts.ts";
 
 /** The king's men. Not `humans`: those can stand on the other side now. */
 export const crown = "kings-men";
@@ -245,8 +245,9 @@ export const twentyRounds = {
     ],
   },
   sight: 2,
-  march: 4,
-  most: 6,
+  march: 10,
+  most: 8,
+  proven: 2,
   rest: { home: 34, field: 10 },
   purse: { timber: 16, ore: 10 },
   bands: [
@@ -327,19 +328,19 @@ export const twentyRounds = {
     },
     {
       ...{ id: "forest-sawmill", look: "sawmill", column: 8, row: 7, income: { timber: 5 } },
-      guards: kingsMen("timber-yard", "guard", "swordsman", "crossbow", "crossbow"),
+      guards: kingsMen("timber-yard", "guard", "swordsman", "crossbow"),
     },
     {
       ...{ id: "snow-mine", look: "mine", column: 6, row: 1, income: { ore: 5 } },
-      guards: strayDead("ore-pit", "skeleton", "skeleton", "boneguard", "archer"),
+      guards: strayDead("ore-pit", "skeleton", "skeleton", "archer"),
     },
     {
       ...{ id: "north-sawmill", look: "sawmill", column: 9, row: 3, income: { timber: 5 } },
-      guards: kingsMen("timber-yard", "guard", "swordsman", "swordsman", "crossbow", "priest"),
+      guards: kingsMen("timber-yard", "guard", "swordsman", "crossbow", "priest"),
     },
     {
       ...{ id: "ash-mine", look: "mine", column: 12, row: 8, income: { ore: 6 } },
-      guards: strayDead("ore-pit", "skeleton", "skeleton", "reaper", "archer", "wraith"),
+      guards: strayDead("ore-pit", "skeleton", "reaper", "archer"),
     },
     {
       ...{ id: "forest-robbers", look: "camp", column: 3, row: 5, gain: { timber: 4, ore: 4 } },
@@ -355,7 +356,10 @@ export const twentyRounds = {
     },
     {
       ...{ id: "snow-robbers", look: "camp", column: 9, row: 0, gain: { timber: 6, ore: 14 } },
-      guards: gang("robbers-hollow", "chief", "highwayman", "highwayman", "cutpurse", "trapper"),
+      guards: {
+        ...gang("robbers-hollow", "chief", "highwayman", "highwayman", "cutpurse", "trapper"),
+        boss: true,
+      },
     },
     { id: "lost-cart", look: "store", column: 5, row: 4, gain: { timber: 4, ore: 4 } },
     { id: "ruined-tower", look: "store", column: 0, row: 3, gain: { ore: 8 } },
@@ -368,11 +372,11 @@ export const twentyRounds = {
     { round: 8, place: "old-sawmill", guards: kingsMen("timber-yard", "lancer", "swordsman", "crossbow") },
     {
       ...{ round: 13, place: "heath-mine" },
-      guards: kingsMen("ore-pit", "guard", "swordsman", "lancer", "crossbow"),
+      guards: kingsMen("ore-pit", "guard", "swordsman", "crossbow"),
     },
     {
       ...{ round: 17, place: "forest-sawmill" },
-      guards: kingsMen("timber-yard", "champion", "lancer", "crossbow", "priest"),
+      guards: kingsMen("timber-yard", "champion", "lancer", "crossbow"),
     },
   ],
 } satisfies RealmDef;
@@ -401,12 +405,10 @@ export const kingsColumns = [
         faction: crown,
         squads: [
           at("humans.champion", 11, 3),
-          at("humans.lancer.2", 11, 1),
-          at("humans.lancer", 11, 5),
+          at("humans.lancer", 11, 1),
           at("humans.swordsman", 11, 4),
-          at("humans.crossbow", 12, 2),
+          tired(at("humans.crossbow", 12, 2), 10),
           at("humans.priest", 12, 4),
-          at("humans.lancer", 11, 6),
         ],
       },
     },
@@ -415,6 +417,7 @@ export const kingsColumns = [
   {
     id: "king-marshal",
     band: true,
+    boss: true,
     before: said(null, "marshal", "hedda", "clause", "marshal"),
     after: said("marshal", "hedda", "ossip"),
     fire: said("ossip", "clause", "ossip", "hedda"),
@@ -428,10 +431,8 @@ export const kingsColumns = [
         squads: [
           by("marshal", "humans.champion.2", 10, 3),
           at("humans.guard", 9, 2),
-          at("humans.guard", 9, 4),
-          at("humans.swordsman", 9, 3),
+          at("humans.swordsman", 9, 4),
           at("humans.crossbow", 11, 2),
-          at("humans.grenadier", 11, 4),
           at("humans.priest", 11, 3),
         ],
       },

@@ -188,7 +188,7 @@ export const sixSeals = {
         defender: {
           faction: "orcs",
           squads: [
-            tired(by("warlord", "orcs.warlord", 10, 3), 64),
+            tired(by("warlord", "orcs.warlord", 10, 3), 40),
             at("orcs.brawler", 8, 2),
             at("orcs.brawler", 8, 4),
             at("orcs.thrower", 11, 2),
@@ -234,15 +234,12 @@ export const sixSeals = {
         defender: {
           faction: "dwarves",
           squads: [
-            tired(by("runelord", "dwarves.runelord", 9, 3), 64),
-            at("dwarves.axeman", 9, 1),
-            at("dwarves.shieldbearer", 9, 2),
-            at("dwarves.marksman", 10, 2),
+            tired(by("runelord", "dwarves.runelord", 9, 3), 40),
+            at("dwarves.axeman", 9, 2),
             at("dwarves.marksman", 10, 4),
           ],
         },
       },
-      more: [at("dwarves.hammerer", 10, 3)],
     },
     {
       id: "last-witness",
@@ -284,7 +281,6 @@ export const sixSeals = {
           squads: [
             tired(by("queen", "darkelves.queen", 10, 3), 46),
             at("darkelves.blade", 8, 1),
-            at("darkelves.warden", 9, 2),
             at("darkelves.archer", 11, 2),
           ],
         },
@@ -329,15 +325,10 @@ export const sixSeals = {
         },
         defender: {
           faction: "demons",
-          squads: [
-            at("demons.horned", 8, 3),
-            at("demons.imp", 9, 1),
-            at("demons.spitter", 10, 2),
-            at("demons.tormentor", 10, 4),
-          ],
+          squads: [at("demons.horned", 8, 3), at("demons.imp", 9, 1), at("demons.spitter", 10, 2)],
         },
       },
-      more: [at("demons.imp", 9, 2)],
+      more: [at("demons.tormentor", 10, 4)],
     },
     {
       id: "three-rings",
@@ -380,15 +371,14 @@ export const sixSeals = {
         defender: {
           faction: "necromancers",
           squads: [
-            tired(by("deathking", "necromancers.deathking", 10, 3), 60),
+            tired(by("deathking", "necromancers.deathking", 10, 3), 34),
             at("necromancers.skeleton", 10, 2),
             at("necromancers.skeleton", 10, 4),
             at("necromancers.archer", 11, 4),
-            at("necromancers.plague", 11, 2),
           ],
         },
       },
-      more: [at("necromancers.reaper", 11, 3)],
+      more: [at("necromancers.plague", 11, 2)],
     },
     // Whoever strikes at the captains alone leaves everybody else standing
     {
@@ -410,7 +400,7 @@ export const sixSeals = {
       rises: ["hedda", "clause"],
       battle: {
         map: "empty-throne",
-        captains: { shield: 24 },
+        captains: { shield: 12 },
         attacker: {
           faction: outcasts,
           squads: [
@@ -426,14 +416,12 @@ export const sixSeals = {
           faction: crown,
           squads: [
             by("reik", "humans.champion.2", 10, 3),
-            at("humans.swordsman", 9, 2),
             at("humans.guard", 9, 3),
             at("humans.crossbow", 10, 1),
-            at("humans.priest", 11, 4),
           ],
         },
       },
-      more: [at("humans.lancer", 10, 5)],
+      more: [at("humans.priest", 11, 4)],
     },
     ...kingsColumns,
     lastWall,

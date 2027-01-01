@@ -145,7 +145,7 @@ test("structures cost something, take their time and need room", () => {
   assert.throws(() => build(map, state, "home", "hall"));
 });
 
-test("a settlement sends only its own people, one squad a round, to an army of theirs", () => {
+test("a settlement sends only its own people, as many as there is room for, to an army of theirs", () => {
   const built = later(build(map, realm, "home", "hall"), 1);
   const home = built.settlements[0] ?? assert.fail();
   assert.deepEqual(
@@ -154,8 +154,11 @@ test("a settlement sends only its own people, one squad a round, to an army of t
   );
   const hired = hire(mini, map, built, "home", "welder");
   assert.equal(bandOf(hired, "ada")?.squads.length, 2);
-  assert.equal(hireRefusal(map, hired, hired.settlements[0] ?? home, {}), "hired");
-  assert.equal(hireRefusal(map, later(hired, 1), home, {}), "bandFull");
+  assert.equal(hireRefusal(map, hired, home, {}), "bandFull");
+  const roomy: RealmDef = { ...map, most: 9 };
+  const twice = hire(mini, roomy, hire(mini, roomy, built, "home", "welder"), "home", "welder");
+  assert.equal(bandOf(twice, "ada")?.squads.length, 3, "two in the same round");
+  assert.equal(hireRefusal(roomy, { ...twice, purse: {} }, home, { parts: 1 }), "poor");
   assert.throws(() => hire(mini, map, built, "home", "slinger"));
   const away = marchTo(mini, map, built, "ada", at(1, 0)).state;
   assert.equal(hireRefusal(map, away, home, {}), "noBand");
@@ -171,6 +174,33 @@ test("squads rise where somebody teaches them", () => {
   assert.equal(bandOf(risen, "ada")?.squads[0]?.unit, to);
   assert.equal(risen.purse.parts, (taught.purse.parts ?? 0) - 2);
   assert.equal(trainingFor(mini, map, realm, ada, squad), null);
+});
+
+test("whoever has won often enough rises for nothing and anywhere, and begins to count anew", () => {
+  const proud: RealmDef = { ...map, proven: 2 };
+  const near = marchTo(mini, map, realm, "ada", at(0, 1)).state;
+  const raid = { person: "ada", hex: at(0, 2) };
+  const { game } = raidBattle(mini, def, withMap(begun, near), raid);
+  const after = (state: RealmState, won: boolean, fallen: readonly string[] = []) =>
+    afterRaid(mini, def, withMap(begun, state), raid, over(game.battle, won, fallen)).realm ?? assert.fail();
+  const ada = (state: RealmState) => bandOf(state, "ada") ?? assert.fail();
+  const first = (state: RealmState) => ada(state).squads[0] ?? assert.fail();
+  const once = after(near, true, ["a2"]);
+  assert.equal(first(once).wins, 1, "also for whoever fell in a victory");
+  assert.equal(trainingFor(mini, proud, once, ada(once), first(once)), null);
+  const twice = { ...once, bands: [{ ...ada(once), squads: [{ ...first(once), wins: 2 }] }] };
+  assert.equal(trainingFor(mini, map, twice, ada(twice), first(twice)), null, "not on every map");
+  const training = trainingFor(mini, proud, twice, ada(twice), first(twice)) ?? assert.fail();
+  assert.deepEqual(training.price, {});
+  const risen = train(mini, proud, twice, "ada", 0, training.to[0] ?? "");
+  assert.equal(first(risen).wins, undefined);
+  assert.deepEqual(risen.purse, twice.purse);
+  assert.deepEqual(readRealm(mini, map, { ada: "amber", ben: "violet" }, twice), twice);
+  // Whoever has risen comes back even from a defeat
+  const back = { ...risen, held: [], bands: [{ ...ada(risen), hex: at(0, 1) }] };
+  const fought = raidBattle(mini, def, withMap(begun, back), raid).game.battle;
+  const lost = afterRaid(mini, def, withMap(begun, back), raid, over(fought, false, ["a1", "a2"])).realm;
+  assert.equal(bandOf(lost ?? realm, "ada")?.squads.length, 1);
 });
 
 test("a new settlement keeps its distance and belongs to the people of the army", () => {
@@ -314,6 +344,11 @@ test("along a road a step costs half, over whatever ground, and only from one he
   assert.deepEqual(readRealm(mini, paved, leaders, JSON.parse(JSON.stringify(state))), state);
   const { owners: _, ...old } = realm;
   assert.deepEqual(readRealm(mini, paved, leaders, old), realm);
+  // Until 1.28.0 a settlement kept whether it had sent somebody in this round: it can send more now
+  const sent = { ...realm, settlements: realm.settlements.map((one) => ({ ...one, hired: true })) };
+  const read = readRealm(mini, paved, leaders, sent) ?? assert.fail();
+  const open = later(build(map, read, "home", "hall"), 1);
+  assert.equal(hireRefusal(map, open, open.settlements[0] ?? assert.fail(), { parts: 1 }), null);
 });
 
 test("a place stands in the colours of whoever took it", () => {
@@ -333,7 +368,7 @@ test("a settlement says what can still be done there in this round", () => {
   assert.deepEqual(chances(built), []);
   const stands = later(built, 1);
   assert.deepEqual(chances(stands), ["build", "hire"]);
-  assert.deepEqual(chances(hire(mini, map, stands, "home", "welder")), ["build"]);
+  assert.deepEqual(chances(hire(mini, map, stands, "home", "welder")), ["build"], "the army is full");
 });
 
 test("towards guards an army comes as near as it can and saves its steps", () => {

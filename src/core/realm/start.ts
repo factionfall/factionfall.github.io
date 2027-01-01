@@ -53,7 +53,8 @@ export function readRealm(rules: Rules, def: RealmDef, leaders: Leaders, stored:
     const structures = new Set(def.structures.map(({ id }) => id));
     const places = new Set(def.places.map(({ id }) => id));
     const onLand = (hex: Hex) => land.has(hexKey(hex));
-    const squad = ({ unit, health }: BandSquad) => units.has(unit) && isCount(health, 1, 9999);
+    const squad = ({ unit, health, wins = 0 }: BandSquad) =>
+      units.has(unit) && isCount(health, 1, 9999) && isCount(wins, 0, 9999);
     const right =
       Object.keys(def.purse).every((id) => isCount(state.purse[id], 0, 99_999)) &&
       state.bands.length > 0 &&

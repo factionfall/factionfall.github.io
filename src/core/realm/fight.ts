@@ -8,6 +8,7 @@ import { type FieldMap, readMap, readObstacles } from "../map.ts";
 import { type Rules, terrainDef, unitDef } from "../rules.ts";
 import type { Difficulty, GameState } from "../state.ts";
 import { enter } from "./march.ts";
+import { rankOf } from "./settle.ts";
 import {
   type Band,
   bandOf,
@@ -137,7 +138,8 @@ export function placeBattle(
   return { game, called: new Map([["a1", person]]), guards };
 }
 
-/** The army after a battle: worn out, so it stays where it is for this round. After a defeat only every second of the fallen comes back. */
+/** The army after a battle: worn out, so it stays where it is for this round. After a victory
+ * everybody has one more to their name. After a defeat only every second of the fallen comes back, and everybody who has ever risen. */
 export function survivorsOf(rules: Rules, band: Band, leader: string, battle: BattleState): Band {
   const healthOf = (index: number) => findSquad(battle, `a${index + 1}`)?.health ?? 0;
   const percent = Math.round((healthOf(0) * 100) / unitDef(rules, leader).health);
@@ -145,13 +147,15 @@ export function survivorsOf(rules: Rules, band: Band, leader: string, battle: Ba
   return {
     ...band,
     health: Math.min(100, Math.max(RISEN, percent)),
-    squads: band.squads.flatMap(({ unit }, index) => {
+    squads: band.squads.flatMap(({ unit, wins = 0 }, index) => {
+      const won = battle.winner === "attacker" ? { wins: wins + 1 } : wins > 0 ? { wins } : {};
       const health = healthOf(index + 1);
       const full = unitDef(rules, unit).health;
-      if (health > 0) return [{ unit, health: Math.min(health, full) }];
-      fallen++;
-      const back = battle.winner === "attacker" || fallen % 2 === 0;
-      return back ? [{ unit, health: Math.ceil((full * RISEN) / 100) }] : [];
+      if (health > 0) return [{ unit, health: Math.min(health, full), ...won }];
+      const risen = rankOf(rules, unit) > 1;
+      if (!risen) fallen++;
+      const back = battle.winner === "attacker" || risen || fallen % 2 === 0;
+      return back ? [{ unit, health: Math.ceil((full * RISEN) / 100), ...won }] : [];
     }),
     ...{ moves: 0, half: false },
   };

@@ -1731,6 +1731,11 @@ export const en = {
   "realm.health": "Health {health} of {full}",
   "realm.found": "Found a new village: {price}",
   "realm.train": "Train",
+  "realm.proven": "May rise",
+  "realm.rise": "Rise for free",
+  "realm.wins": "Victories until they rise: {wins} of {needed}",
+  "realm.enoughFor": "Timber and ore are enough for {count}",
+  "realm.boss": "★ Boss: about as strong as a whole army of yours.",
   "realm.dismiss": "Dismiss",
   "realm.dismissSure": "Really dismiss?",
   "realm.hire": "Hire {unit}: {price}",
@@ -1765,20 +1770,19 @@ export const en = {
     "Three battles in a row. For each you choose an army. In between it recovers only by half.",
   "realm.help": "How does this work?",
   "realm.help.build":
-    "Tap a settlement to build. Each building brings something else: new fighters, training, timber and ore, or healing. A village has room for 3 buildings, a town for 8. Only one is built at a time.",
+    "Tap a settlement to build. Each building brings something else: new fighters, training, timber and ore, or healing. You can hire as many as you can pay for and the army has room for. A village has room for 3 buildings, a town for 8. Only one is built at a time.",
   "realm.help.march":
-    "Each army has 4 steps in each round, the bars above it show how many are left. A hex on a road costs ½ step, otherwise 1, on rough ground 2. Tap an army, then a hex with a dot: you see the way. With the second tap it goes. Zoom with two fingers, the mouse wheel, or + and −. A battle uses up all the steps that are left.",
+    "Each army has {march} steps in each round, the bars above it show how many are left. A hex on a road costs ½ step, otherwise 1, on rough ground 2. Tap an army, then a hex with a dot: you see the way. With the second tap it goes. Zoom with two fingers, the mouse wheel, or + and −. A battle uses up all the steps that are left.",
   "realm.help.places":
     "Whatever is yours stands in the colours of the people that took it. Sawmills and mines bring something each round as soon as one of you has been there. Where there is a number, enemies are waiting. On an army it says how many squads it has. Small signs on your settlements mean: here you can still build, hire or train.",
   "realm.help.battle":
-    "After a victory everybody gets up again, the fallen badly hurt. After a defeat only every second of the fallen comes back. Your settlements are where everybody heals fastest.",
+    "After a victory everybody gets up again, the fallen badly hurt. After a defeat only every second of the fallen comes back, but whoever has risen before always does. After {wins} victories a squad may rise for free, wherever it stands. Your settlements are where everybody heals fastest.",
   "realm.help.people":
     "Each army consists only of its own people and hires only in their settlements. Where there is a question mark lives a people that you can win over. Some villages ask you to drive away bandits first. Whoever beats bandits gets their loot.",
   "realm.refusal.built": "Is there already.",
   "realm.refusal.busy": "Something is being built here already.",
   "realm.refusal.full": "No building plot free.",
   "realm.refusal.poor": "Not enough timber or ore.",
-  "realm.refusal.hired": "Somebody has come in this round already.",
   "realm.refusal.noBand": "An army of this people has to stand here for that.",
   "realm.refusal.bandFull": "The army is full.",
   "realm.refusal.tooNear": "Too close to another settlement.",

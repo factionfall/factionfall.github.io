@@ -244,7 +244,7 @@ export function realmMap(
       name,
       () => on.onChoose(hex),
       sign(place.look),
-      ...(guards ? [threat(`${guards.units.length}`)] : []),
+      ...(guards ? [threat(`${guards.boss ? "★" : ""}${guards.units.length}`)] : []),
     );
     const whose = guards?.faction ?? (mine ? ownerOf(realm, place.id) : null);
     marks.push(whose ? tinted(mark, whose) : mark);

@@ -156,6 +156,7 @@ function chapterCard(
     { class: "chapter" },
     el("h2", {}, text(`chapter.${chapter.id}`)),
     el("p", {}, text(`chapter.${chapter.id}.aim`)),
+    ...(chapter.boss ? [el("p", {}, t("realm.boss"))] : []),
     ...(warded(chapter) ? [el("p", { class: "muted" }, t("realm.warded"))] : []),
     ...(away.length > 0 ? [el("p", { class: "muted" }, t("campaign.away", { names: away.join(", ") }))] : []),
     ...(chapter.band

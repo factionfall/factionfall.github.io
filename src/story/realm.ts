@@ -20,6 +20,8 @@ export type RealmDef = {
   readonly march: number;
   // Squads in an army, with its leader
   readonly most: number;
+  // After so many victories a squad can rise without paying and without a teacher. Missing: never
+  readonly proven?: number;
   // Percent of full health in the morning: in an own settlement, and anywhere else
   readonly rest: { readonly home: number; readonly field: number };
   // To begin with. Everything that is paid with is named here
@@ -69,7 +71,13 @@ export type PlaceDef = {
   readonly gain?: Amounts;
   readonly guards?: GuardsDef;
 };
-export type GuardsDef = { readonly faction: string; readonly map: string; readonly units: readonly string[] };
+export type GuardsDef = {
+  readonly faction: string;
+  readonly map: string;
+  readonly units: readonly string[];
+  // As in `ChapterDef`
+  readonly boss?: true;
+};
 // Texts "structure.<id>" and "structure.<id>.about". Each once in a settlement
 export type StructureDef = {
   readonly id: string;

@@ -4,7 +4,7 @@
 import type { CampaignDef } from "../../src/story/campaign.ts";
 import type { MapDef } from "../../src/story/types.ts";
 import { endMaps, endPeople, factionfallAct } from "./campaignEnd.ts";
-import { at, by, outcasts, rowsOf, said } from "./campaignParts.ts";
+import { at, by, outcasts, rowsOf, said, tired } from "./campaignParts.ts";
 import { realmMaps, realmPeople } from "./campaignRealm.ts";
 import { sealMaps, sealPeople, sixSeals } from "./campaignSeals.ts";
 
@@ -105,6 +105,8 @@ export const factionfall = {
     ...endPeople,
   ],
   company: ["hedda"],
+  // Asked for by the maintainer on 2027-01-01: only bosses are as strong as the player
+  limits: { usual: 80, boss: 100, squads: 6 },
   epilogue: "last-clause",
   badges: [
     { id: "first-page", goal: { of: "act", act: "the-well" } },
@@ -164,7 +166,6 @@ export const factionfall = {
               faction: "humans",
               squads: [
                 at("humans.swordsman", 7, 2),
-                at("humans.swordsman", 7, 5),
                 at("humans.crossbow", 9, 3),
                 { ...at("humans.swordsman", 10, 3), health: 20 },
               ],
@@ -199,10 +200,9 @@ export const factionfall = {
               squads: [
                 by("tarka", "orcs.basher", 8, 2),
                 at("orcs.brawler", 8, 4),
-                at("humans.swordsman", 12, 2),
                 at("humans.swordsman", 12, 3),
                 at("humans.crossbow", 12, 1),
-                at("humans.crossbow", 12, 5),
+                tired(at("humans.crossbow", 12, 5), 10),
               ],
             },
           },

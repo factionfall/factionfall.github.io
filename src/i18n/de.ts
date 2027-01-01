@@ -1757,6 +1757,11 @@ export const de = {
   "realm.health": "Leben {health} von {full}",
   "realm.found": "Neues Dorf gründen: {price}",
   "realm.train": "Ausbilden",
+  "realm.proven": "Darf aufsteigen",
+  "realm.rise": "Kostenlos aufsteigen",
+  "realm.wins": "Siege bis zum Aufstieg: {wins} von {needed}",
+  "realm.enoughFor": "Holz und Erz reichen für {count}",
+  "realm.boss": "★ Boss: etwa so stark wie ein ganzes Heer von euch.",
   "realm.dismiss": "Entlassen",
   "realm.dismissSure": "Wirklich entlassen?",
   "realm.hire": "{unit} anwerben: {price}",
@@ -1791,20 +1796,19 @@ export const de = {
     "Drei Kämpfe hintereinander. Für jeden wählst du ein Heer. Dazwischen erholt es sich nur halb.",
   "realm.help": "Wie geht das?",
   "realm.help.build":
-    "Tippe auf eine Siedlung, um zu bauen. Jedes Gebäude bringt etwas anderes: neue Kämpfer, Ausbildung, Holz und Erz oder Heilung. In ein Dorf passen 3 Gebäude, in eine Stadt 8. Es wird immer nur eines gleichzeitig gebaut.",
+    "Tippe auf eine Siedlung, um zu bauen. Jedes Gebäude bringt etwas anderes: neue Kämpfer, Ausbildung, Holz und Erz oder Heilung. Anwerben könnt ihr, so viele ihr bezahlen könnt und im Heer Platz haben. In ein Dorf passen 3 Gebäude, in eine Stadt 8. Es wird immer nur eines gleichzeitig gebaut.",
   "realm.help.march":
-    "Jedes Heer hat in jeder Runde 4 Schritte, die Striche über ihm zeigen, wie viele noch übrig sind. Ein Feld auf einem Weg kostet ½ Schritt, sonst 1, in schwerem Gelände 2. Tippe auf ein Heer, dann auf ein Feld mit Punkt: Du siehst den Weg. Beim zweiten Tippen zieht es los. Mit zwei Fingern, dem Mausrad oder + und − zoomst du. Ein Kampf braucht alle Schritte auf, die noch da sind.",
+    "Jedes Heer hat in jeder Runde {march} Schritte, die Striche über ihm zeigen, wie viele noch übrig sind. Ein Feld auf einem Weg kostet ½ Schritt, sonst 1, in schwerem Gelände 2. Tippe auf ein Heer, dann auf ein Feld mit Punkt: Du siehst den Weg. Beim zweiten Tippen zieht es los. Mit zwei Fingern, dem Mausrad oder + und − zoomst du. Ein Kampf braucht alle Schritte auf, die noch da sind.",
   "realm.help.places":
     "Was euch gehört, steht in den Farben des Volkes, das es geholt hat. Sägewerke und Minen bringen jede Runde etwas, sobald jemand von euch dort war. Wo eine Zahl steht, sitzen Gegner. An einem Heer sagt sie, wie viele Trupps es hat. Kleine Zeichen an euren Siedlungen heißen: Hier könnt ihr noch bauen, anwerben oder ausbilden.",
   "realm.help.battle":
-    "Nach einem Sieg stehen alle wieder auf, die Gefallenen schwer verletzt. Nach einer Niederlage kommt nur jeder zweite Gefallene zurück. In euren Siedlungen heilt man am schnellsten.",
+    "Nach einem Sieg stehen alle wieder auf, die Gefallenen schwer verletzt. Nach einer Niederlage kommt nur jeder zweite Gefallene zurück, aber wer schon aufgestiegen ist, immer. Nach {wins} Siegen darf ein Trupp kostenlos aufsteigen, wo er gerade steht. In euren Siedlungen heilt man am schnellsten.",
   "realm.help.people":
     "Jedes Heer besteht nur aus seinem eigenen Volk und wirbt nur in dessen Siedlungen an. Wo ein Fragezeichen steht, wohnt ein Volk, das ihr für euch gewinnen könnt. Manche Dörfer bitten euch zuerst, Banditen zu vertreiben. Wer Banditen besiegt, bekommt ihre Beute.",
   "realm.refusal.built": "Steht schon.",
   "realm.refusal.busy": "Hier wird schon gebaut.",
   "realm.refusal.full": "Kein Bauplatz frei.",
   "realm.refusal.poor": "Zu wenig Holz oder Erz.",
-  "realm.refusal.hired": "In dieser Runde ist schon jemand gekommen.",
   "realm.refusal.noBand": "Dafür muss ein Heer dieses Volkes hier stehen.",
   "realm.refusal.bandFull": "Das Heer ist voll.",
   "realm.refusal.tooNear": "Zu nah an einer anderen Siedlung.",

@@ -47,7 +47,7 @@ Every battle has a situation that is made by hand, most on boards that exist, an
 
 Built, in `stories/arena/campaign.ts`, with two more names: **Wido**, Hedda's comrade, who fights beside her in the first battle, lets her go in the second and stays behind to listen;
 and **the Poet**, Ossip's skeleton. In battle 3 Tarka's orcs change sides in round 3 (`turncoats`). The company wears colours of its own (`outcasts`). Measured, AI against AI at "normal" and with nobody risen:
-the company wins 78, 83, 83 and 70 % (30 to 40 battles each, `npm run lessons -- --campaign --level normal`).
+the company wins 16, 20, 19 and 20 of 20 battles (`npm run lessons -- --campaign --level normal`), since on 2027-01-01 the maintainer found the campaign too hard (§8).
 
 **Act II, Twenty rounds.** Changed on 2026-12-31 (§8, 3): the visits alone were too little to do. Now there is a map, and in twenty rounds the king's army is at the well. Rules: GAME_DESIGN, "Raising armies".
 Hedda leads the humans from the town at the well (8 plots), Tarka the orcs from a village (3 plots). Timber comes from sawmills, ore from mines; most are held by the king's men, a faction of their own (`kings-men`), so that
@@ -84,8 +84,8 @@ Measured AI against AI at "normal", 10 games of 45 seconds: 19 of 19 battles aga
 
 Then the king's army comes in three columns, one battle each: the **riders** on the road, the **marshal** in the mill field, and **Not one**, where the wall has to be held for seven rounds and the peoples that were won over send help in round 3.
 
-Built, in `stories/arena/campaignRealm.ts` (map, buildings, columns) and `campaignSeals.ts` (visits). Measured with `npm run realm`, AI against AI at "normal", 8 games: when the king comes 9 or 10 places are held, 5 visits done and 30 squads
-under arms, and 24 of 25 battles against the columns are won; visits 41 of 60. At "hard" (3 games) only 1 of 5 battles against the riders was won. Armies that did nothing for twenty rounds face the riders with "nearly hopeless" (humans) or "hard" (orcs).
+Built, in `stories/arena/campaignRealm.ts` (map, buildings, columns) and `campaignSeals.ts` (visits). Measured with `npm run realm`, both sides at "normal", 8 games, after the change of 2027-01-01 (§8): when the king comes all 14 places are held, all 6 visits done and 47 squads under arms;
+48 of 51 visits are won (before: 48 of 76), the columns 21 of 21. Armies that did nothing for twenty rounds win 48 of 50 against the columns (`--ready`).
 
 **Act III, Factionfall.** Two battles, each with the army of one people. The great tournament that used to begin this act is gone: the king's army takes its place.
 
@@ -94,7 +94,7 @@ under arms, and 24 of 25 battles against the columns are won; visits 41 of 60. A
 | The king | Throne court | The Iron King as leader | He does not give up, he hands over: "Then do the sums yourself" |
 | Under the Arena | Columns, broken | Get to the middle and hold it | Those who come up are those whom *you* have routed, with Brogh in front |
 
-Built, in `stories/arena/campaignEnd.ts`. Measured in the same games: the king 7 of 7, under the Arena 6 of 6.
+Built, in `stories/arena/campaignEnd.ts`. Measured with `--ready`: the king 12 of 12, under the Arena 9 of 9.
 
 **Three endings**, open according to who is your ally: the seals are renewed and everybody is safe, until the next three hundred years are over; one people falls, as it was agreed;
 or everybody takes back their own dead, the Arena closes, and peace has to do without it. An epilogue of one picture and one line for each of the company.
@@ -103,7 +103,7 @@ had colours of its own for a while. They are the seventh people, and they pay.
 
 ## 4. What the rules tell
 
-- **What a victory costs.** From the middle of Act II a number stands in the camp: how many you have routed since. One for every four of them is the army of battle 14, at least seven and at most nine.
+- **What a victory costs.** From the middle of Act II a number stands in the camp: how many you have routed since. One for every nine of them is the army of the last battle, at least five and at most eight, all of them worn down.
   So holding, carrying, breaking a gate or letting somebody give up is worth something, without forbidding anybody to fight. It is announced, never a trap.
 - **Whoever falls gets up again, but not at once.** One of the company who falls is hurt and misses the next battle, unless there would be fewer than three (Act I). In an army the fallen come back badly hurt. Nobody of the company is lost for good, and nothing has to be loaded again.
 - **Hiring only at home.** The company rises through the story, with one of two talents each time. Everybody else is hired from the second act on, each people in its own settlements.
@@ -147,3 +147,6 @@ Room: 328 of 350 KB of code are used. Engine and screens together should stay be
 
 Decided on 2026-12-31, after playing: the beginning is great. After it there have to be settlements to build in, new units, mines and sawmills to find, a goal to prepare for ("in 20 rounds an army of the king comes"),
 and each people goes into battle only with its own fighters.
+
+Decided on 2027-01-01, after playing on: it is too hard. Hire as many in a round as can be paid, 10 steps a round instead of 4, enemies with 80 % of the strength, and only certain bosses a match for the player.
+Bosses are the robber chief, the marshal, *Not one*, the king and those under the Arena. Added to it: armies of 8 instead of 6, whoever has risen is never lost, and two victories let a squad rise for free, because too many died to ever rise.

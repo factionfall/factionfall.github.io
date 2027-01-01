@@ -544,14 +544,16 @@ A story told in battles, without a world map (`core/campaign.ts`; the first one:
 
 An act of a campaign can be a map with a goal (`core/realm/`, data: `ActDef.realm`): in so many rounds the enemy is there, and everybody can see from the first round on who will come.
 - **One army, one people.** Each army has a leader from the company, hires only fighters of its own people and only in settlements of that people. Peoples are allied; their armies never mix.
-- **Settlements** have building plots: a village few, a town many. One building at a time, each once per settlement. Buildings bring new units to hire, training into the next rank, income, healing or a wall. One fighter can be hired in each settlement and round.
+- **Settlements** have building plots: a village few, a town many. One building at a time, each once per settlement. Buildings bring new units to hire, training into the next rank, income, healing or a wall. Fighters are hired as long as somebody can pay and the army has room (`RealmDef.most`), several in the same round.
 - **Founding.** An army can found a village of its people on free ground, away from other settlements, for a price.
 - **Exploring.** The map is dark until somebody comes near. Mines and sawmills bring something every round once an army has been there, most have guards. Other finds are taken once.
 - **Peoples to win over.** Their settlements are chapters of the story. Whoever wins one gets the settlement, and often a new army with its leader.
 - **Bandits** camp on the map (a neutral faction, places with `look: "camp"`). They are fought like any guards, and whoever beats them has what they own; the map says beforehand what that is.
 - **Errands.** A settlement can ask to be rid of a camp first (`SettlementDef.errand`). It cannot be attacked, it shows where the camp is, and joins at once when the camp is taken, by whichever army.
 - **Marching.** An army has a few steps each round. A hex costs one, rough ground two, and along a road half a step whatever grows there (`RealmDef.roads`). The map shows how many are left and which hexes are within reach; the first tap on one shows the way, the second one goes it. A battle costs what is left of them. Entering or fighting needs no declaration: one tap shows who waits there and how it would go.
-- **After a battle** the fallen of a victory are back, badly hurt; of a defeat only every second one. The leader is never lost, and a beaten army goes home. Resting in a settlement heals fastest.
+- **Rising.** In a settlement with a training yard, for a price. Or by doing: after so many victories (`RealmDef.proven`) a squad rises for free wherever it stands, and its count begins anew.
+- **How strong enemies are** (`CampaignDef.limits`). Usual ones have at most 80 % of the strength of the weaker of the two starting armies, bosses at most 100 %. Bosses carry a star on the map and are announced. `npm run stories` checks it, for the strongest line-up a battle can have.
+- **After a battle** the fallen of a victory are back, badly hurt; of a defeat only every second one, and everybody who has ever risen. The leader is never lost, and a beaten army goes home. Resting in a settlement heals fastest.
 - **Whose it is.** Whatever belongs to the player stands in the colours of the people whose army took it. A settlement carries a sign as long as somebody can build, hire or train there in this round.
 - **Raids.** In rounds that the story names the enemy takes back a place, unless an army stands on it or next to it.
 - **When the enemy is there** its columns come one after the other. For each the player chooses an army, and in between everybody recovers by half. A defeat here is only another try, with an easier level or from round one again on offer.

@@ -5,7 +5,12 @@ import { distance, fromOffset, type Hex, type HexKey, hexKey, sameHex } from "..
 import { type FieldMap, readMap } from "../map.ts";
 import { type Rules, unitDef } from "../rules.ts";
 
-export type BandSquad = { readonly unit: string; readonly health: number };
+export type BandSquad = {
+  readonly unit: string;
+  readonly health: number;
+  /** Victories since it has last risen. Missing = none. */
+  readonly wins?: number;
+};
 
 /** An army of one people. What its leader is by now stands in the campaign (`forms`). */
 export type Band = {
@@ -34,8 +39,6 @@ export type Settlement = {
   readonly built: readonly string[];
   /** `rounds`: mornings until it stands. */
   readonly site: { readonly structure: string; readonly rounds: number } | null;
-  /** Whether somebody was hired in this round. */
-  readonly hired: boolean;
 };
 
 export type RealmState = {
@@ -137,7 +140,7 @@ export const isHome = ({ visit, errand }: SettlementDef): boolean =>
   visit === undefined && errand === undefined;
 
 export const ownOf = ({ id, faction, slots, built, ...at }: SettlementDef): Settlement => ({
-  ...{ id, faction, slots, built, hex: spotOf(at), site: null, hired: false },
+  ...{ id, faction, slots, built, hex: spotOf(at), site: null },
 });
 
 /** Everybody whose errand is done joins, unless somebody has founded something else there. */
@@ -203,7 +206,8 @@ export const fresh = (rules: Rules, unit: string): BandSquad => ({
   health: unitDef(rules, unit).health,
 });
 
-export const healed = (rules: Rules, { unit, health }: BandSquad, percent: number): BandSquad => {
+export const healed = (rules: Rules, squad: BandSquad, percent: number): BandSquad => {
+  const { unit, health } = squad;
   const full = unitDef(rules, unit).health;
-  return { unit, health: Math.min(full, health + Math.ceil((full * percent) / 100)) };
+  return { ...squad, health: Math.min(full, health + Math.ceil((full * percent) / 100)) };
 };

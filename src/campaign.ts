@@ -50,7 +50,7 @@ import { campaignStart } from "./ui/campaign/campaignStart.ts";
 import { epilogueScreen } from "./ui/campaign/epilogueScreen.ts";
 import { companionCard, fireScreen, type Ready } from "./ui/campaign/fireScreen.ts";
 import { realmScreen } from "./ui/campaign/realm/realmScreen.ts";
-import { wonTexts } from "./ui/campaign/realm/realmText.ts";
+import { oddsText, wonTexts } from "./ui/campaign/realm/realmText.ts";
 import { remarkBox } from "./ui/campaign/remarkBox.ts";
 import { talkScreen } from "./ui/campaign/talkScreen.ts";
 import { badgeSection, freshBadges, freshLines } from "./ui/ladder/badgeCards.ts";
@@ -198,6 +198,11 @@ export function openCampaign(
           onStart();
         },
         odds: (now, person, hex) => oddsAt(story, def, { ...state, realm: now }, act.realm, person, hex),
+        against: (now, person, chapter) => {
+          const { game } = chapterBattle(story, def, { ...state, realm: now }, chapter, person);
+          const name = storyText(story.texts, `person.${person}`);
+          return t("realm.odds", { name, odds: oddsText(oddsIn(story, game)) });
+        },
         onListen:
           listen &&
           (() =>

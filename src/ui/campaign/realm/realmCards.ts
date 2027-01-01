@@ -6,6 +6,7 @@ import {
   freeSlots,
   hireRefusal,
   hiresOf,
+  isProven,
   trainingFor,
 } from "../../../core/realm/settle.ts";
 import {
@@ -19,7 +20,7 @@ import {
 import { unitDef } from "../../../core/rules.ts";
 import { storyText, t } from "../../../i18n/i18n.ts";
 import type { RealmDef } from "../../../story/realm.ts";
-import type { StoryPack } from "../../../story/types.ts";
+import type { Amounts, StoryPack } from "../../../story/types.ts";
 import { unitName } from "../../battle/names.ts";
 import { skillTexts, unitFacts } from "../../battle/squadText.ts";
 import { button, sureButton } from "../../button.ts";
@@ -142,14 +143,18 @@ export function armyCard(
 function squadCard(
   told: Told,
   { faction }: Band,
-  { unit, health }: BandSquad,
+  squad: BandSquad,
   training: Training | null,
   on: { readonly onTrain: (to: string) => void; readonly onDismiss: () => void },
 ): HTMLElement {
-  const { story, realm } = told;
+  const { story, def, realm } = told;
+  const { unit, health, wins = 0 } = squad;
   const talents = talentsOf(story, unit);
+  const proven = isProven(def, squad);
+  const rises = unitDef(story, unit).evolves !== undefined;
   const ways = training?.to.map((to) => {
-    const learn = button(priceText(story, training.price), () => on.onTrain(to), "primary");
+    const label = proven ? t("realm.rise") : priceText(story, training.price);
+    const learn = button(label, () => on.onTrain(to), "primary");
     learn.disabled = !canPay(realm.purse, training.price);
     return el(
       "div",
@@ -171,14 +176,27 @@ function squadCard(
       el("strong", {}, unitName(story, unit)),
       ...(talents.length > 0 ? [el("span", { class: "muted" }, talents.join(", "))] : []),
       healthBar(health, unitDef(story, unit).health),
+      ...(rises && def.proven !== undefined && !proven
+        ? [el("span", { class: "muted" }, t("realm.wins", { wins, needed: def.proven }))]
+        : []),
       factsOf(told, unit),
       ...(ways
-        ? [fold("teach", el("summary", {}, t("realm.train")), el("div", { class: "talent-choice" }, ...ways))]
+        ? [
+            fold(
+              "teach",
+              el("summary", {}, t(proven ? "realm.proven" : "realm.train")),
+              el("div", { class: "talent-choice" }, ...ways),
+            ),
+          ]
         : []),
       sureButton(t("realm.dismiss"), t("realm.dismissSure"), on.onDismiss, { extra: "quiet" }),
     ),
   );
 }
+
+/** For how many of them the purse would do. */
+const affordable = (purse: Amounts, price: Amounts): number =>
+  Math.min(...Object.entries(price).map(([id, each]) => Math.floor((purse[id] ?? 0) / Math.max(1, each))));
 
 export function settlementCard(
   told: Told,
@@ -191,6 +209,7 @@ export function settlementCard(
     const refusal = hireRefusal(def, realm, home, price);
     const call = button(priceText(story, price), () => on.onHire(unit), "primary");
     call.disabled = refusal !== null;
+    const count = affordable(realm.purse, price);
     call.setAttribute(
       "aria-label",
       t("realm.hire", { unit: unitName(story, unit), price: priceText(story, price) }),
@@ -201,7 +220,13 @@ export function settlementCard(
         "div",
         { class: "city-card unit-card" },
         ...faceOf(told, unit, home.faction),
-        el("div", { class: "city-text" }, el("strong", {}, unitName(story, unit)), factsOf(told, unit)),
+        el(
+          "div",
+          { class: "city-text" },
+          el("strong", {}, unitName(story, unit)),
+          ...(refusal ? [] : [el("span", { class: "muted" }, t("realm.enoughFor", { count }))]),
+          factsOf(told, unit),
+        ),
         call,
       ),
     };

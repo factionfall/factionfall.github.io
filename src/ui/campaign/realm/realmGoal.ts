@@ -1,7 +1,7 @@
 // What an act on a map is about: how many rounds are left, what there is to spend, and who comes in the end.
 import { incomeOf, type RealmState } from "../../../core/realm/state.ts";
 import { storyText, t } from "../../../i18n/i18n.ts";
-import type { ActDef } from "../../../story/campaign.ts";
+import type { ActDef, ChapterDef } from "../../../story/campaign.ts";
 import type { RealmDef } from "../../../story/realm.ts";
 import type { StoryPack } from "../../../story/types.ts";
 import { el } from "../../el.ts";
@@ -51,15 +51,21 @@ export function purse(story: StoryPack, def: RealmDef, realm: RealmState): HTMLE
   );
 }
 
-export function coming(story: StoryPack, act: RealmAct): HTMLElement {
+/** `against`: how the chosen army would do against each of them. */
+export function coming(
+  story: StoryPack,
+  act: RealmAct,
+  against: ((chapter: ChapterDef) => string) | null,
+): HTMLElement {
   const def = act.realm;
   const text = (key: string) => storyText(story.texts, key);
   const chapters = def.columns.flatMap((id) => act.chapters.find((one) => one.id === id) ?? []);
   return fold(
     "realm-coming",
     el("summary", {}, t("realm.coming")),
-    ...chapters.map(({ id, battle }) =>
-      el(
+    ...chapters.map((chapter) => {
+      const { id, battle, boss } = chapter;
+      return el(
         "p",
         {},
         el("strong", {}, `${text(`chapter.${id}`)}: `),
@@ -67,8 +73,10 @@ export function coming(story: StoryPack, act: RealmAct): HTMLElement {
           story,
           battle.defender.squads.map(({ unit }) => unit),
         ),
-      ),
-    ),
+        ...(boss ? [" ", t("realm.boss")] : []),
+        ...(against ? [" ", el("span", { class: "muted" }, against(chapter))] : []),
+      );
+    }),
     el("p", { class: "muted" }, t("realm.comingAdvice")),
   );
 }
