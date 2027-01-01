@@ -5,7 +5,7 @@ import { type BattleState, isStanding, type Squad, type SquadId } from "../core/
 import { type Hex, hexKey } from "../core/hex.ts";
 import type { PreludeDef } from "../story/skit.ts";
 import type { BattlePicture } from "../view/BattleScene.ts";
-import type { Act, Frame } from "../view/beats.ts";
+import type { Act, Frame } from "../view/frame.ts";
 import { HEX_SIZE, type Spot, spotOf } from "../view/hexLayout.ts";
 import { fitted, roleAt, shakeAt } from "./skit.ts";
 import { RADIUS, STEP, spaceAt } from "./space.ts";

@@ -2,7 +2,8 @@
 // here, and what is on the screen follows only once they have been played. Knows no clock and no Phaser.
 import { type BattleEvent, battleEvents } from "../core/commands.ts";
 import type { SessionUpdate } from "../session/session.ts";
-import { type Beat, beatsOf, type Frame, frameOf, lengthOf, timeAt } from "./beats.ts";
+import { type Beat, beatsOf, lengthOf, timeAt } from "./beats.ts";
+import { type Frame, frameOf } from "./frame.ts";
 
 /** 0: no animation. */
 export type Speed = 0 | 0.5 | 1 | 2;

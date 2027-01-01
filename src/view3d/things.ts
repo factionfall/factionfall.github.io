@@ -4,7 +4,7 @@ import type { BattleState } from "../core/battle/state.ts";
 import { DIRECTIONS, type Hex, hexKey } from "../core/hex.ts";
 import type { FieldMap } from "../core/map.ts";
 import type { ModelsLook, ThingDef } from "../story/model.ts";
-import type { Frame } from "../view/beats.ts";
+import type { Frame } from "../view/frame.ts";
 import type { Kit } from "./kit.ts";
 import { contactOf } from "./light.ts";
 import { metalTest, mixedMaterial } from "./material.ts";

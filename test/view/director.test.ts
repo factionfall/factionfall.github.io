@@ -8,17 +8,9 @@ import { createRng, seedRng } from "../../src/core/rng.ts";
 import type { GameState } from "../../src/core/state.ts";
 import type { SessionUpdate } from "../../src/session/session.ts";
 import { afterEvent } from "../../src/view/after.ts";
-import {
-  beatsOf,
-  type Frame,
-  flagOf,
-  frameOf,
-  IMPACT,
-  lengthOf,
-  passedAt,
-  timeAt,
-} from "../../src/view/beats.ts";
+import { beatsOf, IMPACT, lengthOf, passedAt, timeAt } from "../../src/view/beats.ts";
 import { createDirector, type Speed } from "../../src/view/director.ts";
+import { type Frame, flagOf, frameOf } from "../../src/view/frame.ts";
 import { spotOf } from "../../src/view/hexLayout.ts";
 import { at, battleOf, play, rules } from "../fixtures/battle.ts";
 

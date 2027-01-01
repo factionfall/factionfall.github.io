@@ -6,8 +6,9 @@ import { distance, type Hex, hexKey } from "../core/hex.ts";
 import { kindOf } from "../core/rules.ts";
 import type { EffectCue } from "../story/effect.ts";
 import { goalHexes, spread } from "./after.ts";
-import { along, type Beat, FALLS_FROM, IMPACT, isBite, isBlast } from "./beats.ts";
+import { type Beat, FALLS_FROM, IMPACT, isBite, isBlast } from "./beats.ts";
 import { type Spot, spotOf } from "./hexLayout.ts";
+import { along } from "./spots.ts";
 
 export type Moment = {
   readonly cue: EffectCue;

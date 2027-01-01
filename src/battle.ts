@@ -61,8 +61,8 @@ import type { ReportEntry } from "./ui/battle/reportText.ts";
 import { changeText } from "./ui/battle/squadText.ts";
 import type { Remarks } from "./ui/campaign/remarkBox.ts";
 import { amountsText } from "./ui/world/worldEventText.ts";
-import type { Frame } from "./view/beats.ts";
 import { createDirector } from "./view/director.ts";
+import type { Frame } from "./view/frame.ts";
 import type { BattlePicture, BattleViewOptions } from "./view/game.ts";
 
 export type OpenBattle = {

@@ -5,7 +5,6 @@ import type { Hex, HexKey } from "../core/hex.ts";
 import type { Field, FieldMap } from "../core/map.ts";
 import type { FigureDef } from "../story/figure.ts";
 import type { Colour } from "../story/types.ts";
-import { along } from "./beats.ts";
 import { FigureImage } from "./figures/FigureImage.ts";
 import { headingTo } from "./figures/facing.ts";
 import type { Build } from "./figures/size.ts";
@@ -13,6 +12,7 @@ import { GroundTiles } from "./groundTiles.ts";
 import { type CarryHandlers, type Ground, HexScene, type HexSceneOptions } from "./HexScene.ts";
 import { rimOf, type Spot, spotOf } from "./hexLayout.ts";
 import { toNumber, vectors } from "./paint.ts";
+import { along } from "./spots.ts";
 import { TurnMarker } from "./turnMarker.ts";
 
 /** A hero, a city, or whatever else stands on a hex. */

@@ -16,7 +16,8 @@ import { type BattleState, isStanding, type Squad } from "../core/battle/state.t
 import type { Hex, HexKey } from "../core/hex.ts";
 import { kindOf } from "../core/rules.ts";
 import type { EffectCue, EffectsLook, PuffDef, ShotDef } from "../story/effect.ts";
-import { type Beat, type Frame, IMPACT } from "../view/beats.ts";
+import { type Beat, IMPACT } from "../view/beats.ts";
+import type { Frame } from "../view/frame.ts";
 import { type Moment, momentsOf } from "../view/moments.ts";
 import { type Flows, flowOf } from "./currents.ts";
 import { CHEST_HIGH, driftAt, lengthOf, type Particle, Particles, puffAt, towardsOf } from "./particles.ts";
