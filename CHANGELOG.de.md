@@ -12,6 +12,7 @@ Zwei neue Dinge auf dem Brett, und beide schaden der Würde: Torten, die in Gesi
 - **Neue Pläne und Gesetze:** Zuckerbäcker und Bademeister als Gegner, Tortenschlacht und Großputz in den Ligen.
 - **Fünf neue Rätsel:** alle mit einem Waschzuber.
 - **Neue Szenen und Klänge:** zwei Szenen auf dem Titelbild und zwei vor einem Kampf, mit Torte, Bad und einer Ente, die quakt.
+- **Kampagne, Fehler behoben:** Im Querformat steht die Ziege nicht mehr vor dem Preis eines Gebäudes, und Vorleseprogramme unterscheiden jetzt, ob man ein Gebäude ansieht oder baut.
 
 ## 1.30.0 – 2027-01-01
 

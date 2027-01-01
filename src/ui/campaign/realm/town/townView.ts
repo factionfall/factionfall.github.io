@@ -88,12 +88,14 @@ export function townView(told: Told, pictures: TownPictures | null, town: InTown
       ? name
       : site
         ? t("realm.site", { structure: name, count: rounds })
-        : `${t("realm.buildThis", { structure: name })}, ${priceText(story, cost)}`;
+        : // Only shows it: what builds is the button on its card, and both need a name of their own
+          `${name}, ${priceText(story, cost)}`;
     const element = button("", () => on.onChoose(chosen === id ? null : id), `house ${state}`);
     element.classList.toggle("chosen", chosen === id);
     element.classList.toggle("fresh", fresh.includes(id));
     element.classList.toggle("dear", state === "plot" && buildRefusal(def, realm, home, id) !== null);
     element.setAttribute("aria-label", label);
+    element.setAttribute("aria-pressed", `${chosen === id}`);
     element.append(
       pictures?.building(id, home.faction) ?? sign(built ? "town" : "build"),
       ...(site && pictures ? [pictures.scaffold()] : []),
@@ -139,6 +141,7 @@ export function townView(told: Told, pictures: TownPictures | null, town: InTown
     pet.setAttribute("aria-label", storyText(story.texts, "pet"));
     pet.append(pictures.pet());
     pet.classList.toggle("fresh", says?.who === "pet");
+    pet.classList.toggle("low", roof !== undefined && petAt[1] > 50);
     scene.append(placed(pet, petAt, petOn));
   }
   if (says) {

@@ -444,8 +444,8 @@ Ten packages more (2027-01-01), while the towns of the campaign wait to be tried
 - [x] Puzzles with them: five with tubs. None with cakes: a puzzle has no turn of the enemy that could be lost
 - [x] Sounds of their own: cream in a face, and a tub with a duck in it
 - [x] New scenes: two on the title screen (the last piece, the bubble bath), two before a battle (the birthday, wash day)
-- [ ] The new settlements of the campaign checked for mistakes, in the code and in the browser
-- [ ] Both new things looked at on a real board and on small phones
+- [x] The new settlements of the campaign checked for mistakes, in the code and in the browser: the goat hid a price, and two buttons had the same name for screen readers
+- [x] Both new things looked at on a real board, and all screens on two small phones
 - [ ] Room in the code
 - [ ] How long the AI thinks, and the balance of all six factions
 

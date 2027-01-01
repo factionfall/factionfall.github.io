@@ -231,8 +231,17 @@ button.house:active > canvas,
 .pet {
   --size: max(var(--house) * 0.42, var(--touch));
 
-  z-index: 120;
+  /* Behind the signs: a goat must not change a price */
+  z-index: 109;
   cursor: pointer;
+}
+
+/* In a wide picture the signs of the back row hang over the roofs of the front one: there it stands beside the house instead */
+@container (min-aspect-ratio: 5 / 4) {
+  .pet.low {
+    left: calc(var(--x) * 1% + clamp(-1, 50 - var(--x), 1) * 0.42 * var(--house));
+    top: calc(var(--y) * 1%);
+  }
 }
 
 .smoke {

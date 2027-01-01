@@ -11,6 +11,7 @@ Two new things on the board, and neither is good for anybody's dignity: cakes th
 - **New plans and laws:** confectioners and bath attendants as enemies, cake fight and spring cleaning in the leagues.
 - **Five new puzzles:** all of them with a wash tub.
 - **New scenes and sounds:** two scenes on the title screen and two before a battle, with cake, bath and a duck that quacks.
+- **Campaign, fixed:** the goat no longer stands in front of the price of a building when the phone lies on its side, and screen readers tell apart looking at a building and building it.
 
 ## 1.30.0 – 2027-01-01
 
