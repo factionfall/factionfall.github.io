@@ -250,7 +250,7 @@ export const en = {
   "map.bathhouse": "The bathhouse",
   "map.hunting-ground": "The hunting ground",
   "map.dormitory": "The dormitory",
-  "map.fishing-pier": "The fishing pier",
+  "map.fishing-pond": "The fishing pond",
   "map.soup-kitchen": "The field kitchen",
   "map.toy-shop": "The toy shop",
   "map.goat-farm": "The goat farm",

@@ -251,7 +251,7 @@ export const de = {
   "map.bathhouse": "Das Badehaus",
   "map.hunting-ground": "Die Jagdgründe",
   "map.dormitory": "Der Schlafsaal",
-  "map.fishing-pier": "Der Angelsteg",
+  "map.fishing-pond": "Der Angelteich",
   "map.soup-kitchen": "Die Feldküche",
   "map.toy-shop": "Der Spielzeugladen",
   "map.goat-farm": "Der Ziegenhof",

@@ -903,8 +903,8 @@ export const boards = [
   },
   // Who stands in one line with a rod, and what lies between?
   {
-    id: "fishing-pier",
-    ...{ columns: 14, rows: 10, ground: "planks" },
+    id: "fishing-pond",
+    ...{ columns: 14, rows: 10, ground: "moss" },
     features: [
       { obstacle: "fishing-rod", count: [2, 2], columns: [3, 5] },
       { terrain: "deep-water", count: [1, 1], size: [2, 3], columns: [5, 6] },
@@ -1733,7 +1733,7 @@ export const ladder = {
       "bathhouse",
       "hunting-ground",
       "dormitory",
-      "fishing-pier",
+      "fishing-pond",
       "soup-kitchen",
       "dungeon",
       "moor",
@@ -1872,7 +1872,7 @@ export const ladder = {
           "bathhouse",
           "hunting-ground",
           "dormitory",
-          "fishing-pier",
+          "fishing-pond",
           "soup-kitchen",
           "portals",
           "rapids",
@@ -2039,7 +2039,7 @@ export const ladder = {
         "bathhouse",
         "hunting-ground",
         "dormitory",
-        "fishing-pier",
+        "fishing-pond",
         "soup-kitchen",
         "columns",
         "heights",
