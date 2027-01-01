@@ -10,6 +10,7 @@ import { finer } from "./finery.ts";
 import { flying } from "./flying.ts";
 import { fusedLooks } from "./fused.ts";
 import { moods } from "./moods.ts";
+import { chilli, rod } from "./outing.ts";
 import {
   BASH,
   BLUE,
@@ -1385,6 +1386,8 @@ export const models: ModelsLook = {
     ...{ scapegoat: goat(false), "scapegoat-cross": goat(true) },
     ...{ "cake-stand": cakes(3), "cake-stand-two": cakes(2), "cake-stand-one": cakes(1) },
     ...{ "cake-stand-empty": cakes(0), "wash-tub": tub, "boomerang-rack": rack },
+    ...{ "fishing-rod": rod(0), "fishing-rod-worn": rod(1), "fishing-rod-snapped": rod(2) },
+    ...{ "chilli-pot": chilli(2), "chilli-pot-low": chilli(1), "chilli-pot-empty": chilli(0) },
     ...{ "camp-bed": bed(0), "camp-bed-rumpled": bed(1), "camp-bed-broken": bed(2) },
     ...{ totem: totem(null), "totem-left": totem("attacker"), "totem-right": totem("defender") },
     // Two halves that belong together and stand the wrong way round: one is teal below, the other above

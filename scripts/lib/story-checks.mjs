@@ -457,6 +457,8 @@ function checkObstacle(
     spills,
     loops,
     naps,
+    reels,
+    spices,
   },
   { terrain, resources, units, factions, obstacles },
 ) {
@@ -498,6 +500,9 @@ function checkObstacle(
     "loops.side": loops?.side ?? 1,
     "loops.attack": loops?.attack ?? 1,
     "naps.heals": naps?.heals ?? 1,
+    "reels.reach": reels?.reach ?? 1,
+    "spices.attacks": spices?.attacks ?? 1,
+    "spices.harm": spices?.harm ?? 1,
     ...poison,
     ...values,
   })) {
@@ -681,6 +686,9 @@ function checkObstacle(
     problems.push(`${at}: unknown obstacle "${punches.leaves}"`);
   if (pelts && !obstacles.some((one) => one.id === pelts.leaves))
     problems.push(`${at}: unknown obstacle "${pelts.leaves}"`);
+  for (const { leaves } of [reels, spices].filter((one) => one))
+    if (leaves === id || !obstacles.some((one) => one.id === leaves))
+      problems.push(`${at}: leaves "${leaves}", which is no other obstacle`);
   if (naps && (naps.leaves === id || !obstacles.some((one) => one.id === naps.leaves)))
     problems.push(`${at}: leaves "${naps.leaves}", which is no other obstacle`);
   if (spills) {
@@ -2305,6 +2313,8 @@ const heardIn = ({ obstacles = [] }) =>
         "spills",
         "loops",
         "naps",
+        "reels",
+        "spices",
       ].some((use) => one[use]),
     )
     .map(({ id }) => id);

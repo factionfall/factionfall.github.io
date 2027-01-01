@@ -51,6 +51,8 @@ export function obstacleFacts(story: StoryPack, id: string, freed: string | null
     spills,
     loops,
     naps,
+    reels,
+    spices,
   } = obstacleDef(story, id);
   const nameOf = (terrain: string) => storyText(story.texts, `terrain.${terrain}`);
   const known = [
@@ -69,6 +71,8 @@ export function obstacleFacts(story: StoryPack, id: string, freed: string | null
     ...(spills ? [t("obstacle.spills", { hexes: spills.reach, terrain: nameOf(spills.to) })] : []),
     ...(loops ? [t("obstacle.loops", { hexes: loops.side, attack: loops.attack })] : []),
     ...(naps ? [t("obstacle.naps", { heals: naps.heals })] : []),
+    ...(reels ? [t("obstacle.reels", { hexes: reels.reach })] : []),
+    ...(spices ? [t("obstacle.spices", { attacks: spices.attacks, harm: spices.harm })] : []),
     ...(spares ? [t(spares.butts ? "obstacle.butts" : "obstacle.spares", { hexes: spares.butts ?? 0 })] : []),
     ...(snaps ? [t("obstacle.snaps", { harm: snaps.harm })] : []),
     ...(digests !== undefined

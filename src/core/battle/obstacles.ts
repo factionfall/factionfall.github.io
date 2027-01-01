@@ -25,9 +25,11 @@ import { nap } from "./nap.ts";
 import { pelt } from "./pelt.ts";
 import { prick } from "./prick.ts";
 import { punch } from "./punch.ts";
+import { reel } from "./reel.ts";
 import { ride } from "./ride.ts";
 import { claim } from "./serve.ts";
 import { moveAlong, wayFrom } from "./shove.ts";
+import { spice } from "./spice.ts";
 import { spill } from "./spill.ts";
 import { spin } from "./spin.ts";
 import { type BattleState, heightAt, isStanding, type Squad } from "./state.ts";
@@ -83,6 +85,8 @@ export function hitObstacle(
     spills,
     loops,
     naps,
+    reels,
+    spices,
   } = def;
   const away = distance(squad.hex, hex);
   if (lever) return away === 1 ? pullLever(rules, battle, squad, { obstacle: id, hex, lever }) : "outOfRange";
@@ -111,6 +115,8 @@ export function hitObstacle(
   if (loops)
     return away === 1 ? loop(rules, battle, squad, { obstacle: id, hex, loops }, luck) : "outOfRange";
   if (naps) return away === 1 ? nap(rules, battle, squad, { obstacle: id, hex, naps }) : "outOfRange";
+  if (reels) return away === 1 ? reel(rules, battle, squad, { obstacle: id, hex, reels }) : "outOfRange";
+  if (spices) return away === 1 ? spice(battle, squad, { obstacle: id, hex, spices }) : "outOfRange";
   if (carried) return away === 1 ? takeUp(battle, squad, { obstacle: id, hex }) : "outOfRange";
   if (yields)
     return away === 1 ? hew(battle, squad, { obstacle: id, hex, leaves: yields.leaves }) : "outOfRange";

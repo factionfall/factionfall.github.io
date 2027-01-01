@@ -179,6 +179,14 @@ export const obstacles = [
   { id: "camp-bed", naps: { heals: 14, leaves: "camp-bed-rumpled" } },
   { id: "camp-bed-rumpled", naps: { heals: 14, leaves: "camp-bed-broken" } },
   { id: "camp-bed-broken" },
+  // It fetches one archer, or drops one knight into whatever lies between. Two casts, for both sides
+  { id: "fishing-rod", reels: { reach: 6, leaves: "fishing-rod-worn" } },
+  { id: "fishing-rod-worn", reels: { reach: 6, leaves: "fishing-rod-snapped" } },
+  { id: "fishing-rod-snapped" },
+  // Three times five past any armour for one turn: a lot against iron, little against whoever falls with one blow anyway
+  { id: "chilli-pot", spices: { attacks: 3, harm: 5, leaves: "chilli-pot-low" } },
+  { id: "chilli-pot-low", spices: { attacks: 3, harm: 5, leaves: "chilli-pot-empty" } },
+  { id: "chilli-pot-empty" },
   { id: "wall", shelter: 50 },
   // All that is made of wood burns down, and whoever stands beside it has to leave
   { id: "palisade", shelter: 50, burns: { harm: 5, rounds: 1 } },

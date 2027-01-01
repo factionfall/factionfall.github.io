@@ -154,7 +154,7 @@ export function showSquad(stage: Stage, event: BattleEvent): void {
     case "squadWarded":
     case "squadRobbed":
     case "squadStunned":
-      if (events[0]?.type === "bedUsed") break;
+      if (events[0]?.type === "bedUsed" || events[0]?.type === "potTasted") break;
       area.push(hexOf(before, event.target));
       if (events[0]?.type === "cakeThrown") {
         suffer(event.target);

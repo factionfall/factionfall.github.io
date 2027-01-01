@@ -2,6 +2,7 @@
 import type { FlyingDef, ThingDef } from "../../../src/story/model.ts";
 import { emptyRack, flyingBoomerang } from "./drowsy.ts";
 import { limb, tube } from "./forms.ts";
+import { hook, rod } from "./outing.ts";
 import { flyingCake } from "./slapstick.ts";
 import { glove } from "./toys.ts";
 
@@ -33,5 +34,9 @@ export const flying: Readonly<Record<string, FlyingDef>> = {
   "boomerang-rack": { thing: flyingBoomerang, spins: 7, bare: emptyRack },
   ...{ "cake-stand": cake, "cake-stand-two": cake, "cake-stand-one": cake },
   ...{ "jack-box": fist, "jack-box-last": fist },
+  ...{
+    "fishing-rod": { thing: hook, bare: rod(0, false) },
+    "fishing-rod-worn": { thing: hook, bare: rod(1, false) },
+  },
   ...{ ballista: { thing: bolt }, "ballista-last": { thing: bolt } },
 };

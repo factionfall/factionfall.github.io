@@ -505,6 +505,10 @@ export const en = {
     "Boomerangs: whoever stands beside one can throw it instead of attacking. It flies a triangle, clockwise, hits everybody on its way, friend and foe, and comes back. Whoever stands in the middle of the triangle is safe.",
   "ladder.naps":
     "Camp beds: whoever stands beside one hurt can lie down instead of attacking. That heals a lot, but they sleep through their next turn.",
+  "ladder.reels":
+    "Fishing rods: whoever stands beside one can cast it over the rod instead of attacking. The first one in a straight line behind it is on the hook and is pulled up to the rod, friend or foe.",
+  "ladder.spices":
+    "Chilli pots: whoever stands beside one can eat from it instead of attacking. Their next attacks burn, and armour does not help against that.",
   "ladder.swaps":
     "Trading stones: whoever stands beside one can trade places with the first one who stands in a straight line behind it instead of attacking, friend or foe.",
   "ladder.fuse":
@@ -830,6 +834,10 @@ export const en = {
     "Next to you: {obstacle}. Tap it to throw the boomerang instead of attacking: it flies a triangle, {hexes} hexes each side, and hits everybody on its way (attack {attack}), friend and foe.",
   "battle.nap":
     "Next to you: {obstacle}. If you are hurt, tap it to lie down instead of attacking: {heals} health back, but you sleep through your next turn.",
+  "battle.reel":
+    "Next to you: {obstacle}. Tap it to cast it instead of attacking: the first one in a straight line behind it, up to {hexes} hexes away, is pulled up to the rod. Whoever defends holds on.",
+  "battle.spice":
+    "Next to you: {obstacle}. Tap it to eat from it instead of attacking: your next {attacks} attacks burn and do {harm} more damage, past armour.",
   "battle.goat":
     "Next to you: {obstacle}. The next blow or shot at you hits the goat. It is no help against explosions.",
   "battle.goatCross":
@@ -1117,6 +1125,10 @@ export const en = {
     "Throw it from beside instead of attacking: the boomerang flies over the rack, {hexes} hexes straight on, then back along two more sides, clockwise. It hits everybody on its way (attack {attack}), friend and foe, but nobody in the middle. Whatever is in its way stops it",
   "obstacle.naps":
     "Lie down from beside instead of attacking, if you are hurt: heals {heals} health, but the next turn is slept through. Whoever has only just missed a turn is not tired yet",
+  "obstacle.reels":
+    "Cast it from beside instead of attacking: the first one in a straight line behind it, up to {hexes} hexes away, is pulled up to it, friend or foe, even over holes, into which they then fall. Whoever defends holds on",
+  "obstacle.spices":
+    "Eat from it from beside instead of attacking: the next {attacks} attacks burn and do {harm} more damage, past armour",
   "obstacle.spares":
     "Blows and shots at somebody beside it hit the goat instead, friend or foe. It puts up with one of them, and then it is cross. It does not keep off explosions or poison",
   "obstacle.butts":
@@ -1316,6 +1328,8 @@ export const en = {
   "event.tubSpilled": "{squad} tips over: {obstacle}",
   "event.boomerangThrown": "{squad} throws ({obstacle}), and it comes back",
   "event.bedUsed": "{squad} lies down ({obstacle})",
+  "event.hookCast": "{squad} casts the line ({obstacle})",
+  "event.potTasted": "{squad} takes a spoonful ({obstacle}), and it was too much",
   "event.hitSpared": "{obstacle} takes it for {squad}",
   "event.goatLeft": "{obstacle} has had enough of {squad} and runs off",
   "event.dollPricked": "{squad} pricks: {obstacle}, and {target} feels it",

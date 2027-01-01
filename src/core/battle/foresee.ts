@@ -129,6 +129,8 @@ function keyOf(event: BattleEvent): string {
     case "tubSpilled":
     case "boomerangThrown":
     case "bedUsed":
+    case "hookCast":
+    case "potTasted":
       return `${event.type} ${hexKey(event.hex)}`;
     case "snowSlid":
       return `${event.type} ${event.changed[0] ? hexKey(event.changed[0].hex) : ""}`;

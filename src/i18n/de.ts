@@ -517,6 +517,10 @@ export const de = {
     "Bumerangs: Wer daneben steht, kann statt eines Angriffs einen werfen. Er fliegt ein Dreieck im Uhrzeigersinn, trifft alle auf seiner Bahn, Freund und Feind, und kommt zurück. Wer mitten im Dreieck steht, dem passiert nichts.",
   "ladder.naps":
     "Feldbetten: Wer verletzt daneben steht, kann sich statt eines Angriffs hinlegen. Das heilt viel, aber den nächsten Zug verschläft er.",
+  "ladder.reels":
+    "Angeln: Wer daneben steht, kann sie statt eines Angriffs darüber auswerfen. Der Erste in gerader Linie dahinter hängt am Haken und wird bis an die Angel gezogen, Freund oder Feind.",
+  "ladder.spices":
+    "Chilitöpfe: Wer daneben steht, kann statt eines Angriffs daraus essen. Danach brennen die nächsten Angriffe, und Rüstung hilft nicht dagegen.",
   "ladder.swaps":
     "Tauschsteine: Wer daneben steht, kann statt eines Angriffs den Platz mit dem Ersten tauschen, der in gerader Linie dahinter steht, Freund oder Feind.",
   "ladder.fuse":
@@ -842,6 +846,10 @@ export const de = {
     "Neben dir: {obstacle}. Antippen, um statt eines Angriffs den Bumerang zu werfen: Er fliegt ein Dreieck, {hexes} Hex je Seite, und trifft alle auf seiner Bahn (Angriff {attack}), Freund und Feind.",
   "battle.nap":
     "Neben dir: {obstacle}. Bist du verletzt, tippe es an, um dich statt eines Angriffs hinzulegen: {heals} Leben zurück, aber du verschläfst deinen nächsten Zug.",
+  "battle.reel":
+    "Neben dir: {obstacle}. Antippen, um sie statt eines Angriffs auszuwerfen: Der Erste in gerader Linie dahinter, höchstens {hexes} Hex weit, wird bis an die Angel gezogen. Wer sich verteidigt, hält sich fest.",
+  "battle.spice":
+    "Neben dir: {obstacle}. Antippen, um statt eines Angriffs daraus zu essen: Deine nächsten {attacks} Angriffe brennen und schaden um {harm} mehr, an der Rüstung vorbei.",
   "battle.goat":
     "Neben dir: {obstacle}. Der nächste Hieb oder Schuss auf dich trifft die Ziege. Gegen Explosionen hilft sie nicht.",
   "battle.goatCross":
@@ -1139,6 +1147,10 @@ export const de = {
     "Werfen von nebenan, statt anzugreifen: Der Bumerang fliegt darüber hinweg, {hexes} Hex geradeaus, dann im Uhrzeigersinn zwei weitere Seiten zurück. Er trifft alle auf der Bahn (Angriff {attack}), Freund und Feind, aber niemanden in der Mitte. Was im Weg steht, hält ihn auf",
   "obstacle.naps":
     "Hinlegen von nebenan, statt anzugreifen, wenn man verletzt ist: heilt {heals} Leben, aber der nächste Zug wird verschlafen. Wer gerade erst ausgesetzt hat, ist noch nicht wieder müde",
+  "obstacle.reels":
+    "Auswerfen von nebenan, statt anzugreifen: Der Erste in gerader Linie dahinter, höchstens {hexes} Hex weit, wird herangezogen, Freund oder Feind, auch über Löcher hinweg, in die er dann fällt. Wer sich verteidigt, hält sich fest",
+  "obstacle.spices":
+    "Davon essen von nebenan, statt anzugreifen: Die nächsten {attacks} Angriffe brennen und schaden um {harm} mehr, an der Rüstung vorbei",
   "obstacle.spares":
     "Hiebe und Schüsse auf jemanden daneben treffen die Ziege statt ihn, Freund oder Feind. Einen steckt sie so weg, danach ist sie verärgert. Explosionen und Gift hält sie nicht ab",
   "obstacle.butts":
@@ -1340,6 +1352,8 @@ export const de = {
   "event.tubSpilled": "{squad} kippt um: {obstacle}",
   "event.boomerangThrown": "{squad} wirft ({obstacle}), und er kommt zurück",
   "event.bedUsed": "{squad} legt sich hin ({obstacle})",
+  "event.hookCast": "{squad} wirft die Angel aus ({obstacle})",
+  "event.potTasted": "{squad} nimmt einen Löffel ({obstacle}), und der war zu groß",
   "event.hitSpared": "{obstacle} steckt es für {squad} ein",
   "event.goatLeft": "{obstacle} hat genug von {squad} und läuft davon",
   "event.dollPricked": "{squad} sticht zu ({obstacle}), und {target} spürt es",

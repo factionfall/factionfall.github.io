@@ -587,6 +587,26 @@ export const maps = [
       ...[0, 1, 3, 4].map((row) => ({ obstacle: "wall", column: 4, row })),
     ],
   },
+  // They shoot over the chasm, and only the rods reach them there
+  {
+    id: "drill-rod",
+    legend: { f: legend.f, x: "abyss" },
+    rows: Array.from({ length: 5 }, () => "f0 f0 f0 f0 x0 f0 f0 f0 f0"),
+    obstacles: [
+      { obstacle: "fishing-rod", column: 2, row: 1 },
+      { obstacle: "fishing-rod", column: 2, row: 3 },
+    ],
+  },
+  // Two pots, and two in iron who are slow
+  {
+    id: "drill-chilli",
+    legend: { f: legend.f },
+    rows: Array.from({ length: 5 }, () => "f0 f0 f0 f0 f0 f0 f0 f0 f0 f0"),
+    obstacles: [
+      { obstacle: "chilli-pot", column: 2, row: 1 },
+      { obstacle: "chilli-pot", column: 2, row: 3 },
+    ],
+  },
   // As close to it as the others
   {
     id: "drill-totem",
@@ -2283,5 +2303,24 @@ export const lessons = [
       faction: "orcs",
       squads: [at("orcs.brawler", 9, 1), at("orcs.brawler", 9, 3)],
     },
+  },
+  {
+    ...{ id: "gone-fishing", map: "drill-rod", practice: true },
+    attacker: {
+      faction: "orcs",
+      squads: [at("orcs.brawler", 0, 1), at("orcs.brawler", 0, 3), at("orcs.hurler", 0, 2)],
+    },
+    defender: {
+      faction: "humans",
+      squads: [at("humans.crossbow", 6, 1), at("humans.crossbow", 6, 3), at("humans.crossbow", 7, 2)],
+    },
+  },
+  {
+    ...{ id: "hot-stuff", map: "drill-chilli", practice: true },
+    attacker: {
+      faction: "orcs",
+      squads: [at("orcs.brawler", 1, 1), at("orcs.brawler", 1, 3), at("orcs.hurler", 0, 2)],
+    },
+    defender: { faction: "dwarves", squads: [at("dwarves.golem", 8, 1), at("dwarves.hammerer", 8, 3)] },
   },
 ] satisfies BattleDef[];

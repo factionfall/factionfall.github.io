@@ -212,6 +212,10 @@ export function eventText(event) {
       return `${event.squad} throws a cake from ${event.obstacle} to ${place(event.to)}`;
     case "boomerangThrown":
       return `${event.squad} throws the boomerang of ${event.obstacle} over ${event.hexes.map(place).join(" ")}`;
+    case "hookCast":
+      return `${event.squad} casts ${event.obstacle} at ${place(event.to)}`;
+    case "potTasted":
+      return `${event.squad} eats from ${event.obstacle} on ${place(event.hex)}`;
     case "bedUsed":
       return `${event.squad} lies down in ${event.obstacle} on ${place(event.hex)}`;
     case "tubSpilled":

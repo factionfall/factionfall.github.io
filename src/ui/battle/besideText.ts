@@ -36,6 +36,9 @@ const USES: readonly Line[] = [
   ({ loops }, obstacle) =>
     loops ? t("battle.loop", { obstacle, hexes: loops.side, attack: loops.attack }) : null,
   ({ naps }, obstacle) => (naps ? t("battle.nap", { obstacle, heals: naps.heals }) : null),
+  ({ reels }, obstacle) => (reels ? t("battle.reel", { obstacle, hexes: reels.reach }) : null),
+  ({ spices }, obstacle) =>
+    spices ? t("battle.spice", { obstacle, attacks: spices.attacks, harm: spices.harm }) : null,
   ({ spares }, obstacle) =>
     spares ? t(spares.butts ? "battle.goatCross" : "battle.goat", { obstacle }) : null,
   ({ swells }, obstacle) => (swells ? t("battle.swell", { obstacle }) : null),

@@ -5,6 +5,7 @@ import { cheers, does, drops, falls, getsUp, OUT, type Rest, run, stamps, unit, 
 import { circusSkits } from "./skitsCircus.ts";
 import { drowsySkits } from "./skitsDrowsy.ts";
 import { moreSkits } from "./skitsMore.ts";
+import { outingSkits } from "./skitsOuting.ts";
 import { slapstickSkits } from "./skitsSlapstick.ts";
 import { thingSkits } from "./skitsThings.ts";
 import { toySkits } from "./skitsToys.ts";
@@ -340,5 +341,6 @@ export const skits: SkitsLook = {
     ...toySkits,
     ...slapstickSkits,
     ...drowsySkits,
+    ...outingSkits,
   ],
 };

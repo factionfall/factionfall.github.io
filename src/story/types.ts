@@ -318,6 +318,11 @@ export type ObstacleDef = {
   readonly loops?: { readonly side: number; readonly attack: number };
   // A bed: whoever stands next to it hurt can lie down: it heals them by `heals`, and they lose their next turn. `leaves`: as for `fires`
   readonly naps?: { readonly heals: number; readonly leaves: string };
+  // A fishing rod: whoever stands next to it can cast it over the rod. The first one in the next `reach` hexes, friend or foe, is pulled
+  // straight up to it, over whatever lies there, unless they defend or are `steady`. `leaves`: as for `fires`
+  readonly reels?: { readonly reach: number; readonly leaves: string };
+  // Something hot to eat: for the next `attacks` of whoever takes it, each blow does `harm` more, past armour. `leaves`: as for `fires`
+  readonly spices?: { readonly attacks: number; readonly harm: number; readonly leaves: string };
 };
 
 // By resource id, integers

@@ -182,6 +182,41 @@ export const MADE = {
       return (1.5 * wind * turns ** 2 + 0.22 * hum(150 + 90 * near) * turns) * near * ends;
     });
   },
+  /** A line that whips through the air, a plop, and the reel winds in. */
+  cast(seed) {
+    const [air, low, lower, plop, click] = [noise(seed), below(), below(), tone(), tone()];
+    return made(1.3, (time) => {
+      const whips = time < 0.28 ? Math.sin((Math.PI * time) / 0.28) ** 2 : 0;
+      const sample = air();
+      const swish = (low(sample, 900 + 3800 * whips) - lower(sample, 500)) * whips;
+      const fallen = Math.max(0, time - 0.36);
+      const drop = plop(340 + 900 * Math.min(1, fallen / 0.07)) * rises(fallen, 0.004) * fades(fallen, 0.05);
+      const winding = Math.max(0, time - 0.55);
+      // Slower towards the end: something heavy is on it
+      const teeth = Math.max(0, Math.sin(2 * Math.PI * (30 - 14 * winding) * winding)) ** 12;
+      const ratchet = click(2100) * teeth * rises(winding, 0.02) * Math.min(1, Math.max(0, 1.3 - time) * 6);
+      return 1.3 * swish + 0.8 * drop + 0.3 * ratchet;
+    });
+  },
+  /** A spoonful, a moment of nothing, and then a kettle. */
+  gulp(seed) {
+    const [air, low, throat, kettle, hiss] = [noise(seed), below(), tone(), tone(), below()];
+    const base = 1250 + (seed % 4) * 60;
+    return made(1.5, (time) => {
+      const swallow = throat(300 - 170 * Math.min(1, time / 0.12)) * rises(time, 0.01) * fades(time, 0.06);
+      const since = Math.max(0, time - 0.5);
+      const climbs = Math.min(1, since / 0.6);
+      const ends = Math.min(1, Math.max(0, 1.5 - time) * 8);
+      const whistle = kettle(base + 1100 * climbs + 30 * Math.sin(2 * Math.PI * 11 * time));
+      const sample = air();
+      const steam = sample - hiss(sample, 2600);
+      return (
+        1.1 * swallow +
+        0.25 * low(sample, 700) * fades(time, 0.05) +
+        (0.3 * whistle * climbs + 0.35 * steam * climbs ** 2) * ends
+      );
+    });
+  },
   /** In with a rattle, out with a whistle. */
   nap(seed) {
     const [air, low, rattle, throat, whistle] = [noise(seed), below(), below(), tone(), tone()];

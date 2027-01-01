@@ -901,6 +901,27 @@ export const boards = [
       { terrain: "rubble", count: [1, 1], size: [2, 3], columns: [4, 6] },
     ],
   },
+  // Who stands in one line with a rod, and what lies between?
+  {
+    id: "fishing-pier",
+    ...{ columns: 14, rows: 10, ground: "planks" },
+    features: [
+      { obstacle: "fishing-rod", count: [2, 2], columns: [3, 5] },
+      { terrain: "deep-water", count: [1, 1], size: [2, 3], columns: [5, 6] },
+      { terrain: "shallows", count: [1, 2], size: [2, 3], columns: [4, 6] },
+      { obstacle: "crates", count: [1, 1], columns: [3, 6] },
+    ],
+  },
+  // Eat first, or be there first?
+  {
+    id: "soup-kitchen",
+    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    features: [
+      { obstacle: "chilli-pot", count: [2, 2], columns: [3, 5] },
+      { obstacle: "crates", count: [1, 1], columns: [3, 6] },
+      { terrain: "rubble", count: [1, 2], size: [2, 3], columns: [4, 6] },
+    ],
+  },
   // Win it first, then keep the others away from it
   {
     id: "totem-vale",
@@ -1216,6 +1237,8 @@ export const ladder = {
     { id: "spring-cleaning", features: [{ obstacle: "wash-tub", count: [1, 2], columns: [3, 6] }] },
     { id: "many-happy-returns", features: [{ obstacle: "boomerang-rack", count: [1, 1], columns: [4, 6] }] },
     { id: "siesta", features: [{ obstacle: "camp-bed", count: [1, 1], columns: [3, 5] }] },
+    { id: "catch-of-the-day", features: [{ obstacle: "fishing-rod", count: [1, 1], columns: [3, 6] }] },
+    { id: "extra-hot", features: [{ obstacle: "chilli-pot", count: [1, 1], columns: [3, 5] }] },
     // Everybody comes hurt, and there is something to be done about it everywhere
     {
       ...{ id: "field-hospital", wounds: 25 },
@@ -1598,6 +1621,17 @@ export const ladder = {
         roles: [GUARD, GUARD, FIGHTER, SHOOTER, CHAMPION, CASTER, FIGHTER],
         features: [{ obstacle: "camp-bed", count: [1, 2], columns: [5, 6] }],
       },
+      // Their rods are for whoever stands at the back, their pots for whoever wears iron
+      {
+        id: "anglers",
+        roles: [GUARD, FIGHTER, GUARD, SKIRMISHER, FIGHTER, CHAMPION, CASTER],
+        features: [{ obstacle: "fishing-rod", count: [1, 2], columns: [5, 6] }],
+      },
+      {
+        id: "chilli-cooks",
+        roles: [GUARD, FIGHTER, FIGHTER, SHOOTER, SKIRMISHER, CHAMPION, CASTER],
+        features: [{ obstacle: "chilli-pot", count: [1, 1], columns: [5, 6] }],
+      },
       // Whatever somebody has built up, now they have to find its weakness
       { id: "mirror", roles: [FIGHTER, SHOOTER, GUARD, CASTER, CHAMPION], mirror: true },
       // Two that come with more or with fewer than usual
@@ -1699,6 +1733,8 @@ export const ladder = {
       "bathhouse",
       "hunting-ground",
       "dormitory",
+      "fishing-pier",
+      "soup-kitchen",
       "dungeon",
       "moor",
       "arsenal",
@@ -1836,6 +1872,8 @@ export const ladder = {
           "bathhouse",
           "hunting-ground",
           "dormitory",
+          "fishing-pier",
+          "soup-kitchen",
           "portals",
           "rapids",
           "clockwork",
@@ -2001,6 +2039,8 @@ export const ladder = {
         "bathhouse",
         "hunting-ground",
         "dormitory",
+        "fishing-pier",
+        "soup-kitchen",
         "columns",
         "heights",
         "throne-court",

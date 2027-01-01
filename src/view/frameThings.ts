@@ -97,6 +97,28 @@ export function showThing(stage: Stage, event: BattleEvent): void {
       stage.shot = along([from, ...event.hexes.map(placeOf), from], time);
       break;
     }
+    case "hookCast": {
+      // Out it goes, and whoever is on it comes back with the next beat
+      const from = placeOf(event.hex);
+      area.push(event.to);
+      acts.set(event.squad, { clip: "cast", time, towards: from });
+      const way = between(from, placeOf(event.to), Math.min(1, time / IMPACT));
+      stage.shot = {
+        ...way,
+        height: way.height + ARC * (1 - Math.min(1, time / IMPACT)) * Math.min(1, time / IMPACT),
+      };
+      break;
+    }
+    case "potTasted":
+      area.push(event.hex);
+      // One moment of silence, then it gets to them
+      acts.set(
+        event.squad,
+        landed
+          ? { clip: "hurt", time: since, towards: null }
+          : { clip: "kick", time, towards: placeOf(event.hex) },
+      );
+      break;
     case "bedUsed":
       area.push(event.hex);
       // Flat on their back

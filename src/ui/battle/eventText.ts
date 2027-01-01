@@ -67,6 +67,10 @@ export function eventText(
       return t("event.cakeThrown", { squad: name(event.squad), obstacle: obstacle(event.obstacle) });
     case "boomerangThrown":
       return t("event.boomerangThrown", { squad: name(event.squad), obstacle: obstacle(event.obstacle) });
+    case "hookCast":
+      return t("event.hookCast", { squad: name(event.squad), obstacle: obstacle(event.obstacle) });
+    case "potTasted":
+      return t("event.potTasted", { squad: name(event.squad), obstacle: obstacle(event.obstacle) });
     case "bedUsed":
       return t("event.bedUsed", { squad: name(event.squad), obstacle: obstacle(event.obstacle) });
     case "tubSpilled":

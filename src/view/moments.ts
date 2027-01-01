@@ -168,6 +168,13 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
         add("strike", IMPACT, null, hex);
       add("block", 0.97, null, event.hex);
       return;
+    case "hookCast":
+      add("kick", 0, event.squad, event.hex);
+      add("cast", 0.05, null, event.hex, undefined, event.obstacle);
+      return;
+    case "potTasted":
+      add("cast", 0.1, null, event.hex, undefined, event.obstacle);
+      return;
     case "bedUsed":
       add("cast", 0.1, null, event.hex, undefined, event.obstacle);
       return;

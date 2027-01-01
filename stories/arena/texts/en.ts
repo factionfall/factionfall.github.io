@@ -117,6 +117,12 @@ export const en = {
   "obstacle.camp-bed": "Camp bed",
   "obstacle.camp-bed-rumpled": "Camp bed (rumpled)",
   "obstacle.camp-bed-broken": "Worn-out camp bed",
+  "obstacle.fishing-rod": "Fishing rod",
+  "obstacle.fishing-rod-worn": "Fishing rod (good for one more)",
+  "obstacle.fishing-rod-snapped": "Snapped fishing rod",
+  "obstacle.chilli-pot": "Chilli pot",
+  "obstacle.chilli-pot-low": "Chilli pot (one spoonful left)",
+  "obstacle.chilli-pot-empty": "Empty chilli pot",
   "obstacle.scapegoat": "Scapegoat",
   "obstacle.scapegoat-cross": "Cross scapegoat",
   "obstacle.totem": "Totem",
@@ -244,6 +250,8 @@ export const en = {
   "map.bathhouse": "The bathhouse",
   "map.hunting-ground": "The hunting ground",
   "map.dormitory": "The dormitory",
+  "map.fishing-pier": "The fishing pier",
+  "map.soup-kitchen": "The field kitchen",
   "map.toy-shop": "The toy shop",
   "map.goat-farm": "The goat farm",
   "map.totem-vale": "The vale of totems",
@@ -344,6 +352,8 @@ export const en = {
   "map.drill-tub": "On bath day",
   "map.drill-boomerang": "On the practice meadow",
   "map.drill-bed": "Behind the gate",
+  "map.drill-rod": "At the gorge",
+  "map.drill-chilli": "Before lunch",
   "map.drill-jack": "In front of the chasm",
   "map.drill-goat": "On the goats' pasture",
   "map.drill-totem": "The pole in the middle",
@@ -463,6 +473,12 @@ export const en = {
   "battle.feeding-time": "Feeding time",
   "battle.feeding-time.lesson":
     "A snapjaw bites the first one who stops beside it, friend or foe, and then chews until the next round ends. So keep away from it, wait for the humans, and let your bashers push them next to it.",
+  "battle.gone-fishing": "Gone fishing",
+  "battle.gone-fishing.lesson":
+    "Three who shoot stand behind a gorge, and none of you can get across. But you have fishing rods: stand beside one so that one of them is in a straight line behind it, and tap it. Whoever is on the hook is pulled in, and what lies between is their problem. Each rod holds twice.",
+  "battle.hot-stuff": "Hot stuff",
+  "battle.hot-stuff.lesson":
+    "A golem and a hammer dwarf, and almost everything bounces off their armour. They are slow, so eat something first: stand beside a chilli pot and tap it. Your next three attacks burn, and no armour helps against that. There are two helpings in each pot.",
   "battle.what-goes-around": "What goes around",
   "battle.what-goes-around.lesson":
     "Three who shoot stand close together. Stand beside the boomerang rack and tap it: the boomerang flies over the rack, three hexes straight on, turns right twice and comes back. It hits everybody on this triangle, your own people too, but nobody in the middle. The side you throw from decides where it flies.",
@@ -886,6 +902,11 @@ export const en = {
   "map.riddle-around-the-corner-place": "Around the corner",
   "map.riddle-flying-visit-place": "Flying visit",
   "map.riddle-scenic-flight-place": "Scenic flight",
+  "map.riddle-small-fry-place": "Small fry",
+  "map.riddle-off-the-hook-place": "Off the hook",
+  "map.riddle-big-fish-place": "A big fish",
+  "map.riddle-ice-fishing-place": "Ice fishing",
+  "map.riddle-hook-line-place": "Hook, line and sinker",
   "map.riddle-handle-with-care-place": "Handle with care",
   "map.riddle-left-right-place": "Left, right",
   "map.riddle-do-not-open-place": "Please do not open",
@@ -1072,6 +1093,19 @@ export const en = {
   "battle.riddle-scenic-flight": "Scenic flight",
   "battle.riddle-scenic-flight.lesson":
     "One keg, one boomerang, and three of the dead with plenty of time. First the loud one, then the quiet one?",
+  "battle.riddle-small-fry": "Small fry",
+  "battle.riddle-small-fry.lesson": "Two rods, two orcs. Only one of them will bite.",
+  "battle.riddle-off-the-hook": "Off the hook",
+  "battle.riddle-off-the-hook.lesson":
+    "Three elves at the edge of the chasm. A push is enough for two of them, the third is too far away.",
+  "battle.riddle-big-fish": "A big fish",
+  "battle.riddle-big-fish.lesson":
+    "The rod is a long way ahead. Not all of you can get there in time on foot.",
+  "battle.riddle-ice-fishing": "Ice fishing",
+  "battle.riddle-ice-fishing.lesson":
+    "Two of the humans are almost beaten. The crossbowman is not, but he stands beside a hole.",
+  "battle.riddle-hook-line": "Hook, line and sinker",
+  "battle.riddle-hook-line.lesson": "The reaper stands at the far end and feels safe.",
   "battle.riddle-handle-with-care": "Handle with care",
   "battle.riddle-handle-with-care.lesson":
     "One of the demons can take almost anything. But they stand right in front of a box, and behind them the ground ends.",
@@ -1217,6 +1251,12 @@ export const en = {
   "doctrine.gardeners": "Gardeners",
   "doctrine.gardeners.info":
     "Snapjaws stand in front of them and bite whoever stops beside them. Pass them in one go, or feed them a gardener.",
+  "doctrine.anglers": "Anglers",
+  "doctrine.anglers.info":
+    "Fishing rods are in front of them. Whoever stands in a straight line behind one is on the hook and ends up right among them. Keep whoever shoots out of the lines, or defend: then you hold on.",
+  "doctrine.chilli-cooks": "Chilli cooks",
+  "doctrine.chilli-cooks.info":
+    "They eat first and strike afterwards, and that burns through any armour. Be at the pot before them, or attack while they are still chewing.",
   "doctrine.boomerang-throwers": "Boomerang throwers",
   "doctrine.boomerang-throwers.info":
     "Boomerang racks are in front of them. Every throw hits everybody on a triangle. Do not stand close together, or stand in the middle: nothing happens to you there.",
@@ -1412,6 +1452,12 @@ export const en = {
   "law.green-thumb": "Green thumb",
   "law.green-thumb.info":
     "Snapjaws grow on every battlefield. They bite whoever stops beside them, and are full for a while afterwards.",
+  "law.catch-of-the-day": "Catch of the day",
+  "law.catch-of-the-day.info":
+    "There are fishing rods on every battlefield. Whoever stands in the line behind one is pulled in.",
+  "law.extra-hot": "Extra hot",
+  "law.extra-hot.info":
+    "There are chilli pots on every battlefield. Whoever eats from one burns with their next three attacks.",
   "law.many-happy-returns": "Many happy returns",
   "law.many-happy-returns.info":
     "There are boomerang racks on every battlefield. A throw hits everybody on a triangle, friend and foe.",

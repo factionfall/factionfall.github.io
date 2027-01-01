@@ -92,10 +92,12 @@ export function previewMarks(battle: BattleState, foreseen: readonly Foreseen[])
         break;
       case "plantSnapped":
       case "bedUsed":
+      case "potTasted":
       case "hitSpared":
         area.push(event.hex);
         break;
       case "glovePunched":
+      case "hookCast":
       case "cakeThrown":
         area.push(event.to);
         break;

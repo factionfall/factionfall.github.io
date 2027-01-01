@@ -955,6 +955,16 @@ export const puzzleMaps = [
     ...grounds.edge,
     obstacles: [obstacle("boomerang-rack", 4, 1), obstacle("barrel", 4, 3)],
   },
+  // Rods: who stands in one line with them, and what lies between? None with pots: what burns next turn is too late
+  {
+    id: "riddle-small-fry-place",
+    ...grounds.edge,
+    obstacles: [obstacle("fishing-rod", 2, 3), obstacle("fishing-rod-worn", 2, 4)],
+  },
+  { id: "riddle-off-the-hook-place", ...grounds.edge, obstacles: [obstacle("fishing-rod", 3, 2)] },
+  { id: "riddle-big-fish-place", ...grounds.edge, obstacles: [obstacle("fishing-rod", 4, 2)] },
+  { id: "riddle-ice-fishing-place", ...grounds.piste, obstacles: [obstacle("fishing-rod", 4, 5)] },
+  { id: "riddle-hook-line-place", ...grounds.edge, obstacles: [obstacle("fishing-rod", 2, 4)] },
 ] satisfies MapDef[];
 
 export const puzzles = [
@@ -2481,5 +2491,66 @@ export const puzzles = [
       ],
     },
     defender: { faction: "orcs", squads: [hurt("orcs.brawler", 7, 1, 16), hurt("orcs.berserker", 6, 0, 13)] },
+  },
+  {
+    ...{ id: "riddle-small-fry", map: "riddle-small-fry-place", puzzle: true },
+    attacker: { faction: "darkelves", squads: [at("darkelves.weaver", 1, 0), at("darkelves.weaver", 1, 1)] },
+    defender: { faction: "orcs", squads: [hurt("orcs.shaman", 6, 3, 20), hurt("orcs.basher", 7, 2, 6)] },
+  },
+  {
+    ...{ id: "riddle-off-the-hook", map: "riddle-off-the-hook-place", puzzle: true },
+    attacker: {
+      faction: "demons",
+      squads: [at("demons.tormentor", 1, 0), at("demons.bloodpriest", 0, 4), at("demons.horned", 1, 5)],
+    },
+    defender: {
+      faction: "darkelves",
+      squads: [
+        hurt("darkelves.witch", 7, 2, 22),
+        hurt("darkelves.nighthunter", 5, 5, 15),
+        hurt("darkelves.witch", 6, 3, 22),
+      ],
+    },
+  },
+  {
+    ...{ id: "riddle-big-fish", map: "riddle-big-fish-place", puzzle: true },
+    attacker: {
+      faction: "darkelves",
+      squads: [at("darkelves.weaver", 0, 3), at("darkelves.witch", 1, 2), at("darkelves.witch", 1, 0)],
+    },
+    defender: {
+      faction: "demons",
+      squads: [hurt("demons.bloodpriest", 7, 2, 26), hurt("demons.horned", 6, 3, 42)],
+    },
+  },
+  {
+    ...{ id: "riddle-ice-fishing", map: "riddle-ice-fishing-place", puzzle: true },
+    attacker: {
+      faction: "orcs",
+      squads: [at("orcs.brewer", 0, 1), at("orcs.basher", 1, 3), at("orcs.shaman", 3, 3)],
+    },
+    defender: {
+      faction: "humans",
+      squads: [
+        hurt("humans.grenadier", 4, 2, 8),
+        hurt("humans.crossbow", 6, 5, 20),
+        hurt("humans.champion", 7, 4, 4),
+      ],
+    },
+  },
+  {
+    ...{ id: "riddle-hook-line", map: "riddle-hook-line-place", puzzle: true },
+    attacker: {
+      faction: "darkelves",
+      squads: [at("darkelves.witch", 0, 0), at("darkelves.witch", 1, 3), at("darkelves.weaver", 0, 5)],
+    },
+    defender: {
+      faction: "necromancers",
+      squads: [
+        hurt("necromancers.reaper", 7, 4, 37),
+        hurt("necromancers.lich", 5, 2, 18),
+        hurt("necromancers.boneguard", 4, 2, 35),
+      ],
+    },
   },
 ] satisfies BattleDef[];

@@ -20,11 +20,13 @@ import { afterPelting } from "../core/battle/pelt.ts";
 import { afterPunch } from "../core/battle/punch.ts";
 import { afterDrift } from "../core/battle/raft.ts";
 import { withoutWall, withWall } from "../core/battle/raise.ts";
+import { afterCasting } from "../core/battle/reel.ts";
 import { afterReserves } from "../core/battle/reserves.ts";
 import type { Changed } from "../core/battle/rhythm.ts";
 import { afterRescue, afterSinking } from "../core/battle/sink.ts";
 import { afterDigesting } from "../core/battle/snap.ts";
 import { afterSparing } from "../core/battle/spare.ts";
+import { afterTasting } from "../core/battle/spice.ts";
 import { afterSpilling } from "../core/battle/spill.ts";
 import { afterSpin } from "../core/battle/spin.ts";
 import { afterSpouts } from "../core/battle/spout.ts";
@@ -192,6 +194,10 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
       return afterPunch(battle, event);
     case "cakeThrown":
       return afterPelting(battle, event);
+    case "hookCast":
+      return afterCasting(battle, event);
+    case "potTasted":
+      return afterTasting(battle, event);
     case "bedUsed":
       return afterBedding(battle, event);
     case "tubSpilled":

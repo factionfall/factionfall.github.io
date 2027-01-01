@@ -141,6 +141,7 @@ export const isBite = (lead: BattleEvent | undefined, next: BattleEvent | undefi
 function belongsTo(lead: BattleEvent, next: BattleEvent | undefined): boolean {
   if (next?.type === "squadRouted" || isBite(lead, next)) return true;
   if (lead.type === "bedUsed") return next?.type === "squadHealed" || next?.type === "squadStunned";
+  if (lead.type === "potTasted") return next?.type === "weaponImbued";
   if (lead.type === "cakeThrown") return next?.type === "squadStunned";
   if (lead.type === "tubSpilled") return next?.type === "groundBurnt" || next?.type === "firesOut";
   if (next?.type === "hitSpared") return lead.type === "squadHit";

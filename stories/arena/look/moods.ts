@@ -452,6 +452,20 @@ const places = {
     sky: { above: "#8094d8", side: "#d8e0ff", below: "#3c4470", strength: 120 },
     air: [pollen],
   },
+  // Early morning by the water, when they bite
+  "fishing-pier": {
+    ...{ background: "#1c3a44", haze: "#f4d8c0" },
+    sun: { colour: "#ffe4c4", from: [14, 12, 8], strength: 116 },
+    sky: { above: "#90c0d0", side: "#ffe8d8", below: "#3c5c60", strength: 118 },
+    air: [mist],
+  },
+  // Red cloth over the fires, and it smells of too much
+  "soup-kitchen": {
+    ...{ background: "#341c18", haze: "#f8b890" },
+    sun: { colour: "#ffe8c8", from: [-10, 17, 9], strength: 118 },
+    sky: { above: "#e09878", side: "#ffe8d0", below: "#684038", strength: 116 },
+    air: [pollen],
+  },
   // An early evening, before the drums begin
   "totem-vale": {
     ...{ background: "#2a2030", haze: "#e4a884" },
@@ -552,6 +566,7 @@ const lent = {
   ...{ "drill-jack": places["toy-shop"], "drill-goat": places["goat-farm"] },
   ...{ "drill-cake": places.pastry, "drill-tub": places.bathhouse },
   ...{ "drill-boomerang": places["hunting-ground"], "drill-bed": places.dormitory },
+  ...{ "drill-rod": places["fishing-pier"], "drill-chilli": places["soup-kitchen"] },
   ...{ "drill-snowball": places["snowball-field"], "drill-dragon": places["dragon-den"] },
   ...{ "drill-cage": places.dungeon, "drill-fence": places.moor },
   ...{ "drill-range": places.arsenal, "drill-thorns": places.garden },
@@ -690,6 +705,11 @@ const lent = {
   "riddle-around-the-corner-place": places["hunting-ground"],
   "riddle-flying-visit-place": places["hunting-ground"],
   "riddle-scenic-flight-place": places["hunting-ground"],
+  "riddle-small-fry-place": places["fishing-pier"],
+  "riddle-off-the-hook-place": places["fishing-pier"],
+  "riddle-big-fish-place": places["fishing-pier"],
+  "riddle-ice-fishing-place": places["fishing-pier"],
+  "riddle-hook-line-place": places["fishing-pier"],
   "riddle-pull-me-out-place": places.quicksands,
   "riddle-all-for-one-place": places.quicksands,
   "riddle-nick-of-time-place": places.quicksands,

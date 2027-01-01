@@ -117,6 +117,12 @@ export const de = {
   "obstacle.camp-bed": "Feldbett",
   "obstacle.camp-bed-rumpled": "Feldbett (zerwühlt)",
   "obstacle.camp-bed-broken": "Durchgelegenes Feldbett",
+  "obstacle.fishing-rod": "Angelrute",
+  "obstacle.fishing-rod-worn": "Angelrute (hält noch einmal)",
+  "obstacle.fishing-rod-snapped": "Gerissene Angelrute",
+  "obstacle.chilli-pot": "Chilitopf",
+  "obstacle.chilli-pot-low": "Chilitopf (ein Löffel ist noch da)",
+  "obstacle.chilli-pot-empty": "Leerer Chilitopf",
   "obstacle.scapegoat": "Sündenbock",
   "obstacle.scapegoat-cross": "Verärgerter Sündenbock",
   "obstacle.totem": "Totem",
@@ -245,6 +251,8 @@ export const de = {
   "map.bathhouse": "Das Badehaus",
   "map.hunting-ground": "Die Jagdgründe",
   "map.dormitory": "Der Schlafsaal",
+  "map.fishing-pier": "Der Angelsteg",
+  "map.soup-kitchen": "Die Feldküche",
   "map.toy-shop": "Der Spielzeugladen",
   "map.goat-farm": "Der Ziegenhof",
   "map.totem-vale": "Das Tal der Totems",
@@ -345,6 +353,8 @@ export const de = {
   "map.drill-tub": "Am Badetag",
   "map.drill-boomerang": "Auf der Übungswiese",
   "map.drill-bed": "Hinter dem Tor",
+  "map.drill-rod": "An der Schlucht",
+  "map.drill-chilli": "Vor dem Mittagessen",
   "map.drill-jack": "Vor dem Abgrund",
   "map.drill-goat": "Auf der Ziegenweide",
   "map.drill-totem": "Der Pfahl in der Mitte",
@@ -464,6 +474,12 @@ export const de = {
   "battle.feeding-time": "Fütterungszeit",
   "battle.feeding-time.lesson":
     "Das Schnappkraut beißt den Ersten, der neben ihm stehen bleibt, Freund oder Feind, und kaut dann bis zum Ende der nächsten Runde. Bleib ihm also fern, warte auf die Menschen und stoß sie mit deinen Haudraufs daneben.",
+  "battle.gone-fishing": "Petri Heil",
+  "battle.gone-fishing.lesson":
+    "Drei Schützen stehen hinter einer Schlucht, und niemand von euch kommt hinüber. Aber ihr habt Angeln: Stell dich so neben eine, dass ein Schütze in gerader Linie dahinter steht, und tippe sie an. Wer am Haken hängt, wird herangezogen, und was dazwischenliegt, ist sein Problem. Jede Angel hält zweimal.",
+  "battle.hot-stuff": "Ganz schön scharf",
+  "battle.hot-stuff.lesson":
+    "Ein Golem und ein Hammerzwerg, und an ihrer Rüstung prallt fast alles ab. Sie sind langsam, also esst vorher etwas: Stell dich neben einen Chilitopf und tippe ihn an. Deine nächsten drei Angriffe brennen, und dagegen hilft keine Rüstung. In jedem Topf sind zwei Portionen.",
   "battle.what-goes-around": "Alles kommt zurück",
   "battle.what-goes-around.lesson":
     "Drei Schützen stehen dicht beieinander. Stell dich neben den Bumerangständer und tippe ihn an: Der Bumerang fliegt über den Ständer hinweg drei Hex geradeaus, biegt zweimal rechts ab und kommt zurück. Er trifft alle auf diesem Dreieck, auch deine eigenen Leute, aber niemanden in der Mitte. Von welcher Seite du wirfst, entscheidet, wohin er fliegt.",
@@ -889,6 +905,11 @@ export const de = {
   "map.riddle-around-the-corner-place": "Um die Ecke",
   "map.riddle-flying-visit-place": "Fliegender Besuch",
   "map.riddle-scenic-flight-place": "Rundflug",
+  "map.riddle-small-fry-place": "Kleine Fische",
+  "map.riddle-off-the-hook-place": "Vom Haken gelassen",
+  "map.riddle-big-fish-place": "Ein dicker Fisch",
+  "map.riddle-ice-fishing-place": "Eisangeln",
+  "map.riddle-hook-line-place": "Mit Haken und Ösen",
   "map.riddle-handle-with-care-place": "Vorsicht, zerbrechlich",
   "map.riddle-left-right-place": "Links, rechts",
   "map.riddle-do-not-open-place": "Bitte nicht öffnen",
@@ -1074,6 +1095,18 @@ export const de = {
   "battle.riddle-scenic-flight": "Rundflug",
   "battle.riddle-scenic-flight.lesson":
     "Ein Fass, ein Bumerang und drei Tote mit viel Zeit. Erst das Laute, dann das Leise?",
+  "battle.riddle-small-fry": "Kleine Fische",
+  "battle.riddle-small-fry.lesson": "Zwei Ruten, zwei Orks. Nur einer davon beißt an.",
+  "battle.riddle-off-the-hook": "Vom Haken gelassen",
+  "battle.riddle-off-the-hook.lesson":
+    "Drei Elfen am Rand des Abgrunds. Für zwei genügt ein Stoß, die dritte steht zu weit weg.",
+  "battle.riddle-big-fish": "Ein dicker Fisch",
+  "battle.riddle-big-fish.lesson": "Die Rute steht weit vorn. Zu Fuß kommt ihr nicht alle rechtzeitig hin.",
+  "battle.riddle-ice-fishing": "Eisangeln",
+  "battle.riddle-ice-fishing.lesson":
+    "Zwei der Menschen sind fast besiegt. Der Armbrustschütze ist es nicht, aber er steht neben einem Loch.",
+  "battle.riddle-hook-line": "Mit Haken und Ösen",
+  "battle.riddle-hook-line.lesson": "Der Schnitter steht am anderen Ende und fühlt sich sicher.",
   "battle.riddle-handle-with-care": "Vorsicht, zerbrechlich",
   "battle.riddle-handle-with-care.lesson":
     "Der eine Dämon hält fast alles aus. Er steht aber genau vor einer Kiste, und hinter ihm hört der Boden auf.",
@@ -1221,6 +1254,12 @@ export const de = {
   "doctrine.gardeners": "Gärtner",
   "doctrine.gardeners.info":
     "Vor ihnen wächst Schnappkraut, das jeden beißt, der daneben stehen bleibt. Geh in einem Zug vorbei, oder gib ihm einen Gärtner zu fressen.",
+  "doctrine.anglers": "Angler",
+  "doctrine.anglers.info":
+    "Vor ihnen stehen Angelruten. Wer in gerader Linie dahinter steht, hängt am Haken und landet mitten unter ihnen. Halte deine Schützen aus den Linien heraus, oder verteidige dich: Dann hältst du dich fest.",
+  "doctrine.chilli-cooks": "Chiliköche",
+  "doctrine.chilli-cooks.info":
+    "Sie essen erst und schlagen dann zu, und das brennt durch jede Rüstung. Sei schneller beim Topf, oder greif an, solange sie noch kauen.",
   "doctrine.boomerang-throwers": "Bumerangwerfer",
   "doctrine.boomerang-throwers.info":
     "Vor ihnen stehen Bumerangständer. Jeder Wurf trifft alle auf einem Dreieck. Steht nicht dicht beieinander, oder stellt euch in die Mitte: Dort passiert euch nichts.",
@@ -1420,6 +1459,12 @@ export const de = {
   "law.green-thumb": "Grüner Daumen",
   "law.green-thumb.info":
     "Auf jedem Kampfplatz wächst Schnappkraut. Es beißt jeden, der daneben stehen bleibt, und ist danach erst einmal satt.",
+  "law.catch-of-the-day": "Fang des Tages",
+  "law.catch-of-the-day.info":
+    "Auf jedem Kampfplatz stehen Angelruten. Wer in der Linie dahinter steht, wird herangezogen.",
+  "law.extra-hot": "Extra scharf",
+  "law.extra-hot.info":
+    "Auf jedem Kampfplatz stehen Chilitöpfe. Wer daraus isst, dessen nächste drei Angriffe brennen.",
   "law.many-happy-returns": "Auf Wiedersehen",
   "law.many-happy-returns.info":
     "Auf jedem Kampfplatz stehen Bumerangständer. Ein Wurf trifft alle auf einem Dreieck, Freund und Feind.",

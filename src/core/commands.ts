@@ -661,6 +661,23 @@ export type BattleEvent =
       readonly hex: Hex;
       readonly leaves: string;
     }
+  /** Somebody casts a line over the rod, and whoever stands on `to` is on the hook. Then their way and what comes of it. */
+  | {
+      readonly type: "hookCast";
+      readonly squad: SquadId;
+      readonly obstacle: string;
+      readonly hex: Hex;
+      readonly to: Hex;
+      readonly leaves: string;
+    }
+  /** Somebody has eaten something hot. Then `weaponImbued` follows, for themselves. */
+  | {
+      readonly type: "potTasted";
+      readonly squad: SquadId;
+      readonly obstacle: string;
+      readonly hex: Hex;
+      readonly leaves: string;
+    }
   /** The blow before was meant for `squad`. `leaves`: what the scapegoat is now, null if it is off. Whoever it butts is `squadCarried`. */
   | {
       readonly type: "hitSpared";
