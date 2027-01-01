@@ -2,6 +2,16 @@
 
 What changes for players, newest version first.
 
+## 1.29.0 – 2027-01-01
+
+The campaign is easier: more fighters, longer ways, weaker enemies.
+
+- **Hire as many as you like:** in the second act you hire as many fighters in a round as your timber and ore are enough for. An army has room for 8 squads instead of 6, and beside each fighter it says for how many it is enough.
+- **10 steps a round** instead of 4, for every army.
+- **Weaker enemies in all three acts:** usual enemies are at most 80 % as strong as a simple army of yours. Only bosses are a match for you. They carry a star on the map and are announced beforehand.
+- **Easier to rise:** after two victories a squad may rise for free, wherever it stands. And whoever has risen before is no longer lost in a defeat.
+- **Ready for the king?** Under “Who comes in the end” it now says how the chosen army would do against each of the three attacks.
+
 ## 1.28.0 – 2027-01-01
 
 The map of the campaign now says what everything on it is called.

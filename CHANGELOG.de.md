@@ -3,6 +3,16 @@
 Was sich für Spieler ändert, die neueste Version zuerst. Seit 1.17.0 auf Deutsch, vorher nur [auf Englisch](CHANGELOG.md). Das Spiel zeigt beides auf dem Titelbild, bevor man aktualisiert:
 gleiche Versionen, gleich viele Punkte.
 
+## 1.29.0 – 2027-01-01
+
+Die Kampagne ist leichter: mehr Kämpfer, weitere Wege, schwächere Gegner.
+
+- **Anwerben, so viel ihr wollt:** Im zweiten Akt werbt ihr pro Runde so viele Kämpfer an, wie Holz und Erz reichen. In ein Heer passen jetzt 8 Trupps statt 6, und bei jedem Kämpfer steht, für wie viele es reicht.
+- **10 Schritte pro Runde** statt 4, für jedes Heer.
+- **Schwächere Gegner in allen drei Akten:** Gewöhnliche Gegner sind höchstens noch 80 % so stark wie ein einfaches Heer von euch. Nur Bosse sind euch ebenbürtig. Sie tragen auf der Karte einen Stern und werden vorher angekündigt.
+- **Leichter aufsteigen:** Nach zwei Siegen darf ein Trupp kostenlos aufsteigen, wo er gerade steht. Und wer schon aufgestiegen ist, geht auch bei einer Niederlage nicht mehr verloren.
+- **Bereit für den König?** Unter „Wer am Ende kommt“ steht jetzt, wie das gewählte Heer gegen jeden der drei Angriffe abschneiden würde.
+
 ## 1.28.0 – 2027-01-01
 
 Auf der Karte der Kampagne steht jetzt, wie alles heißt.
