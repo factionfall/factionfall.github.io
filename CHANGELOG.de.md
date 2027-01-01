@@ -3,6 +3,16 @@
 Was sich für Spieler ändert, die neueste Version zuerst. Seit 1.17.0 auf Deutsch, vorher nur [auf Englisch](CHANGELOG.md). Das Spiel zeigt beides auf dem Titelbild, bevor man aktualisiert:
 gleiche Versionen, gleich viele Punkte.
 
+## 1.30.0 – 2027-01-01
+
+Die Kampagne sieht jetzt nach Spiel aus: Ihr geht in eure Städte hinein. Und auf dem Dach steht eine Ziege.
+
+- **Städte zum Hineingehen:** Tippt im zweiten Akt auf eine eurer Siedlungen, und ihr seht sie von innen. Jedes Gebäude lässt sich antippen: In fertigen werbt ihr Kämpfer an, blasse könnt ihr noch bauen, und der Preis steht gleich daran. Euer Heer wartet auf dem Platz. Jedes Volk baut in seinen Farben und hat sein eigenes Denkmal.
+- **Aufsteigen direkt am Heer:** Das Heer ist jetzt eine Reihe von Figuren. Wer aufsteigen kann, trägt einen gelben Pfeil: antippen, Talent wählen, fertig. Einen Übungsplatz braucht ihr nur noch irgendwo, das Heer muss nicht mehr dorthin laufen.
+- **Zeichen statt Wörter:** Holz und Erz haben eigene Zeichen, und jeder Preis steht auf seinem Knopf.
+- **Knöpfe zum Drücken:** Im ganzen Spiel sehen Knöpfe jetzt aus wie Knöpfe und geben nach.
+- **Gerede:** In den Häusern hat jeder etwas zu sagen. Die Ziege auch.
+
 ## 1.29.0 – 2027-01-01
 
 Die Kampagne ist leichter: mehr Kämpfer, weitere Wege, schwächere Gegner.

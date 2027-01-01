@@ -2,6 +2,16 @@
 
 What changes for players, newest version first.
 
+## 1.30.0 – 2027-01-01
+
+The campaign now looks like a game: you walk into your towns. And there is a goat on the roof.
+
+- **Towns to walk into:** in the second act, tap one of your settlements and you see it from the inside. Every building can be tapped: in finished ones you hire fighters, pale ones can still be built, with the price right beside them. Your army waits on the square. Each people builds in its own colours and has a monument of its own.
+- **Rise right in the army:** the army is now a row of figures. Whoever can rise carries a yellow arrow: tap, choose a talent, done. You only need a drill yard somewhere, the army no longer has to walk there.
+- **Signs instead of words:** timber and ore have signs of their own, and every price stands on its button.
+- **Buttons to press:** in the whole game buttons now look like buttons, and give way.
+- **Chatter:** everybody in the houses has something to say. So does the goat.
+
 ## 1.29.0 – 2027-01-01
 
 The campaign is easier: more fighters, longer ways, weaker enemies.
