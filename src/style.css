@@ -1585,7 +1585,7 @@ select {
 
 /* Half a hex more for every other row */
 .bench-board {
-  --spot: min(3.25rem, calc((100vw - 2.5rem) / (var(--columns) + 0.5)));
+  --spot: min(3.25rem, calc((100vw - 1rem) / (var(--columns) + 0.5)));
   position: relative;
   width: calc(var(--spot) * (var(--columns) + 0.5));
   height: calc(var(--spot) * (0.866 * (var(--rows) - 1) + 1.155));

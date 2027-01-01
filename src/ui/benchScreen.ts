@@ -1,17 +1,15 @@
 // Where puzzles are built: a board of hexes to tap, and above it what goes on them.
 import type { Side } from "../core/battle/state.ts";
 import { COLUMNS, HEIGHTS, isPlayable, MOST, type PuzzleDraft, placeOf } from "../core/puzzleDraft.ts";
-import { terrainDef, unitDef } from "../core/rules.ts";
+import { unitDef } from "../core/rules.ts";
 import { storyText, t } from "../i18n/i18n.ts";
 import type { LadderDef, StoryPack } from "../story/types.ts";
 import { unitName } from "./battle/names.ts";
 import { button, sureButton } from "./button.ts";
 import { el } from "./el.ts";
 import { puzzlesHash } from "./route.ts";
+import { groundName, groundSign, obstacleName } from "./waySign.ts";
 import type { UnitPicture } from "./world/worldInfo.ts";
-
-/** In the order of DIRECTIONS (core/hex.ts), as the board here lies. */
-const ARROWS = ["→", "↗", "↖", "←", "↙", "↘"];
 
 const TOOLS = ["ground", "height", "obstacle", "attacker", "defender", "clear"] as const;
 export type Tool = (typeof TOOLS)[number];
@@ -128,7 +126,7 @@ function options(
     return [choice(t("bench.ground"), all, hand.terrain, (terrain) => on.hand({ terrain }))];
   }
   if (tool === "obstacle") {
-    const all = (story.obstacles ?? []).map(({ id }) => id).map(named("obstacle"));
+    const all = (story.obstacles ?? []).map(({ id }) => [id, obstacleName(story, id)] as const);
     return [choice(t("bench.obstacle"), all, hand.obstacle, (obstacle) => on.hand({ obstacle }))];
   }
   const { faction, squads } = draft.sides[tool];
@@ -169,13 +167,6 @@ function options(
   ];
 }
 
-const arrowOf = (story: StoryPack, terrain: string): string =>
-  ARROWS[terrainDef(story, terrain).flows?.to ?? -1] ?? "";
-
-/** Currents share a name and differ in where they lead. */
-const groundName = (story: StoryPack, terrain: string): string =>
-  `${storyText(story.texts, `terrain.${terrain}`)} ${arrowOf(story, terrain)}`.trim();
-
 function choice(
   label: string,
   entries: readonly (readonly [value: string, text: string])[],
@@ -200,12 +191,12 @@ function board(
   const spots = draft.fields.map(({ terrain, height }, at) => {
     const { column, row } = placeOf(at);
     const obstacle = draft.obstacles[at];
-    const sign = `${arrowOf(story, terrain)}${height > 0 ? `▲${height}` : ""}`;
+    const sign = `${groundSign(story, terrain)}${height > 0 ? `▲${height}` : ""}`;
     const side = (["attacker", "defender"] as const).find((one) =>
       draft.sides[one].squads.some((squad) => squad.at === at),
     );
     const squad = side && draft.sides[side].squads.find((one) => one.at === at);
-    const name = obstacle && storyText(story.texts, `obstacle.${obstacle}`);
+    const name = obstacle && obstacleName(story, obstacle);
     const content = [
       groundName(story, terrain),
       ...(height > 0 ? [t("field.height", { height })] : []),
