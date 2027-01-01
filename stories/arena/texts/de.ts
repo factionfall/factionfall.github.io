@@ -113,6 +113,10 @@ export const de = {
   "obstacle.cake-stand-one": "Tortenstand (die letzte)",
   "obstacle.cake-stand-empty": "Leerer Tortenstand",
   "obstacle.wash-tub": "Waschzuber",
+  "obstacle.boomerang-rack": "Bumerangständer",
+  "obstacle.camp-bed": "Feldbett",
+  "obstacle.camp-bed-rumpled": "Feldbett (zerwühlt)",
+  "obstacle.camp-bed-broken": "Durchgelegenes Feldbett",
   "obstacle.scapegoat": "Sündenbock",
   "obstacle.scapegoat-cross": "Verärgerter Sündenbock",
   "obstacle.totem": "Totem",
@@ -239,6 +243,8 @@ export const de = {
   "map.hothouse": "Das Gewächshaus",
   "map.pastry": "Die Konditorei",
   "map.bathhouse": "Das Badehaus",
+  "map.hunting-ground": "Die Jagdgründe",
+  "map.dormitory": "Der Schlafsaal",
   "map.toy-shop": "Der Spielzeugladen",
   "map.goat-farm": "Der Ziegenhof",
   "map.totem-vale": "Das Tal der Totems",
@@ -337,6 +343,8 @@ export const de = {
   "map.drill-snapjaw": "Zwischen zwei Mäulern",
   "map.drill-cake": "Vor der Backstube",
   "map.drill-tub": "Am Badetag",
+  "map.drill-boomerang": "Auf der Übungswiese",
+  "map.drill-bed": "Hinter dem Tor",
   "map.drill-jack": "Vor dem Abgrund",
   "map.drill-goat": "Auf der Ziegenweide",
   "map.drill-totem": "Der Pfahl in der Mitte",
@@ -456,6 +464,12 @@ export const de = {
   "battle.feeding-time": "Fütterungszeit",
   "battle.feeding-time.lesson":
     "Das Schnappkraut beißt den Ersten, der neben ihm stehen bleibt, Freund oder Feind, und kaut dann bis zum Ende der nächsten Runde. Bleib ihm also fern, warte auf die Menschen und stoß sie mit deinen Haudraufs daneben.",
+  "battle.what-goes-around": "Alles kommt zurück",
+  "battle.what-goes-around.lesson":
+    "Drei Schützen stehen dicht beieinander. Stell dich neben den Bumerangständer und tippe ihn an: Der Bumerang fliegt über den Ständer hinweg drei Hex geradeaus, biegt zweimal rechts ab und kommt zurück. Er trifft alle auf diesem Dreieck, auch deine eigenen Leute, aber niemanden in der Mitte. Von welcher Seite du wirfst, entscheidet, wohin er fliegt.",
+  "battle.forty-winks": "Ein Nickerchen",
+  "battle.forty-winks.lesson":
+    "Zwei von euch sind schwer verletzt, und die Orks sind noch ein Stück weg. Stell einen Verletzten neben ein Feldbett und tippe es an: Das heilt viel, aber den nächsten Zug verschläft er. Lass so lange den gesunden Ritter das Tor halten. In jedem Bett können zwei schlafen, dann ist es durchgelegen.",
   "battle.let-them-eat-cake": "Torte für alle",
   "battle.let-them-eat-cake.lesson":
     "Zwei Berserker, und jeder ist stärker als du. Aber du hast Torten: Stell dich so neben einen Tortenstand, dass ein Berserker in gerader Linie dahinter steht, höchstens vier Hex weit, und tippe den Stand an. Wer die Torte im Gesicht hat, setzt einen Zug aus. Danach trifft ihn eine Weile keine zweite: Nutzt die Zeit zu dritt gegen den anderen.",
@@ -870,6 +884,11 @@ export const de = {
   "map.riddle-double-rinse-place": "Zweimal spülen",
   "map.riddle-slippery-slope-place": "Auf der Seife ausgerutscht",
   "map.riddle-soft-soap-place": "Bis auf die Knochen sauber",
+  "map.riddle-into-the-loop-place": "Aus der Bahn",
+  "map.riddle-there-and-back-place": "Hin und zurück",
+  "map.riddle-around-the-corner-place": "Um die Ecke",
+  "map.riddle-flying-visit-place": "Fliegender Besuch",
+  "map.riddle-scenic-flight-place": "Rundflug",
   "map.riddle-handle-with-care-place": "Vorsicht, zerbrechlich",
   "map.riddle-left-right-place": "Links, rechts",
   "map.riddle-do-not-open-place": "Bitte nicht öffnen",
@@ -1043,6 +1062,18 @@ export const de = {
     "Der Haken zieht nicht weit. Auf Seife aber hört das Rutschen so schnell nicht auf.",
   "battle.riddle-soft-soap": "Bis auf die Knochen sauber",
   "battle.riddle-soft-soap.lesson": "Der Skelettkrieger hält viel aus. Aber wann hat er zuletzt gebadet?",
+  "battle.riddle-into-the-loop": "Aus der Bahn",
+  "battle.riddle-into-the-loop.lesson": "Wer nicht im Weg steht, muss eben dorthin.",
+  "battle.riddle-there-and-back": "Hin und zurück",
+  "battle.riddle-there-and-back.lesson": "Zwei Würfe, drei Menschen. Auf die Seite kommt es an.",
+  "battle.riddle-around-the-corner": "Um die Ecke",
+  "battle.riddle-around-the-corner.lesson":
+    "Drei Orks, und nur zwei von euch. Einer von euch muss zwei auf einmal treffen, der andere auch.",
+  "battle.riddle-flying-visit": "Fliegender Besuch",
+  "battle.riddle-flying-visit.lesson": "Über den Abgrund kommt ihr nicht. Etwas anderes schon.",
+  "battle.riddle-scenic-flight": "Rundflug",
+  "battle.riddle-scenic-flight.lesson":
+    "Ein Fass, ein Bumerang und drei Tote mit viel Zeit. Erst das Laute, dann das Leise?",
   "battle.riddle-handle-with-care": "Vorsicht, zerbrechlich",
   "battle.riddle-handle-with-care.lesson":
     "Der eine Dämon hält fast alles aus. Er steht aber genau vor einer Kiste, und hinter ihm hört der Boden auf.",
@@ -1190,6 +1221,12 @@ export const de = {
   "doctrine.gardeners": "Gärtner",
   "doctrine.gardeners.info":
     "Vor ihnen wächst Schnappkraut, das jeden beißt, der daneben stehen bleibt. Geh in einem Zug vorbei, oder gib ihm einen Gärtner zu fressen.",
+  "doctrine.boomerang-throwers": "Bumerangwerfer",
+  "doctrine.boomerang-throwers.info":
+    "Vor ihnen stehen Bumerangständer. Jeder Wurf trifft alle auf einem Dreieck. Steht nicht dicht beieinander, oder stellt euch in die Mitte: Dort passiert euch nichts.",
+  "doctrine.sleepyheads": "Schlafmützen",
+  "doctrine.sleepyheads.info":
+    "Wer verletzt ist, legt sich bei ihnen ins Feldbett. Lass niemanden entkommen, den du fast besiegt hast, und weck die Schläfer, solange sie sich nicht wehren.",
   "doctrine.confectioners": "Zuckerbäcker",
   "doctrine.confectioners.info":
     "Vor ihnen stehen Tortenstände. Wer eine Torte ins Gesicht bekommt, setzt einen Zug aus. Halte deine Stärksten aus den geraden Linien heraus, oder wirf zuerst.",
@@ -1383,6 +1420,12 @@ export const de = {
   "law.green-thumb": "Grüner Daumen",
   "law.green-thumb.info":
     "Auf jedem Kampfplatz wächst Schnappkraut. Es beißt jeden, der daneben stehen bleibt, und ist danach erst einmal satt.",
+  "law.many-happy-returns": "Auf Wiedersehen",
+  "law.many-happy-returns.info":
+    "Auf jedem Kampfplatz stehen Bumerangständer. Ein Wurf trifft alle auf einem Dreieck, Freund und Feind.",
+  "law.siesta": "Mittagsruhe",
+  "law.siesta.info":
+    "Auf jedem Kampfplatz stehen Feldbetten. Wer sich verletzt hinlegt, wird geheilt, verschläft aber den nächsten Zug.",
   "law.cake-fight": "Tortenschlacht",
   "law.cake-fight.info":
     "Auf jedem Kampfplatz steht ein Tortenstand. Wer eine Torte ins Gesicht bekommt, setzt einen Zug aus.",

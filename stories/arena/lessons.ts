@@ -569,6 +569,24 @@ export const maps = [
       { obstacle: "wash-tub", column: 4, row: 3 },
     ],
   },
+  // A rack in front, and a crowd where the triangle goes
+  {
+    id: "drill-boomerang",
+    legend: { g: legend.g },
+    rows: Array.from({ length: 6 }, () => "g0 g0 g0 g0 g0 g0 g0 g0 g0 g0"),
+    obstacles: [{ obstacle: "boomerang-rack", column: 3, row: 1 }],
+  },
+  // A gate for one, and two beds behind it
+  {
+    id: "drill-bed",
+    legend: { f: legend.f },
+    rows: Array.from({ length: 5 }, () => "f0 f0 f0 f0 f0 f0 f0 f0 f0 f0"),
+    obstacles: [
+      { obstacle: "camp-bed", column: 1, row: 1 },
+      { obstacle: "camp-bed", column: 1, row: 3 },
+      ...[0, 1, 3, 4].map((row) => ({ obstacle: "wall", column: 4, row })),
+    ],
+  },
   // As close to it as the others
   {
     id: "drill-totem",
@@ -2238,6 +2256,32 @@ export const lessons = [
     defender: {
       faction: "orcs",
       squads: [at("orcs.hurler", 6, 1), at("orcs.hurler", 6, 3), at("orcs.brawler", 7, 2)],
+    },
+  },
+  {
+    ...{ id: "what-goes-around", map: "drill-boomerang", practice: true },
+    attacker: {
+      faction: "darkelves",
+      squads: [at("darkelves.blade", 1, 1), at("darkelves.knifer", 1, 2), at("darkelves.blade", 1, 4)],
+    },
+    defender: {
+      faction: "humans",
+      squads: [at("humans.crossbow", 6, 1), at("humans.crossbow", 5, 3), at("humans.grenadier", 7, 3)],
+    },
+  },
+  {
+    ...{ id: "forty-winks", map: "drill-bed", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [
+        { ...at("humans.swordsman", 2, 1), health: 8 },
+        { ...at("humans.guard", 2, 3), health: 10 },
+        at("humans.guard", 4, 2),
+      ],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [at("orcs.brawler", 9, 1), at("orcs.brawler", 9, 3)],
     },
   },
 ] satisfies BattleDef[];

@@ -173,6 +173,12 @@ export const obstacles = [
   { id: "cake-stand-empty" },
   // Once, but for everybody in the line, and the soap stays: afterwards every push goes further there
   { id: "wash-tub", spills: { reach: 3, to: "soap" } },
+  // A weak blow, but at everybody on its way, as often as somebody gives their turn for it, and nobody can strike back
+  { id: "boomerang-rack", loops: { side: 3, attack: 9 } },
+  // Half as much again as a healer gives, for a whole turn in which anybody can come along. Two can sleep in it, then the springs are out
+  { id: "camp-bed", naps: { heals: 14, leaves: "camp-bed-rumpled" } },
+  { id: "camp-bed-rumpled", naps: { heals: 14, leaves: "camp-bed-broken" } },
+  { id: "camp-bed-broken" },
   { id: "wall", shelter: 50 },
   // All that is made of wood burns down, and whoever stands beside it has to leave
   { id: "palisade", shelter: 50, burns: { harm: 5, rounds: 1 } },

@@ -91,6 +91,7 @@ export function previewMarks(battle: BattleState, foreseen: readonly Foreseen[])
         area.push(...event.hexes);
         break;
       case "plantSnapped":
+      case "bedUsed":
       case "hitSpared":
         area.push(event.hex);
         break;
@@ -106,6 +107,7 @@ export function previewMarks(battle: BattleState, foreseen: readonly Foreseen[])
       case "obstacleToppled":
       case "engineFired":
       case "tubSpilled":
+      case "boomerangThrown":
       case "barrierRaised":
       case "wallRaised":
       case "hexesDarkened":

@@ -645,6 +645,22 @@ export type BattleEvent =
       readonly hex: Hex;
       readonly hexes: readonly Hex[];
     }
+  /** A boomerang flies over `hexes`, in this order, and back to its rack. Whoever is hit follows. */
+  | {
+      readonly type: "boomerangThrown";
+      readonly squad: SquadId;
+      readonly obstacle: string;
+      readonly hex: Hex;
+      readonly hexes: readonly Hex[];
+    }
+  /** Somebody lies down. Then `squadHealed` and `squadStunned` follow, both for themselves. */
+  | {
+      readonly type: "bedUsed";
+      readonly squad: SquadId;
+      readonly obstacle: string;
+      readonly hex: Hex;
+      readonly leaves: string;
+    }
   /** The blow before was meant for `squad`. `leaves`: what the scapegoat is now, null if it is off. Whoever it butts is `squadCarried`. */
   | {
       readonly type: "hitSpared";

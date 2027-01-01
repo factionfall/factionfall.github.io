@@ -945,6 +945,16 @@ export const puzzleMaps = [
   },
   { id: "riddle-slippery-slope-place", ...grounds.piste, obstacles: [obstacle("wash-tub", 2, 3)] },
   { id: "riddle-soft-soap-place", ...grounds.piste, obstacles: [obstacle("wash-tub", 3, 3)] },
+  // Boomerangs: from which side, so that the triangle goes where they stand? None with beds: who sleeps does not win a turn
+  { id: "riddle-into-the-loop-place", ...grounds.edge, obstacles: [obstacle("boomerang-rack", 4, 3)] },
+  { id: "riddle-there-and-back-place", ...grounds.edge, obstacles: [obstacle("boomerang-rack", 4, 2)] },
+  { id: "riddle-around-the-corner-place", ...grounds.gates, obstacles: [obstacle("boomerang-rack", 2, 5)] },
+  { id: "riddle-flying-visit-place", ...grounds.gates, obstacles: [obstacle("boomerang-rack", 2, 1)] },
+  {
+    id: "riddle-scenic-flight-place",
+    ...grounds.edge,
+    obstacles: [obstacle("boomerang-rack", 4, 1), obstacle("barrel", 4, 3)],
+  },
 ] satisfies MapDef[];
 
 export const puzzles = [
@@ -2416,5 +2426,60 @@ export const puzzles = [
       faction: "necromancers",
       squads: [hurt("necromancers.lich", 4, 0, 8), hurt("necromancers.skeleton", 4, 3, 30)],
     },
+  },
+  {
+    ...{ id: "riddle-into-the-loop", map: "riddle-into-the-loop-place", puzzle: true },
+    attacker: { faction: "demons", squads: [at("demons.horned", 2, 4), at("demons.tormentor", 1, 1)] },
+    defender: { faction: "orcs", squads: [hurt("orcs.hurler", 5, 2, 8), hurt("orcs.hunter", 7, 4, 8)] },
+  },
+  {
+    ...{ id: "riddle-there-and-back", map: "riddle-there-and-back-place", puzzle: true },
+    attacker: {
+      faction: "necromancers",
+      squads: [at("necromancers.plague", 1, 3), at("necromancers.plague", 0, 1)],
+    },
+    defender: {
+      faction: "humans",
+      squads: [
+        hurt("humans.guard", 5, 2, 5),
+        hurt("humans.grenadier", 4, 3, 16),
+        hurt("humans.swordsman", 5, 5, 14),
+      ],
+    },
+  },
+  {
+    ...{ id: "riddle-around-the-corner", map: "riddle-around-the-corner-place", puzzle: true },
+    attacker: { faction: "humans", squads: [at("humans.crossbow", 0, 4), at("humans.grenadier", 0, 3)] },
+    defender: {
+      faction: "orcs",
+      squads: [hurt("orcs.hunter", 5, 5, 16), hurt("orcs.berserker", 7, 4, 8), hurt("orcs.shaman", 3, 5, 8)],
+    },
+  },
+  {
+    ...{ id: "riddle-flying-visit", map: "riddle-flying-visit-place", puzzle: true },
+    attacker: {
+      faction: "necromancers",
+      squads: [
+        at("necromancers.lich", 0, 4),
+        at("necromancers.plague", 1, 5),
+        at("necromancers.caller", 2, 2),
+      ],
+    },
+    defender: {
+      faction: "darkelves",
+      squads: [hurt("darkelves.knifer", 5, 2, 18), hurt("darkelves.warden", 5, 1, 12)],
+    },
+  },
+  {
+    ...{ id: "riddle-scenic-flight", map: "riddle-scenic-flight-place", puzzle: true },
+    attacker: {
+      faction: "necromancers",
+      squads: [
+        at("necromancers.caller", 1, 1),
+        at("necromancers.archer", 1, 5),
+        at("necromancers.boneguard", 1, 2),
+      ],
+    },
+    defender: { faction: "orcs", squads: [hurt("orcs.brawler", 7, 1, 16), hurt("orcs.berserker", 6, 0, 13)] },
   },
 ] satisfies BattleDef[];

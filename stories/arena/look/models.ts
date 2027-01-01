@@ -4,6 +4,7 @@ import type { Vec } from "../../../src/story/figure.ts";
 import type { ModelDef, ModelsLook, ThingDef } from "../../../src/story/model.ts";
 import type { Colour } from "../../../src/story/types.ts";
 import { leaders } from "./bosses.ts";
+import { bed, rack } from "./drowsy.ts";
 import { effects } from "./effects.ts";
 import { finer } from "./finery.ts";
 import { fusedLooks } from "./fused.ts";
@@ -1381,7 +1382,8 @@ export const models: ModelsLook = {
     ...{ "jack-box": jack(2), "jack-box-last": jack(1), "jack-box-sprung": jack(0) },
     ...{ scapegoat: goat(false), "scapegoat-cross": goat(true) },
     ...{ "cake-stand": cakes(3), "cake-stand-two": cakes(2), "cake-stand-one": cakes(1) },
-    ...{ "cake-stand-empty": cakes(0), "wash-tub": tub },
+    ...{ "cake-stand-empty": cakes(0), "wash-tub": tub, "boomerang-rack": rack },
+    ...{ "camp-bed": bed(0), "camp-bed-rumpled": bed(1), "camp-bed-broken": bed(2) },
     ...{ totem: totem(null), "totem-left": totem("attacker"), "totem-right": totem("defender") },
     // Two halves that belong together and stand the wrong way round: one is teal below, the other above
     "swap-stone": {

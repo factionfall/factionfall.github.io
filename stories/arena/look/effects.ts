@@ -217,6 +217,7 @@ const shots: Readonly<Record<string, ShotDef>> = {
 };
 const glove = lump("#d83a3a", 0.62);
 const cream = lump("#fff4e4", 0.5);
+const spinner = lump("#e89a48", 0.72);
 
 /** The same for every form of a kind. */
 const forAll = <Def>(defs: Readonly<Record<string, Def>>): Record<string, Def> =>
@@ -321,6 +322,7 @@ export const effects: EffectsLook = {
     "cake-stand": cream,
     "cake-stand-two": cream,
     "cake-stand-one": cream,
+    "boomerang-rack": spinner,
   },
   poisoned: [
     {

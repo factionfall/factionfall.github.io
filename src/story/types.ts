@@ -312,6 +312,12 @@ export type ObstacleDef = {
   // A tub: whoever stands next to it can tip it over, and it is gone. The next `reach` hexes behind it turn into `to`, which is `slippery`,
   // and whoever stands there is washed along over it, friend and foe, unless they defend or are `steady`. Obstacles and higher ground stop it
   readonly spills?: { readonly reach: number; readonly to: string };
+  // A rack with a boomerang: whoever stands next to it can throw it over the rack. It flies three times `side` hexes, a third of a turn
+  // clockwise after each, and is back. Everybody on its way is hit with `attack`, friend and foe, nobody inside. The first obstacle on its
+  // way is hit as by a blast and ends it, and so does higher ground
+  readonly loops?: { readonly side: number; readonly attack: number };
+  // A bed: whoever stands next to it hurt can lie down: it heals them by `heals`, and they lose their next turn. `leaves`: as for `fires`
+  readonly naps?: { readonly heals: number; readonly leaves: string };
 };
 
 // By resource id, integers

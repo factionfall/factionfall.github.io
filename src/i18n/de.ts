@@ -513,6 +513,10 @@ export const de = {
     "Tortenstände: Wer daneben steht, kann statt eines Angriffs eine Torte werfen. Der Erste in gerader Linie dahinter hat sie im Gesicht und setzt einen Zug aus, Freund oder Feind.",
   "ladder.spills":
     "Waschzuber: Wer daneben steht, kann einen statt eines Angriffs umkippen. Das Wasser spült alle auf der anderen Seite in gerader Linie mit, Freund und Feind, und der Boden bleibt glatt.",
+  "ladder.loops":
+    "Bumerangs: Wer daneben steht, kann statt eines Angriffs einen werfen. Er fliegt ein Dreieck im Uhrzeigersinn, trifft alle auf seiner Bahn, Freund und Feind, und kommt zurück. Wer mitten im Dreieck steht, dem passiert nichts.",
+  "ladder.naps":
+    "Feldbetten: Wer verletzt daneben steht, kann sich statt eines Angriffs hinlegen. Das heilt viel, aber den nächsten Zug verschläft er.",
   "ladder.swaps":
     "Tauschsteine: Wer daneben steht, kann statt eines Angriffs den Platz mit dem Ersten tauschen, der in gerader Linie dahinter steht, Freund oder Feind.",
   "ladder.fuse":
@@ -834,6 +838,10 @@ export const de = {
     "Neben dir: {obstacle}. Antippen, um statt eines Angriffs eine Torte zu werfen: Der Erste in gerader Linie dahinter, bis {hexes} Hex weit, setzt einen Zug aus, Freund oder Feind.",
   "battle.spill":
     "Neben dir: {obstacle}. Antippen, um ihn statt eines Angriffs umzukippen: Das Wasser spült auf {hexes} Hex in gerader Linie dahinter alle mit, Freund und Feind, und der Boden bleibt glatt.",
+  "battle.loop":
+    "Neben dir: {obstacle}. Antippen, um statt eines Angriffs den Bumerang zu werfen: Er fliegt ein Dreieck, {hexes} Hex je Seite, und trifft alle auf seiner Bahn (Angriff {attack}), Freund und Feind.",
+  "battle.nap":
+    "Neben dir: {obstacle}. Bist du verletzt, tippe es an, um dich statt eines Angriffs hinzulegen: {heals} Leben zurück, aber du verschläfst deinen nächsten Zug.",
   "battle.goat":
     "Neben dir: {obstacle}. Der nächste Hieb oder Schuss auf dich trifft die Ziege. Gegen Explosionen hilft sie nicht.",
   "battle.goatCross":
@@ -1127,6 +1135,10 @@ export const de = {
     "Benutzen von nebenan, statt anzugreifen: Eine Torte fliegt bis zu {hexes} Hex weit geradeaus darüber hinweg. Der Erste dort hat sie im Gesicht und setzt einen Zug aus, Freund oder Feind. Wer gerade erst ausgesetzt hat, den trifft keine zweite",
   "obstacle.spills":
     "Umkippen von nebenan, statt anzugreifen: Das Wasser schießt {hexes} Hex weit geradeaus. Wer dort steht, wird mitgespült, Freund und Feind, außer er verteidigt sich. Der Boden wird zu: {terrain}. Darauf rutscht jeder weiter, der gestoßen wird",
+  "obstacle.loops":
+    "Werfen von nebenan, statt anzugreifen: Der Bumerang fliegt darüber hinweg, {hexes} Hex geradeaus, dann im Uhrzeigersinn zwei weitere Seiten zurück. Er trifft alle auf der Bahn (Angriff {attack}), Freund und Feind, aber niemanden in der Mitte. Was im Weg steht, hält ihn auf",
+  "obstacle.naps":
+    "Hinlegen von nebenan, statt anzugreifen, wenn man verletzt ist: heilt {heals} Leben, aber der nächste Zug wird verschlafen. Wer gerade erst ausgesetzt hat, ist noch nicht wieder müde",
   "obstacle.spares":
     "Hiebe und Schüsse auf jemanden daneben treffen die Ziege statt ihn, Freund oder Feind. Einen steckt sie so weg, danach ist sie verärgert. Explosionen und Gift hält sie nicht ab",
   "obstacle.butts":
@@ -1326,6 +1338,8 @@ export const de = {
   "event.squadMissed": "{squad} → {target}: jemand anders bekommt es ab",
   "event.cakeThrown": "{squad} wirft eine Torte ({obstacle})",
   "event.tubSpilled": "{squad} kippt um: {obstacle}",
+  "event.boomerangThrown": "{squad} wirft ({obstacle}), und er kommt zurück",
+  "event.bedUsed": "{squad} legt sich hin ({obstacle})",
   "event.hitSpared": "{obstacle} steckt es für {squad} ein",
   "event.goatLeft": "{obstacle} hat genug von {squad} und läuft davon",
   "event.dollPricked": "{squad} sticht zu ({obstacle}), und {target} spürt es",

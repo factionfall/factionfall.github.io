@@ -167,6 +167,7 @@ export const isBlast = (lead: BattleEvent | undefined): boolean =>
   isBreath(lead) ||
   lead?.type === "squadHurled" ||
   lead?.type === "glovePunched" ||
+  lead?.type === "boomerangThrown" ||
   lead?.type === "engineFired";
 
 /** What ground can do for whoever rests on it. */
@@ -197,6 +198,7 @@ export const isBite = (lead: BattleEvent | undefined, next: BattleEvent | undefi
 
 function belongsTo(lead: BattleEvent, next: BattleEvent | undefined): boolean {
   if (next?.type === "squadRouted" || isBite(lead, next)) return true;
+  if (lead.type === "bedUsed") return next?.type === "squadHealed" || next?.type === "squadStunned";
   if (lead.type === "cakeThrown") return next?.type === "squadStunned";
   if (lead.type === "tubSpilled") return next?.type === "groundBurnt" || next?.type === "firesOut";
   if (next?.type === "hitSpared") return lead.type === "squadHit";
@@ -248,6 +250,8 @@ function durationOf(event: BattleEvent): number {
     case "squadScared":
     case "squadCarried":
       return Math.max(DEED, PER_STEP * (event.path.length - 1));
+    case "boomerangThrown":
+      return Math.max(BLAST, PER_ROLL * (event.hexes.length + 1));
     case "obstacleRolled":
       return PER_ROLL * (event.path.length - 1) + (event.lost ? DEED : 0);
     case "obstacleToppled":
@@ -266,6 +270,7 @@ function durationOf(event: BattleEvent): number {
     case "glovePunched":
     case "cakeThrown":
     case "tubSpilled":
+    case "bedUsed":
     case "boomSounded":
     case "groundBroke":
     case "bridgeFell":
@@ -568,6 +573,19 @@ export function frameOf(beat: Beat, time: number): Frame {
         if (!landed) shot = { ...way, height: way.height + ARC * 4 * part * (1 - part) };
         break;
       }
+      case "boomerangThrown": {
+        area.push(...event.hexes);
+        const from = placeOf(event.hex);
+        acts.set(event.squad, { clip: "kick", time: Math.min(1, time * 2), towards: from });
+        // Home again after the blow: that is what it is known for
+        shot = along([from, ...event.hexes.map(placeOf), from], time);
+        break;
+      }
+      case "bedUsed":
+        area.push(event.hex);
+        // Flat on their back
+        acts.set(event.squad, { clip: "fall", time, towards: null });
+        break;
       case "tubSpilled": {
         const [next] = event.hexes;
         area.push(...event.hexes);
@@ -704,7 +722,7 @@ export function frameOf(beat: Beat, time: number): Frame {
         break;
       case "squadHealed":
         // It is striking already
-        if (isBite(events[0], event)) break;
+        if (isBite(events[0], event) || events[0]?.type === "bedUsed") break;
         area.push(hexOf(before, event.target));
         if (!ordered) cast(event.squad, hexOf(before, event.target));
         break;
@@ -715,6 +733,7 @@ export function frameOf(beat: Beat, time: number): Frame {
       case "squadWarded":
       case "squadRobbed":
       case "squadStunned":
+        if (events[0]?.type === "bedUsed") break;
         area.push(hexOf(before, event.target));
         if (events[0]?.type === "cakeThrown") {
           suffer(event.target);

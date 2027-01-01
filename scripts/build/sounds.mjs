@@ -141,6 +141,10 @@ const RECIPES = {
   "cream-2": [{ make: "cream", seed: 13, speed: 0.9 }],
   "slosh-1": [{ make: "slosh", seed: 3 }],
   "slosh-2": [{ make: "slosh", seed: 12, speed: 0.93 }],
+  "whirl-1": [{ make: "whirl", seed: 4 }],
+  "whirl-2": [{ make: "whirl", seed: 9, speed: 1.08 }],
+  "nap-1": [{ make: "nap", seed: 5 }],
+  "nap-2": [{ make: "nap", seed: 11, speed: 0.9 }],
   "boom-1": [{ make: "boom", seed: 3 }],
   "boom-2": [{ make: "boom", seed: 19, speed: 0.9 }],
   "lose-1": [

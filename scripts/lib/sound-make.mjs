@@ -169,6 +169,35 @@ export const MADE = {
       return 2 * slap + 0.6 * body(70 + 60 * fades(time, 0.05)) * fades(time, 0.09) + 0.35 * squelch;
     });
   },
+  /** Something flat that turns in the air: away, around, and louder again. */
+  whirl(seed) {
+    const [air, low, lower, hum] = [noise(seed), below(), below(), tone()];
+    return made(1.25, (time, part) => {
+      // Furthest away in the middle
+      const near = 0.35 + 0.65 * Math.abs(1 - 2 * part) ** 1.2;
+      const turns = 0.5 + 0.5 * Math.sin(2 * Math.PI * (13 + 3 * near) * time);
+      const sample = air();
+      const wind = low(sample, 500 + 1500 * near * turns) - lower(sample, 220);
+      const ends = rises(time, 0.03) * Math.min(1, (1 - part) * 12);
+      return (1.5 * wind * turns ** 2 + 0.22 * hum(150 + 90 * near) * turns) * near * ends;
+    });
+  },
+  /** In with a rattle, out with a whistle. */
+  nap(seed) {
+    const [air, low, rattle, throat, whistle] = [noise(seed), below(), below(), tone(), tone()];
+    const base = 62 + (seed % 4) * 5;
+    return made(1.7, (time) => {
+      const draws = time < 0.8 ? Math.sin((Math.PI * time) / 0.8) ** 1.4 : 0;
+      const since = time - 0.95;
+      const blows = since > 0 && since < 0.6 ? Math.sin((Math.PI * since) / 0.6) ** 1.5 : 0;
+      const sample = air();
+      const flaps = Math.max(0, throat(base + 22 * draws)) ** 3;
+      const deep = rattle(sample, 900) * flaps * 3.2 + 0.5 * flaps;
+      return (
+        draws * deep + blows * (0.5 * low(sample, 1400) + 0.16 * whistle(980 - 420 * Math.max(0, since)))
+      );
+    });
+  },
   /** A whole tub at once, and somewhere in it a duck. */
   slosh(seed) {
     const [air, low, lower, drops, duck] = [noise(seed), below(), below(), tone(), tone()];

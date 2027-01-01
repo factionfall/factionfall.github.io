@@ -455,6 +455,8 @@ function checkObstacle(
     spares,
     pelts,
     spills,
+    loops,
+    naps,
   },
   { terrain, resources, units, factions, obstacles },
 ) {
@@ -493,6 +495,9 @@ function checkObstacle(
     "spares.butts": spares?.butts ?? 1,
     "pelts.reach": pelts?.reach ?? 1,
     "spills.reach": spills?.reach ?? 1,
+    "loops.side": loops?.side ?? 1,
+    "loops.attack": loops?.attack ?? 1,
+    "naps.heals": naps?.heals ?? 1,
     ...poison,
     ...values,
   })) {
@@ -676,6 +681,8 @@ function checkObstacle(
     problems.push(`${at}: unknown obstacle "${punches.leaves}"`);
   if (pelts && !obstacles.some((one) => one.id === pelts.leaves))
     problems.push(`${at}: unknown obstacle "${pelts.leaves}"`);
+  if (naps && (naps.leaves === id || !obstacles.some((one) => one.id === naps.leaves)))
+    problems.push(`${at}: leaves "${naps.leaves}", which is no other obstacle`);
   if (spills) {
     const ground = terrain.find((one) => one.id === spills.to);
     // Nobody may be hurt or lost only because the ground below them has changed
@@ -2242,7 +2249,7 @@ function checkEffects(pack, kit) {
   // What bursts by itself may look different, too
   const bursting = burstingIn(pack);
   const punching = (pack.obstacles ?? [])
-    .filter(({ punches, pelts }) => punches || pelts)
+    .filter(({ punches, pelts, loops }) => punches || pelts || loops)
     .map(({ id }) => id);
   for (const id of [...Object.keys(units), ...Object.keys(shots)]) {
     if (!known.includes(id) && !(units[id] && bursting.includes(id)) && !(shots[id] && punching.includes(id)))
@@ -2293,6 +2300,8 @@ const heardIn = ({ obstacles = [] }) =>
         "spares",
         "pelts",
         "spills",
+        "loops",
+        "naps",
       ].some((use) => one[use]),
     )
     .map(({ id }) => id);

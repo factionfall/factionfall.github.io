@@ -881,6 +881,26 @@ export const boards = [
       { terrain: "shallows", count: [1, 1], size: [2, 3], columns: [4, 6] },
     ],
   },
+  // Who is on the triangle, and who stands safely in the middle of it?
+  {
+    id: "hunting-ground",
+    ...{ columns: 14, rows: 10, ground: "grass" },
+    features: [
+      { obstacle: "boomerang-rack", count: [2, 2], columns: [4, 6] },
+      { terrain: "rubble", count: [1, 2], size: [2, 3], columns: [3, 6] },
+      { obstacle: "crates", count: [0, 1], size: [1, 1], columns: [3, 5] },
+    ],
+  },
+  // Who can afford to sleep now, and who watches over them?
+  {
+    id: "dormitory",
+    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    features: [
+      { obstacle: "camp-bed", count: [2, 2], columns: [3, 5] },
+      { obstacle: "wall", count: [1, 2], size: [1, 2], columns: [3, 6], upright: true },
+      { terrain: "rubble", count: [1, 1], size: [2, 3], columns: [4, 6] },
+    ],
+  },
   // Win it first, then keep the others away from it
   {
     id: "totem-vale",
@@ -1194,6 +1214,8 @@ export const ladder = {
     { id: "someone-to-blame", features: [{ obstacle: "scapegoat", count: [1, 1], columns: [4, 6] }] },
     { id: "cake-fight", features: [{ obstacle: "cake-stand", count: [1, 1], columns: [4, 6] }] },
     { id: "spring-cleaning", features: [{ obstacle: "wash-tub", count: [1, 2], columns: [3, 6] }] },
+    { id: "many-happy-returns", features: [{ obstacle: "boomerang-rack", count: [1, 1], columns: [4, 6] }] },
+    { id: "siesta", features: [{ obstacle: "camp-bed", count: [1, 1], columns: [3, 5] }] },
     // Everybody comes hurt, and there is something to be done about it everywhere
     {
       ...{ id: "field-hospital", wounds: 25 },
@@ -1565,6 +1587,17 @@ export const ladder = {
         roles: [GUARD, GUARD, SHOOTER, FIGHTER, FAR_SHOOTER, CASTER, FIGHTER],
         features: [{ obstacle: "wash-tub", count: [1, 2], columns: [5, 6] }],
       },
+      // Their boomerangs are for whoever stands close together, their beds for whoever has come back hurt
+      {
+        id: "boomerang-throwers",
+        roles: [GUARD, SKIRMISHER, SHOOTER, GUARD, FIGHTER, CASTER, FAR_SHOOTER],
+        features: [{ obstacle: "boomerang-rack", count: [1, 1], columns: [5, 6] }],
+      },
+      {
+        id: "sleepyheads",
+        roles: [GUARD, GUARD, FIGHTER, SHOOTER, CHAMPION, CASTER, FIGHTER],
+        features: [{ obstacle: "camp-bed", count: [1, 2], columns: [5, 6] }],
+      },
       // Whatever somebody has built up, now they have to find its weakness
       { id: "mirror", roles: [FIGHTER, SHOOTER, GUARD, CASTER, CHAMPION], mirror: true },
       // Two that come with more or with fewer than usual
@@ -1664,6 +1697,8 @@ export const ladder = {
       "goat-farm",
       "pastry",
       "bathhouse",
+      "hunting-ground",
+      "dormitory",
       "dungeon",
       "moor",
       "arsenal",
@@ -1799,6 +1834,8 @@ export const ladder = {
           "goat-farm",
           "pastry",
           "bathhouse",
+          "hunting-ground",
+          "dormitory",
           "portals",
           "rapids",
           "clockwork",
@@ -1962,6 +1999,8 @@ export const ladder = {
         "goat-farm",
         "pastry",
         "bathhouse",
+        "hunting-ground",
+        "dormitory",
         "columns",
         "heights",
         "throne-court",

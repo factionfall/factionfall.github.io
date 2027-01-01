@@ -501,6 +501,10 @@ export const en = {
     "Cake stands: whoever stands beside one can throw a cake instead of attacking. The first one in a straight line behind it has it in their face and misses a turn, friend or foe.",
   "ladder.spills":
     "Wash tubs: whoever stands beside one can tip it over instead of attacking. The water washes along everybody in a straight line on the other side, friend and foe, and the ground stays slippery.",
+  "ladder.loops":
+    "Boomerangs: whoever stands beside one can throw it instead of attacking. It flies a triangle, clockwise, hits everybody on its way, friend and foe, and comes back. Whoever stands in the middle of the triangle is safe.",
+  "ladder.naps":
+    "Camp beds: whoever stands beside one hurt can lie down instead of attacking. That heals a lot, but they sleep through their next turn.",
   "ladder.swaps":
     "Trading stones: whoever stands beside one can trade places with the first one who stands in a straight line behind it instead of attacking, friend or foe.",
   "ladder.fuse":
@@ -822,6 +826,10 @@ export const en = {
     "Next to you: {obstacle}. Tap it to throw a cake instead of attacking: the first one in a straight line behind it, up to {hexes} hexes away, misses a turn, friend or foe.",
   "battle.spill":
     "Next to you: {obstacle}. Tap it to tip it over instead of attacking: the water washes along everybody on {hexes} hexes in a straight line behind it, friend and foe, and the ground stays slippery.",
+  "battle.loop":
+    "Next to you: {obstacle}. Tap it to throw the boomerang instead of attacking: it flies a triangle, {hexes} hexes each side, and hits everybody on its way (attack {attack}), friend and foe.",
+  "battle.nap":
+    "Next to you: {obstacle}. If you are hurt, tap it to lie down instead of attacking: {heals} health back, but you sleep through your next turn.",
   "battle.goat":
     "Next to you: {obstacle}. The next blow or shot at you hits the goat. It is no help against explosions.",
   "battle.goatCross":
@@ -1105,6 +1113,10 @@ export const en = {
     "Use it from beside instead of attacking: a cake flies straight on over it, up to {hexes} hexes far. The first one there has it in their face and misses a turn, friend or foe. A second one does nothing to whoever has only just missed one",
   "obstacle.spills":
     "Tip it over from beside instead of attacking: the water shoots {hexes} hexes straight on. Whoever stands there is washed along, friend and foe, unless they defend. The ground turns into: {terrain}. Everybody who is pushed on it slides further",
+  "obstacle.loops":
+    "Throw it from beside instead of attacking: the boomerang flies over the rack, {hexes} hexes straight on, then back along two more sides, clockwise. It hits everybody on its way (attack {attack}), friend and foe, but nobody in the middle. Whatever is in its way stops it",
+  "obstacle.naps":
+    "Lie down from beside instead of attacking, if you are hurt: heals {heals} health, but the next turn is slept through. Whoever has only just missed a turn is not tired yet",
   "obstacle.spares":
     "Blows and shots at somebody beside it hit the goat instead, friend or foe. It puts up with one of them, and then it is cross. It does not keep off explosions or poison",
   "obstacle.butts":
@@ -1302,6 +1314,8 @@ export const en = {
   "event.squadMissed": "{squad} → {target}: somebody else gets it",
   "event.cakeThrown": "{squad} throws a cake ({obstacle})",
   "event.tubSpilled": "{squad} tips over: {obstacle}",
+  "event.boomerangThrown": "{squad} throws ({obstacle}), and it comes back",
+  "event.bedUsed": "{squad} lies down ({obstacle})",
   "event.hitSpared": "{obstacle} takes it for {squad}",
   "event.goatLeft": "{obstacle} has had enough of {squad} and runs off",
   "event.dollPricked": "{squad} pricks: {obstacle}, and {target} feels it",

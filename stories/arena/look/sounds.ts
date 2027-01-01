@@ -93,6 +93,7 @@ const teeth: SoundDefs = { cast: takes("chomp", 2, 95) };
 const coil: SoundDefs = { cast: takes("spring", 2, 110) };
 const goat: SoundDefs = { cast: takes("bleat", 2, 80) };
 const cream: SoundDefs = { cast: takes("cream", 2, 95) };
+const nap: SoundDefs = { cast: takes("nap", 2, 85) };
 
 export const sounds = {
   cues: {
@@ -140,6 +141,8 @@ export const sounds = {
     ...{ scapegoat: goat, "scapegoat-cross": goat },
     ...{ "cake-stand": cream, "cake-stand-two": cream, "cake-stand-one": cream },
     "wash-tub": { cast: takes("slosh", 2, 90) },
+    "boomerang-rack": { cast: takes("whirl", 2, 85) },
+    ...{ "camp-bed": nap, "camp-bed-rumpled": nap },
     "swap-stone": { cast: takes("swap", 2, 65) },
     ...{ snowball: snow, "snowball-large": snow, "snowball-giant": snow },
     ...{ "dragon-asleep": sleeper, "dragon-restless": sleeper, "dragon-waking": sleeper },

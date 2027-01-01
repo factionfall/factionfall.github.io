@@ -438,6 +438,20 @@ const places = {
     sky: { above: "#88cce4", side: "#e0f8ff", below: "#3c6470", strength: 122 },
     air: [mist],
   },
+  // Late sun over dry grass
+  "hunting-ground": {
+    ...{ background: "#3c2c1c", haze: "#f4cc8c" },
+    sun: { colour: "#ffdca0", from: [14, 11, 6], strength: 122 },
+    sky: { above: "#e4b070", side: "#fff0d0", below: "#6c5830", strength: 112 },
+    air: [pollen],
+  },
+  // Moonlight through a high window. Bright enough to see who is asleep
+  dormitory: {
+    ...{ background: "#1c2444", haze: "#a8b8e4" },
+    sun: { colour: "#e0e8ff", from: [-10, 16, 8], strength: 112 },
+    sky: { above: "#8094d8", side: "#d8e0ff", below: "#3c4470", strength: 120 },
+    air: [pollen],
+  },
   // An early evening, before the drums begin
   "totem-vale": {
     ...{ background: "#2a2030", haze: "#e4a884" },
@@ -537,6 +551,7 @@ const lent = {
   ...{ "drill-cannon": places.circus, "drill-snapjaw": places.hothouse },
   ...{ "drill-jack": places["toy-shop"], "drill-goat": places["goat-farm"] },
   ...{ "drill-cake": places.pastry, "drill-tub": places.bathhouse },
+  ...{ "drill-boomerang": places["hunting-ground"], "drill-bed": places.dormitory },
   ...{ "drill-snowball": places["snowball-field"], "drill-dragon": places["dragon-den"] },
   ...{ "drill-cage": places.dungeon, "drill-fence": places.moor },
   ...{ "drill-range": places.arsenal, "drill-thorns": places.garden },
@@ -670,6 +685,11 @@ const lent = {
   "riddle-double-rinse-place": places.bathhouse,
   "riddle-slippery-slope-place": places.bathhouse,
   "riddle-soft-soap-place": places.bathhouse,
+  "riddle-into-the-loop-place": places["hunting-ground"],
+  "riddle-there-and-back-place": places["hunting-ground"],
+  "riddle-around-the-corner-place": places["hunting-ground"],
+  "riddle-flying-visit-place": places["hunting-ground"],
+  "riddle-scenic-flight-place": places["hunting-ground"],
   "riddle-pull-me-out-place": places.quicksands,
   "riddle-all-for-one-place": places.quicksands,
   "riddle-nick-of-time-place": places.quicksands,

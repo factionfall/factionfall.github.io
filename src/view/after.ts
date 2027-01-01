@@ -13,6 +13,7 @@ import { driven } from "../core/battle/hive.ts";
 import { afterHurling } from "../core/battle/hurl.ts";
 import { afterLoot } from "../core/battle/loot.ts";
 import { withoutShades, withShades } from "../core/battle/mist.ts";
+import { afterBedding } from "../core/battle/nap.ts";
 import { announced, without } from "../core/battle/omen.ts";
 import { afterOrder } from "../core/battle/orders.ts";
 import { afterPelting } from "../core/battle/pelt.ts";
@@ -191,6 +192,8 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
       return afterPunch(battle, event);
     case "cakeThrown":
       return afterPelting(battle, event);
+    case "bedUsed":
+      return afterBedding(battle, event);
     case "tubSpilled":
       return afterSpilling(battle, event);
     case "hitSpared":
@@ -261,6 +264,9 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
     }
     // It has stopped before whatever it hits
     case "obstacleRammed":
+      return battle;
+    // Back on its rack
+    case "boomerangThrown":
       return battle;
     case "obstacleBurst":
     case "obstacleToppled":

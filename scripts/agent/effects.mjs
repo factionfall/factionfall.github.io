@@ -4,7 +4,7 @@
 //
 // Usage:   npm run effects -- [hit shot barrel …] [--story arena] [--by humans.archmage.3] [--on orcs.brawler]
 //          [--times 0.2,0.36,0.5,0.75] [--terrain grass] [--place powder,yard] [--detail rich|plain] [--zoom 1.4] [--size 380x260] [--out tmp/effects.png]
-// Scenes:  hit block shot blast barrel spill storm frost smoke hourglass fuse swap prick totem snowball dragon cannon snapjaw glove goat cake tub oil lodestone boulder cart heal shield poison rout walk surrender rest fire trap crash engine boom spin flood bounce toss bees sink sinkpull sinkgone topple banner raise stun summon scare darken dark ignite chill broken (--by a boss). Missing: hit shot barrel heal shield poison
+// Scenes:  hit block shot blast barrel spill storm frost smoke hourglass fuse swap prick totem snowball dragon cannon snapjaw glove goat cake tub boomerang bed oil lodestone boulder cart heal shield poison rout walk surrender rest fire trap crash engine boom spin flood bounce toss bees sink sinkpull sinkgone topple banner raise stun summon scare darken dark ignite chill broken (--by a boss). Missing: hit shot barrel heal shield poison
 //          With --place: one row for each scene in the light and on the ground of each of these maps
 // Output:  path of the picture
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -140,6 +140,8 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
                 "goat",
                 "cake",
                 "tub",
+                "boomerang",
+                "bed",
                 "rest",
                 "bees",
               ].includes(name)
@@ -197,6 +199,8 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
     const goat = pack.obstacles?.find(({ spares }) => spares);
     const stand = pack.obstacles?.find(({ pelts }) => pelts);
     const tub = pack.obstacles?.find(({ spills }) => spills);
+    const rack = pack.obstacles?.find(({ loops }) => loops);
+    const bed = pack.obstacles?.find(({ naps }) => naps);
     const cart = pack.obstacles?.find(({ rides }) => rides);
     const hive = pack.obstacles?.find(({ swarms }) => swarms);
     const cap = pack.obstacles?.find(({ bounces }) => bounces);
@@ -324,6 +328,18 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
           ...{ to: fromOffset(4, 2), leaves: stand?.pelts.leaves },
         },
         { type: "squadStunned", squad: "a1", target: "d1" },
+      ],
+      boomerang: [
+        {
+          ...{ type: "boomerangThrown", squad: "a1", obstacle: rack?.id, hex: barrel },
+          hexes: [fromOffset(4, 2), fromOffset(5, 2), fromOffset(5, 3), fromOffset(4, 4), fromOffset(4, 3)],
+        },
+        { type: "squadHit", squad: "a1", target: "d1", damage: 9, health: 11 },
+      ],
+      bed: [
+        { type: "bedUsed", squad: "a1", obstacle: bed?.id, hex: barrel, leaves: bed?.naps.leaves },
+        { type: "squadHealed", squad: "a1", target: "a1", amount: 14, health: 20 },
+        { type: "squadStunned", squad: "a1", target: "a1" },
       ],
       tub: [
         {
@@ -599,6 +615,8 @@ async function sheet({ story, by, on, rows, times, terrain, detail, zoom, width,
     if (name === "goat" && goat) obstacles[hexKey(barrel)] = goat.id;
     if (name === "cake" && stand) obstacles[hexKey(barrel)] = stand.id;
     if (name === "tub" && tub) obstacles[hexKey(barrel)] = tub.id;
+    if (name === "boomerang" && rack) obstacles[hexKey(barrel)] = rack.id;
+    if (name === "bed" && bed) obstacles[hexKey(barrel)] = bed.id;
     if (name === "hourglass" && clock) obstacles[hexKey(barrel)] = clock.id;
     if (name === "oil" && oiler)
       for (const at of [barrel, fromOffset(4, 1)]) obstacles[hexKey(at)] = oiler.id;

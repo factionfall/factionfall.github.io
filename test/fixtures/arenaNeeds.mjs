@@ -25,6 +25,13 @@ const needs = {
   sleeperStirred: ["riddle-wake-up-call", "riddle-morning-grouch", "riddle-knock-twice"],
   obstacleRolled: ["riddle-fire-and-ice", "riddle-caught-cold"],
   glovePunched: ["riddle-handle-with-care", "riddle-left-right", "riddle-do-not-open"],
+  boomerangThrown: [
+    "riddle-into-the-loop",
+    "riddle-there-and-back",
+    "riddle-around-the-corner",
+    "riddle-flying-visit",
+    "riddle-scenic-flight",
+  ],
   tubSpilled: [
     "riddle-one-wash",
     "riddle-clean-sweep",

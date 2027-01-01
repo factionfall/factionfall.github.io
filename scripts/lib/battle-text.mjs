@@ -210,6 +210,10 @@ export function eventText(event) {
       return `${event.squad} opens ${event.obstacle}: a glove shoots out to ${place(event.to)}`;
     case "cakeThrown":
       return `${event.squad} throws a cake from ${event.obstacle} to ${place(event.to)}`;
+    case "boomerangThrown":
+      return `${event.squad} throws the boomerang of ${event.obstacle} over ${event.hexes.map(place).join(" ")}`;
+    case "bedUsed":
+      return `${event.squad} lies down in ${event.obstacle} on ${place(event.hex)}`;
     case "tubSpilled":
       return `${event.squad} tips over ${event.obstacle} on ${place(event.hex)}`;
     case "hitSpared":

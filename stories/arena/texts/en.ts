@@ -113,6 +113,10 @@ export const en = {
   "obstacle.cake-stand-one": "Cake stand (the last one)",
   "obstacle.cake-stand-empty": "Empty cake stand",
   "obstacle.wash-tub": "Wash tub",
+  "obstacle.boomerang-rack": "Boomerang rack",
+  "obstacle.camp-bed": "Camp bed",
+  "obstacle.camp-bed-rumpled": "Camp bed (rumpled)",
+  "obstacle.camp-bed-broken": "Worn-out camp bed",
   "obstacle.scapegoat": "Scapegoat",
   "obstacle.scapegoat-cross": "Cross scapegoat",
   "obstacle.totem": "Totem",
@@ -238,6 +242,8 @@ export const en = {
   "map.hothouse": "The hothouse",
   "map.pastry": "The pastry shop",
   "map.bathhouse": "The bathhouse",
+  "map.hunting-ground": "The hunting ground",
+  "map.dormitory": "The dormitory",
   "map.toy-shop": "The toy shop",
   "map.goat-farm": "The goat farm",
   "map.totem-vale": "The vale of totems",
@@ -336,6 +342,8 @@ export const en = {
   "map.drill-snapjaw": "Between two mouths",
   "map.drill-cake": "Outside the bakery",
   "map.drill-tub": "On bath day",
+  "map.drill-boomerang": "On the practice meadow",
+  "map.drill-bed": "Behind the gate",
   "map.drill-jack": "In front of the chasm",
   "map.drill-goat": "On the goats' pasture",
   "map.drill-totem": "The pole in the middle",
@@ -455,6 +463,12 @@ export const en = {
   "battle.feeding-time": "Feeding time",
   "battle.feeding-time.lesson":
     "A snapjaw bites the first one who stops beside it, friend or foe, and then chews until the next round ends. So keep away from it, wait for the humans, and let your bashers push them next to it.",
+  "battle.what-goes-around": "What goes around",
+  "battle.what-goes-around.lesson":
+    "Three who shoot stand close together. Stand beside the boomerang rack and tap it: the boomerang flies over the rack, three hexes straight on, turns right twice and comes back. It hits everybody on this triangle, your own people too, but nobody in the middle. The side you throw from decides where it flies.",
+  "battle.forty-winks": "Forty winks",
+  "battle.forty-winks.lesson":
+    "Two of you are badly hurt, and the orcs are still some way off. Put somebody who is hurt beside a camp bed and tap it: that heals a lot, but they sleep through their next turn. Let the healthy knight hold the gate meanwhile. Two can sleep in each bed, then it is worn out.",
   "battle.let-them-eat-cake": "Let them eat cake",
   "battle.let-them-eat-cake.lesson":
     "Two berserkers, and each of them is stronger than you. But you have cakes: stand beside a cake stand so that a berserker is in a straight line behind it, up to four hexes away, and tap the stand. Whoever has the cake in their face misses a turn. A second one does nothing to them for a while: use the time to go for the other one, all three of you.",
@@ -867,6 +881,11 @@ export const en = {
   "map.riddle-double-rinse-place": "Rinse twice",
   "map.riddle-slippery-slope-place": "Slippery when wet",
   "map.riddle-soft-soap-place": "Clean to the bone",
+  "map.riddle-into-the-loop-place": "Into the loop",
+  "map.riddle-there-and-back-place": "There and back",
+  "map.riddle-around-the-corner-place": "Around the corner",
+  "map.riddle-flying-visit-place": "Flying visit",
+  "map.riddle-scenic-flight-place": "Scenic flight",
   "map.riddle-handle-with-care-place": "Handle with care",
   "map.riddle-left-right-place": "Left, right",
   "map.riddle-do-not-open-place": "Please do not open",
@@ -1041,6 +1060,18 @@ export const en = {
     "The hook does not pull far. But on soap nobody stops sliding that soon.",
   "battle.riddle-soft-soap": "Clean to the bone",
   "battle.riddle-soft-soap.lesson": "The skeleton warrior can take a lot. But when did he last have a bath?",
+  "battle.riddle-into-the-loop": "Into the loop",
+  "battle.riddle-into-the-loop.lesson": "Whoever is not in the way has to be put there.",
+  "battle.riddle-there-and-back": "There and back",
+  "battle.riddle-there-and-back.lesson": "Two throws, three humans. It all depends on the side.",
+  "battle.riddle-around-the-corner": "Around the corner",
+  "battle.riddle-around-the-corner.lesson":
+    "Three orcs, and only two of you. One of you has to hit two at once, and so does the other.",
+  "battle.riddle-flying-visit": "Flying visit",
+  "battle.riddle-flying-visit.lesson": "You cannot get across the chasm. Something else can.",
+  "battle.riddle-scenic-flight": "Scenic flight",
+  "battle.riddle-scenic-flight.lesson":
+    "One keg, one boomerang, and three of the dead with plenty of time. First the loud one, then the quiet one?",
   "battle.riddle-handle-with-care": "Handle with care",
   "battle.riddle-handle-with-care.lesson":
     "One of the demons can take almost anything. But they stand right in front of a box, and behind them the ground ends.",
@@ -1186,6 +1217,12 @@ export const en = {
   "doctrine.gardeners": "Gardeners",
   "doctrine.gardeners.info":
     "Snapjaws stand in front of them and bite whoever stops beside them. Pass them in one go, or feed them a gardener.",
+  "doctrine.boomerang-throwers": "Boomerang throwers",
+  "doctrine.boomerang-throwers.info":
+    "Boomerang racks are in front of them. Every throw hits everybody on a triangle. Do not stand close together, or stand in the middle: nothing happens to you there.",
+  "doctrine.sleepyheads": "Sleepyheads",
+  "doctrine.sleepyheads.info":
+    "Whoever is hurt lies down in a camp bed. Let nobody get away whom you have nearly beaten, and wake the sleepers while they cannot fight back.",
   "doctrine.confectioners": "Confectioners",
   "doctrine.confectioners.info":
     "Cake stands are in front of them. Whoever has a cake in their face misses a turn. Keep your strongest out of the straight lines, or throw first.",
@@ -1375,6 +1412,12 @@ export const en = {
   "law.green-thumb": "Green thumb",
   "law.green-thumb.info":
     "Snapjaws grow on every battlefield. They bite whoever stops beside them, and are full for a while afterwards.",
+  "law.many-happy-returns": "Many happy returns",
+  "law.many-happy-returns.info":
+    "There are boomerang racks on every battlefield. A throw hits everybody on a triangle, friend and foe.",
+  "law.siesta": "Siesta",
+  "law.siesta.info":
+    "There are camp beds on every battlefield. Whoever lies down hurt is healed, but sleeps through their next turn.",
   "law.cake-fight": "Cake fight",
   "law.cake-fight.info":
     "There is a cake stand on every battlefield. Whoever has a cake in their face misses a turn.",
