@@ -449,6 +449,19 @@ Ten packages more (2027-01-01), while the towns of the campaign wait to be tried
 - [x] Room in the code: 367 of 375 KB, 366 before both things. Looked for unused texts, styles and functions: there are none
 - [x] How long the AI thinks: 0.14 s at most in the pastry shop, 0.17 s in the bathhouse, 0.43 s at the crossroads. Balance: humans alone 46 ± 6 after 68 in the first three seeds, orcs and dwarves about 42 ± 10, so nothing was changed
 
+Another ten (2027-01-01), a mixed one again:
+
+- [x] A new thing on the board, with a place and a lesson: the boomerang rack, which hits everybody on a triangle (D192)
+- [x] Another one, with a place and a lesson: the camp bed, a lot of health for a turn that is slept through (D192)
+- [x] Plans and laws with them: boomerang throwers and sleepyheads, many happy returns and siesta
+- [x] Puzzles with them: five with boomerangs, one of them with a keg as well. None with beds: whoever sleeps wins no turn
+- [x] Sounds of their own: a whirl that goes away and comes back, and a snore with a whistle
+- [x] New scenes: two on the title screen (it comes back, sweet dreams), two before a battle (the first throw, the alarm clock)
+- [x] The workshop for puzzles checked for mistakes: seven pairs looked the same in its lists (geysers, rafts, slopes, dry beds, lamps, mirrors), now a sign says where they lead; its squares are wide enough on a small phone
+- [x] All screens on a phone held sideways (667 × 375), which was left out last time: no findings
+- [x] How long the AI thinks, the first 15 commands at each of 69 places: 0.28 s at most (thunder ponds), 0.13 s on the hunting ground
+- [x] Balance of those who were weak last time, by themselves, 160 battles each: orcs 55 ± 8, dwarves 48 ± 8, so nothing was changed
+
 **Exit:** does the maintainer want to play one more battle after each battle?
 
 ## Phase 6 – Story: a campaign for the Arena

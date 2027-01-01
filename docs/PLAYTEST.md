@@ -3,6 +3,13 @@
 Fragen, die nur beim Spielen zu beantworten sind, die neuesten zuerst. Nichts davon hält die Arbeit auf. Beantwortete werden gestrichen,
 was daraus folgt, steht in ROADMAP. Nie ganz lesen: `node scripts/agent/md-section.mjs docs/PLAYTEST.md "1.26.0"`.
 
+## 1.32.0
+
+**Bumerangständer** (Übung „Alles kommt zurück“, Ort „Die Jagdgründe“): Sieht man vor dem Wurf, wohin das Dreieck geht? Nutzt man die sichere Mitte? Er geht nie aus: In den Jagdgründen wird gut achtmal je Kampf geworfen, zu oft?
+**Feldbett** (Übung „Ein Nickerchen“, Ort „Der Schlafsaal“): Lohnt sich das Schlafen, oder traut man sich nie? Fällt auf, dass das Bett nach zwei Schläfern hin ist?
+Fünf neue Rätsel am Ende der Liste. Titelszenen „it-comes-back“ und „sweet-dreams“: lustig? Das Schwirren und das Schnarchen sind nur gerechnet, nicht gehört.
+**Werkstatt für Rätsel:** Sind die Pfeile hinter Geysir, Floß, Spiegel verständlich?
+
 ## 1.31.0
 
 **Tortenstand** (Übung „Torte für alle“, Ort „Die Konditorei“): Sieht man, wer in der Linie steht? Lohnt es, für eine Torte den eigenen Angriff herzugeben, oder nervt es, selbst auszusetzen? Drei Torten je Stand: zu viele?
