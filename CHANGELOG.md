@@ -2,6 +2,17 @@
 
 What changes for players, newest version first.
 
+## 1.32.0 – 2027-01-01
+
+A boomerang that really comes back, and a bed for everybody who has overdone it.
+
+- **The boomerang rack:** whoever stands beside it throws the boomerang over it. It flies a triangle, hits everybody on its way, friend and foe, and comes back. Whoever stands in the middle is safe. The racks are on the hunting ground, and there is a practice battle for them.
+- **The camp bed:** whoever is hurt can lie down. That heals more than a healer does, but you sleep through your next turn. After two sleepers the bed is worn out. The beds are in the dormitory, with a practice battle too.
+- **New plans and laws:** boomerang throwers and sleepyheads as enemies, many happy returns and siesta in the leagues.
+- **Five new puzzles:** all with a boomerang, one of them with a keg as well.
+- **New scenes and sounds:** two scenes on the title screen and two before a battle, with a whirl and a snore.
+- **Workshop for puzzles:** geysers, rafts, snowy slopes, dry river beds, mirrors and sun lamps now show which way they work. Before, they were in the list twice and looked the same. On small phones the squares are wider.
+
 ## 1.31.0 – 2027-01-01
 
 Two new things on the board, and neither is good for anybody's dignity: cakes that fly into faces, and a full wash tub.

@@ -3,6 +3,17 @@
 Was sich für Spieler ändert, die neueste Version zuerst. Seit 1.17.0 auf Deutsch, vorher nur [auf Englisch](CHANGELOG.md). Das Spiel zeigt beides auf dem Titelbild, bevor man aktualisiert:
 gleiche Versionen, gleich viele Punkte.
 
+## 1.32.0 – 2027-01-01
+
+Ein Bumerang, der wirklich zurückkommt, und ein Bett für alle, die es übertrieben haben.
+
+- **Der Bumerangständer:** Wer daneben steht, wirft den Bumerang darüber hinweg. Er fliegt ein Dreieck, trifft alle auf seiner Bahn, Freund und Feind, und kommt zurück. Wer in der Mitte steht, dem passiert nichts. Die Ständer stehen in den Jagdgründen, und es gibt eine Übung dazu.
+- **Das Feldbett:** Wer verletzt ist, kann sich hinlegen. Das heilt mehr als ein Heiler, aber den nächsten Zug verschläft man. Nach zwei Schläfern ist das Bett durchgelegen. Die Betten stehen im Schlafsaal, auch mit einer Übung.
+- **Neue Pläne und Gesetze:** Bumerangwerfer und Schlafmützen als Gegner, „Auf Wiedersehen“ und Mittagsruhe in den Ligen.
+- **Fünf neue Rätsel:** alle mit einem Bumerang, eines auch mit einem Fass.
+- **Neue Szenen und Klänge:** zwei Szenen auf dem Titelbild und zwei vor einem Kampf, dazu ein Schwirren und ein Schnarchen.
+- **Werkstatt für Rätsel:** Geysire, Flöße, Schneehänge, trockene Flussbetten, Spiegel und Sonnenlampen zeigen jetzt, in welche Richtung sie wirken. Vorher standen sie doppelt in der Liste und sahen gleich aus. Auf kleinen Telefonen sind die Felder breiter.
+
 ## 1.31.0 – 2027-01-01
 
 Zwei neue Dinge auf dem Brett, und beide schaden der Würde: Torten, die in Gesichter fliegen, und ein voller Waschzuber.
