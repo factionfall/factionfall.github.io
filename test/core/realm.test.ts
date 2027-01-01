@@ -25,6 +25,7 @@ import { endRound } from "../../src/core/realm/round.ts";
 import {
   build,
   buildRefusal,
+  canRise,
   chancesOf,
   found,
   foundRefusal,
@@ -164,16 +165,32 @@ test("a settlement sends only its own people, as many as there is room for, to a
   assert.equal(hireRefusal(map, away, home, {}), "noBand");
 });
 
-test("squads rise where somebody teaches them", () => {
+test("squads rise wherever they are, as soon as somebody teaches them anywhere", () => {
   const taught = later(build(map, realm, "home", "school"), 2);
   const ada = bandOf(taught, "ada") ?? assert.fail();
   const squad = ada.squads[0] ?? assert.fail();
-  const training = trainingFor(mini, map, taught, ada, squad) ?? assert.fail();
+  const training = trainingFor(mini, map, taught, squad) ?? assert.fail();
   const to = training.to[0] ?? assert.fail();
   const risen = train(mini, map, taught, "ada", 0, to);
   assert.equal(bandOf(risen, "ada")?.squads[0]?.unit, to);
   assert.equal(risen.purse.parts, (taught.purse.parts ?? 0) - 2);
-  assert.equal(trainingFor(mini, map, realm, ada, squad), null);
+  assert.equal(trainingFor(mini, map, realm, squad), null);
+  const away = marchTo(mini, map, taught, "ada", at(1, 0)).state;
+  const there = bandOf(away, "ada") ?? assert.fail();
+  assert.deepEqual(trainingFor(mini, map, away, squad), training, "nobody has to walk back");
+  assert.equal(bandOf(train(mini, map, away, "ada", 0, to), "ada")?.squads[0]?.unit, to);
+  assert.equal(canRise(mini, map, away, there), true);
+  assert.equal(canRise(mini, map, { ...away, purse: {} }, there), false, "nobody can pay");
+});
+
+test("between two teachers the cheaper one teaches", () => {
+  const dear: RealmDef = {
+    ...map,
+    structures: [...map.structures, { id: "academy", cost: {}, rounds: 1, trains: [{ parts: 5 }] }],
+  };
+  const settlements = realm.settlements.map((one) => ({ ...one, built: ["academy", "school"] }));
+  const squad = bandOf(realm, "ada")?.squads[0] ?? assert.fail();
+  assert.deepEqual(trainingFor(mini, dear, { ...realm, settlements }, squad)?.price, { parts: 2 });
 });
 
 test("whoever has won often enough rises for nothing and anywhere, and begins to count anew", () => {
@@ -187,10 +204,10 @@ test("whoever has won often enough rises for nothing and anywhere, and begins to
   const first = (state: RealmState) => ada(state).squads[0] ?? assert.fail();
   const once = after(near, true, ["a2"]);
   assert.equal(first(once).wins, 1, "also for whoever fell in a victory");
-  assert.equal(trainingFor(mini, proud, once, ada(once), first(once)), null);
+  assert.equal(trainingFor(mini, proud, once, first(once)), null);
   const twice = { ...once, bands: [{ ...ada(once), squads: [{ ...first(once), wins: 2 }] }] };
-  assert.equal(trainingFor(mini, map, twice, ada(twice), first(twice)), null, "not on every map");
-  const training = trainingFor(mini, proud, twice, ada(twice), first(twice)) ?? assert.fail();
+  assert.equal(trainingFor(mini, map, twice, first(twice)), null, "not on every map");
+  const training = trainingFor(mini, proud, twice, first(twice)) ?? assert.fail();
   assert.deepEqual(training.price, {});
   const risen = train(mini, proud, twice, "ada", 0, training.to[0] ?? "");
   assert.equal(first(risen).wins, undefined);
@@ -361,7 +378,7 @@ test("a place stands in the colours of whoever took it", () => {
 
 test("a settlement says what can still be done there in this round", () => {
   const home = (state: RealmState) => state.settlements[0] ?? assert.fail();
-  const chances = (state: RealmState) => chancesOf(mini, map, state, home(state));
+  const chances = (state: RealmState) => chancesOf(map, state, home(state));
   assert.deepEqual(chances(realm), ["build"]);
   assert.deepEqual(chances({ ...realm, purse: { credits: 0, parts: 0 } }), []);
   const built = build(map, realm, "home", "hall");

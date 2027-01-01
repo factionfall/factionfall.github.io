@@ -1,6 +1,8 @@
 // One thing of a story as triangles: a part of the kit, additions of its own, or both.
 import { BufferGeometry, Float32BufferAttribute, Vector3 } from "three";
+import type { Paint } from "../story/figure.ts";
 import type { ThingDef } from "../story/model.ts";
+import type { Colour } from "../story/types.ts";
 import { addSolid, lightOf } from "./figure.ts";
 import type { Kit } from "./kit.ts";
 import { type metalTest, setMetal } from "./material.ts";
@@ -10,13 +12,20 @@ import { solid } from "./shapes.ts";
 type Solids = Parameters<typeof addSolid>[0];
 type IsMetal = ReturnType<typeof metalTest>;
 
-/** Stands on the ground, its middle over the middle of its place. Knows its box. */
-export function thingGeometry(kit: Kit, def: ThingDef, isMetal: IsMetal): BufferGeometry {
+const plain = (paint: Paint): Colour => (paint === "faction" ? "#888888" : paint);
+
+/** Stands on the ground, its middle over the middle of its place. Knows its box. `colourOf`: for its own additions. */
+export function thingGeometry(
+  kit: Kit,
+  def: ThingDef,
+  isMetal: IsMetal,
+  colourOf: (paint: Paint) => Colour = plain,
+): BufferGeometry {
   const lists = { places: [], normals: [], colours: [], metal: [], corners: [] } as Solids;
   if (def.thing) addThing(kit, lists, def, def.thing, isMetal);
   for (const part of def.extra ?? []) {
     const shines = (colour: Rgb) => def.shines === true && isMetal(colour);
-    addSolid(lists, solid(part), 0, rgbOf(part.paint === "faction" ? "#888888" : part.paint), shines);
+    addSolid(lists, solid(part), 0, rgbOf(colourOf(part.paint)), shines);
   }
   const geometry = geometryOf(lists);
   geometry.computeBoundingBox();

@@ -2,6 +2,7 @@
 import type { EffectsLook, PuffDef } from "./effect.ts";
 import type { ClipName, Paint, PartDef, Vec } from "./figure.ts";
 import type { PreludeDef, SkitsLook } from "./skit.ts";
+import type { TownLook } from "./town.ts";
 import type { Colour } from "./types.ts";
 
 // `hit`: from 0 to 1, when the blow lands in this clip. Missing = in the middle
@@ -85,6 +86,8 @@ export type ModelsLook = {
   readonly moods?: Readonly<Record<string, MoodDef>>;
   // Fire, smoke and sparks. Without it only shots and blasts are seen
   readonly effects?: EffectsLook;
+  // Settlements from the inside. Without it they are only drawn as signs
+  readonly town?: TownLook;
   // What is played on the title screen
   readonly skits?: SkitsLook;
   // Now and then before a battle

@@ -16,6 +16,7 @@ export { landPicture } from "./land.ts";
 export { painter } from "./portraits.ts";
 export type { Detail } from "./quality.ts";
 export { Theatre, type TheatreOptions } from "./Theatre.ts";
+export { thingPainter } from "./town.ts";
 
 export type BattleView3d = BattleView & {
   /** How much the picture may cost. */

@@ -1,6 +1,7 @@
 // Entry point: wires the layers together and changes between the screens.
 import "./style.css";
 import "./hud.css";
+import "./town.css";
 import type { OpenBattle } from "./battle.ts";
 import { openBench, openRiddle, playBench, playRiddle } from "./bench.ts";
 import { openCampaign, openChapter } from "./campaign.ts";

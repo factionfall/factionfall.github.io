@@ -1279,6 +1279,8 @@ export type Theme = ThemeBasics & {
   readonly factions: Readonly<
     Record<string, { readonly colour: Colour; readonly away?: Colour; readonly like?: string }>
   >;
+  // By id of the resource: a sign for prices, drawn in 24 × 24. Missing: its name
+  readonly resources?: Readonly<Record<string, { readonly colour: Colour; readonly path: string }>>;
 };
 
 // stories/index.json: enough for a menu, without loading a story

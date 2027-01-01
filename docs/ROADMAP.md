@@ -463,6 +463,8 @@ Asked for on 2026-12-30, with the six factions as they are. Concept: `docs/stori
   - [x] How many the purse is enough for, beside each fighter for hire
   - [x] How the chosen army would do against each of the three columns
   - [x] Measured anew: 48 of 51 visits won instead of 48 of 76
+- [x] Less like an office, as the maintainer asked (2027-01-01): settlements from the inside with structures to tap (D189), rising right in the army (D190), prices as signs, buttons that give way, a goat
+- [ ] The camp of the tournament in the same way: army as a row of figures, recruiting and gear as places to tap. Only if the maintainer likes the towns
 - [ ] Maintainer: do the twenty rounds work (length, pressure, enough to decide)?
 - [ ] Maintainer: play it from the beginning to one end (tone, length, difficulty)
 

@@ -65,7 +65,8 @@ export const enRealm: TextTable = {
   "structure.great-hall": "Great hall",
   "structure.great-hall.about": "Sends the best of a people. They cost a lot of ore.",
   "structure.training-yard": "Drill yard",
-  "structure.training-yard.about": "Whoever stands here can rise a rank for ore, and choose a talent.",
+  "structure.training-yard.about":
+    "As long as one of these stands, every squad can rise a rank for ore and choose a talent, wherever it is.",
   "structure.storehouse": "Storehouse",
   "structure.storehouse.about": "Brings a little timber and ore each round.",
   "structure.infirmary": "Infirmary",
@@ -73,6 +74,54 @@ export const enRealm: TextTable = {
   "structure.high-wall": "Ramparts",
   "structure.high-wall.about":
     "Each column of the king is one short: somebody has to watch the wall. One wall is enough.",
+
+  // What is called out of them, and what the goat on the roof thinks of it
+  ...numbered(
+    "structure.barracks.said",
+    "Push-ups! No, YOU do them. I count.",
+    "Who has put the long johns in the wash again?",
+  ),
+  ...numbered(
+    "structure.shooting-range.said",
+    "We hit everything. Except for the targets.",
+    "The sign started it!",
+  ),
+  ...numbered(
+    "structure.shrine.said",
+    "Quiet, please. Somebody is meditating. Or asleep.",
+    "Miracles only until 5 o'clock today.",
+  ),
+  ...numbered("structure.great-hall.said", "Shoes off! The carpet is new.", "Heroes only. And the cook."),
+  ...numbered(
+    "structure.training-yard.said",
+    "The straw man has not lost in 312 fights.",
+    "The bucket is no helmet. But do not tell him.",
+  ),
+  ...numbered(
+    "structure.storehouse.said",
+    "Everything is counted! Except for the cheese. It rolls.",
+    "We have two kinds of timber: mine and yours.",
+  ),
+  ...numbered(
+    "structure.infirmary.said",
+    "Just a scratch. You still have the other arm.",
+    "The medicine tastes awful. That is how you know it works.",
+  ),
+  ...numbered(
+    "structure.high-wall.said",
+    "Halt! Who goes there? Oh, you live here.",
+    "The key? In a safe place. Inside.",
+  ),
+  pet: "The goat",
+  ...numbered(
+    "pet",
+    "Baaaah.",
+    "The goat has eaten the building plan. It was good.",
+    "Nobody knows how she gets up there. Neither does she.",
+    "Bah? Bah!",
+    "She wants to be mayor. She is ahead in the polls.",
+    "That is enough petting now.",
+  ),
 
   "map.timber-yard": "The timber yard",
   "map.robbers-hollow": "Robbers' hollow",

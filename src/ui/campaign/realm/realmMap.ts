@@ -200,7 +200,7 @@ export function realmMap(
   const marks: HTMLElement[] = [];
   const named: Named[] = [];
   for (const home of realm.settlements) {
-    const chances = chancesOf(story, def, realm, home);
+    const chances = chancesOf(def, realm, home);
     const name = settlementName(story, home);
     named.push({ hex: home.hex, name });
     marks.push(

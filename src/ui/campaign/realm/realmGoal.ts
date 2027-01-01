@@ -7,6 +7,7 @@ import type { StoryPack } from "../../../story/types.ts";
 import { el } from "../../el.ts";
 import { fold } from "../../fold.ts";
 import { signedText } from "../../world/worldEventText.ts";
+import { resourceSign } from "./price.ts";
 import { unitsText } from "./realmText.ts";
 
 type RealmAct = ActDef & { readonly realm: RealmDef };
@@ -43,7 +44,8 @@ export function purse(story: StoryPack, def: RealmDef, realm: RealmState): HTMLE
       el(
         "li",
         {},
-        `${storyText(story.texts, `resource.${id}`)} `,
+        el("span", { class: "visually-hidden" }, `${storyText(story.texts, `resource.${id}`)} `),
+        resourceSign(story, id),
         el("strong", {}, `${realm.purse[id] ?? 0}`),
         el("span", { class: "muted" }, ` ${signedText(income[id] ?? 0)}`),
       ),

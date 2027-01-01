@@ -63,7 +63,7 @@ function choices(state, pick) {
         steps.push(() => (visit ? chapter(state, visit, person, pick) : raid(state, person, hex, pick)));
     }
     band.squads.forEach((squad, index) => {
-      const training = trainingFor(rules, map, realm, band, squad);
+      const training = trainingFor(rules, map, realm, squad);
       if (training && canPay(realm.purse, training.price))
         for (const to of training.to) keep(() => train(rules, map, realm, person, index, to));
     });

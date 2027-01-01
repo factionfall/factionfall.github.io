@@ -3,6 +3,13 @@
 Fragen, die nur beim Spielen zu beantworten sind, die neuesten zuerst. Nichts davon hält die Arbeit auf. Beantwortete werden gestrichen,
 was daraus folgt, steht in ROADMAP. Nie ganz lesen: `node scripts/agent/md-section.mjs docs/PLAYTEST.md "1.26.0"`.
 
+## 1.30.0
+
+**Stadtansicht in Akt II** (auf eine eigene Siedlung tippen): Findet man sich ohne Erklärung zurecht? Trifft man die Häuser auf dem Telefon, vor allem hochkant? Ist klar, dass die blassen noch gebaut werden können? Ein Tipp mehr als früher, wenn ein Heer nur in die Stadt laufen soll: stört das?
+**Aufsteigen am Heer** (gelber Pfeil): schnell genug? Der Übungsplatz wirkt jetzt im ganzen Reich: zu leicht, oder genau richtig?
+**Witze:** Sind die Sprüche der Gebäude (Texte `structure.<id>.said`) und der Ziege (`pet`) lustig, oder nutzen sie sich ab? Zwei je Haus, sechs für die Ziege, mehr sind leicht ergänzt. Geräusche beim Bauen, Anwerben und Aufsteigen sind nur ausgewählt, nicht gehört.
+**Knöpfe im ganzen Spiel:** besser so? Das Lager des Turniers hat nur die neuen Knöpfe bekommen, der Aufbau ist der alte: Soll es auch so umgebaut werden?
+
 ## 1.29.0
 
 **Kampagne leichter** (Anwerben ohne Grenze, 10 Schritte, Gegner mit 80 %): Passt es jetzt, oder ist es zu leicht geworden? Die KI gewinnt fast alles. Die Grenzen sind zwei Zahlen: `limits` in `stories/arena/campaign.ts`. Ein laufender Spielstand geht weiter, die 10 Schritte gibt es ab der nächsten Runde.

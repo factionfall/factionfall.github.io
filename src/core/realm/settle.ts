@@ -108,20 +108,34 @@ export type Training = { readonly to: readonly string[]; readonly price: Amounts
 export const isProven = ({ proven }: RealmDef, { wins = 0 }: BandSquad): boolean =>
   proven !== undefined && wins >= proven;
 
-/** What a squad can become where its army stands, and for how much. Null: nothing, or not here. */
+const FREE: Amounts = {};
+const sumOf = (price: Amounts): number => Object.values(price).reduce((sum, each) => sum + each, 0);
+
+/** What a squad can become, and for how much. Whoever teaches may be anywhere in the realm. Null: nothing, or nobody does. */
 export function trainingFor(
   rules: Rules,
   def: RealmDef,
-  state: RealmState,
-  { hex }: Band,
+  { settlements }: RealmState,
   squad: BandSquad,
 ): Training | null {
   const { unit } = squad;
-  const trains = settlementOn(state, hex)?.built.flatMap((id) => structureOf(def, id).trains ?? []) ?? [];
   const to = unitDef(rules, unit).evolves?.to ?? [];
-  const price = isProven(def, squad) ? {} : trains[rankOf(rules, unit) - 1];
-  return to.length > 0 && price ? { to, price } : null;
+  if (to.length === 0) return null;
+  if (isProven(def, squad)) return { to, price: FREE };
+  const rank = rankOf(rules, unit) - 1;
+  const prices = settlements
+    .flatMap(({ built }) => built.map((id) => structureOf(def, id).trains?.[rank]))
+    .filter((price) => price !== undefined);
+  const [price] = prices.sort((a, b) => sumOf(a) - sumOf(b));
+  return price ? { to, price } : null;
 }
+
+/** Whether somebody in the army can rise right now, and it can be paid for. */
+export const canRise = (rules: Rules, def: RealmDef, state: RealmState, { squads }: Band): boolean =>
+  squads.some((squad) => {
+    const training = trainingFor(rules, def, state, squad);
+    return training !== null && canPay(state.purse, training.price);
+  });
 
 /** From 1: how often it has become something else. */
 export function rankOf(rules: Rules, unit: string): number {
@@ -139,7 +153,7 @@ export function train(
 ): RealmState {
   const band = bandOf(state, person);
   const squad = band?.squads[index];
-  const training = band && squad && trainingFor(rules, def, state, band, squad);
+  const training = band && squad && trainingFor(rules, def, state, squad);
   if (!band || !squad || !training?.to.includes(to) || !canPay(state.purse, training.price))
     throw new Error(`"${person}" cannot train "${to}"`);
   // Wounds stay wounds
@@ -172,19 +186,13 @@ export function found(def: RealmDef, state: RealmState, person: string): RealmSt
   return changeBand({ ...paid, settlements: [...paid.settlements, home] }, person, { moves: 0, half: false });
 }
 
-export type Chance = "build" | "hire" | "train";
+export type Chance = "build" | "hire";
 
 /** What can be done there right now and is paid for: for whoever would forget it before the round ends. */
-export function chancesOf(rules: Rules, def: RealmDef, state: RealmState, home: Settlement): Chance[] {
-  const guest = state.bands.find(({ hex }) => sameHex(hex, home.hex));
-  const learns = (squad: BandSquad) => {
-    const training = guest && trainingFor(rules, def, state, guest, squad);
-    return training != null && canPay(state.purse, training.price);
-  };
+export function chancesOf(def: RealmDef, state: RealmState, home: Settlement): Chance[] {
   const open: Readonly<Record<Chance, boolean>> = {
     build: def.structures.some(({ id }) => buildRefusal(def, state, home, id) === null),
     hire: hiresOf(def, home).some(({ price }) => hireRefusal(def, state, home, price) === null),
-    train: guest?.squads.some(learns) ?? false,
   };
-  return (["build", "hire", "train"] as const).filter((one) => open[one]);
+  return (["build", "hire"] as const).filter((one) => open[one]);
 }

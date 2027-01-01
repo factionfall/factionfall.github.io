@@ -26,6 +26,7 @@ import { ENGINE_VERSION } from "../../src/story/load.ts";
 import { readKit } from "../../src/view3d/kit.ts";
 import { campaignIds, campaignKeys, checkCampaigns } from "./campaign-checks.mjs";
 import { musicFiles, soundFiles } from "./stories.mjs";
+import { checkTown, townKeys } from "./town-checks.mjs";
 
 const ID = /^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/;
 const COLOUR = /^#[0-9a-f]{6}$/;
@@ -1924,6 +1925,7 @@ function checkTexts(pack) {
     ...findKeys(pack),
     ...lessons,
     ...campaignKeys(pack),
+    ...townKeys(pack),
     ...steps,
     ...intros,
     ...contentIds(pack).law.map((id) => `law.${id}.info`),
@@ -2137,7 +2139,7 @@ function checkModels(pack, dir) {
       problems.push(`models.obstacles.${id}: unknown thing "${thing}"`);
     checkPaint(`models.obstacles.${id}`, paint);
   }
-  return [...problems, ...checkEffects(pack, kit), ...checkSkits(pack, kit)];
+  return [...problems, ...checkEffects(pack, kit), ...checkSkits(pack, kit), ...checkTown(pack, kit.things)];
 }
 
 // The scenes of the title screen and before a battle: whoever plays has to exist, and has to be gone or done in time

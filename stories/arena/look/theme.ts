@@ -138,6 +138,17 @@ export const theme = {
     "raft-east": { fill: "#b07c44", line: "#fff4c8", other: "#96683a" },
     "raft-west": { fill: "#b07c44", line: "#fff4c8", other: "#96683a" },
   },
+  resources: {
+    // A log with its rings, and a lump with edges
+    timber: {
+      colour: "#e0a05c",
+      path: "M7 5h10a5 7 0 0 1 0 14H7A5 7 0 0 1 7 5zm0 2.5a2.7 4.5 0 0 0 0 9 2.7 4.5 0 0 0 0-9zm0 2.5a1.2 2 0 0 1 0 4 1.2 2 0 0 1 0-4z",
+    },
+    ore: {
+      colour: "#a9c4e6",
+      path: "M8 4l8-1 5 7-2 9-9 2-7-6 1-7zm1.5 2.5L7 10l4 1.5 4-5zM12.5 13l-1 5.5 5.5-1.500 1.500-6z",
+    },
+  },
   factions: {
     humans: { colour: "#5c9bf0", away: "#e8463c" },
     orcs: { colour: "#7cc04a", away: "#d850a8" },

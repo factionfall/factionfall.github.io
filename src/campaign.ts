@@ -42,6 +42,7 @@ import type { Models } from "./models.ts";
 import { readSetting, writeSetting } from "./platform/settings.ts";
 import { dateText } from "./platform/today.ts";
 import { playBattle } from "./singleBattle.ts";
+import { openSounds } from "./sounds.ts";
 import type { CampaignBadgeDef, CampaignDef, ChapterDef } from "./story/campaign.ts";
 import type { RealmDef } from "./story/realm.ts";
 import type { StoryPack } from "./story/types.ts";
@@ -163,6 +164,7 @@ export function openCampaign(
   const onRise = (person: string, unit: string) => change(riseTo(story, def, state, person, unit));
   if (act && realm && nowIn(def, state)?.act === act.id && !isDue(act.realm, realm)) {
     const listen = told;
+    const sounds = openSounds(story);
     const map = realmScreen(
       story,
       act,
@@ -176,15 +178,18 @@ export function openCampaign(
         }),
         rising: companyOf(story, def, state)
           .filter(({ rises }) => rises.length > 0)
-          .map((one) =>
-            companionCard(story, one, picture, {
+          .map((one) => ({
+            person: one.person.id,
+            card: companionCard(story, one, picture, {
               // The map may have changed since
               onRise: (person, unit) =>
                 change(riseTo(story, def, running(story, def) ?? state, person, unit)),
             }),
-          ),
+          })),
         badges,
         news: [...brought, ...freshLines(story, won)],
+        town: models?.town ?? null,
+        play: (cue, unit) => sounds?.play(cue, unit),
         onKeep: (after) => {
           const changed = { ...(running(story, def) ?? state), realm: after };
           keep(story, def, changed);

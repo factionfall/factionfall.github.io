@@ -289,7 +289,7 @@ function spend(rules, map, now, change) {
   for (const { person } of now().bands)
     for (let index = 0; index < now().bands.find((one) => one.person === person).squads.length; index++) {
       const band = now().bands.find((one) => one.person === person);
-      const training = trainingFor(rules, map, now(), band, band.squads[index]);
+      const training = trainingFor(rules, map, now(), band.squads[index]);
       if (training && canPay(now().purse, training.price))
         change(train(rules, map, now(), person, index, training.to[0]));
     }

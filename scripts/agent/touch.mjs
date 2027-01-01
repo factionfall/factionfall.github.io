@@ -101,6 +101,8 @@ const findings = (least) => `(() => {
       .map(([x, y]) => document.elementFromPoint(x, y))
       // An open menu lies over the battle on purpose
       .filter((over) => over && (one.closest(".menu-items") || !over.closest(".menu-items")))
+      // The name of something, which does the same when it is tapped
+      .filter((over) => !over.closest("[data-of]") || over.closest("[data-of]").dataset.of !== one.getAttribute("aria-label"))
       .filter((over) => !one.contains(over) && !over.contains(one));
     if (covers.length > spots.length / 2) found.push(what + ": under " + covers[0].tagName.toLowerCase() + "." + covers[0].className);
   }

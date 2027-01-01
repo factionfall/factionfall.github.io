@@ -14,7 +14,8 @@ export type Sounds = {
   readonly channel: () => Channel;
   /** What is heard in a beat, played at this speed. */
   readonly beat: (beat: Beat, speed: number) => void;
-  readonly play: (cue: SoundCue) => void;
+  /** `unit`: in its own voice, if it has one. */
+  readonly play: (cue: SoundCue, unit?: string) => void;
   /** What was still to come is left out. */
   readonly hush: () => void;
 };
@@ -82,7 +83,7 @@ export function openSounds(story: StoryPack): Sounds | null {
     beat(beat, speed) {
       for (const { cue, unit, at } of cuesOf(beat)) sound(cue, unit, passedAt(beat, at) / speed);
     },
-    play: (cue) => sound(cue, null, 0),
+    play: (cue, unit) => sound(cue, unit ?? null, 0),
     hush,
   };
 }

@@ -66,7 +66,7 @@ export const deRealm: TextTable = {
   "structure.great-hall.about": "Schickt die Besten eines Volkes. Sie kosten viel Erz.",
   "structure.training-yard": "Übungsplatz",
   "structure.training-yard.about":
-    "Wer hier steht, kann gegen Erz einen Rang aufsteigen und ein Talent wählen.",
+    "Solange einer davon steht, kann jeder Trupp gegen Erz einen Rang aufsteigen und ein Talent wählen, wo er auch ist.",
   "structure.storehouse": "Lagerhaus",
   "structure.storehouse.about": "Bringt jede Runde etwas Holz und Erz.",
   "structure.infirmary": "Lazarett",
@@ -74,6 +74,58 @@ export const deRealm: TextTable = {
   "structure.high-wall": "Wehrmauer",
   "structure.high-wall.about":
     "In jeder Heersäule des Königs fehlt einer: Er muss die Mauer bewachen. Eine Mauer genügt.",
+
+  // What is called out of them, and what the goat on the roof thinks of it
+  ...numbered(
+    "structure.barracks.said",
+    "Liegestütze! Nein, DU machst sie. Ich zähle.",
+    "Wer hat schon wieder die Unterhosen mitgewaschen?",
+  ),
+  ...numbered(
+    "structure.shooting-range.said",
+    "Wir treffen alles. Nur die Scheiben nicht.",
+    "Das Schild hat angefangen!",
+  ),
+  ...numbered(
+    "structure.shrine.said",
+    "Bitte leise. Hier meditiert jemand. Oder er schläft.",
+    "Wunder heute nur bis 17 Uhr.",
+  ),
+  ...numbered(
+    "structure.great-hall.said",
+    "Schuhe aus! Der Teppich ist neu.",
+    "Eintritt nur für Helden. Und für den Koch.",
+  ),
+  ...numbered(
+    "structure.training-yard.said",
+    "Die Strohpuppe ist seit 312 Kämpfen ungeschlagen.",
+    "Der Eimer ist kein Helm. Aber sag es ihm nicht.",
+  ),
+  ...numbered(
+    "structure.storehouse.said",
+    "Alles gezählt! Bis auf den Käse. Der rollt.",
+    "Wir haben zwei Sorten Holz: meins und deins.",
+  ),
+  ...numbered(
+    "structure.infirmary.said",
+    "Nur ein Kratzer. Der andere Arm ist ja noch dran.",
+    "Die Medizin schmeckt scheußlich. Daran merkt man, dass sie wirkt.",
+  ),
+  ...numbered(
+    "structure.high-wall.said",
+    "Halt! Wer da? Ach, ihr wohnt hier.",
+    "Der Schlüssel? Liegt sicher. Drinnen.",
+  ),
+  pet: "Die Ziege",
+  ...numbered(
+    "pet",
+    "Määäh.",
+    "Die Ziege hat den Bauplan gefressen. Er war gut.",
+    "Niemand weiß, wie sie da hochkommt. Sie auch nicht.",
+    "Mäh? Mäh!",
+    "Sie möchte Bürgermeisterin werden. Die Umfragen sehen gut aus.",
+    "Jetzt ist es aber genug gestreichelt.",
+  ),
 
   "map.timber-yard": "Der Holzplatz",
   "map.robbers-hollow": "Die Räuberkuhle",

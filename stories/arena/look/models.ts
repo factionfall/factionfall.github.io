@@ -48,6 +48,7 @@ import { preludes } from "./preludes.ts";
 import { robberLooks } from "./robbers.ts";
 import { shaped } from "./roles.ts";
 import { skits } from "./skits.ts";
+import { town } from "./town.ts";
 import { goat, jack } from "./toys.ts";
 import { unlocked } from "./unlocked.ts";
 
@@ -1766,6 +1767,7 @@ export const models: ModelsLook = {
   moods,
   // Steel, bright and dark, and what we have painted golden
   metals: ["#98a4aa", "#737c81", "#d0d8db", GOLD],
+  town,
   skits,
   preludes,
 };

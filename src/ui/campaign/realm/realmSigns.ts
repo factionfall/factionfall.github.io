@@ -13,7 +13,6 @@ const SIGNS = {
   camp: "M-3-14L0-19 3-14 19 16H7L0 0-7 16H-19z",
   build: "M-18-14h24l10 8-5 6-7-5h-4v23h-9V-5h-9z",
   hire: "M-5-16a8 8 0 1 1 0 16 8 8 0 1 1 0-16zM-20 18c0-11 6-15 15-15S10 7 10 18zM10-12h4v-5h5v5h4v5h-4v5h-5v-5h-4z",
-  train: "M-17 2L0-15 17 2v9L0-6l-17 17z",
 } as const;
 
 export const svg = (name: string, attrs: Readonly<Record<string, string | number>>): SVGElement => {

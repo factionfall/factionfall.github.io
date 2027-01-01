@@ -421,7 +421,7 @@ commit. They exist so that growth is noticed and has a reason.
 
 | What | Starting value |
 |---|---|
-| Code incl. three.js (gzip) | 365 KB (350 KB until D176, 700 KB until D57, 550 KB with Phaser until D87) |
+| Code incl. three.js (gzip) | 375 KB (365 KB until D189, 350 KB until D176, 700 KB until D57, 550 KB with Phaser until D87) |
 | Start until title screen, 4G | 3 s |
 | Program for offline play, without stories | 3 MB (2 MB until three.js, D40) |
 | One story with images and sound | 15 MB |
@@ -650,6 +650,8 @@ New decision = new line. Reversed ones stay and point to their replacement.
 | D186 | Two more traits of a unit: `snatches` (robs the target, strikes, runs off with the way out of `scare`) and `preys` (percent on whoever stands alone), in `core/battle/snatch.ts` | The runner leaves before the answer, so whoever stands beside it decides whether it gets away. Both work against every people, a thief of courage would only against one |
 | D187 | A scapegoat takes a blow in `hit()` (`core/battle/spare.ts`): a `squadHit` without damage and with `spared`, then `hitSpared`. A box with a glove (`punches`, `core/battle/punch.ts`) hits like a blast and moves like a push. How often either still works is which obstacle is there | As D172, D178, D179 and D183: no new value in a save. From inside the blow, because then answers, second blows and thieves need no case of their own; blasts do not go through there and still hurt |
 | D188 | How strong enemies of a campaign may be is a limit in its data (`CampaignDef.limits`), checked with the pack (`scripts/lib/strength-checks.mjs`) and not applied by the rules | Enemies that adapt to the army would punish everybody who hires. So a stronger army always helps, and no later change to the data can make it too hard again unnoticed |
+| D189 | Settlements are seen from the inside: a page of buttons, each with a picture that the 3D code paints once (`view3d/town.ts`) from data of the pack (`ModelsLook.town`, `src/story/town.ts`); the ground is painted like the map (D180). Budget for code raised to 375 KB | The maintainer wanted a game and not an office. Real buttons can be tapped, read out and moved by CSS, and nothing is drawn while nobody does anything. Each people only brings four colours and a monument, so a new structure is drawn once |
+| D190 | Squads learn wherever they are, as soon as any settlement of the realm teaches (`trainingFor()`); before, the army had to stand there | Walking back was no decision, only a detour, and the button was not where the army is. What decides is the ore and the building plot |
 
 ## 16. Open questions for the maintainer
 
