@@ -390,6 +390,10 @@ Each faction is played by a person or by the AI, in any mix. Two ways to play to
     nobody can strike back. So the side from which somebody throws decides who is hit, and the middle is safe. The first obstacle on its way is hit as by a blast and ends it, and so does higher ground; the edge of the board does not. It is there again at once.
   - **Camp beds** (`naps`, `core/battle/nap.ts`): whoever stands beside one hurt can lie down instead of attacking. That heals more than a healer does (the Arena: 14 instead of 9), but they sleep through their next turn, even if they are steady. Nobody lies down who has only just missed a turn. Two can sleep in each bed, then
     it is worn out.
+  - **Fishing rods** (`reels`, `core/battle/reel.ts`): whoever stands beside one can cast it over the rod instead of attacking. The first one in the next hexes straight behind it (the Arena: 6), friend or foe, is pulled up to the rod. That hurts nobody, but what lies on the way does: they fall into a hole
+    and burn in a fire. Whoever defends or is steady stays where they are. Two casts, then it is snapped.
+  - **Chilli pots** (`spices`, `core/battle/spice.ts`): whoever stands beside one can eat from it instead of attacking. Their next attacks burn (the Arena: 3 attacks, 5 more harm, past armour), as with the burning weapon of a mage, and nobody gets both. So it is worth a turn while the enemy is still
+    far away, and against heavy armour. Two spoonfuls, then it is empty.
   - **Bombs with a fuse** (`fuse`, `core/battle/fuse.ts`): a kick or a shot only lights one, and a kick also rolls it, up to whoever is in its way. It goes off when the round ends, and until then everybody can push it on; another blast or fire sets it off at once. The board marks every hex it would reach.
     Whoever has had their turn cannot get away any more, so it belongs next to them, and whoever acts last decides where it lies.
   - **Runes** (`grants` of the ground): whoever ends a turn on one takes its gift along, and then it is spent. A shield, twice the damage with the next attack, or the next hit wards itself off. Whoever has as much already leaves it for others. Both sides see them, so fetching one says where somebody will stand.
@@ -505,7 +509,8 @@ health, attack or initiative for a squad of its choice, only so many for each. T
 
 The **onslaught** (`onslaught`, `core/ladderOnslaught.ts`, `core/battle/waves.ts`) is one battle with such an army against wave after wave, each worth more than the last, and the question is how far
 it gets. When nobody of a wave is left the next one stands at its edge, and after some rounds it comes in any case, so nobody can hide behind a last enemy. Whoever has cleared the field gets some health back and can give the
-order again. Those who have just come act from the next round on. The device keeps the best result of each faction.
+order again. Those who have just come act from the next round on. The device keeps the best result of each faction. Whoever leaves before the end keeps what they
+have reached, as soon as one enemy has fallen.
 **Boons** (`boons`, `core/battle/boons.ts`): whoever has cleared the field also picks one of several, drawn before the battle: a shield or health for everybody, the strongest who has fallen, one
 more order, or something to carry for the squad whose turn it is. Taking one costs no turn. What is on offer stays until the next field is cleared, so it can wait for the right squad. Mend or become
 stronger is the question, and a wave that comes by itself brings nothing: another reason to be quick.

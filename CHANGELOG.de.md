@@ -3,6 +3,18 @@
 Was sich für Spieler ändert, die neueste Version zuerst. Seit 1.17.0 auf Deutsch, vorher nur [auf Englisch](CHANGELOG.md). Das Spiel zeigt beides auf dem Titelbild, bevor man aktualisiert:
 gleiche Versionen, gleich viele Punkte.
 
+## 1.33.0 – 2027-01-02
+
+Jemand hängt am Haken, und jemand anderes hat zu viel Chili gegessen.
+
+- **Die Angelrute:** Wer daneben steht, wirft sie über die Rute hinweg aus, und der Erste in dieser Linie wird herangezogen, Freund oder Feind. Liegt ein Loch auf dem Weg, fällt er hinein. Wer verteidigt, bleibt stehen. Die Ruten stehen am Angelteich, und es gibt eine Übung dazu.
+- **Der Chilitopf:** Wer daraus isst, brennt bei den nächsten drei Angriffen, und dagegen hilft keine Rüstung. In jedem Topf sind zwei Portionen. Die Töpfe stehen in der Feldküche, auch mit einer Übung.
+- **Neue Pläne und Gesetze:** Angler und Chiliköche als Gegner, „Fang des Tages“ und „Extra scharf“ in den Ligen.
+- **Fünf neue Rätsel:** alle mit einer Angelrute.
+- **Neue Szenen und Klänge:** zwei Szenen auf dem Titelbild und zwei vor einem Kampf, mit einer Schnur, die surrt, und einem Schluck, den jemand bereut.
+- **Was fliegt, sieht auch so aus:** Bumerang, Torte, Boxhandschuh und der Bolzen der Balliste fliegen jetzt als das, was sie sind.
+- **Ansturm, Fehler behoben:** Wer über das Menü geht, behält jetzt die Wellen, die er erreicht hat. Und der Knopf „Karte“, der zu keiner Karte führte, heißt jetzt „Zurück“.
+
 ## 1.32.0 – 2027-01-01
 
 Ein Bumerang, der wirklich zurückkommt, und ein Bett für alle, die es übertrieben haben.

@@ -1,8 +1,8 @@
 # Status – Einstieg für jede Session
-Stand: 2027-01-01 · Version 1.32.0. Was jede Version gebracht hat: `CHANGELOG.de.md`.
+Stand: 2027-01-02 · Version 1.33.0. Was jede Version gebracht hat: `CHANGELOG.de.md`.
 Wird je Session **ersetzt** (≤ 30 kurze Zeilen). „weiter“ = erstes Paket unten (Einzelheiten: ROADMAP), das nicht auf den Maintainer wartet.
 ## Wo wir stehen
-- **Arena** (Turnier, Ligen, freie Kämpfe, Rätsel, Übungen, Ansturm) ist fertig und veröffentlicht, zuletzt in 1.32.0 mit Bumerangständer und Feldbett (D192).
+- **Arena** (Turnier, Ligen, freie Kämpfe, Rätsel, Übungen, Ansturm) ist fertig und veröffentlicht, zuletzt in 1.33.0 mit Angelrute und Chilitopf (D193).
 - **Kampagne „Factionfall“** ist ganz spielbar: Akt II ist eine Karte mit 20 Runden, seit 1.25.0 gemalt wie die Schlachtfelder, mit Wegen, Farben der Besitzer und Anzeige der Schritte (Wünsche des Maintainers vom 2026-12-31, die Karte wird gerade gespielt). Seit 1.26.0 mit Banditenlagern, Beute, Dörfern mit Auftrag und vier eigenen Banditen-Kämpfern; gleiche Völker tragen im Kampf verschiedene Farben (D184–D186). Seit 1.27.0 lässt sich die Karte zoomen, seit 1.28.0 stehen die Namen der Orte darauf. Seit 1.29.0 deutlich leichter (D188). Seit 1.30.0 geht man in die Siedlungen hinein und lässt Trupps direkt am Heer aufsteigen (D189, D190). Alle drei Akte sind auf Fehler durchgesehen.
 - **Weltkarte** (Große Ebbe) ist im Repository, aber abgeschaltet (D83).
 - Wo was im Code liegt, bekannte Fallen, Messen: `docs/CODEMAP.md`, nur den passenden Abschnitt lesen.
@@ -21,4 +21,4 @@ Wird je Session **ersetzt** (≤ 30 kurze Zeilen). „weiter“ = erstes Paket u
 - Neues Ereignis im Kampf: der Compiler zeigt fast alle Stellen, `src/view/after.ts` nicht immer. Ein Test wie „the display knows from the events alone“ in `test/core/battle/prick.test.ts` findet es.
 - WebKit prüfen: `node scripts/build/check-browsers.mjs <Ordner mit playwright> --only webkit`. Firefox startet auf diesem Mac nicht.
 - `npm run ladder` mit `--veteran --division 1 --law green-thumb --steps 9` wird auch in 420 s nicht fertig, schon in 1.26.0. Gesetze mit den Kämpfen 3 und 5 messen.
-- Platz im Code: 369 von 375 KB (gzip, D189), einfache Quellen sind ausgeschöpft. Was three.js noch Unbenutztes mitbringt, steht in `scripts/lib/three.mjs` (D182).
+- Platz im Code: 371 von 375 KB (gzip, D189), einfache Quellen sind ausgeschöpft. Was three.js noch Unbenutztes mitbringt, steht in `scripts/lib/three.mjs` (D182).

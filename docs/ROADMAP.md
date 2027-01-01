@@ -462,6 +462,19 @@ Another ten (2027-01-01), a mixed one again:
 - [x] How long the AI thinks, the first 15 commands at each of 69 places: 0.28 s at most (thunder ponds), 0.13 s on the hunting ground
 - [x] Balance of those who were weak last time, by themselves, 160 battles each: orcs 55 ± 8, dwarves 48 ± 8, so nothing was changed
 
+Another ten (2027-01-01), a mixed one again:
+
+- [x] What flies looks like what it is: boomerang, cake, boxing glove and the bolt of a ballista, no longer a glowing capsule
+- [x] A new thing on the board, with a place and a lesson: the fishing rod, which pulls the first one in its line up to it (D193)
+- [x] Another one, with a place and a lesson: the chilli pot, after which three attacks burn past armour (D193)
+- [x] Plans and laws with them: anglers and chilli cooks, catch of the day and extra hot
+- [x] Puzzles with them: five with rods
+- [x] Sounds of their own: a line that whirrs out, and a gulp with what comes after it
+- [x] New scenes: two on the title screen (the big catch, too hot), two before a battle (the old boot, second helping)
+- [x] The onslaught checked for mistakes, 22 whole ones by the AI and in the browser: whoever left it lost all they had reached, and the button "Map" led to no map
+- [x] The display of a battle split by topic, 826 lines into six files; 94 164 pictures of 225 battles are the same as before
+- [x] Balance of the four not measured last time, by themselves, 130 to 160 battles each: humans 51, dark elves 52, demons 46, necromancers 49 (±8 to 9), so nothing was changed. How long the AI thinks at the two new places: 0.15 and 0.23 s at most
+
 **Exit:** does the maintainer want to play one more battle after each battle?
 
 ## Phase 6 – Story: a campaign for the Arena

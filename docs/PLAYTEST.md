@@ -3,6 +3,14 @@
 Fragen, die nur beim Spielen zu beantworten sind, die neuesten zuerst. Nichts davon hält die Arbeit auf. Beantwortete werden gestrichen,
 was daraus folgt, steht in ROADMAP. Nie ganz lesen: `node scripts/agent/md-section.mjs docs/PLAYTEST.md "1.26.0"`.
 
+## 1.33.0
+
+**Angelrute** (Übung „Petri Heil“, Ort „Der Angelteich“): Sieht man vor dem Wurf, wer anbeißt und wo er landet? Macht es Spaß, jemanden durch ein Loch zu ziehen? Erkennt man die Rute auf dem Telefon?
+**Chilitopf** (Übung „Ganz schön scharf“, Ort „Die Feldküche“): Lohnt sich ein Zug fürs Essen? Gemessen wird dort fast achtmal je Kampf gelöffelt: zu oft?
+**Was fliegt:** Bumerang, Torte, Boxhandschuh und Bolzen haben jetzt ihre eigene Gestalt. Groß genug, schnell genug?
+Fünf neue Rätsel mit Ruten am Ende der Liste. Titelszenen „big-catch“ und „too-hot“: lustig? Die Schnur und das Schlucken sind nur gerechnet, nicht gehört.
+**Ansturm:** Wer über das Menü geht, behält sein Ergebnis. Erwartet man das so, oder soll vorher eine Frage kommen?
+
 ## 1.32.0
 
 **Bumerangständer** (Übung „Alles kommt zurück“, Ort „Die Jagdgründe“): Sieht man vor dem Wurf, wohin das Dreieck geht? Nutzt man die sichere Mitte? Er geht nie aus: In den Jagdgründen wird gut achtmal je Kampf geworfen, zu oft?

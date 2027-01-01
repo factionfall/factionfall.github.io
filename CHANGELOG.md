@@ -2,6 +2,18 @@
 
 What changes for players, newest version first.
 
+## 1.33.0 – 2027-01-02
+
+Somebody is on the hook, and somebody else has eaten too much chilli.
+
+- **The fishing rod:** whoever stands beside it casts it over the rod, and the first one in that line is pulled in, friend or foe. If there is a hole on the way, they fall into it. Whoever defends stays where they are. The rods are at the fishing pond, and there is a practice battle for them.
+- **The chilli pot:** whoever eats from it burns with their next three attacks, and armour is no help against that. There are two helpings in each pot. The pots are in the field kitchen, with a practice battle too.
+- **New plans and laws:** anglers and chilli cooks as enemies, catch of the day and extra hot in the leagues.
+- **Five new puzzles:** all with a fishing rod.
+- **New scenes and sounds:** two scenes on the title screen and two before a battle, with a line that whirrs and a gulp that is regretted.
+- **What flies looks like it:** boomerang, cake, boxing glove and the bolt of the ballista now fly as what they are.
+- **Onslaught, fixed:** whoever leaves through the menu now keeps the waves they have reached. And the button that said "Map" but led to no map now says "Back".
+
 ## 1.32.0 – 2027-01-01
 
 A boomerang that really comes back, and a bed for everybody who has overdone it.
