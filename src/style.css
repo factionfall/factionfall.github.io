@@ -1862,6 +1862,8 @@ select {
   position: relative;
   width: calc(max(100%, var(--columns) * 3.6rem) * var(--zoom, 1));
   margin: auto;
+  /* The names measure themselves by it */
+  container-type: inline-size;
 }
 
 .realm-zoom {
@@ -2115,6 +2117,66 @@ select {
   font-size: 0.8rem;
   font-weight: 700;
   line-height: 1.15rem;
+}
+
+/* Above the signs and below the armies */
+.realm-name {
+  --hex: calc(100cqw / var(--columns));
+  --away: calc(var(--hex) * 0.45);
+  --aside: -50%;
+
+  position: absolute;
+  z-index: 1;
+  width: max-content;
+  max-width: calc(var(--hex) * 1.9);
+  color: #fff;
+  font-size: clamp(0.65rem, 1.45cqw, 0.95rem);
+  font-weight: 700;
+  line-height: 1.05;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow:
+    0 0 2px #10151f,
+    0 0 2px #10151f,
+    0 0 3px #10151f,
+    0 0 5px #10151f;
+  pointer-events: none;
+}
+
+.realm-name.above {
+  transform: translate(var(--aside), calc(-100% - var(--away)));
+}
+
+.realm-name.under {
+  transform: translate(var(--aside), var(--away));
+}
+
+/* An army reaches out below the sign on which it stands */
+.realm-name.under.lower {
+  --away: calc(var(--hex) * 0.7);
+}
+
+.realm-name.first {
+  --aside: calc(var(--hex) * -0.43);
+
+  text-align: left;
+}
+
+.realm-name.last {
+  --aside: calc(-100% + var(--hex) * 0.43);
+
+  text-align: right;
+}
+
+.realm-name.chosen {
+  color: var(--highlight);
+}
+
+/* From far away they would lie on top of each other */
+@container (max-width: 34rem) {
+  .realm-name:not(.chosen) {
+    display: none;
+  }
 }
 
 .realm-below {

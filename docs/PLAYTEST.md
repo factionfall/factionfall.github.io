@@ -3,6 +3,10 @@
 Fragen, die nur beim Spielen zu beantworten sind, die neuesten zuerst. Nichts davon hält die Arbeit auf. Beantwortete werden gestrichen,
 was daraus folgt, steht in ROADMAP. Nie ganz lesen: `node scripts/agent/md-section.mjs docs/PLAYTEST.md "1.26.0"`.
 
+## 1.28.0
+
+**Namen der Orte auf der Karte in Akt II:** Kann man sie auf dem Telefon gut lesen, oder verdecken sie zu viel? Ganz herausgezoomt verschwinden sie, weil sie sonst übereinanderliegen: richtig so, oder fehlen sie gerade dort?
+
 ## 1.27.0
 
 **Karte in Akt II zoomen** (zwei Finger, Mausrad, + und −): Reicht es, dass man ganz herausgezoomt die ganze Karte sieht? Trifft man die Felder dann auf dem Telefon noch? Stören die Knöpfe oben rechts? Am Rechner zoomt das Rad jetzt und die Maus zieht die Karte, wie auf dem Schlachtfeld: richtig so?

@@ -19,6 +19,7 @@ import type { RealmDef } from "../../../story/realm.ts";
 import type { StoryPack } from "../../../story/types.ts";
 import { el } from "../../el.ts";
 import type { UnitPicture } from "../../world/worldInfo.ts";
+import { type Named, namesOn } from "./realmNames.ts";
 import { pips, sign, svg } from "./realmSigns.ts";
 import { chancesText, settlementName, stepsText } from "./realmText.ts";
 
@@ -171,21 +172,25 @@ export function realmMap(
   }
   if (route) ground.append(line([route], "route under"), line([route], "route"));
 
-  const marker = (hex: Hex, kind: string, label: string, onPress: () => void, ...inside: readonly Node[]) => {
+  const at = (element: HTMLElement, hex: Hex) => {
     const { x, y } = middleOf(hex);
-    const element = el(
-      "button",
-      {
-        class: `realm-mark ${kind}`,
-        attrs: { type: "button", "aria-label": label, title: label },
-        on: { click: onPress },
-      },
-      ...inside,
-    );
     element.style.left = `${(100 * x) / width}%`;
     element.style.top = `${(100 * y) / height}%`;
     return element;
   };
+  const marker = (hex: Hex, kind: string, label: string, onPress: () => void, ...inside: readonly Node[]) =>
+    at(
+      el(
+        "button",
+        {
+          class: `realm-mark ${kind}`,
+          attrs: { type: "button", "aria-label": label, title: label },
+          on: { click: onPress },
+        },
+        ...inside,
+      ),
+      hex,
+    );
   const tinted = (element: HTMLElement, faction: string) => {
     element.style.setProperty("--faction", colourOf(faction));
     return element;
@@ -193,9 +198,11 @@ export function realmMap(
   const isChosen = (hex: Hex) => (chosen && hexKey(chosen) === hexKey(hex) ? " chosen" : "");
   const threat = (count: string) => el("small", { class: "threat" }, count);
   const marks: HTMLElement[] = [];
+  const named: Named[] = [];
   for (const home of realm.settlements) {
     const chances = chancesOf(story, def, realm, home);
     const name = settlementName(story, home);
+    named.push({ hex: home.hex, name });
     marks.push(
       tinted(
         marker(
@@ -214,6 +221,7 @@ export function realmMap(
     const hex = spotOf(home);
     if (!hostOn(def, realm, hex) || !isExplored(realm, hex)) continue;
     const name = storyText(story.texts, `settlement.${home.id}`);
+    named.push({ hex, name });
     const kind = sign(home.slots > 3 ? "town" : "village");
     marks.push(
       tinted(
@@ -228,10 +236,12 @@ export function realmMap(
     const guards = guardsOf(def, realm, place);
     const mine = realm.held.includes(place.id) && !guards;
     if (mine && !place.income) continue;
+    const name = storyText(story.texts, `place.${place.id}`);
+    named.push({ hex, name });
     const mark = marker(
       hex,
       `${mine ? "own" : "free"}${isChosen(hex)}`,
-      storyText(story.texts, `place.${place.id}`),
+      name,
       () => on.onChoose(hex),
       sign(place.look),
       ...(guards ? [threat(`${guards.units.length}`)] : []),
@@ -239,6 +249,8 @@ export function realmMap(
     const whose = guards?.faction ?? (mine ? ownerOf(realm, place.id) : null);
     marks.push(whose ? tinted(mark, whose) : mark);
   }
+  const armies = realm.bands.map(({ hex }) => hex);
+  marks.push(...namesOn(named, armies, columns, chosen, at));
   for (const one of realm.bands) {
     const { name, unit } = leaderOf(one);
     const face = picture(unit, one.faction);
