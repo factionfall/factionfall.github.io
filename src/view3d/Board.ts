@@ -123,6 +123,7 @@ export class Board {
     this.effects = new Effects({
       ...{ look: models.effects ?? null, heightOf: this.heightOf, flows: options.flows },
       steams: options.steams,
+      flying: new Set(Object.keys(models.flying ?? {})),
       hasForce: (squad) => forceIn(squad, options.units.get(squad.unit)) > 0,
       ...{ air: this.mood.air ?? [], middle: field.center.setY(0), radius: field.radius },
     });

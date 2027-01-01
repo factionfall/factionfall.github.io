@@ -54,7 +54,7 @@ export function jack(charges: 0 | 1 | 2): ThingDef {
   };
 }
 
-function glove([x, y, z]: Vec, size: number): PartDef[] {
+export function glove([x, y, z]: Vec, size: number): PartDef[] {
   return [
     ball(NO, RED, [x, y, z], [size, size * 0.95, size * 1.1]),
     ball(NO, RED, [x - size * 0.75, y + size * 0.3, z + size * 0.5], [size * 0.42, size * 0.42, size * 0.55]),

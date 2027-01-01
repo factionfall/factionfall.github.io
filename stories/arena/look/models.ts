@@ -7,6 +7,7 @@ import { leaders } from "./bosses.ts";
 import { bed, rack } from "./drowsy.ts";
 import { effects } from "./effects.ts";
 import { finer } from "./finery.ts";
+import { flying } from "./flying.ts";
 import { fusedLooks } from "./fused.ts";
 import { moods } from "./moods.ts";
 import {
@@ -1155,6 +1156,7 @@ export const models: ModelsLook = {
     ...summoned,
     ...robberLooks,
   }),
+  flying,
   obstacles: {
     barrel: { thing: "keg", size: 0.8, shines: true, paint: [["#92513d", "#c0392b"]] },
     wall: { thing: "wall_half", size: [0.92, 0.42], turn: 90 },

@@ -26,7 +26,7 @@ import { FIGURE, spaceAt, spaceOf } from "./space.ts";
 /** A blast reaches its neighbours: so far goes the wave. */
 const REACH = 3.4;
 /** How high a shot flies. */
-const CHEST = 1.25 * FIGURE;
+export const CHEST = 1.25 * FIGURE;
 const BOLT: ShotDef = { colour: "#ffe6a0", size: [0.14, 0.9], glows: true };
 
 type Burst = { readonly group: Group; readonly flash: Mesh; readonly wave: Mesh };
@@ -46,6 +46,8 @@ export type EffectsOptions = {
   readonly look: EffectsLook | null;
   readonly flows: Flows;
   readonly steams: ReadonlySet<string>;
+  /** Obstacles whose shots have a model of their own, see things.ts. */
+  readonly flying: ReadonlySet<string>;
   /** Whether the next attack of the squad does more than usual. */
   readonly hasForce: (squad: Squad) => boolean;
   readonly heightOf: (hex: Hex) => number;
@@ -198,7 +200,8 @@ export class Effects {
 
   private fly(frame: Frame | null): void {
     const { shot } = this;
-    if (!frame?.shot) {
+    const [lead] = frame?.beat.events ?? [];
+    if (!frame?.shot || (lead && "obstacle" in lead && this.options.flying.has(lead.obstacle))) {
       shot.visible = false;
       this.last = null;
       return;
@@ -211,12 +214,8 @@ export class Effects {
     if (way && shot.visible) shot.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), way.normalize());
     shot.position.copy(at);
     this.last = at;
-    const { events, before } = frame.beat;
-    const [lead] = events;
-    const by =
-      lead?.type === "glovePunched" || lead?.type === "cakeThrown" || lead?.type === "boomerangThrown"
-        ? lead.obstacle
-        : lead && "squad" in lead && before.squads.find(({ id }) => id === lead.squad)?.unit;
+    const { before } = frame.beat;
+    const by = lead && "squad" in lead && before.squads.find(({ id }) => id === lead.squad)?.unit;
     const { colour, size, glows } = (by && this.options.look?.shots?.[kindOf(by)]) || BOLT;
     // The capsule is 1 wide and 2 long
     shot.scale.set(size[0], size[1] / 2, size[0]);

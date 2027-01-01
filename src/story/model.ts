@@ -61,6 +61,16 @@ export type ThingDef = {
   readonly wheels?: true;
 };
 
+// What comes out of an obstacle when somebody uses it, on its way
+export type FlyingDef = {
+  // Its front goes ahead, and its middle is at `at` [0, 0, 0]
+  readonly thing: ThingDef;
+  // Turns like a top, so often on the whole way. Missing = it looks ahead
+  readonly spins?: number;
+  // What the obstacle looks like meanwhile. Missing = as always
+  readonly bare?: ThingDef;
+};
+
 // The light of a place: where the sun stands, what the sky is like and what hangs in the air
 export type MoodDef = {
   readonly background: Colour;
@@ -80,6 +90,8 @@ export type ModelsLook = {
   readonly figures: Readonly<Record<string, ModelDef>>;
   // By id of the obstacle
   readonly obstacles: Readonly<Record<string, ThingDef>>;
+  // By id of the obstacle. Missing = a streak as for whoever shoots
+  readonly flying?: Readonly<Record<string, FlyingDef>>;
   // Colours of the kit that are metal, in all their shades
   readonly metals?: readonly Colour[];
   // By map id. Missing = a warm afternoon

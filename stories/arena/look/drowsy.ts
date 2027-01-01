@@ -19,7 +19,7 @@ export function boomerang([x, y, z]: Vec, size: number, upright: boolean): PartD
 }
 
 /** Two forked posts with a bar, and on it the one that always comes back. */
-export const rack: ThingDef = {
+const rackOf = (...held: readonly PartDef[]): ThingDef => ({
   turn: 0,
   extra: [
     ...([1, -1] as const).flatMap((side) => [
@@ -31,9 +31,13 @@ export const rack: ThingDef = {
       limb(NO, RED as Colour, [side * 0.62, 0.84, 0.09], [side * 0.7, 0.46, 0.18], [0.12, 0.05]),
     ]),
     limb(NO, "#a06a3c", [-0.78, 1.06, 0], [0.78, 1.06, 0], [0.11, 0.11]),
-    ...boomerang([0, 1.2, 0.12], 1.15, true),
+    ...held,
   ],
-};
+});
+export const rack = rackOf(...boomerang([0, 1.2, 0.12], 1.15, true));
+/** As long as it is on its way. */
+export const emptyRack = rackOf();
+export const flyingBoomerang: ThingDef = { extra: boomerang([0, 0, 0], 1, false) };
 
 /** `slept`: how many have been in it. The second one was too heavy. */
 export function bed(slept: 0 | 1 | 2): ThingDef {

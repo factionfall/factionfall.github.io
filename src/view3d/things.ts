@@ -3,8 +3,9 @@ import { type BufferGeometry, Group, Mesh, Quaternion, Vector3 } from "three";
 import type { BattleState } from "../core/battle/state.ts";
 import { DIRECTIONS, type Hex, hexKey } from "../core/hex.ts";
 import type { FieldMap } from "../core/map.ts";
-import type { ModelsLook, ThingDef } from "../story/model.ts";
+import type { FlyingDef, ModelsLook, ThingDef } from "../story/model.ts";
 import type { Frame } from "../view/frame.ts";
+import { CHEST } from "./effects.ts";
 import type { Kit } from "./kit.ts";
 import { contactOf } from "./light.ts";
 import { metalTest, mixedMaterial } from "./material.ts";
@@ -19,6 +20,16 @@ const NOWHERE = new Vector3();
 
 type Shape = { readonly geometry: BufferGeometry; readonly radius: number };
 
+/** No id of an obstacle looks like this. */
+const inAir = (id: string) => `${id} in the air`;
+const emptied = (id: string) => `${id} without it`;
+
+/** The obstacle with which a beat begins. */
+export function sourceOf(frame: Frame | null): { readonly obstacle: string; readonly hex: Hex } | null {
+  const lead = frame?.beat.events[0];
+  return lead && "obstacle" in lead && "hex" in lead ? lead : null;
+}
+
 export class Things {
   readonly group = new Group();
   private readonly kit: Kit;
@@ -32,17 +43,26 @@ export class Things {
   private readonly homes = new Map<string, Vector3>();
   private rolling: Mesh | null = null;
   private falling: Mesh | null = null;
+  private flying: Mesh | null = null;
+  /** Whose place is empty as long as something flies, and what it looks like otherwise. */
+  private bare: { readonly mesh: Mesh; readonly geometry: BufferGeometry } | null = null;
+  private readonly flights: Readonly<Record<string, FlyingDef>>;
   private readonly rails: ReadonlySet<string>;
 
   constructor(
     kit: Kit,
-    { obstacles, metals = [] }: ModelsLook,
+    { obstacles, flying = {}, metals = [] }: ModelsLook,
     heightOf: (hex: Hex) => number,
     rails: ReadonlySet<string> = new Set(),
   ) {
     this.rails = rails;
     this.kit = kit;
-    this.defs = obstacles;
+    this.flights = flying;
+    const parts = Object.entries(flying).flatMap(([id, { thing, bare }]) => [
+      [inAir(id), thing] as const,
+      ...(bare ? [[emptied(id), bare] as const] : []),
+    ]);
+    this.defs = { ...obstacles, ...Object.fromEntries(parts) };
     this.isMetal = metalTest(metals);
     this.heightOf = heightOf;
   }
@@ -75,6 +95,7 @@ export class Things {
       const home = this.homes.get(key);
       if (home) mesh.position.copy(home).add(shifts.get(key) ?? NOWHERE);
     }
+    this.fly(frame);
     const { rolling } = frame ?? {};
     if (!rolling) {
       if (this.rolling) this.group.remove(this.rolling);
@@ -136,6 +157,32 @@ export class Things {
     mesh.position.y += part * radius;
     this.falling = mesh;
     this.group.add(mesh);
+  }
+
+  /** What somebody has set off or thrown, as long as it is on its way. */
+  private fly(frame: Frame | null): void {
+    const last = this.flying?.position;
+    if (this.flying) this.group.remove(this.flying);
+    if (this.bare) this.bare.mesh.geometry = this.bare.geometry;
+    this.flying = null;
+    this.bare = null;
+    const source = sourceOf(frame);
+    const def = source && this.flights[source.obstacle];
+    if (!frame?.shot || !def) return;
+    const mesh = this.meshOf(inAir(source.obstacle));
+    const from = last ?? spaceAt(source.hex, this.heightOf(source.hex));
+    mesh.position.copy(spaceOf(frame.shot));
+    mesh.position.y += CHEST;
+    // A model looks to the front, and that is a quarter of a turn from its right side
+    mesh.rotation.y = def.spins
+      ? -frame.time * def.spins * 2 * Math.PI
+      : turnTowards(from, mesh.position) + Math.PI / 2;
+    this.flying = mesh;
+    this.group.add(mesh);
+    const stand = this.standing.get(hexKey(source.hex));
+    if (!def.bare || !stand) return;
+    this.bare = { mesh: stand, geometry: stand.geometry };
+    stand.geometry = this.shapeOf(emptied(source.obstacle)).geometry;
   }
 
   private alongRails(board: BattleState["board"], hex: Hex): number {

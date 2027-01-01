@@ -215,9 +215,6 @@ const shots: Readonly<Record<string, ShotDef>> = {
   "necromancers.plague": lump("#9ad14a"),
   "necromancers.lich": orb("#9affea", 0.46),
 };
-const glove = lump("#d83a3a", 0.62);
-const cream = lump("#fff4e4", 0.5);
-const spinner = lump("#e89a48", 0.72);
 
 /** The same for every form of a kind. */
 const forAll = <Def>(defs: Readonly<Record<string, Def>>): Record<string, Def> =>
@@ -317,12 +314,6 @@ export const effects: EffectsLook = {
   shots: {
     ...forAll(shots),
     ...asBefore(shots),
-    "jack-box": glove,
-    "jack-box-last": glove,
-    "cake-stand": cream,
-    "cake-stand-two": cream,
-    "cake-stand-one": cream,
-    "boomerang-rack": spinner,
   },
   poisoned: [
     {

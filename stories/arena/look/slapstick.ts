@@ -7,6 +7,9 @@ import { ball, limb, ring, tube } from "./forms.ts";
 const NO = "";
 const [CREAM, PINK, CHERRY, SPONGE]: Colour[] = ["#fff4e4", "#f49ab8", "#d8283c", "#d89a58"] as const;
 
+/** Without its plate, and the cream goes ahead. */
+export const flyingCake: ThingDef = { extra: cake(0, -0.2, 0, 0.5).slice(1) };
+
 /** One whole cake on its plate, with cream all around and a cherry on top. */
 function cake(x: number, y: number, z: number, size: number): PartDef[] {
   const on = (up: number, width: number, to: number, paint: Colour): PartDef =>

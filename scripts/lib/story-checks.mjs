@@ -2116,6 +2116,9 @@ function checkModels(pack, dir) {
       ...pack.heroes.map(({ id }) => `hero.${id}`),
     ]),
     ...sameKeys("models.obstacles", Object.keys(models.obstacles), contentIds(pack).obstacle),
+    ...Object.keys(models.flying ?? {})
+      .filter((id) => !contentIds(pack).obstacle.includes(id))
+      .map((id) => `models.flying: unknown obstacle "${id}"`),
   ];
   const checkMoves = (at, moves) => {
     for (const [name, { clip, hit = 0.5 }] of Object.entries(moves)) {
