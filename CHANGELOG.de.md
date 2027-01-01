@@ -3,6 +3,12 @@
 Was sich für Spieler ändert, die neueste Version zuerst. Seit 1.17.0 auf Deutsch, vorher nur [auf Englisch](CHANGELOG.md). Das Spiel zeigt beides auf dem Titelbild, bevor man aktualisiert:
 gleiche Versionen, gleich viele Punkte.
 
+## 1.28.0 – 2027-01-01
+
+Auf der Karte der Kampagne steht jetzt, wie alles heißt.
+
+- **Namen auf der Karte:** Im zweiten Akt der Kampagne steht an jeder Stadt, jedem Dorf, jeder Mine und jedem Lager, das ihr entdeckt habt, der Name. Zoomt ihr bis zur ganzen Karte heraus, verschwinden die Namen, damit sie nicht alles verdecken.
+
 ## 1.27.0 – 2026-12-31
 
 Die Karte der Kampagne lässt sich zoomen, bis alles zu sehen ist. Dazu zwei neue Dinge auf dem Brett: Das eine stößt jeden weit weg, das andere hält für euch den Kopf hin.

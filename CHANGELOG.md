@@ -2,6 +2,12 @@
 
 What changes for players, newest version first.
 
+## 1.28.0 – 2027-01-01
+
+The map of the campaign now says what everything on it is called.
+
+- **Names on the map:** in the second act of the campaign every town, village, mine and camp you have discovered carries its name. Zoomed out to the whole map the names disappear, so that they don't cover everything.
+
 ## 1.27.0 – 2026-12-31
 
 The map of the campaign can be zoomed until you see all of it. And two new things on the board: one knocks anybody far away, the other takes the blame for you.
