@@ -509,6 +509,10 @@ export const de = {
     "Springteufel: Wer daneben steht, kann statt eines Angriffs den Deckel öffnen. Auf der anderen Seite schnellt ein Boxhandschuh heraus, und der Erste in gerader Linie fliegt weit weg, Freund oder Feind.",
   "ladder.spares":
     "Sündenböcke: Hiebe und Schüsse auf jemanden, der neben einem steht, treffen die Ziege statt ihn, Freund oder Feind. Beim zweiten Mal reicht es ihr: Sie stößt ihn weg und läuft davon.",
+  "ladder.pelts":
+    "Tortenstände: Wer daneben steht, kann statt eines Angriffs eine Torte werfen. Der Erste in gerader Linie dahinter hat sie im Gesicht und setzt einen Zug aus, Freund oder Feind.",
+  "ladder.spills":
+    "Waschzuber: Wer daneben steht, kann einen statt eines Angriffs umkippen. Das Wasser spült alle auf der anderen Seite in gerader Linie mit, Freund und Feind, und der Boden bleibt glatt.",
   "ladder.swaps":
     "Tauschsteine: Wer daneben steht, kann statt eines Angriffs den Platz mit dem Ersten tauschen, der in gerader Linie dahinter steht, Freund oder Feind.",
   "ladder.fuse":
@@ -826,6 +830,10 @@ export const de = {
     "Neben dir: {obstacle}. Antippen, um statt eines Angriffs hineinzuklettern: Du fliegst geradeaus darüber hinweg, bis zu {hexes} Hex weit, und triffst alle um deine Landestelle (Angriff {attack}), Freund und Feind.",
   "battle.punch":
     "Neben dir: {obstacle}. Antippen, um statt eines Angriffs den Deckel zu öffnen: Der Erste in gerader Linie dahinter wird getroffen (Angriff {attack}) und fliegt {hexes} Hex weit, Freund oder Feind.",
+  "battle.pelt":
+    "Neben dir: {obstacle}. Antippen, um statt eines Angriffs eine Torte zu werfen: Der Erste in gerader Linie dahinter, bis {hexes} Hex weit, setzt einen Zug aus, Freund oder Feind.",
+  "battle.spill":
+    "Neben dir: {obstacle}. Antippen, um ihn statt eines Angriffs umzukippen: Das Wasser spült auf {hexes} Hex in gerader Linie dahinter alle mit, Freund und Feind, und der Boden bleibt glatt.",
   "battle.goat":
     "Neben dir: {obstacle}. Der nächste Hieb oder Schuss auf dich trifft die Ziege. Gegen Explosionen hilft sie nicht.",
   "battle.goatCross":
@@ -1115,6 +1123,10 @@ export const de = {
   "obstacle.peckish": "Hat bald wieder Hunger: Wer am Ende dieser Runde daneben steht, wird gebissen",
   "obstacle.punches":
     "Benutzen von nebenan, statt anzugreifen: Ein Boxhandschuh schnellt bis zu {hexes} Hex weit auf der anderen Seite heraus. Der Erste dort wird getroffen (Angriff {attack}) und fliegt {force} Hex weiter, Freund oder Feind",
+  "obstacle.pelts":
+    "Benutzen von nebenan, statt anzugreifen: Eine Torte fliegt bis zu {hexes} Hex weit geradeaus darüber hinweg. Der Erste dort hat sie im Gesicht und setzt einen Zug aus, Freund oder Feind. Wer gerade erst ausgesetzt hat, den trifft keine zweite",
+  "obstacle.spills":
+    "Umkippen von nebenan, statt anzugreifen: Das Wasser schießt {hexes} Hex weit geradeaus. Wer dort steht, wird mitgespült, Freund und Feind, außer er verteidigt sich. Der Boden wird zu: {terrain}. Darauf rutscht jeder weiter, der gestoßen wird",
   "obstacle.spares":
     "Hiebe und Schüsse auf jemanden daneben treffen die Ziege statt ihn, Freund oder Feind. Einen steckt sie so weg, danach ist sie verärgert. Explosionen und Gift hält sie nicht ab",
   "obstacle.butts":
@@ -1312,6 +1324,8 @@ export const de = {
   "event.plantSnapped": "{obstacle} beißt zu: {squad}",
   "event.glovePunched": "{squad} öffnet den Deckel ({obstacle})",
   "event.squadMissed": "{squad} → {target}: jemand anders bekommt es ab",
+  "event.cakeThrown": "{squad} wirft eine Torte ({obstacle})",
+  "event.tubSpilled": "{squad} kippt um: {obstacle}",
   "event.hitSpared": "{obstacle} steckt es für {squad} ein",
   "event.goatLeft": "{obstacle} hat genug von {squad} und läuft davon",
   "event.dollPricked": "{squad} sticht zu ({obstacle}), und {target} spürt es",

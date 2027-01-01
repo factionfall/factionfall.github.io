@@ -48,6 +48,7 @@ import { preludes } from "./preludes.ts";
 import { robberLooks } from "./robbers.ts";
 import { shaped } from "./roles.ts";
 import { skits } from "./skits.ts";
+import { cakes, tub } from "./slapstick.ts";
 import { town } from "./town.ts";
 import { goat, jack } from "./toys.ts";
 import { unlocked } from "./unlocked.ts";
@@ -1379,6 +1380,8 @@ export const models: ModelsLook = {
     ...{ snapjaw: snapjaw("hungry"), "snapjaw-full": snapjaw("full"), "snapjaw-peckish": snapjaw("peckish") },
     ...{ "jack-box": jack(2), "jack-box-last": jack(1), "jack-box-sprung": jack(0) },
     ...{ scapegoat: goat(false), "scapegoat-cross": goat(true) },
+    ...{ "cake-stand": cakes(3), "cake-stand-two": cakes(2), "cake-stand-one": cakes(1) },
+    ...{ "cake-stand-empty": cakes(0), "wash-tub": tub },
     ...{ totem: totem(null), "totem-left": totem("attacker"), "totem-right": totem("defender") },
     // Two halves that belong together and stand the wrong way round: one is teal below, the other above
     "swap-stone": {

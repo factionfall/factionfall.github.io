@@ -20,11 +20,13 @@ import { pullLever } from "./lever.ts";
 import { turnMirror } from "./light.ts";
 import { openChest } from "./loot.ts";
 import { evenLuck, type Luck } from "./luck.ts";
+import { pelt } from "./pelt.ts";
 import { prick } from "./prick.ts";
 import { punch } from "./punch.ts";
 import { ride } from "./ride.ts";
 import { claim } from "./serve.ts";
 import { moveAlong, wayFrom } from "./shove.ts";
+import { spill } from "./spill.ts";
 import { spin } from "./spin.ts";
 import { type BattleState, heightAt, isStanding, type Squad } from "./state.ts";
 import { swap } from "./swap.ts";
@@ -75,6 +77,8 @@ export function hitObstacle(
     serves,
     hurls,
     punches,
+    pelts,
+    spills,
   } = def;
   const away = distance(squad.hex, hex);
   if (lever) return away === 1 ? pullLever(rules, battle, squad, { obstacle: id, hex, lever }) : "outOfRange";
@@ -98,6 +102,8 @@ export function hitObstacle(
     return away === 1 ? hurl(rules, battle, squad, { obstacle: id, hex, hurls }, luck) : "outOfRange";
   if (punches)
     return away === 1 ? punch(rules, battle, squad, { obstacle: id, hex, punches }, luck) : "outOfRange";
+  if (pelts) return away === 1 ? pelt(rules, battle, squad, { obstacle: id, hex, pelts }) : "outOfRange";
+  if (spills) return away === 1 ? spill(rules, battle, squad, { obstacle: id, hex, spills }) : "outOfRange";
   if (carried) return away === 1 ? takeUp(battle, squad, { obstacle: id, hex }) : "outOfRange";
   if (yields)
     return away === 1 ? hew(battle, squad, { obstacle: id, hex, leaves: yields.leaves }) : "outOfRange";

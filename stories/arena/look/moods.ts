@@ -424,6 +424,20 @@ const places = {
     sky: { above: "#a0c8e4", side: "#f4e8c0", below: "#5c5c34", strength: 114 },
     air: [pollen],
   },
+  // Pink awnings and icing sugar in the air
+  pastry: {
+    ...{ background: "#3a2430", haze: "#ffd0dc" },
+    sun: { colour: "#fff0e0", from: [10, 18, 8], strength: 116 },
+    sky: { above: "#e8a8c0", side: "#fff0e4", below: "#6c4450", strength: 120 },
+    air: [pollen],
+  },
+  // Steam under blue tiles
+  bathhouse: {
+    ...{ background: "#1c3440", haze: "#c8ecf4" },
+    sun: { colour: "#f4fcff", from: [-8, 18, 10], strength: 110 },
+    sky: { above: "#88cce4", side: "#e0f8ff", below: "#3c6470", strength: 122 },
+    air: [mist],
+  },
   // An early evening, before the drums begin
   "totem-vale": {
     ...{ background: "#2a2030", haze: "#e4a884" },
@@ -522,6 +536,7 @@ const lent = {
   ...{ "drill-doll": places["doll-house"], "drill-totem": places["totem-vale"] },
   ...{ "drill-cannon": places.circus, "drill-snapjaw": places.hothouse },
   ...{ "drill-jack": places["toy-shop"], "drill-goat": places["goat-farm"] },
+  ...{ "drill-cake": places.pastry, "drill-tub": places.bathhouse },
   ...{ "drill-snowball": places["snowball-field"], "drill-dragon": places["dragon-den"] },
   ...{ "drill-cage": places.dungeon, "drill-fence": places.moor },
   ...{ "drill-range": places.arsenal, "drill-thorns": places.garden },
@@ -650,6 +665,11 @@ const lent = {
   "riddle-do-not-open-place": places["toy-shop"],
   "riddle-last-straw-place": places["goat-farm"],
   "riddle-no-kidding-place": places["goat-farm"],
+  "riddle-one-wash-place": places.bathhouse,
+  "riddle-clean-sweep-place": places.bathhouse,
+  "riddle-double-rinse-place": places.bathhouse,
+  "riddle-slippery-slope-place": places.bathhouse,
+  "riddle-soft-soap-place": places.bathhouse,
   "riddle-pull-me-out-place": places.quicksands,
   "riddle-all-for-one-place": places.quicksands,
   "riddle-nick-of-time-place": places.quicksands,

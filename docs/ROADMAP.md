@@ -436,6 +436,19 @@ Another mixed ten (2026-12-31), with a wish of the maintainer:
 - [x] Room in the code: 361 → 359 KB, all of it from the new vite. No menu text is unused
 - [x] How long the AI thinks, at 29 of the places: 0.53 s at most (crossroads), 0.31 s at the goat farm, 0.16 s at the toy shop. Balance: all between 46 and 54 % (± 14), by themselves demons 48 ± 11 and dwarves 43 ± 11, so nothing was changed
 
+Ten packages more (2027-01-01), while the towns of the campaign wait to be tried:
+
+- [x] A new thing on the board, with a place and a lesson: the cake stand, a cake in the face costs a turn (D191)
+- [x] Another one, with a place and a lesson: the wash tub, which washes a whole row away and leaves soap (D191)
+- [x] Plans and laws with them: confectioners and bath attendants, cake fight and spring cleaning
+- [x] Puzzles with them: five with tubs. None with cakes: a puzzle has no turn of the enemy that could be lost
+- [x] Sounds of their own: cream in a face, and a tub with a duck in it
+- [x] New scenes: two on the title screen (the last piece, the bubble bath), two before a battle (the birthday, wash day)
+- [ ] The new settlements of the campaign checked for mistakes, in the code and in the browser
+- [ ] Both new things looked at on a real board and on small phones
+- [ ] Room in the code
+- [ ] How long the AI thinks, and the balance of all six factions
+
 **Exit:** does the maintainer want to play one more battle after each battle?
 
 ## Phase 6 – Story: a campaign for the Arena

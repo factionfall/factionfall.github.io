@@ -15,6 +15,7 @@ import { afterLoot } from "../core/battle/loot.ts";
 import { withoutShades, withShades } from "../core/battle/mist.ts";
 import { announced, without } from "../core/battle/omen.ts";
 import { afterOrder } from "../core/battle/orders.ts";
+import { afterPelting } from "../core/battle/pelt.ts";
 import { afterPunch } from "../core/battle/punch.ts";
 import { afterDrift } from "../core/battle/raft.ts";
 import { withoutWall, withWall } from "../core/battle/raise.ts";
@@ -23,6 +24,7 @@ import type { Changed } from "../core/battle/rhythm.ts";
 import { afterRescue, afterSinking } from "../core/battle/sink.ts";
 import { afterDigesting } from "../core/battle/snap.ts";
 import { afterSparing } from "../core/battle/spare.ts";
+import { afterSpilling } from "../core/battle/spill.ts";
 import { afterSpin } from "../core/battle/spin.ts";
 import { afterSpouts } from "../core/battle/spout.ts";
 import {
@@ -187,6 +189,10 @@ export function afterEvent(battle: BattleState, event: BattleEvent): BattleState
       return afterHurling(battle, event);
     case "glovePunched":
       return afterPunch(battle, event);
+    case "cakeThrown":
+      return afterPelting(battle, event);
+    case "tubSpilled":
+      return afterSpilling(battle, event);
     case "hitSpared":
       return afterSparing(battle, event);
     case "spoutsBlew":

@@ -95,6 +95,7 @@ export function previewMarks(battle: BattleState, foreseen: readonly Foreseen[])
         area.push(event.hex);
         break;
       case "glovePunched":
+      case "cakeThrown":
         area.push(event.to);
         break;
       case "squadPassed":
@@ -104,6 +105,7 @@ export function previewMarks(battle: BattleState, foreseen: readonly Foreseen[])
       case "obstacleBurst":
       case "obstacleToppled":
       case "engineFired":
+      case "tubSpilled":
       case "barrierRaised":
       case "wallRaised":
       case "hexesDarkened":

@@ -208,6 +208,10 @@ export function eventText(event) {
       return `${event.squad} flies out of ${event.obstacle} to ${place(event.to)}`;
     case "glovePunched":
       return `${event.squad} opens ${event.obstacle}: a glove shoots out to ${place(event.to)}`;
+    case "cakeThrown":
+      return `${event.squad} throws a cake from ${event.obstacle} to ${place(event.to)}`;
+    case "tubSpilled":
+      return `${event.squad} tips over ${event.obstacle} on ${place(event.hex)}`;
     case "hitSpared":
       return `${event.obstacle} on ${place(event.hex)} takes it for ${event.squad}${event.leaves === null ? " and runs off" : ""}`;
     case "plantSnapped":

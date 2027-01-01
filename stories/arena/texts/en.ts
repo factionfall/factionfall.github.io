@@ -30,6 +30,7 @@ export const en = {
   "terrain.rune-might": "Red rune",
   "terrain.rune-ward": "Golden rune",
   "terrain.red-sand": "Red sand",
+  "terrain.soap": "Soap",
   "terrain.oil": "Oil",
   "terrain.shallows": "Shallow water",
   "terrain.dead-rune": "Spent rune",
@@ -107,6 +108,11 @@ export const en = {
   "obstacle.jack-box": "Jack-in-the-box",
   "obstacle.jack-box-last": "Jack-in-the-box (once more)",
   "obstacle.jack-box-sprung": "Worn-out jack-in-the-box",
+  "obstacle.cake-stand": "Cake stand",
+  "obstacle.cake-stand-two": "Cake stand (two left)",
+  "obstacle.cake-stand-one": "Cake stand (the last one)",
+  "obstacle.cake-stand-empty": "Empty cake stand",
+  "obstacle.wash-tub": "Wash tub",
   "obstacle.scapegoat": "Scapegoat",
   "obstacle.scapegoat-cross": "Cross scapegoat",
   "obstacle.totem": "Totem",
@@ -230,6 +236,8 @@ export const en = {
   "map.dragon-den": "The dragon's den",
   "map.circus": "The travelling circus",
   "map.hothouse": "The hothouse",
+  "map.pastry": "The pastry shop",
+  "map.bathhouse": "The bathhouse",
   "map.toy-shop": "The toy shop",
   "map.goat-farm": "The goat farm",
   "map.totem-vale": "The vale of totems",
@@ -326,6 +334,8 @@ export const en = {
   "map.drill-dragon": "A dragon in the way",
   "map.drill-cannon": "Into the ring",
   "map.drill-snapjaw": "Between two mouths",
+  "map.drill-cake": "Outside the bakery",
+  "map.drill-tub": "On bath day",
   "map.drill-jack": "In front of the chasm",
   "map.drill-goat": "On the goats' pasture",
   "map.drill-totem": "The pole in the middle",
@@ -445,6 +455,12 @@ export const en = {
   "battle.feeding-time": "Feeding time",
   "battle.feeding-time.lesson":
     "A snapjaw bites the first one who stops beside it, friend or foe, and then chews until the next round ends. So keep away from it, wait for the humans, and let your bashers push them next to it.",
+  "battle.let-them-eat-cake": "Let them eat cake",
+  "battle.let-them-eat-cake.lesson":
+    "Two berserkers, and each of them is stronger than you. But you have cakes: stand beside a cake stand so that a berserker is in a straight line behind it, up to four hexes away, and tap the stand. Whoever has the cake in their face misses a turn. A second one does nothing to them for a while: use the time to go for the other one, all three of you.",
+  "battle.bath-day": "Bath day",
+  "battle.bath-day.lesson":
+    "Behind the orcs is a chasm, and between you stand two full wash tubs. Stand beside one so that somebody is in a straight line behind it, and tap it: the water washes everybody along for three hexes, and on the soap they slide one hex further. Later, too, everybody you push there slides.",
   "battle.surprise": "Surprise!",
   "battle.surprise.lesson":
     "Behind the humans is a chasm, and between you stand two jack-in-the-boxes. Stand beside one so that somebody is in a straight line behind it, and tap the box: the boxing glove knocks them four hexes away. Each box goes off twice, and the humans can use it as well.",
@@ -846,6 +862,11 @@ export const en = {
   "map.riddle-grand-entrance-place": "Grand entrance",
   "map.riddle-weeds-place": "Weeds",
   "map.riddle-side-salad-place": "Side salad",
+  "map.riddle-one-wash-place": "One wash",
+  "map.riddle-clean-sweep-place": "A clean sweep",
+  "map.riddle-double-rinse-place": "Rinse twice",
+  "map.riddle-slippery-slope-place": "Slippery when wet",
+  "map.riddle-soft-soap-place": "Clean to the bone",
   "map.riddle-handle-with-care-place": "Handle with care",
   "map.riddle-left-right-place": "Left, right",
   "map.riddle-do-not-open-place": "Please do not open",
@@ -1006,6 +1027,20 @@ export const en = {
   "battle.riddle-side-salad": "Side salad",
   "battle.riddle-side-salad.lesson":
     "Somebody stands beside the plant already. It bites as soon as anything happens, which leaves more for the other two.",
+  "battle.riddle-one-wash": "One wash",
+  "battle.riddle-one-wash.lesson":
+    "Two of the humans are almost beaten. The third one is still in good shape, but stands right behind a tub.",
+  "battle.riddle-clean-sweep": "A clean sweep",
+  "battle.riddle-clean-sweep.lesson":
+    "Three berserkers and two tubs. Only one of the tubs is in the right place, and only for one of the berserkers.",
+  "battle.riddle-double-rinse": "Rinse twice",
+  "battle.riddle-double-rinse.lesson":
+    "Two dwarves in heavy armour, two full tubs. Blades will not get you far here.",
+  "battle.riddle-slippery-slope": "Slippery when wet",
+  "battle.riddle-slippery-slope.lesson":
+    "The hook does not pull far. But on soap nobody stops sliding that soon.",
+  "battle.riddle-soft-soap": "Clean to the bone",
+  "battle.riddle-soft-soap.lesson": "The skeleton warrior can take a lot. But when did he last have a bath?",
   "battle.riddle-handle-with-care": "Handle with care",
   "battle.riddle-handle-with-care.lesson":
     "One of the demons can take almost anything. But they stand right in front of a box, and behind them the ground ends.",
@@ -1151,6 +1186,12 @@ export const en = {
   "doctrine.gardeners": "Gardeners",
   "doctrine.gardeners.info":
     "Snapjaws stand in front of them and bite whoever stops beside them. Pass them in one go, or feed them a gardener.",
+  "doctrine.confectioners": "Confectioners",
+  "doctrine.confectioners.info":
+    "Cake stands are in front of them. Whoever has a cake in their face misses a turn. Keep your strongest out of the straight lines, or throw first.",
+  "doctrine.bath-attendants": "Bath attendants",
+  "doctrine.bath-attendants.info":
+    "They tip over wash tubs and wash away whoever stands in a row behind one. Come from the side, defend in time, or tip the tubs the other way.",
   "doctrine.toymakers": "Toymakers",
   "doctrine.toymakers.info":
     "Jack-in-the-boxes stand in front of them, and the boxing glove knocks anybody far away. Don't stand in a straight line behind one, or open the lid first.",
@@ -1334,6 +1375,12 @@ export const en = {
   "law.green-thumb": "Green thumb",
   "law.green-thumb.info":
     "Snapjaws grow on every battlefield. They bite whoever stops beside them, and are full for a while afterwards.",
+  "law.cake-fight": "Cake fight",
+  "law.cake-fight.info":
+    "There is a cake stand on every battlefield. Whoever has a cake in their face misses a turn.",
+  "law.spring-cleaning": "Spring cleaning",
+  "law.spring-cleaning.info":
+    "There are wash tubs on every battlefield. Tipped over, they wash away everybody in a line, and the ground stays slippery.",
   "law.surprise-party": "Surprise party",
   "law.surprise-party.info":
     "There is a jack-in-the-box on every battlefield. Whoever stands beside it can have the first one on the other side knocked far away.",

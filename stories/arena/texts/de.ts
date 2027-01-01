@@ -30,6 +30,7 @@ export const de = {
   "terrain.rune-might": "Rote Rune",
   "terrain.rune-ward": "Goldene Rune",
   "terrain.red-sand": "Roter Sand",
+  "terrain.soap": "Seife",
   "terrain.oil": "Öl",
   "terrain.shallows": "Flaches Wasser",
   "terrain.dead-rune": "Erloschene Rune",
@@ -107,6 +108,11 @@ export const de = {
   "obstacle.jack-box": "Springteufel",
   "obstacle.jack-box-last": "Springteufel (einmal noch)",
   "obstacle.jack-box-sprung": "Ausgeleierter Springteufel",
+  "obstacle.cake-stand": "Tortenstand",
+  "obstacle.cake-stand-two": "Tortenstand (noch zwei)",
+  "obstacle.cake-stand-one": "Tortenstand (die letzte)",
+  "obstacle.cake-stand-empty": "Leerer Tortenstand",
+  "obstacle.wash-tub": "Waschzuber",
   "obstacle.scapegoat": "Sündenbock",
   "obstacle.scapegoat-cross": "Verärgerter Sündenbock",
   "obstacle.totem": "Totem",
@@ -231,6 +237,8 @@ export const de = {
   "map.dragon-den": "Der Drachenhort",
   "map.circus": "Der Wanderzirkus",
   "map.hothouse": "Das Gewächshaus",
+  "map.pastry": "Die Konditorei",
+  "map.bathhouse": "Das Badehaus",
   "map.toy-shop": "Der Spielzeugladen",
   "map.goat-farm": "Der Ziegenhof",
   "map.totem-vale": "Das Tal der Totems",
@@ -327,6 +335,8 @@ export const de = {
   "map.drill-dragon": "Der Drache im Weg",
   "map.drill-cannon": "Manege frei",
   "map.drill-snapjaw": "Zwischen zwei Mäulern",
+  "map.drill-cake": "Vor der Backstube",
+  "map.drill-tub": "Am Badetag",
   "map.drill-jack": "Vor dem Abgrund",
   "map.drill-goat": "Auf der Ziegenweide",
   "map.drill-totem": "Der Pfahl in der Mitte",
@@ -446,6 +456,12 @@ export const de = {
   "battle.feeding-time": "Fütterungszeit",
   "battle.feeding-time.lesson":
     "Das Schnappkraut beißt den Ersten, der neben ihm stehen bleibt, Freund oder Feind, und kaut dann bis zum Ende der nächsten Runde. Bleib ihm also fern, warte auf die Menschen und stoß sie mit deinen Haudraufs daneben.",
+  "battle.let-them-eat-cake": "Torte für alle",
+  "battle.let-them-eat-cake.lesson":
+    "Zwei Berserker, und jeder ist stärker als du. Aber du hast Torten: Stell dich so neben einen Tortenstand, dass ein Berserker in gerader Linie dahinter steht, höchstens vier Hex weit, und tippe den Stand an. Wer die Torte im Gesicht hat, setzt einen Zug aus. Danach trifft ihn eine Weile keine zweite: Nutzt die Zeit zu dritt gegen den anderen.",
+  "battle.bath-day": "Badetag",
+  "battle.bath-day.lesson":
+    "Hinter den Orks ist ein Abgrund, und zwischen euch stehen zwei volle Waschzuber. Stell dich so neben einen, dass jemand in gerader Linie dahinter steht, und tippe ihn an: Das Wasser spült drei Hex weit alle mit, und auf der Seife rutschen sie noch ein Feld weiter. Auch später rutscht dort jeder, den du stößt.",
   "battle.surprise": "Überraschung!",
   "battle.surprise.lesson":
     "Hinter den Menschen ist ein Abgrund, und zwischen euch stehen zwei Springteufel. Stell dich so daneben, dass jemand in gerader Linie dahinter steht, und tippe die Kiste an: Der Boxhandschuh stößt ihn vier Hex weit. Jede Kiste geht zweimal los, und die Menschen können sie auch benutzen.",
@@ -849,6 +865,11 @@ export const de = {
   "map.riddle-grand-entrance-place": "Großer Auftritt",
   "map.riddle-weeds-place": "Unkraut",
   "map.riddle-side-salad-place": "Beilage",
+  "map.riddle-one-wash-place": "Ein Waschgang",
+  "map.riddle-clean-sweep-place": "Großreinemachen",
+  "map.riddle-double-rinse-place": "Zweimal spülen",
+  "map.riddle-slippery-slope-place": "Auf der Seife ausgerutscht",
+  "map.riddle-soft-soap-place": "Bis auf die Knochen sauber",
   "map.riddle-handle-with-care-place": "Vorsicht, zerbrechlich",
   "map.riddle-left-right-place": "Links, rechts",
   "map.riddle-do-not-open-place": "Bitte nicht öffnen",
@@ -1008,6 +1029,20 @@ export const de = {
   "battle.riddle-side-salad": "Beilage",
   "battle.riddle-side-salad.lesson":
     "Neben dem Kraut steht schon jemand. Es beißt, sobald sich etwas tut, also bleibt mehr für die anderen beiden.",
+  "battle.riddle-one-wash": "Ein Waschgang",
+  "battle.riddle-one-wash.lesson":
+    "Zwei der Menschen sind fast besiegt. Der dritte ist noch gut bei Kräften, steht aber gleich hinter einem Zuber.",
+  "battle.riddle-clean-sweep": "Großreinemachen",
+  "battle.riddle-clean-sweep.lesson":
+    "Drei Berserker und zwei Zuber. Nur einer der Zuber steht richtig, und nur für einen der Berserker.",
+  "battle.riddle-double-rinse": "Zweimal spülen",
+  "battle.riddle-double-rinse.lesson":
+    "Zwei Zwerge in schwerer Rüstung, zwei volle Zuber. Mit Klingen kommt ihr hier nicht weit.",
+  "battle.riddle-slippery-slope": "Auf der Seife ausgerutscht",
+  "battle.riddle-slippery-slope.lesson":
+    "Der Haken zieht nicht weit. Auf Seife aber hört das Rutschen so schnell nicht auf.",
+  "battle.riddle-soft-soap": "Bis auf die Knochen sauber",
+  "battle.riddle-soft-soap.lesson": "Der Skelettkrieger hält viel aus. Aber wann hat er zuletzt gebadet?",
   "battle.riddle-handle-with-care": "Vorsicht, zerbrechlich",
   "battle.riddle-handle-with-care.lesson":
     "Der eine Dämon hält fast alles aus. Er steht aber genau vor einer Kiste, und hinter ihm hört der Boden auf.",
@@ -1155,6 +1190,12 @@ export const de = {
   "doctrine.gardeners": "Gärtner",
   "doctrine.gardeners.info":
     "Vor ihnen wächst Schnappkraut, das jeden beißt, der daneben stehen bleibt. Geh in einem Zug vorbei, oder gib ihm einen Gärtner zu fressen.",
+  "doctrine.confectioners": "Zuckerbäcker",
+  "doctrine.confectioners.info":
+    "Vor ihnen stehen Tortenstände. Wer eine Torte ins Gesicht bekommt, setzt einen Zug aus. Halte deine Stärksten aus den geraden Linien heraus, oder wirf zuerst.",
+  "doctrine.bath-attendants": "Bademeister",
+  "doctrine.bath-attendants.info":
+    "Sie kippen Waschzuber um und spülen jeden weg, der in einer Reihe dahinter steht. Komm von der Seite, verteidige dich rechtzeitig, oder kipp die Zuber in die andere Richtung.",
   "doctrine.toymakers": "Spielzeugmacher",
   "doctrine.toymakers.info":
     "Vor ihnen stehen Springteufel, deren Boxhandschuh jeden weit wegstößt. Stell dich nicht in gerader Linie dahinter, oder öffne den Deckel zuerst.",
@@ -1342,6 +1383,12 @@ export const de = {
   "law.green-thumb": "Grüner Daumen",
   "law.green-thumb.info":
     "Auf jedem Kampfplatz wächst Schnappkraut. Es beißt jeden, der daneben stehen bleibt, und ist danach erst einmal satt.",
+  "law.cake-fight": "Tortenschlacht",
+  "law.cake-fight.info":
+    "Auf jedem Kampfplatz steht ein Tortenstand. Wer eine Torte ins Gesicht bekommt, setzt einen Zug aus.",
+  "law.spring-cleaning": "Großputz",
+  "law.spring-cleaning.info":
+    "Auf jedem Kampfplatz stehen Waschzuber. Umgekippt spülen sie alle in einer Linie weg, und der Boden bleibt glatt.",
   "law.surprise-party": "Überraschungsparty",
   "law.surprise-party.info":
     "Auf jedem Kampfplatz steht ein Springteufel. Wer daneben steht, kann den Ersten auf der anderen Seite weit wegstoßen lassen.",

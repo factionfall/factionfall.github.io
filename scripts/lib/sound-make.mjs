@@ -154,6 +154,39 @@ export const MADE = {
       return 1.6 * slap + 0.6 * body(60 + 80 * fades(time, 0.04)) * fades(time, 0.08) + 1.1 * falling;
     });
   },
+  /** Cream in a face: wet, soft, and some of it comes down later. */
+  cream(seed) {
+    const [air, low, wet, body, suck] = [noise(seed), below(), below(), tone(), tone()];
+    return made(0.75, (time) => {
+      const slap = low(air(), 300 + 1900 * fades(time, 0.045)) * rises(time, 0.003) * fades(time, 0.07);
+      const since = Math.max(0, time - 0.16);
+      // It comes off again, and that is the part everybody laughs about
+      const squelch =
+        suck(190 + 620 * Math.min(1, since / 0.16)) *
+        (0.5 + 0.5 * wet(air(), 90) * 9) *
+        rises(since, 0.05) *
+        fades(since, 0.07);
+      return 2 * slap + 0.6 * body(70 + 60 * fades(time, 0.05)) * fades(time, 0.09) + 0.35 * squelch;
+    });
+  },
+  /** A whole tub at once, and somewhere in it a duck. */
+  slosh(seed) {
+    const [air, low, lower, drops, duck] = [noise(seed), below(), below(), tone(), tone()];
+    const base = 1020 + (seed % 5) * 70;
+    return made(1.15, (time, part) => {
+      const swell = rises(time, 0.07) * (1 - part) ** 1.3;
+      const sample = air();
+      const wave =
+        low(sample, 700 + 1500 * Math.sin(Math.PI * Math.min(1, time * 1.6)) ** 2) - lower(sample, 130);
+      const gurgle = drops(320 + 190 * Math.sin(2 * Math.PI * 9 * time + seed)) * 0.16;
+      const since = time - 0.52;
+      const quack =
+        since < 0 || since > 0.2
+          ? 0
+          : duck(base + 420 * Math.sin((Math.PI * since) / 0.2)) * Math.sin((Math.PI * since) / 0.2);
+      return 1.5 * wave * swell + gurgle * swell + 0.34 * quack;
+    });
+  },
   /** Somebody large breathes in, rattling, and grumbles. */
   snore(seed) {
     const [air, low, lower, throat, chest] = [noise(seed), below(), below(), tone(), tone()];

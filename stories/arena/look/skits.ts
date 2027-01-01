@@ -4,6 +4,7 @@ import type { SkitCue, SkitDef, SkitsLook } from "../../../src/story/skit.ts";
 import { cheers, does, drops, falls, getsUp, OUT, type Rest, run, stamps, unit, walk } from "./skitCues.ts";
 import { circusSkits } from "./skitsCircus.ts";
 import { moreSkits } from "./skitsMore.ts";
+import { slapstickSkits } from "./skitsSlapstick.ts";
 import { thingSkits } from "./skitsThings.ts";
 import { toySkits } from "./skitsToys.ts";
 import { winterSkits } from "./skitsWinter.ts";
@@ -336,5 +337,6 @@ export const skits: SkitsLook = {
     ...winterSkits,
     ...circusSkits,
     ...toySkits,
+    ...slapstickSkits,
   ],
 };

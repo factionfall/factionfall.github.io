@@ -2,6 +2,16 @@
 
 What changes for players, newest version first.
 
+## 1.31.0 – 2027-01-01
+
+Two new things on the board, and neither is good for anybody's dignity: cakes that fly into faces, and a full wash tub.
+
+- **The cake stand:** whoever stands beside it throws a cake in a straight line over it. The first one there has it in their face and misses a turn. There are three cakes, for friend and foe. The stands are in the pastry shop, and there is a lesson with them.
+- **The wash tub:** tip it over, and the water washes away everybody who stands in the line behind it. The soap stays on the ground, and whoever is pushed there later slides as if on ice. The tubs are in the bathhouse, with a lesson as well. Mind the duck.
+- **New plans and laws:** confectioners and bath attendants as enemies, cake fight and spring cleaning in the leagues.
+- **Five new puzzles:** all of them with a wash tub.
+- **New scenes and sounds:** two scenes on the title screen and two before a battle, with cake, bath and a duck that quacks.
+
 ## 1.30.0 – 2027-01-01
 
 The campaign now looks like a game: you walk into your towns. And there is a goat on the roof.

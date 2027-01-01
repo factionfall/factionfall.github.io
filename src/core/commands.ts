@@ -628,6 +628,23 @@ export type BattleEvent =
       readonly to: Hex;
       readonly leaves: string;
     }
+  /** Somebody has thrown a cake, and it lands on `to`. Then `squadStunned` follows. */
+  | {
+      readonly type: "cakeThrown";
+      readonly squad: SquadId;
+      readonly obstacle: string;
+      readonly hex: Hex;
+      readonly to: Hex;
+      readonly leaves: string;
+    }
+  /** A tub is tipped over and gone. What the ground turns into and who is `squadCarried` follows. */
+  | {
+      readonly type: "tubSpilled";
+      readonly squad: SquadId;
+      readonly obstacle: string;
+      readonly hex: Hex;
+      readonly hexes: readonly Hex[];
+    }
   /** The blow before was meant for `squad`. `leaves`: what the scapegoat is now, null if it is off. Whoever it butts is `squadCarried`. */
   | {
       readonly type: "hitSpared";

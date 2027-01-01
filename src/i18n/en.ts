@@ -497,6 +497,10 @@ export const en = {
     "Jack-in-the-boxes: whoever stands beside one can open the lid instead of attacking. A boxing glove shoots out on the other side, and the first one in a straight line flies far away, friend or foe.",
   "ladder.spares":
     "Scapegoats: blows and shots at somebody who stands beside one hit the goat instead, friend or foe. The second time it has had enough: it butts them away and runs off.",
+  "ladder.pelts":
+    "Cake stands: whoever stands beside one can throw a cake instead of attacking. The first one in a straight line behind it has it in their face and misses a turn, friend or foe.",
+  "ladder.spills":
+    "Wash tubs: whoever stands beside one can tip it over instead of attacking. The water washes along everybody in a straight line on the other side, friend and foe, and the ground stays slippery.",
   "ladder.swaps":
     "Trading stones: whoever stands beside one can trade places with the first one who stands in a straight line behind it instead of attacking, friend or foe.",
   "ladder.fuse":
@@ -814,6 +818,10 @@ export const en = {
     "Next to you: {obstacle}. Tap it to climb in instead of attacking: you fly straight on over it, up to {hexes} hexes far, and hit everybody around where you land (attack {attack}), friend and foe.",
   "battle.punch":
     "Next to you: {obstacle}. Tap it to open the lid instead of attacking: the first one in a straight line behind it is hit (attack {attack}) and flies {hexes} hexes far, friend or foe.",
+  "battle.pelt":
+    "Next to you: {obstacle}. Tap it to throw a cake instead of attacking: the first one in a straight line behind it, up to {hexes} hexes away, misses a turn, friend or foe.",
+  "battle.spill":
+    "Next to you: {obstacle}. Tap it to tip it over instead of attacking: the water washes along everybody on {hexes} hexes in a straight line behind it, friend and foe, and the ground stays slippery.",
   "battle.goat":
     "Next to you: {obstacle}. The next blow or shot at you hits the goat. It is no help against explosions.",
   "battle.goatCross":
@@ -1093,6 +1101,10 @@ export const en = {
   "obstacle.peckish": "Soon hungry again: whoever stands beside it when this round ends is bitten",
   "obstacle.punches":
     "Use it from beside instead of attacking: a boxing glove shoots out on the other side, up to {hexes} hexes far. The first one there is hit (attack {attack}) and flies {force} hexes on, friend or foe",
+  "obstacle.pelts":
+    "Use it from beside instead of attacking: a cake flies straight on over it, up to {hexes} hexes far. The first one there has it in their face and misses a turn, friend or foe. A second one does nothing to whoever has only just missed one",
+  "obstacle.spills":
+    "Tip it over from beside instead of attacking: the water shoots {hexes} hexes straight on. Whoever stands there is washed along, friend and foe, unless they defend. The ground turns into: {terrain}. Everybody who is pushed on it slides further",
   "obstacle.spares":
     "Blows and shots at somebody beside it hit the goat instead, friend or foe. It puts up with one of them, and then it is cross. It does not keep off explosions or poison",
   "obstacle.butts":
@@ -1288,6 +1300,8 @@ export const en = {
   "event.plantSnapped": "{obstacle} bites {squad}",
   "event.glovePunched": "{squad} opens the lid ({obstacle})",
   "event.squadMissed": "{squad} → {target}: somebody else gets it",
+  "event.cakeThrown": "{squad} throws a cake ({obstacle})",
+  "event.tubSpilled": "{squad} tips over: {obstacle}",
   "event.hitSpared": "{obstacle} takes it for {squad}",
   "event.goatLeft": "{obstacle} has had enough of {squad} and runs off",
   "event.dollPricked": "{squad} pricks: {obstacle}, and {target} feels it",

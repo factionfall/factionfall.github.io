@@ -306,6 +306,12 @@ export type ObstacleDef = {
   // A scapegoat: a blow or a shot at whoever stands next to it lands on it instead, on either side, and it becomes `leaves`. Without
   // that it has had enough: it is gone, and butts them `butts` hexes away. Blasts and everything else still hurt them
   readonly spares?: { readonly leaves?: string; readonly butts?: number };
+  // A cake stand: whoever stands next to it can throw one over it. The first one behind it in a straight line, up to `reach` hexes from it,
+  // is stunned, friend or foe, unless they are `steady`. Nothing else happens to them. `leaves`: as for `fires`
+  readonly pelts?: { readonly reach: number; readonly leaves: string };
+  // A tub: whoever stands next to it can tip it over, and it is gone. The next `reach` hexes behind it turn into `to`, which is `slippery`,
+  // and whoever stands there is washed along over it, friend and foe, unless they defend or are `steady`. Obstacles and higher ground stop it
+  readonly spills?: { readonly reach: number; readonly to: string };
 };
 
 // By resource id, integers

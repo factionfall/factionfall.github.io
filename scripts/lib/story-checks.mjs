@@ -453,6 +453,8 @@ function checkObstacle(
     digests,
     punches,
     spares,
+    pelts,
+    spills,
   },
   { terrain, resources, units, factions, obstacles },
 ) {
@@ -489,6 +491,8 @@ function checkObstacle(
     "punches.attack": punches?.attack ?? 1,
     "punches.force": punches?.force ?? 1,
     "spares.butts": spares?.butts ?? 1,
+    "pelts.reach": pelts?.reach ?? 1,
+    "spills.reach": spills?.reach ?? 1,
     ...poison,
     ...values,
   })) {
@@ -670,6 +674,14 @@ function checkObstacle(
     problems.push(`${at}: unknown obstacle "${hurls.leaves}"`);
   if (punches && !obstacles.some((one) => one.id === punches.leaves))
     problems.push(`${at}: unknown obstacle "${punches.leaves}"`);
+  if (pelts && !obstacles.some((one) => one.id === pelts.leaves))
+    problems.push(`${at}: unknown obstacle "${pelts.leaves}"`);
+  if (spills) {
+    const ground = terrain.find((one) => one.id === spills.to);
+    // Nobody may be hurt or lost only because the ground below them has changed
+    if (!ground?.slippery || ground.moveCost === null || ground.harm || ground.leads || ground.gives)
+      problems.push(`${at}: spills "${spills.to}", which is no ground to slide on`);
+  }
   if (spares) {
     if ([...uses, rides, swarms, bounces, hurls, punches, snaps].some((one) => one !== undefined))
       problems.push(`${at}: a scapegoat does nothing else`);
@@ -2229,7 +2241,9 @@ function checkEffects(pack, kit) {
   const known = [...pack.units, ...pack.heroes].map(({ id }) => id);
   // What bursts by itself may look different, too
   const bursting = burstingIn(pack);
-  const punching = (pack.obstacles ?? []).filter(({ punches }) => punches).map(({ id }) => id);
+  const punching = (pack.obstacles ?? [])
+    .filter(({ punches, pelts }) => punches || pelts)
+    .map(({ id }) => id);
   for (const id of [...Object.keys(units), ...Object.keys(shots)]) {
     if (!known.includes(id) && !(units[id] && bursting.includes(id)) && !(shots[id] && punching.includes(id)))
       problems.push(`effects: "${id}" is no unit`);
@@ -2277,6 +2291,8 @@ const heardIn = ({ obstacles = [] }) =>
         "snaps",
         "punches",
         "spares",
+        "pelts",
+        "spills",
       ].some((use) => one[use]),
     )
     .map(({ id }) => id);

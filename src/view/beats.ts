@@ -197,6 +197,8 @@ export const isBite = (lead: BattleEvent | undefined, next: BattleEvent | undefi
 
 function belongsTo(lead: BattleEvent, next: BattleEvent | undefined): boolean {
   if (next?.type === "squadRouted" || isBite(lead, next)) return true;
+  if (lead.type === "cakeThrown") return next?.type === "squadStunned";
+  if (lead.type === "tubSpilled") return next?.type === "groundBurnt" || next?.type === "firesOut";
   if (next?.type === "hitSpared") return lead.type === "squadHit";
   // A spring that has healed somebody dries up, and a rune goes out
   if (GIFTS.has(lead.type)) return next?.type === "terrainChanged";
@@ -262,6 +264,8 @@ function durationOf(event: BattleEvent): number {
     case "obstacleBurst":
     case "engineFired":
     case "glovePunched":
+    case "cakeThrown":
+    case "tubSpilled":
     case "boomSounded":
     case "groundBroke":
     case "bridgeFell":
@@ -556,6 +560,24 @@ export function frameOf(beat: Beat, time: number): Frame {
         if (!landed) shot = between(from, placeOf(event.to), time / IMPACT);
         break;
       }
+      case "cakeThrown": {
+        // In a high curve, and with the blow it is there
+        const part = Math.min(1, time / IMPACT);
+        const way = between(placeOf(event.hex), placeOf(event.to), part);
+        acts.set(event.squad, { clip: "cast", time, towards: placeOf(event.hex) });
+        if (!landed) shot = { ...way, height: way.height + ARC * 4 * part * (1 - part) };
+        break;
+      }
+      case "tubSpilled": {
+        const [next] = event.hexes;
+        area.push(...event.hexes);
+        acts.set(event.squad, { clip: "kick", time, towards: placeOf(event.hex) });
+        // Emptied it is gone, or it would lie on whoever stands there
+        if (landed) break;
+        const part = 0.6 * (time / IMPACT) ** 2;
+        if (next) falling = { obstacle: event.obstacle, foot: event.hex, towards: placeOf(next), part };
+        break;
+      }
       case "raftsDrifted":
         afloat = { moves: event.moves, landed };
         for (const { id, hex } of before.squads.filter(isStanding)) {
@@ -694,6 +716,10 @@ export function frameOf(beat: Beat, time: number): Frame {
       case "squadRobbed":
       case "squadStunned":
         area.push(hexOf(before, event.target));
+        if (events[0]?.type === "cakeThrown") {
+          suffer(event.target);
+          break;
+        }
         if (!ordered) cast(event.squad, hexOf(before, event.target));
         break;
       case "squadSummoned": {

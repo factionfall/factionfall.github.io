@@ -860,6 +860,27 @@ export const boards = [
       { terrain: "grass", height: 1, count: [1, 1], size: [3, 4], columns: [4, 6] },
     ],
   },
+  // A whole turn for a cake: who is worth it?
+  {
+    id: "pastry",
+    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    features: [
+      { obstacle: "cake-stand", count: [2, 2], columns: [4, 6] },
+      { obstacle: "crates", count: [1, 1], columns: [3, 5] },
+      { obstacle: "wall", count: [1, 1], size: [1, 2], columns: [3, 6], upright: true },
+      { terrain: "rubble", count: [1, 1], size: [2, 3], columns: [4, 6] },
+    ],
+  },
+  // Where will everybody slide to, and what is there?
+  {
+    id: "bathhouse",
+    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    features: [
+      { obstacle: "wash-tub", count: [3, 3], columns: [3, 6] },
+      { terrain: "abyss", count: [1, 2], size: [2, 3], columns: [4, 6] },
+      { terrain: "shallows", count: [1, 1], size: [2, 3], columns: [4, 6] },
+    ],
+  },
   // Win it first, then keep the others away from it
   {
     id: "totem-vale",
@@ -1171,6 +1192,8 @@ export const ladder = {
     { id: "green-thumb", features: [{ obstacle: "snapjaw", count: [1, 2], columns: [4, 6] }] },
     { id: "surprise-party", features: [{ obstacle: "jack-box", count: [1, 1], columns: [3, 6] }] },
     { id: "someone-to-blame", features: [{ obstacle: "scapegoat", count: [1, 1], columns: [4, 6] }] },
+    { id: "cake-fight", features: [{ obstacle: "cake-stand", count: [1, 1], columns: [4, 6] }] },
+    { id: "spring-cleaning", features: [{ obstacle: "wash-tub", count: [1, 2], columns: [3, 6] }] },
     // Everybody comes hurt, and there is something to be done about it everywhere
     {
       ...{ id: "field-hospital", wounds: 25 },
@@ -1531,6 +1554,17 @@ export const ladder = {
         roles: [FIGHTER, SHOOTER, CASTER, FIGHTER, GUARD, FAR_SHOOTER, CHAMPION],
         features: [{ obstacle: "scapegoat", count: [1, 2], columns: [5, 6] }],
       },
+      // Their cakes are for whoever is strongest, their tubs for whoever stands in a row
+      {
+        id: "confectioners",
+        roles: [GUARD, FIGHTER, SHOOTER, FIGHTER, CASTER, SKIRMISHER, CHAMPION],
+        features: [{ obstacle: "cake-stand", count: [1, 1], columns: [5, 6] }],
+      },
+      {
+        id: "bath-attendants",
+        roles: [GUARD, GUARD, SHOOTER, FIGHTER, FAR_SHOOTER, CASTER, FIGHTER],
+        features: [{ obstacle: "wash-tub", count: [1, 2], columns: [5, 6] }],
+      },
       // Whatever somebody has built up, now they have to find its weakness
       { id: "mirror", roles: [FIGHTER, SHOOTER, GUARD, CASTER, CHAMPION], mirror: true },
       // Two that come with more or with fewer than usual
@@ -1628,6 +1662,8 @@ export const ladder = {
       "hothouse",
       "toy-shop",
       "goat-farm",
+      "pastry",
+      "bathhouse",
       "dungeon",
       "moor",
       "arsenal",
@@ -1761,6 +1797,8 @@ export const ladder = {
           "hothouse",
           "toy-shop",
           "goat-farm",
+          "pastry",
+          "bathhouse",
           "portals",
           "rapids",
           "clockwork",
@@ -1922,6 +1960,8 @@ export const ladder = {
         "hothouse",
         "toy-shop",
         "goat-farm",
+        "pastry",
+        "bathhouse",
         "columns",
         "heights",
         "throne-court",

@@ -2,6 +2,7 @@
 import type { PreludeDef } from "../../../src/story/skit.ts";
 import { becomes, cheers, cloud, does, falls, getsUp, OUT, run, unit, walk } from "./skitCues.ts";
 import { circusPreludes } from "./skitsCircus.ts";
+import { slapstickPreludes } from "./skitsSlapstick.ts";
 import { toyPreludes } from "./skitsToys.ts";
 
 // Three minutes, not one second more
@@ -257,4 +258,5 @@ export const morePreludes: readonly PreludeDef[] = [
   downhill,
   ...circusPreludes,
   ...toyPreludes,
+  ...slapstickPreludes,
 ];

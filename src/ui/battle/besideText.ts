@@ -31,6 +31,8 @@ const USES: readonly Line[] = [
     hurls ? t("battle.hurl", { obstacle, hexes: hurls.reach, attack: hurls.attack }) : null,
   ({ punches }, obstacle) =>
     punches ? t("battle.punch", { obstacle, hexes: punches.force, attack: punches.attack }) : null,
+  ({ pelts }, obstacle) => (pelts ? t("battle.pelt", { obstacle, hexes: pelts.reach }) : null),
+  ({ spills }, obstacle) => (spills ? t("battle.spill", { obstacle, hexes: spills.reach }) : null),
   ({ spares }, obstacle) =>
     spares ? t(spares.butts ? "battle.goatCross" : "battle.goat", { obstacle }) : null,
   ({ swells }, obstacle) => (swells ? t("battle.swell", { obstacle }) : null),

@@ -156,6 +156,15 @@ function tell(before: BattleState, after: BattleState, event: BattleEvent, add: 
       add("cast", 0.05, null, event.hex, undefined, event.obstacle);
       add("strike", IMPACT, null, event.to);
       return;
+    case "cakeThrown":
+      add("kick", 0, event.squad, event.hex);
+      add("cast", IMPACT, null, event.to, undefined, event.obstacle);
+      return;
+    case "tubSpilled":
+      add("kick", 0, event.squad, event.hex);
+      add("cast", IMPACT / 2, null, event.hexes[0] ?? event.hex, undefined, event.obstacle);
+      for (const hex of event.hexes) add("block", IMPACT, null, hex);
+      return;
     case "hitSpared":
       add("cast", IMPACT, null, event.hex, undefined, event.obstacle);
       return;

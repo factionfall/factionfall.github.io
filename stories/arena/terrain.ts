@@ -22,6 +22,8 @@ export const terrain = [
   { id: "drifts", moveCost: 2, cover: 25 },
   // Whoever is shoved onto it slides on, over the edge if there is one
   { id: "ice", moveCost: 1, slippery: true, melts: "shallows" },
+  // Only from a tub. As slippery as ice, and it stays that way
+  { id: "soap", moveCost: 1, slippery: true },
   // Only from a keg of it. As slippery as ice, until the smallest fire turns all of it into one
   { id: "oil", moveCost: 1, slippery: true, burns: { to: "ash", harm: 7, rounds: 1 } },
   // Nothing burns in it, lightning strikes everybody who stands in the same water, and fire turns it into steam: no place to shoot from
@@ -164,6 +166,13 @@ export const obstacles = [
   // Two blows for nothing are a lot, so the second one costs the place beside it as well
   { id: "scapegoat", spares: { leaves: "scapegoat-cross" } },
   { id: "scapegoat-cross", spares: { butts: 2 } },
+  // A turn for a turn, so it pays off against somebody strong. Three cakes, and the last one is a race
+  { id: "cake-stand", pelts: { reach: 4, leaves: "cake-stand-two" } },
+  { id: "cake-stand-two", pelts: { reach: 4, leaves: "cake-stand-one" } },
+  { id: "cake-stand-one", pelts: { reach: 4, leaves: "cake-stand-empty" } },
+  { id: "cake-stand-empty" },
+  // Once, but for everybody in the line, and the soap stays: afterwards every push goes further there
+  { id: "wash-tub", spills: { reach: 3, to: "soap" } },
   { id: "wall", shelter: 50 },
   // All that is made of wood burns down, and whoever stands beside it has to leave
   { id: "palisade", shelter: 50, burns: { harm: 5, rounds: 1 } },

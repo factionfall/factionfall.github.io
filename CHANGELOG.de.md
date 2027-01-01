@@ -3,6 +3,16 @@
 Was sich für Spieler ändert, die neueste Version zuerst. Seit 1.17.0 auf Deutsch, vorher nur [auf Englisch](CHANGELOG.md). Das Spiel zeigt beides auf dem Titelbild, bevor man aktualisiert:
 gleiche Versionen, gleich viele Punkte.
 
+## 1.31.0 – 2027-01-01
+
+Zwei neue Dinge auf dem Brett, und beide schaden der Würde: Torten, die in Gesichter fliegen, und ein voller Waschzuber.
+
+- **Der Tortenstand:** Wer daneben steht, wirft eine Torte geradeaus darüber hinweg. Der Erste dort hat sie im Gesicht und setzt einen Zug aus. Es gibt drei Torten, für Freund und Feind. Die Stände stehen in der Konditorei, und es gibt eine Übung dazu.
+- **Der Waschzuber:** Kippt ihn um, und das Wasser spült alle weg, die in der Linie dahinter stehen. Die Seife bleibt auf dem Boden, und wer später dort gestoßen wird, rutscht wie auf Eis. Die Zuber stehen im Badehaus, auch mit einer Übung. Achtet auf die Ente.
+- **Neue Pläne und Gesetze:** Zuckerbäcker und Bademeister als Gegner, Tortenschlacht und Großputz in den Ligen.
+- **Fünf neue Rätsel:** alle mit einem Waschzuber.
+- **Neue Szenen und Klänge:** zwei Szenen auf dem Titelbild und zwei vor einem Kampf, mit Torte, Bad und einer Ente, die quakt.
+
 ## 1.30.0 – 2027-01-01
 
 Die Kampagne sieht jetzt nach Spiel aus: Ihr geht in eure Städte hinein. Und auf dem Dach steht eine Ziege.

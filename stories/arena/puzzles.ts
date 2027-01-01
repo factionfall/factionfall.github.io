@@ -931,6 +931,20 @@ export const puzzleMaps = [
   { id: "riddle-do-not-open-place", ...grounds.edge, obstacles: [obstacle("jack-box", 2, 1)] },
   { id: "riddle-last-straw-place", ...grounds.gates, obstacles: [obstacle("scapegoat-cross", 6, 5)] },
   { id: "riddle-no-kidding-place", ...grounds.piste, obstacles: [obstacle("scapegoat-cross", 4, 1)] },
+  // Tubs: who stands in the line behind one, and where does the soap end? None with cakes: they only count in the enemy's turn
+  { id: "riddle-one-wash-place", ...grounds.edge, obstacles: [obstacle("wash-tub", 4, 2)] },
+  {
+    id: "riddle-clean-sweep-place",
+    ...grounds.edge,
+    obstacles: [obstacle("wash-tub", 5, 5), obstacle("wash-tub", 3, 1)],
+  },
+  {
+    id: "riddle-double-rinse-place",
+    ...grounds.edge,
+    obstacles: [obstacle("wash-tub", 5, 1), obstacle("wash-tub", 5, 2)],
+  },
+  { id: "riddle-slippery-slope-place", ...grounds.piste, obstacles: [obstacle("wash-tub", 2, 3)] },
+  { id: "riddle-soft-soap-place", ...grounds.piste, obstacles: [obstacle("wash-tub", 3, 3)] },
 ] satisfies MapDef[];
 
 export const puzzles = [
@@ -2340,6 +2354,67 @@ export const puzzles = [
     defender: {
       faction: "humans",
       squads: [hurt("humans.swordsman", 4, 2, 28), hurt("humans.grenadier", 6, 0, 6)],
+    },
+  },
+  {
+    ...{ id: "riddle-one-wash", map: "riddle-one-wash-place", puzzle: true },
+    attacker: {
+      faction: "necromancers",
+      squads: [
+        at("necromancers.boneguard", 1, 5),
+        at("necromancers.archer", 2, 2),
+        at("necromancers.caller", 0, 1),
+      ],
+    },
+    defender: {
+      faction: "humans",
+      squads: [
+        hurt("humans.champion", 7, 0, 6),
+        hurt("humans.champion", 5, 2, 35),
+        hurt("humans.archmage", 6, 0, 8),
+      ],
+    },
+  },
+  {
+    ...{ id: "riddle-clean-sweep", map: "riddle-clean-sweep-place", puzzle: true },
+    attacker: {
+      faction: "demons",
+      squads: [at("demons.bloodpriest", 1, 1), at("demons.horned", 1, 0), at("demons.spitter", 0, 1)],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [
+        hurt("orcs.berserker", 5, 3, 15),
+        hurt("orcs.berserker", 6, 3, 8),
+        hurt("orcs.berserker", 5, 1, 36),
+      ],
+    },
+  },
+  {
+    ...{ id: "riddle-double-rinse", map: "riddle-double-rinse-place", puzzle: true },
+    attacker: {
+      faction: "darkelves",
+      squads: [at("darkelves.warden", 3, 0), at("darkelves.nighthunter", 3, 1), at("darkelves.witch", 3, 2)],
+    },
+    defender: {
+      faction: "dwarves",
+      squads: [hurt("dwarves.hammerer", 6, 3, 29), hurt("dwarves.axeman", 4, 2, 37)],
+    },
+  },
+  {
+    ...{ id: "riddle-slippery-slope", map: "riddle-slippery-slope-place", puzzle: true },
+    attacker: { faction: "dwarves", squads: [at("dwarves.marksman", 0, 3), at("dwarves.hookman", 0, 4)] },
+    defender: {
+      faction: "demons",
+      squads: [hurt("demons.warlock", 4, 2, 19), hurt("demons.tormentor", 4, 3, 23)],
+    },
+  },
+  {
+    ...{ id: "riddle-soft-soap", map: "riddle-soft-soap-place", puzzle: true },
+    attacker: { faction: "demons", squads: [at("demons.horned", 1, 2), at("demons.bloodpriest", 2, 0)] },
+    defender: {
+      faction: "necromancers",
+      squads: [hurt("necromancers.lich", 4, 0, 8), hurt("necromancers.skeleton", 4, 3, 30)],
     },
   },
 ] satisfies BattleDef[];

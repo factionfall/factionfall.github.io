@@ -137,6 +137,10 @@ const RECIPES = {
   "spring-2": [{ make: "spring", seed: 15, speed: 0.9 }],
   "bleat-1": [{ make: "bleat", seed: 4 }],
   "bleat-2": [{ make: "bleat", seed: 11, speed: 0.92 }],
+  "cream-1": [{ make: "cream", seed: 6 }],
+  "cream-2": [{ make: "cream", seed: 13, speed: 0.9 }],
+  "slosh-1": [{ make: "slosh", seed: 3 }],
+  "slosh-2": [{ make: "slosh", seed: 12, speed: 0.93 }],
   "boom-1": [{ make: "boom", seed: 3 }],
   "boom-2": [{ make: "boom", seed: 19, speed: 0.9 }],
   "lose-1": [

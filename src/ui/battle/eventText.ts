@@ -63,6 +63,10 @@ export function eventText(
       return t("event.squadPassed", { squad: name(event.squad) });
     case "glovePunched":
       return t("event.glovePunched", { squad: name(event.squad), obstacle: obstacle(event.obstacle) });
+    case "cakeThrown":
+      return t("event.cakeThrown", { squad: name(event.squad), obstacle: obstacle(event.obstacle) });
+    case "tubSpilled":
+      return t("event.tubSpilled", { squad: name(event.squad), obstacle: obstacle(event.obstacle) });
     case "hitSpared":
       return t(event.leaves === null ? "event.goatLeft" : "event.hitSpared", {
         squad: name(event.squad),

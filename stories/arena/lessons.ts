@@ -549,6 +549,26 @@ export const maps = [
       { obstacle: "scapegoat", column: 3, row: 3 },
     ],
   },
+  // Two who are stronger, and cakes between them and you
+  {
+    id: "drill-cake",
+    legend: { f: legend.f },
+    rows: Array.from({ length: 5 }, () => "f0 f0 f0 f0 f0 f0 f0 f0 f0 f0"),
+    obstacles: [
+      { obstacle: "cake-stand", column: 3, row: 1 },
+      { obstacle: "cake-stand", column: 3, row: 3 },
+    ],
+  },
+  // Three hexes of soap, one more to slide, and then there is nothing
+  {
+    id: "drill-tub",
+    legend: { f: legend.f, x: "abyss" },
+    rows: Array.from({ length: 5 }, () => "f0 f0 f0 f0 f0 f0 f0 f0 x0 x0 f0"),
+    obstacles: [
+      { obstacle: "wash-tub", column: 4, row: 1 },
+      { obstacle: "wash-tub", column: 4, row: 3 },
+    ],
+  },
   // As close to it as the others
   {
     id: "drill-totem",
@@ -2196,6 +2216,28 @@ export const lessons = [
     defender: {
       faction: "orcs",
       squads: [at("orcs.brawler", 8, 1), at("orcs.brawler", 8, 3), at("orcs.basher", 8, 2)],
+    },
+  },
+  {
+    ...{ id: "let-them-eat-cake", map: "drill-cake", practice: true },
+    attacker: {
+      faction: "humans",
+      squads: [at("humans.swordsman", 2, 1), at("humans.swordsman", 2, 3), at("humans.crossbow", 1, 2)],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [at("orcs.berserker", 8, 1), at("orcs.berserker", 8, 3)],
+    },
+  },
+  {
+    ...{ id: "bath-day", map: "drill-tub", practice: true },
+    attacker: {
+      faction: "dwarves",
+      squads: [at("dwarves.axeman", 2, 1), at("dwarves.axeman", 2, 3), at("dwarves.marksman", 1, 2)],
+    },
+    defender: {
+      faction: "orcs",
+      squads: [at("orcs.hurler", 6, 1), at("orcs.hurler", 6, 3), at("orcs.brawler", 7, 2)],
     },
   },
 ] satisfies BattleDef[];
