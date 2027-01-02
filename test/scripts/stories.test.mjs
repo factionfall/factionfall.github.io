@@ -21,10 +21,16 @@ test("every pack builds: index, story.json and its files", async () => {
   const files = await buildStories(dirs);
   const index = JSON.parse(files.get("index.json"));
   assert.equal(index.length, dirs.length);
-  for (const { id, name, intro, theme, path } of index) {
+  for (const { id, name, intro, theme, path, campaigns } of index) {
     assert.ok(name.en && intro.en && theme.font && theme.colours.accent);
     const pack = JSON.parse(files.get(`${path}/story.json`));
     assert.equal(pack.id, id);
+    // The title screen offers them without loading the story
+    assert.deepEqual(
+      (campaigns ?? []).map((one) => one.id),
+      (pack.campaigns ?? []).map((one) => one.id),
+    );
+    for (const one of campaigns ?? []) assert.ok(one.name.en && one.intro.en);
     // Nothing leads to a mode that is switched off
     if (!WORLDS) assert.deepEqual([pack.worlds, pack.recipes], [[], []]);
   }

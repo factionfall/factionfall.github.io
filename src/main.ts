@@ -15,6 +15,7 @@ import { flat, loadFlat } from "./flat.ts";
 import { openFree, openFreeBattle } from "./freeBattle.ts";
 import { chooseLanguage, type language, setLanguage, storyText, t } from "./i18n/i18n.ts";
 import { campMusic, openCamp, openFight } from "./ladder.ts";
+import { menuSizeChoice, useMenuSize } from "./menuSize.ts";
 import { loadModels, type Models } from "./models.ts";
 import { moveIn } from "./moveIn.ts";
 import { stopMusic } from "./music.ts";
@@ -135,6 +136,7 @@ function showTitle(entries: readonly StoryIndexEntry[]): void {
     },
     recommend: recommend(),
     donate: donate(),
+    menuSize: menuSizeChoice(),
     network: networkCard(entries),
     carry: carryCard((brought) => {
       const choice = moveIn(brought);
@@ -552,6 +554,7 @@ const offline: Offline | null = import.meta.env.PROD
   : null;
 
 adoptOldNames();
+useMenuSize();
 useLanguage(chooseLanguage([readSetting("language"), ...navigator.languages]));
 useMeter(readSetting("meter") === "1");
 window.addEventListener("hashchange", () => void openAddress());

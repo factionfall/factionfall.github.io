@@ -71,7 +71,7 @@ export function fireScreen(
   return el(
     "div",
     { class: "setup-screen" },
-    campaignHeader(story, now ? text(`act.${now.act}`) : text(`campaign.${def.id}`)),
+    campaignHeader(now ? text(`act.${now.act}`) : text(`campaign.${def.id}`)),
     el(
       "section",
       { class: "fire" },

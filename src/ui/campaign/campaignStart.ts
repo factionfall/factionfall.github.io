@@ -7,22 +7,13 @@ import { opponentName } from "../battle/setupScreen.ts";
 import { button } from "../button.ts";
 import { choiceCards } from "../choiceCards.ts";
 import { el } from "../el.ts";
-import { campaignHash, storyHash } from "../route.ts";
 
-export const campaignLinks = (story: StoryPack): HTMLElement[] =>
-  (story.campaigns ?? []).map(({ id }) =>
-    el(
-      "a",
-      { class: "button primary", attrs: { href: campaignHash(story.id, id) } },
-      t("campaign.link", { name: storyText(story.texts, `campaign.${id}`) }),
-    ),
-  );
-
-export const campaignHeader = (story: StoryPack, title: string, ...actions: readonly Node[]): HTMLElement =>
+/** Back to the title screen: a campaign has a card of its own there. */
+export const campaignHeader = (title: string, ...actions: readonly Node[]): HTMLElement =>
   el(
     "header",
     { class: "setup-header" },
-    el("a", { class: "button", attrs: { href: storyHash(story.id) } }, t("campaign.back")),
+    el("a", { class: "button", attrs: { href: "#" } }, t("campaign.back")),
     el("h1", {}, title),
     ...actions,
   );
@@ -44,7 +35,6 @@ export function campaignStart(
     "div",
     { class: "setup-screen" },
     campaignHeader(
-      story,
       storyText(story.texts, `campaign.${id}`),
       button(t("campaign.start"), () => onStart(level), "primary"),
     ),

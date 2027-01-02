@@ -37,7 +37,7 @@ Szenen in `stories/arena/look/skits.ts` und `skitsMore.ts` (Bausteine `skitCues.
 
 ## Bedienung (D30)
 
-Karte und Brett füllen das Bild, `src/hud.css` legt Menü (`menu.ts`), Karte (`hudCard.ts`) und Knöpfe darüber. Ziehen: `Gestures` → `HexScene.carry()` → `onGrab`/`onCarry`/`onDrop` in `battle.ts` und `world.ts`. Pfeil und Ring der aktiven Figur: `src/view/turnMarker.ts`, Farbe `highlight` im Theme. **Tastenkürzel:** `src/ui/keys.ts`, in 3D auch ohne Fokus (`open.ts`), Liste mit `?`. **Tempo:** ½×, 1×, 2×, aus; ohne eigene Wahl 1× (`chosenSpeed()`). **Tastatur:** `boardArea.ts` bekommt den Fokus, `game.ts` reicht Tasten an `HexScene.press()`, Pfeile rechnet `hexKeys.ts`; `onAim` fragt nur, Enter ist ein Tippen. Der Bedienhinweis klappt nach drei Zügen von Hand ein (`handHint.ts`, Einstellung `moved`).
+Karte und Brett füllen das Bild, `src/hud.css` legt Menü (`menu.ts`), Karte (`hudCard.ts`) und Knöpfe darüber. Ziehen: `Gestures` → `HexScene.carry()` → `onGrab`/`onCarry`/`onDrop` in `battle.ts` und `world.ts`. Pfeil und Ring der aktiven Figur: `src/view/turnMarker.ts`, Farbe `highlight` im Theme. **Tastenkürzel:** `src/ui/keys.ts`, in 3D auch ohne Fokus (`open.ts`), Liste mit `?`. **Tempo:** ½×, 1×, 2×, aus; ohne eigene Wahl 1× (`chosenSpeed()`). **Tastatur:** `boardArea.ts` bekommt den Fokus, `game.ts` reicht Tasten an `HexScene.press()`, Pfeile rechnet `hexKeys.ts`; `onAim` fragt nur, Enter ist ein Tippen. **Menügröße:** `src/menuSize.ts`, `--menu` in `style.css` (Telefon 80 %); neue feste Höhen nie in rem, sondern `var(--touch)`. Der Bedienhinweis klappt nach drei Zügen von Hand ein (`handHint.ts`, Einstellung `moved`).
 
 ## Kampfbildschirm
 

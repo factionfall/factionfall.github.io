@@ -2,7 +2,7 @@
 import { chooseLanguage, LANGUAGES, type Language, language, localized, t } from "../i18n/i18n.ts";
 import type { StoryIndexEntry } from "../story/types.ts";
 import { el } from "./el.ts";
-import { storyHash } from "./route.ts";
+import { campaignHash, storyHash } from "./route.ts";
 import { themeVars } from "./theme.ts";
 
 export type TitleOptions = {
@@ -25,6 +25,8 @@ export type TitleOptions = {
   readonly carry: HTMLElement;
   /** Null: nobody asks for donations. */
   readonly donate: HTMLElement | null;
+  /** How large menus are. */
+  readonly menuSize: HTMLElement;
   /** Where figures of a story play. */
   readonly stage: HTMLElement;
 };
@@ -57,6 +59,7 @@ export function titleScreen({
   network,
   carry,
   donate,
+  menuSize,
   stage,
 }: TitleOptions): TitleScreen {
   // Empty at first: a live region announces only what appears in it later
@@ -74,7 +77,13 @@ export function titleScreen({
   );
   const install = el("div", { class: "update install", attrs: { role: "status" } });
   const name = hoppingName("Factionfall");
-  const cards = new Map(stories.map((story) => [story.id, storyCard(story)]));
+  const cards = new Map(stories.map((story) => [story.id, storyCard(story, storyHash(story.id))]));
+  const choices = stories.flatMap((story) => [
+    ...[cards.get(story.id)?.element ?? []].flat(),
+    ...(story.campaigns ?? []).map(
+      (campaign) => storyCard({ ...story, ...campaign }, campaignHash(story.id, campaign.id)).element,
+    ),
+  ]);
   const element = el(
     "div",
     { class: "title-screen" },
@@ -87,12 +96,13 @@ export function titleScreen({
     stage,
     update,
     install,
-    ...(stories.length > 1 ? [el("h2", {}, t("title.stories"))] : []),
-    el("ul", { class: "stories" }, ...[...cards.values()].map((card) => el("li", {}, card.element))),
+    ...(choices.length > 1 ? [el("h2", {}, t("title.choose"))] : []),
+    el("ul", { class: "stories" }, ...choices.map((card) => el("li", {}, card))),
     network,
     carry,
     recommend,
     ...(donate ? [donate] : []),
+    menuSize,
     meterChoice(meter, onMeter),
     el("p", { class: "muted" }, t("title.version", { version: release })),
   );
@@ -161,11 +171,11 @@ function hop(letter: HTMLElement, strength: number, index: number): void {
 }
 
 // One link around everything: the whole card is the touch target
-function storyCard({ id, name, intro, theme }: StoryIndexEntry) {
+function storyCard({ id, name, intro, theme }: StoryIndexEntry, href: string) {
   const offline = el("span", { class: "muted" });
   const element = el(
     "a",
-    { class: "story-card", vars: themeVars(theme), attrs: { href: storyHash(id) } },
+    { class: "story-card", vars: themeVars(theme), attrs: { href } },
     el("strong", { class: "story-name" }, localized(name) ?? id),
     el("span", { class: "story-intro" }, localized(intro) ?? ""),
     el("span", { class: "story-start" }, el("span", { class: "button primary" }, t("title.play")), offline),

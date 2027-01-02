@@ -6,20 +6,14 @@ import { DIFFICULTIES, type Difficulty, type FactionId } from "../../core/state.
 import { storyText, t } from "../../i18n/i18n.ts";
 import type { LadderDef, StoryPack } from "../../story/types.ts";
 import { opponentName } from "../battle/setupScreen.ts";
-import { bookLink } from "../bookScreen.ts";
-import { campaignLinks } from "../campaign/campaignStart.ts";
 import { choiceCards } from "../choiceCards.ts";
 import { el } from "../el.ts";
-import { openBattles, practiceLink, puzzlesLink, tutorialInvite, tutorialLink } from "../practiceScreen.ts";
-import { riddleLink } from "../riddleScreen.ts";
-import { freeHash, storyHash } from "../route.ts";
-import { watchLink } from "../watchScreen.ts";
+import { openBattles, tutorialInvite } from "../practiceScreen.ts";
+import { storyHash } from "../route.ts";
 import type { UnitPicture } from "../world/worldInfo.ts";
 import { badgeSection } from "./badgeCards.ts";
 import { chronicleSection, farthestText } from "./chronicle.ts";
-import { dailyLink } from "./dailyScreen.ts";
-import { freeLink } from "./freeSetup.ts";
-import { onslaughtLink } from "./onslaughtScreen.ts";
+import { otherWays } from "./otherWays.ts";
 
 export type LadderChoice = { readonly faction: FactionId; readonly level: Difficulty };
 
@@ -94,20 +88,6 @@ export function ladderSetup(
     ),
     el("p", {}, storyText(story.texts, "story.intro")),
     ...(onNoTutorial ? tutorialInvite(story, onNoTutorial) : []),
-    el(
-      "div",
-      { class: "camp-ways" },
-      ...campaignLinks(story),
-      ...dailyLink(story, def),
-      ...riddleLink(story),
-      ...freeLink(def, freeHash(story.id, def.id)),
-      ...onslaughtLink(story, def),
-      ...puzzlesLink(story),
-      ...tutorialLink(story),
-      ...practiceLink(story),
-      bookLink(story),
-      watchLink(story),
-    ),
     ...(victories > 0 ? [el("p", { class: "muted" }, victoriesText(def, victories))] : []),
     choiceCards("faction", t("ladder.faction"), factions, choice.faction, (faction) => {
       choice = { ...choice, faction };
@@ -115,6 +95,7 @@ export function ladderSetup(
     choiceCards("level", t("ladder.level"), levels, chosen, (level) => {
       choice = { ...choice, level };
     }),
+    ...otherWays(story, def),
     ...badgeSection(story, def, badges, dateOf),
     ...chronicleSection(story, def, chronicle, picture, dateOf),
   );

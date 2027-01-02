@@ -33,6 +33,7 @@ import { stepsOf } from "./core/ladderWays.ts";
 import { unitDef } from "./core/rules.ts";
 import { donateHint } from "./donate.ts";
 import { language, t } from "./i18n/i18n.ts";
+import { menuSizeChoice } from "./menuSize.ts";
 import type { Models } from "./models.ts";
 import { musicChannel, playMusic } from "./music.ts";
 import { readSetting, writeSetting } from "./platform/settings.ts";
@@ -233,6 +234,7 @@ export function openCamp(
     recommend: () => el("div", { class: "asides" }, recommend(), ...donateHint()),
     music: musicChannel(story),
     sound: openSounds(story)?.channel() ?? null,
+    menuSize: menuSizeChoice(),
   });
 }
 

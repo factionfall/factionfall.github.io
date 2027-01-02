@@ -291,7 +291,7 @@
   flex: 1 1 7rem;
   min-width: 0;
   max-width: 14rem;
-  height: 2.75rem;
+  height: var(--touch);
   accent-color: var(--highlight);
 }
 
@@ -561,7 +561,7 @@
 
 .trainees canvas {
   width: 2.75rem;
-  height: 2.75rem;
+  height: var(--touch);
 }
 
 .trainees li > span:not(.training-ways) {

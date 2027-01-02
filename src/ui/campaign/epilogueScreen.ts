@@ -38,7 +38,7 @@ export function epilogueScreen(
   return el(
     "div",
     { class: "setup-screen" },
-    campaignHeader(story, text(`epilogue.${ending}`)),
+    campaignHeader(text(`epilogue.${ending}`)),
     el("p", { class: "campaign-intro" }, text(`epilogue.${ending}.told`)),
     ...on.fresh,
     el("div", { class: "city-cards" }, ...company),

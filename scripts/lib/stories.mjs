@@ -74,6 +74,13 @@ export async function buildStories(dirs, importModule) {
       name: byLanguage("story.name"),
       intro: byLanguage("story.intro"),
       theme: { font, colours },
+      ...(pack.campaigns?.length && {
+        campaigns: pack.campaigns.map(({ id }) => ({
+          id,
+          name: byLanguage(`campaign.${id}`),
+          intro: byLanguage(`campaign.${id}.intro`),
+        })),
+      }),
       path,
     });
   }

@@ -9,16 +9,24 @@
   --highlight: #ffd23d;
   --gap: 0.75rem;
   --radius: 0.625rem;
-  --touch: 2.75rem;
+  /* However small the menus are, a thumb has to hit them */
+  --touch: max(2.75rem, 40px);
 }
 
 * {
   box-sizing: border-box;
 }
 
-/* Large screens stand further away: from about 940 pixels of height on, everything grows with them. All sizes are in rem. */
+/* Large screens stand further away: from about 940 pixels of height on, everything grows with them. All sizes are in rem.
+   --menu: as somebody has chosen it (menuSize.ts), otherwise a phone is held close and has little room. */
 html {
-  font-size: max(100%, 1.7vmin);
+  font-size: calc(max(100%, 1.7vmin) * var(--menu, 1));
+}
+
+@media (pointer: coarse) and (max-width: 31.25em), (pointer: coarse) and (max-height: 31.25em) {
+  html {
+    --menu: 0.8;
+  }
 }
 
 /* The page is one fixed screen: it never scrolls, the map or a screen in it does. */
@@ -297,6 +305,7 @@ select {
 }
 
 .carry summary {
+  min-height: var(--touch);
   padding: 0.625rem 0;
   cursor: pointer;
 }
@@ -1031,7 +1040,7 @@ select {
 
 .way-who canvas {
   width: 2.75rem;
-  height: 2.75rem;
+  height: var(--touch);
 }
 
 .way-sign {
@@ -1455,7 +1464,7 @@ select {
 }
 
 .online-part summary {
-  min-height: 2.75rem;
+  min-height: var(--touch);
   align-content: center;
   cursor: pointer;
 }
@@ -1501,7 +1510,7 @@ select {
 }
 
 .text-field {
-  min-height: 2.75rem;
+  min-height: var(--touch);
   max-width: 100%;
   padding: 0.25rem 0.75rem;
   border: 1px solid var(--muted);
@@ -1564,7 +1573,7 @@ select {
 
 .bench-line > select,
 .bench-line > input {
-  min-height: 2.75rem;
+  min-height: var(--touch);
   max-width: 100%;
 }
 
@@ -1585,7 +1594,7 @@ select {
 
 /* Half a hex more for every other row */
 .bench-board {
-  --spot: min(3.25rem, calc((100vw - 1rem) / (var(--columns) + 0.5)));
+  --spot: min(max(3.25rem, 52px), calc((100vw - 1rem) / (var(--columns) + 0.5)));
   position: relative;
   width: calc(var(--spot) * (var(--columns) + 0.5));
   height: calc(var(--spot) * (0.866 * (var(--rows) - 1) + 1.155));
@@ -1808,8 +1817,8 @@ select {
 
 .city-text summary {
   display: list-item;
-  min-height: 2.75rem;
-  line-height: 2.75rem;
+  min-height: var(--touch);
+  line-height: var(--touch);
   cursor: pointer;
 }
 
@@ -1897,7 +1906,7 @@ select {
 /* In the middle as soon as there is room around it. Nothing is lost where there is none, unlike with `place-items` */
 .realm-sheet {
   position: relative;
-  width: calc(max(100%, var(--columns) * 3.6rem) * var(--zoom, 1));
+  width: calc(max(100%, var(--columns) * max(3.6rem, 57.6px)) * var(--zoom, 1));
   margin: auto;
   /* The names measure themselves by it */
   container-type: inline-size;
@@ -2294,8 +2303,8 @@ select {
 }
 
 .realm-below summary {
-  min-height: 2.75rem;
-  line-height: 2.75rem;
+  min-height: var(--touch);
+  line-height: var(--touch);
   cursor: pointer;
 }
 

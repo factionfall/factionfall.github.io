@@ -1300,6 +1300,8 @@ export type Theme = ThemeBasics & {
   readonly resources?: Readonly<Record<string, { readonly colour: Colour; readonly path: string }>>;
 };
 
+export type CampaignEntry = Pick<StoryIndexEntry, "id" | "name" | "intro">;
+
 // stories/index.json: enough for a menu, without loading a story
 export type StoryIndexEntry = {
   readonly id: string;
@@ -1308,6 +1310,8 @@ export type StoryIndexEntry = {
   readonly name: Readonly<Record<string, string>>;
   readonly intro: Readonly<Record<string, string>>;
   readonly theme: ThemeBasics;
+  // Stories told in battles, each with a card of its own
+  readonly campaigns?: readonly CampaignEntry[];
   // Folder of story.json and its files, relative to stories/. Contains a hash, so it can be cached for good.
   readonly path: string;
 };

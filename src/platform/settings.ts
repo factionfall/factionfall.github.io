@@ -29,6 +29,7 @@ export const SETTINGS = [
   "musicVolume",
   "above",
   "detail",
+  "menuSize",
   "stage",
   "prelude",
   "donate",
@@ -84,6 +85,13 @@ export function chosenDetail(): "auto" | "rich" | "plain" {
   const stored = readSetting("detail");
   return stored === "rich" || stored === "plain" ? stored : "auto";
 }
+
+export const MENU_SIZES = [70, 80, 90, 100, 115, 130] as const;
+export type MenuSize = (typeof MENU_SIZES)[number];
+
+/** Percent. Null: as it suits the device. */
+export const chosenMenuSize = (): MenuSize | null =>
+  MENU_SIZES.find((size) => String(size) === readSetting("menuSize")) ?? null;
 
 const SPEEDS = [0, 0.5, 1, 2] as const;
 export type Speed = (typeof SPEEDS)[number];

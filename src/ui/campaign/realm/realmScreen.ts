@@ -27,7 +27,6 @@ import { button, sureButton } from "../../button.ts";
 import { el } from "../../el.ts";
 import { fold, reveal } from "../../fold.ts";
 import { keepPlace } from "../../keepPlace.ts";
-import { storyHash } from "../../route.ts";
 import type { UnitPicture } from "../../world/worldInfo.ts";
 import { armyPanel, type Picked } from "./armyPanel.ts";
 import { foeCard, routeFor } from "./foeCard.ts";
@@ -329,11 +328,7 @@ export function realmScreen(
     const before = middle.querySelector(".realm-map");
     if (before) place = { left: before.scrollLeft, up: before.scrollTop };
     top.replaceChildren(
-      el(
-        "a",
-        { class: "button", attrs: { href: storyHash(story.id), "aria-label": t("campaign.back") } },
-        "←",
-      ),
+      el("a", { class: "button", attrs: { href: "#", "aria-label": t("campaign.back") } }, "←"),
       goal(story, act, realm),
       purse(story, def, realm),
       endButton(),

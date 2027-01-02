@@ -6,30 +6,23 @@ import { offersOf } from "../../core/ladderOffers.ts";
 import { stepsOf } from "../../core/ladderWays.ts";
 import { storyText, t } from "../../i18n/i18n.ts";
 import type { BadgeDef, LadderDef, StoryPack } from "../../story/types.ts";
-import { bookLink } from "../bookScreen.ts";
 import { button, sureButton } from "../button.ts";
-import { campaignLinks } from "../campaign/campaignStart.ts";
 import { type Channel, channelRow } from "../channelRow.ts";
 import { el } from "../el.ts";
 import { withKey } from "../keys.ts";
-import { practiceLink, puzzlesLink, tutorialLink } from "../practiceScreen.ts";
-import { riddleLink } from "../riddleScreen.ts";
-import { fightHash, freeHash } from "../route.ts";
-import { watchLink } from "../watchScreen.ts";
+import { fightHash } from "../route.ts";
 import type { UnitPicture } from "../world/worldInfo.ts";
 import { armyList, type OnSquad, squadPage } from "./armyPage.ts";
 import { badgeSection, freshBadges } from "./badgeCards.ts";
 import { type CampPage, campMenu } from "./campMenu.ts";
 import { finished, reportOf } from "./campReport.ts";
-import { dailyLink } from "./dailyScreen.ts";
 import { foes } from "./foesSection.ts";
-import { freeLink } from "./freeSetup.ts";
 import { gearPage, type OnGear } from "./gearCards.ts";
 import { heirloomChoice, heirloomList, type OnHeirloom } from "./heirloomCards.ts";
 import { kindsPage } from "./kindsPage.ts";
 import { ladderBack } from "./ladderSetup.ts";
 import { mergeSection, type OnMerge } from "./mergeCards.ts";
-import { onslaughtLink } from "./onslaughtScreen.ts";
+import { otherWays } from "./otherWays.ts";
 import { recruitPage } from "./recruitPage.ts";
 import { tallySection } from "./tallySection.ts";
 import { unitCard } from "./unitCards.ts";
@@ -81,6 +74,7 @@ export type OnCamp = OnSquad & {
   /** Null if the story has none. */
   readonly music: Channel | null;
   readonly sound: Channel | null;
+  readonly menuSize: HTMLElement;
 };
 
 export function campScreen(
@@ -193,27 +187,9 @@ const morePage = (
   def: LadderDef,
   state: LadderState,
   { badges, dateOf }: LadderNews,
-  { music, sound, onRestart }: OnCamp,
+  { music, sound, menuSize, onRestart }: OnCamp,
 ): HTMLElement[] => [
-  el(
-    "section",
-    {},
-    el("h2", {}, t("camp.others")),
-    el(
-      "div",
-      { class: "camp-ways" },
-      ...campaignLinks(story),
-      ...dailyLink(story, def),
-      ...riddleLink(story),
-      ...freeLink(def, freeHash(story.id, def.id)),
-      ...onslaughtLink(story, def),
-      ...puzzlesLink(story),
-      ...tutorialLink(story),
-      ...practiceLink(story),
-      bookLink(story),
-      watchLink(story),
-    ),
-  ),
+  ...otherWays(story, def),
   ...tallySection(story, def, state),
   ...badgeSection(story, def, badges, dateOf),
   el(
@@ -225,6 +201,7 @@ const morePage = (
       { class: "camp-ways" },
       channelRow(music, t("music.title"), "J"),
       channelRow(sound, t("battle.sound"), "M"),
+      menuSize,
       restart(state, onRestart),
     ),
   ),

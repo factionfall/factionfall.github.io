@@ -3,7 +3,7 @@ import type { en } from "./en.ts";
 export const de = {
   "title.page": "Factionfall – kostenlose rundenbasierte Hex-Kämpfe im Browser",
   "title.tagline": "Rundenstrategie: eine Engine, viele Welten",
-  "title.stories": "Wähle eine Story",
+  "title.choose": "Was möchtest du spielen?",
   "title.play": "Spielen",
   "title.language": "Sprache",
   "title.offline": "Offline spielbar",
@@ -30,6 +30,9 @@ export const de = {
   "title.stageOff": "Figuren anhalten",
   "title.stageOn": "Figuren spielen lassen",
   "title.meter": "Messwerte anzeigen (Bildrate, Speicher)",
+  "menuSize.title": "Menügröße",
+  "menuSize.auto": "automatisch",
+  "menuSize.percent": "{size} %",
   "moved.title": "Welcher Spielstand gilt?",
   "moved.text":
     "Du bringst einen Spielstand mit, aber hier gibt es schon einen. Nur einer davon kann weitergehen.",
@@ -710,6 +713,7 @@ export const de = {
   "camp.full":
     "Alle {limit} Plätze sind besetzt. Entlasse jemanden oder lass zwei verschmelzen, dann ist wieder Platz.",
   "camp.others": "Andere Kämpfe",
+  "camp.learn": "Knobeln und üben",
   "camp.settings": "Einstellungen",
   "army.info": "Tippe jemanden an: Aufstieg, Talente und Ausrüstung.",
   "army.rank": "Rang {rank}",
@@ -1752,7 +1756,6 @@ export const de = {
   "saveError.gone": "Diesen Spielstand gibt es nicht mehr. Wähle einen anderen.",
   "world.save": "Speichern",
   "world.saved": "Gespeichert. Du findest es unter „Spielstände“.",
-  "campaign.link": "Geschichte: {name}",
   "campaign.back": "← Zurück",
   "campaign.start": "Geschichte beginnen",
   "campaign.levelLater": "Nach einer Niederlage kannst du es leichter machen.",
