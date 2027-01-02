@@ -2,6 +2,15 @@
 
 What changes for players, newest version first.
 
+## 1.34.0 – 2027-01-02
+
+Tidied up after what you told us: smaller menus, and the story is now right at the front.
+
+- **Arena or story:** both are now there to choose on the title screen. In the tournament, the other battles, puzzles and exercises are sorted into two groups.
+- **Smaller menus on phones:** letters and gaps are 20% smaller there. Whoever does not like that chooses the size of the menus, on the title screen or in the camp under “More”.
+- **Where the caller of the dead can raise somebody:** crossed bones on the board show where one of the fallen lies, and the explanation says what to do.
+- **Scenes before a battle:** they are now seen as the whole board always is, without going nearer.
+
 ## 1.33.0 – 2027-01-02
 
 Somebody is on the hook, and somebody else has eaten too much chilli.

@@ -3,6 +3,15 @@
 Was sich für Spieler ändert, die neueste Version zuerst. Seit 1.17.0 auf Deutsch, vorher nur [auf Englisch](CHANGELOG.md). Das Spiel zeigt beides auf dem Titelbild, bevor man aktualisiert:
 gleiche Versionen, gleich viele Punkte.
 
+## 1.34.0 – 2027-01-02
+
+Aufgeräumt nach euren Rückmeldungen: kleinere Menüs, und die Geschichte steht jetzt vorn.
+
+- **Arena oder Geschichte:** Beides steht jetzt gleich auf dem Titelbild zur Wahl. Im Turnier sind die übrigen Kämpfe, Rätsel und Übungen in zwei Gruppen sortiert.
+- **Kleinere Menüs auf dem Telefon:** Schrift und Abstände sind dort 20 % kleiner. Wem das nicht passt, der wählt die Menügröße selbst, auf dem Titelbild oder im Lager unter „Mehr“.
+- **Wo der Totenrufer jemanden erwecken kann:** Gekreuzte Knochen auf dem Brett zeigen, wo ein Gefallener liegt, und die Erklärung sagt, was zu tun ist.
+- **Szenen vor dem Kampf:** Man sieht sie jetzt in der gewohnten Ansicht des ganzen Bretts, ohne Heranzoomen.
+
 ## 1.33.0 – 2027-01-02
 
 Jemand hängt am Haken, und jemand anderes hat zu viel Chili gegessen.
