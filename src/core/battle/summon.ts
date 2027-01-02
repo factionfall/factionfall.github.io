@@ -3,7 +3,7 @@
 import type { AbilityDef } from "../../story/types.ts";
 import type { BattleEvent, RuleError } from "../commands.ts";
 import { type Hex, hexKey, sameHex } from "../hex.ts";
-import { moveCostOf, type Rules } from "../rules.ts";
+import { moveCostOf, type Rules, unitDef } from "../rules.ts";
 import {
   type BattleState,
   changeSquad,
@@ -22,6 +22,17 @@ export function fallenAt({ squads }: Pick<BattleState, "squads">, hex: Hex): Squ
   return squads.findLast(
     (one) => !isStanding(one) && !one.origin && sameHex(one.hex, hex) && !raised.has(one.id),
   );
+}
+
+/** Where one of the fallen could get up now, as long as there is somebody who could raise them. */
+export function graves(rules: Rules, battle: BattleState): Hex[] {
+  const raises = ({ unit }: Squad) =>
+    unitDef(rules, unit).abilities?.some((ability) => ability.use === "summon" && ability.fallen);
+  const standing = battle.squads.filter(isStanding);
+  if (!standing.some(raises)) return [];
+  const taken = new Set(standing.map(({ hex }) => hexKey(hex)));
+  const places = new Map(battle.squads.map(({ hex }) => [hexKey(hex), hex]));
+  return [...places].flatMap(([key, hex]) => (!taken.has(key) && fallenAt(battle, hex) ? [hex] : []));
 }
 
 export function summon(

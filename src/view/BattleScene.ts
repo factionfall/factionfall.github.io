@@ -29,6 +29,8 @@ export type BattlePicture = {
   readonly closing?: readonly Hex[];
   /** Where squads will come that are still on their way. */
   readonly landings?: readonly { readonly hex: Hex; readonly faction: FactionId }[];
+  /** Where somebody has fallen who can be raised. */
+  readonly graves?: readonly Hex[];
   /** What a tutorial talks about. */
   readonly pointed?: readonly Hex[];
   /** The hex the player is asking about. */

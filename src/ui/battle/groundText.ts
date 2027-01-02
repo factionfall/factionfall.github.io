@@ -8,12 +8,12 @@ import { rallyAt, soothedAt } from "../../core/battle/rally.ts";
 import { turnsIn } from "../../core/battle/rhythm.ts";
 import { servedAt } from "../../core/battle/serve.ts";
 import { growsHere } from "../../core/battle/spreading.ts";
-import { type BattleState, isStanding, type Side } from "../../core/battle/state.ts";
+import type { BattleState, Side } from "../../core/battle/state.ts";
 import { strikesAt } from "../../core/battle/strikes.ts";
-import { fallenAt } from "../../core/battle/summon.ts";
+import { fallenAt, graves } from "../../core/battle/summon.ts";
 import { gustAt, gustHarm, isSheltered } from "../../core/battle/wind.ts";
-import { type Hex, hexKey, neighbours } from "../../core/hex.ts";
-import { kindOf, terrainDef, unitDef } from "../../core/rules.ts";
+import { type Hex, hexKey, neighbours, sameHex } from "../../core/hex.ts";
+import { kindOf, terrainDef } from "../../core/rules.ts";
 import { storyText, t } from "../../i18n/i18n.ts";
 import type { GrantDef, StoryPack, TerrainDef } from "../../story/types.ts";
 import { describeField } from "../fieldPanel.ts";
@@ -207,9 +207,7 @@ const besideChasm = (story: StoryPack, { board }: BattleState, hex: Hex): boolea
 /** Only if there is somebody who could raise them. */
 function fallenNote(story: StoryPack, battle: BattleState, hex: Hex): string[] {
   const fallen = fallenAt(battle, hex);
-  const raises = ({ unit }: { unit: string }) =>
-    unitDef(story, unit).abilities?.some((ability) => ability.use === "summon" && ability.fallen);
-  if (!fallen || !battle.squads.some((squad) => isStanding(squad) && raises(squad))) return [];
+  if (!fallen || !graves(story, battle).some((grave) => sameHex(grave, hex))) return [];
   return [t("field.fallen", { unit: storyText(story.texts, `unit.${kindOf(fallen.unit)}`) })];
 }
 

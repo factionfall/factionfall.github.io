@@ -26,6 +26,7 @@ import { spoutingAt } from "./core/battle/spout.ts";
 import { growingAt } from "./core/battle/spreading.ts";
 import { findSquad, isStanding, type Side } from "./core/battle/state.ts";
 import { strikesAt } from "./core/battle/strikes.ts";
+import { graves } from "./core/battle/summon.ts";
 import { gustPerils } from "./core/battle/wind.ts";
 import type { BattleCommand, Command } from "./core/commands.ts";
 import { type Hex, sameHex } from "./core/hex.ts";
@@ -214,7 +215,11 @@ export function openBattle(
   /** What the choice means: one preview for the board and the panel. */
   const read = (): { info: Info; picture: BattlePicture } => {
     if (frame) {
-      return { info: { kind: "playing" }, picture: { ...UNMARKED, battle: frame.battle, motion: frame } };
+      const lying = graves(story, frame.battle);
+      return {
+        info: { kind: "playing" },
+        picture: { ...UNMARKED, graves: lying, battle: frame.battle, motion: frame },
+      };
     }
     const battle = battleNow();
     const { action, hex, command, followUp, advice, passing, carried } = choice;
@@ -248,6 +253,7 @@ export function openBattle(
       landings: battle.winner
         ? []
         : landingsOf(story, battle).map((one) => ({ hex: one.hex, faction: battle.sides[one.squad.side] })),
+      graves: battle.winner ? [] : graves(story, battle),
       pointed: frameOf.guide?.now(battle)?.at ?? [],
       chosen: hex,
       reach,

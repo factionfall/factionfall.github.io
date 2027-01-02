@@ -895,6 +895,8 @@ export const en = {
   "battle.pickTarget": "Tap a marked target twice.",
   "battle.noTarget": "No target is in reach right now.",
   "battle.nobodyHurt": "Nobody in reach is wounded.",
+  "battle.nobodyFallen":
+    "Nobody in reach has fallen yet who could get up. Crossed bones show where somebody lies.",
   "battle.ends.now": "Tap again: end the turn.",
   "battle.ends.then": "The turn ends after that, as nothing is left to do.",
   "battle.next": "Next target",
@@ -1228,7 +1230,7 @@ export const en = {
   "abilityInfo.summon":
     "Calls {unit} to a free hex ({health} health, attack {attack}), who can act from the next round on. One at a time, gone with the caller.",
   "abilityInfo.raiseFallen":
-    "One of the fallen, friend or foe, gets up as {unit} ({health} health, attack {attack}) and can act from the next round on. Each only once.",
+    "Raises one of the fallen, friend or foe: tap a hex with crossed bones. {unit} gets up there for you ({health} health, attack {attack}) and can act from the next round on. Each only once.",
   "abilityInfo.barrier": "Keeps enemies out of up to {hexes} hexes in an arc, for {rounds} more rounds.",
   "abilityInfo.raise":
     "{obstacle}: blocks up to {hexes} free hexes in an arc, for friend and foe, for {rounds} more rounds.",

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { apply, legalCommands } from "../../../src/core/apply.ts";
 import type { Squad } from "../../../src/core/battle/state.ts";
+import { graves } from "../../../src/core/battle/summon.ts";
 import { type BattleEvent, battleEvents, type Command } from "../../../src/core/commands.ts";
 import { fromOffset, hexKey } from "../../../src/core/hex.ts";
 import type { GameState } from "../../../src/core/state.ts";
@@ -133,4 +134,19 @@ test("the display makes the same out of the events", () => {
   const last = events.reduce(afterEvent, called.battle);
   assert.equal(last.squads.at(-1)?.health, 0);
   assert.ok(last.board[hexKey(fromOffset(0, 2))]);
+});
+
+test("graves are where somebody can be raised, and only while there is somebody who could do it", () => {
+  const placesOf = (own: Places, foes: Places, change: Readonly<Record<string, Partial<Squad>>>) => {
+    const state = battle(own, foes, change).battle;
+    assert.ok(state);
+    return graves(rules, state);
+  };
+  const fallen = { a2: { health: 0 }, d2: { health: 0 } };
+  const own = [at("raiser", 0, 2), at("welder", 1, 2)];
+  const foes = [at("foe", 4, 2), at("welder", 2, 2)];
+  assert.deepEqual(placesOf(own, foes, fallen), [fromOffset(1, 2), fromOffset(2, 2)]);
+  assert.deepEqual(placesOf(own, foes, { ...fallen, a1: { health: 0 } }), []);
+  // Somebody stands on one of them
+  assert.deepEqual(placesOf(own, foes, { ...fallen, a1: { hex: fromOffset(1, 2) } }), [fromOffset(2, 2)]);
 });

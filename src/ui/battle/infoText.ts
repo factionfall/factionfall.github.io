@@ -255,5 +255,6 @@ function whyNoTarget(battle: BattleState, action: Action, { def, cost }: Chosen)
   const squad = findSquad(battle, battle.active);
   if (action.kind === "ability" && squad?.reload[action.ability]) return "reason.reloading";
   if (squad && squad.power < cost) return "reason.noPower";
+  if (def.use === "summon" && def.fallen) return "battle.nobodyFallen";
   return def.use === "heal" ? "battle.nobodyHurt" : "battle.noTarget";
 }

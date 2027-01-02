@@ -910,6 +910,8 @@ export const de = {
   "battle.pickTarget": "Tippe ein markiertes Ziel zweimal an.",
   "battle.noTarget": "Gerade ist kein Ziel in Reichweite.",
   "battle.nobodyHurt": "Niemand in Reichweite ist verletzt.",
+  "battle.nobodyFallen":
+    "Noch ist niemand in Reichweite gefallen, der aufstehen könnte. Gekreuzte Knochen zeigen, wo jemand liegt.",
   "battle.ends.now": "Noch einmal tippen: Zug beenden.",
   "battle.ends.then": "Danach endet der Zug, denn es bleibt nichts zu tun.",
   "battle.next": "Nächstes Ziel",
@@ -1252,7 +1254,7 @@ export const de = {
   "abilityInfo.summon":
     "Ruft {unit} auf ein freies Hex ({health} Leben, Angriff {attack}), am Zug ab der nächsten Runde. Immer nur einen, und er vergeht mit ihm.",
   "abilityInfo.raiseFallen":
-    "Ein Gefallener, Freund oder Feind, steht auf als {unit} ({health} Leben, Angriff {attack}), am Zug ab der nächsten Runde. Jeder nur einmal.",
+    "Weckt einen Gefallenen, Freund oder Feind: Tippe auf ein Feld mit gekreuzten Knochen. Dort steht {unit} für dich auf ({health} Leben, Angriff {attack}), am Zug ab der nächsten Runde. Jeden nur einmal.",
   "abilityInfo.barrier": "Hält Gegner von bis zu {hexes} Hex im Bogen fern, noch {rounds} weitere Runden.",
   "abilityInfo.raise":
     "{obstacle}: versperrt bis zu {hexes} freie Hex im Bogen, für Freund und Feind, noch {rounds} weitere Runden.",

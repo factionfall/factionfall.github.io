@@ -77,6 +77,23 @@ export class Marks {
     );
   }
 
+  /** Crossed bones: somebody lies here. */
+  bones(hex: Hex, colour: Colour): void {
+    const corners = this.cornersOf(hex, 0.5, 3);
+    for (const at of [1, 2]) {
+      const [from, to] = [corners[at], corners[at + 3]];
+      if (!from || !to) continue;
+      const side = new Vector3(from.z - to.z, 0, to.x - from.x).multiplyScalar(0.09);
+      const [a, b, c, d] = [
+        from.clone().add(side),
+        from.clone().sub(side),
+        to.clone().add(side),
+        to.clone().sub(side),
+      ];
+      this.add([a, b, c, b, d, c], colour, 0.95);
+    }
+  }
+
   /** One line around all of them. */
   border(hexes: readonly Hex[], colour: Colour): void {
     this.add(
@@ -156,6 +173,7 @@ export function markPicture(
     closing = [],
     landings = [],
     pointed = [],
+    graves = [],
   } = picture;
   const { accent, text, highlight } = theme.colours;
   const factionColour = (id: string) => theme.factions[id]?.colour ?? accent;
@@ -187,6 +205,10 @@ export function markPicture(
   for (const [key, { side }] of Object.entries(battle.traps)) {
     const hex = battle.board[key as HexKey]?.hex;
     if (hex) marks.teeth(hex, factionColour(battle.sides[side]));
+  }
+  for (const hex of graves) {
+    marks.tile(hex, DARKNESS, 0.5, 0.7);
+    marks.bones(hex, STEEL);
   }
   const taken = new Set([
     ...battle.squads.filter(({ health }) => health > 0).map(({ hex }) => hexKey(hex)),
