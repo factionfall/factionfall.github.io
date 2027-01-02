@@ -1294,7 +1294,16 @@ export type Theme = ThemeBasics & {
   // `away`: what the enemy wears instead if both sides of a battle are of this people. As unlike `colour` as possible. `like`: the
   // people that its members are of, if it is no people of its own
   readonly factions: Readonly<
-    Record<string, { readonly colour: Colour; readonly away?: Colour; readonly like?: string }>
+    Record<
+      string,
+      {
+        readonly colour: Colour;
+        readonly away?: Colour;
+        readonly like?: string;
+        // A sign, drawn around the middle with 9 to each side. Missing: that of `like`, or none
+        readonly crest?: string;
+      }
+    >
   >;
   // By id of the resource: a sign for prices, drawn in 24 × 24. Missing: its name
   readonly resources?: Readonly<Record<string, { readonly colour: Colour; readonly path: string }>>;

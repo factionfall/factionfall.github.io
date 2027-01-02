@@ -6,6 +6,9 @@ export type Card<Value extends string> = {
   readonly title: string;
   readonly text: string;
   readonly pictures?: readonly Node[];
+  /** Before the title, and the colour that the card takes from it. */
+  readonly crest?: Node | null;
+  readonly colour?: string | undefined;
 };
 
 export function choiceCards<Value extends string>(
@@ -19,10 +22,10 @@ export function choiceCards<Value extends string>(
     "fieldset",
     { class: "opponents" },
     el("legend", {}, question),
-    ...cards.map(({ value, title, text, pictures = [] }) =>
+    ...cards.map(({ value, title, text, pictures = [], crest, colour }) =>
       el(
         "label",
-        { class: "opponent" },
+        colour ? { class: "opponent tinted", vars: { "--tint": colour } } : { class: "opponent" },
         el("input", {
           attrs: { type: "radio", name, value, checked: value === chosen },
           on: { change: () => onChoose(value) },
@@ -30,7 +33,7 @@ export function choiceCards<Value extends string>(
         el(
           "span",
           {},
-          el("strong", {}, title),
+          el("strong", {}, ...(crest ? [crest] : []), title),
           el("span", { class: "muted" }, text),
           ...(pictures.length > 0 ? [el("span", { class: "card-pictures" }, ...pictures)] : []),
         ),

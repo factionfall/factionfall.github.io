@@ -140,7 +140,22 @@ select {
 }
 
 .title-screen {
-  background: linear-gradient(#2b3f66, var(--background) 60%);
+  background: linear-gradient(#35507e, var(--background) 32rem);
+}
+
+/* The name lies over the sky of the stage. Both go from edge to edge, what is written stays as wide as the rest */
+.title-screen > .title-hero {
+  position: relative;
+  isolation: isolate;
+  width: auto;
+  margin: calc(-1 * max(1.25rem, env(safe-area-inset-top)))
+    calc(-1 * max(1.25rem, env(safe-area-inset-right))) 0 calc(-1 * max(1.25rem, env(safe-area-inset-left)));
+  padding-top: max(1.25rem, env(safe-area-inset-top));
+}
+
+.title-hero > * {
+  width: min(100% - 2.5rem, 53.75rem);
+  margin-inline: auto;
 }
 
 .title-screen > * {
@@ -188,22 +203,17 @@ select {
 
 /* Its room is kept from the beginning, so that nothing jumps when the figures are there */
 .stage {
-  position: relative;
-  height: clamp(8rem, 26vh, 15rem);
+  height: clamp(10rem, 34vh, 20rem);
 }
 
-/* Whoever comes or goes fades at the sides */
+/* Behind the name as well. Below it is lost in the page */
 .stage-area {
-  position: relative;
-  height: 100%;
-  max-width: 48rem;
-  margin-inline: auto;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   opacity: 0;
-  transition: opacity 0.5s;
-  mask-image:
-    linear-gradient(to right, transparent, black 9%, black 91%, transparent),
-    linear-gradient(black 88%, transparent);
-  mask-composite: intersect;
+  transition: opacity 0.8s;
+  mask-image: linear-gradient(black 80%, transparent);
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -242,8 +252,8 @@ select {
 
 .stage-toggle {
   position: absolute;
-  right: 0;
-  bottom: 0;
+  right: 1.25rem;
+  bottom: 1rem;
   min-width: var(--touch);
   min-height: var(--touch);
   border: 0;
@@ -263,7 +273,8 @@ select {
 }
 
 .tagline {
-  color: var(--muted);
+  color: var(--text);
+  text-shadow: 0 1px 6px #0009;
 }
 
 .stories {
@@ -333,12 +344,54 @@ select {
   gap: 0.625rem;
   height: 100%;
   padding: 1.125rem;
-  border: 1px solid var(--muted);
-  border-radius: var(--radius);
-  background: var(--background);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--muted));
+  border-radius: calc(1.6 * var(--radius));
+  background:
+    radial-gradient(85% 60% at 50% 78%, color-mix(in srgb, var(--accent) 26%, transparent), transparent),
+    var(--background);
+  box-shadow: 0 6px 18px #0005;
   color: var(--text);
   font-family: var(--font);
   text-decoration: none;
+}
+
+/* Their heads come out from behind the button */
+.story-heroes {
+  display: flex;
+  justify-content: center;
+  margin-top: auto;
+}
+
+.story-heroes:empty {
+  display: none;
+}
+
+.story-heroes canvas {
+  flex: 0 1 6rem;
+  min-width: 0;
+  height: auto;
+  margin-inline: -0.5rem;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 4px 4px #0007);
+  animation: arrive 0.5s ease-out backwards;
+}
+
+.story-heroes canvas:nth-child(2n) {
+  animation-delay: 0.1s;
+  translate: 0 -0.5rem;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-heroes canvas {
+    animation: none;
+  }
 }
 
 .story-card:hover {
@@ -507,6 +560,14 @@ select {
   pointer-events: auto;
 }
 
+/* Light from above, as on the title screen */
+.setup-screen,
+.camp {
+  background:
+    radial-gradient(70rem 26rem at 50% -6rem, color-mix(in srgb, var(--background) 62%, #7fa8e8), transparent),
+    var(--background);
+}
+
 /* Before a battle */
 .setup-screen {
   display: flex;
@@ -634,6 +695,22 @@ select {
   border-radius: var(--radius);
   background: var(--surface);
   cursor: pointer;
+}
+
+/* In the colour of whom it is about */
+.opponent.tinted {
+  border-color: color-mix(in srgb, var(--tint) 45%, var(--surface));
+  background:
+    radial-gradient(90% 130% at 100% 100%, color-mix(in srgb, var(--tint) 34%, transparent), transparent 70%),
+    var(--surface);
+}
+
+.crest {
+  width: 2.1em;
+  height: 2.1em;
+  margin: -0.35em 0.4em 0.1em 0;
+  vertical-align: middle;
+  filter: drop-shadow(0 2px 2px #0006);
 }
 
 .opponent:has(:checked) {
@@ -2341,5 +2418,141 @@ select {
     flex-shrink: 0;
     gap: 0.25rem;
     font-size: 0.8rem;
+  }
+}
+
+/* Two become one: golden light, and nothing behind it can be read for a moment */
+.fusion {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  grid-template: 100% / 100%;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(circle, #5a3a10e6, #120c06f2 70%);
+  font: 1rem / 1.45 var(--font);
+  animation: fusion-veil 3.2s both;
+}
+
+.fusion > * {
+  grid-area: 1 / 1;
+}
+
+.fusion canvas {
+  width: min(42vmin, 18rem);
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.fusion-rays,
+.fusion-swirl {
+  width: 130vmax;
+  height: 130vmax;
+  border-radius: 50%;
+}
+
+.fusion-rays {
+  background: repeating-conic-gradient(#ffd97033 0deg 7deg, transparent 7deg 20deg);
+  mask-image: radial-gradient(circle, black 8%, transparent 52%);
+  animation: fusion-spin 9s linear infinite;
+}
+
+.fusion-swirl {
+  width: 70vmin;
+  height: 70vmin;
+  background: conic-gradient(transparent, #ffe9a8 18%, transparent 32% 50%, #ffc24a 68%, transparent 82%);
+  mask-image: radial-gradient(circle, transparent 38%, black 48%, transparent 66%);
+  filter: blur(6px);
+  animation:
+    fusion-spin 0.9s linear infinite,
+    fusion-gather 3.2s both;
+}
+
+.fusion-left {
+  animation: fusion-meet 1.2s ease-in both;
+  --from: -34vmin;
+}
+
+.fusion-right {
+  animation: fusion-meet 1.2s ease-in both;
+  --from: 34vmin;
+}
+
+.fusion-child {
+  filter: drop-shadow(0 0 1.5rem #ffd970);
+  animation: fusion-rise 1s 1.1s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+.fusion-name {
+  margin-top: min(56vmin, 24rem);
+  color: #fff3cf;
+  font-size: 1.8rem;
+  text-shadow: 0 2px 12px #000;
+  animation: fusion-rise 0.6s 1.6s ease-out both;
+}
+
+@keyframes fusion-veil {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  10%,
+  88% {
+    opacity: 1;
+  }
+}
+
+@keyframes fusion-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes fusion-gather {
+  0% {
+    scale: 1.8;
+    opacity: 0;
+  }
+
+  35% {
+    scale: 0.35;
+    opacity: 1;
+  }
+
+  50% {
+    scale: 1.5;
+    opacity: 0.9;
+  }
+
+  100% {
+    scale: 1.3;
+    opacity: 0.25;
+  }
+}
+
+@keyframes fusion-meet {
+  from {
+    transform: translateX(var(--from));
+  }
+
+  80% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+
+  to {
+    transform: scale(0.5);
+    opacity: 0;
+    filter: brightness(4);
+  }
+}
+
+@keyframes fusion-rise {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+    filter: brightness(5);
   }
 }

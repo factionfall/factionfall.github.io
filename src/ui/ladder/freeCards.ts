@@ -3,6 +3,7 @@ import { type FreeChoice, freeLaws, placesFor, sizeOf, unitsOf } from "../../cor
 import { storyText, t } from "../../i18n/i18n.ts";
 import type { LadderDef, StoryPack } from "../../story/types.ts";
 import { type Card, choiceCards } from "../choiceCards.ts";
+import { crestOf } from "../crest.ts";
 import { amountsText } from "../world/worldEventText.ts";
 import type { UnitPicture } from "../world/worldInfo.ts";
 import { placeInfo } from "./placeInfo.ts";
@@ -17,6 +18,7 @@ export function factionCards(
   const size = sizeOf(def, choice);
   return Object.keys(def.armies).map((faction) => ({
     value: faction,
+    ...crestOf(story.look.theme, faction),
     title: storyText(story.texts, `faction.${faction}`),
     text: storyText(story.texts, `faction.${faction}.intro`),
     pictures: size ? unitsOf(story, def, faction, size).flatMap((unit) => picture(unit, faction) ?? []) : [],

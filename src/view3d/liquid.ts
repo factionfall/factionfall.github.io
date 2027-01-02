@@ -48,7 +48,7 @@ export function flowing(material: MeshStandardMaterial): MeshStandardMaterial {
         "#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * (0.16 + 0.3 * light);",
       );
   };
-  material.customProgramCacheKey = () => "water";
+  material.customProgramCacheKey = () => "liquid";
   material.roughness = 0.35;
   return material;
 }

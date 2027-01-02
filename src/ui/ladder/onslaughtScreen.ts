@@ -5,6 +5,7 @@ import { storyText, t } from "../../i18n/i18n.ts";
 import type { LadderDef, StoryPack } from "../../story/types.ts";
 import { button } from "../button.ts";
 import { choiceCards } from "../choiceCards.ts";
+import { crestOf } from "../crest.ts";
 import { el } from "../el.ts";
 import { ladderHash, onslaughtHash } from "../route.ts";
 import type { UnitPicture } from "../world/worldInfo.ts";
@@ -50,6 +51,7 @@ export function onslaughtScreen(
     const best = records[faction];
     return {
       value: faction,
+      ...crestOf(story.look.theme, faction),
       title: nameOf(faction),
       text: best ? resultText(best) : t("onslaught.untried"),
     };

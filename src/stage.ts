@@ -1,16 +1,23 @@
 // The small stage of the title screen: connects the figures of a story with the page. It comes after everything that one
 // needs to begin, and without it nothing is missing.
-import { loadModels } from "./models.ts";
+import { loadModels, type Models } from "./models.ts";
 import { readSetting, writeSetting } from "./platform/settings.ts";
 import { loadStory, type ReadJson } from "./story/load.ts";
-import type { StoryIndexEntry } from "./story/types.ts";
+import type { StoryIndexEntry, StoryPack } from "./story/types.ts";
 import { stageFrame } from "./ui/stageFrame.ts";
 import type { Theatre } from "./view3d/Theatre.ts";
 
 export function openStage(
   entries: readonly StoryIndexEntry[],
   read: ReadJson,
-  onShake: (strength: number) => void,
+  {
+    onShake,
+    onModels,
+  }: {
+    readonly onShake: (strength: number) => void;
+    /** Once the figures of a story are there. */
+    readonly onModels: (story: StoryPack, models: Models) => void;
+  },
 ): { readonly element: HTMLElement; readonly start: () => () => void } {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let plays = readSetting("stage") !== "0";
@@ -28,6 +35,7 @@ export function openStage(
       if (!story.look.models?.skits) continue;
       const models = await loadModels(story, entry.path);
       if (left) return;
+      if (models) onModels(story, models);
       theatre = models?.theatre(area, { still, onShake }) ?? null;
       break;
     }

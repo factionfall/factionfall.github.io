@@ -7,6 +7,7 @@ import { storyText, t } from "../../i18n/i18n.ts";
 import type { LadderDef, StoryPack } from "../../story/types.ts";
 import { opponentName } from "../battle/setupScreen.ts";
 import { choiceCards } from "../choiceCards.ts";
+import { crestOf } from "../crest.ts";
 import { el } from "../el.ts";
 import { openBattles, tutorialInvite } from "../practiceScreen.ts";
 import { storyHash } from "../route.ts";
@@ -58,6 +59,7 @@ export function ladderSetup(
 ): HTMLElement {
   const factions = Object.keys(def.armies).map((faction) => ({
     value: faction,
+    ...crestOf(story.look.theme, faction),
     title: storyText(story.texts, `faction.${faction}`),
     text: [storyText(story.texts, `faction.${faction}.intro`), ...farthestText(chronicle, faction)].join(" "),
     pictures: rosterOf(def, faction, victories).open.flatMap((unit) => picture(unit, faction) ?? []),

@@ -1996,8 +1996,10 @@ function checkTheme(pack) {
       problems.push(`theme.terrain.${id}: unknown texture "${texture}"`);
     }
   }
-  for (const [id, { like, ...value }] of Object.entries(factions)) {
+  for (const [id, { like, crest, ...value }] of Object.entries(factions)) {
     groups[`factions.${id}`] = value;
+    if (crest !== undefined && !/^M[\d\sa-z.,-]+$/i.test(crest))
+      problems.push(`theme.factions.${id}: the crest is no path`);
     if (like !== undefined && !factions[like]?.away)
       problems.push(`theme.factions.${id}: is like "${like}", which has no other colours`);
   }

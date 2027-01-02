@@ -35,6 +35,7 @@ import type { Look } from "./ground.ts";
 import type { Kit } from "./kit.ts";
 import { Labels } from "./labels.ts";
 import { Light, plainMood } from "./light.ts";
+import { WATER } from "./liquid.ts";
 import { Marks, markPicture } from "./marks.ts";
 import { laneOf, Prelude } from "./Prelude.ts";
 import { type Detail, pace, pauseOf, qualityOf } from "./quality.ts";
@@ -44,7 +45,6 @@ import { FIGURE, rim, STEP, spaceAt, groundOf as underneath } from "./space.ts";
 import { Squads } from "./squads.ts";
 import { forceIn } from "./tags.ts";
 import { Things } from "./things.ts";
-import { WATER } from "./water.ts";
 
 export type BoardOptions = Omit<BattleSceneOptions, "pixelRatio"> &
   Kinds & {

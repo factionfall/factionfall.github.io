@@ -13,6 +13,7 @@ import { dayWanted, keepSolved, riddleOfDay } from "./dailyRiddle.ts";
 import { donate } from "./donate.ts";
 import { flat, loadFlat } from "./flat.ts";
 import { openFree, openFreeBattle } from "./freeBattle.ts";
+import { heroesOf } from "./heroes.ts";
 import { chooseLanguage, type language, setLanguage, storyText, t } from "./i18n/i18n.ts";
 import { campMusic, openCamp, openFight } from "./ladder.ts";
 import { menuSizeChoice, useMenuSize } from "./menuSize.ts";
@@ -112,7 +113,12 @@ function showTitle(entries: readonly StoryIndexEntry[]): void {
     // The list was rebuilt: keyboard users stay where they were
     app.querySelector("select")?.focus();
   };
-  const stage = openStage(entries, readStoryFile, (strength) => screen.shake(strength));
+  const stage = openStage(entries, readStoryFile, {
+    onShake: (strength) => screen.shake(strength),
+    onModels(story, models) {
+      for (const [href, heroes] of heroesOf(story, models)) screen.showHeroes(href, heroes);
+    },
+  });
   const screen = titleScreen({
     stories: entries,
     onLanguage,

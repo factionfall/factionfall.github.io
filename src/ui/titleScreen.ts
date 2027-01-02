@@ -34,6 +34,8 @@ export type TitleOptions = {
 export type TitleScreen = {
   readonly element: HTMLElement;
   readonly showOffline: (storyId: string) => void;
+  /** Who awaits somebody behind a card, by its address. */
+  readonly showHeroes: (href: string, heroes: readonly Node[]) => void;
   /** Null: there is none. */
   readonly showUpdate: (next: NextVersion | null) => void;
   /** Null: nothing is said about it. */
@@ -87,12 +89,16 @@ export function titleScreen({
     "div",
     { class: "title-screen" },
     el(
-      "header",
-      { class: "title-header" },
-      el("div", {}, name.element, el("p", { class: "tagline" }, t("title.tagline"))),
-      languageChoice(onLanguage),
+      "div",
+      { class: "title-hero" },
+      el(
+        "header",
+        { class: "title-header" },
+        el("div", {}, name.element, el("p", { class: "tagline" }, t("title.tagline"))),
+        languageChoice(onLanguage),
+      ),
+      stage,
     ),
-    stage,
     update,
     install,
     ...(cards.length > 1 ? [el("h2", {}, t("title.choose"))] : []),
@@ -110,6 +116,9 @@ export function titleScreen({
     shake: name.hop,
     showOffline(storyId) {
       for (const card of cards) if (card.story === storyId) card.showOffline();
+    },
+    showHeroes(href, heroes) {
+      for (const card of cards) if (card.href === href) card.heroes.replaceChildren(...heroes);
     },
     showInstall(way) {
       if (!way) return install.replaceChildren();
@@ -174,15 +183,19 @@ function hop(letter: HTMLElement, strength: number, index: number): void {
 // One link around everything: the whole card is the touch target
 function storyCard({ id, name, intro, theme }: StoryIndexEntry, href: string) {
   const offline = el("span", { class: "muted" });
+  const heroes = el("span", { class: "story-heroes", attrs: { "aria-hidden": "true" } });
   const element = el(
     "a",
     { class: "story-card", vars: themeVars(theme), attrs: { href } },
     el("strong", { class: "story-name" }, localized(name) ?? id),
     el("span", { class: "story-intro" }, localized(intro) ?? ""),
+    heroes,
     el("span", { class: "story-start" }, el("span", { class: "button primary" }, t("title.play")), offline),
   );
   return {
     element,
+    href,
+    heroes,
     story: id,
     showOffline() {
       offline.textContent = t("title.offline");

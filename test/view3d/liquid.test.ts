@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Vector3 } from "three";
 import { fallOf } from "../../src/view3d/crag.ts";
-import { isLiquid } from "../../src/view3d/water.ts";
+import { isLiquid } from "../../src/view3d/liquid.ts";
 
 test("only what shines and ripples is water", () => {
   assert.ok(isLiquid({ shiny: true, texture: "ripples" }));

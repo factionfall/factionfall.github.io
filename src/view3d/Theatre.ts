@@ -11,6 +11,7 @@ import type { Kit } from "./kit.ts";
 import { Light, plainMood } from "./light.ts";
 import { pace, qualityOf } from "./quality.ts";
 import { frightened, nextSkit, type Role, roleAt, shakeAt } from "./skit.ts";
+import { isletsOf } from "./sky.ts";
 import { spaceAt } from "./space.ts";
 import { Troupe } from "./Troupe.ts";
 
@@ -27,13 +28,15 @@ export type TheatreOptions = {
 };
 
 /** So much has to be seen on every screen: from side to side, and from the ground to the signs. */
-const SEEN = { wide: 10.6, high: 4.7 };
-/** Below the feet. */
-const UNDER = 1;
+const SEEN = { wide: 10.6, high: 7.6 };
+/** Below the feet: the rock of the island. */
+const UNDER = 2.7;
 const VIEW = 20;
 /** The eye looks down a little, in radians. */
 const DOWN = 0.2;
-const COLUMNS = 13;
+const COLUMNS = 17;
+/** The middle of the other islands. */
+const FAR = new Vector3(0, 7, -12);
 /** Milliseconds between two scenes. */
 const REST = 700;
 /** Taps on the same one until it falls over. */
@@ -85,9 +88,11 @@ export class Theatre {
     const corners = fields.map((hex) => spaceAt(hex, 0));
     this.light = new Light(this.renderer, this.scene, corners, light);
     this.light.set({ ...qualityOf("auto", pace.step()), shadows: 1024 });
-    // The page shines through where nothing is
-    this.scene.background = null;
     this.scene.fog = null;
+    // Only behind the stage, and high enough to be seen from nearly the side
+    const islets = isletsOf(map, { ...theme, colours, rock: light.rock }, FAR, 9, this.light.hazeColour);
+    for (const islet of [...islets.children]) if (islet.position.z > FAR.z) islets.remove(islet);
+    this.scene.add(islets);
     this.begin();
   }
 
@@ -103,6 +108,7 @@ export class Theatre {
     this.camera.lookAt(0, high / 2 - UNDER, 0);
     this.camera.updateProjectionMatrix();
     this.camera.updateMatrixWorld();
+    this.light.follow(this.camera);
     this.draw(0);
   }
 

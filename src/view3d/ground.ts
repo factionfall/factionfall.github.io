@@ -5,11 +5,11 @@ import type { FieldMap } from "../core/map.ts";
 import type { Colour, Surface, Theme } from "../story/types.ts";
 import { type CragLook, Crags, fallOf } from "./crag.ts";
 import { growthOn } from "./growth.ts";
+import { flowing, isLiquid } from "./liquid.ts";
 import { mirroring, setMetal } from "./material.ts";
 import { chance, linear, mix, type Rgb, rgbOf } from "./paint.ts";
 import { rim, STEP, spaceAt } from "./space.ts";
 import { PATTERN, patchAt, surfaceOf } from "./surfaces.ts";
-import { flowing, isLiquid } from "./water.ts";
 
 /** What an island is made of where nobody says it, and what its rock looks like from close by. */
 const ROCK = { colour: "#77614e", surface: "crust" } as const;
@@ -35,8 +35,8 @@ export function cornerLight(rise: number, otherRise: number): number {
 /** `isDeep`: terrain without a floor. */
 export function groundOf(fields: FieldMap, look: Look, isDeep: (terrain: string) => boolean): Group {
   /** One for each kind of surface, because each has a picture of its own. */
-  const all = new Map<Surface | "water", Lists>();
-  const listsOf = (surface: Surface | "water") => {
+  const all = new Map<Surface | "liquid", Lists>();
+  const listsOf = (surface: Surface | "liquid") => {
     const known = all.get(surface) ?? empty();
     all.set(surface, known);
     return known;
@@ -80,7 +80,7 @@ export function groundOf(fields: FieldMap, look: Look, isDeep: (terrain: string)
     } = look.terrain[terrain] ?? {};
     shine = shiny ? 1 : 0;
     const liquid = isLiquid(look.terrain[terrain] ?? {});
-    lists = listsOf(liquid ? "water" : surface);
+    lists = listsOf(liquid ? "liquid" : surface);
     const shade = 0.93 + 0.14 * chance(hex.q, hex.r, 1);
     const top = mix(BLACK, rgbOf(fill), shade);
     const second = mix(BLACK, rgbOf(other ?? line), shade);
@@ -147,20 +147,20 @@ export function groundOf(fields: FieldMap, look: Look, isDeep: (terrain: string)
 type Lists = Record<"places" | "normals" | "colours" | "uvs" | "shine", number[]>;
 const empty = (): Lists => ({ places: [], normals: [], colours: [], uvs: [], shine: [] });
 
-function meshOf(surface: Surface | "water", { places, normals, colours, uvs, shine }: Lists): Mesh {
+function meshOf(surface: Surface | "liquid", { places, normals, colours, uvs, shine }: Lists): Mesh {
   const geometry = new BufferGeometry();
   geometry.setAttribute("position", new Float32BufferAttribute(places, 3));
   geometry.setAttribute("normal", new Float32BufferAttribute(normals, 3));
   geometry.setAttribute("color", new Float32BufferAttribute(colours, 3));
   geometry.setAttribute("uv", new Float32BufferAttribute(uvs, 2));
   setMetal(geometry, shine);
-  const picture = surfaceOf(surface === "water" ? "soft" : surface);
+  const picture = surfaceOf(surface === "liquid" ? "soft" : surface);
   const material = new MeshStandardMaterial({
     ...{ vertexColors: true, roughness: 0.92 },
     ...{ map: picture, bumpMap: picture, bumpScale: 2 },
   });
   const ground = mirroring(material, "ground");
-  const mesh = new Mesh(geometry, surface === "water" ? flowing(ground) : ground);
+  const mesh = new Mesh(geometry, surface === "liquid" ? flowing(ground) : ground);
   mesh.receiveShadow = true;
   mesh.castShadow = true;
   return mesh;

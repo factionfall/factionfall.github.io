@@ -151,14 +151,41 @@ export const theme = {
     },
   },
   factions: {
-    humans: { colour: "#5c9bf0", away: "#e8463c" },
-    orcs: { colour: "#7cc04a", away: "#d850a8" },
-    darkelves: { colour: "#b983f2", away: "#f0c838" },
-    demons: { colour: "#ff6a4f", away: "#4cb4f0" },
-    dwarves: { colour: "#f0a93c", away: "#4c78e8" },
-    necromancers: { colour: "#48cdb6", away: "#f07038" },
-    outcasts: { colour: "#eadfc8" },
+    humans: {
+      colour: "#5c9bf0",
+      away: "#e8463c",
+      crest: "M-8 4.5L-9.5-5.5l5 4L0-8l4.5 6.5 5-4L8 4.5zM-8 6H8v2.6H-8z",
+    },
+    orcs: {
+      colour: "#7cc04a",
+      away: "#d850a8",
+      crest:
+        "M-8-8C-10 0-7 5-2.5 6.5-4 3.5-4.2 1.5-3.6-.5H3.6C4.2 1.5 4 3.5 2.5 6.5 7 5 10 0 8-8 6.8-5 5-3.6 3-3.6H-3C-5-3.6-6.8-5-8-8zM-2 1.5H2L0 8.5z",
+    },
+    darkelves: {
+      colour: "#b983f2",
+      away: "#f0c838",
+      crest: "M2.5-9A9 9 0 1 0 8 4.5 7.6 7.6 0 0 1 2.5-9zM6.5-8L8 -3.5 6.5 1 5-3.5z",
+    },
+    demons: {
+      colour: "#ff6a4f",
+      away: "#4cb4f0",
+      crest:
+        "M-9-9C-10.5-2-6-.5-4.5 0-5.5 7-1.5 8 0 9 1.5 8 5.5 7 4.5 0 6-.5 10.5-2 9-9 7.5-5 4.5-5 2.5-4.8L0-7.5-2.5-4.8C-4.5-5-7.5-5-9-9zM-3 1L-.6 2.2-2.4 3.6zM3 1L.6 2.2 2.4 3.6z",
+    },
+    dwarves: { colour: "#f0a93c", away: "#4c78e8", crest: "M-8.5-8H5.5L9-4.5 5.5-1H2V9H-2V-1H-8.5z" },
+    necromancers: {
+      colour: "#48cdb6",
+      away: "#f07038",
+      crest:
+        "M0-9A8 7.8 0 0 1 8-1.2C8 2 7 3.6 5 4.4V8H2.4V5.8H.9V8H-.9V5.8H-2.4V8H-5V4.4C-7 3.6-8 2-8-1.2A8 7.8 0 0 1 0-9zM-3.4-3A2.2 2.2 0 1 0-3.4 1.4 2.2 2.2 0 0 0-3.4-3zM3.4-3A2.2 2.2 0 1 0 3.4 1.4 2.2 2.2 0 0 0 3.4-3z",
+    },
+    outcasts: { colour: "#eadfc8", crest: "M0-9L2.2-2.2 9 0 2.2 2.2 0 9-2.2 2.2-9 0-2.2-2.2z" },
     "kings-men": { colour: "#8b95ad", like: "humans" },
-    robbers: { colour: "#c08a5c" },
+    robbers: {
+      colour: "#c08a5c",
+      crest:
+        "M-9-3.5Q0-7 9-3.5 9 4 4.5 4 1.5 4 0 1-1.5 4-4.5 4-9 4-9-3.5zM-6-.8Q-4-2.4-2-.4-4 1.6-6-.8zM6-.8Q4-2.4 2-.4 4 1.6 6-.8z",
+    },
   },
 } satisfies Theme;
