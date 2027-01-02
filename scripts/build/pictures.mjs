@@ -20,7 +20,7 @@ const PICTURES = [
 ];
 // Only for the README, so not a part of the game: the head of the start page and places of the Arena
 const README = [
-  { file: "start.jpg", width: 960, height: 260, sharp: 2, address: "", ready: ".title-screen canvas" },
+  { file: "start.jpg", width: 960, height: 265, sharp: 2, address: "", ready: ".title-screen canvas" },
   {
     file: "grove.jpg",
     width: 844,
@@ -130,7 +130,10 @@ function headOnly() {
     document.querySelector(".title-header"),
     document.querySelector(".title-screen canvas"),
   ];
-  for (const one of document.querySelectorAll(".title-header .language, .title-screen button"))
+  // The claim would lie over whoever walks by
+  for (const one of document.querySelectorAll(
+    ".title-header .language, .title-header p, .title-screen button",
+  ))
     one.style.display = "none";
   for (const one of document.querySelector(".title-screen").children)
     if (one !== header && !one.contains(stage)) one.style.visibility = "hidden";

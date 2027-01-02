@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://factionfall.github.io/"><img src="docs/pictures/start.jpg" width="960" alt="Factionfall: the name in coloured letters, below it an orc, a skeleton and a king on a strip of grass" /></a>
+<a href="https://factionfall.github.io/"><img src="docs/pictures/start.jpg" width="960" alt="Factionfall: the name in coloured letters, below it little fighters on a floating strip of grass, with clouds and far islands behind" /></a>
 
 ### [▶ Play now](https://factionfall.github.io/)
 

@@ -13,6 +13,7 @@ The Arena takes off: battlefields are now islands above the clouds, and nearly e
 - **The camp is a place:** your army stands on its square. Tap somebody to go to them, or a house to recruit or to equip. The page of the army shows everybody as a figure.
 - **Fire, new rule:** it now hurts for each burning hex somebody walks through, not only where they stop. Ways lead around it where they can. All demons are immune to it.
 - **Boards:** the two halves no longer look alike. Both sides still have the same things, and as far away.
+- **Phone held upright:** the board lies lower, so the bar with the points no longer covers the enemies at the back.
 - **One puzzle changed:** in “Hard work for bones” one demon has less health, because fire does nothing to them any more.
 
 ## 1.34.0 – 2027-01-02

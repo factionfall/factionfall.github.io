@@ -33,8 +33,11 @@ test("held upright the narrow side is in front, the own squads on the left come 
   assert.ok(inSight(eye, 390, 844));
   const [left, right] = [eye.screenOf(new Vector3(0, 0, 7)), eye.screenOf(new Vector3(30, 0, 7))];
   assert.ok(left.y > right.y + 200);
-  // Above the card with the texts
+  // Above the card with the texts, and what room is left is above the field, where the bars are
   assert.ok(left.y < 844 * 0.78);
+  const ys = FIELD.map((corner) => eye.screenOf(corner).y);
+  const [above, below] = [Math.min(...ys) - insets.top, 844 * 0.77 - Math.max(...ys)];
+  assert.ok(above > 60 && below < 4, `${above} above, ${below} below`);
 });
 
 test("the place between two fingers stays there while they turn", () => {

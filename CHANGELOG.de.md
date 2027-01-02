@@ -14,6 +14,7 @@ Die Arena hebt ab: Die Schlachtfelder sind jetzt Inseln über den Wolken, und fa
 - **Das Lager ist ein Ort:** Dein Heer steht auf dem Platz. Tippe jemanden an, um zu ihm zu kommen, oder ein Haus, um anzuwerben oder auszurüsten. Die Seite der Armee zeigt alle als Figuren.
 - **Feuer, neue Regel:** Es schadet jetzt für jedes brennende Feld, durch das jemand geht, nicht nur dort, wo er stehen bleibt. Wege führen nach Möglichkeit darum herum. Alle Dämonen sind immun dagegen.
 - **Bretter:** Die beiden Hälften sehen nicht mehr gleich aus. Beide Seiten haben weiterhin dasselbe, und gleich weit entfernt.
+- **Telefon im Hochformat:** Das Brett liegt tiefer, und die Leiste mit den Punkten verdeckt die hintersten Gegner nicht mehr.
 - **Ein Rätsel geändert:** In „Knochenarbeit“ hat ein Dämon weniger Leben, weil ihm Feuer nichts mehr tut.
 
 ## 1.34.0 – 2027-01-02

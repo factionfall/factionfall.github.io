@@ -86,7 +86,9 @@ export class Eye {
       }
       this.distance = far;
       const { left, right, upper, lower } = this.seen();
-      this.shift(width / 2 - (left + right) / 2, (top + height - bottom) / 2 - (upper + lower) / 2);
+      // Held upright there is room to spare. All of it above the field, where bars lie over the rows at the back
+      const middle = height > width ? height - bottom - (lower - upper) / 2 : (top + height - bottom) / 2;
+      this.shift(width / 2 - (left + right) / 2, middle - (upper + lower) / 2);
     }
     this.furthest = Math.max(this.furthest, this.distance * 1.15);
   }
