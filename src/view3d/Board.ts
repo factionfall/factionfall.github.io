@@ -44,6 +44,7 @@ import { FIGURE, rim, STEP, spaceAt, groundOf as underneath } from "./space.ts";
 import { Squads } from "./squads.ts";
 import { forceIn } from "./tags.ts";
 import { Things } from "./things.ts";
+import { WATER } from "./water.ts";
 
 export type BoardOptions = Omit<BattleSceneOptions, "pixelRatio"> &
   Kinds & {
@@ -275,6 +276,7 @@ export class Board {
     if (this.comeNear(motion)) this.eye.place();
     this.labels.fitTo(this.eye.heightOf(2.2));
     this.squads.draw(picture, waited, still);
+    WATER.value = still ? 0 : this.clock / 1000;
     this.waited = 0;
     const shifts = shiftsOf(motion, this.heightOf);
     this.things.show(battle, motion, shifts);

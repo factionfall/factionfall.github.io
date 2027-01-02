@@ -110,3 +110,29 @@ export class Crags {
     });
   }
 }
+
+/** So deep a fall goes, and so far it shoots out over the edge. The water itself decides where it breaks up. */
+const FALL = [
+  [0, 0],
+  [0.14, 0.3],
+  [0.2, 4.6],
+] as const;
+
+/** Water that runs over an edge, in front of the rock. */
+export function fallOf(
+  from: Vector3,
+  to: Vector3,
+  middle: Vector3,
+  [high, low]: readonly [Rgb, Rgb],
+  add: Add,
+): void {
+  const at = (end: Vector3, [out, down]: readonly [number, number]) =>
+    new Vector3(end.x + (end.x - middle.x) * out, end.y - down, end.z + (end.z - middle.z) * out);
+  FALL.slice(1).forEach((step, index) => {
+    const before = FALL[index] ?? step;
+    const [a, b, c, d] = [at(from, before), at(to, before), at(to, step), at(from, step)];
+    const end = index === 0 ? high : low;
+    add([a, b, c], [high, high, end]);
+    add([a, c, d], [high, end, end]);
+  });
+}

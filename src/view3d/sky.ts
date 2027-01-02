@@ -123,7 +123,8 @@ export function dropIslets(group: Group): void {
 
 function commonest(fields: FieldMap, { terrain }: Look): string {
   const counts = new Map<string, number>();
+  // A pond alone is no island
   for (const { terrain: id } of fields.values())
-    if (!terrain[id]?.shiny) counts.set(id, (counts.get(id) ?? 0) + 1);
+    counts.set(id, (counts.get(id) ?? 0) + (terrain[id]?.shiny ? 0.01 : 1));
   return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "";
 }
