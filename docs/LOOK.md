@@ -59,6 +59,14 @@ The plan for the battles in 3D. Decided on 2026-12-25 (D46): the engine stays, t
 - Humans against orcs, great battle, 844 × 390 at twice the pixels, on an M3: 60 pictures per second before and after (the browser shows no more), as many draw calls, 118 000 instead of 103 000 to 106 000 triangles. On the phone of the maintainer it runs smoothly.
 - Triangles for each figure on average, before and after: humans 7000 after, orcs 5600 and 7200, dark elves 5300 and 7000, demons 5500 and 8100, dwarves 5500 and 7100, undead 6300 and 7100. Rows of small links cost the most: few and long ones look the same from the usual distance.
 
+**L8 is built** (2027-01-02, with generated pictures of the maintainer as an inspiration; none of them is in the game): islands (`crag.ts`, `rock` in the moods), sky of clouds
+and far islets (`sky.ts`), water, lava and falls that flow (`liquid.ts`), light on the edges of figures (`EDGE` in `material.ts`), crests (`src/ui/crest.ts`), heroes on the title
+screen (`src/heroes.ts`), golden light for a merge (`src/ui/ladder/fusion.ts`), and the camp as a place (`campSquare.ts`). Learned on the way:
+- The sky is one painted picture that is shifted when the camera turns. That costs nothing for each frame, and nobody notices that it is flat.
+- Water with broad white lines looks like ice: the lines have to be thin, few and slow.
+- Stronger colours by a tenth are enough. Any more, and the factions are harder to tell apart.
+- Not measured yet: the frame rate on a phone.
+
 **Order:** L1 changes the most for the least. L3 and L4 are what one feels in play. L5 last, because it may turn out to be unnecessary.
 
 ## 3. Not planned

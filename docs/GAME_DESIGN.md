@@ -539,7 +539,7 @@ Every other round it also **announces a blow** (`omen`): at the end of its turn 
 is a round to leave, or to shove one of its own people into it. It never hurts itself, obstacles there break or go off as by any blast, and with the boss the blow is gone as well.
 The purse also pays for equipment (`items`, `gear`): one piece of each kind, one at most for each squad, handed out anew before every battle. It changes the values of whoever
 carries it, some for better and for worse, so it is a question of who, not of how much. A piece can also bring an ability. Pieces can cost something that only bosses bring.
-The board of a battle can be drawn anew each time (`boards`): the same for both sides when turned half around, never with only one way across.
+The board of a battle can be drawn anew each time (`boards`), never with only one way across. Everything on it comes in pairs, one for each side: exactly turned half around, or on a `loose` board moved along the edge by some rows, so that the halves do not look alike. Both are equally far from their armies, and up is as likely as down, so chance favours nobody.
 
 ### Campaign
 

@@ -169,7 +169,8 @@ how far the player has come with it: that is what to beat next, or a reason to t
 
 Asked for by the maintainer on 2026-12-25: every battle has a new board, fair for both sides. The place of a battle says what can lie there
 (`boards` in `arenas.ts`), a seed says where (`src/core/battle/board.ts`). Everything comes in pairs, one turned half way around the middle, and the enemies are
-deployed as if they came from the left and then turned: both sides see exactly the same board from their edge. Nothing lies where the armies stand, and
+deployed as if they came from the left and then turned. Since 1.35.0 the second of a pair also lies up to four rows further up or down (`loose`, D196): both sides
+have the same things as far away, but the halves no longer look alike. Nothing lies where the armies stand, and
 there are always two ways across. After a defeat the board is another one; whoever leaves a battle halfway finds the same again.
 Look at some: `npm run ladder -- --boards --faction orcs --steps 5 --games 3`.
 

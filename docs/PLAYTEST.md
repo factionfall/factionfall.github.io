@@ -3,6 +3,14 @@
 Fragen, die nur beim Spielen zu beantworten sind, die neuesten zuerst. Nichts davon hält die Arbeit auf. Beantwortete werden gestrichen,
 was daraus folgt, steht in ROADMAP. Nie ganz lesen: `node scripts/agent/md-section.mjs docs/PLAYTEST.md "1.26.0"`.
 
+## 1.35.0
+
+**Aussehen** (nach den Bildern in `tmp/artwork-examples/`): Bretter als Inseln im Himmel, fließendes Wasser, Lichtkanten an den Figuren, kräftigere Farben, Helden auf der Startseite, Wappen der Völker. Trifft es den Ton der Bilder? Ist etwas zu viel, lenkt etwas vom Kampf ab?
+**Läuft es auf dem Telefon noch flüssig?** Nicht gemessen. Am besten im letzten Kampf des Turniers und am Wasserfall (Ort „Der See mit den Flößen“), mit „Messwerte anzeigen“.
+**Lager:** Auf der Seite „Kampf“ steht jetzt das Heer auf dem Platz, Figuren und Häuser lassen sich antippen. Findet man das von selbst? Nimmt es zu viel Platz weg?
+**Feuer** schadet jetzt für jedes brennende Feld auf dem Weg, Dämonen gar nicht. Sieht man das vorher? Sind Dämonen zu stark? Gemessen gewinnen sie 56 % (± 8).
+**Bretter** sind auf beiden Seiten verschieden. Abwechslungsreicher, oder wirkt es manchmal ungerecht?
+
 ## 1.34.0
 
 **Startseite:** Arena und Geschichte sind jetzt zwei Karten. Findet man beides sofort? **Menügröße** (Startseite unten, Lager → „Mehr“): Auf dem Telefon ist alles 20 % kleiner. Richtig so, oder noch kleiner (70 %)? Ist etwas zu klein zum Lesen?

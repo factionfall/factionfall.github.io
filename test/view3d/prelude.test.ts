@@ -26,7 +26,15 @@ test("a scene has a free and level row on most places of the ladder, and none wh
   const places = freePlaces(def);
   const roomy = places.filter((place) => laneOf(battleAt(place), chasms));
   assert.ok(roomy.length > places.length * 0.6, `only ${roomy.length} of ${places.length}`);
-  assert.equal(laneOf(battleAt("crossroads"), chasms), null);
+  const battle = battleAt(roomy[0] ?? assert.fail());
+  const [chasm = assert.fail()] = chasms;
+  const rows = new Set<number>();
+  const holed = Object.entries(battle.board).map(([key, field]) => {
+    if (rows.has(field.hex.r)) return [key, field] as const;
+    rows.add(field.hex.r);
+    return [key, { ...field, terrain: chasm }] as const;
+  });
+  assert.equal(laneOf({ ...battle, board: Object.fromEntries(holed) }, chasms), null);
 });
 
 test("the armies come from their sides and end where the battle begins", () => {

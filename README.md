@@ -12,7 +12,7 @@ Free, in the browser, on phone and computer. No account, no ads, no tracking. In
 
 > Nothing but battles: begin with a single fighter, earn gems for new fighters and talents, and kick your enemies into the chasm.
 
-Turn-based battles on hexes, in 3D, in which the better plan decides. Kick a powder keg at the enemy, push somebody over the edge, lure them onto
+Turn-based battles on hexes, in 3D, on islands that float above a sea of clouds. The better plan decides: kick a powder keg at the enemy, push somebody over the edge, lure them onto
 the spikes and pull the lever, or let lightning run through the pond they stand in.
 
 ![A battle in the Arena: knights on the left, orcs on the right, powder kegs and pillars between them](public/pictures/battle-wide.jpg)
@@ -20,7 +20,9 @@ the spikes and pull the lever, or let lightning run through the pond they stand 
 - **A tournament of twelve battles.** Your army grows from one fighter to twelve, and whoever survives learns and rises in rank. After that come leagues that get harder and harder.
 - **Six factions:** humans, orcs, dark elves, demons, dwarves and necromancers. Two different fighters merge into a
   stronger one, up to a titan: [who becomes whom](docs/stories/arena-units.md).
-- **Never the same battle twice.** Boards are drawn anew each time, and your enemies come with plans of their own.
+- **Never the same battle twice.** Boards are drawn anew each time, never the same on both sides but always fair, and your enemies come with plans of their own.
+- **The ground fights along.** Water pours over the edge, fire spreads and burns whoever walks through it, and only demons feel at home there.
+- **A camp to come back to.** Your army stands on its square between the battles. Tap somebody to let them rise, or a house to hire and equip.
 
 | ![Healing trees with pink crowns on a green board](docs/pictures/grove.jpg) | ![Two ponds and jars full of lightning](docs/pictures/ponds.jpg) | ![Patches of red sand in a pit](docs/pictures/pit.jpg) |
 |:---:|:---:|:---:|

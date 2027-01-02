@@ -3,6 +3,19 @@
 Was sich für Spieler ändert, die neueste Version zuerst. Seit 1.17.0 auf Deutsch, vorher nur [auf Englisch](CHANGELOG.md). Das Spiel zeigt beides auf dem Titelbild, bevor man aktualisiert:
 gleiche Versionen, gleich viele Punkte.
 
+## 1.35.0 – 2027-01-02
+
+Die Arena hebt ab: Die Schlachtfelder sind jetzt Inseln über den Wolken, und fast alles darauf ist schöner geworden.
+
+- **Schwebende Inseln:** Jedes Brett hat Fels unter dem Rand, einen Wolkenhimmel dahinter und kleine Inseln in der Ferne. Die Stimmung passt zum Ort.
+- **Wasser, Lava und Wasserfälle:** Sie bewegen sich, leuchten und stürzen über den Rand der Insel.
+- **Figuren:** Licht fängt sich an ihren Kanten, und die Farben sind kräftiger. Wenn zwei verschmelzen, laufen sie in goldenes Licht, und jemand Größeres kommt heraus.
+- **Startseite und Wappen:** Helden der Völker stehen auf der Startseite, und jedes Volk hat ein eigenes Wappen.
+- **Das Lager ist ein Ort:** Dein Heer steht auf dem Platz. Tippe jemanden an, um zu ihm zu kommen, oder ein Haus, um anzuwerben oder auszurüsten. Die Seite der Armee zeigt alle als Figuren.
+- **Feuer, neue Regel:** Es schadet jetzt für jedes brennende Feld, durch das jemand geht, nicht nur dort, wo er stehen bleibt. Wege führen nach Möglichkeit darum herum. Alle Dämonen sind immun dagegen.
+- **Bretter:** Die beiden Hälften sehen nicht mehr gleich aus. Beide Seiten haben weiterhin dasselbe, und gleich weit entfernt.
+- **Ein Rätsel geändert:** In „Knochenarbeit“ hat ein Dämon weniger Leben, weil ihm Feuer nichts mehr tut.
+
 ## 1.34.0 – 2027-01-02
 
 Aufgeräumt nach euren Rückmeldungen: kleinere Menüs, und die Geschichte steht jetzt vorn.

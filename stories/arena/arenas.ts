@@ -70,7 +70,7 @@ export const boards = [
   // One against one: a keg within reach of both
   {
     id: "yard",
-    ...{ columns: 9, rows: 6, ground: "grass" },
+    ...{ columns: 9, rows: 6, loose: 4, ground: "grass" },
     features: [
       { obstacle: "barrel", count: [1, 1], columns: [4, 4] },
       { obstacle: "crates", count: [1, 2], columns: [3, 4] },
@@ -80,7 +80,7 @@ export const boards = [
   // Chasms in the middle: whoever stands beside one can be pushed in
   {
     id: "brink",
-    ...{ columns: 11, rows: 8, ground: "flagstone" },
+    ...{ columns: 11, rows: 8, loose: 4, ground: "flagstone" },
     features: [
       { terrain: "abyss", count: [1, 2], size: [2, 3], columns: [4, 5] },
       { obstacle: "barrel", count: [1, 1], columns: [4, 5] },
@@ -91,33 +91,33 @@ export const boards = [
   // Ice around holes: a short shove is enough, if somebody stands on the right side
   {
     id: "lake",
-    ...{ columns: 12, rows: 8, ground: "snow" },
+    ...{ columns: 12, rows: 8, loose: 2, ground: "snow" },
     features: [
       { terrain: "abyss", count: [1, 1], size: [1, 2], columns: [4, 5] },
+      { terrain: "drifts", count: [1, 1], size: [2, 3], columns: [3, 5] },
       { terrain: "ice", count: [2, 3], size: [3, 5], columns: [3, 5] },
       { obstacle: "barrel", count: [1, 1], columns: [4, 5] },
       { obstacle: "crates", count: [0, 1], columns: [3, 5] },
-      { terrain: "drifts", count: [1, 1], size: [2, 3], columns: [3, 5] },
     ],
   },
   // Walls against shooters, with kegs beside them
   {
     id: "ramparts",
-    ...{ columns: 13, rows: 8, ground: "grass" },
+    ...{ columns: 13, rows: 8, loose: 2, ground: "grass" },
     features: [
       { obstacle: "wall", count: [2, 3], size: [2, 2], columns: [3, 5], upright: true },
+      { terrain: "grate", count: [1, 1], size: [2, 3], columns: [4, 6] },
       { obstacle: "thorn-post", count: [1, 1], columns: [4, 6] },
       { obstacle: "barrel", count: [1, 2], columns: [4, 6] },
       { terrain: "mud", count: [0, 1], size: [2, 4], columns: [4, 6] },
       { terrain: "spikes", count: [1, 2], size: [1, 2], columns: [4, 6] },
-      { terrain: "grate", count: [1, 1], size: [2, 3], columns: [4, 6] },
       { obstacle: "spike-lever", count: [1, 1], columns: [3, 5] },
     ],
   },
   // A chasm across the way, and a few places to cross it
   {
     id: "bridges",
-    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "flagstone" },
     features: [
       { terrain: "abyss", count: [2, 3], size: [2, 3], columns: [5, 6], upright: true },
       { obstacle: "barrel", count: [1, 2], columns: [4, 6] },
@@ -128,7 +128,7 @@ export const boards = [
   // Rotten planks over the deep: a good place for a moment. Who has to stand there twice?
   {
     id: "walkways",
-    ...{ columns: 15, rows: 10, ground: "flagstone" },
+    ...{ columns: 15, rows: 10, loose: 4, ground: "flagstone" },
     features: [
       { terrain: "planks", count: [2, 2], size: [3, 4], columns: [5, 7] },
       { terrain: "abyss", count: [1, 1], size: [1, 2], columns: [5, 7] },
@@ -140,7 +140,7 @@ export const boards = [
   // Two pairs of gates, each from one half into the other: a short way for oneself, and one to send somebody away
   {
     id: "portals",
-    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "flagstone" },
     features: [
       { terrain: "moon-gate", count: [1, 1], columns: [4, 5] },
       { terrain: "sun-gate", count: [1, 1], columns: [5, 6] },
@@ -153,7 +153,7 @@ export const boards = [
   // Hills in the middle: from above everybody hits harder, but going up takes time, and there is room for few
   {
     id: "heights",
-    ...{ columns: 14, rows: 8, ground: "moss" },
+    ...{ columns: 14, rows: 8, loose: 4, ground: "moss" },
     features: [
       { terrain: "heath", height: 1, count: [1, 1], size: [5, 6], columns: [5, 6] },
       { terrain: "heath", height: 1, count: [1, 1], size: [2, 3], columns: [4, 5] },
@@ -165,7 +165,7 @@ export const boards = [
   // Water that heals, in the middle between both: go there hurt, or keep the others away?
   {
     id: "springs",
-    ...{ columns: 14, rows: 10, ground: "moss" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "moss" },
     features: [
       { terrain: "spring", count: [2, 2], size: [2, 2], columns: [5, 6] },
       { terrain: "thicket", count: [1, 2], size: [2, 3], columns: [3, 6] },
@@ -177,7 +177,7 @@ export const boards = [
   // A powder store: one keg sets off the next
   {
     id: "powder",
-    ...{ columns: 15, rows: 10, ground: "ash" },
+    ...{ columns: 15, rows: 10, loose: 4, ground: "ash" },
     features: [
       { obstacle: "barrel", count: [2, 3], size: [1, 2], columns: [4, 7] },
       { obstacle: "barrel", count: [1, 1], columns: [6, 7] },
@@ -189,7 +189,7 @@ export const boards = [
   // Pillars and slow ground: long ways for fighters
   {
     id: "columns",
-    ...{ columns: 16, rows: 10, ground: "sand" },
+    ...{ columns: 16, rows: 10, loose: 4, ground: "sand" },
     features: [
       { obstacle: "wall", count: [1, 1], size: [2, 2], columns: [3, 5], upright: true },
       { obstacle: "pillar", count: [2, 3], columns: [4, 7] },
@@ -204,7 +204,7 @@ export const boards = [
   // A river that takes along whoever stays in it: a fast way for oneself, and a shove that goes on by itself
   {
     id: "rapids",
-    ...{ columns: 15, rows: 10, ground: "moss" },
+    ...{ columns: 15, rows: 10, loose: 4, ground: "moss" },
     features: [
       {
         terrain: "stream-up",
@@ -224,7 +224,7 @@ export const boards = [
   // Not about routing everybody: whoever has more in the circle of stones when a round ends gets a point
   {
     id: "stone-circle",
-    ...{ columns: 14, rows: 10, ground: "grass" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "grass" },
     circle: { points: 4 },
     features: [
       { obstacle: "pillar", count: [2, 3], columns: [4, 6] },
@@ -236,7 +236,7 @@ export const boards = [
   // Three places to hold, and never enough squads for all of them: two are enough
   {
     id: "altars",
-    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "flagstone" },
     circle: { points: 4, apart: true },
     features: [
       { obstacle: "pillar", count: [1, 2], columns: [3, 6] },
@@ -248,7 +248,7 @@ export const boards = [
   // Stones from the sky: every round other hexes to get away from, or to push somebody onto
   {
     id: "starfall",
-    ...{ columns: 14, rows: 10, ground: "ash" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "ash" },
     strikes: { from: 2, until: 12, count: [2, 3], size: [2, 4], harm: 10, to: "crater" },
     features: [
       { obstacle: "pillar", count: [1, 2], columns: [4, 6] },
@@ -261,7 +261,7 @@ export const boards = [
   // Two captains, and whoever loses theirs loses the battle: guard one, or hunt the other?
   {
     id: "throne-court",
-    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "flagstone" },
     captains: { shield: 36 },
     features: [
       { obstacle: "wall", count: [2, 2], size: [2, 2], columns: [3, 5], upright: true },
@@ -274,7 +274,7 @@ export const boards = [
   // Spikes that rise and sink by themselves, in turn with others: whoever counts along knows where to shove somebody next
   {
     id: "clockwork",
-    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "flagstone" },
     rhythm: { every: 2, swap: ["grate", "spikes"] },
     features: [
       { terrain: "grate", count: [2, 2], size: [3, 4], columns: [4, 6] },
@@ -286,7 +286,7 @@ export const boards = [
   // Water that carries somebody onto ice, and the ice carries on: a small shove can be a long journey
   {
     id: "ice-river",
-    ...{ columns: 14, rows: 10, ground: "snow" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "snow" },
     features: [
       {
         terrain: "stream-up",
@@ -306,7 +306,7 @@ export const boards = [
   // Gusts over a bare ridge, up and down across the way to the enemy: a wall is worth as much as a turn
   {
     id: "storm-ridge",
-    ...{ columns: 14, rows: 10, ground: "heath" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "heath" },
     wind: { every: 2, force: 2, blows: [1, 4, 2, 5] },
     features: [
       { terrain: "abyss", count: [1, 2], size: [2, 3], columns: [4, 6] },
@@ -319,7 +319,7 @@ export const boards = [
   // The fastest third of each side comes later, between the two armies: strike before they are there, or wait for the own ones?
   {
     id: "crossroads",
-    ...{ columns: 14, rows: 10, ground: "sand" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "sand" },
     reserves: { from: 3, part: 3 },
     features: [
       { obstacle: "wall", count: [1, 2], size: [2, 2], columns: [3, 5], upright: true },
@@ -332,7 +332,7 @@ export const boards = [
   // Cages in the middle, as far from both: whoever opens one has one fighter more, and has not struck in that turn
   {
     id: "dungeon",
-    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "flagstone" },
     features: [
       { obstacle: "cage", count: [1, 1], columns: [6, 6] },
       { obstacle: "wall", count: [1, 2], size: [2, 2], columns: [3, 5], upright: true },
@@ -344,7 +344,7 @@ export const boards = [
   // Engines between the armies that shoot away from whoever stands behind them: who has whom in a line, and who comes from behind?
   {
     id: "arsenal",
-    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "flagstone" },
     features: [
       { obstacle: "ballista", count: [2, 2], columns: [4, 6] },
       { obstacle: "wall", count: [1, 1], size: [2, 2], columns: [3, 5], upright: true },
@@ -356,7 +356,7 @@ export const boards = [
   // Banners in the middle: whoever stands beside one strikes harder. Hold the place, shove somebody out of it, or burn it down?
   {
     id: "muster",
-    ...{ columns: 14, rows: 10, ground: "heath" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "heath" },
     features: [
       { obstacle: "war-banner", count: [2, 2], columns: [5, 6] },
       { obstacle: "barrel", count: [1, 2], columns: [4, 6] },
@@ -368,7 +368,7 @@ export const boards = [
   // Gongs that push everybody away: what lies behind whom, and who is there first?
   {
     id: "temple",
-    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "flagstone" },
     features: [
       { obstacle: "gong", count: [2, 2], columns: [4, 6] },
       { terrain: "abyss", count: [1, 2], size: [2, 3], columns: [3, 6] },
@@ -380,7 +380,7 @@ export const boards = [
   // Brambles that grow over the grass: where will there still be a place to stand, and who burns them down at the right moment?
   {
     id: "garden",
-    ...{ columns: 14, rows: 10, ground: "grass" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "grass" },
     features: [
       { terrain: "flagstone", count: [2, 2], size: [5, 7], columns: [3, 6] },
       { terrain: "brambles", count: [2, 2], size: [1, 2], columns: [4, 6] },
@@ -392,7 +392,7 @@ export const boards = [
   // Two rounds of clear air, then two in which nobody shoots further than two hexes: get close under its cover, or hold out
   {
     id: "moor",
-    ...{ columns: 14, rows: 10, ground: "moss" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "moss" },
     mist: { every: 2, sight: 2 },
     features: [
       { terrain: "mud", count: [2, 2], size: [2, 4], columns: [4, 6] },
@@ -405,7 +405,7 @@ export const boards = [
   // Poison works while one waits, and there is a little that heals: strike first, or let it do its work?
   {
     id: "witch-kitchen",
-    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "flagstone" },
     features: [
       { obstacle: "cauldron", count: [3, 3], columns: [4, 6] },
       { terrain: "spring", count: [1, 1], size: [1, 2], columns: [4, 6] },
@@ -417,7 +417,7 @@ export const boards = [
   // Room to roll: who stands in a line with a boulder, and who gets behind it first?
   {
     id: "quarry",
-    ...{ columns: 14, rows: 10, ground: "sand" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "sand" },
     features: [
       { obstacle: "boulder", count: [3, 3], columns: [3, 6] },
       { terrain: "rubble", count: [1, 2], size: [2, 3], columns: [4, 6] },
@@ -429,7 +429,7 @@ export const boards = [
   // Three gifts for each side, one of each kind: fetch one, or strike whoever does?
   {
     id: "runes",
-    ...{ columns: 14, rows: 10, ground: "grass" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "grass" },
     features: [
       { terrain: "rune-shield", count: [1, 1], columns: [4, 6] },
       { terrain: "rune-might", count: [1, 1], columns: [4, 6] },
@@ -442,7 +442,7 @@ export const boards = [
   // Red sand in the middle: strike from it and be struck, or stay outside and wait for whoever steps in?
   {
     id: "red-pit",
-    ...{ columns: 14, rows: 10, ground: "sand" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "sand" },
     features: [
       { terrain: "red-sand", count: [2, 2], size: [5, 7], columns: [4, 6] },
       { obstacle: "wall", count: [1, 1], size: [1, 2], columns: [3, 5], upright: true },
@@ -454,7 +454,7 @@ export const boards = [
   // Trees that heal whoever rests beside them: hold the place, or burn it down so that nobody has it?
   {
     id: "heal-grove",
-    ...{ columns: 14, rows: 10, ground: "moss" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "moss" },
     features: [
       { obstacle: "heal-tree", count: [2, 2], columns: [4, 6] },
       { obstacle: "barrel", count: [1, 2], columns: [4, 6] },
@@ -466,7 +466,7 @@ export const boards = [
   // Dry stone, until a pot bursts: then it is a slide, and it matters what lies at its end
   {
     id: "ice-cellar",
-    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "flagstone" },
     features: [
       { obstacle: "frost-pot", count: [2, 3], columns: [4, 6] },
       { terrain: "abyss", count: [1, 1], size: [2, 3], columns: [5, 6] },
@@ -479,7 +479,7 @@ export const boards = [
   // Oil on stone: a slide for as long as nobody has fire, and the kegs and the wood here have enough of it
   {
     id: "oil-mill",
-    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "flagstone" },
     features: [
       { obstacle: "oil-keg", count: [2, 2], columns: [4, 6] },
       { obstacle: "barrel", count: [1, 2], columns: [4, 6] },
@@ -491,7 +491,7 @@ export const boards = [
   // Nobody stays where they stand: what lies one hex on, clockwise, around each of the wheels?
   {
     id: "turning-works",
-    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "flagstone" },
     features: [
       { obstacle: "turntable", count: [2, 2], columns: [4, 6] },
       { terrain: "abyss", count: [2, 2], size: [1, 2], columns: [4, 6] },
@@ -503,7 +503,7 @@ export const boards = [
   // Two dry rivers across the way: a road for whoever is quick, until somebody breaks a dam. Who is in them by then?
   {
     id: "dry-valley",
-    ...{ columns: 14, rows: 10, ground: "moss" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "moss" },
     features: [
       {
         ...{ terrain: "bed-up", turned: "bed-down", upright: true },
@@ -519,7 +519,7 @@ export const boards = [
   // Rails across the way to the enemy, and a cart at the end of each: who has to cross them while somebody stands behind it?
   {
     id: "old-mine",
-    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "flagstone" },
     features: [
       {
         ...{ terrain: "cart-rails", carries: "mine-cart", upright: true },
@@ -534,7 +534,7 @@ export const boards = [
   // Seesaws: whoever stands on one waits for somebody to come to the other end. Who comes first, and what lies behind them?
   {
     id: "fun-fair",
-    ...{ columns: 14, rows: 10, ground: "grass" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "grass" },
     features: [
       { terrain: "swing-board", count: [2, 2], size: [2, 2], columns: [4, 6], apart: true },
       { terrain: "abyss", count: [2, 2], size: [1, 2], columns: [4, 6] },
@@ -547,7 +547,7 @@ export const boards = [
   // Hives in the grass and ponds between them: who is nearest when one breaks, and how far is it to the water?
   {
     id: "bee-garden",
-    ...{ columns: 14, rows: 10, ground: "grass" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "grass" },
     features: [
       { obstacle: "beehive", count: [2, 3], columns: [4, 6] },
       { terrain: "shallows", count: [1, 1], size: [2, 3], columns: [3, 6] },
@@ -559,7 +559,7 @@ export const boards = [
   // Snow above the way, and enough things that make a noise: who is below it when somebody strikes the gong?
   {
     id: "snow-slope",
-    ...{ columns: 14, rows: 10, ground: "snow" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "snow" },
     features: [
       {
         ...{ terrain: "snowfield-down", turned: "snowfield-up" },
@@ -574,7 +574,7 @@ export const boards = [
   // A lamp and two mirrors for each side: who gets to the mirror first, and who is in the light then?
   {
     id: "mirror-hall",
-    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "flagstone" },
     features: [
       { stamp: lamps, count: [1, 1], columns: [3, 5] },
       { obstacle: "crates", count: [1, 1], columns: [4, 6] },
@@ -584,7 +584,7 @@ export const boards = [
   // Which one boils, and who stands on it when the round ends? One leads into a hole, the other one a hex closer to the enemy
   {
     id: "geyser-field",
-    ...{ columns: 14, rows: 10, ground: "moss" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "moss" },
     features: [
       { stamp: springs, count: [1, 1], columns: [4, 5] },
       { obstacle: "gong", count: [1, 1], columns: [4, 6] },
@@ -596,7 +596,7 @@ export const boards = [
   // The short way is wider than one turn: go through it, wait for the enemy to do so, or walk around? The prize lies in the middle
   {
     id: "quicksands",
-    ...{ columns: 14, rows: 10, ground: "sand" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "sand" },
     features: [
       { terrain: "quicksand", count: [1, 1], size: [6, 8], columns: [5, 6] },
       { terrain: "quicksand", count: [1, 1], size: [2, 4], columns: [4, 5] },
@@ -609,7 +609,7 @@ export const boards = [
   // Two ponds with a raft each, and a keg on it: who rides along, and who shoots first?
   {
     id: "raft-lake",
-    ...{ columns: 14, rows: 10, ground: "grass" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "grass" },
     features: [
       { stamp: pond, count: [1, 1], columns: [3, 5] },
       { terrain: "thicket", count: [1, 2], size: [1, 2], columns: [3, 6] },
@@ -619,7 +619,7 @@ export const boards = [
   // Two gorges with a bridge each, and firm ground around them: is the short way worth it while somebody stands at the post?
   {
     id: "gorge",
-    ...{ columns: 14, rows: 10, ground: "heath" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "heath" },
     features: [
       { stamp: gorge, count: [1, 1], columns: [4, 5] },
       { obstacle: "barrel", count: [1, 1], columns: [3, 5] },
@@ -630,7 +630,7 @@ export const boards = [
   // What lies between the stone and whoever it draws? And who wakes it first?
   {
     id: "lodestones",
-    ...{ columns: 14, rows: 10, ground: "heath" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "heath" },
     features: [
       { obstacle: "lodestone", count: [2, 2], columns: [4, 6] },
       { terrain: "spikes", count: [1, 2], size: [1, 2], columns: [4, 6] },
@@ -642,7 +642,7 @@ export const boards = [
   // Water that turns around: where it carries somebody to depends on when. Whoever counts along rides it to the enemy
   {
     id: "tideway",
-    ...{ columns: 14, rows: 10, ground: "moss" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "moss" },
     rhythm: { every: 2, swap: ["stream-up", "stream-down"] },
     features: [
       {
@@ -658,7 +658,7 @@ export const boards = [
   // Rows of columns to be tipped over, and mushrooms that throw back: what lies behind whom, and who stands in which line?
   {
     id: "ruins",
-    ...{ columns: 14, rows: 10, ground: "moss" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "moss" },
     features: [
       { obstacle: "loose-column", count: [1, 1], size: [3, 3], columns: [3, 6], spaced: true },
       { obstacle: "loose-column", count: [0, 1], size: [2, 2], columns: [3, 6], spaced: true },
@@ -670,7 +670,7 @@ export const boards = [
   // Ponds with a way round them: straight through the water is shorter, until somebody has a jar
   {
     id: "thunder-ponds",
-    ...{ columns: 14, rows: 10, ground: "moss" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "moss" },
     features: [
       { terrain: "shallows", count: [2, 2], size: [5, 7], columns: [4, 6] },
       { obstacle: "storm-jar", count: [2, 3], columns: [3, 6] },
@@ -682,7 +682,7 @@ export const boards = [
   // Somebody who does not fight well has to get across, past an army: open a way, or clear the road first?
   {
     id: "trade-road",
-    ...{ columns: 14, rows: 10, ground: "sand" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "sand" },
     task: { kind: "escort", side: "attacker", unit: "humans.priest" },
     features: [
       { terrain: "moss", height: 1, count: [1, 1], size: [3, 4], columns: [4, 6] },
@@ -695,7 +695,7 @@ export const boards = [
   // Time is on one side: whoever holds out has won, and the others have to come
   {
     id: "old-watch",
-    ...{ columns: 14, rows: 10, ground: "heath" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "heath" },
     task: { kind: "hold", side: "attacker", rounds: 8 },
     features: [
       { obstacle: "wall", count: [2, 2], size: [2, 3], columns: [3, 5], upright: true },
@@ -708,7 +708,7 @@ export const boards = [
   // Three blows at a gate, with everybody around who wants to stop it. Or one keg that gets there
   {
     id: "castle-gate",
-    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "flagstone" },
     task: { kind: "raze", side: "attacker", gate: "oak-gate", wall: "wall" },
     features: [
       { obstacle: "barrel", count: [1, 1], columns: [4, 6] },
@@ -721,7 +721,7 @@ export const boards = [
   // Taking it is easy, the way home is not: who runs, and who stays to hold them back?
   {
     id: "war-camp",
-    ...{ columns: 14, rows: 10, ground: "heath" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "heath" },
     task: { kind: "fetch", side: "attacker", thing: "clan-colours" },
     features: [
       { terrain: "thicket", count: [2, 2], size: [2, 3], columns: [3, 6] },
@@ -734,7 +734,7 @@ export const boards = [
   // Archers everywhere to be pleased about, until the first pot bursts
   {
     id: "smokehouse",
-    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "flagstone" },
     features: [
       { obstacle: "smoke-pot", count: [2, 3], columns: [3, 6] },
       { obstacle: "barrel", count: [1, 1], columns: [4, 6] },
@@ -746,7 +746,7 @@ export const boards = [
   // Who is first? Whoever got to a glass last. One of the two is always closer to the others
   {
     id: "hall-of-hours",
-    ...{ columns: 14, rows: 10, ground: "sand" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "sand" },
     features: [
       { obstacle: "hourglass", count: [1, 1], columns: [5, 6] },
       { terrain: "flagstone", height: 1, count: [1, 1], size: [3, 4], columns: [4, 6] },
@@ -758,7 +758,7 @@ export const boards = [
   // Whoever feels safe in the last row stands in the first one a moment later
   {
     id: "swap-meet",
-    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "flagstone" },
     features: [
       { obstacle: "swap-stone", count: [2, 2], columns: [3, 6] },
       { terrain: "abyss", count: [1, 1], size: [1, 3], columns: [5, 6] },
@@ -770,7 +770,7 @@ export const boards = [
   // Nobody wants to be the last one who has touched it
   {
     id: "bomb-works",
-    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "flagstone" },
     features: [
       { obstacle: "bomb", count: [2, 2], columns: [4, 6] },
       { obstacle: "wall", count: [1, 1], size: [2, 2], columns: [4, 6], upright: true },
@@ -782,7 +782,7 @@ export const boards = [
   // Whoever stands alone in front is hit from afar, and whoever hides behind their friends is not
   {
     id: "doll-house",
-    ...{ columns: 14, rows: 10, ground: "moss" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "moss" },
     features: [
       { obstacle: "voodoo-doll", count: [2, 2], columns: [3, 6] },
       { obstacle: "wall", count: [1, 1], size: [2, 2], columns: [4, 6], upright: true },
@@ -794,7 +794,7 @@ export const boards = [
   // Small ones for everybody: whoever has a turn to spare makes one bigger, and whoever comes first uses it
   {
     id: "snowball-field",
-    ...{ columns: 14, rows: 10, ground: "snow" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "snow" },
     features: [
       { obstacle: "snowball", count: [2, 2], columns: [3, 5] },
       { obstacle: "snowball-large", count: [1, 1], columns: [5, 6] },
@@ -806,7 +806,7 @@ export const boards = [
   // Two of them, and the fight has to go somewhere between them
   {
     id: "dragon-den",
-    ...{ columns: 14, rows: 10, ground: "ash" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "ash" },
     features: [
       { obstacle: "dragon-asleep", count: [1, 1], columns: [5, 6] },
       { terrain: "cinders", count: [1, 1], size: [2, 3], columns: [3, 6] },
@@ -818,7 +818,7 @@ export const boards = [
   // Whoever is behind a wall is not behind it for long
   {
     id: "circus",
-    ...{ columns: 14, rows: 10, ground: "sand" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "sand" },
     features: [
       { obstacle: "circus-cannon", count: [2, 2], columns: [3, 4] },
       { obstacle: "wall", count: [1, 1], size: [2, 2], columns: [5, 6], upright: true },
@@ -830,7 +830,7 @@ export const boards = [
   // Somebody has to feed them, or everybody goes the long way round
   {
     id: "hothouse",
-    ...{ columns: 14, rows: 10, ground: "grass" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "grass" },
     features: [
       { obstacle: "snapjaw", count: [2, 3], columns: [4, 6] },
       { terrain: "thicket", count: [1, 1], size: [2, 3], columns: [3, 6] },
@@ -841,7 +841,7 @@ export const boards = [
   // Never stand in one line with a box and a hole
   {
     id: "toy-shop",
-    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "flagstone" },
     features: [
       { obstacle: "jack-box", count: [2, 2], columns: [3, 5] },
       { terrain: "abyss", count: [1, 2], size: [2, 3], columns: [4, 6] },
@@ -852,7 +852,7 @@ export const boards = [
   // Whoever gets there first can stand behind somebody else for a while
   {
     id: "goat-farm",
-    ...{ columns: 14, rows: 10, ground: "grass" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "grass" },
     features: [
       { obstacle: "scapegoat", count: [2, 2], columns: [4, 6] },
       { terrain: "thicket", count: [1, 1], size: [2, 3], columns: [3, 6] },
@@ -863,7 +863,7 @@ export const boards = [
   // A whole turn for a cake: who is worth it?
   {
     id: "pastry",
-    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "flagstone" },
     features: [
       { obstacle: "cake-stand", count: [2, 2], columns: [4, 6] },
       { obstacle: "crates", count: [1, 1], columns: [3, 5] },
@@ -874,7 +874,7 @@ export const boards = [
   // Where will everybody slide to, and what is there?
   {
     id: "bathhouse",
-    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "flagstone" },
     features: [
       { obstacle: "wash-tub", count: [3, 3], columns: [3, 6] },
       { terrain: "abyss", count: [1, 2], size: [2, 3], columns: [4, 6] },
@@ -884,7 +884,7 @@ export const boards = [
   // Who is on the triangle, and who stands safely in the middle of it?
   {
     id: "hunting-ground",
-    ...{ columns: 14, rows: 10, ground: "grass" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "grass" },
     features: [
       { obstacle: "boomerang-rack", count: [2, 2], columns: [4, 6] },
       { terrain: "rubble", count: [1, 2], size: [2, 3], columns: [3, 6] },
@@ -894,7 +894,7 @@ export const boards = [
   // Who can afford to sleep now, and who watches over them?
   {
     id: "dormitory",
-    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "flagstone" },
     features: [
       { obstacle: "camp-bed", count: [2, 2], columns: [3, 5] },
       { obstacle: "wall", count: [1, 2], size: [1, 2], columns: [3, 6], upright: true },
@@ -904,7 +904,7 @@ export const boards = [
   // Who stands in one line with a rod, and what lies between?
   {
     id: "fishing-pond",
-    ...{ columns: 14, rows: 10, ground: "moss" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "moss" },
     features: [
       { obstacle: "fishing-rod", count: [2, 2], columns: [3, 5] },
       { terrain: "deep-water", count: [1, 1], size: [2, 3], columns: [5, 6] },
@@ -915,7 +915,7 @@ export const boards = [
   // Eat first, or be there first?
   {
     id: "soup-kitchen",
-    ...{ columns: 14, rows: 10, ground: "flagstone" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "flagstone" },
     features: [
       { obstacle: "chilli-pot", count: [2, 2], columns: [3, 5] },
       { obstacle: "crates", count: [1, 1], columns: [3, 6] },
@@ -925,7 +925,7 @@ export const boards = [
   // Win it first, then keep the others away from it
   {
     id: "totem-vale",
-    ...{ columns: 14, rows: 10, ground: "grass" },
+    ...{ columns: 14, rows: 10, loose: 4, ground: "grass" },
     features: [
       { obstacle: "totem", count: [1, 2], columns: [5, 6] },
       { terrain: "moss", height: 1, count: [1, 1], size: [3, 4], columns: [3, 6] },
@@ -937,7 +937,7 @@ export const boards = [
   // Everything at once
   {
     id: "coliseum",
-    ...{ columns: 17, rows: 10, ground: "sand" },
+    ...{ columns: 17, rows: 10, loose: 4, ground: "sand" },
     features: [
       { terrain: "abyss", count: [2, 2], size: [2, 3], columns: [6, 8] },
       { obstacle: "wall", count: [2, 2], size: [2, 2], columns: [4, 6], upright: true },

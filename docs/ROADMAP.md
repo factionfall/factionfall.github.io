@@ -482,7 +482,7 @@ Asked for by the maintainer after playing (answers to `docs/PLAYTEST.md`, 2027-0
 - [x] The title screen offers the Arena and the campaign; the other links of the Arena are sorted into two groups (D194)
 - [x] Nobody understood how necromancers raise somebody: crossed bones on the board show where, and the texts say so
 - [x] Fire hurts for each burning hex that is walked through, not only where somebody comes to rest (`scorched()` in `core/battle/effects.ts`), ways go around it where they can, and all demons are immune to it (`fireproof`)
-- [ ] Boards less alike on both sides: today each half is the other one turned (`board.ts`, D48). What counts has to stay fair, so measure attacker against defender
+- [x] Boards less alike on both sides: the second of a pair lies some rows further up or down (`loose`, D196)
 - [ ] Peoples that differ more in how they play
 - [ ] Figures with more detail
 - [ ] High ground matters little so far
@@ -518,7 +518,7 @@ Asked for on 2026-12-30, with the six factions as they are. Concept: `docs/stori
   - [x] How the chosen army would do against each of the three columns
   - [x] Measured anew: 48 of 51 visits won instead of 48 of 76
 - [x] Less like an office, as the maintainer asked (2027-01-01): settlements from the inside with structures to tap (D189), rising right in the army (D190), prices as signs, buttons that give way, a goat
-- [ ] The camp of the tournament in the same way: army as a row of figures, recruiting and gear as places to tap. The maintainer likes the towns (2027-01-02), so this can begin
+- [x] The camp of the tournament in the same way: the army stands on a square, recruiting and gear are houses to tap (`campSquare.ts`, `camp` in `TownLook`)
 - [ ] Maintainer: do the twenty rounds work (length, pressure, enough to decide)?
 - [ ] Maintainer: play it from the beginning to one end (tone, length, difficulty)
 

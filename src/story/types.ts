@@ -577,6 +577,9 @@ export type BoardDef = {
   readonly rows: number;
   // Everywhere else
   readonly ground: string;
+  // By so many rows the second of a pair may lie elsewhere along its edge, so that the halves do not look alike. It is as far from the
+  // armies as the first. Missing = the board is exactly the same when turned half around
+  readonly loose?: number;
   // Drawn in this order: what needs most room comes first
   readonly features: readonly BoardFeatureDef[];
   // The hexes around the middle are a circle: whoever has more squads in it when a round ends gets a point, and with so

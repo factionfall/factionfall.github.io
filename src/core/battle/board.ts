@@ -1,5 +1,5 @@
 // Boards that are drawn anew for each battle (GAME_DESIGN §6). Everything comes in pairs, one turned half way around the
-// middle: each side sees the same board from its own edge, so chance never favours one of them.
+// middle: each side sees the same board from its own edge, or on a `loose` one the same things as far away, so chance favours nobody.
 import type {
   BoardDef,
   BoardFeatureDef,
@@ -96,8 +96,12 @@ export function drawBoard(rules: Rules, def: BoardDef, seed: number): DrawnBoard
 /** Only where nothing was put: a stone shall not take away what a place is about. Its own numbers, so that the board stays the same. */
 function strikesOn(def: BoardDef, strikes: StrikesDef, features: Features, seed: number): Strikes {
   const hexes = new Map(hexesOf(def).map((hex) => [hexKey(hex), hex]));
-  const free = new Set([...hexes.keys()].filter((key) => !features.has(key)));
   const hexOf = (key: HexKey) => hexes.get(key) ?? hexFrom(key);
+  const isFree = (key: HexKey) => !features.has(key);
+  // Stones fall in pairs that are turned exactly, also on a loose board
+  const free = new Set(
+    [...hexes.keys()].filter((key) => isFree(key) && isFree(hexKey(turned(def, hexOf(key))))),
+  );
   return drawStrikes(
     strikes,
     free,
@@ -149,14 +153,16 @@ function withPair(
   const size = between(rng, feature.size ?? [1, 1]);
   for (let attempt = 0; attempt < TRIES; attempt++) {
     const hexes = grown(def, before, feature, size, rng);
-    if (!hexes || (feature.apart && touchesItself(def, before, feature, hexes))) continue;
+    const others = hexes && counterpart(def, before, feature, hexes, rng);
+    if (!others || (feature.apart && touchesItself(before, feature, hexes, others))) continue;
     const after = new Map(before);
     const { terrain, height, obstacle, carries, turned: mirrored = terrain } = feature;
     hexes.forEach((hex, index) => {
+      const other = others[index] ?? turned(def, hex);
       const on = index === 0 ? (carries ?? obstacle) : obstacle;
       const more = { ...(height && { height }), ...(on !== undefined && { obstacle: on }) };
       after.set(hexKey(hex), { ...more, ...(terrain !== undefined && { terrain }) });
-      after.set(hexKey(turned(def, hex)), { ...more, ...(mirrored !== undefined && { terrain: mirrored }) });
+      after.set(hexKey(other), { ...more, ...(mirrored !== undefined && { terrain: mirrored }) });
     });
     if (!blocks(rules, { ...feature, obstacle: carries ?? obstacle }) || isOpen(rules, def, after))
       return after;
@@ -193,13 +199,51 @@ function withStamp(
   return before;
 }
 
+/**
+ * The same for the other side: turned half around, and on a `loose` board moved along the edge as well. Never nearer to an army or
+ * farther away, and as often up as down: so chance still favours nobody. Null if there is no room.
+ */
+function counterpart(
+  def: BoardDef,
+  before: Features,
+  feature: BoardFeatureDef,
+  own: readonly Hex[],
+  rng: Rng,
+): readonly Hex[] | null {
+  const taken = new Set([...own, ...(def.circle ? circleOf(def) : [])].map(hexKey));
+  const exact = own.map((hex) => turned(def, hex));
+  const fits = (hexes: readonly Hex[]) =>
+    hexes.every((hex) => {
+      const { row } = toOffset(hex);
+      return row >= 0 && row < def.rows && !before.has(hexKey(hex)) && !taken.has(hexKey(hex));
+    });
+  // What has a direction, or ends that belong together, has to lie as it was meant
+  const { loose = 0 } = feature.turned || feature.apart || feature.spaced ? {} : def;
+  // Every second row is shifted by half a hex: only by an even number of rows a shape stays the shape it is
+  const step = own.length > 1 ? 2 : 1;
+  const ways = Array.from({ length: Math.floor(loose / step) }, (_, index) => (index + 1) * step);
+  const moved = (loose > 0 ? rng.shuffled(ways.flatMap((by) => [by, -by])) : []).map((by) =>
+    exact.map((hex) => {
+      const { column, row } = toOffset(hex);
+      return fromOffset(column, row + by);
+    }),
+  );
+  return [...moved, exact].find(fits) ?? null;
+}
+
 /** Whether there is the same ground beside it, also the half of the other side. */
-function touchesItself(def: BoardDef, before: Features, { terrain }: BoardFeatureDef, own: readonly Hex[]) {
-  const others = new Set(own.map((hex) => hexKey(turned(def, hex))));
-  return own.flatMap(neighbours).some((hex) => {
-    const key = hexKey(hex);
-    return others.has(key) || before.get(key)?.terrain === terrain;
-  });
+function touchesItself(
+  before: Features,
+  { terrain }: BoardFeatureDef,
+  own: readonly Hex[],
+  others: readonly Hex[],
+) {
+  const across = new Set(others.map(hexKey));
+  const isSame = (hex: Hex) => before.get(hexKey(hex))?.terrain === terrain;
+  return (
+    own.flatMap(neighbours).some((hex) => across.has(hexKey(hex)) || isSame(hex)) ||
+    others.flatMap(neighbours).some(isSame)
+  );
 }
 
 /** Hexes that hang together, null if there is no room. */

@@ -2,6 +2,19 @@
 
 What changes for players, newest version first.
 
+## 1.35.0 – 2027-01-02
+
+The Arena takes off: battlefields are now islands above the clouds, and nearly everything on them has become more beautiful.
+
+- **Floating islands:** every board has rock below its edge, a sky of clouds behind it, and small islands far away. The mood fits the place.
+- **Water, lava and waterfalls:** they move and glow, and pour over the edge of the island.
+- **Figures:** light catches their edges, and colours are stronger. When two merge, they run into golden light, and somebody larger comes out of it.
+- **Title screen and crests:** heroes of the peoples stand on the title screen, and each people has a crest of its own.
+- **The camp is a place:** your army stands on its square. Tap somebody to go to them, or a house to recruit or to equip. The page of the army shows everybody as a figure.
+- **Fire, new rule:** it now hurts for each burning hex somebody walks through, not only where they stop. Ways lead around it where they can. All demons are immune to it.
+- **Boards:** the two halves no longer look alike. Both sides still have the same things, and as far away.
+- **One puzzle changed:** in “Hard work for bones” one demon has less health, because fire does nothing to them any more.
+
 ## 1.34.0 – 2027-01-02
 
 Tidied up after what you told us: smaller menus, and the story is now right at the front.

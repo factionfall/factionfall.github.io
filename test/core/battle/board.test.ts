@@ -31,6 +31,44 @@ test("a board looks the same from both edges", () => {
   }
 });
 
+test("on a loose board the halves differ, but everything is there twice and as far from each army", () => {
+  const loose: BoardDef = {
+    ...{ ...arcade, loose: 3 },
+    features: [
+      { terrain: "rubble", height: 1, count: [1, 1], size: [2, 3], columns: [3, 5] },
+      { obstacle: "slab", count: [1, 2], columns: [3, 5] },
+    ],
+  };
+  let alike = 0;
+  // How much higher the things of the right side lie than those of the left: chance has to treat both the same
+  let lean = 0;
+  const many = Array.from({ length: 400 }, (_, seed) => seed);
+  for (const seed of many) {
+    const one = drawBoard(mini, loose, seed);
+    const things = [...one.board.values()].map(({ hex }) => ({ hex, what: thing(one, hex) }));
+    const columnsOf = (what: string, side: (column: number) => number) =>
+      things
+        .filter((found) => found.what === what)
+        .map(({ hex }) => side(toOffset(hex).column))
+        .sort((a, b) => a - b);
+    for (const what of ["rubble", "slab"]) {
+      const left = columnsOf(what, (column) => column);
+      assert.ok(left.length > 0 && left.length % 2 === 0);
+      assert.deepEqual(
+        left,
+        columnsOf(what, (column) => loose.columns - 1 - column),
+      );
+    }
+    if (things.every(({ hex, what }) => thing(one, turned(loose, hex)) === what)) alike++;
+    for (const { hex, what } of things) {
+      const { column, row } = toOffset(hex);
+      if (what !== "deck") lean += Math.sign(column - 5) * (2 * row - loose.rows + 1);
+    }
+  }
+  assert.ok(alike < many.length / 10, `${alike} alike`);
+  assert.ok(Math.abs(lean) / many.length < 1, `${lean} in all`);
+});
+
 test("the same seed gives the same board, others give others", () => {
   assert.deepEqual(drawBoard(mini, arcade, 7), drawn[7]);
   const looks = new Set(drawn.map((one) => [...one.board.values()].map(({ hex }) => thing(one, hex)).join()));

@@ -133,6 +133,18 @@ export function peoplesText(jobs, results) {
   lines.push(
     `${played.length} battles · ${rounds.toFixed(1)} rounds · attackers won ${left} · undecided ${undecided}`,
   );
+  // Both battles of a pair share the board: where the same side wins both, it was not the faction that decided
+  const pairs = jobs.flatMap((job, index) =>
+    index % 2 === 0 && results[index]?.winner && results[index + 1]?.winner
+      ? [[results[index].winner === job.own, results[index + 1].winner === jobs[index + 1].own]]
+      : [],
+  );
+  const [twice, never] = [true, false].map(
+    (side) => pairs.filter((won) => won.every((one) => one === side)).length,
+  );
+  lines.push(
+    `${pairs.length} boards played from both sides · the same side won both: attacker ${twice}, defender ${never}`,
+  );
   if (played.length < jobs.length)
     lines.push(`${jobs.length - played.length} battles not played for lack of time`);
   return lines.join("\n");
