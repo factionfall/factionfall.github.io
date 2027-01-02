@@ -1078,7 +1078,7 @@ export const puzzles = [
     defender: {
       faction: "demons",
       squads: [
-        hurt("demons.horned", 6, 0, 6),
+        hurt("demons.horned", 6, 0, 4),
         hurt("demons.bloodpriest", 4, 2, 13),
         hurt("demons.tormentor", 4, 0, 21),
       ],
