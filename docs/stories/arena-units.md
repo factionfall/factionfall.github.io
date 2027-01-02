@@ -176,14 +176,14 @@ flowchart LR
 
 | Becomes | From | Price | From battle | Health | Attack | Reach | Can |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Behemoth ★★** | any two from ★ on | 3 Gems | 8, after 14 wins | 87 | 20 | 1 | Blast |
-| **Whisperer ✦** | Tormentor or Blood priest, with anybody else, both from ★ on | 6 Gems | 5 | 55 | 14 | 3 | Rouse, Pull |
-| **Hellgate ✦** | Hornbearer or Behemoth, with anybody else, both from ★ on | 6 Gems | 5 | 74 | 14 | 1 | Ward off, Push |
-| **Soul ripper ✦** | Imp, Fiend, Lasher, Fire spitter, or Warlock, with anybody else, both from ★ on | 6 Gems | 5 | 61 | 16 | 2 | Push, Gather force |
-| **Archdemon ✦✦** | Whisperer ✦ and Hellgate ✦ | 14 Gems | 8 | 110 | 19 | 2 | Rouse, Ward off, Pull |
-| **Lord of ashes ✦✦** | Whisperer ✦ and Soul ripper ✦ | 14 Gems | 8 | 96 | 22 | 2 | Rouse, Pull, Gather force |
-| **Devourer ✦✦** | Hellgate ✦ and Soul ripper ✦ | 14 Gems | 8 | 116 | 22 | 1 | Ward off, Push, Gather force |
-| **World fire ✦✦✦** | two of Archdemon ✦✦, Lord of ashes ✦✦, Devourer ✦✦ | 30 Gems | 12 | 186 | 32 | 2 | Rouse, Ward off, Gather force |
+| **Behemoth ★★** | any two from ★ on | 3 Gems | 8, after 14 wins | 87 | 20 | 1 | Blast, Fireproof |
+| **Whisperer ✦** | Tormentor or Blood priest, with anybody else, both from ★ on | 6 Gems | 5 | 55 | 14 | 3 | Rouse, Pull, Fireproof |
+| **Hellgate ✦** | Hornbearer or Behemoth, with anybody else, both from ★ on | 6 Gems | 5 | 74 | 14 | 1 | Ward off, Push, Fireproof |
+| **Soul ripper ✦** | Imp, Fiend, Lasher, Fire spitter, or Warlock, with anybody else, both from ★ on | 6 Gems | 5 | 61 | 16 | 2 | Push, Gather force, Fireproof |
+| **Archdemon ✦✦** | Whisperer ✦ and Hellgate ✦ | 14 Gems | 8 | 110 | 19 | 2 | Rouse, Ward off, Pull, Fireproof |
+| **Lord of ashes ✦✦** | Whisperer ✦ and Soul ripper ✦ | 14 Gems | 8 | 96 | 22 | 2 | Rouse, Pull, Gather force, Fireproof |
+| **Devourer ✦✦** | Hellgate ✦ and Soul ripper ✦ | 14 Gems | 8 | 116 | 22 | 1 | Ward off, Push, Gather force, Fireproof |
+| **World fire ✦✦✦** | two of Archdemon ✦✦, Lord of ashes ✦✦, Devourer ✦✦ | 30 Gems | 12 | 186 | 32 | 2 | Rouse, Ward off, Gather force, Fireproof |
 
 ### Fighters you can recruit
 
@@ -191,15 +191,15 @@ Values with the first talent of each choice, without levels and equipment.
 
 | Fighter | Health ☆ / ★ / ★★ | Attack ☆ / ★ / ★★ | Reach | Can |
 | --- | --- | --- | --- | --- |
-| Imp | 31 / 38 / 46 | 11 / 13 / 15 | 1 | – |
-| Fire spitter | 22 / 27 / 33 | 9 / 10 / 12 | 3 | Blast |
-| Hornbearer | 42 / 51 / 62 | 9 / 10 / 12 | 1 | Push |
-| Tormentor | 23 / 28 / 34 | 8 / 9 / 11 | 3 | Pull |
+| Imp | 31 / 38 / 46 | 11 / 13 / 15 | 1 | Fireproof |
+| Fire spitter | 22 / 27 / 33 | 9 / 10 / 12 | 3 | Blast, Fireproof |
+| Hornbearer | 42 / 51 / 62 | 9 / 10 / 12 | 1 | Push, Fireproof |
+| Tormentor | 23 / 28 / 34 | 8 / 9 / 11 | 3 | Pull, Fireproof |
 | Fiend | 35 / 43 / 52 | 14 / 16 / 18 | 1 | Walks through fire |
-| Lasher | 28 / 34 / 41 | 9 / 10 / 12 | 2 | – |
-| Blood priest | 26 / 32 / 38 | 8 / 9 / 11 | 2 | Heal |
-| Warlock | 19 / 23 / 28 | 11 / 13 / 15 | 5 | – |
-| Behemoth | 59 / 72 / 87 | 15 / 17 / 20 | 1 | Blast |
+| Lasher | 28 / 34 / 41 | 9 / 10 / 12 | 2 | Fireproof |
+| Blood priest | 26 / 32 / 38 | 8 / 9 / 11 | 2 | Heal, Fireproof |
+| Warlock | 19 / 23 / 28 | 11 / 13 / 15 | 5 | Fireproof |
+| Behemoth | 59 / 72 / 87 | 15 / 17 / 20 | 1 | Blast, Fireproof |
 
 ## Dwarves
 

@@ -9,7 +9,7 @@ import { closeRing } from "./closing.ts";
 import { endOnGround } from "./current.ts";
 import { endShades } from "./darken.ts";
 import { stir } from "./doze.ts";
-import { startTurn } from "./effects.ts";
+import { scorched, startTurn } from "./effects.ts";
 import { putDown } from "./fetch.ts";
 import { endFires } from "./fire.ts";
 import { burnDown } from "./fuse.ts";
@@ -81,23 +81,30 @@ function carryOut(rules: Rules, battle: BattleState, command: BattleCommand, luc
       if (battle.moved) return illegal("alreadyMoved");
       const path = movePath(rules, battle, squad, command.to);
       const leap = path ? null : throughFire(rules, battle, squad, command.to);
-      const walked = path?.hexes ?? leap?.path;
-      if (!walked) return illegal(squad.sunk >= STUCK ? "stuck" : "unreachable");
+      const way = path?.hexes ?? leap?.path;
+      if (!way) return illegal(squad.sunk >= STUCK ? "stuck" : "unreachable");
+      const burnt = scorched(rules, battle, squad, way);
+      const { walked } = burnt;
       // The hex from the path, not from the command: commands may come from another device
       const hex = leap?.to ?? walked.at(-1) ?? squad.hex;
       const shaken = squad.swarm > 0 && walked.some((one) => drivesOff(rules, battle, one));
       const surfaced = surfaces(rules, battle, squad, [...walked, hex]);
-      const there = changeSquad(battle, squad.id, {
+      const there = changeSquad(burnt.battle, squad.id, {
         hex,
         ...(shaken && { swarm: 0 }),
         ...(surfaced && { sunk: 0 }),
       });
-      const caught = arrive(rules, { ...there, moved: true }, squad.id);
+      const after = { ...there, moved: true };
+      // Whoever has fallen on the way sets off nothing any more
+      const caught = findSquad(after, squad.id)?.health
+        ? arrive(rules, after, squad.id)
+        : { battle: after, events: [] };
       const events: BattleEvent[] = [
         ...(walked.length > 1 ? [{ type: "squadMoved", squad: squad.id, path: walked } as const] : []),
         ...(leap
           ? [{ type: "squadPassed", squad: squad.id, from: walked.at(-1) ?? hex, to: hex } as const]
           : []),
+        ...burnt.events,
         ...(shaken ? [{ type: "swarmLeft", squad: squad.id } as const] : []),
         ...(surfaced ? [{ type: "squadSurfaced", squad: squad.id } as const] : []),
         ...caught.events,

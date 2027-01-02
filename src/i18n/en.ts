@@ -999,6 +999,7 @@ export const en = {
     "Upheaval: when its health falls below half, all ground up to {radius} hexes around it burns ({harm} health each turn, further rounds: {rounds}).",
   "squad.fury": "Fury: below half health {percent} % more damage.",
   "squad.drains": "Drains life: every hit, answers too, heals it by {percent} % of the health it takes.",
+  "squad.fireproof": "Fireproof: burning ground does not hurt it.",
   "squad.firewalks":
     "Walks through fire: burning ground does not hurt it. If its move gets it to a burning hex, it can come out of any other one.",
   "squad.fervour":
@@ -1039,7 +1040,8 @@ export const en = {
   "field.spent": "Used up: there is nothing more to get here.",
   "field.sheltered": "Out of the wind: the next gust moves nobody from here.",
   "field.gust": "Dangerous: from here the next gust blows into a chasm or against something sharp.",
-  "field.fire": "Fire: costs {harm} health to end a turn here, until the end of round {round}",
+  "field.fire":
+    "Fire: costs {harm} health to walk through or to end a turn here, until the end of round {round}",
   "field.trap": "Trap ({side}): an enemy who comes here is held and loses {harm} health.",
   "field.barrier": "Barrier: {side}, until the end of round {round}",
   "field.mends":

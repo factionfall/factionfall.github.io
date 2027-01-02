@@ -74,8 +74,39 @@ export function harmAt(rules: Rules, battle: BattleState, hex: Hex, unit?: strin
   // What closes in gets worse, so that nobody can just stand in it and wait for the other side
   const rage = field?.terrain === battle.closing?.to ? rageOf(battle, battle.round) : 0;
   const ground = Math.floor((usual * (100 + rage)) / 100);
-  if (unit !== undefined && unitDef(rules, unit).firewalks) return ground;
+  if (unit !== undefined && isFireproof(rules, unit)) return ground;
   return Math.max(ground, battle.fires[hexKey(hex)]?.harm ?? 0);
+}
+
+export function isFireproof(rules: Rules, unit: string): boolean {
+  const { fireproof, firewalks } = unitDef(rules, unit);
+  return Boolean(fireproof || firewalks);
+}
+
+/**
+ * What the burning hexes on a way do to a squad that walks it. Not the first one, where it has stood already, nor the last one, where it may
+ * yet go on fighting: that one counts when its turn ends. `walked` is shorter if it does not get through.
+ */
+export function scorched(
+  rules: Rules,
+  battle: BattleState,
+  { id, unit, health, shield }: Squad,
+  way: readonly Hex[],
+): Step & { readonly walked: readonly Hex[] } {
+  let harm = 0;
+  let walked = way;
+  if (!isFireproof(rules, unit)) {
+    for (const [index, hex] of way.slice(0, -1).entries()) {
+      harm += index === 0 ? 0 : (battle.fires[hexKey(hex)]?.harm ?? 0);
+      if (harm < health + shield) continue;
+      walked = way.slice(0, index + 1);
+      break;
+    }
+  }
+  if (harm === 0) return { battle, events: [], walked };
+  const hit = hurt(battle, id, harm);
+  const burnt: BattleEvent = { type: "squadHarmed", squad: id, terrain: null, ...hit.loss };
+  return { battle: hit.battle, events: [burnt, ...routed(hit.loss.health, id)], walked };
 }
 
 type Step = { battle: BattleState; events: BattleEvent[] };

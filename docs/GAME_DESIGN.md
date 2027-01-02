@@ -267,7 +267,7 @@ Each faction is played by a person or by the AI, in any mix. Two ways to play to
     always, and nothing is hidden: both sides see where it is dark and who stands in it.
   - **Fear** (`scare`): an enemy runs up to so many hexes away, to where it is farthest from whoever scares it, and strikes nobody back in this round. Other than a shove it runs by itself: around whatever stands in
     the way and never over an edge, but through fire and into traps. Not where nothing is farther away, and nobody who is steady.
-  - **Walk through fire** (`firewalks`) is what a unit is like: burning ground does not hurt it. If its move gets it to a burning hex, or it stands on one, it can come out of any other burning hex on the board.
+  - **Walk through fire** (`firewalks`) is what a unit is like: burning ground does not hurt it, as with whoever is fireproof. If its move gets it to a burning hex, or it stands on one, it can come out of any other burning hex on the board.
     Whoever stands on a burning hex keeps that door shut, and traps wait behind it as anywhere else.
   - **Battle rage** (`fervour`) is what a unit is like, too: it does more damage for everybody who has fallen, on whichever side, up to a limit. Attacks, answers and blasts count. Nothing has to be kept for it: the
     number follows from who still stands. The card of the squad says how much it is by now.
@@ -312,7 +312,9 @@ Each faction is played by a person or by the AI, in any mix. Two ways to play to
   the same edges and crashes into the same posts. One can still attack before it. Walking through does nothing, waiting neither, and each time only one current takes somebody along. Whoever cannot be shoved stays. So a current is
   a fast way for oneself, a blow with a way back, and a shove that goes on by itself. The preview says where it leads.
 - **Fire:** a blast can leave the ground it struck burning (`burn`) until the end of a later round. It hurts like ground that hurts, friend and foe; of several only the
-  strongest counts. Whoever is caught in a blast has one turn to get out, or stays and pays. Nothing burns in a chasm. A barrel kicked into fire goes off there, but fire that reaches a barrel does not set it off.
+  strongest counts. Whoever is caught in a blast has one turn to get out, or stays and pays. Walking through fire costs the same for each burning hex on the way, and
+  whoever does not survive it falls there; leaving the one somebody stands in costs nothing more. Everybody takes a way around it if the steps of the turn are enough for that. Being shoved counts only where somebody comes to rest. Whoever is
+  **fireproof** (`fireproof`; in the Arena all demons) is not hurt by it at all. Nothing burns in a chasm. A barrel kicked into fire goes off there, but fire that reaches a barrel does not set it off.
 - **Chasms:** whoever is shoved into one and cannot stand there is lost, whatever health and shield they have. Nobody walks in by themselves.
 - **Obstacles** stand on single hexes. They block the way for both sides and stop shoves, attacks reach across. What else they do is up to the story:
   - **Shelter** (walls): a percentage less damage from attacks at a distance for whoever stands right behind it, seen from the attacker.

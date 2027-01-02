@@ -76,6 +76,7 @@ export function skillTexts(story: StoryPack, unit: string): string[] {
     preys,
     snatches,
     firewalks,
+    fireproof,
     upheaval,
     omen,
   } = unitDef(story, unit);
@@ -89,6 +90,7 @@ export function skillTexts(story: StoryPack, unit: string): string[] {
     ...(preys ? [t("squad.preys", { percent: preys })] : []),
     ...(snatches ? [t("squad.snatches", { hexes: snatches })] : []),
     ...(firewalks ? [t("squad.firewalks")] : []),
+    ...(fireproof ? [t("squad.fireproof")] : []),
     ...(upheaval ? [upheavalText(story, upheaval)] : []),
     ...(omen ? [t("squad.omen", { ...omen })] : []),
     ...(heroDef(story, unit)?.spells ?? []).map(

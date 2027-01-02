@@ -398,7 +398,9 @@ export type UnitDef = {
   // Before its attack it takes whatever protects or strengthens the target. After it, it runs up to so many hexes away, before
   // anybody can strike back
   readonly snatches?: number;
-  // Burning ground does not hurt it, and over any that it gets to with its move it comes out of any other
+  // Burning ground does not hurt it, neither where it stands nor on its way
+  readonly fireproof?: true;
+  // The same, and over any that it gets to with its move it comes out of any other
   readonly firewalks?: true;
   // Gathers force: once so many of its turns have begun, its next attack does so much more damage, in percent. Then anew
   readonly charge?: ChargeDef;

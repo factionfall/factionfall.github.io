@@ -978,6 +978,7 @@ function checkUnit(
     abilities = [],
     steady: ______,
     firewalks: _______,
+    fireproof: ________,
     charge,
     fervour,
     upheaval,

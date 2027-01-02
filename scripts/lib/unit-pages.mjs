@@ -31,6 +31,7 @@ const WORDS = {
     drains: "Drains life",
     fervour: "Battle rage",
     firewalks: "Walks through fire",
+    fireproof: "Fireproof",
   },
   de: {
     menu: de,
@@ -60,6 +61,7 @@ const WORDS = {
     drains: "Blutdurst",
     fervour: "Kampfrausch",
     firewalks: "Feuerläufer",
+    fireproof: "Feuerfest",
   },
 };
 
@@ -88,13 +90,14 @@ export function unitPage(pack, language) {
     Object.entries(cost)
       .map(([id, count]) => `${count} ${texts[`resource.${id}`]}`)
       .join(", ");
-  const can = ({ abilities = [], charge, drains, fervour, firewalks }) =>
+  const can = ({ abilities = [], charge, drains, fervour, firewalks, fireproof }) =>
     [
       ...abilities.map(({ use }) => words.menu[`ability.${use}`]),
       ...(charge ? [words.gather] : []),
       ...(drains ? [words.drains] : []),
       ...(fervour ? [words.fervour] : []),
       ...(firewalks ? [words.firewalks] : []),
+      ...(fireproof ? [words.fireproof] : []),
     ].join(", ") || "–";
   /** The unit on each rank, along the first talents. */
   const ranks = (id) => [id, ...(units.get(id).evolves?.to.slice(0, 1).flatMap(ranks) ?? [])];

@@ -1017,6 +1017,7 @@ export const de = {
   "squad.fury": "Zorn: Unter der Hälfte des Lebens {percent} % mehr Schaden.",
   "squad.drains":
     "Blutdurst: Jeder Treffer, auch beim Zurückschlagen, heilt ihn um {percent} % des Lebens, das er nimmt.",
+  "squad.fireproof": "Feuerfest: Brennender Boden schadet ihm nicht.",
   "squad.firewalks":
     "Feuerläufer: Brennender Boden schadet ihm nicht. Erreicht er mit seinem Zug ein brennendes Hex, kommt er auf Wunsch aus jedem anderen wieder heraus.",
   "squad.fervour":
@@ -1057,7 +1058,8 @@ export const de = {
   "field.spent": "Verbraucht: Hier gibt es nichts mehr zu holen.",
   "field.sheltered": "Windschatten: Die nächste Böe weht hier niemanden weg.",
   "field.gust": "Gefährlich: Die nächste Böe weht von hier in einen Abgrund oder gegen etwas Spitzes.",
-  "field.fire": "Feuer: kostet {harm} Leben, wer hier den Zug beendet, bis Ende von Runde {round}",
+  "field.fire":
+    "Feuer: kostet {harm} Leben, wer hindurchgeht oder hier den Zug beendet, bis Ende von Runde {round}",
   "field.trap": "Falle ({side}): Wer als Gegner darauf kommt, bleibt hängen und verliert {harm} Leben.",
   "field.barrier": "Sperre: {side}, bis Ende von Runde {round}",
   "field.mends":

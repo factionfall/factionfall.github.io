@@ -1,5 +1,5 @@
 // The Arena: only battles, no world map. Factions, reasons and values: docs/stories/arena.md
-import type { StoryPack } from "../../src/story/types.ts";
+import type { StoryPack, UnitDef } from "../../src/story/types.ts";
 import { boards, boons, items, ladder } from "./arenas.ts";
 import { campaignMaps, factionfall } from "./campaign.ts";
 import { crown, robbers } from "./campaignRealm.ts";
@@ -20,6 +20,10 @@ import { puzzleMaps, puzzles } from "./puzzles.ts";
 import { obstacles, terrain } from "./terrain.ts";
 import { de } from "./texts/de.ts";
 import { en } from "./texts/en.ts";
+
+/** All demons, whatever becomes of them: they stand in their own flames more often than anybody else. */
+const bornInFire = (unit: UnitDef): UnitDef =>
+  unit.id.startsWith("demons.") && !unit.firewalks ? { ...unit, fireproof: true } : unit;
 
 export default {
   id: "arena",
@@ -47,7 +51,7 @@ export default {
     { id: crown, neutral: true as const },
     { id: robbers, neutral: true as const },
   ],
-  units: [...units, ...Object.values(bosses), ...summoned, ...robberUnits],
+  units: [...units, ...Object.values(bosses), ...summoned, ...robberUnits].map(bornInFire),
   spells: [],
   heroes: [],
   skills: [],

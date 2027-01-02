@@ -481,7 +481,7 @@ Asked for by the maintainer after playing (answers to `docs/PLAYTEST.md`, 2027-0
 - [x] Menus 20 % smaller on phones, and a size to choose (D194)
 - [x] The title screen offers the Arena and the campaign; the other links of the Arena are sorted into two groups (D194)
 - [x] Nobody understood how necromancers raise somebody: crossed bones on the board show where, and the texts say so
-- [ ] Fire hurts for each burning hex that is walked through, not only where somebody comes to rest (`harmAt()` and `hurtByGround()` in `core/battle/effects.ts`; also preview, AI and reach), and all demons are immune to it (`firewalks` has only the fiend; it also lets them step from fire to fire, so immunity has to become a trait of its own). Then measure the demons
+- [x] Fire hurts for each burning hex that is walked through, not only where somebody comes to rest (`scorched()` in `core/battle/effects.ts`), ways go around it where they can, and all demons are immune to it (`fireproof`)
 - [ ] Boards less alike on both sides: today each half is the other one turned (`board.ts`, D48). What counts has to stay fair, so measure attacker against defender
 - [ ] Peoples that differ more in how they play
 - [ ] Figures with more detail

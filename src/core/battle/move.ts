@@ -1,6 +1,7 @@
 // Where a squad can go (GAME_DESIGN §6).
 import { groundCost } from "../ground.ts";
 import {
+  findPath,
   type Hex,
   type HexKey,
   hexKey,
@@ -13,6 +14,7 @@ import {
   sameHex,
 } from "../hex.ts";
 import { type Rules, unitDef } from "../rules.ts";
+import { isFireproof } from "./effects.ts";
 import { paceOf } from "./sink.ts";
 import { type BattleState, isBarred, isStanding, type Squad } from "./state.ts";
 import { isTrapped } from "./trap.ts";
@@ -32,7 +34,18 @@ export function moveTargets(rules: Rules, battle: BattleState, squad: Squad): He
 /** The path a move to `to` takes, or null if the squad cannot get there this turn. */
 export function movePath(rules: Rules, battle: BattleState, squad: Squad, to: Hex): Path | null {
   if (occupants(battle).has(hexKey(to))) return null;
-  return pathTo(reachOf(rules, battle, squad), to);
+  const path = pathTo(reachOf(rules, battle, squad), to);
+  const burns = path?.hexes.slice(1, -1).some((hex) => battle.fires[hexKey(hex)]);
+  if (!burns || isFireproof(rules, squad.unit)) return path;
+  return aroundFire(rules, battle, squad, to) ?? path;
+}
+
+/** Nobody walks through fire who gets there without it. Null: it cannot be done with the steps of this turn. */
+function aroundFire(rules: Rules, battle: BattleState, squad: Squad, to: Hex): Path | null {
+  const step = stepCost(rules, battle, squad, occupants(battle));
+  const cool: StepCost = (from, next) =>
+    battle.fires[hexKey(next)] && !sameHex(next, to) ? null : step(from, next);
+  return findPath(squad.hex, to, cool, paceOf(rules, battle, squad));
 }
 
 /**

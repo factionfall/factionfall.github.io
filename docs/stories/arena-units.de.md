@@ -176,14 +176,14 @@ flowchart LR
 
 | Wird zu | Aus | Preis | Ab Kampf | Leben | Angriff | Reichweite | Kann |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Behemoth ★★** | zwei beliebige ab ★ | 3 Gems | 8, nach 14 Siegen | 87 | 20 | 1 | Beschuss |
-| **Einflüsterer ✦** | Peiniger oder Blutpriester, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 55 | 14 | 3 | Anfeuern, Heranziehen |
-| **Höllentor ✦** | Hornträger oder Behemoth, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 74 | 14 | 1 | Abwehren, Wegstoßen |
-| **Seelenreißer ✦** | Kobold, Höllenfürst, Geißler, Feuerspucker oder Hexenmeister, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 61 | 16 | 2 | Wegstoßen, Kraft sammeln |
-| **Erzdämon ✦✦** | Einflüsterer ✦ und Höllentor ✦ | 14 Gems | 8 | 110 | 19 | 2 | Anfeuern, Abwehren, Heranziehen |
-| **Aschenfürst ✦✦** | Einflüsterer ✦ und Seelenreißer ✦ | 14 Gems | 8 | 96 | 22 | 2 | Anfeuern, Heranziehen, Kraft sammeln |
-| **Verschlinger ✦✦** | Höllentor ✦ und Seelenreißer ✦ | 14 Gems | 8 | 116 | 22 | 1 | Abwehren, Wegstoßen, Kraft sammeln |
-| **Weltenbrand ✦✦✦** | zwei von Erzdämon ✦✦, Aschenfürst ✦✦, Verschlinger ✦✦ | 30 Gems | 12 | 186 | 32 | 2 | Anfeuern, Abwehren, Kraft sammeln |
+| **Behemoth ★★** | zwei beliebige ab ★ | 3 Gems | 8, nach 14 Siegen | 87 | 20 | 1 | Beschuss, Feuerfest |
+| **Einflüsterer ✦** | Peiniger oder Blutpriester, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 55 | 14 | 3 | Anfeuern, Heranziehen, Feuerfest |
+| **Höllentor ✦** | Hornträger oder Behemoth, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 74 | 14 | 1 | Abwehren, Wegstoßen, Feuerfest |
+| **Seelenreißer ✦** | Kobold, Höllenfürst, Geißler, Feuerspucker oder Hexenmeister, mit jemand anderem, beide ab ★ | 6 Gems | 5 | 61 | 16 | 2 | Wegstoßen, Kraft sammeln, Feuerfest |
+| **Erzdämon ✦✦** | Einflüsterer ✦ und Höllentor ✦ | 14 Gems | 8 | 110 | 19 | 2 | Anfeuern, Abwehren, Heranziehen, Feuerfest |
+| **Aschenfürst ✦✦** | Einflüsterer ✦ und Seelenreißer ✦ | 14 Gems | 8 | 96 | 22 | 2 | Anfeuern, Heranziehen, Kraft sammeln, Feuerfest |
+| **Verschlinger ✦✦** | Höllentor ✦ und Seelenreißer ✦ | 14 Gems | 8 | 116 | 22 | 1 | Abwehren, Wegstoßen, Kraft sammeln, Feuerfest |
+| **Weltenbrand ✦✦✦** | zwei von Erzdämon ✦✦, Aschenfürst ✦✦, Verschlinger ✦✦ | 30 Gems | 12 | 186 | 32 | 2 | Anfeuern, Abwehren, Kraft sammeln, Feuerfest |
 
 ### Kämpfer zum Anwerben
 
@@ -191,15 +191,15 @@ Werte mit dem jeweils ersten Talent der Auswahl, ohne Stufen und Ausrüstung.
 
 | Kämpfer | Leben ☆ / ★ / ★★ | Angriff ☆ / ★ / ★★ | Reichweite | Kann |
 | --- | --- | --- | --- | --- |
-| Kobold | 31 / 38 / 46 | 11 / 13 / 15 | 1 | – |
-| Feuerspucker | 22 / 27 / 33 | 9 / 10 / 12 | 3 | Beschuss |
-| Hornträger | 42 / 51 / 62 | 9 / 10 / 12 | 1 | Wegstoßen |
-| Peiniger | 23 / 28 / 34 | 8 / 9 / 11 | 3 | Heranziehen |
+| Kobold | 31 / 38 / 46 | 11 / 13 / 15 | 1 | Feuerfest |
+| Feuerspucker | 22 / 27 / 33 | 9 / 10 / 12 | 3 | Beschuss, Feuerfest |
+| Hornträger | 42 / 51 / 62 | 9 / 10 / 12 | 1 | Wegstoßen, Feuerfest |
+| Peiniger | 23 / 28 / 34 | 8 / 9 / 11 | 3 | Heranziehen, Feuerfest |
 | Höllenfürst | 35 / 43 / 52 | 14 / 16 / 18 | 1 | Feuerläufer |
-| Geißler | 28 / 34 / 41 | 9 / 10 / 12 | 2 | – |
-| Blutpriester | 26 / 32 / 38 | 8 / 9 / 11 | 2 | Heilen |
-| Hexenmeister | 19 / 23 / 28 | 11 / 13 / 15 | 5 | – |
-| Behemoth | 59 / 72 / 87 | 15 / 17 / 20 | 1 | Beschuss |
+| Geißler | 28 / 34 / 41 | 9 / 10 / 12 | 2 | Feuerfest |
+| Blutpriester | 26 / 32 / 38 | 8 / 9 / 11 | 2 | Heilen, Feuerfest |
+| Hexenmeister | 19 / 23 / 28 | 11 / 13 / 15 | 5 | Feuerfest |
+| Behemoth | 59 / 72 / 87 | 15 / 17 / 20 | 1 | Beschuss, Feuerfest |
 
 ## Zwerge
 
