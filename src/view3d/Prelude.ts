@@ -14,13 +14,10 @@ import { Troupe, type TroupeOptions } from "./Troupe.ts";
 /** A free row of the board. */
 export type Lane = { readonly middle: Vector3; readonly edge: number };
 
-/** Milliseconds that the armies need, and how long the eye takes to come nearer. */
+/** Milliseconds that the armies need. */
 export const MARCH = 1900;
-const NEARER = 1100;
 /** A scene is played within so many units to each side; a shorter row has no room for it. */
 const ROOM = 9;
-/** From how far the eye looks on: nearer than the whole field, further than for a blow. */
-export const LOOKS_ON = 34;
 const HEX_WIDTH = Math.sqrt(3) * HEX_SIZE;
 
 /** Where a scene can be played: level ground from edge to edge, near the middle, and with as few squads as possible. */
@@ -127,13 +124,6 @@ export class Prelude {
       return { ...picture, preview: null, motion: marchAt(battle, this.chasms, Math.min(1, part)) };
     const empty = { ...battle, squads: [] };
     return { ...picture, battle: empty, preview: null, motion: marchAt(empty, this.chasms, 0) };
-  }
-
-  /** From 0 to 1, how near the eye is: back for the armies. */
-  nearness(): number {
-    const { now, skit } = this;
-    const part = Math.max(0, Math.min(1, now / NEARER, (skit.arrives + NEARER - now) / NEARER));
-    return part * part * (3 - 2 * part);
   }
 
   shake(): number {

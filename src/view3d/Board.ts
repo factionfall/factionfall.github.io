@@ -35,7 +35,7 @@ import type { Kit } from "./kit.ts";
 import { Labels } from "./labels.ts";
 import { Light, plainMood } from "./light.ts";
 import { Marks, markPicture } from "./marks.ts";
-import { LOOKS_ON, laneOf, Prelude } from "./Prelude.ts";
+import { laneOf, Prelude } from "./Prelude.ts";
 import { type Detail, pace, pauseOf, qualityOf } from "./quality.ts";
 import { shiftsOf } from "./rafts.ts";
 import { FIGURE, rim, STEP, spaceAt, groundOf as underneath } from "./space.ts";
@@ -237,8 +237,6 @@ export class Board {
     this.prelude = null;
     prelude.scene.close();
     this.marks.group.visible = true;
-    this.eye.approach(null, 0);
-    this.eye.place();
     prelude.onEnd();
   }
 
@@ -261,8 +259,8 @@ export class Board {
     this.clock += waited;
     // While nothing moves fewer pictures are drawn, and that says nothing about the device
     if (this.detail === "auto" && moves && pace.frame(this.waited)) this.setDetail("auto");
-    if (scene) this.eye.approach(scene.lane.middle, scene.nearness(), LOOKS_ON);
-    if (scene || this.comeNear(motion)) this.eye.place();
+    // A scene is seen as the board always is: going nearer hid where it takes place
+    if (this.comeNear(motion)) this.eye.place();
     this.labels.fitTo(this.eye.heightOf(2.2));
     this.squads.draw(picture, waited, still);
     this.waited = 0;
