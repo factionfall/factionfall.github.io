@@ -73,8 +73,13 @@ const problems = [];
 try {
   await server.listen();
   const url = `http://127.0.0.1:${server.httpServer.address().port}/`;
-  const taken = await Promise.all(all.map((picture) => withPage((page) => take(page, url, picture))));
-  problems.push(...taken.flat());
+  // More browsers at a time and they hang while loading
+  const waiting = [...all];
+  const worker = async () => {
+    for (let picture = waiting.shift(); picture; picture = waiting.shift())
+      problems.push(...(await withPage((page) => take(page, url, picture))));
+  };
+  await Promise.all([worker(), worker(), worker()]);
 } catch (error) {
   problems.push(error.message);
 } finally {

@@ -1,16 +1,17 @@
 // The ground of a battlefield: an island of hexes, with holes where a chasm is, and small things that grow on it.
 import { BufferGeometry, Float32BufferAttribute, Group, Mesh, MeshStandardMaterial, Vector3 } from "three";
 import { hexKey, neighbours } from "../core/hex.ts";
-import type { Field, FieldMap } from "../core/map.ts";
-import type { Surface, Theme } from "../story/types.ts";
+import type { FieldMap } from "../core/map.ts";
+import type { Colour, Surface, Theme } from "../story/types.ts";
+import { type CragLook, Crags } from "./crag.ts";
 import { growthOn } from "./growth.ts";
 import { mirroring, setMetal } from "./material.ts";
 import { chance, linear, mix, type Rgb, rgbOf } from "./paint.ts";
 import { rim, STEP, spaceAt } from "./space.ts";
 import { PATTERN, patchAt, surfaceOf } from "./surfaces.ts";
 
-/** How far down the sides go until they are lost in the dark. */
-const DEPTH = 9;
+/** What an island is made of where nobody says it, and what its rock looks like from close by. */
+const ROCK = { colour: "#77614e", surface: "crust" } as const;
 /** The edge of each hex slopes down a little: that alone draws the grid. */
 const BEVEL = { inset: 0.93, drop: 0.07 };
 /** How much of another colour the patches bring that run over several hexes: of the one the story gives, or of the lines. */
@@ -22,7 +23,8 @@ const INNER = rim(BEVEL.inset);
 
 const BLACK: Rgb = [0, 0, 0];
 
-export type Look = Pick<Theme, "terrain" | "colours">;
+/** `rock`: what the island is made of. */
+export type Look = Pick<Theme, "terrain" | "colours"> & { readonly rock?: Colour | undefined };
 
 /** Between two edges, how much light is left. `rise`: levels that the hex beyond an edge lies higher. */
 export function cornerLight(rise: number, otherRise: number): number {
@@ -33,6 +35,11 @@ export function cornerLight(rise: number, otherRise: number): number {
 export function groundOf(fields: FieldMap, look: Look, isDeep: (terrain: string) => boolean): Group {
   /** One for each kind of surface, because each has a picture of its own. */
   const all = new Map<Surface, Lists>();
+  const listsOf = (surface: Surface) => {
+    const known = all.get(surface) ?? empty();
+    all.set(surface, known);
+    return known;
+  };
   let lists = empty();
   let shine = 0;
   const dark = rgbOf(look.colours.background);
@@ -52,7 +59,15 @@ export function groundOf(fields: FieldMap, look: Look, isDeep: (terrain: string)
       );
     });
   };
+  const addRock = (corners: readonly Vector3[], colours: readonly Rgb[]) => {
+    const before = lists;
+    lists = listsOf(ROCK.surface);
+    add(corners, colours);
+    lists = before;
+  };
   const solid = [...fields.values()].filter(({ terrain }) => !isDeep(terrain));
+  const crags = new Crags(solid.map(({ hex }) => spaceAt(hex, 0)));
+  const rock = rgbOf(look.rock ?? ROCK.colour);
   for (const field of solid) {
     const { hex, height, terrain } = field;
     const {
@@ -63,8 +78,7 @@ export function groundOf(fields: FieldMap, look: Look, isDeep: (terrain: string)
       shiny,
     } = look.terrain[terrain] ?? {};
     shine = shiny ? 1 : 0;
-    lists = all.get(surface) ?? empty();
-    all.set(surface, lists);
+    lists = listsOf(surface);
     const shade = 0.93 + 0.14 * chance(hex.q, hex.r, 1);
     const top = mix(BLACK, rgbOf(fill), shade);
     const second = mix(BLACK, rgbOf(other ?? line), shade);
@@ -74,6 +88,8 @@ export function groundOf(fields: FieldMap, look: Look, isDeep: (terrain: string)
     const edge = mix(top, rgbOf(line), 0.45);
     const wall = mix(top, rgbOf(line), 0.75);
     const middle = spaceAt(hex, height);
+    const crag: CragLook = { turf: mix(top, rgbOf(line), 0.25), rock, dark };
+    crags.under(spaceAt(hex, 0), crag, addRock);
     const at = ([x, z]: readonly [number, number], y: number) => middle.clone().add(new Vector3(x, y, z));
     const beside = neighbours(hex).map((other) => fields.get(hexKey(other)));
     // Edge by edge, as the corners run: how far the neighbour rises above this one
@@ -102,11 +118,14 @@ export function groundOf(fields: FieldMap, look: Look, isDeep: (terrain: string)
       add([a, c, d], [near, deepNext, deep]);
       // Corners run clockwise from the back, neighbours counter-clockwise from the east
       const other = beside[(7 - index) % 6];
-      const open = !other || isDeep(other.terrain);
-      if (!open && other.height >= height) continue;
-      const floor = open ? -DEPTH : -(height - other.height) * STEP - BEVEL.drop;
+      if (!other || isDeep(other.terrain)) {
+        crags.edge(d, c, crag, { turf: add, rock: addRock });
+        continue;
+      }
+      if (other.height >= height) continue;
+      const floor = -(height - other.height) * STEP - BEVEL.drop;
       const [e, f] = [at(outerNext, floor), at(outer, floor)];
-      const foot = open ? dark : mix(wall, dark, 0.45);
+      const foot = mix(wall, dark, 0.45);
       add([d, c, e], [wall, wall, foot]);
       add([d, e, f], [wall, foot, foot]);
     }

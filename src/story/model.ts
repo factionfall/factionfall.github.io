@@ -78,6 +78,8 @@ export type MoodDef = {
   // Seen from the middle of the field: [right, up, forward]. strength: percent, missing = 100
   readonly sun: { readonly colour: Colour; readonly from: Vec; readonly strength?: number };
   readonly sky: Readonly<Record<"above" | "side" | "below", Colour>> & { readonly strength?: number };
+  // What the island is made of below the ground. Missing = brown rock
+  readonly rock?: Colour;
   // Over the whole field all the time. In `from` 1 is the edge of the field
   readonly air?: readonly PuffDef[];
 };

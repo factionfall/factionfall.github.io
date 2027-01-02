@@ -114,7 +114,7 @@ test("methods nobody mentions are gone, and what we call is still there", () => 
   const left = slimPackage({ module, core }, ownCode());
   assert.ok(core.length - left.core.length > 150_000, `only ${core.length - left.core.length}`);
   assert.equal(left.core.match(/^class /gm).length, core.match(/^class /gm).length);
-  for (const name of ["lookAt", "setColorAt", "getHexString"])
+  for (const name of ["lookAt", "setColorAt", "getStyle"])
     assert.match(left.core, new RegExp(`^\\t${name}\\(`, "m"));
 });
 

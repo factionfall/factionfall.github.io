@@ -78,7 +78,7 @@ export class Theatre {
     const light = models.moods?.[mood ?? ""] ?? plainMood(theme);
     const colours = { ...theme.colours, background: light.background };
     this.scene.add(
-      groundOf(map, { ...theme, colours }, () => false),
+      groundOf(map, { ...theme, colours, rock: light.rock }, () => false),
       this.troupe.group,
       this.troupe.particles.points,
     );

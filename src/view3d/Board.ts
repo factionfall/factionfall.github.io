@@ -31,6 +31,7 @@ import { Effects } from "./effects.ts";
 import { Eye } from "./eye.ts";
 import { AFLOAT, floorOf, type Kinds } from "./floor.ts";
 import { Glow } from "./glow.ts";
+import type { Look } from "./ground.ts";
 import type { Kit } from "./kit.ts";
 import { Labels } from "./labels.ts";
 import { Light, plainMood } from "./light.ts";
@@ -38,6 +39,7 @@ import { Marks, markPicture } from "./marks.ts";
 import { laneOf, Prelude } from "./Prelude.ts";
 import { type Detail, pace, pauseOf, qualityOf } from "./quality.ts";
 import { shiftsOf } from "./rafts.ts";
+import { dropIslets, isletsOf } from "./sky.ts";
 import { FIGURE, rim, STEP, spaceAt, groundOf as underneath } from "./space.ts";
 import { Squads } from "./squads.ts";
 import { forceIn } from "./tags.ts";
@@ -71,6 +73,8 @@ export class Board {
   private glow: Glow | null = null;
   private detail: Detail = "auto";
   private ground: Group | null = null;
+  /** Other islands around this one. */
+  private readonly islets: Group;
   private beams: readonly InstancedMesh[] = [];
   /** What stood on the field when they were drawn. */
   private lit: BattleState["obstacles"] | null = null;
@@ -133,10 +137,19 @@ export class Board {
     );
     this.scene.add(this.marks.group, this.squads.group, this.things.group, this.effects.group, this.arrow);
     this.light = new Light(this.renderer, this.scene, this.corners(), this.mood);
+    this.islets = isletsOf(this.map, this.look(), field.center, field.radius, this.light.hazeColour);
+    this.scene.add(this.islets);
     this.setDetail(this.detail);
     this.lay();
     this.resize(parent.clientWidth, parent.clientHeight);
     this.drawMarks();
+  }
+
+  /** The ground in the light of this place. */
+  private look(): Look {
+    const { theme } = this.options;
+    const { background, rock } = this.mood;
+    return { ...theme, colours: { ...theme.colours, background }, rock };
   }
 
   private lay(): void {
@@ -148,9 +161,7 @@ export class Board {
         if (one instanceof InstancedMesh) one.dispose();
       });
     }
-    const { theme } = this.options;
-    const colours = { ...theme.colours, background: this.mood.background };
-    this.ground = floorOf(this.map, { ...theme, colours }, this.options, gustOf(this.picture.battle));
+    this.ground = floorOf(this.map, this.look(), this.options, gustOf(this.picture.battle));
     this.scene.add(this.ground);
   }
 
@@ -194,6 +205,7 @@ export class Board {
     this.detail = detail;
     const quality = qualityOf(detail, pace.step());
     this.light.set(quality);
+    this.islets.visible = quality.extras;
     this.effects.share = quality.particles;
     if (!quality.glow) this.glow?.close();
     this.glow = quality.glow ? (this.glow ?? new Glow(this.renderer)) : null;
@@ -388,6 +400,7 @@ export class Board {
     this.prelude?.scene.close();
     this.squads.close();
     this.effects.close();
+    dropIslets(this.islets);
     this.light.close();
     this.glow?.close();
     this.renderer.dispose();

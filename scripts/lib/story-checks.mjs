@@ -2234,9 +2234,9 @@ function checkEffects(pack, kit) {
     }
   };
   for (const colour of metals) if (!COLOUR.test(colour)) problems.push(`metals: "${colour}" is not a colour`);
-  for (const [id, { background, haze, sun, sky, air = [] }] of Object.entries(moods)) {
+  for (const [id, { background, haze, rock = haze, sun, sky, air = [] }] of Object.entries(moods)) {
     if (!contentIds(pack).map.includes(id)) problems.push(`moods: "${id}" is no map`);
-    for (const colour of [background, haze, sun.colour, sky.above, sky.side, sky.below])
+    for (const colour of [background, haze, rock, sun.colour, sky.above, sky.side, sky.below])
       if (!COLOUR.test(colour)) problems.push(`moods.${id}: "${colour}" is not a colour`);
     if (!(sun.from[1] > 0)) problems.push(`moods.${id}: the sun is below the ground`);
     checkPuffs(`moods.${id}`, air, 12);

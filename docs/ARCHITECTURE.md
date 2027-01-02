@@ -421,7 +421,7 @@ commit. They exist so that growth is noticed and has a reason.
 
 | What | Starting value |
 |---|---|
-| Code incl. three.js (gzip) | 375 KB (365 KB until D189, 350 KB until D176, 700 KB until D57, 550 KB with Phaser until D87) |
+| Code incl. three.js (gzip) | 395 KB (375 KB until D195, 365 KB until D189, 350 KB until D176, 700 KB until D57, 550 KB with Phaser until D87) |
 | Start until title screen, 4G | 3 s |
 | Program for offline play, without stories | 3 MB (2 MB until three.js, D40) |
 | One story with images and sound | 15 MB |
@@ -656,6 +656,7 @@ New decision = new line. Reversed ones stay and point to their replacement.
 | D192 | A boomerang (`loops`, `core/battle/loop.ts`) is a blast whose hexes lie on a triangle, and a bed (`naps`, `core/battle/nap.ts`) is healing and the stunning that is there already, both for whoever uses it. Ground and obstacles that differ only in direction share a name and get their sign in `src/ui/waySign.ts` where somebody chooses one | As D172 to D191: no new value in a save. Cover, armour, kegs on its way and the preview come with the blast. That nobody sleeps twice in a row is the limit of stunning. A test finds two that look the same in the workshop, which were seven pairs |
 | D193 | A fishing rod (`reels`, `core/battle/reel.ts`) moves somebody along its line as a push does, and a chilli pot (`spices`, `core/battle/spice.ts`) gives the burning weapon that is there already. What flies out of an obstacle has a model in the pack (`look.models.flying`). `src/view/frame.ts` is split by topic: squads, ground, things | As D172 to D192: no new value in a save. Holes, fire and the limits of pushing come with the move, the preview and the sign on the figure with the weapon. A capsule for a boomerang told nobody what flew there. Each event is shown in one file, so a new one needs only that one |
 | D194 | Menus are 80 % as large on phones, and everybody can choose another size (`--menu` on the root element, `src/menuSize.ts`); what a thumb has to hit stays at 40 pixels (`--touch`). `stories/index.json` names the campaigns, so that the title screen offers them as cards of their own | Asked for by the maintainer after playing on the phone. All sizes are in rem already, so one number is enough. The title screen knows a story only from the index, and loading it for two texts would be slow |
+| D195 | Battlefields float: rock below every edge (`view3d/crag.ts`), a sea of clouds and other small islands around them (`view3d/sky.ts`), all computed from the mood of a place and its `rock`. Budget for code raised to 395 KB | Asked for by the maintainer on 2027-01-02, with generated pictures as an inspiration. None of those pictures is used: what the game shows it still draws itself, so there is nothing to download and no license to keep. The sky is one picture painted once, and the islands cast no shadow |
 
 ## 16. Open questions for the maintainer
 

@@ -34,14 +34,14 @@ const places = {
   },
   // A cold morning in the mountains
   brink: {
-    ...{ background: "#1d2c3c", haze: "#b4d8f4" },
+    ...{ background: "#1d2c3c", haze: "#b4d8f4", rock: "#7c8390" },
     sun: { colour: "#ffe9dc", from: [18, 20, 14], strength: 92 },
     sky: { above: "#a8ccf4", side: "#dce8f6", below: "#4a5668", strength: 115 },
     air: [mist],
   },
   // Clear frost, the sun low over the ice
   lake: {
-    ...{ background: "#16273c", haze: "#a8dcff" },
+    ...{ background: "#16273c", haze: "#a8dcff", rock: "#6f8ba6" },
     sun: { colour: "#ffe6c8", from: [-20, 18, -10], strength: 84 },
     sky: { above: "#8fbcf2", side: "#d4e6fa", below: "#4c6482", strength: 105 },
     air: [flakes],
@@ -55,7 +55,7 @@ const places = {
   },
   // Low water in the last light
   tideway: {
-    ...{ background: "#16263e", haze: "#f0c0a0" },
+    ...{ background: "#16263e", haze: "#f0c0a0", rock: "#8c7a64" },
     sun: { colour: "#ffd0a0", from: [20, 14, 6], strength: 104 },
     sky: { above: "#8cb0e0", side: "#f4ccb0", below: "#40584e", strength: 110 },
     air: [{ ...mist, thick: 4 }],
@@ -69,7 +69,7 @@ const places = {
   },
   // The sun is going down behind the walls
   ramparts: {
-    ...{ background: "#2a2038", haze: "#ff9a78" },
+    ...{ background: "#2a2038", haze: "#ff9a78", rock: "#7d6a6c" },
     sun: { colour: "#ffc48a", from: [-22, 17, 8], strength: 108 },
     sky: { above: "#9a9ce0", side: "#ffb48a", below: "#57404a" },
     air: [{ ...pollen, colours: ["#ffd8a0", "#ffb070"] }],
@@ -83,7 +83,7 @@ const places = {
   },
   // Dusk in the ruins of somebody who knew more than we do: the gates are the brightest things here
   portals: {
-    ...{ background: "#1e1a38", haze: "#b49cff" },
+    ...{ background: "#1e1a38", haze: "#b49cff", rock: "#5e5488" },
     sun: { colour: "#ffd8c0", from: [-18, 20, -12], strength: 96 },
     sky: { above: "#8c8ce0", side: "#e8b0d0", below: "#40385c", strength: 114 },
     air: [{ ...mist, thick: 6, colours: ["#c4b4ff", "#9c8cd8"] }],
@@ -97,35 +97,35 @@ const places = {
   },
   // An old mine below the mountain, lamps on one side and cold air from below
   walkways: {
-    ...{ background: "#1c1a24", haze: "#7fb0c8" },
+    ...{ background: "#1c1a24", haze: "#7fb0c8", rock: "#5f5a64" },
     sun: { colour: "#ffd9a0", from: [16, 24, 12], strength: 100 },
     sky: { above: "#98a4c0", side: "#e8b888", below: "#3c4450", strength: 120 },
     air: [{ ...mist, thick: 6, colours: ["#a8c4d4", "#8098a8"] }],
   },
   // Full moon over deep gorges
   bridges: {
-    ...{ background: "#141d36", haze: "#6f92e8" },
+    ...{ background: "#141d36", haze: "#6f92e8", rock: "#5c6684" },
     sun: { colour: "#d4e2ff", from: [12, 26, 14], strength: 88 },
     sky: { above: "#7f9cf0", side: "#a8b8ea", below: "#38405e", strength: 125 },
     air: [{ ...mist, thick: 8, colours: ["#a8bcf0", "#8aa0dc"] }],
   },
   // Everything smoulders
   powder: {
-    ...{ background: "#2a1a1e", haze: "#ff7a48" },
+    ...{ background: "#2a1a1e", haze: "#ff7a48", rock: "#5a4048" },
     sun: { colour: "#ffd2a8", from: [-12, 24, -8], strength: 105 },
     sky: { above: "#c89a94", side: "#ff9a68", below: "#7a3a28", strength: 120 },
     air: [embers],
   },
   // Night, and the light comes from what falls
   starfall: {
-    ...{ background: "#141430", haze: "#8a7aff" },
+    ...{ background: "#141430", haze: "#8a7aff", rock: "#4c4468" },
     sun: { colour: "#d8d4ff", from: [14, 24, -10], strength: 100 },
     sky: { above: "#8a8ae0", side: "#ffa878", below: "#5a4068", strength: 122 },
     air: [embers],
   },
   // A hall of brass, warm light through dust
   clockwork: {
-    ...{ background: "#2a2018", haze: "#ffc070" },
+    ...{ background: "#2a2018", haze: "#ffc070", rock: "#8a6a42" },
     sun: { colour: "#ffdca0", from: [10, 26, 12], strength: 106 },
     sky: { above: "#c8b490", side: "#ffc888", below: "#5c4030", strength: 116 },
     air: [sand],
@@ -153,7 +153,7 @@ const places = {
   },
   // High in the mountains, before the sun is up: red wood, bronze and thin air
   temple: {
-    ...{ background: "#2c2236", haze: "#ffc4a8" },
+    ...{ background: "#2c2236", haze: "#ffc4a8", rock: "#7a5a5c" },
     sun: { colour: "#ffd8b0", from: [-18, 18, 12], strength: 104 },
     sky: { above: "#a4a8e0", side: "#ffcfae", below: "#5c4a54", strength: 112 },
     air: [{ ...pollen, colours: ["#ffd8e0", "#ffb0c4"] }],
@@ -167,28 +167,28 @@ const places = {
   },
   // A cellar with a fire below every pot, and green vapour above
   "witch-kitchen": {
-    ...{ background: "#1a2420", haze: "#a8d880" },
+    ...{ background: "#1a2420", haze: "#a8d880", rock: "#54584a" },
     sun: { colour: "#ffe0a0", from: [12, 22, -10], strength: 98 },
     sky: { above: "#94b8a0", side: "#ffc080", below: "#3c4a34", strength: 114 },
     air: [{ ...pollen, colours: ["#c8f07a", "#8fd14a"] }],
   },
   // Midday between white walls of stone, and dust hangs in the air
   quarry: {
-    ...{ background: "#2c2620", haze: "#f0dcb8" },
+    ...{ background: "#2c2620", haze: "#f0dcb8", rock: "#b09a78" },
     sun: { colour: "#fff0d0", from: [9, 30, 6], strength: 122 },
     sky: { above: "#a8c4e0", side: "#ecd8b0", below: "#6c5c48", strength: 116 },
     air: [{ ...pollen, colours: ["#f4e4c4", "#dcc8a0"] }],
   },
   // Just before the storm: dark clouds, and the light comes from low down
   "thunder-ponds": {
-    ...{ background: "#1c2530", haze: "#a8bccc" },
+    ...{ background: "#1c2530", haze: "#a8bccc", rock: "#5c6468" },
     sun: { colour: "#ffe8b0", from: [-14, 18, 6], strength: 104 },
     sky: { above: "#6c7f98", side: "#b4c4d0", below: "#38443c", strength: 112 },
     air: [{ ...pollen, colours: ["#cfe4ff", "#fff0a0"] }],
   },
   // The last hour of the day: long shadows, and everything glows
   "red-pit": {
-    ...{ background: "#2c1c22", haze: "#ffa878" },
+    ...{ background: "#2c1c22", haze: "#ffa878", rock: "#8c4c3c" },
     sun: { colour: "#ffc48c", from: [-20, 14, 8], strength: 114 },
     sky: { above: "#9484b8", side: "#ffb088", below: "#5c3830", strength: 108 },
     air: [{ ...pollen, colours: ["#ffd0a0", "#ff9c70"] }],
@@ -202,14 +202,14 @@ const places = {
   },
   // Deep below the lake: cold light from above, and breath hangs in the air
   "ice-cellar": {
-    ...{ background: "#14202e", haze: "#a4d4ec" },
+    ...{ background: "#14202e", haze: "#a4d4ec", rock: "#5f7d9c" },
     sun: { colour: "#d8ecff", from: [-8, 28, 10], strength: 100 },
     sky: { above: "#88b0dc", side: "#c4dcec", below: "#3c5064", strength: 114 },
     air: [flakes],
   },
   // Late in the day between sooty walls: the lamps are lit already
   "oil-mill": {
-    ...{ background: "#2a1e22", haze: "#e8a860" },
+    ...{ background: "#2a1e22", haze: "#e8a860", rock: "#5c4c50" },
     sun: { colour: "#ffd89c", from: [-18, 18, 8], strength: 106 },
     sky: { above: "#a898b8", side: "#f0c890", below: "#5c4c44", strength: 114 },
     air: [{ ...embers, many: 14 }],
@@ -223,14 +223,14 @@ const places = {
   },
   // Summer without rain, and clouds behind the mountains
   "dry-valley": {
-    ...{ background: "#26303c", haze: "#e8d8a8" },
+    ...{ background: "#26303c", haze: "#e8d8a8", rock: "#a8824e" },
     sun: { colour: "#fff0c4", from: [-10, 24, 14], strength: 106 },
     sky: { above: "#94bce0", side: "#f0e4bc", below: "#68603c", strength: 110 },
     air: [{ ...sand, many: 5 }],
   },
   // Below the mountain: lamps on the beams, and dust in their light
   "old-mine": {
-    ...{ background: "#1e1a1c", haze: "#d8a45c" },
+    ...{ background: "#1e1a1c", haze: "#d8a45c", rock: "#6a5648" },
     sun: { colour: "#ffd49a", from: [10, 26, 8], strength: 104 },
     sky: { above: "#8c88a0", side: "#e4bc88", below: "#544638", strength: 116 },
     air: [{ ...sand, many: 6 }],
@@ -251,14 +251,14 @@ const places = {
   },
   // Early sun on fresh snow, and everything glitters
   "snow-slope": {
-    ...{ background: "#2c3e60", haze: "#d8e6ff" },
+    ...{ background: "#2c3e60", haze: "#d8e6ff", rock: "#7f8ca4" },
     sun: { colour: "#ffe6cc", from: [16, 20, 12], strength: 102 },
     sky: { above: "#a4c4f4", side: "#f0dce4", below: "#6a7690", strength: 108 },
     air: [{ ...pollen, colours: ["#ffffff", "#e4f0ff"] }],
   },
   // Dusk under a glass roof, and all the light comes from the lamps
   "mirror-hall": {
-    ...{ background: "#1c1a30", haze: "#c8a8e0" },
+    ...{ background: "#1c1a30", haze: "#c8a8e0", rock: "#5c5470" },
     sun: { colour: "#ffd0a8", from: [-14, 20, 12], strength: 84 },
     sky: { above: "#7c78c4", side: "#d8a8c0", below: "#4c4458", strength: 98 },
     air: [{ ...pollen, colours: ["#ffe9a0", "#f0d8ff"] }],
@@ -272,63 +272,63 @@ const places = {
   },
   // Low sun over a wide hollow, and nobody around who could help
   quicksands: {
-    ...{ background: "#4a3420", haze: "#f0d8a8" },
+    ...{ background: "#4a3420", haze: "#f0d8a8", rock: "#b48a54" },
     sun: { colour: "#ffd898", from: [-16, 18, 10], strength: 112 },
     sky: { above: "#d8c8a0", side: "#f4d0a0", below: "#6a5030", strength: 104 },
     air: [sand],
   },
   // Cold air over warm ground, and everything steams
   "geyser-field": {
-    ...{ background: "#26384a", haze: "#d8e8ec" },
+    ...{ background: "#26384a", haze: "#d8e8ec", rock: "#8a9496" },
     sun: { colour: "#ffe8c8", from: [-14, 22, -10], strength: 106 },
     sky: { above: "#a0c4dc", side: "#f0e0d0", below: "#5c5a4c", strength: 114 },
     air: [{ ...pollen, colours: ["#ffffff", "#e0ecf0"] }],
   },
   // High up in the wind, and clouds below the bridges
   gorge: {
-    ...{ background: "#22304a", haze: "#c8d8f0" },
+    ...{ background: "#22304a", haze: "#c8d8f0", rock: "#8a7664" },
     sun: { colour: "#fff0d8", from: [-16, 24, 10], strength: 108 },
     sky: { above: "#9cc0ec", side: "#e8dccc", below: "#5a5448", strength: 114 },
     air: [{ ...pollen, colours: ["#ffffff", "#dfe8f4"] }],
   },
   // Evening on a bare hill, and the rocks hum with light
   lodestones: {
-    ...{ background: "#1e2038", haze: "#8ab4f0" },
+    ...{ background: "#1e2038", haze: "#8ab4f0", rock: "#5c6080" },
     sun: { colour: "#ffdcc0", from: [18, 18, -8], strength: 104 },
     sky: { above: "#8c94d8", side: "#d4c0e4", below: "#4c4a44", strength: 112 },
     air: [{ ...pollen, colours: ["#a4ecff", "#d0c4ff"] }],
   },
   // Night, and what is written on the ground shines
   runes: {
-    ...{ background: "#141a30", haze: "#8fa4ff" },
+    ...{ background: "#141a30", haze: "#8fa4ff", rock: "#4a5484" },
     sun: { colour: "#c4d0ff", from: [-12, 24, 8], strength: 98 },
     sky: { above: "#7c88d8", side: "#b8a0f0", below: "#2c3450", strength: 118 },
     air: [{ ...pollen, colours: ["#9fc8ff", "#ffb0a0", "#ffe49a"] }],
   },
   // Below the arena: torches, and little of the day
   dungeon: {
-    ...{ background: "#1c1a26", haze: "#c89a70" },
+    ...{ background: "#1c1a26", haze: "#c89a70", rock: "#5a5260" },
     sun: { colour: "#ffcf98", from: [-10, 24, 12], strength: 96 },
     sky: { above: "#8c88b4", side: "#ffb47c", below: "#4c3c44", strength: 114 },
     air: [embers],
   },
   // Early morning, and the river smokes in the cold
   "ice-river": {
-    ...{ background: "#1c2c44", haze: "#c4dcff" },
+    ...{ background: "#1c2c44", haze: "#c4dcff", rock: "#7288a4" },
     sun: { colour: "#ffd8d0", from: [18, 16, 8], strength: 90 },
     sky: { above: "#9cb8ec", side: "#f4dcec", below: "#4a6080", strength: 112 },
     air: [mist, flakes],
   },
   // Late light on the roads, dust in the distance
   crossroads: {
-    ...{ background: "#262a38", haze: "#ffc890" },
+    ...{ background: "#262a38", haze: "#ffc890", rock: "#8a6c50" },
     sun: { colour: "#ffd8a0", from: [-20, 12, 10], strength: 112 },
     sky: { above: "#a0a8dc", side: "#ffd0a0", below: "#5c5038", strength: 108 },
     air: [pollen],
   },
   // Early in the morning, before it gets hot: whoever has far to go sets out now
   "trade-road": {
-    ...{ background: "#2a3038", haze: "#f8e0b0" },
+    ...{ background: "#2a3038", haze: "#f8e0b0", rock: "#9c7c54" },
     sun: { colour: "#ffecc0", from: [20, 12, 8], strength: 112 },
     sky: { above: "#a8c4e8", side: "#ffe4b8", below: "#60543c", strength: 112 },
     air: [pollen],
@@ -342,7 +342,7 @@ const places = {
   },
   // Grey morning in front of cold walls: whoever is awake in there has seen you long ago
   "castle-gate": {
-    ...{ background: "#1e242e", haze: "#b4bccc" },
+    ...{ background: "#1e242e", haze: "#b4bccc", rock: "#747a86" },
     sun: { colour: "#f0e4d4", from: [-18, 14, 10], strength: 96 },
     sky: { above: "#90a4c4", side: "#c8ccd8", below: "#4c5058", strength: 112 },
     air: [mist],
@@ -356,21 +356,21 @@ const places = {
   },
   // Embers under the beams, and the air could be cut into slices
   smokehouse: {
-    ...{ background: "#241c1a", haze: "#a89488" },
+    ...{ background: "#241c1a", haze: "#a89488", rock: "#5c4c44" },
     sun: { colour: "#ffcc98", from: [16, 13, 8], strength: 96 },
     sky: { above: "#8c8488", side: "#d4b8a0", below: "#50403a", strength: 112 },
     air: [mist],
   },
   // Gold light through high windows, and time enough to look at it
   "hall-of-hours": {
-    ...{ background: "#241e34", haze: "#e8cc98" },
+    ...{ background: "#241e34", haze: "#e8cc98", rock: "#8c7452" },
     sun: { colour: "#ffe4a8", from: [-14, 18, 8], strength: 112 },
     sky: { above: "#a094d4", side: "#f4dcac", below: "#584a40", strength: 110 },
     air: [pollen],
   },
   // Violet dusk, and the stones hum
   "swap-meet": {
-    ...{ background: "#201c38", haze: "#b8a4e0" },
+    ...{ background: "#201c38", haze: "#b8a4e0", rock: "#64588c" },
     sun: { colour: "#ffdcc0", from: [14, 17, 9], strength: 108 },
     sky: { above: "#8c8cdc", side: "#dcc4ec", below: "#4c4460", strength: 114 },
     air: [pollen],
@@ -384,14 +384,14 @@ const places = {
   },
   // Noon in the mountains, and nobody has gone home yet
   "snowball-field": {
-    ...{ background: "#26364c", haze: "#d8e8f8" },
+    ...{ background: "#26364c", haze: "#d8e8f8", rock: "#7f8ca4" },
     sun: { colour: "#fff4dc", from: [-10, 18, 9], strength: 104 },
     sky: { above: "#88b4e4", side: "#e4eefa", below: "#7888a4", strength: 116 },
     air: [pollen],
   },
   // A glow from below, and warm breath in the air
   "dragon-den": {
-    ...{ background: "#241614", haze: "#d88858" },
+    ...{ background: "#241614", haze: "#d88858", rock: "#5c3430" },
     sun: { colour: "#ffc48c", from: [12, 15, 10], strength: 106 },
     sky: { above: "#80708c", side: "#e8a878", below: "#5c3024", strength: 114 },
     air: [mist],

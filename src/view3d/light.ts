@@ -2,7 +2,6 @@
 // on the ground, and haze over what is far away.
 import {
   BackSide,
-  type Camera,
   type CanvasTexture,
   Color,
   DirectionalLight,
@@ -12,6 +11,7 @@ import {
   Mesh,
   MeshBasicMaterial,
   PCFShadowMap,
+  type PerspectiveCamera,
   PlaneGeometry,
   PMREMGenerator,
   Scene,
@@ -24,6 +24,7 @@ import type { MoodDef } from "../story/model.ts";
 import type { Theme } from "../story/types.ts";
 import { drawAgain, drawingOf } from "./drawings.ts";
 import type { Quality } from "./quality.ts";
+import { cloudsOf } from "./sky.ts";
 
 const [AHEAD, AWAY] = [new Vector3(), new Vector3()];
 /** From behind, so that figures stand out from the ground. */
@@ -58,7 +59,7 @@ export class Light {
       .reduce((sum, corner) => sum.add(corner), new Vector3())
       .divideScalar(Math.max(1, corners.length));
     this.haze = new Fog(new Color(background).lerp(new Color(haze), 0.45));
-    this.backdrop = backdropOf(mood);
+    this.backdrop = cloudsOf(mood);
     scene.background = this.backdrop;
     this.around = surroundings(renderer, mood);
 
@@ -79,6 +80,10 @@ export class Light {
     rim.position.copy(middle).add(RIM);
     rim.target.position.copy(middle);
     scene.add(sun, sun.target, rim, rim.target, this.plain);
+  }
+
+  get hazeColour(): Color {
+    return this.haze.color;
   }
 
   /** The graphics card has forgotten everything (`webglcontextrestored`). three.js brings back what it has been given, but not what
@@ -124,8 +129,11 @@ export class Light {
    * The haze begins in the middle of the field and stays thin at its far edge (about a sixth), however far away and from
    * whatever side it is seen: whoever stands there must be as clear as the others.
    */
-  follow(camera: Camera): void {
+  follow(camera: PerspectiveCamera): void {
     camera.getWorldDirection(AHEAD);
+    // Once round the field is twice round the sky
+    this.backdrop.offset.x = Math.atan2(AHEAD.x, AHEAD.z) / Math.PI;
+    this.backdrop.repeat.x = camera.aspect / 2;
     const depths = this.corners.map((corner) => AWAY.copy(corner).sub(camera.position).dot(AHEAD));
     const [nearest, furthest] = [Math.min(...depths), Math.max(...depths)];
     const middle = (nearest + furthest) / 2;
@@ -201,19 +209,6 @@ export function contactOf(wide: number, deep: number): Mesh {
   // On the coloured disc of a figure, not under it
   mesh.renderOrder = 1;
   return mesh;
-}
-
-/** Lighter in the middle, so that the field seems to float in front of something. */
-function backdropOf({ background: colour, haze }: MoodDef): CanvasTexture {
-  const light = `#${new Color(colour).lerp(new Color(haze), 0.28).getHexString()}`;
-  const dark = `#${new Color(colour).multiplyScalar(0.55).getHexString()}`;
-  return paintedOf(256, (brush) => {
-    const glow = brush.createRadialGradient(128, 90, 10, 128, 110, 190);
-    glow.addColorStop(0, light);
-    glow.addColorStop(0.55, colour);
-    glow.addColorStop(1, dark);
-    return glow;
-  });
 }
 
 function paintedOf(size: number, paint: (brush: CanvasRenderingContext2D) => CanvasGradient): CanvasTexture {
