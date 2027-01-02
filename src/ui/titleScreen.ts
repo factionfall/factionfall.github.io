@@ -77,11 +77,10 @@ export function titleScreen({
   );
   const install = el("div", { class: "update install", attrs: { role: "status" } });
   const name = hoppingName("Factionfall");
-  const cards = new Map(stories.map((story) => [story.id, storyCard(story, storyHash(story.id))]));
-  const choices = stories.flatMap((story) => [
-    ...[cards.get(story.id)?.element ?? []].flat(),
-    ...(story.campaigns ?? []).map(
-      (campaign) => storyCard({ ...story, ...campaign }, campaignHash(story.id, campaign.id)).element,
+  const cards = stories.flatMap((story) => [
+    storyCard(story, storyHash(story.id)),
+    ...(story.campaigns ?? []).map(({ id, name, intro }) =>
+      storyCard({ ...story, name, intro }, campaignHash(story.id, id)),
     ),
   ]);
   const element = el(
@@ -96,8 +95,8 @@ export function titleScreen({
     stage,
     update,
     install,
-    ...(choices.length > 1 ? [el("h2", {}, t("title.choose"))] : []),
-    el("ul", { class: "stories" }, ...choices.map((card) => el("li", {}, card))),
+    ...(cards.length > 1 ? [el("h2", {}, t("title.choose"))] : []),
+    el("ul", { class: "stories" }, ...cards.map((card) => el("li", {}, card.element))),
     network,
     carry,
     recommend,
@@ -109,7 +108,9 @@ export function titleScreen({
   return {
     element,
     shake: name.hop,
-    showOffline: (storyId) => cards.get(storyId)?.showOffline(),
+    showOffline(storyId) {
+      for (const card of cards) if (card.story === storyId) card.showOffline();
+    },
     showInstall(way) {
       if (!way) return install.replaceChildren();
       const plain = (text: string, click: () => void) =>
@@ -182,6 +183,7 @@ function storyCard({ id, name, intro, theme }: StoryIndexEntry, href: string) {
   );
   return {
     element,
+    story: id,
     showOffline() {
       offline.textContent = t("title.offline");
     },

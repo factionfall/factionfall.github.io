@@ -60,8 +60,10 @@ await new Promise((done) => server.listen(0, "127.0.0.1", done));
 const url = `http://127.0.0.1:${server.address().port}${BASE}`;
 
 const stories = JSON.parse(readFileSync(join(site, "stories/index.json"), "utf8"));
-const CARDS = `document.querySelectorAll(".story-card").length === ${stories.length}`;
-const STORED = `document.querySelectorAll(".story-start > .muted:not(:empty)").length === ${stories.length}`;
+// Each campaign has a card of its own beside that of its story
+const cards = stories.reduce((count, { campaigns = [] }) => count + 1 + campaigns.length, 0);
+const CARDS = `document.querySelectorAll(".story-card").length === ${cards}`;
+const STORED = `document.querySelectorAll(".story-start > .muted:not(:empty)").length === ${cards}`;
 const done = (step) => console.log(`✓ ${step}`);
 
 let problems = [];
