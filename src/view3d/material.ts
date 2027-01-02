@@ -1,6 +1,6 @@
 // What things are made of. One material for a whole figure, but which corners are metal is known to its geometry: metal
 // mirrors the sky, cloth, skin and bone do not.
-import { type BufferGeometry, Float32BufferAttribute, MeshStandardMaterial } from "three";
+import { type BufferGeometry, Color, Float32BufferAttribute, MeshStandardMaterial } from "three";
 import type { Colour } from "../story/types.ts";
 import { type Rgb, rgbOf } from "./paint.ts";
 
@@ -8,6 +8,8 @@ import { type Rgb, rgbOf } from "./paint.ts";
 const NEAR = 9;
 const SHADES = [0.35, 1.6] as const;
 const DULL = 0.78;
+/** Film tones take colour away. This gives it back, 1 = as it is. */
+const VIVID = 1.1;
 const METAL = { rough: 0.34, share: 0.42 };
 
 /** Whether a colour of the kit, or a shade of it, is one of the metals. */
@@ -27,9 +29,31 @@ export function setMetal(geometry: BufferGeometry, metal: readonly number[]): vo
   geometry.setAttribute("metal", new Float32BufferAttribute(metal, 1));
 }
 
-/** For geometries with a colour and a share of metal at each corner. */
-export const mixedMaterial = (): MeshStandardMaterial =>
-  mirroring(new MeshStandardMaterial({ vertexColors: true, roughness: DULL, metalness: 0 }), "mixed");
+/** The light that catches the edges of figures from behind, in the colour of the place. One for all of them. */
+export const EDGE = { value: new Color("#cfe0ff") };
+
+/** For geometries with a colour and a share of metal at each corner. Edges that look up are lit, as if painted. */
+export function mixedMaterial(): MeshStandardMaterial {
+  const material = mirroring(
+    new MeshStandardMaterial({ vertexColors: true, roughness: DULL, metalness: 0 }),
+    "mixed",
+  );
+  const before = material.onBeforeCompile;
+  material.onBeforeCompile = (shader, renderer) => {
+    before.call(material, shader, renderer);
+    shader.uniforms.edgeLight = EDGE;
+    shader.fragmentShader = shader.fragmentShader
+      .replace("#include <common>", "#include <common>\nuniform vec3 edgeLight;")
+      .replace(
+        "#include <emissivemap_fragment>",
+        `#include <emissivemap_fragment>
+        float turned = 1.0 - saturate(dot(normal, normalize(vViewPosition)));
+        float upward = saturate(0.35 + 0.65 * dot(normal, normalize((viewMatrix * vec4(0.0, 1.0, -0.35, 0.0)).xyz)));
+        totalEmissiveRadiance += edgeLight * (0.25 + diffuseColor.rgb) * smoothstep(0.35, 1.0, turned) * upward * 1.5;`,
+      );
+  };
+  return material;
+}
 
 /** Mirrors the sky where the geometry says so (`setMetal`). `key`: one for each kind of material. */
 export function mirroring(material: MeshStandardMaterial, key: string): MeshStandardMaterial {
@@ -40,6 +64,11 @@ export function mirroring(material: MeshStandardMaterial, key: string): MeshStan
     // Without a sky around it metal would be black
     shader.fragmentShader = shader.fragmentShader
       .replace("#include <common>", "#include <common>\nvarying float vMetal;")
+      .replace(
+        "#include <color_fragment>",
+        `#include <color_fragment>
+        diffuseColor.rgb = max(vec3(0.0), mix(vec3(dot(diffuseColor.rgb, vec3(0.3, 0.6, 0.1))), diffuseColor.rgb, ${VIVID}));`,
+      )
       .replace(
         "#include <metalnessmap_fragment>",
         `#include <metalnessmap_fragment>

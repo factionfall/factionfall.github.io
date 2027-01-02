@@ -23,6 +23,7 @@ import {
 import type { MoodDef } from "../story/model.ts";
 import type { Theme } from "../story/types.ts";
 import { drawAgain, drawingOf } from "./drawings.ts";
+import { EDGE } from "./material.ts";
 import type { Quality } from "./quality.ts";
 import { cloudsOf } from "./sky.ts";
 
@@ -76,6 +77,7 @@ export class Light {
     Object.assign(sun.shadow.camera, box);
     sun.shadow.bias = -0.0006;
     sun.shadow.normalBias = 0.04;
+    EDGE.value.set(haze).lerp(new Color(mood.sun.colour), 0.4);
     const rim = new DirectionalLight(haze, 1.1);
     rim.position.copy(middle).add(RIM);
     rim.target.position.copy(middle);
