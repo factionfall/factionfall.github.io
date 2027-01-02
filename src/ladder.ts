@@ -43,10 +43,11 @@ import { playBattle } from "./singleBattle.ts";
 import { openSounds } from "./sounds.ts";
 import type { BadgeDef, LadderDef, StoryPack } from "./story/types.ts";
 import { knowsTutorial, skipTutorial } from "./tutorial.ts";
-import { unitLetters } from "./ui/battle/names.ts";
+import { unitLetters, unitName } from "./ui/battle/names.ts";
 import { el } from "./ui/el.ts";
 import { goalText } from "./ui/ladder/badgeCards.ts";
 import { battleText, type CampPlace, campScreen } from "./ui/ladder/campScreen.ts";
+import { fusion } from "./ui/ladder/fusion.ts";
 import { ladderSetup } from "./ui/ladder/ladderSetup.ts";
 import { ladderHash } from "./ui/route.ts";
 import { levelFrom } from "./ui/world/worldSetup.ts";
@@ -202,7 +203,15 @@ export function openCamp(
     onRecruit: (unit) => decide(recruit(story, def, state, unit, won)),
     onRise: (id, unit) => decide(rise(story, state, id, unit)),
     onDismiss: (id) => decide(dismiss(story, def, state, id)),
-    onMerge: (ids, unit) => decide(merge(story, def, state, won, ids, unit)),
+    onMerge: (ids, unit) => {
+      const unitsOf = state.squads.filter(({ id }) => ids.includes(id)).map((squad) => squad.unit);
+      decide(merge(story, def, state, won, ids, unit));
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const child = picture(unit, state.faction);
+      const parents = unitsOf.flatMap((one) => picture(one, state.faction) ?? []);
+      // After the camp is drawn anew, or it would take this along
+      if (child) document.body.append(fusion(parents, child, unitName(story, unit)));
+    },
     onBuy: (item) => decide(buy(story, def, state, item)),
     onGive: (item, id) => decide(give(story, state, item, id)),
     onGrow: (id, chosen) => decide(grow(story, def, state, id, chosen)),
