@@ -187,7 +187,7 @@ export function openCamp(
     before = [...before, state];
     change(next);
   };
-  return campScreen(story, def, state, around, place, picture, {
+  return campScreen(story, def, state, around, place, picture, models?.town ?? null, {
     onPage: (page) => {
       place = { ...START, page };
       redraw();

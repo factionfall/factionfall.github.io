@@ -391,6 +391,11 @@ button.house:active > canvas,
   gap: 0.4rem;
 }
 
+/* With names below them */
+.fighters.roomy {
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+}
+
 .fighter {
   position: relative;
   display: grid;
@@ -607,4 +612,27 @@ button.house:active > canvas,
       opacity: 0;
     }
   }
+}
+
+/* The camp of a ladder as a place: as wide as the page, and low enough that the next enemy is seen below it */
+.camp-square {
+  position: relative;
+  height: clamp(9.5rem, 29vh, 18rem);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--faction, var(--muted)) 55%, #10151f);
+  border-radius: calc(1.6 * var(--radius));
+}
+
+.camp-square .town-scene {
+  --house: min(30cqw, 62cqh);
+}
+
+.camp-square .soldier {
+  --size: max(calc(var(--house) * 0.6), 2.75rem);
+
+  cursor: pointer;
+}
+
+.camp-square .soldier:hover canvas {
+  scale: 1.08;
 }

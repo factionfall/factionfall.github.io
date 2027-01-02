@@ -26,6 +26,8 @@ export type TownLook = {
   readonly scaffold: ThingDef;
   // Belongs to nobody and stands somewhere else each round. `voice`: whose sound of SoundsLook.units. So many texts "pet.<number>"
   readonly pet: { readonly thing: ThingDef; readonly voice: string; readonly says: number };
+  // Houses in the camp of a ladder: where somebody joins, and where there is something to carry. Missing = it is only a menu
+  readonly camp?: { readonly recruit: string; readonly gear: string; readonly terrain: string };
   // So many texts "structure.<id>.said.<number>": what is called out of it
   readonly says: number;
   // How many hexes of ground, and the ways on it

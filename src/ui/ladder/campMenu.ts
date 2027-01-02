@@ -7,8 +7,14 @@ import { el } from "../el.ts";
 export const CAMP_PAGES = ["fight", "army", "recruit", "gear", "more"] as const;
 export type CampPage = (typeof CAMP_PAGES)[number];
 
-const offersOn = (page: CampPage, { recruits, rises, wares }: Offers): number =>
-  page === "recruit" ? recruits : page === "army" ? rises : page === "gear" ? wares : 0;
+/** How much there is to do on each of them. */
+export const CALLS: Readonly<Record<CampPage, (offers: Offers) => number>> = {
+  fight: () => 0,
+  army: ({ rises }) => rises,
+  recruit: ({ recruits }) => recruits,
+  gear: ({ wares }) => wares,
+  more: () => 0,
+};
 
 /** `deeper`: something of the open page has a page of its own, and its entry leads back. */
 export function campMenu(
@@ -19,7 +25,7 @@ export function campMenu(
 ): HTMLElement {
   const entries = CAMP_PAGES.map((page) => {
     const name = t(`camp.${page}`);
-    const count = offersOn(page, offers);
+    const count = CALLS[page](offers);
     const entry = button(name, () => (page !== open || deeper) && onGo(page), "camp-entry");
     if (page === open) entry.setAttribute("aria-current", "page");
     entry.setAttribute("aria-label", count > 0 ? t("camp.offers", { name, count }) : name);

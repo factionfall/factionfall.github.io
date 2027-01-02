@@ -65,5 +65,10 @@ export function checkTown(pack, things) {
     problems.push(`${at}.pet: nobody sounds like "${town.pet.voice}"`);
   if (!pack.terrain.some(({ id }) => id === town.roads.like))
     problems.push(`${at}.roads: unknown terrain "${town.roads.like}"`);
+  // The camp of a ladder borrows its houses from the settlements
+  for (const id of town.camp ? [town.camp.recruit, town.camp.gear] : [])
+    if (!town.buildings[id]) problems.push(`${at}.camp: unknown building "${id}"`);
+  if (town.camp && !pack.terrain.some(({ id }) => id === town.camp.terrain))
+    problems.push(`${at}.camp: unknown terrain "${town.camp.terrain}"`);
   return problems;
 }

@@ -470,6 +470,7 @@ export const town: TownLook = {
   },
   pet: { thing: goat(false), voice: "scapegoat", says: 6 },
   says: 2,
+  camp: { recruit: "barracks", gear: "storehouse", terrain: "grass" },
   ground: [9, 7],
   roads: {
     like: "mud",

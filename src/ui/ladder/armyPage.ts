@@ -56,17 +56,14 @@ export function armyList(
     const item = gearOf(state, id);
     const ready = canImprove(story, def, state, squad);
     const [progress = ""] = squadFacts(story, def, squad);
-    const card = button("", () => onSquad(id), "squad-entry");
+    const card = button("", () => onSquad(id), "fighter");
     card.setAttribute("aria-label", `${called}, ${progress}`);
     card.append(
       ...[picture(unit, state.faction)].flatMap((canvas) => canvas ?? []),
-      el(
-        "span",
-        { class: "city-text" },
-        el("strong", {}, called),
-        el("span", { class: ready ? "squad-ready" : "muted" }, progress),
-        ...(item ? [el("span", { class: "muted" }, itemName(story, item))] : []),
-      ),
+      el("strong", {}, called),
+      el("span", { class: ready ? "squad-ready" : "muted" }, progress),
+      ...(item ? [el("span", { class: "muted" }, itemName(story, item))] : []),
+      ...(ready ? [el("i", { class: "rises", attrs: { "aria-hidden": "true" } }, "▲")] : []),
     );
     return card;
   });
@@ -79,7 +76,7 @@ export function armyList(
     ...(state.squads.some((squad) => openGrowths(story, def, squad) > 0)
       ? [el("p", {}, button(t("ladder.growAll"), onGrowAll))]
       : []),
-    el("div", { class: "squad-entries" }, ...cards),
+    el("div", { class: "fighters roomy" }, ...cards),
   );
 }
 

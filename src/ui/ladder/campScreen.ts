@@ -7,6 +7,7 @@ import { stepsOf } from "../../core/ladderWays.ts";
 import { storyText, t } from "../../i18n/i18n.ts";
 import type { BadgeDef, LadderDef, StoryPack } from "../../story/types.ts";
 import { button, sureButton } from "../button.ts";
+import type { TownPictures } from "../campaign/realm/town/townView.ts";
 import { type Channel, channelRow } from "../channelRow.ts";
 import { el } from "../el.ts";
 import { withKey } from "../keys.ts";
@@ -16,6 +17,7 @@ import { armyList, type OnSquad, squadPage } from "./armyPage.ts";
 import { badgeSection, freshBadges } from "./badgeCards.ts";
 import { type CampPage, campMenu } from "./campMenu.ts";
 import { finished, reportOf } from "./campReport.ts";
+import { campSquare } from "./campSquare.ts";
 import { foes } from "./foesSection.ts";
 import { gearPage, type OnGear } from "./gearCards.ts";
 import { heirloomChoice, heirloomList, type OnHeirloom } from "./heirloomCards.ts";
@@ -84,6 +86,7 @@ export function campScreen(
   around: LadderNews,
   place: CampPlace,
   picture: UnitPicture,
+  town: TownPictures | null,
   on: OnCamp,
 ): HTMLElement {
   const { victories } = around;
@@ -93,8 +96,12 @@ export function campScreen(
   const one = state.squads.find(({ id }) => id === place.squad);
   const kinds = page === "army" ? place.kinds : null;
   const deeper = kinds === null ? page === "army" && one?.id : `kinds-${kinds}`;
+  const offers = offersOf(story, def, state, victories);
   const pages: Record<CampPage, () => readonly HTMLElement[]> = {
-    fight: () => fightPage(story, def, state, around, picture, on),
+    fight: () => [
+      ...campSquare(story, def, state, offers, town, picture, on),
+      ...fightPage(story, def, state, around, picture, on),
+    ],
     army: () => {
       if (kinds !== null) return kindsPage(story, def, state, kinds, victories, picture, on.onKinds);
       if (one) return squadPage(story, def, state, one, picture, on);
@@ -133,7 +140,7 @@ export function campScreen(
       ...(step || def.division ? [el("p", { class: "ladder-purse" }, purseText(story, def, state))] : []),
       ...(step && state.squads.length > 0 ? [fight] : []),
     ),
-    campMenu(page, Boolean(deeper), offersOf(story, def, state, victories), on.onPage),
+    campMenu(page, Boolean(deeper), offers, on.onPage),
     el("main", { class: "camp-page", attrs: { "data-scroll": deeper || page } }, ...pages[page]()),
   );
 }

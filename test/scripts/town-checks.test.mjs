@@ -41,6 +41,8 @@ test("whatever is missing, wrong or outside is found", () => {
   found({ buildings: { ...buildings, [first]: { ...building, at: [120, 10] } } }, "is outside");
   found({ buildings: { ...buildings, [first]: { ...building, extra: [] } } }, "nothing to see");
   found({ pet: { ...pet, voice: "nobody" } }, "nobody sounds like");
+  found({ camp: { recruit: "tavern", gear: first, terrain: "grass" } }, `unknown building "tavern"`);
+  found({ camp: { recruit: first, gear: first, terrain: "cheese" } }, `unknown terrain "cheese"`);
   const [people] = Object.keys(peoples);
   found(
     { peoples: { ...peoples, [people]: { ...peoples[people], paint: [["red", "#ffffff"]] } } },

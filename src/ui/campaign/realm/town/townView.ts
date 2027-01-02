@@ -10,6 +10,7 @@ import { priceSigns } from "../price.ts";
 import type { Told } from "../realmCards.ts";
 import { sign } from "../realmSigns.ts";
 import { priceText, settlementName } from "../realmText.ts";
+import { FOOT, placed } from "./spots.ts";
 
 /** Painted by whoever can (src/models.ts). */
 export type TownPictures = {
@@ -22,8 +23,6 @@ export type TownPictures = {
   readonly pet: () => HTMLCanvasElement;
 };
 
-/** Where the foot of a thing is in its picture, in percent from the top: view3d/town.ts. */
-const FOOT = 76;
 const MIDDLE: Spot = [50, 60];
 /** Where they stand on the square, the leader first. */
 const RANKS: readonly Spot[] = [
@@ -56,12 +55,6 @@ export type OnTown = {
   readonly onLeave: () => void;
   /** To the next settlement. Null: there is only one. */
   readonly onNext: (() => void) | null;
-};
-
-const placed = <E extends HTMLElement>(element: E, [x, y]: Spot, [dx, dy]: Spot = [50, FOOT]): E => {
-  const vars = { "--x": x, "--y": y, "--dx": (dx - 50) / 100, "--dy": (dy - FOOT) / 100 };
-  for (const [name, value] of Object.entries(vars)) element.style.setProperty(name, `${value}`);
-  return element;
 };
 
 export function townView(told: Told, pictures: TownPictures | null, town: InTown, on: OnTown): HTMLElement {
