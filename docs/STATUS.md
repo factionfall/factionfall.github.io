@@ -1,5 +1,5 @@
 # Status – Einstieg für jede Session
-Stand: 2027-01-02 · Version 1.33.0. Was jede Version gebracht hat: `CHANGELOG.de.md`.
+Stand: 2027-01-02 · Version 1.34.0. Was jede Version gebracht hat: `CHANGELOG.de.md`.
 Wird je Session **ersetzt** (≤ 30 kurze Zeilen). „weiter“ = erstes Paket unten (Einzelheiten: ROADMAP), das nicht auf den Maintainer wartet.
 ## Wo wir stehen
 - **Arena** (Turnier, Ligen, freie Kämpfe, Rätsel, Übungen, Ansturm) ist fertig und veröffentlicht, zuletzt in 1.33.0 mit Angelrute und Chilitopf (D193).
@@ -7,13 +7,13 @@ Wird je Session **ersetzt** (≤ 30 kurze Zeilen). „weiter“ = erstes Paket u
 - **Weltkarte** (Große Ebbe) ist im Repository, aber abgeschaltet (D83).
 - Wo was im Code liegt, bekannte Fallen, Messen: `docs/CODEMAP.md`, nur den passenden Abschnitt lesen.
 ## Nächste Aufgaben
-1. **Lager des Turniers wie die Städte umbauen, sobald dem Maintainer die Städte aus 1.30.0 gefallen:** Heer als Reihe von Figuren (`armyPanel.ts` als Muster), Anwerben und Ausrüstung als Orte zum Antippen (ROADMAP Phase 6).
-2. **Kampagne nachziehen, sobald er sie gespielt hat:** zu leicht? Stärke: `limits` in `stories/arena/campaign.ts`, Tempo und Preise `campaignRealm.ts`, messen mit `npm run realm`. Der KI blieben am Ende etwa 105 Holz und 79 Erz übrig.
-3. **Bekannter werden (ROADMAP R4c), wartet auf den Maintainer:** Konto bei itch.io, Google/Bing, Show HN (`tmp/bekannter-werden.md`, nicht im Repo). Paket: `npm run build && npm run itch`. Nachsehen, ob jemand geantwortet hat: Trilarion/opensourcegames Issue 542, bobeff/open-source-games PR 201.
-- Sonst ist nichts offen, was ohne den Maintainer geht. Bei „weiter“ eine gemischte Zehn wie in ROADMAP Phase 5b („Another ten“) vorschlagen oder nach einem Thema fragen.
+1. **Feuer schadet je durchschrittenem Feld, alle Dämonen sind immun** (Wunsch des Maintainers vom 2027-01-02): heute zählt nur, wo man stehen bleibt. Stellen und Falle stehen in ROADMAP Phase 5b („Asked for by the maintainer after playing“). Danach `npm run peoples` für die Dämonen.
+2. **Lager des Turniers wie die Städte umbauen** (ihm gefallen die Städte aus 1.30.0): Heer als Reihe von Figuren (`armyPanel.ts` als Muster), Anwerben und Ausrüstung als Orte zum Antippen (ROADMAP Phase 6).
+3. **Bretter auf beiden Seiten ungleicher**, dann Völker verschiedener und Figuren mit mehr Details: alles ebenfalls seine Wünsche, selbe Liste in der ROADMAP.
 ## Wartet auf den Maintainer
-- Ausprobieren: `docs/PLAYTEST.md`, die neuesten Fragen zuerst. Am wichtigsten: ob man sich in den Städten sofort zurechtfindet, und ob die Kampagne jetzt richtig schwer ist.
-- Thema der zweiten Story (ARCHITECTURE §16), nötig in Phase 5.
+- Ausprobieren: `docs/PLAYTEST.md`, die neuesten Fragen zuerst. Am wichtigsten: Menügröße und Startseite auf dem Telefon, und ob die Kampagne jetzt richtig schwer ist (danach nachziehen: `limits` in `stories/arena/campaign.ts`, `campaignRealm.ts`, messen mit `npm run realm`).
+- Bekannter werden (ROADMAP R4c): Konto bei itch.io, Google/Bing, Show HN (`tmp/bekannter-werden.md`, nicht im Repo). Paket: `npm run build && npm run itch`.
+- Thema der zweiten Story (ARCHITECTURE §16), nötig in Phase 5. Keine Apps, kein Unity (bestätigt am 2027-01-02).
 ## Hinweise
 - Höchstens drei Skripte mit Browser zugleich (`play`, `touch`, `offline`): sonst hängen sie bei „Lädt …“. `touch` startet selbst mehrere: allein laufen lassen, eine Größe je Lauf (50 s).
 - Messungen (`ladder`, `peoples`, `sim`, `realm`) nie zugleich, und währenddessen nichts unter `stories/` oder `src/` ändern: Am 2026-12-31 lief eine Messung so ins Leere.

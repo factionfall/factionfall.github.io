@@ -206,7 +206,7 @@ Asked for by the maintainer on 2026-12-24. The world map pauses: it stays playab
 - [x] Levers that change the ground (GD §6, D55)
 - [x] Bosses (GD §6, D56, `docs/stories/arena.md` §8)
 - [x] A second currency that only bosses bring, for pieces with abilities (`docs/stories/arena.md` §9)
-- [ ] Decide about an Android app from the same code (`docs/UNITY.md` §5, step 2)
+- [x] Decide about an Android app from the same code (`docs/UNITY.md` §5, step 2): none for now, neither for iOS, and still no Unity (maintainer, 2027-01-02)
 - [x] Ground that hurts: spikes to push enemies into (GD §6)
 - [x] Fire that stays on the ground (GD §6, D52)
 - [x] Room for code: only the parts of Phaser in use, loaded on demand (D57)
@@ -475,6 +475,21 @@ Another ten (2027-01-01), a mixed one again:
 - [x] The display of a battle split by topic, 826 lines into six files; 94 164 pictures of 225 battles are the same as before
 - [x] Balance of the four not measured last time, by themselves, 130 to 160 battles each: humans 51, dark elves 52, demons 46, necromancers 49 (±8 to 9), so nothing was changed. How long the AI thinks at the two new places: 0.15 and 0.23 s at most
 
+Asked for by the maintainer after playing (answers to `docs/PLAYTEST.md`, 2027-01-02). Each open one is a package of its own:
+
+- [x] Scenes before a battle are seen as the board always is, without going nearer
+- [x] Menus 20 % smaller on phones, and a size to choose (D194)
+- [x] The title screen offers the Arena and the campaign; the other links of the Arena are sorted into two groups (D194)
+- [x] Nobody understood how necromancers raise somebody: crossed bones on the board show where, and the texts say so
+- [ ] Fire hurts for each burning hex that is walked through, not only where somebody comes to rest (`harmAt()` and `hurtByGround()` in `core/battle/effects.ts`; also preview, AI and reach), and all demons are immune to it (`firewalks` has only the fiend; it also lets them step from fire to fire, so immunity has to become a trait of its own). Then measure the demons
+- [ ] Boards less alike on both sides: today each half is the other one turned (`board.ts`, D48). What counts has to stay fair, so measure attacker against defender
+- [ ] Peoples that differ more in how they play
+- [ ] Figures with more detail
+- [ ] High ground matters little so far
+- [ ] The AI rather avoids rotten planks, so luring it there is no use. Look at whether that is a problem at all
+
+What needs no work: ten places in the army are enough, league rivals and "Against the odds" are of little interest, so nothing is built on them.
+
 **Exit:** does the maintainer want to play one more battle after each battle?
 
 ## Phase 6 – Story: a campaign for the Arena
@@ -503,7 +518,7 @@ Asked for on 2026-12-30, with the six factions as they are. Concept: `docs/stori
   - [x] How the chosen army would do against each of the three columns
   - [x] Measured anew: 48 of 51 visits won instead of 48 of 76
 - [x] Less like an office, as the maintainer asked (2027-01-01): settlements from the inside with structures to tap (D189), rising right in the army (D190), prices as signs, buttons that give way, a goat
-- [ ] The camp of the tournament in the same way: army as a row of figures, recruiting and gear as places to tap. Only if the maintainer likes the towns
+- [ ] The camp of the tournament in the same way: army as a row of figures, recruiting and gear as places to tap. The maintainer likes the towns (2027-01-02), so this can begin
 - [ ] Maintainer: do the twenty rounds work (length, pressure, enough to decide)?
 - [ ] Maintainer: play it from the beginning to one end (tone, length, difficulty)
 
